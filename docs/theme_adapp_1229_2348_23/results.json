@@ -1,0 +1,539 @@
+{
+  "schema": "tensorlbm.ad.force_objective_mrt_cumulant/v1",
+  "task_key": "theme_adapp_1229_2348_23",
+  "source_commit": "48048c0435c21efb387f31ee5553dd88668abac1",
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "dtype": "torch.float64",
+    "threads": 1
+  },
+  "config": {
+    "grid": [
+      6,
+      6,
+      6
+    ],
+    "steps": 3,
+    "seed": 20261229,
+    "epsilon": 0.35,
+    "fd_steps": [
+      0.0001,
+      1e-05
+    ],
+    "base_params": {
+      "tau": 0.8,
+      "radius": 1.0,
+      "inlet": 0.04,
+      "s_e": 1.19,
+      "s_eps": 1.4,
+      "s_q": 1.2,
+      "s_pi": 1.1,
+      "omega_b": 1.3,
+      "omega_even": 1.1
+    },
+    "input_sha256": "439a0a30844d3c852a5c9ab248bcc76fb4b1f8403a69e34e6b0945229a6aab34",
+    "thresholds": {
+      "force_rel": 1e-12,
+      "gradient_rel": 1e-09,
+      "ad_fd_rel": 1e-06,
+      "nonzero": 1e-12
+    }
+  },
+  "rollouts": [
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "force_history_gemm": [
+        0.5479240462001739,
+        0.342397587398775,
+        0.3022495094784274
+      ],
+      "force_history_eager": [
+        0.5479240462001739,
+        0.342397587398775,
+        0.3022495094784274
+      ],
+      "force_history_max_rel": 0.0,
+      "finite": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "mrt",
+      "force_history_gemm": [
+        0.5495024692029855,
+        0.35305589537521465,
+        0.33794827709044517
+      ],
+      "force_history_eager": [
+        0.5495024692029855,
+        0.35305589537521465,
+        0.33794827709044517
+      ],
+      "force_history_max_rel": 0.0,
+      "finite": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "cumulant",
+      "force_history_gemm": [
+        0.5480347709075455,
+        0.3423197204798317,
+        0.3040189439798724
+      ],
+      "force_history_eager": [
+        0.5480347709075455,
+        0.3423197204798317,
+        0.3040189439798724
+      ],
+      "force_history_max_rel": 0.0,
+      "finite": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "cumulant",
+      "force_history_gemm": [
+        0.5496315345160209,
+        0.35291444268472055,
+        0.33915702389005487
+      ],
+      "force_history_eager": [
+        0.5496315345160209,
+        0.35291444268472055,
+        0.33915702389005487
+      ],
+      "force_history_max_rel": 0.0,
+      "finite": true,
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "direction": "tau",
+      "value": 0.8,
+      "gemm_gradient": 0.04326462542040494,
+      "eager_gradient": 0.04326462542040494,
+      "fd": {
+        "h1e-04": 0.04326462611059512,
+        "h1e-05": 0.043264625429473284
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.5952759514912526e-08,
+        "h1e-05": 2.096017984319367e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "direction": "s_e",
+      "value": 1.19,
+      "gemm_gradient": -0.0035567554225612494,
+      "eager_gradient": -0.0035567554225612494,
+      "fd": {
+        "h1e-04": -0.0035567554243498556,
+        "h1e-05": -0.003556755429068303
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 5.028757792284617e-10,
+        "h1e-05": 1.8294914301221913e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "direction": "s_eps",
+      "value": 1.4,
+      "gemm_gradient": -0.0011384545102755442,
+      "eager_gradient": -0.0011384545102755437,
+      "fd": {
+        "h1e-04": -0.0011384545106629673,
+        "h1e-05": -0.0011384545195447515
+      },
+      "gradient_chain_rel": 3.8093825012756675e-16,
+      "ad_fd_rel": {
+        "h1e-04": 3.4030623343840177e-10,
+        "h1e-05": 8.14192152987589e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "direction": "s_q",
+      "value": 1.2,
+      "gemm_gradient": 0.0008415003885063582,
+      "eager_gradient": 0.0008415003885063584,
+      "fd": {
+        "h1e-04": 0.0008415003893702533,
+        "h1e-05": 0.0008415003915906992
+      },
+      "gradient_chain_rel": 2.5768310681589476e-16,
+      "ad_fd_rel": {
+        "h1e-04": 1.0266128463809797e-09,
+        "h1e-05": 3.665287718953789e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "direction": "s_pi",
+      "value": 1.1,
+      "gemm_gradient": -0.002103616772196382,
+      "eager_gradient": -0.002103616772196383,
+      "fd": {
+        "h1e-04": -0.0021036167718868626,
+        "h1e-05": -0.0021036167752175317
+      },
+      "gradient_chain_rel": 4.1231927290767537e-16,
+      "ad_fd_rel": {
+        "h1e-04": 1.4713675101601338e-10,
+        "h1e-05": 1.4361692548868786e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "mrt",
+      "direction": "radius",
+      "value": 1.0,
+      "gemm_gradient": 0.5978904369856444,
+      "eager_gradient": 0.5978904369856444,
+      "fd": {
+        "h1e-04": 0.5978904379774774,
+        "h1e-05": 0.5978904370235183
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.6588876441673178e-09,
+        "h1e-05": 6.334593074611741e-11
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "mrt",
+      "direction": "tau",
+      "value": 0.8,
+      "gemm_gradient": 0.045978356372145285,
+      "eager_gradient": 0.045978356372145285,
+      "fd": {
+        "h1e-04": 0.04597835709246878,
+        "h1e-05": 0.045978356383313816
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.5666577512699002e-08,
+        "h1e-05": 2.4290845206368914e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "mrt",
+      "direction": "s_e",
+      "value": 1.19,
+      "gemm_gradient": -0.00539122351950934,
+      "eager_gradient": -0.00539122351950934,
+      "fd": {
+        "h1e-04": -0.00539122352039012,
+        "h1e-05": -0.005391223512063447
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.633730614406221e-10,
+        "h1e-05": 1.3811137367369341e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "mrt",
+      "direction": "s_eps",
+      "value": 1.4,
+      "gemm_gradient": -0.0010480675563950285,
+      "eager_gradient": -0.0010480675563950283,
+      "fd": {
+        "h1e-04": -0.0010480675566304498,
+        "h1e-05": -0.0010480675521895577
+      },
+      "gradient_chain_rel": 2.0689547460371081e-16,
+      "ad_fd_rel": {
+        "h1e-04": 2.246241408765722e-10,
+        "h1e-05": 4.0125951789569695e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "mrt",
+      "direction": "radius",
+      "value": 1.0,
+      "gemm_gradient": 0.6331853997591785,
+      "eager_gradient": 0.6331853997591785,
+      "fd": {
+        "h1e-04": 0.6331854010308002,
+        "h1e-05": 0.6331853997981751
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 2.008292823491966e-09,
+        "h1e-05": 6.158793893919317e-11
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "mrt",
+      "direction": "inlet",
+      "value": 0.04,
+      "gemm_gradient": 1.5363635393355186,
+      "eager_gradient": 1.5363635393355186,
+      "fd": {
+        "h1e-04": 1.5363635429316291,
+        "h1e-05": 1.5363635393811357
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 2.340663794725499e-09,
+        "h1e-05": 2.969158308636927e-11
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "cumulant",
+      "direction": "tau",
+      "value": 0.8,
+      "gemm_gradient": 0.04384105666102824,
+      "eager_gradient": 0.04384105666102824,
+      "fd": {
+        "h1e-04": 0.04384105735555366,
+        "h1e-05": 0.04384105667942783
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.5841894749759462e-08,
+        "h1e-05": 4.196885021219971e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "cumulant",
+      "direction": "omega_b",
+      "value": 1.3,
+      "gemm_gradient": -0.004118627724367409,
+      "eager_gradient": -0.004118627724367409,
+      "fd": {
+        "h1e-04": -0.004118627726368285,
+        "h1e-05": -0.0041186277277560635
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 4.858113333608063e-10,
+        "h1e-05": 8.227630735617459e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "cumulant",
+      "direction": "omega_even",
+      "value": 1.1,
+      "gemm_gradient": 0.007237845124339233,
+      "eager_gradient": 0.007237845124339234,
+      "fd": {
+        "h1e-04": 0.007237845123242437,
+        "h1e-05": 0.007237845131569109
+      },
+      "gradient_chain_rel": 1.1983701268650561e-16,
+      "ad_fd_rel": {
+        "h1e-04": 1.515362992823401e-10,
+        "h1e-05": 9.988989016733022e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "periodic",
+      "collision": "cumulant",
+      "direction": "radius",
+      "value": 1.0,
+      "gemm_gradient": 0.5982594711495298,
+      "eager_gradient": 0.5982594711495298,
+      "fd": {
+        "h1e-04": 0.5982594721254397,
+        "h1e-05": 0.5982594711795297
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.6312485700785004e-09,
+        "h1e-05": 5.014528462167229e-11
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "cumulant",
+      "direction": "tau",
+      "value": 0.8,
+      "gemm_gradient": 0.04652498864707479,
+      "eager_gradient": 0.04652498864707479,
+      "fd": {
+        "h1e-04": 0.04652498937524063,
+        "h1e-05": 0.046524988664420334
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.56510694554251e-08,
+        "h1e-05": 3.7282205042040994e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "cumulant",
+      "direction": "omega_b",
+      "value": 1.3,
+      "gemm_gradient": -0.005794413120100527,
+      "eager_gradient": -0.005794413120100527,
+      "fd": {
+        "h1e-04": -0.005794413121262831,
+        "h1e-05": -0.0057944131076625984
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 2.0059056943649474e-10,
+        "h1e-05": 2.146538058932828e-09
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "cumulant",
+      "direction": "omega_even",
+      "value": 1.1,
+      "gemm_gradient": 0.007212829528930805,
+      "eager_gradient": 0.007212829528930806,
+      "fd": {
+        "h1e-04": 0.007212829530311993,
+        "h1e-05": 0.007212829530867103
+      },
+      "gradient_chain_rel": 1.202526324113717e-16,
+      "ad_fd_rel": {
+        "h1e-04": 1.9149041206783215e-10,
+        "h1e-05": 2.6845197652307975e-10
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "cumulant",
+      "direction": "radius",
+      "value": 1.0,
+      "gemm_gradient": 0.633272661181501,
+      "eager_gradient": 0.633272661181501,
+      "fd": {
+        "h1e-04": 0.6332726624339036,
+        "h1e-05": 0.6332726612295891
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 1.9776671082168604e-09,
+        "h1e-05": 7.593583618933065e-11
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    },
+    {
+      "scenario": "closures",
+      "collision": "cumulant",
+      "direction": "inlet",
+      "value": 0.04,
+      "gemm_gradient": 1.5220405652821076,
+      "eager_gradient": 1.5220405652821076,
+      "fd": {
+        "h1e-04": 1.522040568996963,
+        "h1e-05": 1.5220405653104672
+      },
+      "gradient_chain_rel": 0.0,
+      "ad_fd_rel": {
+        "h1e-04": 2.440707158483681e-09,
+        "h1e-05": 1.8632576284351658e-11
+      },
+      "finite": true,
+      "nonzero": true,
+      "pass": true
+    }
+  ],
+  "negative_controls": {
+    "force_history_delta": 0.001,
+    "force_history_detected": true,
+    "gradient_delta": 0.001,
+    "gradient_detected": true
+  },
+  "summary": {
+    "directions": 20,
+    "passed_directions": 20,
+    "failed_directions": 0,
+    "rollouts": 4,
+    "passed_rollouts": 4,
+    "failed_rollouts": 0,
+    "max_force_history_rel": 0.0,
+    "max_gradient_chain_rel": 4.1231927290767537e-16,
+    "max_ad_fd_rel": 1.5952759514912526e-08,
+    "all_finite": true,
+    "all_nonzero": true,
+    "pass": true
+  },
+  "verdict": {
+    "pass": true,
+    "review_status": "pending_independent_review"
+  }
+}
