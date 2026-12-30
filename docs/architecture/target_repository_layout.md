@@ -1533,3 +1533,5 @@ The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and
 The [source-conflict and inverse-audit ledger](migrations/concurrent-source-conflicts-and-inverse-evidence-2026-12-30.json) records the main source objects retained during the merge and the exact published files used by the inverse-scaling case.
 
 The [AD step Schema placement ledger](migrations/ad-step-schema-placement-2026-12-30.json) records the case-owned Schema, its unchanged Git object and the published command and evidence paths for the original microbenchmark.
+
+The [AD rate and fast-path evidence ledger](migrations/ad-rate-and-fastpath-evidence-2026-12-30.json) records the archived rate-contract and minimal-example files and the repaired guide links.

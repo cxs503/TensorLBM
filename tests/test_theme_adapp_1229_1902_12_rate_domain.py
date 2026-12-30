@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 import pytest
@@ -30,7 +31,10 @@ SPEC.loader.exec_module(audit)
 )
 def test_invalid_rate_is_rejected(collision: str, key: str, value: float) -> None:
     f = audit._state()
-    with pytest.raises(ValueError, match=rf"{key} must be a finite real scalar in \(0, 2\)"):
+    reason = (
+        "must be finite" if not math.isfinite(value) else "must be greater than 0 and less than 2"
+    )
+    with pytest.raises(ValueError, match=rf"{key} {reason}"):
         differentiable_step_gemm(
             f,
             tau=audit.TAU,
@@ -51,7 +55,7 @@ def test_invalid_rate_is_rejected(collision: str, key: str, value: float) -> Non
 def test_invalid_tensor_rate_is_rejected(collision: str, key: str, value: float) -> None:
     f = audit._state()
     rate = torch.tensor(value, dtype=torch.float64)
-    with pytest.raises(ValueError, match=rf"{key} must be a finite real scalar in \(0, 2\)"):
+    with pytest.raises(ValueError, match=rf"{key} must be greater than 0 and less than 2"):
         differentiable_step_gemm(
             f,
             tau=audit.TAU,
@@ -84,7 +88,12 @@ def test_valid_rate_ad_matches_central_difference(collision: str, key: str, valu
 @pytest.mark.parametrize("value", [True, 1 + 2j, "1.0", torch.tensor(True)])
 def test_non_real_rate_types_are_rejected(value) -> None:
     f = audit._state()
-    with pytest.raises(ValueError, match="s_e must be a finite real scalar"):
+    reason = (
+        "must be real-valued"
+        if isinstance(value, torch.Tensor)
+        else "must be a scalar tensor or float"
+    )
+    with pytest.raises(ValueError, match=f"s_e {reason}"):
         differentiable_step_gemm(
             f,
             tau=audit.TAU,
@@ -96,7 +105,7 @@ def test_non_real_rate_types_are_rejected(value) -> None:
 def test_complex_tensor_rate_is_rejected() -> None:
     f = audit._state()
     rate = torch.tensor(1.0 + 0.0j, dtype=torch.complex128)
-    with pytest.raises(ValueError, match="s_e must be a finite real scalar"):
+    with pytest.raises(ValueError, match="s_e must be real-valued"):
         differentiable_step_gemm(
             f,
             tau=audit.TAU,
@@ -110,8 +119,7 @@ def test_audit_summary_recomputes_from_raw_rows() -> None:
     summary = result["summary"]
     assert summary["invalid_cases"] == len(result["invalid_cases"]) == 42
     assert summary["invalid_fail_closed"] == sum(
-        row["error_type"] == "ValueError" and not row["accepted"]
-        for row in result["invalid_cases"]
+        row["error_type"] == "ValueError" and not row["accepted"] for row in result["invalid_cases"]
     )
     assert summary["invalid_silent_accept"] == sum(
         row["accepted"] for row in result["invalid_cases"]

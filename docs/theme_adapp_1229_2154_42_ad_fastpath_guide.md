@@ -1,9 +1,9 @@
 # Differentiable fast path (`differentiable_step_gemm`) — usage guide
 
 Companion to the minimal runnable example
-[`examples/theme_adapp_1229_2154_42_min_ad_example.py`](../../examples/theme_adapp_1229_2154_42_min_ad_example.py)
+[`examples/theme_adapp_1229_2154_42_min_ad_example.py`](../examples/theme_adapp_1229_2154_42_min_ad_example.py)
 and its contract tests
-[`tests/test_theme_adapp_1229_2154_42_min_ad_example.py`](../../tests/test_theme_adapp_1229_2154_42_min_ad_example.py).
+[`tests/test_theme_adapp_1229_2154_42_min_ad_example.py`](../tests/test_theme_adapp_1229_2154_42_min_ad_example.py).
 
 ## 1. What it is
 

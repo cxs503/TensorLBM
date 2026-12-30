@@ -74,7 +74,9 @@ def _relative_error(ad: torch.Tensor, fd: torch.Tensor) -> float:
 
 
 @pytest.mark.parametrize("collision", COLLISIONS)
-@pytest.mark.parametrize("name,factory", _invalid_masks(_mask()), ids=[x[0] for x in _invalid_masks(_mask())])
+@pytest.mark.parametrize(
+    "name,factory", _invalid_masks(_mask()), ids=[x[0] for x in _invalid_masks(_mask())]
+)
 def test_invalid_hard_masks_fail_closed(collision: str, name: str, factory) -> None:
     del name
     with pytest.raises(ValueError, match="mask"):
@@ -96,7 +98,9 @@ def test_valid_bool_mask_matches_equivalent_fluid_weight_bitwise(collision: str,
 
 
 @pytest.mark.parametrize("collision,form", CONFIGS)
-def test_mask_tau_gradient_matches_centered_difference_and_weight_path(collision: str, form: str) -> None:
+def test_mask_tau_gradient_matches_centered_difference_and_weight_path(
+    collision: str, form: str
+) -> None:
     f = _state()
     mask = _mask()
     weight = (~mask).to(torch.float64)

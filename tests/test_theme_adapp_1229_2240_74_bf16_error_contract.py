@@ -11,9 +11,14 @@ from pathlib import Path
 import pytest
 import torch
 
-
-_TOOL_PATH = Path(__file__).resolve().parents[1] / "tools" / "theme_adapp_1229_2240_74_bf16_error_contract.py"
-_SPEC = importlib.util.spec_from_file_location("theme_adapp_1229_2240_74_bf16_error_contract", _TOOL_PATH)
+_TOOL_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "tools"
+    / "theme_adapp_1229_2240_74_bf16_error_contract.py"
+)
+_SPEC = importlib.util.spec_from_file_location(
+    "theme_adapp_1229_2240_74_bf16_error_contract", _TOOL_PATH
+)
 assert _SPEC is not None and _SPEC.loader is not None
 _TOOL = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_TOOL)
@@ -32,7 +37,9 @@ def test_schema_and_preregistered_counts(payload):
 
 
 def test_original_tiny_relative_false_pass_hypothesis_is_falsified(payload):
-    row = next(item for item in payload["metric_cases"] if item["name"] == "tiny_relative_hypothesis")
+    row = next(
+        item for item in payload["metric_cases"] if item["name"] == "tiny_relative_hypothesis"
+    )
     assert row["old_relative_l2"] == 1.0
     assert row["stable_relative_l2"] == 1.0
     assert payload["summary"]["original_tiny_relative_false_pass_reproduced"] is False
@@ -60,7 +67,9 @@ def test_huge_normalized_scale_false_zero_is_reproduced(payload):
 def test_all_invalid_domain_cases_fail_closed(payload):
     assert payload["summary"]["domain_cases_rejected"] == 12
     assert all(row["pass"] for row in payload["domain_cases"])
-    assert all(row["observed_exception"] == row["expected_exception"] for row in payload["domain_cases"])
+    assert all(
+        row["observed_exception"] == row["expected_exception"] for row in payload["domain_cases"]
+    )
 
 
 def test_all_normal_controls_are_bitwise_identical(payload):

@@ -1,0 +1,148 @@
+{
+  "main_revision": "41ab309c233c5d56d5366d97da79baa5011a1e4b",
+  "main_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "candidate_top_level_directories": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/experimental_design.md",
+      "git_mode": "100644",
+      "git_blob": "32cefbc0443b247d11e32b9b9af6be1f371f0637",
+      "size_bytes": 3716,
+      "sha256": "3d5c97904411b5e8ef872a1347f074420e83e292611bd12acd6ef30577f6fa39",
+      "role": "documentation",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/review.md",
+      "git_mode": "100644",
+      "git_blob": "774b6dd218003abc1baed8d05e172f78f4bca61c",
+      "size_bytes": 3260,
+      "sha256": "e855a9efc198d00021b0f0114da7c36187830dce7a3aa9593ba15459b0521cce",
+      "role": "documentation",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/before.json",
+      "git_mode": "100644",
+      "git_blob": "cb5a1d13e3286de7e377e3356cd1ac56794cf6d7",
+      "size_bytes": 16678,
+      "sha256": "39456212fb6b2d99b3a5b3f473ab45962bc30a4e96bbc9a1e6ad4664b8d9d1a7",
+      "role": "results",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/after.json",
+      "git_mode": "100644",
+      "git_blob": "dab9d1ebf6f62af4b3320c40870827df24086f1a",
+      "size_bytes": 18126,
+      "sha256": "deb3b64253cab1fed3ac55e681db59b89dca86bc24eab5178cee410ab8ceea23",
+      "role": "results",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/after_remote.json",
+      "git_mode": "100644",
+      "git_blob": "e536c44008786a4b79b55d509f2da6c72e067243",
+      "size_bytes": 18121,
+      "sha256": "95ef8e44df2619817ae59fb267de33eb8b33412b032001f78694fea402faff44",
+      "role": "results",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/validation.json",
+      "git_mode": "100644",
+      "git_blob": "0cd787d3b616a883080f86098873ef764e0a2013",
+      "size_bytes": 1661,
+      "sha256": "167717be2e82849e7ebb2b2f99a4fdfb9c6068ca9d6caaa8dbac9381b43b9c27",
+      "role": "results",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/after.md",
+      "git_mode": "100644",
+      "git_blob": "4db9ff38ae5b1a56684b11b173b16b6650852b59",
+      "size_bytes": 4506,
+      "sha256": "3e9f53aa6157a6a342047c2bfa4852b1b67e442b6c9c7b34a93e4670d400290d",
+      "role": "evidence",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/before.md",
+      "git_mode": "100644",
+      "git_blob": "0f523f161381dd3c26060b7a0d61708ff4c7fe59",
+      "size_bytes": 4846,
+      "sha256": "771746e02150c0c34bd96067e054dc9639b0e256a606fa3a49057e6cb1ba85ae",
+      "role": "evidence",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/pytest_summary.txt",
+      "git_mode": "100644",
+      "git_blob": "2ed8a1f1d2a2cc279682225a5a223594670b158a",
+      "size_bytes": 46,
+      "sha256": "4704af4901991ac0d00b48e5e1019aa82841863dc1b99314d1c2b1b04e4a818a",
+      "role": "evidence",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_1902_12/validation.md",
+      "git_mode": "100644",
+      "git_blob": "961c10aa40e339f9b523d52df2d757adbcfc0c75",
+      "size_bytes": 1123,
+      "sha256": "922b15c89fbc39aef7afc3fb82059de8d6788be1113a4b322e1d7b2b854bcd20",
+      "role": "evidence",
+      "manifest": "benchmarks/gemm_collision_rate_domain_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1229_2154_42/min_ad_example.json",
+      "git_mode": "100644",
+      "git_blob": "c92891063fd9c2aebe0c648971df3142cc8295b7",
+      "size_bytes": 1117,
+      "sha256": "b139abede4ac0e16b5fe6d706ddfb5d8be7db04f0515940d6b3c7dde870244f8",
+      "role": "results",
+      "manifest": "benchmarks/differentiable_fastpath_guide_history/benchmark_case.json"
+    }
+  ],
+  "link_fix": {
+    "original": {
+      "path": "docs/theme_adapp_1229_2154_42_ad_fastpath_guide.md",
+      "git_mode": "100644",
+      "git_blob": "c294c0cfc1e81e0e2447c541c45fff8548defcd2",
+      "size_bytes": 8103,
+      "sha256": "bbeaa50a07ea86e1c4f1c0047ffd41e588f0deb6772bf40b268282dc82f14c85"
+    },
+    "updated_sha256": "c6438cd6b08fcf877894b4b81faa59c9d3bf989c45d0264357553f8329480f5d",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/41ab309c233c5d56d5366d97da79baa5011a1e4b/docs/theme_adapp_1229_2154_42_ad_fastpath_guide.md"
+  },
+  "pull_request_base": "a8097514f0812102e3ae63bb0d5e2dd25511247e",
+  "regression_checks": {
+    "x06_stationarity": "Three prior failures reproduced. Fix the sampling-window placement and analytic boundary fixtures while keeping the two solver thresholds.",
+    "gemm_rate_domain": "Seventy-five prior failures reproduced. Match the current range, nonfinite or type rejection reason while retaining the exact input values and solver validation.",
+    "existing_schema": "Preserve the #4166 case-owned AD microbenchmark Schema and its original Git blob."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Historical GEMM collision-rate validation and before/after evidence, with the recorded independence limitation.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/gemm_step.py",
+    "tools/theme_adapp_1229_1902_12_rate_domain.py",
+    "tests/test_theme_adapp_1229_1902_12_rate_domain.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/evidence/theme_adapp_1229_1902_12/experimental_design.md",
+    "docs/evidence/theme_adapp_1229_1902_12/review.md",
+    "docs/architecture/migrations/ad-rate-and-fastpath-evidence-2026-12-30.json"
+  ],
+  "results": [
+    "docs/evidence/theme_adapp_1229_1902_12/before.json",
+    "docs/evidence/theme_adapp_1229_1902_12/after.json",
+    "docs/evidence/theme_adapp_1229_1902_12/after_remote.json",
+    "docs/evidence/theme_adapp_1229_1902_12/validation.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme_adapp_1229_1902_12/after.md",
+    "docs/evidence/theme_adapp_1229_1902_12/before.md",
+    "docs/evidence/theme_adapp_1229_1902_12/pytest_summary.txt",
+    "docs/evidence/theme_adapp_1229_1902_12/validation.md"
+  ]
+}

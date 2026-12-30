@@ -23,12 +23,10 @@ from typing import Any
 
 import torch
 
-from ._collision_primitives import trt_relax, regularized_relax, mrt_relax
-
-from ._lattice3d_primitives import bgk_3d, roll_stream_3d
-
-from ._lattice3d_primitives import equilibrium_3d, moments_3d
+from ._collision_primitives import mrt_relax, regularized_relax, trt_relax
+from ._lattice3d_primitives import bgk_3d, equilibrium_3d, moments_3d, roll_stream_3d
 from .linalg_safe import rank_f64
+from .registry import capability
 
 # Cache for streaming index tensors keyed by (nz, ny, nx, device_type, device_index)
 _stream27_cache: dict[
@@ -424,18 +422,18 @@ def macroscopic27(
     return moments_3d(f, c)
 
 
-from .registry import capability
-
-
 @capability(
     id="lbm.collision.bgk.d3q27",
-    kind='collision',
-    maturity='developing',
+    kind="collision",
+    maturity="developing",
     wired=True,
     tested=True,
     verified=False,
-    test_path='tests/test_d3q27.py',
-    evidence={'grade': 'MECHANICS', 'note': 'D3Q27 玻尔兹曼 BGK；test_d3q27 断言平衡态/守恒/一阶 Chapman-Enskog，本仓无该格子的解析剖面误差带'},
+    test_path="tests/test_d3q27.py",
+    evidence={
+        "grade": "MECHANICS",
+        "note": "D3Q27 玻尔兹曼 BGK；test_d3q27 断言平衡态/守恒/一阶 Chapman-Enskog，本仓无该格子的解析剖面误差带",
+    },
 )
 def collide_bgk27(f: torch.Tensor, tau: float) -> torch.Tensor:
     """D3Q27 single-relaxation-time BGK collision.
@@ -450,18 +448,15 @@ def collide_bgk27(f: torch.Tensor, tau: float) -> torch.Tensor:
     return bgk_3d(f, tau, macroscopic27, equilibrium27)
 
 
-from .registry import capability
-
-
 @capability(
     id="lbm.collision.trt.d3q27",
-    kind='collision',
-    maturity='developing',
+    kind="collision",
+    maturity="developing",
     wired=True,
     tested=True,
     verified=False,
-    test_path='tests/test_d3q27_trt_rlbm.py',
-    evidence={'grade': 'MECHANICS', 'note': 'TRT magics 与 BGK 极限一致性测试；无解析误差带'},
+    test_path="tests/test_d3q27_trt_rlbm.py",
+    evidence={"grade": "MECHANICS", "note": "TRT magics 与 BGK 极限一致性测试；无解析误差带"},
 )
 def collide_trt27(
     f: torch.Tensor,
@@ -498,18 +493,15 @@ def collide_trt27(
     return trt_relax(f, feq, OPPOSITE, tau_plus, lambda_trt)
 
 
-from .registry import capability
-
-
 @capability(
     id="lbm.collision.rlbm.d3q27",
-    kind='collision',
-    maturity='developing',
+    kind="collision",
+    maturity="developing",
     wired=True,
     tested=True,
     verified=False,
-    test_path='tests/test_d3q27_trt_rlbm.py',
-    evidence={'grade': 'MECHANICS', 'note': '正则化 D3Q27；与 BGK 极限一致性测试；无解析误差带'},
+    test_path="tests/test_d3q27_trt_rlbm.py",
+    evidence={"grade": "MECHANICS", "note": "正则化 D3Q27；与 BGK 极限一致性测试；无解析误差带"},
 )
 def collide_rlbm27(f: torch.Tensor, tau: float) -> torch.Tensor:
     """Regularized BGK (RLBM) collision step for D3Q27.
@@ -659,18 +651,18 @@ def _get_d3q27_mrt_matrices(
     return matrix, matrix_inv
 
 
-from .registry import capability
-
-
 @capability(
     id="lbm.collision.mrt.d3q27",
-    kind='collision',
-    maturity='developing',
+    kind="collision",
+    maturity="developing",
     wired=True,
     tested=True,
     verified=False,
-    test_path='tests/test_d3q19_d3q27_mrt_consistency.py',
-    evidence={'grade': 'MECHANICS', 'note': 'D3Q27 MRT 与 D3Q19 MRT 的粘性/极限一致性测试；无解析误差带'},
+    test_path="tests/test_d3q19_d3q27_mrt_consistency.py",
+    evidence={
+        "grade": "MECHANICS",
+        "note": "D3Q27 MRT 与 D3Q19 MRT 的粘性/极限一致性测试；无解析误差带",
+    },
 )
 def collide_mrt27(
     f: torch.Tensor,
@@ -679,7 +671,8 @@ def collide_mrt27(
     s_eps: float | torch.Tensor = 1.4,
     s_q: float | torch.Tensor = 1.2,
     s_pi: float | torch.Tensor | None = None,
-    *, fused: bool = False,
+    *,
+    fused: bool = False,
 ) -> torch.Tensor:
     """D3Q27 multi-relaxation-time (MRT) collision step.
 
@@ -735,7 +728,8 @@ def collide_mrt27(
 
     feq = equilibrium27(*macroscopic27(f))
     if fused:
-        from ._collision_primitives import mrt_relaxation_matrix, mrt_relax_fused
+        from ._collision_primitives import mrt_relax_fused, mrt_relaxation_matrix
+
         return mrt_relax_fused(f, feq, mrt_relaxation_matrix(matrix, matrix_inv, s_vec))
     return mrt_relax(f, feq, matrix, matrix_inv, s_vec.unsqueeze(1))
 

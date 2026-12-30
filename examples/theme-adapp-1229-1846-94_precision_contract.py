@@ -73,9 +73,7 @@ def direction() -> torch.Tensor:
 def rollout(f0: torch.Tensor, collision: str, mode: str) -> torch.Tensor:
     f = f0
     for _ in range(STEPS):
-        f = differentiable_step_gemm(
-            f, TAU, collision=collision, backward_precision=mode
-        )
+        f = differentiable_step_gemm(f, TAU, collision=collision, backward_precision=mode)
     return f
 
 
@@ -101,9 +99,7 @@ def probe_invalid_cases() -> list[dict[str, Any]]:
         }
         try:
             with torch.no_grad():
-                differentiable_step_gemm(
-                    f0, TAU, collision=collision, backward_precision=mode
-                )
+                differentiable_step_gemm(f0, TAU, collision=collision, backward_precision=mode)
             row["accepted"] = True
         except Exception as exc:  # evidence records the exact public failure class
             row["exception_type"] = type(exc).__name__
@@ -153,8 +149,7 @@ def run_audit() -> dict[str, Any]:
     legal = probe_legal_cases()
     invalid_pass = all(row["rejected_as_contract_error"] for row in invalid)
     legal_pass = all(
-        row["gradient_pass"] and row["finite_forward"] and row["finite_gradient"]
-        for row in legal
+        row["gradient_pass"] and row["finite_forward"] and row["finite_gradient"] for row in legal
     )
     return {
         "schema": SCHEMA,
@@ -184,9 +179,7 @@ def run_audit() -> dict[str, Any]:
                 for row in legal
             ),
             "legal_total": len(legal),
-            "max_gradient_relative_error": max(
-                row["gradient_relative_error"] for row in legal
-            ),
+            "max_gradient_relative_error": max(row["gradient_relative_error"] for row in legal),
             "all_passed": invalid_pass and legal_pass,
             "exit_code": 0 if invalid_pass and legal_pass else 1,
         },
