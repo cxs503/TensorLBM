@@ -66,6 +66,10 @@ class ManifestError(ArtifactHygieneError):
     """Raised when a manifest is malformed or missing."""
 
 
+class OutputPathError(ArtifactHygieneError):
+    """Raised when a pack output would be written inside the source tree."""
+
+
 class BaselineManifestError(ManifestError):
     """Raised when a delta baseline violates the manifest contract."""
 
@@ -623,6 +627,32 @@ def _tarinfo(name: str, size: int) -> tarfile.TarInfo:
     return info
 
 
+def _assert_outputs_outside_source(
+    work_dir: str, out_path: str, manifest_path: str
+) -> None:
+    """Reject outputs whose resolved paths are the source tree or below it."""
+
+    source = os.path.realpath(work_dir)
+    archive = os.path.realpath(out_path)
+    manifest = os.path.realpath(manifest_path)
+    if archive == manifest:
+        raise OutputPathError(
+            "archive and manifest outputs must resolve to different paths"
+        )
+    for label, path, resolved in (
+        ("archive", out_path, archive),
+        ("manifest", manifest_path, manifest),
+    ):
+        try:
+            inside = os.path.commonpath([source, resolved]) == source
+        except ValueError:
+            inside = False
+        if inside:
+            raise OutputPathError(
+                f"{label} output must be outside the source tree: {path}"
+            )
+
+
 def pack(
     work_dir: str,
     out_path: str,
@@ -632,8 +662,10 @@ def pack(
 ) -> Dict[str, Any]:
     """Pack ``work_dir`` into ``out_path`` and write a manifest next to it.
 
-    Collection and archiving are separate reads.  Every archived byte is
-    therefore hashed again and checked against the collected size and MD5.
+    Archive and manifest outputs must resolve outside ``work_dir`` and to
+    distinct paths. Collection and archiving are separate reads. Every archived
+    byte is therefore hashed again and checked against the collected size and
+    MD5.
     Outputs are built under temporary names and published only after all
     source checks pass.  Existing outputs are backed up so a failed second
     publish rolls the archive back instead of leaving a mixed pair.
@@ -645,8 +677,7 @@ def pack(
         manifest_path = out_path + "." + MANIFEST_NAME
     else:
         manifest_path = os.path.abspath(manifest_path)
-    if out_path == manifest_path:
-        raise ValueError("archive and manifest paths must differ")
+    _assert_outputs_outside_source(work_dir, out_path, manifest_path)
 
     entries, skipped, unchanged = collect_files(work_dir, max_bytes=max_bytes, baseline=baseline)
     manifest = build_manifest(entries, skipped, max_bytes)

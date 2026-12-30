@@ -1,0 +1,246 @@
+{
+  "baseline_ref": "b827dec925cc23a922a25af88eb24608c01a4a82",
+  "baseline_tool_sha256": "112ec257b6da6587a2222e9c96462a18ad62c9c5b2d74e7e27b5039a62362ef0",
+  "controls": [
+    {
+      "bytes": 37,
+      "case": "tar_default",
+      "files": 2,
+      "manifest_sha256": "b0fd9891762efe3d8bbdd534572b310a6bb48b42100236fdcce1acdc614c79ed",
+      "roundtrip": true,
+      "source_unchanged": true,
+      "unpacked_files": 2
+    },
+    {
+      "bytes": 37,
+      "case": "gz_default",
+      "files": 2,
+      "manifest_sha256": "b0fd9891762efe3d8bbdd534572b310a6bb48b42100236fdcce1acdc614c79ed",
+      "roundtrip": true,
+      "source_unchanged": true,
+      "unpacked_files": 2
+    },
+    {
+      "bytes": 37,
+      "case": "tar_custom",
+      "files": 2,
+      "manifest_sha256": "b0fd9891762efe3d8bbdd534572b310a6bb48b42100236fdcce1acdc614c79ed",
+      "roundtrip": true,
+      "source_unchanged": true,
+      "unpacked_files": 2
+    },
+    {
+      "bytes": 37,
+      "case": "gz_custom",
+      "files": 2,
+      "manifest_sha256": "b0fd9891762efe3d8bbdd534572b310a6bb48b42100236fdcce1acdc614c79ed",
+      "roundtrip": true,
+      "source_unchanged": true,
+      "unpacked_files": 2
+    },
+    {
+      "bytes": 37,
+      "case": "tar_nested",
+      "files": 2,
+      "manifest_sha256": "b0fd9891762efe3d8bbdd534572b310a6bb48b42100236fdcce1acdc614c79ed",
+      "roundtrip": true,
+      "source_unchanged": true,
+      "unpacked_files": 2
+    },
+    {
+      "bytes": 37,
+      "case": "gz_nested_custom",
+      "files": 2,
+      "manifest_sha256": "b0fd9891762efe3d8bbdd534572b310a6bb48b42100236fdcce1acdc614c79ed",
+      "roundtrip": true,
+      "source_unchanged": true,
+      "unpacked_files": 2
+    }
+  ],
+  "dangerous": {
+    "baseline": [
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": true,
+        "case": "archive_inside",
+        "error_type": null,
+        "source_changed": true,
+        "source_file_count_after": 4,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": true,
+        "case": "manifest_inside",
+        "error_type": null,
+        "source_changed": true,
+        "source_file_count_after": 3,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": true,
+        "case": "archive_equals_source",
+        "error_type": null,
+        "source_changed": true,
+        "source_file_count_after": 3,
+        "source_file_count_before": 2,
+        "source_overwritten": true
+      },
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": true,
+        "case": "manifest_equals_source",
+        "error_type": null,
+        "source_changed": true,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": true
+      },
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": true,
+        "case": "archive_symlink_parent",
+        "error_type": null,
+        "source_changed": true,
+        "source_file_count_after": 4,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": true,
+        "case": "manifest_symlink_parent",
+        "error_type": null,
+        "source_changed": true,
+        "source_file_count_after": 3,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": true,
+        "archive_exists": true,
+        "archive_valid": false,
+        "case": "output_alias_collision",
+        "error_type": null,
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      }
+    ],
+    "fixed": [
+      {
+        "accepted": false,
+        "archive_exists": false,
+        "archive_valid": false,
+        "case": "archive_inside",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": false,
+        "archive_exists": false,
+        "archive_valid": false,
+        "case": "manifest_inside",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": false,
+        "archive_exists": true,
+        "archive_valid": false,
+        "case": "archive_equals_source",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": false,
+        "archive_exists": false,
+        "archive_valid": false,
+        "case": "manifest_equals_source",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": false,
+        "archive_exists": false,
+        "archive_valid": false,
+        "case": "archive_symlink_parent",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": false,
+        "archive_exists": false,
+        "archive_valid": false,
+        "case": "manifest_symlink_parent",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      },
+      {
+        "accepted": false,
+        "archive_exists": false,
+        "archive_valid": false,
+        "case": "output_alias_collision",
+        "error_type": "OutputPathError",
+        "source_changed": false,
+        "source_file_count_after": 2,
+        "source_file_count_before": 2,
+        "source_overwritten": false
+      }
+    ]
+  },
+  "schema": 1,
+  "summary": {
+    "baseline": {
+      "accepted": 7,
+      "count": 7,
+      "output_path_errors": 0,
+      "rejected": 0,
+      "source_changed": 6,
+      "source_overwritten": 2
+    },
+    "controls": {
+      "count": 6,
+      "roundtrip": 6,
+      "source_unchanged": 6
+    },
+    "fixed": {
+      "accepted": 0,
+      "count": 7,
+      "output_path_errors": 7,
+      "rejected": 7,
+      "source_changed": 0,
+      "source_overwritten": 0
+    }
+  },
+  "tool": "tools/theme-siteadapt-1229-1538-54_artifact_pack.py",
+  "tool_sha256": "a9dfee904486e17b7af256b5efb707284f350f3053a7b50a6b9e87200148a70a"
+}
