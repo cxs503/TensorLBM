@@ -1,0 +1,84 @@
+{
+  "schema": "suboff-accuracy/x262/verification/v1",
+  "created_at": "2026-12-30T21:40:25.498289+00:00",
+  "commit": "ce61e4ced3420cba7e2317007f3e5ab5daaf8c4a",
+  "status": "implementation-complete-pending-independent-verification",
+  "commands": [
+    {
+      "name": "focused_pytest",
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x262_test_x255_residual_audit.py",
+      "exit_code": 0,
+      "summary": "45 passed, 1 warning in 1.87s",
+      "output_lines": 10
+    },
+    {
+      "name": "combined_pytest",
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x262_test_x255_residual_audit.py tools/suboff_accuracy/x255_test_archive_stationarity_review.py tools/suboff_accuracy/x124_test_archive_stationarity_extension.py tools/suboff_accuracy/x59_test_stationarity_gate.py",
+      "exit_code": 0,
+      "summary": "203 passed, 1 warning in 4.38s",
+      "output_lines": 12
+    },
+    {
+      "name": "one_click_check",
+      "command": "python3 tools/suboff_accuracy/x262_x255_residual_audit.py --check",
+      "exit_code": 0,
+      "summary": "CHECK OK: X255 false_accepts=8/11; X255 crashes=3/11; X262 rejections=11/11; controls=8/8",
+      "output_lines": 1
+    },
+    {
+      "name": "x255_regression_check",
+      "command": "python3 tools/suboff_accuracy/x255_archive_stationarity_review.py --check",
+      "exit_code": 0,
+      "summary": "CHECK OK: 0/4 stationary; 22/22 mutations rejected; 4/4 controls accepted",
+      "output_lines": 1
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x262_x255_residual_audit.py tools/suboff_accuracy/x262_test_x255_residual_audit.py",
+      "exit_code": 0,
+      "summary": "",
+      "output_lines": 0
+    }
+  ],
+  "tests": {
+    "focused_passed": 45,
+    "combined_passed": 203,
+    "failed": 0,
+    "skipped": 0
+  },
+  "key_numbers": {
+    "n_mutations": 11,
+    "x255_false_accepts": 8,
+    "x255_crashes": 3,
+    "x255_correct_rejections": 0,
+    "x262_rejections": 11,
+    "x262_crashes": 0,
+    "n_legal_controls": 8,
+    "x262_legal_accepts": 8,
+    "x255_legal_accepts": 8
+  },
+  "target": {
+    "path": "tools/suboff_accuracy/x255_archive_stationarity_review.py",
+    "sha256": "f6b8609001e2eef7dffa33b4f838988490e616ac28104dff4ecc8c3440d44914"
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x262_x255_residual_audit.py": [],
+    "tools/suboff_accuracy/x262_test_x255_residual_audit.py": [],
+    "docs/suboff_accuracy/X262_prereg.json": [],
+    "docs/suboff_accuracy/X262_x255_residual_audit.json": [],
+    "docs/suboff_accuracy/X262_x255_residual_audit.md": []
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "limitations": [
+    "Static evidence-contract audit only; no solver step or physical C_T computation.",
+    "The canonical X255 review still binds source hashes; this audit probes loader semantics before that binding.",
+    "Structural stationarity and engineering acceptance are not re-evaluated.",
+    "Independent different-model review remains not run.",
+    "No engineering-acceptance claim is made."
+  ]
+}

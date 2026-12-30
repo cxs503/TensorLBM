@@ -1,0 +1,352 @@
+{
+  "schema": "suboff-accuracy/x262/x255-residual-audit/v1",
+  "target": {
+    "path": "tools/suboff_accuracy/x255_archive_stationarity_review.py",
+    "sha256": "f6b8609001e2eef7dffa33b4f838988490e616ac28104dff4ecc8c3440d44914"
+  },
+  "prereg": {
+    "kind": "audit",
+    "mutations": [
+      "duplicate_meta_run_id",
+      "duplicate_history_step",
+      "duplicate_history_ct_cv",
+      "duplicate_config_lattice_speed",
+      "total_steps_alias_conflict",
+      "nonfinite_extra_meta_nan",
+      "nonfinite_extra_config_inf",
+      "symlink_source",
+      "summary_extra_int_key",
+      "summary_extra_tuple_key",
+      "summary_extra_none_key"
+    ],
+    "controls": [
+      "archive_canonical",
+      "archive_json_roundtrip",
+      "archive_reordered_keys",
+      "archive_benign_extra_meta",
+      "bundle_canonical",
+      "bundle_reversed",
+      "bundle_json_roundtrip",
+      "bundle_reordered_keys"
+    ],
+    "predicted": {
+      "x255_false_accepts": 8,
+      "x255_crashes": 3,
+      "x262_rejections": 11,
+      "x262_crashes": 0,
+      "x262_legal_accepts": 8
+    }
+  },
+  "mutations": [
+    {
+      "case": "duplicate_meta_run_id",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "duplicate JSON key: run_id"
+      }
+    },
+    {
+      "case": "duplicate_history_step",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "duplicate JSON key: step"
+      }
+    },
+    {
+      "case": "duplicate_history_ct_cv",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "duplicate JSON key: ct_cv"
+      }
+    },
+    {
+      "case": "duplicate_config_lattice_speed",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "duplicate JSON key: lattice_speed"
+      }
+    },
+    {
+      "case": "total_steps_alias_conflict",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "conflicting total_steps/steps aliases"
+      }
+    },
+    {
+      "case": "nonfinite_extra_meta_nan",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "non-finite JSON constant: NaN"
+      }
+    },
+    {
+      "case": "nonfinite_extra_config_inf",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "non-finite JSON constant: Infinity"
+      }
+    },
+    {
+      "case": "symlink_source",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": "ValueError",
+        "error": "archive source must be a regular non-symlink file"
+      }
+    },
+    {
+      "case": "summary_extra_int_key",
+      "x255": {
+        "accepted": false,
+        "crashed": true,
+        "error_type": "TypeError",
+        "error": "'<' not supported between instances of 'int' and 'str'"
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": null,
+        "error": "summary keys must be strings"
+      }
+    },
+    {
+      "case": "summary_extra_tuple_key",
+      "x255": {
+        "accepted": false,
+        "crashed": true,
+        "error_type": "TypeError",
+        "error": "'<' not supported between instances of 'tuple' and 'str'"
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": null,
+        "error": "summary keys must be strings"
+      }
+    },
+    {
+      "case": "summary_extra_none_key",
+      "x255": {
+        "accepted": false,
+        "crashed": true,
+        "error_type": "TypeError",
+        "error": "'<' not supported between instances of 'NoneType' and 'str'"
+      },
+      "x262": {
+        "accepted": false,
+        "crashed": false,
+        "error_type": null,
+        "error": "summary keys must be strings"
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "case": "archive_canonical",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "archive_json_roundtrip",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "archive_reordered_keys",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "archive_benign_extra_meta",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "bundle_canonical",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "bundle_reversed",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "bundle_json_roundtrip",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    },
+    {
+      "case": "bundle_reordered_keys",
+      "x255": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      },
+      "x262": {
+        "accepted": true,
+        "crashed": false,
+        "error_type": null,
+        "error": null
+      }
+    }
+  ],
+  "summary": {
+    "n_mutations": 11,
+    "x255_false_accepts": 8,
+    "x255_crashes": 3,
+    "x255_correct_rejections": 0,
+    "x262_rejections": 11,
+    "x262_crashes": 0,
+    "n_legal_controls": 8,
+    "x262_legal_accepts": 8,
+    "x255_legal_accepts": 8
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "limitations": [
+    "Static evidence-contract audit only; no solver step or physical C_T computation.",
+    "The canonical X255 review still binds source hashes; this audit probes loader semantics before that binding.",
+    "Structural stationarity and engineering acceptance are not re-evaluated.",
+    "Independent different-model review remains not run."
+  ]
+}

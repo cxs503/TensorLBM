@@ -1,0 +1,57 @@
+{
+  "hypothesis": "X255 的 load_archive 未拒绝 JSON 重复键、非有限常量、total_steps/steps 冲突别名与符号链接来源，validate_bundle 未约束 summary 键类型；预声明 11 类变异中 X255 将假接受 8 类并崩溃 3 类，严格门可全部拒绝且保持合法控件。",
+  "predicted_sign": "X255 false_accept/crash; X262 reject",
+  "predicted_magnitude": {
+    "mutations_total": 11,
+    "x255_false_accepts": 8,
+    "x255_crashes": 3,
+    "x262_rejections": 11,
+    "x262_crashes": 0,
+    "legal_controls_total": 8,
+    "x262_legal_accepts": 8
+  },
+  "distinguishing_experiment": "对同一四个归档之一生成预声明 11 类单概念变异，分别调用 X255 与 X262；合法控件覆盖 canonical、JSON roundtrip、键重排、良性额外元数据与 bundle 顺序/序列化变化。",
+  "falsification_condition": "任一预声明变异被 X255 正确拒绝而非预测的假接受/崩溃，或 X262 拒绝任一合法控件、崩溃或漏拒任一变异，则相应预测证伪；不得修改预声明集合。",
+  "planned_runs": [
+    {
+      "run_id": "x262_static_json_contract_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "container-only mutation audit of X255 evidence contract"
+    }
+  ],
+  "mutations": [
+    "duplicate_meta_run_id",
+    "duplicate_history_step",
+    "duplicate_history_ct_cv",
+    "duplicate_config_lattice_speed",
+    "total_steps_alias_conflict",
+    "nonfinite_extra_meta_nan",
+    "nonfinite_extra_config_inf",
+    "symlink_source",
+    "summary_extra_int_key",
+    "summary_extra_tuple_key",
+    "summary_extra_none_key"
+  ],
+  "controls": [
+    "archive_canonical",
+    "archive_json_roundtrip",
+    "archive_reordered_keys",
+    "archive_benign_extra_meta",
+    "bundle_canonical",
+    "bundle_reversed",
+    "bundle_json_roundtrip",
+    "bundle_reordered_keys"
+  ],
+  "resource_limits": {
+    "container_only": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "created_at": "2026-12-30T21:37:49.154384+00:00",
+  "kind": "audit",
+  "target": "X255 load_archive / validate_bundle residual JSON evidence contract"
+}
