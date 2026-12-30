@@ -1,0 +1,185 @@
+{
+  "canonical": {
+    "current_tree_source_drift": [
+      {
+        "actual_sha256": "37e05c6f50a4a3f81b995ab23da17fae174d1879e624d6cc0ef3c258128c7463",
+        "expected_sha256": "0d5c562a204c177f09b56ddae8254f0981740c8f02be1778ae8c12464a697e33",
+        "path": "src/tensorlbm/suboff_ad.py"
+      },
+      {
+        "actual_sha256": "c300542b578285c51691e2773e7185994c8d332f03222b112d841a37e72b14a4",
+        "expected_sha256": "84eef93a79191ba08e826ef917f256844a6631581a5dfa3d90d1ec43bcd08895",
+        "path": "src/tensorlbm/gemm_step.py"
+      },
+      {
+        "actual_sha256": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
+        "expected_sha256": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc",
+        "path": "src/tensorlbm/suboff_fast_cpu.py"
+      }
+    ],
+    "current_tree_source_drift_count": 3,
+    "current_tree_source_matches": 14,
+    "current_tree_source_total": 17,
+    "eligibility_reasons": [
+      "FD raw perturbed losses are not archived",
+      "no independent-model engineering verification is recorded"
+    ],
+    "engineering_eligible": false,
+    "historical_source_file_count": 17,
+    "historical_source_matches": 17,
+    "independent_recompute_comparisons": 6,
+    "independent_recompute_max_abs_diff": 1.3234889800848443e-23,
+    "integrity_pass": true,
+    "recomputed_gates": {
+      "bf16_20": true,
+      "bf16_40": true,
+      "fd_20": true,
+      "fd_40": true,
+      "fp32_20": true,
+      "fp32_40": true,
+      "stability_bf16": true,
+      "stability_fp32": true
+    },
+    "recomputed_rows": [
+      {
+        "rel_bf16": 0.002153089835309368,
+        "rel_fd": 4.815555699439622e-07,
+        "rel_fp32": 5.2603671129847395e-08,
+        "steps": 20
+      },
+      {
+        "rel_bf16": 0.004237442974362262,
+        "rel_fd": 6.685403543869132e-07,
+        "rel_fp32": 1.1661905812483783e-07,
+        "steps": 40
+      }
+    ],
+    "review_status": "pending_independent_review",
+    "source_commit": "4a9a2ef3d01c84afcc87972508a74fc4fa58a4b7"
+  },
+  "checks_not_run": [
+    "new solver rollout",
+    "FD raw perturbed-loss reproduction",
+    "experimental SUBOFF C_T comparison",
+    "mesh-convergence or turbulence-model sensitivity",
+    "independent-model engineering verification"
+  ],
+  "controls": [
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "canonical"
+    },
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "compact"
+    },
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "sorted_keys"
+    },
+    {
+      "accepted": true,
+      "detail": "accepted",
+      "name": "reordered_maps"
+    }
+  ],
+  "criteria": {
+    "all_historical_source_hashes_match": true,
+    "all_legal_controls_are_accepted": true,
+    "all_predeclared_mutations_are_rejected": true,
+    "current_tree_drift_is_exactly_three_files": true,
+    "engineering_eligibility_remains_closed": true,
+    "independent_metrics_within_tolerance": true,
+    "old_gate_rejects_canonical_due_to_current_tree_drift": true
+  },
+  "disposition": "request_changes_for_current_tree_binding; historical_gate_accepts_the_pinned_arithmetic_bundle_but_keeps_engineering_eligibility_closed",
+  "independence_limitation": "This audit was executed by the same executor and is not independent-model engineering verification. Historical source hashes bind code identity, not the original unrecorded software environment.",
+  "mutations": [
+    {
+      "accepted": false,
+      "detail": "EvidenceError: source provenance map mismatch",
+      "name": "source_map_hash_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: source provenance map mismatch",
+      "name": "source_map_missing_file"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: source provenance map mismatch",
+      "name": "source_map_extra_file"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: payload object hash is not pinned",
+      "name": "payload_object_hash_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: payload file hash is not pinned",
+      "name": "payload_file_hash_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: payload object hash mismatch",
+      "name": "payload_gradient_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: payload object hash mismatch",
+      "name": "loss_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: FD raw-loss completeness declaration mismatch",
+      "name": "fd_raw_loss_overclaim"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: engineering acceptance must remain false",
+      "name": "engineering_acceptance_overclaim"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: audit environment hash is not pinned",
+      "name": "environment_hash_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: historical source hash mismatch: tools/theme-adapp-1230-0019-40_bf16_bound.py",
+      "name": "historical_blob_drift"
+    },
+    {
+      "accepted": false,
+      "detail": "EvidenceError: source commit is not pinned",
+      "name": "source_commit_substitution"
+    }
+  ],
+  "old_gate": {
+    "accepted": false,
+    "detail": "EvidenceError: source hash mismatch: src/tensorlbm/suboff_ad.py"
+  },
+  "pass": true,
+  "schema": "theme-adapp-1230-2048-58/historical-source-audit/v1",
+  "summary": {
+    "current_tree_source_drift_count": 3,
+    "current_tree_source_matches": 14,
+    "current_tree_source_total": 17,
+    "engineering_eligible": false,
+    "historical_source_matches": 17,
+    "historical_source_total": 17,
+    "independent_recompute_comparisons": 6,
+    "independent_recompute_max_abs_diff": 1.3234889800848443e-23,
+    "legal_control_acceptances": 4,
+    "legal_control_total": 4,
+    "mutation_false_accepts": 0,
+    "mutation_rejections": 12,
+    "mutation_total": 12,
+    "remote_jobs": 0
+  },
+  "task_key": "theme-adapp-1230-2048-58"
+}
