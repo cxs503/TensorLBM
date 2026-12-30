@@ -1,0 +1,130 @@
+{
+  "calls": [
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q19",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "inlet_velocity",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q19",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "inlet_pressure",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q19",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "outlet_pressure",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q19",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "outlet_velocity",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q27",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "inlet_velocity",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q27",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "inlet_pressure",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q27",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "outlet_pressure",
+      "output_max_abs": null
+    },
+    {
+      "exception": "RuntimeError",
+      "finite": false,
+      "lattice": "d3q27",
+      "message": "numpy_det unavailable",
+      "moment_max_abs": null,
+      "name": "outlet_velocity",
+      "output_max_abs": null
+    }
+  ],
+  "phase": "before",
+  "schema": "theme-siteadapt-zou-he-no-lapack/1",
+  "source_sha256": "ae7694dcb1f083002d4865f7229b29765d04ef7d1613858a8b43c38cb5344c8f",
+  "specs": [
+    {
+      "exception": "RuntimeError",
+      "face": "west",
+      "finite": false,
+      "lattice": "d3q19",
+      "message": "numpy_det unavailable",
+      "projector_max_abs": null,
+      "reference_finite": true
+    },
+    {
+      "exception": "RuntimeError",
+      "face": "east",
+      "finite": false,
+      "lattice": "d3q19",
+      "message": "numpy_det unavailable",
+      "projector_max_abs": null,
+      "reference_finite": true
+    },
+    {
+      "exception": "RuntimeError",
+      "face": "west",
+      "finite": false,
+      "lattice": "d3q27",
+      "message": "numpy_det unavailable",
+      "projector_max_abs": null,
+      "reference_finite": true
+    },
+    {
+      "exception": "RuntimeError",
+      "face": "east",
+      "finite": false,
+      "lattice": "d3q27",
+      "message": "numpy_det unavailable",
+      "projector_max_abs": null,
+      "reference_finite": true
+    }
+  ],
+  "summary": {
+    "call_count": 8,
+    "call_runtime_failures": 8,
+    "passed": true,
+    "spec_count": 4,
+    "spec_runtime_failures": 4
+  },
+  "task_key": "theme-siteadapt-1230-1126-41",
+  "thresholds": {
+    "moment_max_abs": 1e-12,
+    "output_max_abs": 1e-15,
+    "projector_max_abs": 1e-15
+  }
+}

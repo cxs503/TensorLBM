@@ -83,6 +83,7 @@ import numpy as np
 import torch
 
 from ..input_contract import check_positive_scalar
+from ..linalg_safe import inverse_f64
 
 _SPECS: dict[tuple[str, int], "FaceSpec"] = {}
 
@@ -143,9 +144,14 @@ def _build_spec(name: str, column: int, s: int, lattice_c: torch.Tensor) -> Face
         ]
     )  # (3, n_free)
     AAT = A @ A.T
-    if abs(np.linalg.det(AAT)) < 1e-12:  # pragma: no cover - lattice invariant
-        raise RuntimeError(f"degenerate face closure for {name}")
-    projector = torch.tensor(A.T @ np.linalg.inv(AAT), dtype=torch.float64)
+    # Face specs are built lazily at runtime.  Use the verified inverse helper
+    # so wheels without LAPACK can execute the boundary path as well as import
+    # the package; a singular closure still fails closed.
+    try:
+        projector_data = A.T @ inverse_f64(AAT)
+    except RuntimeError as exc:
+        raise RuntimeError(f"degenerate face closure for {name}") from exc
+    projector = torch.tensor(projector_data, dtype=torch.float64)
     spec = FaceSpec(
         name=name,
         Q=Q,

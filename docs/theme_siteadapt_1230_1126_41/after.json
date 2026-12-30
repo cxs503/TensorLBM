@@ -1,0 +1,138 @@
+{
+  "calls": [
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q19",
+      "moment_max_abs": 0.0,
+      "name": "inlet_velocity",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q19",
+      "moment_max_abs": 0.0,
+      "name": "inlet_pressure",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q19",
+      "moment_max_abs": 0.0,
+      "name": "outlet_pressure",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q19",
+      "moment_max_abs": 0.0,
+      "name": "outlet_velocity",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q27",
+      "moment_max_abs": 0.0,
+      "name": "inlet_velocity",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q27",
+      "moment_max_abs": 0.0,
+      "name": "inlet_pressure",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q27",
+      "moment_max_abs": 0.0,
+      "name": "outlet_pressure",
+      "output_max_abs": 0.0
+    },
+    {
+      "exception": null,
+      "finite": true,
+      "lattice": "d3q27",
+      "moment_max_abs": 0.0,
+      "name": "outlet_velocity",
+      "output_max_abs": 0.0
+    }
+  ],
+  "phase": "after",
+  "schema": "theme-siteadapt-zou-he-no-lapack/1",
+  "source_sha256": "313395b3634c9f40f5e74bcbdeffe4dcbaca8a1ae50ff3dff0f70911acc86d38",
+  "specs": [
+    {
+      "exception": null,
+      "face": "west",
+      "finite": true,
+      "lapack_calls": {
+        "numpy_det": 0,
+        "numpy_inv": 1,
+        "torch_inv": 1
+      },
+      "lattice": "d3q19",
+      "projector_max_abs": 0.0,
+      "reference_finite": true
+    },
+    {
+      "exception": null,
+      "face": "east",
+      "finite": true,
+      "lapack_calls": {
+        "numpy_det": 0,
+        "numpy_inv": 1,
+        "torch_inv": 1
+      },
+      "lattice": "d3q19",
+      "projector_max_abs": 0.0,
+      "reference_finite": true
+    },
+    {
+      "exception": null,
+      "face": "west",
+      "finite": true,
+      "lapack_calls": {
+        "numpy_det": 0,
+        "numpy_inv": 1,
+        "torch_inv": 1
+      },
+      "lattice": "d3q27",
+      "projector_max_abs": 0.0,
+      "reference_finite": true
+    },
+    {
+      "exception": null,
+      "face": "east",
+      "finite": true,
+      "lapack_calls": {
+        "numpy_det": 0,
+        "numpy_inv": 1,
+        "torch_inv": 1
+      },
+      "lattice": "d3q27",
+      "projector_max_abs": 0.0,
+      "reference_finite": true
+    }
+  ],
+  "summary": {
+    "call_count": 8,
+    "call_runtime_failures": 0,
+    "passed": true,
+    "spec_count": 4,
+    "spec_runtime_failures": 0
+  },
+  "task_key": "theme-siteadapt-1230-1126-41",
+  "thresholds": {
+    "moment_max_abs": 1e-12,
+    "output_max_abs": 1e-15,
+    "projector_max_abs": 1e-15
+  }
+}
