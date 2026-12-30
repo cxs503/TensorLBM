@@ -1,0 +1,108 @@
+{
+  "lane": "X214",
+  "kind": "audit",
+  "target": "X207 validate_audit payload gate (tools/suboff_accuracy/x207_audit_x200.py)",
+  "hypothesis": "X207 strict_validate_evidence 已绑定 X200 原始证据，但 X207.validate_audit 对审计工件本身只检查部分汇总；预声明 16 类未绑定单概念变异中至少 14 类会被接受。累积严格门可在拒绝全部 16 类变异的同时保留 canonical 与 6/6 合法控件。",
+  "predicted_sign": "旧门对多数未绑定字段返回空错误；严格门对全部变异返回非空错误。",
+  "predicted_magnitude": "old_false_accepts >=14/16；strict_rejections=16/16；strict_legal_accepts=6/6。",
+  "distinguishing_experiment": "冻结 X207 canonical 审计工件，逐项施加 16 个预声明单概念变异，仅比较 X207.validate_audit 与 X214 严格门；合法控件只改变时间戳、正的测时值或字典/空白顺序。",
+  "falsification_condition": "若 old_false_accepts <14/16，则旧门 fail-open 子假设证伪；若严格门未拒绝 16/16 或未接受 6/6 合法控件，则严格门子假设证伪。",
+  "planned_runs": [
+    {
+      "run_id": "x214_static_mutation_replay",
+      "mutations": 16,
+      "legal_controls": 6,
+      "remote": false,
+      "solver_steps": 0
+    }
+  ],
+  "mutations": [
+    {
+      "id": "parity_source_commit",
+      "description": "change L20 recorded source commit"
+    },
+    {
+      "id": "parity_Re",
+      "description": "change L20 physical Reynolds number"
+    },
+    {
+      "id": "parity_steps",
+      "description": "change L20 physical step count"
+    },
+    {
+      "id": "parity_analytic_cb",
+      "description": "change L20 analytic prismatic coefficient"
+    },
+    {
+      "id": "parity_force_delta",
+      "description": "forge L20 maximum force difference"
+    },
+    {
+      "id": "parity_ct_delta",
+      "description": "forge L20 maximum C_T difference"
+    },
+    {
+      "id": "parity_momentum_delta",
+      "description": "forge L20 maximum momentum-delta difference"
+    },
+    {
+      "id": "parity_compared_entries",
+      "description": "forge L20 compared population count"
+    },
+    {
+      "id": "parity_stationarity_label",
+      "description": "change L20 label to stationary while flag remains false"
+    },
+    {
+      "id": "mutation_row_result",
+      "description": "flip one mutation row strict result without changing summary"
+    },
+    {
+      "id": "legal_control_row_result",
+      "description": "flip one legal-control row strict result without changing summary"
+    },
+    {
+      "id": "parity_wall_negative",
+      "description": "set aggregate parity wall time negative"
+    },
+    {
+      "id": "independence_empty",
+      "description": "remove independence limitations"
+    },
+    {
+      "id": "checks_not_run_empty",
+      "description": "remove checks-not-run disclosures"
+    },
+    {
+      "id": "parity_summary_force",
+      "description": "forge parity-summary maximum force difference"
+    },
+    {
+      "id": "canonical_source_commit",
+      "description": "change canonical evidence recorded source commit"
+    }
+  ],
+  "legal_controls": [
+    "top_level_created_utc",
+    "parity_L20_wall_s",
+    "parity_L30_wall_s",
+    "resources_parity_wall_s",
+    "reverse_dict_order",
+    "json_whitespace_roundtrip"
+  ],
+  "created_at": "2026-12-30T17:00:52.921055+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T17:07:00.809638+00:00",
+      "update": "Observed X207.validate_audit false accepts 16/16; X214 strict rejections 16/16; legal controls 6/6; canonical accepted by both; pytest 53 passed.",
+      "observed": {
+        "old_false_accepts": 16,
+        "strict_rejections": 16,
+        "strict_legal_accepts": 6,
+        "pytest_passed": 53,
+        "remote_jobs": 0,
+        "solver_steps": 0
+      }
+    }
+  ]
+}
