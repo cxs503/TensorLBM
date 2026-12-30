@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "ad": 0.23772165564707054,
+      "fd_central": 0.23772162016655327,
+      "fd_step": 1e-09,
+      "finite": true,
+      "loss": 0.15808601732572,
+      "nonzero_reference": true,
+      "parameter": "nu",
+      "path": "direct",
+      "q_count": 19,
+      "relative_error": 1.4925237868285444e-07,
+      "within_rtol": true
+    },
+    {
+      "ad": -0.014444544030615866,
+      "fd_central": -0.014444544027547577,
+      "fd_step": 5e-06,
+      "finite": true,
+      "loss": 0.15808601732572,
+      "nonzero_reference": true,
+      "parameter": "nonequilibrium_scale",
+      "path": "direct",
+      "q_count": 19,
+      "relative_error": 2.1241852098864526e-10,
+      "within_rtol": true
+    },
+    {
+      "ad": 1.0639653216165652,
+      "fd_central": 1.0639645137144882,
+      "fd_step": 1e-09,
+      "finite": true,
+      "loss": 0.15851154128514794,
+      "nonzero_reference": true,
+      "parameter": "nu",
+      "path": "direct",
+      "q_count": 27,
+      "relative_error": 7.59331788421425e-07,
+      "within_rtol": true
+    },
+    {
+      "ad": -0.02882822859445991,
+      "fd_central": -0.028828228595956237,
+      "fd_step": 5e-06,
+      "finite": true,
+      "loss": 0.15851154128514794,
+      "nonzero_reference": true,
+      "parameter": "nonequilibrium_scale",
+      "path": "direct",
+      "q_count": 27,
+      "relative_error": 5.1904936253249696e-11,
+      "within_rtol": true
+    },
+    {
+      "ad": 0.2735257011772566,
+      "fd_central": 0.273525632699112,
+      "fd_step": 1e-09,
+      "finite": true,
+      "loss": 0.1565127151714146,
+      "nonzero_reference": true,
+      "parameter": "nu",
+      "path": "bfl_wrapper",
+      "q_count": 19,
+      "relative_error": 2.503536649325032e-07,
+      "within_rtol": true
+    },
+    {
+      "ad": -0.005078235095098901,
+      "fd_central": -0.005078235093547434,
+      "fd_step": 5e-06,
+      "finite": true,
+      "loss": 0.1565127151714146,
+      "nonzero_reference": true,
+      "parameter": "nonequilibrium_scale",
+      "path": "bfl_wrapper",
+      "q_count": 19,
+      "relative_error": 3.055130885818895e-10,
+      "within_rtol": true
+    }
+  ],
+  "forward": {
+    "inverse_bitwise_equal": true,
+    "inverse_max_abs_diff": 0.0,
+    "root_bitwise_equal": true,
+    "root_max_abs_diff": 0.0
+  },
+  "legacy_negative_control": {
+    "nu_ad": 0.0,
+    "nu_fd_central": 7.979648266806526
+  },
+  "schema": "spalding-implicit-ad-probe-v1",
+  "source_sha256": "8aecef5c3e2ad8cc4ecb8fe69dc161a112f0cc82f607ac60ddb76b227f45995b",
+  "summary": {
+    "all_acceptance_checks": true,
+    "all_finite": true,
+    "all_nonzero_reference": true,
+    "case_count": 6,
+    "forward_within_atol": true,
+    "legacy_defect_reproduced": true,
+    "within_rtol_count": 6,
+    "zero_flow_gradient_is_zero": true
+  },
+  "thresholds": {
+    "ad_fd_rtol": 1e-05,
+    "forward_atol": 1e-14
+  },
+  "torch_version": "2.7.1",
+  "zero_flow": {
+    "nu_gradient": 0.0,
+    "root": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

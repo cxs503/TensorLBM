@@ -1,0 +1,15 @@
+{
+  "files": {
+    "docs/theme-siteadapt-1230-1034-14/README.md": [],
+    "docs/theme-siteadapt-1230-1034-14/candidate_guard.patch.txt": [],
+    "docs/theme-siteadapt-1230-1034-14/case.json": [],
+    "docs/theme-siteadapt-1230-1034-14/commands.txt": [],
+    "docs/theme-siteadapt-1230-1034-14/pytest.txt": [],
+    "docs/theme-siteadapt-1230-1034-14/site_gate.json": [],
+    "docs/theme-siteadapt-1230-1034-14/theme-siteadapt-1230-1034-14-results.json": [],
+    "docs/theme-siteadapt-1230-1034-14/verdict.json": [],
+    "tests/test_theme_siteadapt_1230_1034_14_inverse_scale_audit.py": [],
+    "tools/theme_siteadapt_1230_1034_14_inverse_scale_audit.py": []
+  },
+  "schema": "site-gate-v1"
+}

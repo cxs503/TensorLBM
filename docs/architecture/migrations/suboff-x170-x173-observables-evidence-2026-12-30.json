@@ -150,6 +150,132 @@
       "git_mode": "100644",
       "size_bytes": 39016,
       "sha256": "137b139e93d4b6af4266747de6ae668590f29721eab53ac4719329d57d9959df"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X174_prereg.json",
+      "new_path": "docs/suboff_accuracy/X174_prereg.json",
+      "role": "config",
+      "git_blob": "168d976e78cd156aaee4186d25d3d3fb20cf6e04",
+      "git_mode": "100644",
+      "size_bytes": 2557,
+      "sha256": "6aaa8b3cffbb370f5cb88f13df633c402989ee88998ae88dd37f2f14deb3f35d"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X174_report_receipt.json",
+      "new_path": "docs/suboff_accuracy/X174_report_receipt.json",
+      "role": "evidence",
+      "git_blob": "5f64ed1e8a5bae93353f93d743060cd0a7469403",
+      "git_mode": "100644",
+      "size_bytes": 455,
+      "sha256": "0eb5766e3c5865405a41ddfe3de7eba2abbba6df075370a76851a19dee992574"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X174_verification.json",
+      "new_path": "docs/suboff_accuracy/X174_verification.json",
+      "role": "evidence",
+      "git_blob": "068f1b3aab6e530ab8c794925d97a8bf9369d83c",
+      "git_mode": "100644",
+      "size_bytes": 2778,
+      "sha256": "371ac466d451054b149b00d253adf3b46a5c5f9a842ada547a96b3c91f70ceca"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X174_x170_raw_result_audit.json",
+      "new_path": "docs/suboff_accuracy/X174_x170_raw_result_audit.json",
+      "role": "results",
+      "git_blob": "c3e91b0b2df9be243385917bd8086a4273603ccd",
+      "git_mode": "100644",
+      "size_bytes": 8392,
+      "sha256": "005c4c843211470e170e992ba2b8c936df3140f749cf764e6a5e9d6699c5b3a3"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X174_x170_raw_result_audit.md",
+      "new_path": "docs/suboff_accuracy/X174_x170_raw_result_audit.md",
+      "role": "documentation",
+      "git_blob": "4cf71a2beaa182b5ac7c32ce055812c11cdf490b",
+      "git_mode": "100644",
+      "size_bytes": 3932,
+      "sha256": "f646a471f12a4606201c5f64388d57e03b5af19d05c3ab6903c6be3bb3c2a7cc"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X178_prereg.json",
+      "new_path": "docs/suboff_accuracy/X178_prereg.json",
+      "role": "config",
+      "git_blob": "ca4e93d4535c729e3a39ee6f7a57bf5e0bd9ea49",
+      "git_mode": "100644",
+      "size_bytes": 3748,
+      "sha256": "f50372a44ef1fbaecda87457caa4922a5689eb0f4a77cab29eeba86f6efdc083"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X178_report_receipt.json",
+      "new_path": "docs/suboff_accuracy/X178_report_receipt.json",
+      "role": "evidence",
+      "git_blob": "087efe74a83ebd28421ad72b52415d8c52f74572",
+      "git_mode": "100644",
+      "size_bytes": 341,
+      "sha256": "3c393e67a493f4545e82e44cf85ed408ba50cc0969e6fee85f355338bc4a80a1"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X178_verification.json",
+      "new_path": "docs/suboff_accuracy/X178_verification.json",
+      "role": "evidence",
+      "git_blob": "aa72c7ae47f7c5026cc29069c0d752d20908311b",
+      "git_mode": "100644",
+      "size_bytes": 2658,
+      "sha256": "93dcf56d06edac7077d5b1f77abc386483aeede866b872fb952052b17678ec11"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X178_x173_evidence_gate_audit.json",
+      "new_path": "docs/suboff_accuracy/X178_x173_evidence_gate_audit.json",
+      "role": "results",
+      "git_blob": "2fe00d9dac93d22a3bcac826ccf9cf164d00660b",
+      "git_mode": "100644",
+      "size_bytes": 16746,
+      "sha256": "8530f7ec1b356f99ef8f86d60118f810a5cbf94fb2165b9a104b84708f842d9e"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X178_x173_evidence_gate_audit.md",
+      "new_path": "docs/suboff_accuracy/X178_x173_evidence_gate_audit.md",
+      "role": "documentation",
+      "git_blob": "46b37e61279e2a039ae12cd473b7be93e204be15",
+      "git_mode": "100644",
+      "size_bytes": 5084,
+      "sha256": "eb36c0638fcb34916e9f2e12075ee66ce8e0c4e3abe0fec610550d1401f53869"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x174_test_x170_raw_result_audit.py",
+      "new_path": "tools/suboff_accuracy/x174_test_x170_raw_result_audit.py",
+      "role": "source",
+      "git_blob": "e6542156f52e88783268ad6628085a80719cc874",
+      "git_mode": "100644",
+      "size_bytes": 8874,
+      "sha256": "4597e2285eded8800d32ecf823e0af4e97ae424ab1fbb3519ae1527aa4e9c25f"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x174_x170_raw_result_audit.py",
+      "new_path": "tools/suboff_accuracy/x174_x170_raw_result_audit.py",
+      "role": "source",
+      "git_blob": "2da7e0a79922661f30ffda794b26aa44b88fa445",
+      "git_mode": "100644",
+      "size_bytes": 34109,
+      "sha256": "c4b7c5f878f98d98cef6e0380bb58ad4f334f052edc6722af666d299fdb900b3"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py",
+      "new_path": "tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py",
+      "role": "source",
+      "git_blob": "48a2d1f284570dbf9c77dda526f45a7ff39a414b",
+      "git_mode": "100644",
+      "size_bytes": 10256,
+      "sha256": "6d38c95ca0316f5d5296a1bf3de6cc67678a74a0ffcaf580dd57c427d5c829fd"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x178_x173_evidence_gate_audit.py",
+      "new_path": "tools/suboff_accuracy/x178_x173_evidence_gate_audit.py",
+      "role": "source",
+      "git_blob": "8f47ce71be97e776b9e26f09105fa1925b655d3b",
+      "git_mode": "100644",
+      "size_bytes": 34891,
+      "sha256": "f65cd3e4b80ed08508de55cb34414b720fcf0ee457503f55c56a24d524113d9e"
     }
   ],
   "current_call_dependencies": [
@@ -173,6 +299,13 @@
       "git_mode": "100644",
       "size_bytes": 30922,
       "sha256": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+    },
+    {
+      "path": "src/tensorlbm/force_convergence.py",
+      "git_blob": "7ed25e1e0a3ac7d19d2ff2037ddcfe80ff843d55",
+      "git_mode": "100644",
+      "size_bytes": 9578,
+      "sha256": "2ede0658dc537062f484c408618028445b895b4226b6bd3e4a63b67449483ca1"
     }
   ],
   "verified_evidence_bindings": [
@@ -200,5 +333,69 @@
     "original_assets": "Git blob, mode, length and SHA-256 verified",
     "scientific_acceptance": "not_evaluated",
     "executable_checks": "pending"
+  },
+  "follow_up": {
+    "observed_main": "35bcd7f68096ceabb934f9002fd894e2f5c82e3b",
+    "observed_main_tree": "3b0ca6691204aedb8db0605cacc2b37371335240",
+    "source_prs": [
+      {
+        "pr": 4353,
+        "base": "main",
+        "merge_commit": "2441adbd8fa3a29be972bae23f661c965634a944"
+      },
+      {
+        "pr": 4360,
+        "base": "main",
+        "merge_commit": "f207a51810e864806aaba9778d1334393d751702"
+      }
+    ],
+    "verified_audit_bindings": [
+      {
+        "path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+        "sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76"
+      },
+      {
+        "path": "docs/suboff_accuracy/X174_prereg.json",
+        "sha256": "6aaa8b3cffbb370f5cb88f13df633c402989ee88998ae88dd37f2f14deb3f35d"
+      },
+      {
+        "path": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+        "sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+      },
+      {
+        "path": "docs/suboff_accuracy/X173_x170_observable_audit.json",
+        "sha256": "e7e53a6c5407ebd8a2b25bfddfe2226a72f429316148c666219eec89f8ded30e"
+      },
+      {
+        "path": "docs/suboff_accuracy/X173_x170_observable_audit.md",
+        "sha256": "8d4744f6752f8b80f96824dc58f9b5ce693531dc086823205a4439b30333017e"
+      },
+      {
+        "path": "docs/suboff_accuracy/X173_prereg.json",
+        "sha256": "2ae75c3fa3896256878607e257c68a8f2aadbb5d2f53f72f9fbf8446fec501a5"
+      },
+      {
+        "path": "tools/suboff_accuracy/x173_x170_observable_audit.py",
+        "sha256": "137b139e93d4b6af4266747de6ae668590f29721eab53ac4719329d57d9959df"
+      },
+      {
+        "path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+        "sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76"
+      },
+      {
+        "path": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+        "sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+      }
+    ],
+    "archived_audit": {
+      "X174": {
+        "x170_false_accepts": 12,
+        "strict_rejections": 12
+      },
+      "X178": {
+        "x173_false_accepts": 12,
+        "strict_rejections": 12
+      }
+    }
   }
 }

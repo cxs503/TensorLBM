@@ -34,6 +34,12 @@ def _validate_chunk(k_chunk: int) -> None:
         raise ValueError("k_chunk must be a positive integer")
 
 
+def _shares_storage(a: torch.Tensor, b: torch.Tensor) -> bool:
+    """Conservatively detect dtype views and shifted views of one storage."""
+
+    return a.untyped_storage().data_ptr() == b.untyped_storage().data_ptr()
+
+
 def _validate_pair(A: torch.Tensor, X: torch.Tensor, k_chunk: int) -> tuple[int, int, int]:
     _validate_bf16_matrix(A, "A")
     _validate_bf16_matrix(X, "X")
@@ -89,6 +95,8 @@ def bf16_mm_fp64_out(
         raise ValueError(f"out must be a strided matrix with shape {(M, N)}")
     if not out.is_contiguous():
         raise ValueError("out must be contiguous")
+    if _shares_storage(A, out) or _shares_storage(X, out):
+        raise ValueError("out must not share storage with A or X")
     out.zero_()
     for start in range(0, K, k_chunk):
         stop = min(start + k_chunk, K)

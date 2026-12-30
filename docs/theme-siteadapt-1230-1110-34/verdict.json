@@ -1,0 +1,23 @@
+{
+  "audit_tool_sha256": "c2c3184fb7585ca84aa361c07a546cef873e1d215c34a5230d0a822b97a15dd9",
+  "checks_not_run": [
+    "real no-LAPACK wheel installation",
+    "remote CPU job",
+    "production SUBOFF C_T run",
+    "full repository test suite",
+    "independent engineering acceptance"
+  ],
+  "engineering_acceptance": "not_claimed",
+  "metrics": {
+    "canonical_reports_accepted": 2,
+    "mutations": 12,
+    "old_false_accepts": 12,
+    "strict_false_accepts": 0,
+    "strict_rejections": 12
+  },
+  "results_path": "docs/theme-siteadapt-1230-1110-34/theme-siteadapt-1230-1110-34-results.json",
+  "results_sha256": "37e8248d28f24fb46ac5e2ba0f38f49802ee739bb4b6d0fd4cb41a1a1b6a88f1",
+  "schema": "no-lapack-smoke-evidence-adversarial-verdict-v1",
+  "status": "request_changes",
+  "task_key": "theme-siteadapt-1230-1110-34"
+}

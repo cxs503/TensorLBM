@@ -1,0 +1,231 @@
+F.FFFF...F............F.F................F.......F....                   [100%]
+=================================== FAILURES ===================================
+________________________ test_real_evidence_is_accepted ________________________
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+
+    def test_real_evidence_is_accepted(evidence: dict) -> None:
+>       assert gate.strict_acceptance_failures(evidence, root=gate.ROOT) == []
+E       AssertionError: assert ['source_file...rrent source'] == []
+E         
+E         Left contains one more item: 'source_files.src/tensorlbm/suboff_ad.py: hash differs from current source'
+E         Use -v to get more diff
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:31: AssertionError
+_________________ test_mutation_audit_meets_predeclared_counts _________________
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+
+    def test_mutation_audit_meets_predeclared_counts(evidence: dict) -> None:
+        result = gate.mutation_audit(evidence)
+        assert result["mutation_count"] == 6
+>       assert result["old_false_accept_count"] == 6
+E       assert 3 == 6
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:41: AssertionError
+_ test_each_predeclared_mutation_is_old_accept_strict_reject[source_commit_unbound-commit/blob unavailable] _
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+name = 'source_commit_unbound', expected_failure = 'commit/blob unavailable'
+
+    @pytest.mark.parametrize(
+        ("name", "expected_failure"),
+        [
+            ("source_commit_unbound", "commit/blob unavailable"),
+            ("config_float_int_coercion", "expected strict float"),
+            ("baseline_bool_coercion", "expected a finite float"),
+            ("archive_duplicate_keys", "duplicate JSON key"),
+            ("archive_symlink_escape", "escapes the repository root"),
+            ("archive_numeric_string", "expected a finite float"),
+        ],
+    )
+    def test_each_predeclared_mutation_is_old_accept_strict_reject(
+        evidence: dict, name: str, expected_failure: str
+    ) -> None:
+        result = gate.mutation_audit(evidence)
+        row = next(item for item in result["rows"] if item["mutation"] == name)
+>       assert row["old_accepts"] is True
+E       assert False is True
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:62: AssertionError
+_ test_each_predeclared_mutation_is_old_accept_strict_reject[config_float_int_coercion-expected strict float] _
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+name = 'config_float_int_coercion', expected_failure = 'expected strict float'
+
+    @pytest.mark.parametrize(
+        ("name", "expected_failure"),
+        [
+            ("source_commit_unbound", "commit/blob unavailable"),
+            ("config_float_int_coercion", "expected strict float"),
+            ("baseline_bool_coercion", "expected a finite float"),
+            ("archive_duplicate_keys", "duplicate JSON key"),
+            ("archive_symlink_escape", "escapes the repository root"),
+            ("archive_numeric_string", "expected a finite float"),
+        ],
+    )
+    def test_each_predeclared_mutation_is_old_accept_strict_reject(
+        evidence: dict, name: str, expected_failure: str
+    ) -> None:
+        result = gate.mutation_audit(evidence)
+        row = next(item for item in result["rows"] if item["mutation"] == name)
+>       assert row["old_accepts"] is True
+E       assert False is True
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:62: AssertionError
+_ test_each_predeclared_mutation_is_old_accept_strict_reject[baseline_bool_coercion-expected a finite float] _
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+name = 'baseline_bool_coercion', expected_failure = 'expected a finite float'
+
+    @pytest.mark.parametrize(
+        ("name", "expected_failure"),
+        [
+            ("source_commit_unbound", "commit/blob unavailable"),
+            ("config_float_int_coercion", "expected strict float"),
+            ("baseline_bool_coercion", "expected a finite float"),
+            ("archive_duplicate_keys", "duplicate JSON key"),
+            ("archive_symlink_escape", "escapes the repository root"),
+            ("archive_numeric_string", "expected a finite float"),
+        ],
+    )
+    def test_each_predeclared_mutation_is_old_accept_strict_reject(
+        evidence: dict, name: str, expected_failure: str
+    ) -> None:
+        result = gate.mutation_audit(evidence)
+        row = next(item for item in result["rows"] if item["mutation"] == name)
+>       assert row["old_accepts"] is True
+E       assert False is True
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:62: AssertionError
+____________ test_existing_wrong_commit_is_rejected_by_git_binding _____________
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+
+    def test_existing_wrong_commit_is_rejected_by_git_binding(evidence: dict) -> None:
+        path = "src/tensorlbm/gemm_step.py"
+        commits = subprocess.run(
+            ["git", "-C", str(gate.ROOT), "log", "--format=%H", "--", path],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.splitlines()
+        wrong = next(
+            commit
+            for commit in commits
+            if gate._git_blob_hash(commit, path, gate.ROOT) != evidence["source_files"][path]
+        )
+        mutated = copy.deepcopy(evidence)
+        mutated["source_commit"] = wrong
+>       assert legacy.acceptance_failures(mutated, verify_sources=True) == []
+E       AssertionError: assert ['source_file...rrent source'] == []
+E         
+E         Left contains one more item: 'source_files.src/tensorlbm/suboff_ad.py: hash differs from current source'
+E         Use -v to get more diff
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:82: AssertionError
+_____________________ test_cli_check_accepts_real_evidence _____________________
+
+    def test_cli_check_accepts_real_evidence() -> None:
+        completed = _run_cli("--check", str(EVIDENCE))
+>       assert completed.returncode == 0, completed.stdout + completed.stderr
+E       AssertionError: {
+E           "ok": false,
+E           "failure_count": 1,
+E           "failures": [
+E             "source_files.src/tensorlbm/suboff_ad.py: hash differs from current source"
+E           ]
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['python3', '<repo>/tools/theme_adapp_1230_0834_53_sensitivity_gate...  "failures": [\n    "source_files.src/tensorlbm/suboff_ad.py: hash differs from current source"\n  ]\n}\n', stderr='').returncode
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:199: AssertionError
+___________________ test_cli_mutation_audit_is_reproducible ____________________
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+tmp_path = PosixPath('<tmp>')
+
+    def test_cli_mutation_audit_is_reproducible(evidence: dict, tmp_path: Path) -> None:
+        output = tmp_path / "mutations.json"
+        markdown = tmp_path / "mutations.md"
+        completed = _run_cli(
+            "--mutation-audit",
+            str(EVIDENCE),
+            "--output",
+            str(output),
+            "--markdown",
+            str(markdown),
+        )
+>       assert completed.returncode == 0, completed.stdout + completed.stderr
+E       AssertionError: {
+E           "old_false_accept_count": 3,
+E           "strict_reject_count": 6,
+E           "positive_control_failure_count": 1
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['python3', '<repo>/tools/theme_adapp_1230_0834_53_sensitivity_gate...{\n  "old_false_accept_count": 3,\n  "strict_reject_count": 6,\n  "positive_control_failure_count": 1\n}\n', stderr='').returncode
+
+tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py:226: AssertionError
+____________________ test_strict_gate_accepts_real_evidence ____________________
+
+evidence = {'schema': 'tensorlbm.suboff.geometric-sensitivity-audit.v1', 'created_utc': '2026-12-30T07:50:32.962598Z', 'source_co...5ae683af6', 'src/tensorlbm/autograd_path.py': 'fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb'}, ...}
+
+    def test_strict_gate_accepts_real_evidence(evidence: dict) -> None:
+>       assert acceptance_failures(evidence) == []
+E       AssertionError: assert ['source_file...rrent source'] == []
+E         
+E         Left contains one more item: 'source_files.src/tensorlbm/suboff_ad.py: hash differs from current source'
+E         Use -v to get more diff
+
+tests/test_theme_adapp_1230_0722_12_sensitivity_audit.py:163: AssertionError
+__________________ test_check_cli_accepts_committed_evidence ___________________
+
+    def test_check_cli_accepts_committed_evidence() -> None:
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(ROOT / "src")
+        completed = subprocess.run(
+            [sys.executable, str(HARNESS), "--check", str(EVIDENCE)],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+>       assert completed.returncode == 0, completed.stdout + completed.stderr
+E       AssertionError: {
+E           "ok": false,
+E           "failures": [
+E             "source_files.src/tensorlbm/suboff_ad.py: hash differs from current source"
+E           ]
+E         }
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['python3', '<repo>/tools/theme_adapp_1230_0722_12_sensitivity_audi...  "failures": [\n    "source_files.src/tensorlbm/suboff_ad.py: hash differs from current source"\n  ]\n}\n', stderr='').returncode
+
+tests/test_theme_adapp_1230_0722_12_sensitivity_audit.py:224: AssertionError
+=============================== warnings summary ===============================
+<python>
+  <python> PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_real_evidence_is_accepted
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_mutation_audit_meets_predeclared_counts
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_each_predeclared_mutation_is_old_accept_strict_reject[source_commit_unbound-commit/blob unavailable]
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_each_predeclared_mutation_is_old_accept_strict_reject[config_float_int_coercion-expected strict float]
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_each_predeclared_mutation_is_old_accept_strict_reject[baseline_bool_coercion-expected a finite float]
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_existing_wrong_commit_is_rejected_by_git_binding
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_cli_check_accepts_real_evidence
+FAILED tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py::test_cli_mutation_audit_is_reproducible
+FAILED tests/test_theme_adapp_1230_0722_12_sensitivity_audit.py::test_strict_gate_accepts_real_evidence
+FAILED tests/test_theme_adapp_1230_0722_12_sensitivity_audit.py::test_check_cli_accepts_committed_evidence
+10 failed, 44 passed, 1 warning in 33.49s

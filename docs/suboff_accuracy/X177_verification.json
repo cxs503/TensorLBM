@@ -1,0 +1,38 @@
+{
+  "lane": "X177",
+  "target_commit": "5ac82530a934be10f0bef79fb7ba4ce7056fb2ce",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src pytest -q tools/suboff_accuracy/x171_test_x144_repair_audit.py tools/suboff_accuracy/x177_test_x171_reference_audit.py",
+      "exit_code": 0,
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x177_x171_reference_audit.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x177_x171_reference_audit.py",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x177_x171_reference_audit.py": [],
+    "tools/suboff_accuracy/x177_test_x171_reference_audit.py": [],
+    "docs/suboff_accuracy/X177_prereg.json": [],
+    "docs/suboff_accuracy/X177_x171_reference_audit.json": [],
+    "docs/suboff_accuracy/X177_x171_reference_audit.md": []
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "completion_level": "container-measured archive and dataflow audit; no solver run",
+  "independent_review": "pending",
+  "created_at": "2026-12-30T11:08:06.305161+00:00"
+}

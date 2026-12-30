@@ -1,0 +1,11 @@
+Command:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1034_14_inverse_scale_audit.py tests/test_theme_siteadapt_1229_2009_64_inverse_residual.py tests/test_theme_siteadapt_1229_2337_17_tolerance_contract.py tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py --disable-warnings --maxfail=1
+
+Exit code: 0
+
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+.......................                                                  [100%]
+============================= collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+167 passed, 1 warning in 64.10s (0:01:04)

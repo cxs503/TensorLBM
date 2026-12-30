@@ -68,6 +68,22 @@ def _sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def _git_blob_mode(commit: str, relative_path: str, root: Path) -> str | None:
+    """Return the git tree mode for ``relative_path`` or ``None`` if unavailable."""
+    completed = subprocess.run(
+        ["git", "-C", str(root), "ls-tree", "-z", commit, "--", relative_path],
+        capture_output=True,
+        check=False,
+    )
+    if completed.returncode != 0 or not completed.stdout:
+        return None
+    entry = completed.stdout.split(b"\0", 1)[0]
+    try:
+        return entry.split(b" ", 1)[0].decode("ascii")
+    except (IndexError, UnicodeDecodeError):
+        return None
+
+
 def _git_blob_hash(commit: str, relative_path: str, root: Path) -> str | None:
     """Return the SHA-256 of ``commit:relative_path`` or ``None`` if unavailable."""
     completed = subprocess.run(
@@ -80,8 +96,20 @@ def _git_blob_hash(commit: str, relative_path: str, root: Path) -> str | None:
     return _sha256_bytes(completed.stdout)
 
 
+def _source_symlink_components(relative_path: str, root: Path) -> list[str]:
+    """Return every symbolic-link component on a source path, including parents."""
+    current = root
+    found: list[str] = []
+    parts = Path(relative_path).parts
+    for index, part in enumerate(parts):
+        current = current / part
+        if current.is_symlink():
+            found.append(str(Path(*parts[: index + 1])))
+    return found
+
+
 def source_binding_failures(data: Any, root: Path = ROOT) -> list[str]:
-    """Bind the claimed commit to every source blob named by the evidence."""
+    """Bind the claimed commit to regular source blobs named by the evidence."""
     if not isinstance(data, dict):
         return ["root: expected an object"]
     failures: list[str] = []
@@ -96,6 +124,18 @@ def source_binding_failures(data: Any, root: Path = ROOT) -> list[str]:
         if not isinstance(recorded, str) or SHA256_RE.fullmatch(recorded) is None:
             failures.append(f"source_files.{relative_path}: invalid SHA-256")
             continue
+        mode = _git_blob_mode(commit, relative_path, root)
+        if mode is None:
+            failures.append(
+                f"source_files.{relative_path}: commit/blob unavailable for {commit}"
+            )
+            continue
+        if mode not in {"100644", "100755"}:
+            failures.append(
+                f"source_files.{relative_path}: expected a regular git blob "
+                f"(100644/100755), got mode {mode}"
+            )
+            continue
         actual = _git_blob_hash(commit, relative_path, root)
         if actual is None:
             failures.append(
@@ -109,7 +149,7 @@ def source_binding_failures(data: Any, root: Path = ROOT) -> list[str]:
 
 
 def current_source_failures(data: Any, root: Path = ROOT) -> list[str]:
-    """Retain the original gate's current-worktree source-hash check."""
+    """Bind current-worktree sources without following symbolic-link path components."""
     if not isinstance(data, dict):
         return ["root: expected an object"]
     sources = data.get("source_files")
@@ -120,6 +160,13 @@ def current_source_failures(data: Any, root: Path = ROOT) -> list[str]:
         recorded = sources[relative_path]
         if not isinstance(recorded, str) or SHA256_RE.fullmatch(recorded) is None:
             failures.append(f"source_files.{relative_path}: invalid SHA-256")
+            continue
+        links = _source_symlink_components(relative_path, root)
+        if links:
+            failures.append(
+                f"source_files.{relative_path}: current source path traverses "
+                f"symbolic link {links[0]}"
+            )
             continue
         path = root / relative_path
         if not path.is_file():

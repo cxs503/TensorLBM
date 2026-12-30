@@ -81,14 +81,24 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
 
 
 def _rank_threshold_f64(
-    values: torch.Tensor, shape: tuple[int, int], tol: float | None
+    values: torch.Tensor,
+    shape: tuple[int, int],
+    tol: float | None,
+    *,
+    value_scale: float = 1.0,
 ) -> float:
-    """Return the conservative cutoff used by :func:`rank_f64_robust`."""
+    """Return the conservative cutoff used by :func:`rank_f64_robust`.
+
+    ``value_scale`` converts singular values computed on a normalized matrix
+    back to the caller's units.  Dividing the requested absolute tolerance by
+    the same factor keeps the comparison in normalized coordinates and avoids
+    overflowing when the original singular value is not representable.
+    """
     if values.numel() == 0:
         return 0.0
     sigma_max = float(values[0].item())
     roundoff_band = max(shape) * torch.finfo(torch.float64).eps * sigma_max
-    requested = 0.0 if tol is None else float(tol)
+    requested = 0.0 if tol is None else float(tol) / value_scale
     return max(requested, roundoff_band) + roundoff_band
 
 
@@ -105,8 +115,25 @@ def rank_f64_robust(matrix: np.ndarray, tol: float | None = None) -> int:
     if matrix.shape[0] == 0 or matrix.shape[1] == 0:
         return 0
 
+    scale = float(np.max(np.abs(matrix)))
+
+    # A finite matrix can still have an unrepresentable largest singular value.
+    # Subnormal inputs have the opposite problem: SVD backends may flush the
+    # smaller singular values and the default roundoff band to zero.  Normalize
+    # only those extreme scales; ordinary-scale callers keep the historical
+    # execution path and bit-level backend behavior.
+    finfo = np.finfo(np.float64)
+    norm_bound = math.sqrt(matrix.shape[0] * matrix.shape[1])
+    overflow_guard = finfo.max / (2.0 * norm_bound)
+    if scale != 0.0 and (scale <= finfo.tiny or scale > overflow_guard):
+        work = matrix / scale
+        value_scale = scale
+    else:
+        work = matrix
+        value_scale = 1.0
+
     try:
-        values = torch.linalg.svdvals(torch.tensor(matrix, dtype=torch.float64))
+        values = torch.linalg.svdvals(torch.tensor(work, dtype=torch.float64))
         if (
             values.ndim != 1
             or values.numel() != min(matrix.shape)
@@ -115,7 +142,9 @@ def rank_f64_robust(matrix: np.ndarray, tol: float | None = None) -> int:
         ):
             raise ValueError("invalid singular values from LAPACK")
     except Exception:  # pragma: no cover - depends on the installed wheel
-        values = _singular_values_f64_pure_torch(matrix)
+        values = _singular_values_f64_pure_torch(work)
 
-    threshold = _rank_threshold_f64(values, matrix.shape, tol)
+    threshold = _rank_threshold_f64(
+        values, matrix.shape, tol, value_scale=value_scale
+    )
     return int((values > threshold).sum().item())

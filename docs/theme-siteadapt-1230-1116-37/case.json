@@ -1,0 +1,98 @@
+{
+  "alternatives": [
+    "keep pre-fix behavior",
+    "document the limitation without code",
+    "normalize every scale"
+  ],
+  "base_commit": "0646c496d",
+  "baseline_control": "Pre-fix rank policy reproduced in the benchmark; NumPy normalized SVD is the independent reference.",
+  "confounders": [
+    "SVD backend rounding at explicit tolerance boundaries",
+    "subnormal rounding of input entries",
+    "backend-specific overflow behavior"
+  ],
+  "controls": [
+    "same matrix and tolerance on normal and disabled-SVD paths",
+    "ordinary-scale A/B against the reproduced pre-fix policy",
+    "analytic targeted ranks independent of SVD"
+  ],
+  "decision": "Conditionally normalize extreme-scale matrices before SVD in rank_f64_robust; preserve the ordinary-scale path.",
+  "design": {
+    "analysis": "per-case exact equality; no averaging across failures",
+    "base_count": 128,
+    "base_seed": 111637,
+    "dimensions": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "repetition_rationale": "deterministic full enumeration; no statistical inference",
+    "scale_exponents": [
+      -1074,
+      -1022,
+      -1000,
+      -500,
+      0,
+      500,
+      1000,
+      1023
+    ],
+    "targeted_cases": "analytic rank-one/rank-two/rank-three matrices at huge, max-float, subnormal, and mixed scales"
+  },
+  "environment": {
+    "device": "cpu",
+    "downloads": false,
+    "installs": false,
+    "threads": 1
+  },
+  "hypothesis": "Max-abs normalization only for overflow/subnormal scales restores analytic and independent-reference ranks on both LAPACK and pure-torch paths without changing ordinary-scale ranks.",
+  "interpretation_limits": "Numerical-kernel evidence only; no experimental reference and no claim of SUBOFF engineering acceptance. Independent review remains required.",
+  "metrics": [
+    "targeted rank mismatches",
+    "fixed-seed scale rank mismatches",
+    "normal/fallback path mismatches",
+    "legacy control errors",
+    "ordinary-scale control equivalence"
+  ],
+  "resource_limits": {
+    "gpu_jobs": 0,
+    "local_scope": "micro matrices and short tests only",
+    "remote_node_hours": 0
+  },
+  "scenario": "infra-for:suboff",
+  "schema": "theme-task-case/v1",
+  "serves": "pending-card: SUBOFF production-chain no-LAPACK MRT/moment rank scale robustness",
+  "stop_rule": "Any nonzero post-fix mismatch, fewer than 30 passing new tests, nonzero --check, or nonempty site_gate yields HONEST-FAIL; thresholds are not relaxed.",
+  "task_key": "theme-siteadapt-1230-1116-37",
+  "thresholds": {
+    "check_exit_code": 0,
+    "fixed_seed_scale_cases": 1024,
+    "minimum_targeted_legacy_errors": 4,
+    "new_pytest_minimum_passed": 30,
+    "ordinary_scale_mismatch_limit": 0,
+    "scale_fallback_mismatch_limit": 0,
+    "scale_normal_mismatch_limit": 0,
+    "scale_path_mismatch_limit": 0,
+    "site_gate": "[] for every added or modified file",
+    "targeted_cases": 12,
+    "targeted_fallback_mismatch_limit": 0,
+    "targeted_normal_mismatch_limit": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "endpoint": "/tensor/reports",
+  "http_status": 200,
+  "lane": "X178",
+  "payload_bytes": 82568,
+  "readback_figure_count": 1,
+  "readback_scenario_match": true,
+  "readback_title_match": true,
+  "report_id": 40243,
+  "status": "published",
+  "title": "DONE — X178 finds 12/12 X173 evidence false accepts; strict gate rejects 12/12"
+}

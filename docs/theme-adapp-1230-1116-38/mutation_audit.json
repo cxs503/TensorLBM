@@ -1,0 +1,108 @@
+{
+  "all_legacy_accepted": true,
+  "all_strict_rejected": true,
+  "legacy_report_accepted_count": 12,
+  "mode": "mutation-suite",
+  "mutation_count": 12,
+  "rows": [
+    {
+      "first_strict_error": "$.rows[0].reference.total_us.samples_us[0]: derived value mismatch: stored=7336.759264727433, recomputed=7335.759264727434, relative_difference=1.363e-04",
+      "legacy_report_accepted": true,
+      "mutation": "raw_reference_total_sample",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].roll.total_us.samples_us[0]: derived value mismatch: stored=4877.142018328111, recomputed=4878.14201832811, relative_difference=2.050e-04",
+      "legacy_report_accepted": true,
+      "mutation": "raw_roll_forward_sample",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].reference.total_us.samples_us[0]: derived value mismatch: stored=7335.759264727433, recomputed=7336.759264727434, relative_difference=1.363e-04",
+      "legacy_report_accepted": true,
+      "mutation": "raw_reference_backward_sample",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].reference.total_us.median_us: derived value mismatch: stored=7410.241423010826, recomputed=7409.241423010826, relative_difference=1.350e-04",
+      "legacy_report_accepted": true,
+      "mutation": "reference_total_median",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].reference.total_us.count: stored count 8 does not match sample count 7",
+      "legacy_report_accepted": true,
+      "mutation": "reference_total_count",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].total_reduction: derived value mismatch: stored=0.99, recomputed=0.3371680936425041, relative_difference=1.936e+00",
+      "legacy_report_accepted": true,
+      "mutation": "total_reduction",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].finite_difference.relative_error: derived value mismatch: stored=2.1015644905657034e-08, recomputed=0.00509250622811927, relative_difference=1.000e+00",
+      "legacy_report_accepted": true,
+      "mutation": "fd_ad_directional",
+      "strict_error_count": 3,
+      "strict_gate_pass": false,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].finite_difference.relative_error: derived value mismatch: stored=2.1015644905657034e-08, recomputed=0.005092548152386778, relative_difference=1.000e+00",
+      "legacy_report_accepted": true,
+      "mutation": "fd_fd_directional",
+      "strict_error_count": 3,
+      "strict_gate_pass": false,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].finite_difference.relative_error: derived value mismatch: stored=0.0, recomputed=2.1015644905657034e-08, relative_difference=1.000e+00",
+      "legacy_report_accepted": true,
+      "mutation": "fd_relative_error",
+      "strict_error_count": 1,
+      "strict_gate_pass": true,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.rows[0].parity.forward_bitwise: bitwise flag False disagrees with forward_max_abs_diff=0.0",
+      "legacy_report_accepted": true,
+      "mutation": "parity_forward_flag",
+      "strict_error_count": 3,
+      "strict_gate_pass": false,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$.suboff_parity.drag_bitwise: bitwise flag False disagrees with stored drag values (equal=True)",
+      "legacy_report_accepted": true,
+      "mutation": "suboff_drag_flag",
+      "strict_error_count": 3,
+      "strict_gate_pass": false,
+      "strict_valid": false
+    },
+    {
+      "first_strict_error": "$: StrictJSONError: duplicate JSON key: pass",
+      "legacy_report_accepted": true,
+      "mutation": "duplicate_gate_pass_key",
+      "strict_error_count": 1,
+      "strict_gate_pass": false,
+      "strict_valid": false
+    }
+  ],
+  "schema": "theme-adapp-1230-1116-38-roll-benchmark-audit/v1",
+  "source_results": "theme_adapp_1230_0850_71_results.json",
+  "strict_rejected_count": 12
+}

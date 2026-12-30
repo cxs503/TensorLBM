@@ -1,0 +1,53 @@
+{
+  "audit_tool_sha256": "932e6e0658928c31132bca0683ca648c15350a36fe3bf6b95a395c83791a7140",
+  "candidate_ref": "a1c949f60ca64659f28cc8e649cb9e4bce671d32",
+  "candidate_source_sha256": "2303ebc0674441ff583d3d483fff61f0c614cfbbb638ee648867b2d5ff764a50",
+  "candidate_tool_sha256": "39b4b3701d3968de0689f203af3e86401a6d0a2aba9806141d256ad54f303a42",
+  "checks_not_run": [
+    "remote no-LAPACK wheel smoke",
+    "full repository test suite",
+    "production SUBOFF C_T run",
+    "independent engineering acceptance"
+  ],
+  "disposition": "request_changes",
+  "engineering_acceptance": "not_claimed",
+  "evidence_gate": {
+    "mutations": 12,
+    "old_false_accepts": 12,
+    "strict_rejections": 12
+  },
+  "guard_patch": {
+    "sha256": "f067b217f19373b1beb06cded61b5707ef33d868b8cd32151cf2d2733e24d1bf",
+    "summary": {
+      "new_cases_rejected": 12,
+      "new_false_accepts": 0,
+      "original_counterexamples_accepted": 3,
+      "original_family_accepted": 100,
+      "original_passed": true
+    }
+  },
+  "guard_patch_sha256": "f067b217f19373b1beb06cded61b5707ef33d868b8cd32151cf2d2733e24d1bf",
+  "independent_review": "completed",
+  "metrics": {
+    "audit_passed": true,
+    "guard_new_false_accepts": 0,
+    "guard_new_rejections": 12,
+    "new_false_accepts": 12,
+    "new_max_key_relative_error": 1.0,
+    "new_max_original_left_residual": 1.0,
+    "old_validator_false_accepts": 12,
+    "original_family_accepted": 100,
+    "original_fixed_accepted": 3,
+    "original_legacy_failures": 3,
+    "strict_validator_rejections": 12
+  },
+  "notes": [
+    "The original submitted evidence was reproduced.",
+    "Twelve new finite matrices with representable inverses were falsely accepted.",
+    "The minimal guard is fail-closed and does not recover the valid inverses.",
+    "No predeclared threshold was relaxed."
+  ],
+  "results_sha256": "4f0ce5965bc09b0b52ecc4c8cf7f418427d316a1e1fbf7e0550c72e22b3a7e34",
+  "schema": "extreme-scale-no-lapack-inverse-adversarial-verdict-v1",
+  "status": "request-changes"
+}

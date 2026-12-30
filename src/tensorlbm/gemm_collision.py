@@ -8,6 +8,8 @@ from functools import lru_cache
 
 import torch
 
+from .linalg_safe import inverse_f64
+
 
 def _sme_f64_enabled() -> bool:
     return os.environ.get("TENSORLBM_SME_F64_GEMM", "0").strip().lower() in (
@@ -214,7 +216,13 @@ def _conservation_matrices(lattice, device, dtype):
     p, a = _matrices(lattice, "cpu", torch.float64)
     w = a[:, 0]
     k = w[:, None] * p.T
-    k = _matmul(k, torch.linalg.inv(_matmul(p, k)))
+    # This cache is built lazily at runtime, so it must use the same verified
+    # no-LAPACK fallback as the module-level moment matrices.  Calling
+    # ``torch.linalg.inv`` directly here makes the conservative mixed-precision
+    # route fail on wheels without LAPACK even though the rest of the package
+    # imports and runs.
+    moment_inverse = inverse_f64(_matmul(p, k).numpy())
+    k = _matmul(k, torch.from_numpy(moment_inverse))
     return p.to(device=device, dtype=dtype), k.to(device=device, dtype=dtype)
 
 

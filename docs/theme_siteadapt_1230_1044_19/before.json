@@ -1,0 +1,288 @@
+{
+  "schema": "theme-siteadapt-1230-1044-19/bf16-out-alias/v1",
+  "source_commit": "5811bfa2cf4ce16dd9ab8d00ab4d18124bb307cc",
+  "python_version": "3.11.6",
+  "torch_version": "2.7.1",
+  "seed": 104419,
+  "alias_cases": [
+    {
+      "case": "A:exact",
+      "input_kind": "A",
+      "layout": "exact",
+      "shape": [
+        2,
+        12,
+        3
+      ],
+      "returned_is_out": true,
+      "exception": null,
+      "input_a_unchanged": false,
+      "input_x_unchanged": true,
+      "out_bitwise_unchanged": false,
+      "all_zero": true,
+      "max_abs_error": 5.368381500244141
+    },
+    {
+      "case": "A:shifted",
+      "input_kind": "A",
+      "layout": "shifted",
+      "shape": [
+        2,
+        12,
+        3
+      ],
+      "returned_is_out": true,
+      "exception": null,
+      "input_a_unchanged": false,
+      "input_x_unchanged": true,
+      "out_bitwise_unchanged": false,
+      "all_zero": false,
+      "max_abs_error": 3.754413604736328
+    },
+    {
+      "case": "A:transposed",
+      "input_kind": "A",
+      "layout": "transposed",
+      "shape": [
+        2,
+        12,
+        3
+      ],
+      "returned_is_out": true,
+      "exception": null,
+      "input_a_unchanged": false,
+      "input_x_unchanged": true,
+      "out_bitwise_unchanged": false,
+      "all_zero": true,
+      "max_abs_error": 6.615806579589844
+    },
+    {
+      "case": "X:exact",
+      "input_kind": "X",
+      "layout": "exact",
+      "shape": [
+        2,
+        8,
+        3
+      ],
+      "returned_is_out": true,
+      "exception": null,
+      "input_a_unchanged": true,
+      "input_x_unchanged": false,
+      "out_bitwise_unchanged": false,
+      "all_zero": true,
+      "max_abs_error": 3.550055503845215
+    },
+    {
+      "case": "X:shifted",
+      "input_kind": "X",
+      "layout": "shifted",
+      "shape": [
+        2,
+        8,
+        3
+      ],
+      "returned_is_out": true,
+      "exception": null,
+      "input_a_unchanged": true,
+      "input_x_unchanged": false,
+      "out_bitwise_unchanged": false,
+      "all_zero": false,
+      "max_abs_error": 4.7548370361328125
+    },
+    {
+      "case": "X:transposed",
+      "input_kind": "X",
+      "layout": "transposed",
+      "shape": [
+        2,
+        8,
+        3
+      ],
+      "returned_is_out": true,
+      "exception": null,
+      "input_a_unchanged": true,
+      "input_x_unchanged": false,
+      "out_bitwise_unchanged": false,
+      "all_zero": true,
+      "max_abs_error": 3.9304542541503906
+    }
+  ],
+  "valid_cases": [
+    {
+      "case": "1x1x1:chunk1",
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "k_chunk": 1,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "1x1x1:chunk7",
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "k_chunk": 7,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "1x1x1:chunk128",
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "k_chunk": 128,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "2x8x3:chunk1",
+      "shape": [
+        2,
+        8,
+        3
+      ],
+      "k_chunk": 1,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "2x8x3:chunk7",
+      "shape": [
+        2,
+        8,
+        3
+      ],
+      "k_chunk": 7,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "2x8x3:chunk128",
+      "shape": [
+        2,
+        8,
+        3
+      ],
+      "k_chunk": 128,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "3x19x4:chunk1",
+      "shape": [
+        3,
+        19,
+        4
+      ],
+      "k_chunk": 1,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "3x19x4:chunk7",
+      "shape": [
+        3,
+        19,
+        4
+      ],
+      "k_chunk": 7,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "3x19x4:chunk128",
+      "shape": [
+        3,
+        19,
+        4
+      ],
+      "k_chunk": 128,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "5x37x2:chunk1",
+      "shape": [
+        5,
+        37,
+        2
+      ],
+      "k_chunk": 1,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "5x37x2:chunk7",
+      "shape": [
+        5,
+        37,
+        2
+      ],
+      "k_chunk": 7,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    },
+    {
+      "case": "5x37x2:chunk128",
+      "shape": [
+        5,
+        37,
+        2
+      ],
+      "k_chunk": 128,
+      "returned_is_out": true,
+      "bitwise_equal": true,
+      "max_abs_error": 0.0,
+      "input_a_unchanged": true,
+      "input_x_unchanged": true
+    }
+  ],
+  "gate": {
+    "expect": "vulnerable",
+    "passed": true,
+    "exact_alias_corrupted": 2,
+    "exact_alias_expected": 2
+  },
+  "operator_source_sha256": "04af211586d3e98ce9b07a61d6547888b056aa1db299388b1a9e2b5b31004aad"
+}

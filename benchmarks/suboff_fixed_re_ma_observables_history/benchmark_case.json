@@ -1,5 +1,5 @@
 {
-  "scope": "Historical fixed-Re SUBOFF micro-runs (X170) and the X173 independent artifact and force-observer audit. The recorded runs are nonstationary and vary both Mach number and viscosity. The audit reproduces the archived control-volume means and reports opposite slope signs between the control-volume and wall-total force observers at both grid sizes. These records cover coupled sensitivity and evidence quality.",
+  "scope": "Historical fixed-Re SUBOFF micro-runs (X170) and their X173, X174 and X178 audits. The archived runs are nonstationary and vary both Mach number and viscosity. The reports preserve disagreement between the control-volume and wall-total force observers, plus the false accepts found in the X170 and X173 evidence gates. These records document coupled sensitivity and evidence quality.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "historical_scope": "Re=1000, L=20/30. Stationarity, experimental resistance accuracy and causal isolation of compressibility require separate evidence."
@@ -9,25 +9,40 @@
     "tools/suboff_accuracy/x170_independent_recompute.py",
     "tools/suboff_accuracy/x170_test_fixed_re_ma_sensitivity.py",
     "tools/suboff_accuracy/x173_test_x170_observable_audit.py",
-    "tools/suboff_accuracy/x173_x170_observable_audit.py"
+    "tools/suboff_accuracy/x173_x170_observable_audit.py",
+    "tools/suboff_accuracy/x174_test_x170_raw_result_audit.py",
+    "tools/suboff_accuracy/x174_x170_raw_result_audit.py",
+    "tools/suboff_accuracy/x178_test_x173_evidence_gate_audit.py",
+    "tools/suboff_accuracy/x178_x173_evidence_gate_audit.py"
   ],
   "config": [
     "docs/suboff_accuracy/X170_prereg.json",
-    "docs/suboff_accuracy/X173_prereg.json"
+    "docs/suboff_accuracy/X173_prereg.json",
+    "docs/suboff_accuracy/X174_prereg.json",
+    "docs/suboff_accuracy/X178_prereg.json"
   ],
   "documentation": [
+    "docs/architecture/migrations/suboff-x170-x173-observables-evidence-2026-12-30.json",
     "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.md",
     "docs/suboff_accuracy/X173_x170_observable_audit.md",
-    "docs/architecture/migrations/suboff-x170-x173-observables-evidence-2026-12-30.json"
+    "docs/suboff_accuracy/X174_x170_raw_result_audit.md",
+    "docs/suboff_accuracy/X178_x173_evidence_gate_audit.md"
   ],
   "evidence": [
-    "docs/suboff_accuracy/X170_independent_check.json"
+    "docs/suboff_accuracy/X170_independent_check.json",
+    "docs/suboff_accuracy/X174_report_receipt.json",
+    "docs/suboff_accuracy/X174_verification.json",
+    "docs/suboff_accuracy/X178_report_receipt.json",
+    "docs/suboff_accuracy/X178_verification.json"
   ],
   "results": [
     "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
-    "docs/suboff_accuracy/X173_x170_observable_audit.json"
+    "docs/suboff_accuracy/X173_x170_observable_audit.json",
+    "docs/suboff_accuracy/X174_x170_raw_result_audit.json",
+    "docs/suboff_accuracy/X178_x173_evidence_gate_audit.json"
   ],
   "reference_files": [
+    "src/tensorlbm/force_convergence.py",
     "src/tensorlbm/suboff_cad.py",
     "src/tensorlbm/suboff_wallmodel_les_runner.py",
     "tools/suboff_accuracy/x59_stationarity_gate.py"
