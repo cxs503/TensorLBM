@@ -1,0 +1,534 @@
+{
+  "schema": "tensorlbm-suboff-shape-opt-reconciliation/1",
+  "scope": {
+    "legacy_document": "docs/suboff_shape_opt.md",
+    "current_evidence": [
+      "docs/evidence/ad_opt120/audit.json",
+      "docs/evidence/ad_opt120/loop.json",
+      "docs/evidence/ad_opt120/eval_L120.json",
+      "docs/evidence/ad_opt120/eval_L240.json",
+      "docs/evidence/ad_opt120/jobs.json"
+    ],
+    "purpose": "status reconciliation and evidence binding; not a solver rerun or engineering acceptance"
+  },
+  "sources": [
+    {
+      "path": "docs/suboff_shape_opt.md",
+      "sha256": "51eb93cbaf9b7c34ae404b7d4c7aae1e9af9ed02ddce61d039063976a7153a7e",
+      "bytes": 20583
+    },
+    {
+      "path": "docs/evidence/ad_opt1/audit_fp32_W20_raw.json",
+      "sha256": "b833bf832e575ce8c66c050d149310d5a082622c6598ed4b04da57ab13e4bd01",
+      "bytes": 5269
+    },
+    {
+      "path": "docs/evidence/ad_opt1/micro_loop_L12.json",
+      "sha256": "9c48a63091318d3dfe3bcd6e11815084044e303ff57d51e053956bae1dfeb27a",
+      "bytes": 26348
+    },
+    {
+      "path": "docs/evidence/ad_opt1/fx_base_4004.txt",
+      "sha256": "e53404ccd4e97a1e1fc66aa1734c6899443b910b8169e34ce5c8877a02ffe3a1",
+      "bytes": 191277
+    },
+    {
+      "path": "docs/evidence/ad_opt120/audit.json",
+      "sha256": "aa2f3628517515d103593e7caeba09905a7e86cb67baf5d3bc45749c7a6bb377",
+      "bytes": 26453
+    },
+    {
+      "path": "docs/evidence/ad_opt120/loop.json",
+      "sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d",
+      "bytes": 65531
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_L120.json",
+      "sha256": "a5ef94c0abe3bb9887fc4d0e5a0f0d95c14fe6d8c17d899ccbfa6875155f0e4f",
+      "bytes": 95454
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_L240.json",
+      "sha256": "c29f78e81b53d20baac405fd84869cc3aa930e3f9811570a34f3b36808c14c24",
+      "bytes": 19848
+    },
+    {
+      "path": "docs/evidence/ad_opt120/jobs.json",
+      "sha256": "9ebce726e18f7f54fb69bd00f7f6994c7fbd2d5ac11daeebe3f40ea927fc0d62",
+      "bytes": 7608
+    }
+  ],
+  "legacy": {
+    "missing_references": [
+      "audit_fp32_W4_raw.json",
+      "grad_audit_L120.json",
+      "loop_L120_raw.json",
+      "loop_L120.json",
+      "final_L120.json",
+      "audit_l240_raw.json"
+    ],
+    "completion_rows": [
+      {
+        "item": "Gradient audit, L = 120, W = 20",
+        "level": "measured"
+      },
+      {
+        "item": "W = 4 comparison",
+        "level": "partially measured"
+      },
+      {
+        "item": "L = 12 micro optimisation loop",
+        "level": "measured"
+      },
+      {
+        "item": "Geometry check",
+        "level": "measured"
+      },
+      {
+        "item": "Remote L = 120 optimisation loop",
+        "level": "not done"
+      },
+      {
+        "item": "Final evaluation (fast path from rest, repeats)",
+        "level": "not done"
+      },
+      {
+        "item": "L = 240 re-check",
+        "level": "not done"
+      },
+      {
+        "item": "W = 50 window",
+        "level": "blocked (memory)"
+      },
+      {
+        "item": "Machine-time ledger (section 11)",
+        "level": "not done"
+      },
+      {
+        "item": "Negative results and limitations",
+        "level": "not done"
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "legacy": "audit_fp32_W4_raw.json",
+      "status": "missing",
+      "candidate": null,
+      "candidate_sha256": null,
+      "reason": "the current audit contains W=20 only; no W=4 gradient record is present"
+    },
+    {
+      "legacy": "grad_audit_L120.json",
+      "status": "partial",
+      "candidate": "docs/evidence/ad_opt120/audit.json",
+      "candidate_sha256": "aa2f3628517515d103593e7caeba09905a7e86cb67baf5d3bc45749c7a6bb377",
+      "reason": "the current audit supplies W=20 but not the missing W=4 table"
+    },
+    {
+      "legacy": "loop_L120_raw.json",
+      "status": "superseded",
+      "candidate": "docs/evidence/ad_opt120/loop.json",
+      "candidate_sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d",
+      "reason": "the current evidence contains the corresponding completed record"
+    },
+    {
+      "legacy": "loop_L120.json",
+      "status": "superseded",
+      "candidate": "docs/evidence/ad_opt120/loop.json",
+      "candidate_sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d",
+      "reason": "the current evidence contains the corresponding completed record"
+    },
+    {
+      "legacy": "final_L120.json",
+      "status": "superseded",
+      "candidate": "docs/evidence/ad_opt120/eval_L120.json",
+      "candidate_sha256": "a5ef94c0abe3bb9887fc4d0e5a0f0d95c14fe6d8c17d899ccbfa6875155f0e4f",
+      "reason": "the current evidence contains the corresponding completed record"
+    },
+    {
+      "legacy": "audit_l240_raw.json",
+      "status": "blocked",
+      "candidate": "docs/evidence/ad_opt120/eval_L240.json",
+      "candidate_sha256": "c29f78e81b53d20baac405fd84869cc3aa930e3f9811570a34f3b36808c14c24",
+      "reason": "the current L=240 record exists but explicitly remains blocked"
+    }
+  ],
+  "current": {
+    "audit_windows": [
+      20
+    ],
+    "legacy_current_w20_gradient_max_abs_diff": 0.0,
+    "loop_iterations": 8,
+    "loop_history_rows": 9,
+    "loop_initial_J": 0.10296057909727097,
+    "loop_final_J": 0.09202888607978821,
+    "final_part_count": 4,
+    "final_all_stable": true,
+    "baseline_mean_cd": 0.30986770326711227,
+    "optimized_mean_cd": 0.3089135294106741,
+    "delta_cd": 0.0009541738564381452,
+    "improvement_rel": 0.0030792943129527377,
+    "repeat_spread_rel": 0.0,
+    "l240_status": "blocked",
+    "l240_completed_baseline_repeats": 2,
+    "l240_completed_optimized_repeats": 0,
+    "machine_time_records": 22,
+    "micro_window": 2,
+    "micro_iterations": 3,
+    "flowthrough_mean_1": 1.7404348430699998,
+    "flowthrough_mean_2": 0.84606362918,
+    "flowthrough_drift_rel": 0.5138780216054479,
+    "second_half_drift_rel": 0.02836887930745485,
+    "flowthrough_claim_supported": false
+  },
+  "checks": [
+    {
+      "id": "legacy.missing_references",
+      "pass": true,
+      "detail": "references=['audit_fp32_W4_raw.json', 'grad_audit_L120.json', 'loop_L120_raw.json', 'loop_L120.json', 'final_L120.json', 'audit_l240_raw.json']"
+    },
+    {
+      "id": "legacy.completion_table",
+      "pass": true,
+      "detail": "rows=10"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt1/audit_fp32_W20_raw.json",
+      "pass": true,
+      "detail": "schema=None"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt1/micro_loop_L12.json",
+      "pass": true,
+      "detail": "schema=None"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt120/audit.json",
+      "pass": true,
+      "detail": "schema='tensorlbm-suboff-opt120-evidence/1'"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt120/loop.json",
+      "pass": true,
+      "detail": "schema='tensorlbm-suboff-opt120-evidence/1'"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt120/eval_L120.json",
+      "pass": true,
+      "detail": "schema='tensorlbm-suboff-opt120-evidence/1'"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt120/eval_L240.json",
+      "pass": true,
+      "detail": "schema='tensorlbm-suboff-opt120-evidence/1'"
+    },
+    {
+      "id": "schema.docs/evidence/ad_opt120/jobs.json",
+      "pass": true,
+      "detail": "schema='tensorlbm-suboff-opt120-jobs/1'"
+    },
+    {
+      "id": "audit.windows",
+      "pass": true,
+      "detail": "raw=[20]; summary=[20]"
+    },
+    {
+      "id": "audit.w20_legacy_current_gradients",
+      "pass": true,
+      "detail": "max_abs_diff=0.0"
+    },
+    {
+      "id": "loop.iterations",
+      "pass": true,
+      "detail": "iters=8; rows=9"
+    },
+    {
+      "id": "loop.monotone_objective",
+      "pass": true,
+      "detail": "J=[0.10296057909727097, 0.09867920726537704, 0.09738724678754807, 0.09616845846176147, 0.09501946717500687, 0.09396287053823471, 0.09296859055757523, 0.09204435348510742, 0.09202888607978821]"
+    },
+    {
+      "id": "loop.final_state",
+      "pass": true,
+      "detail": "raw and top-level final states differ"
+    },
+    {
+      "id": "eval120.parts",
+      "pass": true,
+      "detail": "pairs=[('baseline', 1), ('baseline', 2), ('optimized', 1), ('optimized', 2)]"
+    },
+    {
+      "id": "eval120.stable",
+      "pass": true,
+      "detail": "part_stable=[True, True, True, True]; all_stable=True"
+    },
+    {
+      "id": "eval120.part0.configuration",
+      "pass": true,
+      "detail": "L=120.0; steps=4000"
+    },
+    {
+      "id": "eval120.part0.cd_stability",
+      "pass": true,
+      "detail": "recomputed=0.30986770326711227; stored=0.30986770326711227; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.part1.configuration",
+      "pass": true,
+      "detail": "L=120.0; steps=4000"
+    },
+    {
+      "id": "eval120.part1.cd_stability",
+      "pass": true,
+      "detail": "recomputed=0.30986770326711227; stored=0.30986770326711227; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.part2.configuration",
+      "pass": true,
+      "detail": "L=120.0; steps=4000"
+    },
+    {
+      "id": "eval120.part2.cd_stability",
+      "pass": true,
+      "detail": "recomputed=0.3089135294106741; stored=0.3089135294106741; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.part3.configuration",
+      "pass": true,
+      "detail": "L=120.0; steps=4000"
+    },
+    {
+      "id": "eval120.part3.cd_stability",
+      "pass": true,
+      "detail": "recomputed=0.3089135294106741; stored=0.3089135294106741; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.delta_cd",
+      "pass": true,
+      "detail": "recomputed=0.0009541738564381452; stored=0.0009541738564381452; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.improvement_rel",
+      "pass": true,
+      "detail": "recomputed=0.0030792943129527377; stored=0.0030792943129527377; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.group.baseline",
+      "pass": true,
+      "detail": "recomputed=0.30986770326711227; stored=0.30986770326711227; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.group.optimized",
+      "pass": true,
+      "detail": "recomputed=0.3089135294106741; stored=0.3089135294106741; rel_diff=0.0"
+    },
+    {
+      "id": "eval120.direction",
+      "pass": true,
+      "detail": "delta=0.0009541738564381452; direction='decrease'"
+    },
+    {
+      "id": "eval240.blocked",
+      "pass": true,
+      "detail": "L=240 record no longer carries the archived blocked contract"
+    },
+    {
+      "id": "ledger.records",
+      "pass": true,
+      "detail": "records=22; within_budget=False"
+    },
+    {
+      "id": "legacy.micro_reproduction",
+      "pass": true,
+      "detail": "legacy reproduction command does not match the archived micro-loop options"
+    },
+    {
+      "id": "legacy.force_history_recomputed",
+      "pass": true,
+      "detail": "rows=4004; flowthrough_drift_rel=0.5138780216054479; claim_supported=False"
+    },
+    {
+      "id": "legacy.second_half_drift",
+      "pass": true,
+      "detail": "second_half_drift_rel=0.02836887930745485"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "Legacy completion status is stale for three current evidence items",
+      "evidence": {
+        "stale_completion_rows": [
+          {
+            "item": "Remote L = 120 optimisation loop",
+            "legacy_level": "not done",
+            "current_evidence": "docs/evidence/ad_opt120/loop.json",
+            "supported": true
+          },
+          {
+            "item": "Final evaluation (fast path from rest, repeats)",
+            "legacy_level": "not done",
+            "current_evidence": "docs/evidence/ad_opt120/eval_L120.json",
+            "supported": true
+          },
+          {
+            "item": "Machine-time ledger (section 11)",
+            "legacy_level": "not done",
+            "current_evidence": "docs/evidence/ad_opt120/jobs.json",
+            "supported": true
+          }
+        ],
+        "loop_iterations": 8,
+        "final_part_count": 4,
+        "machine_time_records": 22
+      },
+      "impact": "Readers can repeat completed work or distrust current evidence because the legacy entry point still says not done.",
+      "remediation": "Add a dated crosswalk to the current evidence and update the three legacy status rows without deleting the historical record."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "title": "The W=4 gradient audit remains missing",
+      "evidence": {
+        "current_audit_windows": [
+          20
+        ],
+        "legacy_reference": "audit_fp32_W4_raw.json"
+      },
+      "impact": "The report cannot claim a measured W=4 versus W=20 window-sensitivity study.",
+      "remediation": "Keep W=4 explicitly unmeasured until a raw audit record with finite-difference primitives is archived."
+    },
+    {
+      "id": "F3",
+      "severity": "high",
+      "title": "The L=240 shape comparison remains blocked",
+      "evidence": {
+        "status": "blocked",
+        "completed_baseline_repeats": 2,
+        "completed_optimized_repeats": 0
+      },
+      "impact": "No L=240 direction, improvement, or accuracy claim is supported.",
+      "remediation": "Retain the blocked status and require both requested cases to complete before computing a comparison."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "title": "Six legacy missing references have no machine-readable crosswalk",
+      "evidence": {
+        "mapping_counts": {
+          "superseded": 3,
+          "partial": 1,
+          "blocked": 1,
+          "missing": 1
+        },
+        "mappings": [
+          {
+            "legacy": "audit_fp32_W4_raw.json",
+            "status": "missing",
+            "candidate": null,
+            "candidate_sha256": null,
+            "reason": "the current audit contains W=20 only; no W=4 gradient record is present"
+          },
+          {
+            "legacy": "grad_audit_L120.json",
+            "status": "partial",
+            "candidate": "docs/evidence/ad_opt120/audit.json",
+            "candidate_sha256": "aa2f3628517515d103593e7caeba09905a7e86cb67baf5d3bc45749c7a6bb377",
+            "reason": "the current audit supplies W=20 but not the missing W=4 table"
+          },
+          {
+            "legacy": "loop_L120_raw.json",
+            "status": "superseded",
+            "candidate": "docs/evidence/ad_opt120/loop.json",
+            "candidate_sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d",
+            "reason": "the current evidence contains the corresponding completed record"
+          },
+          {
+            "legacy": "loop_L120.json",
+            "status": "superseded",
+            "candidate": "docs/evidence/ad_opt120/loop.json",
+            "candidate_sha256": "611932acf7921e56881a6b8ac42bfc5ea96da9377f6cfca8cf9b7d2eec6a073d",
+            "reason": "the current evidence contains the corresponding completed record"
+          },
+          {
+            "legacy": "final_L120.json",
+            "status": "superseded",
+            "candidate": "docs/evidence/ad_opt120/eval_L120.json",
+            "candidate_sha256": "a5ef94c0abe3bb9887fc4d0e5a0f0d95c14fe6d8c17d899ccbfa6875155f0e4f",
+            "reason": "the current evidence contains the corresponding completed record"
+          },
+          {
+            "legacy": "audit_l240_raw.json",
+            "status": "blocked",
+            "candidate": "docs/evidence/ad_opt120/eval_L240.json",
+            "candidate_sha256": "c29f78e81b53d20baac405fd84869cc3aa930e3f9811570a34f3b36808c14c24",
+            "reason": "the current L=240 record exists but explicitly remains blocked"
+          }
+        ]
+      },
+      "impact": "File existence alone cannot distinguish superseded, partial, blocked, and still-missing evidence.",
+      "remediation": "Use the mapping table in this audit as the reviewable crosswalk and bind it to source hashes."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "title": "The legacy force-settling claim is not reproduced by the archived history",
+      "evidence": {
+        "flowthrough_mean_1": 1.7404348430699998,
+        "flowthrough_mean_2": 0.84606362918,
+        "flowthrough_drift_rel": 0.5138780216054479,
+        "second_half_drift_rel": 0.02836887930745485
+      },
+      "impact": "The claimed below-one-percent drift is not supported by the report's own two-flow-through definition.",
+      "remediation": "Replace the claim with the recomputed values or provide a different predeclared stationarity criterion and its raw evidence."
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "title": "The legacy micro-loop reproduction command is stale",
+      "evidence": {
+        "document_command": "--windows 4 --iters 2",
+        "archived_window": 2,
+        "archived_iterations": 3
+      },
+      "impact": "A reader following the command does not reproduce the archived micro-loop record.",
+      "remediation": "Align the command with window=2 and iters=3, or archive a new record for the documented command."
+    },
+    {
+      "id": "F7",
+      "severity": "info",
+      "title": "Current L=120 repeats are deterministic, not an uncertainty estimate",
+      "evidence": {
+        "baseline_mean_cd": 0.30986770326711227,
+        "optimized_mean_cd": 0.3089135294106741,
+        "delta_cd": 0.0009541738564381452,
+        "improvement_rel": 0.0030792943129527377,
+        "repeat_spread_rel": 0.0
+      },
+      "impact": "Zero repeat spread must not be presented as statistical reproducibility or experimental validation.",
+      "remediation": "Label the repeats as bitwise deterministic and keep experimental error and independent verification separate."
+    }
+  ],
+  "summary": {
+    "source_files": 9,
+    "missing_references": 6,
+    "mapping_counts": {
+      "superseded": 3,
+      "partial": 1,
+      "blocked": 1,
+      "missing": 1
+    },
+    "completion_rows": 10,
+    "stale_completion_rows": 3,
+    "checks": 34,
+    "passed": 34,
+    "failed": 0,
+    "max_relative_difference": 0.0,
+    "remote_runs": 0,
+    "all_checks_pass": true
+  },
+  "disposition": "request_changes",
+  "review_status": "pending_independent_review"
+}

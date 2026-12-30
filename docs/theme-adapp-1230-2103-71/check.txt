@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "summary": {
+    "source_files": 9,
+    "missing_references": 6,
+    "mapping_counts": {
+      "superseded": 3,
+      "partial": 1,
+      "blocked": 1,
+      "missing": 1
+    },
+    "completion_rows": 10,
+    "stale_completion_rows": 3,
+    "checks": 34,
+    "passed": 34,
+    "failed": 0,
+    "max_relative_difference": 0.0,
+    "remote_runs": 0,
+    "all_checks_pass": true
+  }
+}
