@@ -1,0 +1,61 @@
+{
+  "schema": "suboff-x200-verification/v1",
+  "created_utc": "2026-12-30T14:47:11.943367+00:00",
+  "evidence_path": "docs/suboff_accuracy/X200_bfl_observer_audit.json",
+  "evidence_sha256": "e980d5b2be30a011f4aae0058a121bac3dbf45b1a2f54d9eae4d7dcd8659650e",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x200_bfl_observer_audit.py --out docs/suboff_accuracy/X200_bfl_observer_audit.json --markdown docs/suboff_accuracy/X200_bfl_observer_audit.md",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x200_test_bfl_observer_audit.py",
+      "exit_code": 0,
+      "result": "18 passed, 1 third-party warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tests/test_control_volume_force.py tests/test_force_convergence.py tests/test_bfl_suboff.py",
+      "exit_code": 0,
+      "result": "40 passed, 2 warnings"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x200_bfl_observer_audit.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x200_bfl_observer_audit.py": [],
+    "tools/suboff_accuracy/x200_test_bfl_observer_audit.py": [],
+    "docs/suboff_accuracy/X200_bfl_observer_audit.json": [],
+    "docs/suboff_accuracy/X200_bfl_observer_audit.md": [],
+    "docs/suboff_accuracy/X200_prereg.json": [],
+    "docs/suboff_accuracy/X200_verification.json": [],
+    "docs/suboff_accuracy/X200_report_receipt.json": []
+  },
+  "resources": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0,
+    "x200_pytest_wall_s": 14.77,
+    "related_pytest_wall_s": 13.36
+  },
+  "checks_not_run": [
+    "long-run stationarity",
+    "remote or GPU execution",
+    "grid convergence",
+    "experimental C_T accuracy",
+    "different-model independent review"
+  ],
+  "disposition": "pending independent review",
+  "report": {
+    "report_id": 40356,
+    "post_status": 200,
+    "readback_status": 200,
+    "payload_bytes": 138525,
+    "figures": 1,
+    "title_match": true,
+    "mission_match": true
+  }
+}
