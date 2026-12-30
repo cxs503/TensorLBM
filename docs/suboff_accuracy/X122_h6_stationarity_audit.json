@@ -1,0 +1,617 @@
+{
+  "schema": "x122-h6-stationarity-audit-v1",
+  "scope": {
+    "target": "H6",
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_C_T_accuracy_claim": false
+  },
+  "inputs": [
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63"
+    },
+    {
+      "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+      "sha256": "a6b851a721f10c25aaed4c0902f0010be4ebe27d3a1e55f953570cb19805ab85"
+    },
+    {
+      "path": "docs/suboff_accuracy/h6_existing_analysis.json",
+      "sha256": "f818f289708db81bfc3f326da640d297531ecab76911c9f4243dffc829ee813f"
+    },
+    {
+      "path": "tools/suboff_accuracy/h6_analysis.py",
+      "sha256": "7b557fab5cd4c022af3e7b0253492c3bb8044fd69c652a2901e24fea1faaae2d"
+    },
+    {
+      "path": "tools/suboff_accuracy/x49_bench_update.py",
+      "sha256": "62011eecf47059e11b2c92b0b5e3b678c4c17fd184427cd021933fceb2db2557"
+    },
+    {
+      "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+      "sha256": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+    }
+  ],
+  "h6_replay": {
+    "json_row_count": 15,
+    "markdown_table_row_count": 13,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "rows": [
+      {
+        "run_id": "S0-A1-G0",
+        "key": "ftt1_w10",
+        "archived_mean_ct": 0.07408739116743028,
+        "replayed_mean_ct": 0.07408739116743028,
+        "archived_ci95_pct": 198.31445882506927,
+        "replayed_ci95_pct": 198.31445882506927,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "key": "ftt1_w20",
+        "archived_mean_ct": 0.09762037523064362,
+        "replayed_mean_ct": 0.09762037523064362,
+        "archived_ci95_pct": 131.05777522776714,
+        "replayed_ci95_pct": 131.05777522776714,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "key": "ftt1_w40",
+        "archived_mean_ct": 0.07080016111255212,
+        "replayed_mean_ct": 0.07080016111255212,
+        "archived_ci95_pct": 106.50906667620941,
+        "replayed_ci95_pct": 106.50906667620941,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "key": "ftt2_w10",
+        "archived_mean_ct": 0.09762037523064362,
+        "replayed_mean_ct": 0.09762037523064362,
+        "archived_ci95_pct": 131.05777522776714,
+        "replayed_ci95_pct": 131.05777522776714,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "key": "ftt2_w20",
+        "archived_mean_ct": 0.07080016111255212,
+        "replayed_mean_ct": 0.07080016111255212,
+        "archived_ci95_pct": 106.50906667620941,
+        "replayed_ci95_pct": 106.50906667620941,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1-G0",
+        "key": "ftt2_w40",
+        "archived_mean_ct": 0.11180782894106053,
+        "replayed_mean_ct": 0.11180782894106053,
+        "archived_ci95_pct": 46.64403254314127,
+        "replayed_ci95_pct": 46.64403254314127,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1",
+        "key": "ftt1_w10",
+        "archived_mean_ct": 0.05354706700299956,
+        "replayed_mean_ct": 0.05354706700299956,
+        "archived_ci95_pct": 191.58276564911864,
+        "replayed_ci95_pct": 191.58276564911864,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1",
+        "key": "ftt1_w20",
+        "archived_mean_ct": 0.054597884392809624,
+        "replayed_mean_ct": 0.054597884392809624,
+        "archived_ci95_pct": 111.78882546464004,
+        "replayed_ci95_pct": 111.78882546464004,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A1",
+        "key": "ftt1_w40",
+        "archived_mean_ct": 0.07783167026296584,
+        "replayed_mean_ct": 0.07783167026296584,
+        "archived_ci95_pct": 30.509921778467614,
+        "replayed_ci95_pct": 30.509921778467614,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A3",
+        "key": "ftt1_w10",
+        "archived_mean_ct": 0.01711080891628671,
+        "replayed_mean_ct": 0.01711080891628671,
+        "archived_ci95_pct": 401.5566442570165,
+        "replayed_ci95_pct": 401.5566442570165,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A3",
+        "key": "ftt1_w20",
+        "archived_mean_ct": 0.008982758016175112,
+        "replayed_mean_ct": 0.008982758016175112,
+        "archived_ci95_pct": 358.56833754893375,
+        "replayed_ci95_pct": 358.56833754893375,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A3",
+        "key": "ftt1_w40",
+        "archived_mean_ct": 0.07255539462889692,
+        "replayed_mean_ct": 0.07255539462889692,
+        "archived_ci95_pct": 61.795787703923,
+        "replayed_ci95_pct": 61.795787703923,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A5",
+        "key": "ftt1_w10",
+        "archived_mean_ct": -0.003373970762351429,
+        "replayed_mean_ct": -0.003373970762351429,
+        "archived_ci95_pct": 2396.2887339323033,
+        "replayed_ci95_pct": 2396.2887339323033,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A5",
+        "key": "ftt1_w20",
+        "archived_mean_ct": 0.022430980260106346,
+        "replayed_mean_ct": 0.022430980260106346,
+        "archived_ci95_pct": 225.89051003177448,
+        "replayed_ci95_pct": 225.89051003177448,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      {
+        "run_id": "S0-A5",
+        "key": "ftt1_w40",
+        "archived_mean_ct": 0.029760605706168293,
+        "replayed_mean_ct": 0.029760605706168293,
+        "archived_ci95_pct": 143.47161602873877,
+        "replayed_ci95_pct": 143.47161602873877,
+        "archived_stationary": false,
+        "replayed_stationary": false,
+        "max_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      }
+    ],
+    "duplicate_groups": [
+      {
+        "run_id": "S0-A1-G0.json",
+        "keys": [
+          "ftt1_w20",
+          "ftt2_w10"
+        ]
+      },
+      {
+        "run_id": "S0-A1-G0.json",
+        "keys": [
+          "ftt1_w40",
+          "ftt2_w20"
+        ]
+      }
+    ]
+  },
+  "flow_through": [
+    {
+      "run_id": "S0-A1-G0",
+      "hull_length_lu": 30.0,
+      "domain_length_lu": 60.0,
+      "lattice_speed": 0.06,
+      "h6_ftt_steps": 500.0,
+      "protocol_ftt_steps": 1000.0,
+      "ratio_h6_to_protocol": 0.5,
+      "h6_total_ftt": 2.4,
+      "protocol_total_ftt": 1.2
+    },
+    {
+      "run_id": "S0-A1",
+      "hull_length_lu": 40.0,
+      "domain_length_lu": 80.0,
+      "lattice_speed": 0.06,
+      "h6_ftt_steps": 666.6666666666667,
+      "protocol_ftt_steps": 1333.3333333333335,
+      "ratio_h6_to_protocol": 0.5,
+      "h6_total_ftt": 1.7999999999999998,
+      "protocol_total_ftt": 0.8999999999999999
+    },
+    {
+      "run_id": "S0-A3",
+      "hull_length_lu": 40.0,
+      "domain_length_lu": 80.0,
+      "lattice_speed": 0.06,
+      "h6_ftt_steps": 666.6666666666667,
+      "protocol_ftt_steps": 1333.3333333333335,
+      "ratio_h6_to_protocol": 0.5,
+      "h6_total_ftt": 1.7999999999999998,
+      "protocol_total_ftt": 0.8999999999999999
+    },
+    {
+      "run_id": "S0-A5",
+      "hull_length_lu": 40.0,
+      "domain_length_lu": 80.0,
+      "lattice_speed": 0.06,
+      "h6_ftt_steps": 666.6666666666667,
+      "protocol_ftt_steps": 1333.3333333333335,
+      "ratio_h6_to_protocol": 0.5,
+      "h6_total_ftt": 1.7999999999999998,
+      "protocol_total_ftt": 0.8999999999999999
+    }
+  ],
+  "protocol_replay": [
+    {
+      "run_id": "S0-A1-G0",
+      "steps": 1200,
+      "warmup_steps": 600,
+      "protocol_ftt_steps": 1000.0,
+      "n_complete_ftt_blocks": 0,
+      "ci95_pct": null,
+      "stationary": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "h6_finite_ci95_row_count": 6
+    },
+    {
+      "run_id": "S0-A1",
+      "steps": 1200,
+      "warmup_steps": 600,
+      "protocol_ftt_steps": 1333.3333333333335,
+      "n_complete_ftt_blocks": 0,
+      "ci95_pct": null,
+      "stationary": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "h6_finite_ci95_row_count": 3
+    },
+    {
+      "run_id": "S0-A3",
+      "steps": 1200,
+      "warmup_steps": 600,
+      "protocol_ftt_steps": 1333.3333333333335,
+      "n_complete_ftt_blocks": 0,
+      "ci95_pct": null,
+      "stationary": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "h6_finite_ci95_row_count": 3
+    },
+    {
+      "run_id": "S0-A5",
+      "steps": 1200,
+      "warmup_steps": 600,
+      "protocol_ftt_steps": 1333.3333333333335,
+      "n_complete_ftt_blocks": 0,
+      "ci95_pct": null,
+      "stationary": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "h6_finite_ci95_row_count": 3
+    }
+  ],
+  "synthetic_counterexamples": [
+    {
+      "name": "constant_zero_warmup",
+      "description": "Constant C_T with no warm-up and no complete domain-FTT block.",
+      "h6_stationary_keys": [
+        "ftt1_w10",
+        "ftt1_w20",
+        "ftt1_w40"
+      ],
+      "h6_any_stationary": true,
+      "protocol_stationary": false,
+      "protocol_reasons": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "protocol_n_complete_ftt_blocks": 0,
+      "false_pass": true
+    },
+    {
+      "name": "low_noise_zero_warmup",
+      "description": "Low-amplitude deterministic noise with no warm-up.",
+      "h6_stationary_keys": [
+        "ftt1_w10",
+        "ftt1_w20",
+        "ftt1_w40"
+      ],
+      "h6_any_stationary": true,
+      "protocol_stationary": false,
+      "protocol_reasons": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "protocol_n_complete_ftt_blocks": 0,
+      "false_pass": true
+    },
+    {
+      "name": "periodic_zero_warmup",
+      "description": "Small periodic signal with no warm-up and fewer than eight domain-FTT blocks.",
+      "h6_stationary_keys": [
+        "ftt1_w10",
+        "ftt1_w20",
+        "ftt1_w40"
+      ],
+      "h6_any_stationary": true,
+      "protocol_stationary": false,
+      "protocol_reasons": [
+        "warmup_lt_2_ftt",
+        "fewer_than_8_complete_ftt_blocks"
+      ],
+      "protocol_n_complete_ftt_blocks": 0,
+      "false_pass": true
+    }
+  ],
+  "positive_control": {
+    "stationary": true,
+    "n_complete_ftt_blocks": 28,
+    "ci95_pct": 7.586425179954801e-05,
+    "reasons": []
+  },
+  "findings": [
+    {
+      "id": "X122-F1",
+      "severity": "high",
+      "blocking": true,
+      "category": "flow_through_uses_hull_length_not_domain_length",
+      "evidence": [
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 251,
+          "needle": "lattice_length = meta.get(\"hull_length_lu\""
+        },
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 26,
+          "needle": "return lattice_length / lattice_speed"
+        },
+        {
+          "path": "tools/suboff_accuracy/x49_bench_update.py",
+          "line": 376,
+          "needle": "streamwise domain cells / lattice_speed"
+        }
+      ],
+      "impact": "All four H6 flow-through times are exactly half the frozen domain-length value; warm-up and sampling budgets are understated by 2x.",
+      "remediation": "Define FTT as streamwise domain cells divided by lattice speed and replay the ladder before using H6 in the error budget."
+    },
+    {
+      "id": "X122-F2",
+      "severity": "high",
+      "blocking": true,
+      "category": "ci95_uses_equal_blocks_not_complete_ftt_blocks",
+      "evidence": [
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 139,
+          "needle": "n_blocks = max(8, len(sub_values) // 10)"
+        },
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 140,
+          "needle": "block_means = block_average(sub_values, n_blocks)"
+        },
+        {
+          "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+          "line": 227,
+          "needle": "if n_complete >= min_blocks:"
+        }
+      ],
+      "impact": "H6 reports finite CI95 values for all 15 windows, while the frozen protocol has fewer than eight complete FTT blocks in every real run and therefore no valid CI95.",
+      "remediation": "Use complete untruncated FTT blocks and report CI95 as unavailable when fewer than eight blocks exist."
+    },
+    {
+      "id": "X122-F3",
+      "severity": "high",
+      "blocking": true,
+      "category": "stationarity_omits_warmup_and_window_preconditions",
+      "evidence": [
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 151,
+          "needle": "half_test[\"rel_diff_pct\"] <= 2.0"
+        },
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 153,
+          "needle": "and ci95_pct <= 1.0"
+        },
+        {
+          "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+          "line": 247,
+          "needle": "warmup_ok = warmup_ftt >= 2.0"
+        },
+        {
+          "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+          "line": 248,
+          "needle": "window_ok = window_fraction >= min_window_fraction"
+        }
+      ],
+      "impact": "A constant or low-noise 1200-step series with zero warm-up is called stationary by H6 even though it has no complete domain-FTT block; three synthetic classes reproduce this false pass.",
+      "remediation": "Require warm-up >=2 FTT, sampling window >=20% of total steps, and >=8 complete FTT blocks before evaluating the three statistical items."
+    },
+    {
+      "id": "X122-F4",
+      "severity": "medium",
+      "blocking": false,
+      "category": "report_threshold_disagrees_with_code_and_protocol",
+      "evidence": [
+        {
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "line": 59,
+          "needle": "far exceeding the 10% threshold"
+        },
+        {
+          "path": "tools/suboff_accuracy/h6_analysis.py",
+          "line": 151,
+          "needle": "half_test[\"rel_diff_pct\"] <= 2.0"
+        },
+        {
+          "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+          "line": 188,
+          "needle": "half_window_diff_threshold_pct: float = 2.0"
+        }
+      ],
+      "impact": "The report's 10% split-half threshold is five times the frozen 2% threshold and contradicts its own implementation.",
+      "remediation": "Bind report numbers to code constants or generate the report from the validated contract."
+    },
+    {
+      "id": "X122-F5",
+      "severity": "medium",
+      "blocking": false,
+      "category": "report_warmup_recommendation_disagrees_with_protocol",
+      "evidence": [
+        {
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "line": 87,
+          "needle": "**Warmup**: ≥5 flow-through-times (FTT)"
+        },
+        {
+          "path": "tools/suboff_accuracy/x59_stationarity_gate.py",
+          "line": 247,
+          "needle": "warmup_ok = warmup_ftt >= 2.0"
+        }
+      ],
+      "impact": "The report recommends >=5 FTT while the frozen protocol requires >=2 FTT; H6 itself performs no warm-up check.",
+      "remediation": "State the frozen >=2 FTT precondition separately from any optional longer-warm-up recommendation."
+    },
+    {
+      "id": "X122-F6",
+      "severity": "medium",
+      "blocking": false,
+      "category": "statistical_error_attribution_not_supported_by_protocol_ci",
+      "evidence": [
+        {
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "line": 75,
+          "needle": "**Answer**: Nearly 100%."
+        },
+        {
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "line": 130,
+          "needle": "primarily due to insufficient statistical sampling"
+        }
+      ],
+      "impact": "Because protocol CI95 is unavailable for all four real runs, H6's arbitrary-block intervals cannot quantify the fraction of error attributable to statistics.",
+      "remediation": "Replace the causal percentage with 'not identifiable from the archived runs' until protocol-valid long runs exist."
+    },
+    {
+      "id": "X122-F7",
+      "severity": "low",
+      "blocking": false,
+      "category": "markdown_table_silently_omits_duplicate_json_keys",
+      "evidence": [
+        {
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "category": "table_row_count",
+          "value": 13
+        },
+        {
+          "path": "docs/suboff_accuracy/h6_existing_analysis.json",
+          "category": "window_key_count",
+          "value": 15
+        }
+      ],
+      "impact": "The JSON contains ftt2_w10 and ftt2_w20, which duplicate earlier tail windows; the Markdown table omits them without declaring deduplication.",
+      "remediation": "Label the table as deduplicated or list all 15 keys with their duplicate relationship."
+    },
+    {
+      "id": "X122-F8",
+      "severity": "medium",
+      "blocking": false,
+      "category": "absolute_workspace_path_in_public_report",
+      "evidence": [
+        {
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "line": 151,
+          "category": "absolute_workspace_path"
+        }
+      ],
+      "impact": "The report contains an absolute workspace path, violating the public-content red line.",
+      "remediation": "Replace it with a repository-relative reproduction command."
+    }
+  ],
+  "summary": {
+    "h6_rows_reproduced": 15,
+    "h6_markdown_rows": 13,
+    "max_rel_diff": 0.0,
+    "ftt_ratio_half_count": 4,
+    "protocol_ci_null_count": 4,
+    "h6_finite_ci95_row_count": 15,
+    "synthetic_false_pass_count": 3,
+    "blocking_finding_count": 3,
+    "contract_finding_count": 8,
+    "real_not_stationary_conclusion_preserved": true,
+    "positive_control_passed": true,
+    "audit_hypothesis_supported": true,
+    "gate_pass": false
+  }
+}
