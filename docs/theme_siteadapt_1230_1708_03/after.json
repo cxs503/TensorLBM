@@ -1,0 +1,4785 @@
+{
+  "new_cases": {
+    "rows": [
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -1022,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 0,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            2.2250738585072014e-308
+          ],
+          [
+            2.2250738585072014e-308,
+            2.2250738585072014e-308
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -900,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 1,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            -1.1830521861667747e-271
+          ],
+          [
+            -1.1830521861667747e-271,
+            1.1830521861667747e-271
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -750,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 2,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            1.688508503057271e-226
+          ],
+          [
+            1.688508503057271e-226,
+            1.688508503057271e-226
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -600,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 3,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            -2.409919865102884e-181
+          ],
+          [
+            -2.409919865102884e-181,
+            2.409919865102884e-181
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -500,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 4,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            3.054936363499605e-151
+          ],
+          [
+            3.054936363499605e-151,
+            3.054936363499605e-151
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -400,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 5,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            -3.8725919148493183e-121
+          ],
+          [
+            -3.8725919148493183e-121,
+            3.8725919148493183e-121
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -300,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 6,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            4.909093465297727e-91
+          ],
+          [
+            4.909093465297727e-91,
+            4.909093465297727e-91
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -250,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 7,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            -5.527147875260445e-76
+          ],
+          [
+            -5.527147875260445e-76,
+            5.527147875260445e-76
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -200,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 8,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            6.223015277861142e-61
+          ],
+          [
+            6.223015277861142e-61,
+            6.223015277861142e-61
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -150,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 9,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            -7.006492321624085e-46
+          ],
+          [
+            -7.006492321624085e-46,
+            7.006492321624085e-46
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -100,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 10,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            7.888609052210118e-31
+          ],
+          [
+            7.888609052210118e-31,
+            7.888609052210118e-31
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": false,
+        "equilibrated_two_sided_residual": null,
+        "error_type": "RuntimeError",
+        "exponent": -52,
+        "false_accept": false,
+        "fixed_finite": false,
+        "index": 11,
+        "key_relative_error": null,
+        "legacy_rescaling_finite": true,
+        "matrix": [
+          [
+            8.98846567431158e+307,
+            -2.220446049250313e-16
+          ],
+          [
+            -2.220446049250313e-16,
+            2.220446049250313e-16
+          ]
+        ],
+        "original_left_residual": null,
+        "original_right_residual": null,
+        "relative_frobenius_error": null,
+        "shape": [
+          2,
+          2
+        ]
+      }
+    ],
+    "summary": {
+      "candidate_residual_passes": 0,
+      "cases": 12,
+      "false_accepts": 0,
+      "finite_returns": 0,
+      "max_key_relative_error": 0.0,
+      "max_original_left_residual": 0.0
+    }
+  },
+  "original_cases": {
+    "counterexamples": [
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 3.3332844971490145e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.110142351991918e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.9976021664879227e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.1077142133480604e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.1368683772161603e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.664928603652751e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 7.41073868937292e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.6973457881668981e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.526512829121202e-14,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.886729263088973e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.2860975266068878e-15,
+        "shape": [
+          4,
+          4
+        ]
+      }
+    ],
+    "family": [
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 3.3332844971490145e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.110142351991918e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.9976021664879227e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.1077142133480604e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.1368683772161603e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.664928603652751e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 7.41073868937292e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.6973457881668981e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.526512829121202e-14,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.886729263088973e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.2860975266068878e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.78338462723697e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.996979392768441e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.1401261883500818e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.3522516439934407e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.497135086198312e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0238460475109825e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.742021706793442e-18,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.0659442079008485e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 5.329070518200751e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0657360512475061e-14,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.547473508864641e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2990666485232505e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 6.673550601021816e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 6.17059399965462e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.821210263296962e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.3656576683309524e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 6.821210263296962e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.754207724904682e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 7.958078640513122e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4849958014564318e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 9.094947017729282e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.3025807499991406e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.031975480018183e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4988620696161636e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 1.1368683772161603e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.04462950688391e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.157823647420357e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 5.684515358428399e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.7000623958883807e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.684237806060323e-13,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 9.094947017729282e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 6.821349041175041e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 1.5102363803976004e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.4743938453968743e-13,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.8189894035458565e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.38975720893098e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.1227464230832993e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.8421510106350216e-13,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.2737367544323206e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.732797759865857e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 3.8424263770764355e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.6449464670592106e-13,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.7642332867117148e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.955384008479341e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 3.637978807091713e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.5043514624624405e-13,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.405530143220054e-19,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 8.881851959637033e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 4.218847493575595e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 8.881743539750654e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.115779814869029e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 7.81497089263894e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.524402390802288e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.1768408953772864e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.4435026230007914e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.000888343900442e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.304516034989411e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 2.1827872842550278e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.086841913778974e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.2665249504741084e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2989642422399274e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.983256465246433e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 3.3332844971490145e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.110142351991918e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.9976021664879227e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.1077142133480604e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.1368683772161603e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.664928603652751e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 7.41073868937292e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.6973457881668981e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.526512829121202e-14,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.886729263088973e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.2860975266068878e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.78338462723697e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.996979392768441e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.1401261883500818e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.3522516439934407e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.497135086198312e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0238460475109825e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.742021706793442e-18,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.0659442079008485e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 5.329070518200751e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0657360512475061e-14,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.547473508864641e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2990666485232505e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 6.673550601021816e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 6.17059399965462e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.821210263296962e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.3656576683309524e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 6.821210263296962e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.754207724904682e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 7.958078640513122e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4849958014564318e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 9.094947017729282e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.3025807499991406e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.031975480018183e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4988620696161636e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 1.1368683772161603e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.04462950688391e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.157823647420357e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 5.684515358428399e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.7000623958883807e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.684237806060323e-13,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 9.094947017729282e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 6.821349041175041e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 1.5102363803976004e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.4743938453968743e-13,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.8189894035458565e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.38975720893098e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.1227464230832993e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.8421510106350216e-13,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.2737367544323206e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.732797759865857e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 3.8424263770764355e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.6449464670592106e-13,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.7642332867117148e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.955384008479341e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 3.637978807091713e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.5043514624624405e-13,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.405530143220054e-19,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 8.881851959637033e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 4.218847493575595e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 8.881743539750654e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.115779814869029e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 7.81497089263894e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.524402390802288e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.1768408953772864e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.4435026230007914e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.000888343900442e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.304516034989411e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 2.1827872842550278e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.086841913778974e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.2665249504741084e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2989642422399274e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.983256465246433e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 3.3332844971490145e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.110142351991918e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.9976021664879227e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.1077142133480604e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.1368683772161603e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.664928603652751e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 7.41073868937292e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.6973457881668981e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.526512829121202e-14,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.886729263088973e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.2860975266068878e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.78338462723697e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.996979392768441e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.1401261883500818e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.3522516439934407e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.497135086198312e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0238460475109825e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.742021706793442e-18,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.0659442079008485e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 5.329070518200751e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0657360512475061e-14,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.547473508864641e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2990666485232505e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 6.673550601021816e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 6.17059399965462e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.821210263296962e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.3656576683309524e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 6.821210263296962e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.754207724904682e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 7.958078640513122e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4849958014564318e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 9.094947017729282e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.3025807499991406e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.031975480018183e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4988620696161636e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 1.1368683772161603e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.04462950688391e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.157823647420357e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 5.684515358428399e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.7000623958883807e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.684237806060323e-13,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 9.094947017729282e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 6.821349041175041e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 1.5102363803976004e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.4743938453968743e-13,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.8189894035458565e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.38975720893098e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.1227464230832993e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.8421510106350216e-13,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.2737367544323206e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.732797759865857e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 3.8424263770764355e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.6449464670592106e-13,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.7642332867117148e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.955384008479341e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 3.637978807091713e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.5043514624624405e-13,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.405530143220054e-19,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 8.881851959637033e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 4.218847493575595e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 8.881743539750654e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.115779814869029e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 7.81497089263894e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.524402390802288e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.1768408953772864e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.4435026230007914e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.000888343900442e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.304516034989411e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 2.1827872842550278e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.086841913778974e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.2665249504741084e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2989642422399274e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.983256465246433e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 3.3332844971490145e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.110142351991918e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.9976021664879227e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.1077142133480604e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.1368683772161603e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.664928603652751e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 7.41073868937292e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.6973457881668981e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.526512829121202e-14,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.886729263088973e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.2860975266068878e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.78338462723697e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.996979392768441e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.1401261883500818e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.3522516439934407e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.497135086198312e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0238460475109825e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.742021706793442e-18,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.0659442079008485e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 5.329070518200751e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0657360512475061e-14,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.547473508864641e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2990666485232505e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 6.673550601021816e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 6.17059399965462e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.821210263296962e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.3656576683309524e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 6.821210263296962e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.754207724904682e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 7.958078640513122e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4849958014564318e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 9.094947017729282e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.3025807499991406e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.031975480018183e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4988620696161636e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 1.1368683772161603e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.04462950688391e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.157823647420357e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 5.684515358428399e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.7000623958883807e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.684237806060323e-13,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 9.094947017729282e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 6.821349041175041e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 1.5102363803976004e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.4743938453968743e-13,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.8189894035458565e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.38975720893098e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.1227464230832993e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.8421510106350216e-13,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.2737367544323206e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.732797759865857e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 3.8424263770764355e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.6449464670592106e-13,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.7642332867117148e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.955384008479341e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 3.637978807091713e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.5043514624624405e-13,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.405530143220054e-19,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 8.881851959637033e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 4.218847493575595e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 8.881743539750654e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.115779814869029e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 7.81497089263894e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.524402390802288e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.1768408953772864e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.4435026230007914e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.000888343900442e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.304516034989411e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 2.1827872842550278e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.086841913778974e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.2665249504741084e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2989642422399274e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.983256465246433e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 3.3332844971490145e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.110142351991918e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.9976021664879227e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.1077142133480604e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.1368683772161603e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.664928603652751e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 7.41073868937292e-14,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.6973457881668981e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.526512829121202e-14,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 3.886729263088973e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.498621736410825e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.2860975266068878e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.78338462723697e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.996979392768441e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2493108682054124e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.1401261883500818e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.3522516439934407e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 4.497135086198312e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.99724347282165e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0009765625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.001953125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0009765625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.001953125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0009765625
+          ]
+        ],
+        "original_left_residual": 2.2737367544323206e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0238460475109825e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.742021706793442e-18,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.0659442079008485e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 5.329070518200751e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 1.0657360512475061e-14,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 4.547473508864641e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2990666485232505e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 6.673550601021816e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 6.17059399965462e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.821210263296962e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.3656576683309524e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.990660123939097e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 6.821210263296962e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.754207724904682e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 7.958078640513122e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4849958014564318e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.495330061969549e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125
+          ]
+        ],
+        "original_left_residual": 9.094947017729282e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.3025807499991406e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 8.031975480018183e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.4988620696161636e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2476650309847743e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.000244140625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.00048828125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.000244140625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.00048828125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.000244140625
+          ]
+        ],
+        "original_left_residual": 1.1368683772161603e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.04462950688391e-15,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 6.157823647420357e-17,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 5.684515358428399e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.7000623958883807e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.684237806060323e-13,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 9.094947017729282e-13,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 6.821349041175041e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 1.5102363803976004e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.4743938453968743e-13,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.8189894035458565e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.38975720893098e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.2472535716796147e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 2.1227464230832993e-13,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.8421510106350216e-13,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.2737367544323206e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.732797759865857e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.989014286718459e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125
+          ]
+        ],
+        "original_left_residual": 3.8424263770764355e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.6449464670592106e-13,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.7642332867117148e-12,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 7.955384008479341e-13,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.494507143359229e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.00006103515625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0001220703125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.00006103515625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0001220703125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.00006103515625
+          ]
+        ],
+        "original_left_residual": 3.637978807091713e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 2.5043514624624405e-13,
+        "shape": [
+          6,
+          6
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.405530143220054e-19,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 8.881851959637033e-15,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 4.218847493575595e-15,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 8.881743539750654e-15,
+        "shape": [
+          2,
+          2
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.115779814869029e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 7.81497089263894e-12,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 5.524402390802288e-15,
+        "shape": [
+          3,
+          3
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.0913936421275139e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.1768408953772864e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            4.49430141370665e+307,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            4.49423283715579e+307,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            2.247116418577895e+307,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.4435026230007914e-15,
+        "shape": [
+          4,
+          4
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 2.000888343900442e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.304516034989411e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            2.247150706853325e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0
+          ],
+          [
+            1.1235582092889474e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0
+          ],
+          [
+            2.247116418577895e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125
+          ]
+        ],
+        "original_left_residual": 2.1827872842550278e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 4.086841913778974e-15,
+        "shape": [
+          5,
+          5
+        ]
+      },
+      {
+        "accepted": true,
+        "equilibrated_two_sided_residual": 1.2665249504741084e-11,
+        "error_type": null,
+        "fixed_finite": true,
+        "key_relative_error": 1.2989642422399274e-14,
+        "legacy_rescaling_finite": false,
+        "matrix": [
+          [
+            8.9886028274133e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0000152587890625,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.000030517578125,
+            2.0,
+            2.0,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0000152587890625,
+            1.0,
+            1.0
+          ],
+          [
+            8.98846567431158e+307,
+            2.0,
+            2.0,
+            2.0,
+            2.000030517578125,
+            2.0
+          ],
+          [
+            4.49423283715579e+307,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0000152587890625
+          ]
+        ],
+        "original_left_residual": 1.4551915228366852e-11,
+        "original_right_residual": Infinity,
+        "relative_frobenius_error": 3.983256465246433e-15,
+        "shape": [
+          6,
+          6
+        ]
+      }
+    ],
+    "summary": {
+      "family_accepted": 100,
+      "fixed_counterexamples_accepted": 3,
+      "legacy_counterexample_failures": 3,
+      "max_equilibrated_two_sided_residual": 2.000888343900442e-11,
+      "max_relative_frobenius_error": 5.684237806060323e-13,
+      "passed": true
+    }
+  },
+  "reference": {
+    "input": "stored float64 matrix entries",
+    "method": "independent 80-digit Decimal Gauss-Jordan inverse",
+    "qualification": "numerical regression reference; not experimental data"
+  },
+  "schema": "tensorlbm-inverse-underflow-guard/1",
+  "source_path": "src/tensorlbm/linalg_safe.py",
+  "source_sha256": "9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb71dda4542a3",
+  "summary": {
+    "guarded": true,
+    "new_cases": 12,
+    "new_false_accepts": 0,
+    "new_finite_returns": 0,
+    "new_runtime_error_rejections": 12,
+    "original_counterexamples_accepted": 3,
+    "original_family_accepted": 100,
+    "original_max_equilibrated_two_sided_residual": 2.000888343900442e-11,
+    "original_max_relative_frobenius_error": 5.684237806060323e-13
+  },
+  "thresholds": {
+    "equilibrated_residual_max_exclusive": 1e-10,
+    "relative_frobenius_max": 1e-12
+  }
+}
