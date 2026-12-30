@@ -1,0 +1,440 @@
+{
+  "canonical_injection_suite": {
+    "mutations": [
+      {
+        "name": "ct_normalization_missing_dynamic_pressure",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "ct_normalization_ambiguous_may",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "ct_normalization_undefined_analytic",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "ct_normalization must match the complete canonical dynamic-pressure formula"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "ct_ref_normalization_no_conversion",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "ct_ref_normalization_ambiguous_may",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "ct_ref_normalization_missing_conversion_semantics",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "ct_ref_normalization must explicitly state the WSA-to-analytic conversion"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "reference_conversion_factor_plus_1pct",
+        "predicted_x157_false_accept": false,
+        "x157_errors": [
+          "reference_conversion_factor relative error 0.01000000000000004 exceeds 9.9999999999999998e-13"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "reference_conversion_factor relative error 0.01000000000000004 exceeds 9.9999999999999998e-13"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "summary_ct_over_cd_scaled_error_plus_1pct",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "summary.ct_over_cd_scaled_error does not match the canonical repaired value"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "summary_ct_over_cd_scaled_error_missing",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [
+          "missing summary.ct_over_cd_scaled_error"
+        ],
+        "x157_outcome": "correct_rejection",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "missing summary.ct_over_cd_scaled_error",
+          "missing summary.ct_over_cd_scaled_error"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "summary_max_fx_summary_scaled_error_plus_1pct",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "summary.max_fx_summary_scaled_error does not match the canonical repaired value"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "grid_cell_count_coherent_wrong",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "checks[grid_cell_count].actual does not match the canonical repaired value",
+          "checks[grid_cell_count].expected does not match the canonical repaired value"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "fabricated_passing_check",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "summary.n_checks does not match the canonical repaired value",
+          "summary.n_pass does not match the canonical repaired value",
+          "unexpected non-canonical checks: fabricated_audit_check"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "ratio_check_detail_claims_wsa",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "checks[ct_over_cd_equals_area_ratio].detail does not match the canonical repaired value"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "summary_fx_last_scaled_error_plus_1pct",
+        "predicted_x157_false_accept": true,
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "summary.fx_last_scaled_error does not match the canonical repaired value"
+        ],
+        "x161_outcome": "correct_rejection"
+      }
+    ],
+    "n_mutations": 14,
+    "n_prediction_mismatch": 1,
+    "n_x157_false_accept": 6,
+    "n_x161_strict_rejected": 14
+  },
+  "checks_not_run": [
+    "No flow solver, field output, grid study, or remote computation was run.",
+    "No different-model or human review was performed.",
+    "Concurrency, permissions, rollback, and resource-exhaustion behavior were not tested.",
+    "The full repository test suite was not run."
+  ],
+  "disposition": "request_changes",
+  "evidence_type_suite": {
+    "controls": [
+      {
+        "name": "unchanged",
+        "x157_check_evidence_accepted": true,
+        "x161_strict_check_evidence_accepted": true
+      },
+      {
+        "name": "reversed_key_order",
+        "x157_check_evidence_accepted": true,
+        "x161_strict_check_evidence_accepted": true
+      },
+      {
+        "name": "compact_separators",
+        "x157_check_evidence_accepted": true,
+        "x161_strict_check_evidence_accepted": true
+      },
+      {
+        "name": "indent4",
+        "x157_check_evidence_accepted": true,
+        "x161_strict_check_evidence_accepted": true
+      }
+    ],
+    "mutations": [
+      {
+        "name": "summary_n_mutations_int_to_float",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "summary_n_cases_int_to_float",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "scope_solver_steps_int_to_false",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "scope_remote_jobs_int_to_false",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "scope_gpu_jobs_int_to_false",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "summary_node_hours_float_to_false",
+        "x157_check_evidence_accepted": false,
+        "x157_outcome": "correct_rejection",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "mutation_bool_to_int",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "control_bool_to_float",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "reference_samples_float_to_int",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "recompute_n_cases_int_to_float",
+        "x157_check_evidence_accepted": true,
+        "x157_outcome": "false_accept",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "summary_node_hours_signed_zero",
+        "x157_check_evidence_accepted": false,
+        "x157_outcome": "correct_rejection",
+        "x161_outcome": "correct_rejection",
+        "x161_strict_check_evidence_accepted": false
+      }
+    ],
+    "n_controls": 4,
+    "n_mutations": 11,
+    "n_x157_false_accept": 9,
+    "n_x161_controls_accepted": 4,
+    "n_x161_strict_rejected": 11
+  },
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": {
+        "n_predeclared_false_accept": 9,
+        "n_predeclared_mutations": 11,
+        "n_supplementary_false_accept": 2,
+        "n_supplementary_mutations": 2
+      },
+      "finding": "X157 accepts all 11 predeclared bool/int, int/float, and signed-zero evidence mutations because Python dictionary equality coerces numeric and boolean types.",
+      "id": "X161-F1",
+      "likelihood": "certain",
+      "remediation": "Compare parsed evidence with exact JSON types and float.hex signed-zero semantics before accepting the Markdown companion.",
+      "scope": "X157 check_evidence JSON type contract",
+      "severity": "high"
+    },
+    {
+      "blocking": true,
+      "evidence": {
+        "n_predeclared_false_accept": 6,
+        "n_predeclared_mutations": 14,
+        "n_prediction_mismatch": 1,
+        "n_supplementary_false_accept": 2,
+        "n_supplementary_mutations": 2
+      },
+      "finding": "X157 trusts the caller-supplied canonical_case; injecting the mutated case as canonical bypasses four summary and three embedded-check semantic mutations.",
+      "id": "X161-F2",
+      "likelihood": "certain",
+      "remediation": "Derive the canonical case from pinned target artifacts and reject any supplied canonical_case that is not semantically identical to that derivation.",
+      "scope": "X157 strict_validate_case canonical_case authority",
+      "severity": "high"
+    },
+    {
+      "blocking": false,
+      "evidence": {
+        "n_controls": 4,
+        "n_x161_controls_accepted": 4
+      },
+      "finding": "Key order and whitespace-only JSON variants remain acceptable, so strict type checking need not reject harmless serialization changes.",
+      "id": "X161-F3",
+      "likelihood": "certain",
+      "remediation": "Retain format-insensitive parsing while enforcing exact JSON value types.",
+      "scope": "X157 legal evidence formatting controls",
+      "severity": "info"
+    }
+  ],
+  "overstated_claims": [
+    "The audit proves evidence-gate defects, not fabrication or physical inaccuracy of any simulated force.",
+    "The X161 reference checker remains pending independent review and is not proof of engineering usability.",
+    "No physical C_T accuracy, stationarity, or experimental-error claim is made by this static audit."
+  ],
+  "schema": "suboff-accuracy/x161-x157-strict-gate-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_assessed": false
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X161_prereg.json": "927e5ca64e26142e084ecbb6ce2a58a2becb2d9026883dde624e4875ec8d3f3e",
+    "tools/suboff_accuracy/x161_test_x157_strict_gate_audit.py": "e3b6f466f329f377bb0a8d55d88de7fa18f6da1f372f918c362d23a6e74b156a",
+    "tools/suboff_accuracy/x161_x157_strict_gate_audit.py": "894bf1f89822e56e7f4472858fb4c40287ecb4fef0c6f9d7d634445b50a84e8f"
+  },
+  "summary": {
+    "n_evidence_type_mutations": 11,
+    "n_injection_prediction_mismatch": 1,
+    "n_legal_controls": 4,
+    "n_semantic_injections": 14,
+    "n_supplementary_evidence_mutations": 2,
+    "n_supplementary_injections": 2,
+    "n_x157_evidence_false_accept": 9,
+    "n_x157_injection_false_accept": 6,
+    "n_x157_supplementary_evidence_false_accept": 2,
+    "n_x157_supplementary_injection_false_accept": 2,
+    "n_x161_evidence_strict_rejected": 11,
+    "n_x161_injection_strict_rejected": 14,
+    "n_x161_legal_controls_accepted": 4,
+    "n_x161_supplementary_evidence_strict_rejected": 2,
+    "n_x161_supplementary_injection_strict_rejected": 2
+  },
+  "supplementary_evidence_suite": {
+    "mutations": [
+      {
+        "name": "scope_node_hours_float_to_false",
+        "phase": "post_observation_supplementary",
+        "x157_check_evidence_accepted": true,
+        "x161_strict_check_evidence_accepted": false
+      },
+      {
+        "name": "scope_node_hours_signed_zero",
+        "phase": "post_observation_supplementary",
+        "x157_check_evidence_accepted": true,
+        "x161_strict_check_evidence_accepted": false
+      }
+    ],
+    "n_mutations": 2,
+    "n_x157_false_accept": 2,
+    "n_x161_strict_rejected": 2
+  },
+  "supplementary_injection_suite": {
+    "mutations": [
+      {
+        "name": "summary_max_fx_summary_scaled_error_missing",
+        "phase": "post_observation_supplementary",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "missing summary.max_fx_summary_scaled_error"
+        ],
+        "x161_outcome": "correct_rejection"
+      },
+      {
+        "name": "summary_fx_last_scaled_error_missing",
+        "phase": "post_observation_supplementary",
+        "x157_errors": [],
+        "x157_outcome": "false_accept",
+        "x161_errors": [
+          "canonical_case does not match the independently derived canonical case",
+          "missing summary.fx_last_scaled_error"
+        ],
+        "x161_outcome": "correct_rejection"
+      }
+    ],
+    "n_mutations": 2,
+    "n_x157_false_accept": 2,
+    "n_x161_strict_rejected": 2
+  },
+  "target": {
+    "artifact_sha256": {
+      "docs/suboff_accuracy/X157_prereg.json": "d3d7757511a29106efafb43157fb9106661fadfc62415206bae269c584395983",
+      "docs/suboff_accuracy/X157_x153_strict_gate_audit.json": "fab7778f0233ec4721e443b70c09f99c46794878369e250d701602ac7e40f4da",
+      "docs/suboff_accuracy/X157_x153_strict_gate_audit.md": "7d518d4c10a81fb2a08ad799a68f0427a8e88fcbef4b4262411e8bd592e56848",
+      "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py": "6a4349a9f5941138697c784227dfe58ab9511b2bc56f3ff382f76c77d838a7ad",
+      "tools/suboff_accuracy/x157_x153_strict_gate_audit.py": "e0d771c229d971619a3d454a7ed9ddb68dba6cbb32f7cd7e1e235f1ced9d1b18"
+    },
+    "commit": "9bc1e908241c74c92b37922878724eec919afad9",
+    "prereg_sha256": "927e5ca64e26142e084ecbb6ce2a58a2becb2d9026883dde624e4875ec8d3f3e"
+  }
+}
