@@ -1,0 +1,446 @@
+{
+  "config": {
+    "device": "cpu",
+    "dtype": "float64",
+    "iterations_per_repeat": 120,
+    "max_fd_relative_error": 1e-06,
+    "measurement_order": "rotating deterministic implementation order",
+    "repeats": 7,
+    "required_reduction": 0.1,
+    "required_scopes": 2,
+    "seed": 71,
+    "threads": 1,
+    "warmup_per_scope": 5
+  },
+  "environment": {
+    "torch_version": "2.7.1"
+  },
+  "gate": {
+    "fd_pass": true,
+    "parity_pass": true,
+    "pass": true,
+    "performance_scopes": 3,
+    "suboff_pass": true
+  },
+  "rows": [
+    {
+      "finite_difference": {
+        "ad_directional": -196.3661602871273,
+        "fd_directional": -196.3661561603658,
+        "relative_error": 2.1015644905657034e-08,
+        "step": 1e-06
+      },
+      "parity": {
+        "forward_bitwise": true,
+        "forward_max_abs_diff": 0.0,
+        "hvp_bitwise": true,
+        "hvp_max_abs_diff": 0.0,
+        "probe_bitwise": true,
+        "state_gradient_bitwise": true,
+        "state_gradient_max_abs_diff": 0.0,
+        "tau_gradient_bitwise": true,
+        "weight_gradient_bitwise": true
+      },
+      "reference": {
+        "backward_us": {
+          "count": 7,
+          "max_us": 4195.450494686763,
+          "median_us": 4068.952767799298,
+          "min_us": 3939.5714178681374,
+          "samples_us": [
+            4022.854473441839,
+            4081.0550563037395,
+            4028.448803971211,
+            4075.236556430658,
+            4068.952767799298,
+            4195.450494686763,
+            3939.5714178681374
+          ]
+        },
+        "forward_us": {
+          "count": 7,
+          "max_us": 3450.6618976593018,
+          "median_us": 3340.2886552115283,
+          "min_us": 3263.678060223659,
+          "samples_us": [
+            3312.9047912855945,
+            3376.367222517729,
+            3326.5836847325168,
+            3366.511594504118,
+            3340.2886552115283,
+            3450.6618976593018,
+            3263.678060223659
+          ]
+        },
+        "total_us": {
+          "count": 7,
+          "max_us": 7646.112392346065,
+          "median_us": 7409.241423010826,
+          "min_us": 7203.249478091796,
+          "samples_us": [
+            7335.759264727433,
+            7457.422278821468,
+            7355.032488703728,
+            7441.748150934775,
+            7409.241423010826,
+            7646.112392346065,
+            7203.249478091796
+          ]
+        }
+      },
+      "roll": {
+        "backward_us": {
+          "count": 7,
+          "max_us": 3376.496614267429,
+          "median_us": 3300.9125540653863,
+          "min_us": 3227.995801717043,
+          "samples_us": [
+            3273.3154172698655,
+            3368.1517466902733,
+            3259.238041937351,
+            3300.9125540653863,
+            3376.496614267429,
+            3335.945432384809,
+            3227.995801717043
+          ]
+        },
+        "forward_us": {
+          "count": 7,
+          "max_us": 1648.8042970498402,
+          "median_us": 1610.1690630118053,
+          "min_us": 1574.698214729627,
+          "samples_us": [
+            1603.8266010582447,
+            1616.4919982353847,
+            1593.8927109042804,
+            1610.1690630118053,
+            1648.8042970498402,
+            1623.49296733737,
+            1574.698214729627
+          ]
+        },
+        "total_us": {
+          "count": 7,
+          "max_us": 5025.300911317269,
+          "median_us": 4911.081617077191,
+          "min_us": 4802.69401644667,
+          "samples_us": [
+            4877.142018328111,
+            4984.643744925658,
+            4853.130752841632,
+            4911.081617077191,
+            5025.300911317269,
+            4959.4383997221785,
+            4802.69401644667
+          ]
+        }
+      },
+      "scope": "periodic",
+      "shape": [
+        8,
+        8,
+        8
+      ],
+      "total_reduction": 0.3371680936425041
+    },
+    {
+      "finite_difference": {
+        "ad_directional": 1340.3730459891335,
+        "fd_directional": 1340.37304087542,
+        "relative_error": 3.8151420284127015e-09,
+        "step": 1e-06
+      },
+      "parity": {
+        "forward_bitwise": true,
+        "forward_max_abs_diff": 0.0,
+        "hvp_bitwise": true,
+        "hvp_max_abs_diff": 0.0,
+        "probe_bitwise": true,
+        "state_gradient_bitwise": true,
+        "state_gradient_max_abs_diff": 0.0,
+        "tau_gradient_bitwise": true,
+        "weight_gradient_bitwise": true
+      },
+      "reference": {
+        "backward_us": {
+          "count": 7,
+          "max_us": 4895.940950761239,
+          "median_us": 4845.902354766925,
+          "min_us": 4820.248453567426,
+          "samples_us": [
+            4895.940950761239,
+            4854.145552963018,
+            4830.575982729594,
+            4823.673826952775,
+            4820.248453567426,
+            4845.902354766925,
+            4851.443413645029
+          ]
+        },
+        "forward_us": {
+          "count": 7,
+          "max_us": 4170.442620913188,
+          "median_us": 4134.498505542676,
+          "min_us": 4113.399609923363,
+          "samples_us": [
+            4170.442620913188,
+            4150.620537499587,
+            4117.600992321968,
+            4115.384910255671,
+            4113.399609923363,
+            4136.323773612578,
+            4134.498505542676
+          ]
+        },
+        "total_us": {
+          "count": 7,
+          "max_us": 9066.383571674427,
+          "median_us": 8982.226128379503,
+          "min_us": 8933.648063490788,
+          "samples_us": [
+            9066.383571674427,
+            9004.766090462605,
+            8948.176975051561,
+            8939.058737208446,
+            8933.648063490788,
+            8982.226128379503,
+            8985.941919187704
+          ]
+        }
+      },
+      "roll": {
+        "backward_us": {
+          "count": 7,
+          "max_us": 3031.712956726551,
+          "median_us": 3009.6842596928277,
+          "min_us": 2999.190023789803,
+          "samples_us": [
+            2999.190023789803,
+            3004.7778971493244,
+            3009.6842596928277,
+            3009.9759809672832,
+            3014.9354909857116,
+            3031.712956726551,
+            3005.5616361399493
+          ]
+        },
+        "forward_us": {
+          "count": 7,
+          "max_us": 2346.889457354943,
+          "median_us": 2332.388268162807,
+          "min_us": 2322.300150990486,
+          "samples_us": [
+            2322.300150990486,
+            2329.1080879668393,
+            2329.6563886106014,
+            2332.6284252107143,
+            2344.617464890083,
+            2346.889457354943,
+            2332.388268162807
+          ]
+        },
+        "total_us": {
+          "count": 7,
+          "max_us": 5378.602414081494,
+          "median_us": 5339.34064830343,
+          "min_us": 5321.49017478029,
+          "samples_us": [
+            5321.49017478029,
+            5333.885985116164,
+            5339.34064830343,
+            5342.604406177998,
+            5359.552955875794,
+            5378.602414081494,
+            5337.949904302756
+          ]
+        }
+      },
+      "scope": "band",
+      "shape": [
+        8,
+        8,
+        8
+      ],
+      "total_reduction": 0.4055659953345321
+    },
+    {
+      "finite_difference": {
+        "ad_directional": 362.32105352465237,
+        "fd_directional": 362.32105412636884,
+        "relative_error": 1.6607272976429626e-09,
+        "step": 1e-06
+      },
+      "parity": {
+        "forward_bitwise": true,
+        "forward_max_abs_diff": 0.0,
+        "hvp_bitwise": true,
+        "hvp_max_abs_diff": 0.0,
+        "probe_bitwise": true,
+        "state_gradient_bitwise": true,
+        "state_gradient_max_abs_diff": 0.0,
+        "tau_gradient_bitwise": true,
+        "weight_gradient_bitwise": true
+      },
+      "reference": {
+        "backward_us": {
+          "count": 7,
+          "max_us": 4854.8745301862555,
+          "median_us": 4808.478398869435,
+          "min_us": 4801.234665016334,
+          "samples_us": [
+            4810.819247116645,
+            4801.234665016334,
+            4809.065659840901,
+            4808.478398869435,
+            4803.8192093372345,
+            4854.8745301862555,
+            4808.168609937032
+          ]
+        },
+        "forward_us": {
+          "count": 7,
+          "max_us": 4127.026225129764,
+          "median_us": 4101.718030869961,
+          "min_us": 4098.7287027140455,
+          "samples_us": [
+            4105.927639951308,
+            4098.7287027140455,
+            4099.471339335044,
+            4101.718030869961,
+            4100.898063431184,
+            4127.026225129764,
+            4104.387232412894
+          ]
+        },
+        "total_us": {
+          "count": 7,
+          "max_us": 8981.900755316019,
+          "median_us": 8910.196429739395,
+          "min_us": 8899.96336773038,
+          "samples_us": [
+            8916.746887067953,
+            8899.96336773038,
+            8908.536999175945,
+            8910.196429739395,
+            8904.717272768417,
+            8981.900755316019,
+            8912.555842349926
+          ]
+        }
+      },
+      "roll": {
+        "backward_us": {
+          "count": 7,
+          "max_us": 3002.220826844374,
+          "median_us": 2996.7404591540494,
+          "min_us": 2993.1338193515935,
+          "samples_us": [
+            2999.5552574594817,
+            2999.6855184435844,
+            2995.813606927792,
+            3002.220826844374,
+            2994.1069272657237,
+            2996.7404591540494,
+            2993.1338193515935
+          ]
+        },
+        "forward_us": {
+          "count": 7,
+          "max_us": 2326.056888947884,
+          "median_us": 2323.0270482599735,
+          "min_us": 2317.0756176114082,
+          "samples_us": [
+            2323.0270482599735,
+            2325.781714171171,
+            2320.7190446555614,
+            2326.056888947884,
+            2323.4165273606777,
+            2317.0756176114082,
+            2319.613037010034
+          ]
+        },
+        "total_us": {
+          "count": 7,
+          "max_us": 5328.277715792258,
+          "median_us": 5317.523454626401,
+          "min_us": 5312.746856361628,
+          "samples_us": [
+            5322.582305719455,
+            5325.467232614756,
+            5316.532651583354,
+            5328.277715792258,
+            5317.523454626401,
+            5313.816076765458,
+            5312.746856361628
+          ]
+        }
+      },
+      "scope": "full",
+      "shape": [
+        8,
+        8,
+        8
+      ],
+      "total_reduction": 0.4032091776475092
+    }
+  ],
+  "schema": "theme-adapp-1230-0850-71-roll-stream-benchmark/v1",
+  "source_commit": "9d4d1869fd10d944d8c6a9b3f663415eab8ccfac",
+  "suboff_parity": {
+    "config": {
+      "L": 12.0,
+      "dtype": "float64",
+      "n_steps": 2
+    },
+    "drag_bitwise": true,
+    "drag_coefficient_reference": 34.20466692916385,
+    "drag_coefficient_roll": 34.20466692916385,
+    "final_state_bitwise": true,
+    "geometry_gradients": [
+      {
+        "bitwise": true,
+        "parameter": "r_over_l",
+        "reference": -318.53151536638046,
+        "roll": -318.53151536638046
+      },
+      {
+        "bitwise": true,
+        "parameter": "sail_scale",
+        "reference": null,
+        "roll": null
+      },
+      {
+        "bitwise": true,
+        "parameter": "fin_scale",
+        "reference": null,
+        "roll": null
+      },
+      {
+        "bitwise": true,
+        "parameter": "l_over_d_mult",
+        "reference": -17.950710327291908,
+        "roll": -17.950710327291908
+      },
+      {
+        "bitwise": true,
+        "parameter": "nose_len_mult",
+        "reference": -0.710960765080526,
+        "roll": -0.710960765080526
+      },
+      {
+        "bitwise": true,
+        "parameter": "stern_len_mult",
+        "reference": -1.9190364329891711,
+        "roll": -1.9190364329891711
+      },
+      {
+        "bitwise": true,
+        "parameter": "sail_x_mult",
+        "reference": null,
+        "roll": null
+      }
+    ],
+    "geometry_gradients_bitwise": true,
+    "probes_bitwise": true
+  }
+}
