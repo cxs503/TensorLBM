@@ -1,0 +1,80 @@
+{
+  "task_key": "theme-siteadapt-1230-1034-14",
+  "schema": "extreme-scale-no-lapack-inverse-adversarial-case-v1",
+  "candidate_ref": "a1c949f60ca64659f28cc8e649cb9e4bce671d32",
+  "hypothesis": "The submitted exponent-combined inverse rescaling fixes its original overflow cases but can still return a finite wrong inverse when row normalization underflows a nonzero entry before column equilibration; the submitted residual then checks the same lossy matrix and falsely accepts it.",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: no-LAPACK MRT/moment inverse reliability for the SUBOFF production evidence chain",
+  "reference": {
+    "qualification": "independent 80-digit decimal Gauss-Jordan inverse of each stored float64 matrix, plus original-space two-sided residuals",
+    "precision_digits": 80,
+    "experimental_data": false
+  },
+  "targets": [
+    {
+      "name": "original_legacy_counterexample_failures",
+      "comparator": "==",
+      "value": 3
+    },
+    {
+      "name": "original_fixed_counterexamples_accepted",
+      "comparator": "==",
+      "value": 3
+    },
+    {
+      "name": "original_family_accepted",
+      "comparator": "==",
+      "value": 100
+    },
+    {
+      "name": "new_false_accepts",
+      "comparator": "==",
+      "value": 12
+    },
+    {
+      "name": "new_max_original_left_residual",
+      "comparator": ">=",
+      "value": 0.5
+    },
+    {
+      "name": "new_max_key_relative_error",
+      "comparator": ">",
+      "value": 1e-6
+    },
+    {
+      "name": "guard_new_rejections",
+      "comparator": "==",
+      "value": 12
+    },
+    {
+      "name": "guard_new_false_accepts",
+      "comparator": "==",
+      "value": 0
+    },
+    {
+      "name": "old_validator_false_accepts",
+      "comparator": ">=",
+      "value": 10
+    },
+    {
+      "name": "strict_validator_rejections",
+      "comparator": "==",
+      "value": 12
+    }
+  ],
+  "thresholds": {
+    "relative_frobenius_error_max": 1e-12,
+    "equilibrated_two_sided_residual_max_exclusive": 1e-10,
+    "original_left_residual_false_accept_min": 0.5,
+    "key_relative_error_false_accept_min": 1e-6
+  },
+  "stop_rule": "Any original-family regression, any guarded false accept, or any strict-validator acceptance of a declared mutation fails the audit; thresholds are not relaxed.",
+  "compute_plan": {
+    "remote_node_hours": 0,
+    "scope": "container CPU micro-tests only"
+  },
+  "verification": {
+    "role": "independent adversarial audit",
+    "engineering_acceptance": "not_claimed"
+  }
+}
