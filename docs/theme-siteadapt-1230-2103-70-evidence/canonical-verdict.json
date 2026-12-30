@@ -1,0 +1,60 @@
+{
+  "base": {
+    "ratio_mean": 1.94,
+    "ratio_spread": 0.0,
+    "reasons": [],
+    "run_identity": {
+      "checks": [
+        {
+          "name": "repeat 1 soft",
+          "passed": true
+        },
+        {
+          "name": "repeat 1 hard",
+          "passed": true
+        }
+      ],
+      "reasons": [],
+      "verdict": "PASS"
+    },
+    "schema": "tensorlbm-suboff-soft-hard-cumulative-contract/1",
+    "soft_over_hard_cd_ratios": [
+      1.94
+    ],
+    "upstream": {
+      "checks": [
+        {
+          "name": "repeat 1 soft",
+          "passed": true
+        },
+        {
+          "name": "repeat 1 hard",
+          "passed": true
+        }
+      ],
+      "ratio_mean": 1.94,
+      "ratio_spread": 0.0,
+      "reasons": [],
+      "soft_over_hard_cd_ratios": [
+        1.94
+      ],
+      "verdict": "PASS"
+    },
+    "verdict": "PASS"
+  },
+  "gate_script_sha256": "2ee4461170bf90e6a2c12497530b15668268354ab5c0c6648014c3c58429b0ae",
+  "raw_checks": [
+    {
+      "name": "repeat 1 soft",
+      "passed": true
+    },
+    {
+      "name": "repeat 1 hard",
+      "passed": true
+    }
+  ],
+  "reasons": [],
+  "result_sha256": "01ea07b2af4e4a2b62716098dcced132470378ab5795fb647700244d86dc66e3",
+  "schema": "tensorlbm-suboff-soft-hard-raw-evidence/1",
+  "verdict": "PASS"
+}

@@ -1,0 +1,1 @@
+{"legacy_false_accepts": 12, "legal_controls_passed": 4, "missed": 0, "raw_rejected": 12, "total": 12, "verdict": "PASS"}
