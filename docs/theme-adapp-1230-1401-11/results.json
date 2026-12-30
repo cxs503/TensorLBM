@@ -1,0 +1,48 @@
+{
+  "task_key": "theme-adapp-1230-1401-11",
+  "case": {
+    "L": 12.0,
+    "n_steps": 20,
+    "dtype": "float64",
+    "device": "cpu",
+    "re": 1000.0,
+    "u_in": 0.06,
+    "grid": [
+      25,
+      25,
+      72
+    ],
+    "tau": 0.50216,
+    "solver": "gemm",
+    "form": "split",
+    "checkpoint": true,
+    "init": "rest",
+    "wall_method": "free-slip"
+  },
+  "base_cd": 20.458503704130045,
+  "fd": {
+    "h_gate": 0.0001,
+    "h_report": 0.001,
+    "tol": 0.0001
+  },
+  "params": {
+    "r_over_l": {
+      "ad": 9.184768504525351,
+      "fd_h_gate": 9.184771615764475,
+      "rel_err_h_gate": 3.3873886627397984e-07,
+      "fd_h_report": 9.185935638344134,
+      "rel_err_h_report": 0.00012705660748487527,
+      "pass": true
+    },
+    "l_over_d_mult": {
+      "ad": -28.687547783696854,
+      "fd_h_gate": -28.687548520860418,
+      "rel_err_h_gate": 2.569628992287521e-08,
+      "fd_h_report": -28.68775061557649,
+      "rel_err_h_report": 7.070330551704456e-06,
+      "pass": true
+    }
+  },
+  "wall_s": 33.141961336135864,
+  "all_pass": true
+}
