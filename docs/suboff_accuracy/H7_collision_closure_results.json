@@ -1,0 +1,236 @@
+[
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj16929.log",
+    "job_id": "cj16929",
+    "rc": 0,
+    "node": "n330",
+    "op": "D3Q19 BGK",
+    "cs": 0.0,
+    "re": 100000.0,
+    "tau": 0.500162,
+    "nx": 180,
+    "ny": 68,
+    "nz": 68,
+    "cells": 832320,
+    "flow_through": 3000,
+    "Ct": 0.0,
+    "Ct_f": 0.0,
+    "Ct_p": 0.0,
+    "half_diff": null,
+    "ci95": null,
+    "stationary": false,
+    "drift": 7.51e-08,
+    "diverged": 715.0,
+    "wall_s": 985.0,
+    "last_steps": [
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 1418.0
+      }
+    ]
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17064.log",
+    "job_id": "cj17064",
+    "rc": 0,
+    "node": "n330",
+    "op": "D3Q19 BGK",
+    "cs": 0.0,
+    "re": 100000.0,
+    "tau": 0.500162,
+    "nx": 180,
+    "ny": 68,
+    "nz": 68,
+    "cells": 832320,
+    "flow_through": 3000,
+    "Ct": 0.0,
+    "Ct_f": 0.0,
+    "Ct_p": 0.0,
+    "half_diff": null,
+    "ci95": null,
+    "stationary": false,
+    "drift": 7.51e-08,
+    "diverged": 715.0,
+    "wall_s": 562.0,
+    "last_steps": [
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 784.0
+      }
+    ]
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17074.log",
+    "job_id": "cj17074",
+    "rc": 0,
+    "node": "n330",
+    "op": "D3Q19 MRT",
+    "cs": 0.0,
+    "re": 100000.0,
+    "tau": 0.500162,
+    "nx": 180,
+    "ny": 68,
+    "nz": 68,
+    "cells": 832320,
+    "flow_through": 3000,
+    "Ct": -0.00134,
+    "Ct_f": 0.0059,
+    "Ct_p": -0.00723,
+    "half_diff": null,
+    "ci95": null,
+    "stationary": false,
+    "drift": 3e-07,
+    "diverged": 1248.0,
+    "wall_s": 1402.0,
+    "last_steps": [
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 1074.0
+      },
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 1139.0
+      }
+    ]
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17075.log",
+    "error": "not-json"
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17096.log",
+    "job_id": "cj17096",
+    "rc": 0,
+    "node": "n330",
+    "op": "D3Q19 MRT",
+    "cs": 0.0,
+    "re": 100000.0,
+    "tau": 0.500072,
+    "nx": 80,
+    "ny": 30,
+    "nz": 30,
+    "cells": 72000,
+    "flow_through": 1333,
+    "Ct": 0.01675,
+    "Ct_f": 0.01077,
+    "Ct_p": 0.00598,
+    "half_diff": 13.863232530406213,
+    "ci95": null,
+    "stationary": false,
+    "drift": 2.17e-07,
+    "diverged": null,
+    "wall_s": 1065.0,
+    "last_steps": [
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 534.0
+      },
+      {
+        "cf": 0.00961,
+        "cp": 0.00577,
+        "ct": 0.01538,
+        "ms": 532.0
+      },
+      {
+        "cf": 0.01077,
+        "cp": 0.00598,
+        "ct": 0.01675,
+        "ms": 532.0
+      }
+    ]
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17116.log",
+    "job_id": "cj17116",
+    "rc": 0,
+    "node": "n330",
+    "op": "D3Q19 BGK",
+    "cs": 0.0,
+    "re": 100000.0,
+    "tau": 0.500072,
+    "nx": 80,
+    "ny": 30,
+    "nz": 30,
+    "cells": 72000,
+    "flow_through": 1333,
+    "Ct": 0.0,
+    "Ct_f": 0.0,
+    "Ct_p": 0.0,
+    "half_diff": null,
+    "ci95": null,
+    "stationary": false,
+    "drift": 1.09e-07,
+    "diverged": 599.0,
+    "wall_s": 214.0,
+    "last_steps": [
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 349.0
+      }
+    ]
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17117.log",
+    "job_id": "cj17117",
+    "rc": 0,
+    "node": "n330",
+    "op": "D3Q19 MRT",
+    "cs": 0.0,
+    "re": 100000.0,
+    "tau": 0.500072,
+    "nx": 80,
+    "ny": 30,
+    "nz": 30,
+    "cells": 72000,
+    "flow_through": 1333,
+    "Ct": 0.01293,
+    "Ct_f": 0.01061,
+    "Ct_p": 0.00233,
+    "half_diff": 1.6445134752557704,
+    "ci95": null,
+    "stationary": false,
+    "drift": 2.17e-07,
+    "diverged": 3712.0,
+    "wall_s": 923.0,
+    "last_steps": [
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 205.0
+      },
+      {
+        "cf": 0.0,
+        "cp": 0.0,
+        "ct": 0.0,
+        "ms": 232.0
+      },
+      {
+        "cf": 0.01052,
+        "cp": 0.0036,
+        "ct": 0.01412,
+        "ms": 246.0
+      }
+    ]
+  },
+  {
+    "log": "/root/tp-agent/cluster/jobs/cj17118.log",
+    "job_id": "cj17118",
+    "rc": 255,
+    "node": "n330",
+    "error": "no-RESULT-line",
+    "output_tail": ""
+  }
+]
