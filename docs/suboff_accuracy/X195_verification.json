@@ -1,0 +1,125 @@
+{
+  "checks_not_run": [
+    "Flow-solver execution, stationarity, grid convergence, and experimental C_T accuracy.",
+    "Remote or accelerator jobs.",
+    "Independent reproduction of the underlying confirmation-budget runs.",
+    "Concurrency, permissions, rollback, and resource-exhaustion testing.",
+    "Different-model independent review."
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x195_x189_adversarial_audit.py --selftest",
+      "exit_code": 0,
+      "result": "X195 SELFTEST PASS"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x195_x189_adversarial_audit.py --check",
+      "exit_code": 0,
+      "result": "X195 --check PASS; gate_pass=True"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x195_test_x189_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 46,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x189_test_x185_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 36,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "clean"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x195_test_x189_adversarial_audit.py tools/suboff_accuracy/x189_test_x185_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 82,
+      "skipped": 0,
+      "warnings": 1
+    }
+  ],
+  "created_at": "2026-12-30T13:32:57.081219+00:00",
+  "file_sha256": {
+    "docs/suboff_accuracy/X195_prereg.json": "6f36c9d42f8fb51b52785d851e4186f713c58f2c15641282abaa3618cdaecf2a",
+    "docs/suboff_accuracy/X195_x189_adversarial_audit.json": "c7be1eb7e69958c9b75dd9e3b7d053414c1fdd6412548b47ac93b77d21854bf2",
+    "docs/suboff_accuracy/X195_x189_adversarial_audit.md": "0adb1d61c5225f7e802d12ec1fc553e7026d0fd0d278afedf406318f22659a3a",
+    "tools/suboff_accuracy/x195_test_x189_adversarial_audit.py": "5996f84611c664ecab22a62ecdd12d18caddfe763dc9917055a1c20b56057107",
+    "tools/suboff_accuracy/x195_x189_adversarial_audit.py": "3aaf3cdce9ecd9406ff790abb43d7361dababcb3909b5e63ba1cc1392950b0eb"
+  },
+  "independent_recompute": {
+    "archived_anchor": {
+      "C_T_case_wsa": 0.0031420662705313055,
+      "L_m": 4.356,
+      "Re": 11647265.09120281,
+      "WSA_m2": 5.998,
+      "nu_m2_s": 1.139e-06,
+      "resistance_n": 87.4,
+      "rho_kg_m3": 1000.0,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/case.json + src/tensorlbm/suboff_reference_data.py",
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848
+    },
+    "archived_anchor_max_rel_diff": 0.0,
+    "budget_identity_max_rel_diff": 0.0,
+    "direct_anchor": {
+      "C_T_case_wsa": 0.0031420662705313055,
+      "L_m": 4.356,
+      "Re": 11647265.09120281,
+      "WSA_m2": 5.998,
+      "nu_m2_s": 1.139e-06,
+      "resistance_n": 87.4,
+      "rho_kg_m3": 1000.0,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/case.json + src/tensorlbm/suboff_reference_data.py",
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848
+    },
+    "max_relative_diff": 0.0,
+    "tolerance": 1e-12
+  },
+  "key_numbers": {
+    "canonical_accepted": true,
+    "gate_pass": true,
+    "independent_anchor_max_rel_diff": 0.0,
+    "independent_budget_identity_max_rel_diff": 0.0,
+    "legal_control_count": 8,
+    "legal_controls_accepted": 8,
+    "mutation_count": 10,
+    "x189_false_accepts": 10,
+    "x195_strict_rejections": 10
+  },
+  "lane": "X195",
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "tool_calls": null,
+    "wall_seconds_since_prereg": 185.934151
+  },
+  "schema": "suboff-acc/x195-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X195_prereg.json": [],
+    "docs/suboff_accuracy/X195_x189_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X195_x189_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x195_test_x189_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x195_x189_adversarial_audit.py": []
+  },
+  "status": "pending_independent_review",
+  "target": {
+    "commit": "12e0882ec5c8acdccdb00bfc15781fcb5ca6e07f",
+    "identity_matches": true,
+    "json_sha256": "7876231199febb0865f4d4ddd8792010b4471e69e654052b406a1f02b40d9a7d",
+    "lane": "X189",
+    "markdown_sha256": "ad0b3fd3379b938f4edc7ef1019b843add41156e2070968cf54861c0332fdb38",
+    "tool_sha256": "c0465833a2b88430f45907650da356792a3a81bf228ebf800f23a5ad174e6718"
+  }
+}
