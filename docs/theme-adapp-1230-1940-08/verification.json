@@ -1,0 +1,59 @@
+{
+  "schema": "tensorlbm.adapp.mixed-ad-baseline-verification/v1",
+  "contract_pass": true,
+  "pre_fix": {
+    "total": 14,
+    "rc0": 5,
+    "rc0_without_exactly_one_baseline_first": 3,
+    "rc0_duplicate_baseline": 2
+  },
+  "post_fix": {
+    "contract_pass": true,
+    "engineering_eligible": false,
+    "invalid_rejected": 14,
+    "invalid_total": 14,
+    "max_gradient_relative_error": 6.449604325763746e-09,
+    "micro_accepted": 2,
+    "micro_total": 2,
+    "review_status": "pending_independent_review",
+    "valid_accepted": 6,
+    "valid_total": 6
+  },
+  "tests": {
+    "new": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1230_1940_08_mixed_ad_baseline_contract.py --disable-warnings",
+      "exit_code": 0,
+      "passed": 23,
+      "log": "pytest_new.txt"
+    },
+    "related": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_mixed_ad.py tests/test_gemm_ad_finalize_seam.py --disable-warnings",
+      "exit_code": 0,
+      "passed": 28,
+      "log": "pytest_related.txt"
+    },
+    "combined_regression_attempt": {
+      "exit_code": -9,
+      "status": "timeout_after_120s",
+      "passing_dots_before_timeout": 36,
+      "counted_as_pass": false,
+      "log": "pytest.txt"
+    }
+  },
+  "checks_not_run": [
+    "full tests/test_suboff_ad.py suite",
+    "full tests/test_suboff_ad_fp32_gradient.py suite",
+    "BF16 execution",
+    "experimental SUBOFF resistance comparison",
+    "independent-model engineering verification"
+  ],
+  "independence_limitation": "Executed by the same developer agent; pending independent review.",
+  "remote_jobs": [],
+  "engineering_eligible": false,
+  "review_status": "pending_independent_review",
+  "optimized_mode_check": {
+    "command": "PYTHONPATH=$PWD/src python3 -O tools/theme-adapp-1230-1940-08_mixed_ad_contract_check.py --check",
+    "exit_code": 0,
+    "contract_pass": true
+  }
+}

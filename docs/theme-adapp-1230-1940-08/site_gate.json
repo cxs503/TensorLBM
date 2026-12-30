@@ -1,0 +1,54 @@
+[
+  {
+    "file": "examples/suboff_mixed_ad.py",
+    "findings": []
+  },
+  {
+    "file": "tests/test_theme_adapp_1230_1940_08_mixed_ad_baseline_contract.py",
+    "findings": []
+  },
+  {
+    "file": "tools/theme-adapp-1230-1940-08_mixed_ad_contract_check.py",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/pre_fix.json",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/check.json",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/pytest.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/pytest_new.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/pytest_related.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/commands.txt",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/REPORT.md",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/audit.png",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/verification.json",
+    "findings": []
+  },
+  {
+    "file": "docs/theme-adapp-1230-1940-08/site_gate.json",
+    "findings": []
+  }
+]
