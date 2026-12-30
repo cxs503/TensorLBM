@@ -1,0 +1,178 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.budget_summary.v1",
+  "benchmark_path": "benchmarks/theme_siteadapt_t12_thread_scale.py",
+  "benchmark_sha256": "b52d0480de932545b6bd01ee3c6a4f4492fa46fd803cf83fa31b1a9a5ba878a9",
+  "baseline": {
+    "source": "budget_probe_before.json",
+    "budget_cases": [
+      {
+        "budget_s": 0.0,
+        "wall_s": 4.503800731152296,
+        "spawned_workers": 1,
+        "error_type": "RuntimeError",
+        "error_message": "benchmark exceeded 0.0s budget (took 4.5s)",
+        "contract_ok": false
+      },
+      {
+        "budget_s": 0.01,
+        "wall_s": 4.897191047668457,
+        "spawned_workers": 1,
+        "error_type": "RuntimeError",
+        "error_message": "benchmark exceeded 0.0s budget (took 4.9s)",
+        "contract_ok": false
+      },
+      {
+        "budget_s": 0.1,
+        "wall_s": 4.997636388987303,
+        "spawned_workers": 1,
+        "error_type": "RuntimeError",
+        "error_message": "benchmark exceeded 0.1s budget (took 5.0s)",
+        "contract_ok": false
+      }
+    ],
+    "legal_case": {
+      "wall_s": 4.523130860179663,
+      "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+      "threads": [
+        1
+      ],
+      "repeats": 1,
+      "warmup": 0,
+      "sample_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_sample_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "workload_count": 4,
+      "contract_ok": true
+    }
+  },
+  "after": {
+    "repetitions": 3,
+    "per_budget": [
+      {
+        "budget_s": 0.0,
+        "runs": 3,
+        "min_wall_s": 4.2751431465148926e-05,
+        "max_wall_s": 5.162134766578674e-05,
+        "max_spawned_workers": 0,
+        "all_contract_ok": true
+      },
+      {
+        "budget_s": 0.01,
+        "runs": 3,
+        "min_wall_s": 1.595914363861084e-05,
+        "max_wall_s": 1.6402453184127808e-05,
+        "max_spawned_workers": 0,
+        "all_contract_ok": true
+      },
+      {
+        "budget_s": 0.1,
+        "runs": 3,
+        "min_wall_s": 1.3377517461776733e-05,
+        "max_wall_s": 1.4320015907287598e-05,
+        "max_spawned_workers": 0,
+        "all_contract_ok": true
+      }
+    ],
+    "legal_cases": [
+      {
+        "wall_s": 4.56933644041419,
+        "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "sample_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "expected_sample_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "workload_count": 4,
+        "contract_ok": true
+      },
+      {
+        "wall_s": 4.603817630559206,
+        "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "sample_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "expected_sample_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "workload_count": 4,
+        "contract_ok": true
+      },
+      {
+        "wall_s": 4.588737640529871,
+        "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "sample_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "expected_sample_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "workload_count": 4,
+        "contract_ok": true
+      }
+    ],
+    "all_contracts_ok": true
+  },
+  "tests": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1230_0217_94_t12_budget.py tests/test_theme_siteadapt_t12_thread_scale.py tests/test_theme-siteadapt-1229-1933-33_t12_report_audit.py tests/test_theme-siteadapt-1229-2102-00_t12_thread_effect_audit.py",
+    "passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "log": "pytest.txt"
+  },
+  "site_gate": {
+    "all_clear": true,
+    "file_count": 11,
+    "log": "site_gate.json"
+  },
+  "source_rebind": {
+    "old_benchmark_sha256": "0140813309a87a9cafad49c31656d7a929149affcf80082563b60a8aed354d96",
+    "new_benchmark_sha256": "b52d0480de932545b6bd01ee3c6a4f4492fa46fd803cf83fa31b1a9a5ba878a9",
+    "remeasured": false,
+    "reason": "The audit uses max_duration_s=None; that path keeps the same 120 s worker timeout and numerical workload. Only budgeted control flow and metadata timeout handling changed."
+  },
+  "disposition": "implementation complete, pending independent verification"
+}

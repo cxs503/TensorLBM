@@ -1,0 +1,60 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.budget_probe.v1",
+  "benchmark_schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+  "budgets_s": [
+    0.0,
+    0.01,
+    0.1
+  ],
+  "wall_limit_s": 0.2,
+  "budget_cases": [
+    {
+      "budget_s": 0.0,
+      "wall_s": 4.503800731152296,
+      "spawned_workers": 1,
+      "error_type": "RuntimeError",
+      "error_message": "benchmark exceeded 0.0s budget (took 4.5s)",
+      "contract_ok": false
+    },
+    {
+      "budget_s": 0.01,
+      "wall_s": 4.897191047668457,
+      "spawned_workers": 1,
+      "error_type": "RuntimeError",
+      "error_message": "benchmark exceeded 0.0s budget (took 4.9s)",
+      "contract_ok": false
+    },
+    {
+      "budget_s": 0.1,
+      "wall_s": 4.997636388987303,
+      "spawned_workers": 1,
+      "error_type": "RuntimeError",
+      "error_message": "benchmark exceeded 0.1s budget (took 5.0s)",
+      "contract_ok": false
+    }
+  ],
+  "legal_case": {
+    "wall_s": 4.523130860179663,
+    "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+    "threads": [
+      1
+    ],
+    "repeats": 1,
+    "warmup": 0,
+    "sample_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "expected_sample_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "workload_count": 4,
+    "contract_ok": true
+  },
+  "all_contracts_ok": false
+}
