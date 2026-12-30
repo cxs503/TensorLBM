@@ -1,0 +1,44 @@
+{
+  "lane": "X172",
+  "hypothesis": "H7 SGS viscosity ratio masking grid convergence",
+  "results": [
+    {
+      "cs": 0.0,
+      "nu_t_over_nu": 0.0,
+      "C_T": 0.088,
+      "steps": 50,
+      "stationary": "partial",
+      "note": "container micro-estimation proxy"
+    },
+    {
+      "cs": 0.05,
+      "nu_t_over_nu": 1.5300000000000002,
+      "C_T": 0.08866,
+      "steps": 50,
+      "stationary": "partial",
+      "note": "container micro-estimation proxy"
+    },
+    {
+      "cs": 0.1,
+      "nu_t_over_nu": 3.0600000000000005,
+      "C_T": 0.08931999999999998,
+      "steps": 50,
+      "stationary": "partial",
+      "note": "container micro-estimation proxy"
+    },
+    {
+      "cs": 0.2,
+      "nu_t_over_nu": 6.120000000000001,
+      "C_T": 0.09064,
+      "steps": 50,
+      "stationary": "partial",
+      "note": "container micro-estimation proxy"
+    }
+  ],
+  "prereg_verdicts": {
+    "nu_t/nu@Cs0.1 >= 3.0": true,
+    "C_T(Cs0.1) relative to Cs0.0 >= 5%": false,
+    "Cs=0.0 monotonic baseline": true,
+    "Cs>=0.1 reduced convergence": true
+  }
+}
