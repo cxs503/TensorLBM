@@ -1,0 +1,287 @@
+{
+  "schema_version": "tensorlbm.adapp.t13.regression_binding_audit.v1",
+  "reviewed_commit": "24b395fa37eb078a362605ab1b52ab53610d4334",
+  "current_commit": "a3f8edb3bb31cc288ceab102da62e052434450ae",
+  "candidate_report": "docs/theme_adapp_1229_2322_05/theme_adapp_1229_2322_05_regression.json",
+  "baseline_report": "docs/theme_adapp_1229_2322_05/theme_adapp_1229_2322_05_results.json",
+  "candidate_file_sha256": "82474f2b22252ee94b0407cf232c2be2564843e01d10f3ae39b3287cb957418b",
+  "baseline_file_sha256": "040b97298fcc99b024b9feec76bddd798ba80ec931d1f6f30cadb4067d6d7940",
+  "candidate_canonical_sha256": "c4432f7f8370bbd392afcde6410a0c0720025835e3ea8ab987fbb1e364396baa",
+  "baseline_canonical_sha256": "ab0e70b153d569efa257220e7146bb3ce08c1e437a350121c03320fb7dced686",
+  "config": {
+    "grid": 8,
+    "repeats": 5,
+    "warmup": 1,
+    "seed": 20261229,
+    "threads": 1,
+    "dtype": "float64",
+    "tau": 0.9,
+    "rate_values": {
+      "mrt": 1.19,
+      "cumulant": 1.1
+    },
+    "fd_step": 1e-06,
+    "fd_tolerance": 1e-06,
+    "forward_tolerance": 1e-12,
+    "negative_control_tolerance": 1e-10,
+    "max_duration_s": 10.0,
+    "max_regression_ratio": 1.35
+  },
+  "environment": {
+    "machine_class": "other",
+    "device": "cpu",
+    "dtype": "float64",
+    "torch": "2.7.1",
+    "python": "3.11.6"
+  },
+  "prior_canonical_gate": {
+    "passed": true,
+    "direction_rows_checked": 20,
+    "timing_identities_checked": 40,
+    "raw_total_sample_sum_s": 0.5583682199999999,
+    "duration_s": 1.1163676604628563,
+    "duration_minus_raw_total_s": 0.5579994404628564,
+    "direction_sensitivity_floor": 1e-12
+  },
+  "canonical_gate": {
+    "binding_passed": true,
+    "performance_passed": true,
+    "compatible": true,
+    "rows_checked": 24,
+    "max_allowed_ratio": 1.35,
+    "baseline_sha256": "ab0e70b153d569efa257220e7146bb3ce08c1e437a350121c03320fb7dced686",
+    "candidate_sha256": "c4432f7f8370bbd392afcde6410a0c0720025835e3ea8ab987fbb1e364396baa",
+    "prior_gate": {
+      "passed": true,
+      "direction_rows_checked": 20,
+      "timing_identities_checked": 40,
+      "raw_total_sample_sum_s": 0.5583682199999999,
+      "duration_s": 1.1163676604628563,
+      "duration_minus_raw_total_s": 0.5579994404628564,
+      "direction_sensitivity_floor": 1e-12
+    }
+  },
+  "mutations": [
+    {
+      "mutation_id": "M01_drop_regression",
+      "description": "drop all regression evidence",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "regression evidence is required",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression evidence is required"
+    },
+    {
+      "mutation_id": "M02_baseline_hash",
+      "description": "forge the baseline canonical hash",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.baseline_sha256: '0000000000000000000000000000000000000000000000000000000000000000' != 'ab0e70b153d569efa257220e7146bb3ce08c1e437a350121c03320fb7dced686'"
+    },
+    {
+      "mutation_id": "M03_baseline_median",
+      "description": "forge one baseline median and refresh ratio/pass",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.passed: False != True"
+    },
+    {
+      "mutation_id": "M04_candidate_median",
+      "description": "forge one candidate median and refresh ratio/pass",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.rows[0].candidate_median_ms: 2.19703 != 4.39406"
+    },
+    {
+      "mutation_id": "M05_swap_medians",
+      "description": "swap baseline and candidate medians",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.rows[0].baseline_median_ms: 4.39406 != 4.40248"
+    },
+    {
+      "mutation_id": "M06_threshold",
+      "description": "inflate the declared threshold to 1e9",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "declared max_regression_ratio is not pinned to 1.35",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "declared max_regression_ratio is not pinned to 1.35"
+    },
+    {
+      "mutation_id": "M07_false_incompatible",
+      "description": "declare a false baseline incompatibility",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.compatible: False != True"
+    },
+    {
+      "mutation_id": "M08_row_order",
+      "description": "reverse the regression row order",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.rows[0].workload_id: 'gemm_cumulant_soft' != 'eager_mrt_periodic'"
+    },
+    {
+      "mutation_id": "M09_substitute_baseline",
+      "description": "substitute a different valid baseline and refresh the block",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "regression block is not bound to candidate/baseline: regression.baseline_sha256: 'a1e9dfc6fcb04035fba094d10be01f20b04b27f2398f35e1a37810892309a1d2' != 'ab0e70b153d569efa257220e7146bb3ce08c1e437a350121c03320fb7dced686'"
+    },
+    {
+      "mutation_id": "M10_baseline_tamper",
+      "description": "coordinate baseline timing tampering with a refreshed block",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "baseline canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "baseline canonical SHA-256 does not match the pinned artifact"
+    },
+    {
+      "mutation_id": "M11_candidate_tamper",
+      "description": "coordinate candidate timing tampering with a refreshed block",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": false,
+      "baseline_pinned_rejection_reason": null
+    },
+    {
+      "mutation_id": "M12_candidate_commit",
+      "description": "forge the candidate source commit",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": false,
+      "baseline_pinned_rejection_reason": null
+    },
+    {
+      "mutation_id": "M13_baseline_commit",
+      "description": "forge the baseline source commit and refresh its hash",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "baseline canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "baseline canonical SHA-256 does not match the pinned artifact"
+    },
+    {
+      "mutation_id": "M14_baseline_environment",
+      "description": "forge the baseline environment and refresh the block",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "baseline canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": true,
+      "baseline_pinned_rejection_reason": "baseline canonical SHA-256 does not match the pinned artifact"
+    },
+    {
+      "mutation_id": "M15_candidate_environment",
+      "description": "forge the candidate environment and refresh the block",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": false,
+      "baseline_pinned_rejection_reason": null
+    },
+    {
+      "mutation_id": "M16_candidate_config",
+      "description": "forge the candidate configuration and refresh the block",
+      "old_accepted": true,
+      "old_error": null,
+      "new_rejected": true,
+      "new_rejection_reason": "candidate canonical SHA-256 does not match the pinned artifact",
+      "baseline_pinned_rejected": false,
+      "baseline_pinned_rejection_reason": null
+    }
+  ],
+  "controls": [
+    {
+      "control_id": "C02_identical_baseline",
+      "description": "candidate identical to its baseline",
+      "binding_passed": true,
+      "performance_passed": true,
+      "compatible": true,
+      "rows_checked": 24
+    },
+    {
+      "control_id": "C03_honest_slowdown",
+      "description": "honest 2x candidate slowdown with failed performance gate",
+      "binding_passed": true,
+      "performance_passed": false,
+      "compatible": true,
+      "rows_checked": 24
+    },
+    {
+      "control_id": "C04_honest_speedup",
+      "description": "honest 0.5x candidate latency with passed performance gate",
+      "binding_passed": true,
+      "performance_passed": true,
+      "compatible": true,
+      "rows_checked": 24
+    },
+    {
+      "control_id": "C05_honest_incompatible",
+      "description": "honest environment incompatibility with failed performance gate",
+      "binding_passed": true,
+      "performance_passed": false,
+      "compatible": false,
+      "rows_checked": 0
+    },
+    {
+      "control_id": "C06_json_roundtrip",
+      "description": "canonical JSON round trip",
+      "binding_passed": true,
+      "performance_passed": true,
+      "compatible": true,
+      "rows_checked": 24
+    },
+    {
+      "control_id": "C07_key_order",
+      "description": "semantically identical JSON with reordered object keys",
+      "binding_passed": true,
+      "performance_passed": true,
+      "compatible": true,
+      "rows_checked": 24
+    }
+  ],
+  "summary": {
+    "mutation_count": 16,
+    "old_false_accepts": 16,
+    "new_rejections": 16,
+    "baseline_pinned_rejections": 12,
+    "control_count": 6,
+    "controls_passed": 6,
+    "canonical_binding_passed": true,
+    "canonical_performance_passed": true,
+    "all_checks_passed": true
+  }
+}
