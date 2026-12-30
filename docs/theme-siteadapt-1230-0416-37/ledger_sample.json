@@ -1,0 +1,89 @@
+{
+  "schema": "tensorlbm.three-col-ledger/v1",
+  "task_key": "theme-siteadapt-1230-0416-37",
+  "note": "sample ledgers computed by the canonical tool; all validated",
+  "records": [
+    {
+      "schema": "tensorlbm.three-col-ledger/v1",
+      "task_key": "theme-siteadapt-1230-0416-37",
+      "requested_cores": 16,
+      "waited_s": 120.0,
+      "wall_s": 1000.0,
+      "useful_s": 800.0,
+      "useful_core_s": 12800.0,
+      "utilization": 0.8,
+      "effective_efficiency": 0.8,
+      "waste": 0.19999999999999996,
+      "calibration_s": null,
+      "useful_steps_equiv": null,
+      "case": "well_utilized_all_cores",
+      "validated_ok": true,
+      "validation_reasons": []
+    },
+    {
+      "schema": "tensorlbm.three-col-ledger/v1",
+      "task_key": "theme-siteadapt-1230-0416-37",
+      "requested_cores": 10,
+      "waited_s": 0.0,
+      "wall_s": 100.0,
+      "useful_s": 100.0,
+      "useful_core_s": 100.0,
+      "utilization": 1.0,
+      "effective_efficiency": 0.1,
+      "waste": 0.9,
+      "calibration_s": null,
+      "useful_steps_equiv": null,
+      "case": "running_but_underutilized",
+      "validated_ok": true,
+      "validation_reasons": []
+    },
+    {
+      "schema": "tensorlbm.three-col-ledger/v1",
+      "task_key": "theme-siteadapt-1230-0416-37",
+      "requested_cores": 4,
+      "waited_s": 10.0,
+      "wall_s": 100.0,
+      "useful_s": 50.0,
+      "useful_core_s": 200.0,
+      "utilization": 0.5,
+      "effective_efficiency": 0.5,
+      "waste": 0.5,
+      "calibration_s": 2.0,
+      "useful_steps_equiv": 100.0,
+      "case": "calibration_normalized",
+      "validated_ok": true,
+      "validation_reasons": []
+    },
+    {
+      "schema": "tensorlbm.three-col-ledger/v1",
+      "task_key": "theme-siteadapt-1230-0416-37",
+      "requested_cores": 8,
+      "waited_s": 3600.0,
+      "wall_s": 60.0,
+      "useful_s": 60.0,
+      "useful_core_s": 480.0,
+      "utilization": 1.0,
+      "effective_efficiency": 1.0,
+      "waste": 0.0,
+      "calibration_s": null,
+      "useful_steps_equiv": null,
+      "case": "queue_bound_mostly_wait",
+      "validated_ok": true,
+      "validation_reasons": []
+    }
+  ],
+  "rejected_examples": {
+    "peak_addition": {
+      "rejected": true,
+      "codes": [
+        "PEAK_ADDITION"
+      ]
+    },
+    "calibration_as_numerator": {
+      "rejected": true,
+      "codes": [
+        "CALIBRATION_AS_NUMERATOR"
+      ]
+    }
+  }
+}
