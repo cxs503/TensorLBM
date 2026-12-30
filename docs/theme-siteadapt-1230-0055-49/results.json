@@ -1,0 +1,111 @@
+{
+  "label": "fixed",
+  "payload_bytes": 2097152,
+  "races": [
+    {
+      "destination_preserved": true,
+      "error_message": "md5 mismatch for payload.bin",
+      "error_type": "IntegrityError",
+      "evil_extracted": false,
+      "extracted_bytes": null,
+      "extracted_sha256": null,
+      "injection": {
+        "called": true,
+        "hook": "after_verify"
+      },
+      "name": "after_verify",
+      "original_extracted": false,
+      "status": "REJECTED",
+      "strict": true,
+      "summary": null,
+      "unverified_bytes": 0
+    },
+    {
+      "destination_preserved": false,
+      "error_message": null,
+      "error_type": null,
+      "evil_extracted": false,
+      "extracted_bytes": 2097152,
+      "extracted_sha256": "91d3beb88a9b2f778a6c44a1c53b63d3c79931845a9aef84b3fb414610bd1938",
+      "injection": {
+        "called": true,
+        "hook": "before_destination"
+      },
+      "name": "before_destination",
+      "original_extracted": true,
+      "status": "ACCEPTED",
+      "strict": true,
+      "summary": {
+        "bytes": 2097152,
+        "dest": "/tmp/same-inode-guard-czvk4eu6/before_destination/dest",
+        "files": 1,
+        "manifest_sha256": "35d343d7174463e042555f8be7f7006e488fb86c5fb551f9389e27b8aaffde51"
+      },
+      "unverified_bytes": 0
+    }
+  ],
+  "schema_version": 1,
+  "script_sha256": "c609a27e1259aac368442accb814fc6bb6fc61a911cba384ead3f136202e11a4",
+  "summary": {
+    "accepted": 1,
+    "destination_preserved": 1,
+    "race_cases": 2,
+    "rejected": 1,
+    "unsafe_accepts": 0,
+    "unverified_bytes": 0,
+    "valid_roundtrips_passed": 6
+  },
+  "task_key": "theme-siteadapt-1230-0055-49",
+  "tool": "theme-siteadapt-1229-1538-54_artifact_pack.py",
+  "tool_sha256": "82a8ce4c2c63f8106db0cf0fbeb48bf0e6ecdb1b4f2b595b076c37c60b90dfe0",
+  "valid_roundtrips": [
+    {
+      "bytes": 0,
+      "files": 0,
+      "kind": "empty",
+      "packed_files": 0,
+      "status": "PASS",
+      "suffix": ".tar"
+    },
+    {
+      "bytes": 256,
+      "files": 1,
+      "kind": "single",
+      "packed_files": 1,
+      "status": "PASS",
+      "suffix": ".tar"
+    },
+    {
+      "bytes": 11,
+      "files": 2,
+      "kind": "nested_unicode",
+      "packed_files": 2,
+      "status": "PASS",
+      "suffix": ".tar"
+    },
+    {
+      "bytes": 0,
+      "files": 0,
+      "kind": "empty",
+      "packed_files": 0,
+      "status": "PASS",
+      "suffix": ".tar.gz"
+    },
+    {
+      "bytes": 256,
+      "files": 1,
+      "kind": "single",
+      "packed_files": 1,
+      "status": "PASS",
+      "suffix": ".tar.gz"
+    },
+    {
+      "bytes": 11,
+      "files": 2,
+      "kind": "nested_unicode",
+      "packed_files": 2,
+      "status": "PASS",
+      "suffix": ".tar.gz"
+    }
+  ]
+}
