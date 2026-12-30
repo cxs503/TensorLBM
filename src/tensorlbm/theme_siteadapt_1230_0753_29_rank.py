@@ -16,7 +16,11 @@ import math
 import numpy as np
 import torch
 
-from .linalg_safe import _as_f64_matrix, _coerce_tolerance
+from .linalg_safe import (
+    _as_f64_matrix,
+    _coerce_tolerance,
+    _column_norms_f64_pure_torch,
+)
 
 __all__ = ["rank_f64_robust"]
 
@@ -45,7 +49,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
 
     eps = torch.finfo(torch.float64).eps
     active = torch.nonzero(
-        torch.sqrt(torch.sum(work ** 2, dim=0)) > 0.0, as_tuple=False
+        _column_norms_f64_pure_torch(work) > 0.0, as_tuple=False
     ).flatten().tolist()
     for _ in range(_SWEEP_CAP):
         rotations = 0
@@ -56,6 +60,18 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
                 alpha = float(torch.dot(left_column, left_column).item())
                 beta = float(torch.dot(right_column, right_column).item())
                 gamma = float(torch.dot(left_column, right_column).item())
+                if alpha == 0.0 or beta == 0.0 or gamma == 0.0:
+                    pair_scale = max(
+                        float(left_column.abs().max().item()),
+                        float(right_column.abs().max().item()),
+                    )
+                    if pair_scale == 0.0:
+                        continue
+                    left_scaled = left_column / pair_scale
+                    right_scaled = right_column / pair_scale
+                    alpha = float(torch.dot(left_scaled, left_scaled).item())
+                    beta = float(torch.dot(right_scaled, right_scaled).item())
+                    gamma = float(torch.dot(left_scaled, right_scaled).item())
                 if alpha == 0.0 or beta == 0.0 or gamma == 0.0:
                     continue
                 denominator = math.sqrt(alpha) * math.sqrt(beta)
@@ -76,7 +92,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
         if rotations == 0:
             break
 
-    values = torch.sqrt(torch.sum(work ** 2, dim=0)) * scale
+    values = _column_norms_f64_pure_torch(work) * scale
     return torch.sort(values, descending=True).values[: min(rows, columns)]
 
 

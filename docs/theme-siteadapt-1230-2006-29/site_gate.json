@@ -1,0 +1,20 @@
+{
+  "src/tensorlbm/linalg_safe.py": [],
+  "src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py": [],
+  "benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py": [],
+  "tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py": [],
+  "docs/theme-siteadapt-1230-2006-29/REPORT.md": [],
+  "docs/theme-siteadapt-1230-2006-29/after.json": [],
+  "docs/theme-siteadapt-1230-2006-29/before.json": [],
+  "docs/theme-siteadapt-1230-2006-29/case.json": [],
+  "docs/theme-siteadapt-1230-2006-29/commands.json": [],
+  "docs/theme-siteadapt-1230-2006-29/py_compile.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/pytest_new.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/pytest_related_core.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/pytest_related_inverse.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/pytest_related_rank_boundary.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/pytest_related_rank_scale.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/report_receipt.json": [],
+  "docs/theme-siteadapt-1230-2006-29/ruff.txt": [],
+  "docs/theme-siteadapt-1230-2006-29/verdict.json": []
+}

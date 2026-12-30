@@ -1,0 +1,180 @@
+{
+  "task_key": "theme-siteadapt-1230-2006-29",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF 生产快速路径无 LAPACK 轮子可移植性——消除公共秩/奇异值证据在显式零容差下的假缺秩与微列丢失，移动“无 LAPACK 线性代数证据一致性”指标",
+  "hypothesis": "当非零列幅值低于约 2.2e-162 时，sqrt(sum(x**2)) 下溢为零，使无 LAPACK 纯 torch 秩回退在 tol=0 下把 diag([1,x]) 与相关微列矩阵误判为秩 1；按列最大值缩放可恢复解析秩且不改变普通矩阵路径。",
+  "reference": {
+    "rank": "构造矩阵的解析秩为 2，并由 NumPy matrix_rank(tol=0) 独立复算。",
+    "singular_values": "NumPy SVD；最大奇异值比较相对误差，微小奇异值比较 ulp。",
+    "qualification": "数值线性代数参考，不是实验数据；不用于声明 SUBOFF 物理阻力精度。"
+  },
+  "thresholds": {
+    "max_relative_largest_singular_value_error": 1e-12,
+    "max_small_singular_value_ulps": 4,
+    "random_cases": 32,
+    "max_random_relative_frobenius_error": 1e-10,
+    "d3q19_rank": 19
+  },
+  "cases": [
+    {
+      "name": "diagonal_0",
+      "kind": "diagonal",
+      "x": 1e-162,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_0",
+      "kind": "correlated",
+      "x": 1e-162,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_1",
+      "kind": "diagonal",
+      "x": 1e-170,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_1",
+      "kind": "correlated",
+      "x": 1e-170,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_2",
+      "kind": "diagonal",
+      "x": 1e-200,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_2",
+      "kind": "correlated",
+      "x": 1e-200,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_3",
+      "kind": "diagonal",
+      "x": 1e-250,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_3",
+      "kind": "correlated",
+      "x": 1e-250,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_4",
+      "kind": "diagonal",
+      "x": 1e-300,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_4",
+      "kind": "correlated",
+      "x": 1e-300,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_5",
+      "kind": "diagonal",
+      "x": 1e-320,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_5",
+      "kind": "correlated",
+      "x": 1e-320,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_6",
+      "kind": "diagonal",
+      "x": 5e-324,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_6",
+      "kind": "correlated",
+      "x": 5e-324,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "diagonal_7",
+      "kind": "diagonal",
+      "x": 1.1113793747425387e-162,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2
+    },
+    {
+      "name": "correlated_7",
+      "kind": "correlated",
+      "x": 1.1113793747425387e-162,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2
+    }
+  ]
+}
