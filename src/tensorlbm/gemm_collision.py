@@ -350,32 +350,35 @@ def collide_mrt_gemm(
     m = _matmul(M, f_flat)
     m_eq = _matmul(M, feq_flat)
 
-    # Relaxation rates
+    # Relaxation rates.  ``torch.as_tensor`` keeps 0-dim tensor rates (e.g. ``s_nu``
+    # from a graph-connected ``tau``) on the autograd graph; ``torch.tensor`` on a
+    # list would materialise them as plain numbers and silently zero the gradient.
+    def _rate(x):
+        return torch.as_tensor(x, dtype=f.dtype, device=device)
+
     s_nu = 1.0 / tau
-    s_vec = torch.tensor(
+    s_vec = torch.stack(
         [
-            0.0,
-            s_e,
-            s_eps,
-            0.0,
-            s_q,
-            0.0,
-            s_q,
-            0.0,
-            s_q,
-            s_pi,
-            s_pi,
-            1.0,
-            1.0,
-            1.0,
-            s_nu,
-            s_nu,
-            s_nu,
-            s_nu,
-            s_nu,
-        ],
-        dtype=f.dtype,
-        device=device,
+            _rate(0.0),
+            _rate(s_e),
+            _rate(s_eps),
+            _rate(0.0),
+            _rate(s_q),
+            _rate(0.0),
+            _rate(s_q),
+            _rate(0.0),
+            _rate(s_q),
+            _rate(s_pi),
+            _rate(s_pi),
+            _rate(1.0),
+            _rate(1.0),
+            _rate(1.0),
+            _rate(s_nu),
+            _rate(s_nu),
+            _rate(s_nu),
+            _rate(s_nu),
+            _rate(s_nu),
+        ]
     )
 
     # Relax
