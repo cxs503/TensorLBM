@@ -1,0 +1,54 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x191.report_receipt.v1",
+  "created_at": "2026-12-30T13:02:09.758336+00:00",
+  "title": "DONE — X191 free-slip contract implemented; 24/24 exact, 16/16 mutations rejected; review pending",
+  "mission_id": 36759,
+  "http_status": 200,
+  "submission_id": null,
+  "report_id": 40303,
+  "ok": true,
+  "ledger_ok": null,
+  "ledger_error": null,
+  "readback": {
+    "ok": true,
+    "record_missing": false,
+    "checks": [
+      {
+        "field": "title",
+        "ok": true,
+        "expected_digest": "DONE — X191 free-slip contract implemented; 24/24 exact, 16/16 mutations rejected; review pending",
+        "observed_digest": "DONE — X191 free-slip contract implemented; 24/24 exact, 16/16 mutations rejected; review pending"
+      },
+      {
+        "field": "mission_id",
+        "ok": true,
+        "expected_digest": "36759",
+        "observed_digest": "36759"
+      },
+      {
+        "field": "markdown",
+        "ok": true,
+        "expected_digest": "586201bdc3beced4e1370a7b846068ca4aa57e1c7b041b273f3e720ed549525c",
+        "observed_digest": "586201bdc3beced4e1370a7b846068ca4aa57e1c7b041b273f3e720ed549525c"
+      },
+      {
+        "field": "figure_metadata",
+        "ok": true,
+        "expected_digest": "4b27a65c51346e86f159f54a3635deec3c236496c673eebdff52378c23848841",
+        "observed_digest": "4b27a65c51346e86f159f54a3635deec3c236496c673eebdff52378c23848841"
+      }
+    ],
+    "checked_fields": [
+      "title",
+      "mission_id",
+      "markdown",
+      "figure_metadata"
+    ],
+    "figure_payload": "not_exposed_by_detail_endpoint"
+  },
+  "markdown_sha256": "586201bdc3beced4e1370a7b846068ca4aa57e1c7b041b273f3e720ed549525c",
+  "figures_sha256": "a4e5e4ea3f24ea59fd75ee853ab6af6951e1536773f848d530e89c67fadf9dc0",
+  "report_status": "published",
+  "report_created_at": "2026-12-30T13:02:10.714130+00:00",
+  "site_gate": []
+}
