@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task_key": "theme-adapp-1230-0512-58",
+  "run_parent_commit": "728bdd6d2",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/theme-adapp-1230-0512-58_epsilon_hessian_probe.py --json docs/theme-adapp-1230-0512-58/results.json --markdown docs/theme-adapp-1230-0512-58/report.md --check",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tests/test_theme-adapp-1230-0512-58_epsilon_hessian.py",
+      "exit_code": 0,
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time_s": 19.6
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m py_compile tools/theme-adapp-1230-0512-58_epsilon_hessian_probe.py tests/test_theme-adapp-1230-0512-58_epsilon_hessian.py",
+      "exit_code": 0
+    }
+  ],
+  "acceptance": {
+    "matrix": {
+      "expected": "12/12 finite nonzero HVP; relative error <= 1e-6 at h=1e-4",
+      "actual_passed": 12,
+      "total": 12,
+      "max_relative_error": 5.3506952621046266e-08,
+      "met": true
+    },
+    "solver_parity": {
+      "expected": "6/6 loss/gradient/HVP relative differences <= 1e-12",
+      "actual_passed": 6,
+      "total": 6,
+      "max_relative_error": 1.0724679223528483e-15,
+      "met": true
+    },
+    "pytest": {
+      "expected": ">=12 passed",
+      "actual_passed": 16,
+      "met": true
+    }
+  },
+  "key_values": {
+    "max_relative_error": 5.3506952621046266e-08,
+    "min_abs_hvp": 346.81869487290794,
+    "max_abs_hvp": 1181.5442108061457,
+    "positive_hvp_count": 12,
+    "solver_parity_max_relative_error": 1.0724679223528483e-15,
+    "probe_elapsed_s_sum": 13.739631853997707
+  },
+  "resources": {
+    "remote_cpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "gpu_jobs": 0,
+    "container_micro_only": true
+  },
+  "site_gate": {
+    "tools/theme-adapp-1230-0512-58_epsilon_hessian_probe.py": [],
+    "tests/test_theme-adapp-1230-0512-58_epsilon_hessian.py": [],
+    "docs/theme-adapp-1230-0512-58/results.json": [],
+    "docs/theme-adapp-1230-0512-58/report.md": [],
+    "docs/theme-adapp-1230-0512-58/pytest.txt": []
+  },
+  "independent_review": "pending",
+  "engineering_acceptance": false
+}
