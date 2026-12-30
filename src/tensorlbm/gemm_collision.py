@@ -3,12 +3,32 @@
 No implicit mixed precision. Streaming and boundary handling remain separate.
 """
 
+import math
+import numbers
 import os
 from functools import lru_cache
 
 import torch
 
 from .linalg_safe import inverse_f64
+
+
+def _validate_finite_rate(name: str, value, *, lower_bound: float) -> None:
+    """Validate a finite real scalar physical rate without detaching its graph."""
+    if isinstance(value, torch.Tensor):
+        if value.ndim != 0:
+            raise ValueError(f"{name} must be a real scalar")
+        if value.dtype == torch.bool or value.is_complex():
+            raise ValueError(f"{name} must be a real scalar")
+        detached = value.detach()
+        if not bool(torch.isfinite(detached)) or not bool(detached > lower_bound):
+            raise ValueError(f"{name} must be finite and greater than {lower_bound}")
+        return
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValueError(f"{name} must be a real scalar")
+    numeric = float(value)
+    if not math.isfinite(numeric) or numeric <= lower_bound:
+        raise ValueError(f"{name} must be finite and greater than {lower_bound}")
 
 
 def _sme_f64_enabled() -> bool:
@@ -168,15 +188,12 @@ def trt_relax_gemm(f, feq, tau_plus, lambda_trt=3 / 16, *, lattice: str):
     Spatially uniform scalar rates only. Tensor scalar rates retain gradients.
     Dense multiplication is not assumed faster than opposite-index gathers.
     """
+    _validate_finite_rate("tau_plus", tau_plus, lower_bound=0.5)
+    _validate_finite_rate("lambda_trt", lambda_trt, lower_bound=0.0)
     opp = _opposite_matrix(lattice, str(f.device), f.dtype)
     q = opp.shape[0]
     if f.shape != feq.shape or f.shape[0] != q:
         raise ValueError("incompatible populations")
-    for value in (tau_plus, lambda_trt):
-        if isinstance(value, torch.Tensor) and value.ndim != 0:
-            raise ValueError("TRT GEMM requires scalar rates")
-    if not bool(tau_plus > 0.5) or not bool(lambda_trt > 0):
-        raise ValueError("invalid TRT rates")
     sp = 1 / tau_plus
     sm = 1 / (0.5 + lambda_trt / (tau_plus - 0.5))
     eye = torch.eye(q, device=f.device, dtype=f.dtype)
@@ -333,6 +350,7 @@ def collide_mrt_gemm(
     Algebraically identical to :func:`solver3d.collide_mrt3d`.
     Uses ``M @ f``, ``M @ feq``, scaling, ``M_inv @ ·``.
     """
+    _validate_finite_rate("tau", tau, lower_bound=0.5)
     if s_pi is None:
         s_pi = s_e
     device = str(f.device)
