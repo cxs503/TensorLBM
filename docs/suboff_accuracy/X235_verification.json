@@ -1,0 +1,79 @@
+{
+  "all_checks_passed": true,
+  "code_commit": "22af3e5f54fd7a363a63eb31f5eecb8bbdb3b410",
+  "checks": [
+    {
+      "name": "one_click_check",
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x235_x231_output_binding_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 0.20646,
+      "output_tail": "{\"ok\": true, \"problems\": []}\n"
+    },
+    {
+      "name": "optimized_one_click_check",
+      "command": "/usr/bin/python3 -O tools/suboff_accuracy/x235_x231_output_binding_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 0.213294,
+      "output_tail": "{\"ok\": true, \"problems\": []}\n"
+    },
+    {
+      "name": "x235_pytest",
+      "command": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x235_test_x231_output_binding_audit.py",
+      "exit_code": 0,
+      "wall_s": 1.466471,
+      "output_tail": "..................................                                       [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n34 passed, 1 warning in 0.91s\n"
+    },
+    {
+      "name": "x231_x235_pytest",
+      "command": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py tools/suboff_accuracy/x235_test_x231_output_binding_audit.py",
+      "exit_code": 0,
+      "wall_s": 1.641757,
+      "output_tail": "........................................................................ [ 94%]\n....                                                                     [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n76 passed, 1 warning in 1.07s\n"
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check origin/main...HEAD",
+      "exit_code": 0,
+      "wall_s": 0.023415,
+      "output_tail": ""
+    },
+    {
+      "name": "site_gate",
+      "command": "in-process strict scan of all X235 added files",
+      "exit_code": 0,
+      "wall_s": null,
+      "output_tail": "[{\"file\": \"docs/suboff_accuracy/X235_prereg.json\", \"findings\": []}, {\"file\": \"docs/suboff_accuracy/X235_x231_output_binding_audit.json\", \"findings\": []}, {\"file\": \"docs/suboff_accuracy/X235_x231_output_binding_audit.md\", \"findings\": []}, {\"file\": \"tools/suboff_accuracy/x235_x231_output_binding_audit.py\", \"findings\": []}, {\"file\": \"tools/suboff_accuracy/x235_test_x231_output_binding_audit.py\", \"findings\": []}]"
+    }
+  ],
+  "site_gate": [
+    {
+      "file": "docs/suboff_accuracy/X235_prereg.json",
+      "findings": []
+    },
+    {
+      "file": "docs/suboff_accuracy/X235_x231_output_binding_audit.json",
+      "findings": []
+    },
+    {
+      "file": "docs/suboff_accuracy/X235_x231_output_binding_audit.md",
+      "findings": []
+    },
+    {
+      "file": "tools/suboff_accuracy/x235_x231_output_binding_audit.py",
+      "findings": []
+    },
+    {
+      "file": "tools/suboff_accuracy/x235_test_x231_output_binding_audit.py",
+      "findings": []
+    }
+  ],
+  "summary": {
+    "x235_pytest_passed": 34,
+    "combined_pytest_passed": 76,
+    "failed": 0,
+    "skipped": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  }
+}

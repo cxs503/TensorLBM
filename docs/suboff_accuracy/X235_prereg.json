@@ -1,0 +1,79 @@
+{
+  "lane": "X235",
+  "kind": "audit",
+  "target": "X231 validate_merged_artifact residual output-field binding",
+  "hypothesis": "X231 只绑定身份、部分配置、SUMMARY_KEYS 与力史，但未绑定 result.reference_area、configuration.warmup_steps/resumed_from_step、benchmark_meta.chunks，也未拒绝 merged 中的额外审批/验证声明；因此 12 类输出篡改会被 validate_merged_artifact 全部假接受。X235 以 fresh safe merge 的完整工件为期望值并 fail-closed 校验关键字段类型，可拒绝 12/12，同时接受 6/6 合法控件。",
+  "predicted_sign": "X231 false_accept; X235 reject",
+  "predicted_magnitude": {
+    "x231_false_accept": 12,
+    "x235_reject": 12,
+    "legal_control_total": 6,
+    "x235_legal_accept": 6
+  },
+  "distinguishing_experiment": "从 X231 已归档的真实 4 样本同构续跑输入生成 safe merge；对 merged 工件分别施加预声明 12 类单字段篡改，并运行 X231 与 X235 两个验证器。合法控件覆盖 canonical、JSON roundtrip、键重排、runner-carried prefix、1+3 分块和 benign audit_note。",
+  "falsification_condition": "若 X231 拒绝任一预声明篡改，或 X235 拒绝任一合法控件，则相应预测被证伪；不得修改预声明集合来掩盖结果。",
+  "planned_runs": [
+    {
+      "run_id": "x235_local_output_binding_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "purpose": "static/container-only mutation audit of archived X231 evidence"
+    }
+  ],
+  "mutations": [
+    "reference_area_scale",
+    "reference_area_bool",
+    "reference_area_string",
+    "warmup_steps_shift",
+    "warmup_steps_bool",
+    "resumed_from_step_shift",
+    "resumed_from_step_null",
+    "chunks_cleared",
+    "chunks_count_tampered",
+    "result_extra_approval",
+    "config_extra_verification",
+    "meta_extra_stationarity"
+  ],
+  "controls": [
+    "canonical_safe_merge",
+    "json_roundtrip",
+    "reordered_keys",
+    "runner_carried_prefix",
+    "one_then_three_chunks",
+    "benign_audit_note"
+  ],
+  "resource_limits": {
+    "container_only": true,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "target_sha256": {
+    "tools/suboff_accuracy/x231_resume_merge_guard.py": "efc8a595c80a2f586f6cd3045076a0d20f9f58648303325333fa9057d465041f",
+    "tools/suboff_accuracy/x231_test_resume_merge_guard.py": "cfee061aea2739169c4b29fb02b11f76bd56198f17d78adab303bacab89abd14",
+    "docs/suboff_accuracy/X231_resume_merge_audit.json": "eab5410bf6b6a288afeb596657681ed649ebe0b8b74479a175fe321845cb2b16",
+    "docs/suboff_accuracy/X231_resume_merge_audit.md": "704829c0a752ffd691157b79fa0827a6c22b28a9dd2c9df64a20cb7fb79caedf"
+  },
+  "created_at": "2026-12-30T19:09:09.798370+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T19:10:30.676040+00:00",
+      "pilot_result": "initial strict comparator rejected the legal JSON-roundtrip control because X231 stationarity helpers emit tuples while JSON arrays load as lists",
+      "correction": "normalize expected and claimed artifacts through JSON before type/key-exact comparison; mutation and control sets unchanged",
+      "final_observed": {
+        "x231_false_accept": 12,
+        "x235_reject": 12,
+        "legal_control_total": 6,
+        "x235_legal_accept": 6
+      },
+      "resource_use": {
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0
+      }
+    }
+  ]
+}
