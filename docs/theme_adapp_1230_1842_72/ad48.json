@@ -1,0 +1,98 @@
+{
+  "ad": {
+    "0": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -9.02830987885567,
+      "nose_len_mult": -0.3316863476687,
+      "r_over_l": -209.86498907193402,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.834580752557132
+    },
+    "16": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -2.1407147674566573,
+      "nose_len_mult": -0.0505339707908349,
+      "r_over_l": -81.64607966100108,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.1380217083116162
+    },
+    "24": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -1.7650078476764444,
+      "nose_len_mult": -0.03369975507702859,
+      "r_over_l": -63.95620119322742,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.08355224531430656
+    },
+    "32": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -1.6693737156868824,
+      "nose_len_mult": -0.030426696724909018,
+      "r_over_l": -51.90266629055493,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.06756500185323705
+    },
+    "40": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -1.7000581127760204,
+      "nose_len_mult": -0.038644024703209934,
+      "r_over_l": -46.42347363314474,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.08953190018457159
+    },
+    "8": {
+      "fin_scale": 0.0,
+      "l_over_d_mult": -3.272921387028793,
+      "nose_len_mult": -0.0802419664669209,
+      "r_over_l": -111.03919036864076,
+      "sail_scale": 0.0,
+      "sail_x_mult": 0.0,
+      "stern_len_mult": -0.2172839595511583
+    }
+  },
+  "config": {
+    "L": 12.0,
+    "checkpoint": true,
+    "dtype": "float64",
+    "fd_h": 0.005,
+    "fd_order": 4,
+    "grid": {
+      "nx": 72,
+      "ny": 25,
+      "nz": 25
+    },
+    "n_steps": 48,
+    "re": 1000.0,
+    "solver": "gemm",
+    "tau": 0.50216,
+    "u_in": 0.06,
+    "window_length": 8,
+    "window_step": 8
+  },
+  "losses": {
+    "0": 19.265363940462567,
+    "16": 5.755674378734609,
+    "24": 4.4160579583043855,
+    "32": 3.756940057909833,
+    "40": 3.5867802160153635,
+    "8": 8.413432393715237
+  },
+  "schema": "theme-adapp-1230-1842-72-grad-window-stationarity/1",
+  "stage": "ad",
+  "starts": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40
+  ],
+  "timing": {
+    "ad_s": 48.92237041890621
+  }
+}
