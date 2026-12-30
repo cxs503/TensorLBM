@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-30T08:01:52.546044+00:00",
+  "figure_bytes": 10565,
+  "figure_count": 1,
+  "figure_ok": true,
+  "markdown_match": true,
+  "mission_id": 36602,
+  "mission_match": true,
+  "payload_bytes": 19730,
+  "readback_ok": true,
+  "report_id": 40143,
+  "scenario_key": "suboff",
+  "scenario_match": true,
+  "schema": "suboff-accuracy/x160-report-receipt/v1",
+  "six_sections_ok": true,
+  "status": "published",
+  "submission_id": "76772c88b30342e3a706741df74286f7",
+  "title": "DONE — X160 finds 15/15 false accepts in X157; strict gate rejects 15/15",
+  "title_match": true
+}
