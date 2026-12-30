@@ -1,0 +1,201 @@
+{
+  "config": {
+    "dtype": "float64",
+    "fd_eps": 1e-06,
+    "fd_limit": 1e-06,
+    "range_tolerance": 0.001,
+    "shape": [
+      4,
+      4,
+      4
+    ],
+    "tau": 0.8
+  },
+  "invalid": [
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.w_bb must contain only finite values",
+      "name": "w_bb_nan"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.w_bb must contain only finite values",
+      "name": "w_bb_posinf"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.w_bb must contain only finite values",
+      "name": "w_bb_neginf"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "[0, 1]",
+      "message": "band.w_bb must lie in [0, 1] within numerical tolerance",
+      "name": "w_bb_below"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "[0, 1]",
+      "message": "band.w_bb must lie in [0, 1] within numerical tolerance",
+      "name": "w_bb_above"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.s_bb must contain only finite values",
+      "name": "s_bb_nan"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.s_bb must contain only finite values",
+      "name": "s_bb_posinf"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.s_bb must contain only finite values",
+      "name": "s_bb_neginf"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "[0, 1]",
+      "message": "band.s_bb must lie in [0, 1] within numerical tolerance",
+      "name": "s_bb_below"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "[0, 1]",
+      "message": "band.s_bb must lie in [0, 1] within numerical tolerance",
+      "name": "s_bb_above"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.s_shift[0] must contain only finite values",
+      "name": "s_shift_nan"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.s_shift[0] must contain only finite values",
+      "name": "s_shift_posinf"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.s_shift[0] must contain only finite values",
+      "name": "s_shift_neginf"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "[0, 1]",
+      "message": "band.s_shift[0] must lie in [0, 1] within numerical tolerance",
+      "name": "s_shift_below"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "[0, 1]",
+      "message": "band.s_shift[0] must lie in [0, 1] within numerical tolerance",
+      "name": "s_shift_above"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "complement",
+      "message": "band.w_bb and band.s_bb must be complementary within numerical tolerance",
+      "name": "w_s_noncomplement_low"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "complement",
+      "message": "band.w_bb and band.s_bb must be complementary within numerical tolerance",
+      "name": "w_s_noncomplement_high"
+    },
+    {
+      "accepted": false,
+      "contract_pass": true,
+      "error_type": "ValueError",
+      "expected_fragment": "finite",
+      "message": "band.w_bb must contain only finite values",
+      "name": "full_w_bb_nan"
+    }
+  ],
+  "phase": "fixed",
+  "summary": {
+    "ad_fd_limit": 1e-06,
+    "invalid_accepted": 0,
+    "invalid_contract_pass": 18,
+    "invalid_total": 18,
+    "max_ad_fd_relative_error": 5.111993749977755e-09,
+    "pass": true,
+    "valid_cases": 2,
+    "valid_finite": true,
+    "valid_forward_bitwise": true,
+    "valid_gradient_bitwise": true
+  },
+  "valid": {
+    "full": {
+      "ad": -0.0653804989025421,
+      "ad_fd_relative_error": 5.111993749977755e-09,
+      "fd": -0.06538049923676681,
+      "finite": true,
+      "forward_bitwise": true,
+      "gradient_bitwise": true,
+      "gradient_sha256": "2515c779504a27784e89435cc79cb3eb25f14107be84f0d4adc4771b46f25bde",
+      "kind": "full",
+      "objective_bitwise": true,
+      "output_sha256": "a453c73e1990906e7c086de55929700a702e4aad203838975cff64316e002195",
+      "plan_full": true
+    },
+    "mix": {
+      "ad": -0.13561892187545277,
+      "ad_fd_relative_error": 3.2374080683497037e-09,
+      "fd": -0.13561892231450656,
+      "finite": true,
+      "forward_bitwise": true,
+      "gradient_bitwise": true,
+      "gradient_sha256": "5453a5f09e7768511bc35cbacc54bc863a57674500a4c58d1041542fc228e7a4",
+      "kind": "mix",
+      "objective_bitwise": true,
+      "output_sha256": "e55d34ea87b1024fb7735a37564c9a077a3b9d5076f8f6e0b6be46ab9606eb77",
+      "plan_full": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "base_commit": "d7ba4e576",
+  "commands": {
+    "check.txt": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/theme_adapp_1229_2327_10_band_plan_payload.py --check",
+      "exit_code": 0,
+      "result": "{\"pass\": true, \"problems\": [], \"summary\": {\"ad_fd_limit\": 1e-06, \"invalid_accepted\": 0, \"invalid_contract_pass\": 18, \"invalid_total\": 18, \"max_ad_fd_relative_error\": 5.111993749977755e-09, \"pass\": true, \"valid_cases\": 2, \"valid_finite\": true, \"valid_forward_bitwise\": true, \"valid_gradient_bitwise\": true}}"
+    },
+    "pytest_new.txt": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_2327_10_band_plan_payload.py",
+      "exit_code": 0,
+      "result": "29 passed, 1 warning in 4.76s"
+    },
+    "pytest_related_ad.txt": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_differentiable_step_equivalence.py tests/test_stream_autograd.py",
+      "exit_code": 0,
+      "result": "54 passed, 1 warning in 91.48s (0:01:31)"
+    },
+    "pytest_related_core.txt": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_theme_adapp_1229_2041_84_band_plan_contract.py tests/test_gemm_step.py tests/test_theme_adapp_1229_2015_66_fluid_weight_contract.py",
+      "exit_code": 0,
+      "result": "91 passed, 1 warning in 8.94s"
+    },
+    "pytest_related_suboff.txt": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tests/test_suboff_ad.py tests/test_theme_adapp_1229_2204_51_full_vjp_fd.py",
+      "exit_code": 0,
+      "result": "47 passed, 1 warning in 111.43s (0:01:51)"
+    }
+  },
+  "fixed": {
+    "ad_fd_limit": 1e-06,
+    "invalid_accepted": 0,
+    "invalid_contract_pass": 18,
+    "invalid_total": 18,
+    "max_ad_fd_relative_error": 5.111993749977755e-09,
+    "pass": true,
+    "valid_cases": 2,
+    "valid_finite": true,
+    "valid_forward_bitwise": true,
+    "valid_gradient_bitwise": true
+  },
+  "implementation_commit": "647e683a3f9d6d712fe38fe378a61d21c8422351",
+  "pre_fix": {
+    "ad_fd_limit": 1e-06,
+    "invalid_accepted": 18,
+    "invalid_contract_pass": 0,
+    "invalid_total": 18,
+    "max_ad_fd_relative_error": 5.111993749977755e-09,
+    "pass": false,
+    "valid_cases": 2,
+    "valid_finite": true,
+    "valid_forward_bitwise": true,
+    "valid_gradient_bitwise": true
+  },
+  "remote_jobs": [],
+  "review_status": "pending_independent_review",
+  "site_gate": {
+    "docs/theme-adapp-1229-2327-10/check.txt": [],
+    "docs/theme-adapp-1229-2327-10/pre_fix_results.json": [],
+    "docs/theme-adapp-1229-2327-10/pre_fix_results.table.md": [],
+    "docs/theme-adapp-1229-2327-10/pytest_new.txt": [],
+    "docs/theme-adapp-1229-2327-10/pytest_related_ad.txt": [],
+    "docs/theme-adapp-1229-2327-10/pytest_related_core.txt": [],
+    "docs/theme-adapp-1229-2327-10/pytest_related_suboff.txt": [],
+    "docs/theme-adapp-1229-2327-10/results.json": [],
+    "docs/theme-adapp-1229-2327-10/results.table.md": [],
+    "src/tensorlbm/gemm_step.py": [],
+    "tests/test_theme_adapp_1229_2327_10_band_plan_payload.py": [],
+    "tools/theme_adapp_1229_2327_10_band_plan_payload.py": []
+  },
+  "task_key": "theme-adapp-1229-2327-10",
+  "valid_controls": {
+    "full": {
+      "ad": -0.0653804989025421,
+      "ad_fd_relative_error": 5.111993749977755e-09,
+      "fd": -0.06538049923676681,
+      "finite": true,
+      "forward_bitwise": true,
+      "gradient_bitwise": true,
+      "gradient_sha256": "2515c779504a27784e89435cc79cb3eb25f14107be84f0d4adc4771b46f25bde",
+      "kind": "full",
+      "objective_bitwise": true,
+      "output_sha256": "a453c73e1990906e7c086de55929700a702e4aad203838975cff64316e002195",
+      "plan_full": true
+    },
+    "mix": {
+      "ad": -0.13561892187545277,
+      "ad_fd_relative_error": 3.2374080683497037e-09,
+      "fd": -0.13561892231450656,
+      "finite": true,
+      "forward_bitwise": true,
+      "gradient_bitwise": true,
+      "gradient_sha256": "5453a5f09e7768511bc35cbacc54bc863a57674500a4c58d1041542fc228e7a4",
+      "kind": "mix",
+      "objective_bitwise": true,
+      "output_sha256": "e55d34ea87b1024fb7735a37564c9a077a3b9d5076f8f6e0b6be46ab9606eb77",
+      "plan_full": false
+    }
+  }
+}

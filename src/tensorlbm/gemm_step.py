@@ -615,11 +615,27 @@ def _validate_box(box, shape: tuple[int, int, int], name: str) -> tuple[tuple[in
     return tuple(bounds)
 
 
+_BAND_WEIGHT_RANGE_TOLERANCE = 1.0e-3
+
+
+def _validate_band_weight(value: torch.Tensor, name: str) -> None:
+    """Reject non-finite or non-physical weights stored in a precomputed band plan."""
+    detached = value.detach()
+    finite = torch.isfinite(detached)
+    lower = -_BAND_WEIGHT_RANGE_TOLERANCE
+    upper = 1.0 + _BAND_WEIGHT_RANGE_TOLERANCE
+    in_range = (detached >= lower) & (detached <= upper)
+    if not bool((finite & in_range).all()):
+        if not bool(finite.all()):
+            raise ValueError(f"{name} must contain only finite values")
+        raise ValueError(f"{name} must lie in [0, 1] within numerical tolerance")
+
+
 def _validate_band_plan(plan: BandPlan, f: torch.Tensor) -> None:
     """Fail closed when a precomputed plan is incompatible with the step state.
 
-    The checks are metadata-only (no field scans), so reusing a valid plan keeps its purpose: the
-    geometry box and weights are not recomputed on every step.
+    The checks cover metadata and the numerical band payload, but never scan the full state field,
+    so reusing a valid plan keeps its purpose: the geometry box is not recomputed on every step.
     """
     shape = tuple(f.shape[1:])
     if plan.shape is not None:
@@ -660,6 +676,14 @@ def _validate_band_plan(plan: BandPlan, f: torch.Tensor) -> None:
             raise ValueError(f"{name} has shape {tuple(value.shape)}; expected {expected}")
         if value.dtype != f.dtype or value.device != f.device:
             raise ValueError(f"{name} must match the state dtype and device")
+        _validate_band_weight(value, name)
+    complement = plan.w_bb.detach() + plan.s_bb.detach().unsqueeze(0)
+    if not bool(
+        (torch.abs(complement - 1.0) <= _BAND_WEIGHT_RANGE_TOLERANCE).all()
+    ):
+        raise ValueError(
+            "band.w_bb and band.s_bb must be complementary within numerical tolerance"
+        )
 
     none_dst = [box is None for box in plan.dst]
     if any(none_dst) and not all(none_dst):
@@ -689,6 +713,7 @@ def _validate_band_plan(plan: BandPlan, f: torch.Tensor) -> None:
             )
         if shifted.dtype != f.dtype or shifted.device != f.device:
             raise ValueError(f"band.s_shift[{q}] must match the state dtype and device")
+        _validate_band_weight(shifted, f"band.s_shift[{q}]")
 
 
 def soft_mix_into(fpost: torch.Tensor, f: torch.Tensor, plan: BandPlan) -> None:
@@ -1026,8 +1051,8 @@ def differentiable_step_gemm(
     built-in collision with ``collision``.
     ``band`` is a precomputed :class:`BandPlan` of the same solid weight and grid (``"auto"``
     derives it; the plan must carry gradients itself if the weight does).  A precomputed plan is
-    checked for grid, box, shape, dtype and device compatibility before use.  ``form`` selects the
-    collision GEMM form (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of
+    checked for grid, box, shape, dtype, device and numerical-weight compatibility before use.
+    ``form`` selects the collision GEMM form (:func:`collide_gemm`): ``"split"`` (default) keeps the activation memory of
     a backward at the ten
     moments per cell, ``"packed"`` is the single-GEMM form of the forward executor.
 
