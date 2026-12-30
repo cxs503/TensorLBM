@@ -1,0 +1,83 @@
+{
+  "schema": "suboff-accuracy/x196-verification/v1",
+  "created_at": "2026-12-30T13:59:12.854620+00:00",
+  "status": "pending_independent_review",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x196_x194_semantic_audit.py --run --png /tmp/x196_mutation_gate.png",
+      "exit_code": 0,
+      "result": "wrote canonical JSON/MD and report figure"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x196_x194_semantic_audit.py --check",
+      "exit_code": 0,
+      "result": {
+        "strict_accepted": true,
+        "max_recomputation_difference": 0.0,
+        "x194_false_accepts": 12,
+        "x196_false_accepts": 0,
+        "legal_controls_accepted": 4,
+        "independent_hash_max_abs_difference": 0.0
+      }
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x196_test_x194_semantic_audit.py",
+      "exit_code": 0,
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x194_test_x191_prereg_audit.py tools/suboff_accuracy/x191_test_free_slip_contract.py",
+      "exit_code": 0,
+      "passed": 95,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "git fetch origin main && git rebase origin/main",
+      "exit_code": 0,
+      "result": "rebased cleanly; final branch ahead by 2 commits"
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X196_prereg.json": [],
+    "docs/suboff_accuracy/X196_x194_semantic_audit.json": [],
+    "docs/suboff_accuracy/X196_x194_semantic_audit.md": [],
+    "tools/suboff_accuracy/x196_x194_semantic_audit.py": [],
+    "tools/suboff_accuracy/x196_test_x194_semantic_audit.py": [],
+    "docs/suboff_accuracy/X196_verification.json": [],
+    "docs/suboff_accuracy/X196_report_receipt.json": []
+  },
+  "resources": {
+    "wall_seconds_since_claim": 896.504031,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "C_T": null,
+    "C_T_ref": null,
+    "rel_err": null,
+    "stationarity": "not_applicable_evidence_audit"
+  },
+  "key_results": {
+    "predeclared_mutations": 12,
+    "x194_false_accepts": 12,
+    "x196_false_accepts": 0,
+    "legal_controls_accepted": 4,
+    "independent_hash_max_abs_difference": 0.0
+  },
+  "limitations": [
+    "Static evidence-contract audit only; no solver accuracy or engineering acceptance is claimed.",
+    "The temporal finding concerns declared prereg timestamp identity, not an external execution record.",
+    "Independent review remains required."
+  ],
+  "report": {
+    "report_id": 40334,
+    "http_status": 200,
+    "readback_ok": true,
+    "receipt_path": "docs/suboff_accuracy/X196_report_receipt.json"
+  }
+}
