@@ -1,0 +1,45 @@
+{
+  "schema": "tensorlbm.siteadapt.1230-0927-87.drift_verify.v1",
+  "case": {
+    "L": 20.0,
+    "grid": [
+      42,
+      42,
+      120
+    ],
+    "u_in": 0.06,
+    "re": 1000.0,
+    "eps": 0.5,
+    "steps": 100,
+    "P": 1,
+    "init": "uniform",
+    "r_over_l": 0.058343056589365005
+  },
+  "thresholds": {
+    "final_state": 1e-05,
+    "force_history": 1e-05,
+    "c_t_history": 0.0001
+  },
+  "metrics": {
+    "final_state": 6.318415216810536e-06,
+    "force_history": 8.016524534372312e-07,
+    "c_t_history": 3.70818916924252e-07
+  },
+  "passes": {
+    "final_state": true,
+    "force_history": true,
+    "c_t_history": true
+  },
+  "all_pass": true,
+  "docstring_claim": {
+    "stated": "~1e-6 after 100 steps, force ~1e-6 relative",
+    "measured_final_state": 6.318415216810536e-06,
+    "measured_force": 8.016524534372312e-07,
+    "within_1e-6": false
+  },
+  "timing_s": {
+    "fast_path": 10.42,
+    "production_chain": 17.56
+  },
+  "finite": true
+}
