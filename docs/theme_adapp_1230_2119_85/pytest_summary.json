@@ -1,0 +1,92 @@
+{
+  "task_key": "theme-adapp-1230-2119-85",
+  "suites": [
+    {
+      "name": "pytest_new",
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_2119_85_roll_step_parity.py",
+      "rc": 0,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "b05f6a681e486eb8a99f174b5046dc2e3728fa1738566bc87c17430cc819bef1"
+    },
+    {
+      "name": "pytest_roll_step",
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_0850_71_roll_step.py",
+      "rc": 0,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "6320cf2ded90302319764123d2bbd8f454a5f159ca6af312a68447ce525609bc"
+    },
+    {
+      "name": "pytest_roll_mask",
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_1711_05_roll_mask_contract.py",
+      "rc": 0,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "a50f4cd89bce6a3da0ea6703945cf74f58649be5eeb88e4f86d1dd0344620eb9"
+    },
+    {
+      "name": "pytest_mask_layout",
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py",
+      "rc": 0,
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "17664a62eb2f6a70f4e3ecdf861ae5bdfd8f057590da663df812e1fc65ecf4e7"
+    },
+    {
+      "name": "pytest_gemm_step",
+      "command": "PYTHONPATH=src pytest -q tests/test_gemm_step.py",
+      "rc": 0,
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "3d95a387cd40f8d5488797baf58fb81af76e0789ddb1ed1020ad442f1c8cdff0"
+    },
+    {
+      "name": "pytest_suboff_ad",
+      "command": "PYTHONPATH=src pytest -q tests/test_suboff_ad.py",
+      "rc": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "3b195a10776c4febc504a8a89a2e503ba41fab0df55d82dee7c0d7577856d7ca"
+    },
+    {
+      "name": "pytest_forced_step",
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1229_2056_93_forced_step.py",
+      "rc": 0,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "0bb45a1368796c8640775cb791566112f7306ec06e0087249ae6fcffbc50c755"
+    },
+    {
+      "name": "pytest_mrt_cumulant",
+      "command": "PYTHONPATH=src pytest -q tests/test_ad_mrt_cumulant_gemm_m35967.py",
+      "rc": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "9c24be7ff9fca7a34912d7a6fea67f30c8b698f67f32bd2bfe3705e57521f296"
+    },
+    {
+      "name": "pytest_cumulant_sgs",
+      "command": "PYTHONPATH=src pytest -q tests/test_theme-adapp-1230-1950-17_cumulant_sgs_gemm.py",
+      "rc": 0,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "output_sha256": "9a9cf3ac587e3c106c115787cafc736b62c372736b838fcfd78e388df08ffa97"
+    }
+  ],
+  "totals": {
+    "passed": 259,
+    "failed": 0,
+    "skipped": 0
+  },
+  "all_rc_zero": true
+}
