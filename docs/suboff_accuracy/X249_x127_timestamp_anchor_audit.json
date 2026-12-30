@@ -1,0 +1,373 @@
+{
+  "crashes": [],
+  "explicit_expected_generated_utc": "2026-12-29T16:26:29.906949+00:00",
+  "fixture": {
+    "fixture_head": "f6d325edc6c097d11e2bf36f7d3e0ce645867e30",
+    "fixture_source_commit": "649d78ec79731f3f4c3b2f7ae6d33fa2d632e4d8",
+    "pinned_commit": "28eff7742259017015b7e25f64b262992db3b835",
+    "reviewed_artifacts": {
+      "docs/suboff_accuracy/X07_throughput_table.json": {
+        "fixture_sha256": "efbcde26dc80670797bf584e6a6e5d170087cbc619a22170497e9f95f731c106",
+        "pinned_sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+      },
+      "docs/suboff_accuracy/X07_throughput_table.md": {
+        "fixture_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "pinned_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+      },
+      "docs/suboff_accuracy/X113_x87_provenance_audit.json": {
+        "fixture_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d",
+        "pinned_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d"
+      },
+      "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+        "fixture_sha256": "3ba27de2f1e807eb2ec49d359d138bc3b094db84c3ef6638523da98e2d0f307f",
+        "pinned_sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+      },
+      "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+        "fixture_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "pinned_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+      }
+    }
+  },
+  "generated_utc": "2026-12-30T20:26:30.408792+00:00",
+  "limitations": [
+    "The audit and strict wrapper share one executor and working-tree context; independent review remains pending.",
+    "The explicit timestamp expectation must originate from a trusted caller; this audit validates syntax and binding, not the truth of the external anchor.",
+    "A valid forged UTC value is accepted when the caller explicitly supplies that same value as the anchor; this is expected trust delegation, not a false accept relative to the original anchor.",
+    "The pinned fixture avoids unrelated source-hash drift in the current tree; no existing file is modified.",
+    "No solver, resistance, stationarity, grid-convergence, hardware-ranking, or C_T accuracy claim is made."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0,
+    "wall_s": 9.642445269972086
+  },
+  "results": {
+    "honest": [
+      {
+        "category": "honest_control",
+        "expected_valid": true,
+        "id": "canonical_fixture",
+        "target_kind": "own_git_fixture",
+        "wall_s": 0.03096959739923477,
+        "x249": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true
+        },
+        "x249_accept": true
+      },
+      {
+        "category": "honest_control",
+        "expected_valid": true,
+        "id": "no_git_null_source_commit",
+        "target_kind": "no_git_archive",
+        "wall_s": 0.0515461191534996,
+        "x249": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true
+        },
+        "x249_accept": true
+      },
+      {
+        "category": "honest_control",
+        "expected_valid": true,
+        "id": "nested_no_git_null_source_commit",
+        "target_kind": "nested_no_git_archive",
+        "wall_s": 0.054002780467271805,
+        "x249": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true
+        },
+        "x249_accept": true
+      },
+      {
+        "category": "honest_control",
+        "expected_valid": true,
+        "id": "canonical_utc_z_with_explicit_anchor",
+        "target_kind": "no_git_archive",
+        "wall_s": 0.0555453784763813,
+        "x249": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true
+        },
+        "x249_accept": true
+      }
+    ],
+    "invalid": [
+      {
+        "category": "timestamp_anchor",
+        "expected_valid": false,
+        "id": "forged_utc_offset",
+        "mutated_generated_utc": "2001-02-03T04:05:06+00:00",
+        "mutation_is_valid_utc": true,
+        "wall_s": 1.7200102098286152,
+        "x127_default": {
+          "errors": [],
+          "n_independent_checks": 44,
+          "ok": true
+        },
+        "x127_default_false_accept": true,
+        "x127_default_mode": {
+          "mode": "cli_audit",
+          "returncode": 0
+        },
+        "x249_mutated_anchor": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true
+        },
+        "x249_mutated_anchor_accept": true,
+        "x249_original_anchor": {
+          "errors": [
+            "report.generated_utc does not match the explicit expectation",
+            "generated_utc does not match the explicit expectation: '2001-02-03T04:05:06+00:00' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 58,
+          "ok": false
+        },
+        "x249_original_anchor_reject": true
+      },
+      {
+        "category": "timestamp_anchor",
+        "expected_valid": false,
+        "id": "forged_utc_z",
+        "mutated_generated_utc": "2001-02-03T04:05:06Z",
+        "mutation_is_valid_utc": true,
+        "wall_s": 1.6103529296815395,
+        "x127_default": {
+          "errors": [],
+          "n_independent_checks": 44,
+          "ok": true
+        },
+        "x127_default_false_accept": true,
+        "x127_default_mode": {
+          "mode": "in_process_run_audit",
+          "returncode": null
+        },
+        "x249_mutated_anchor": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true
+        },
+        "x249_mutated_anchor_accept": true,
+        "x249_original_anchor": {
+          "errors": [
+            "report.generated_utc does not match the explicit expectation",
+            "generated_utc does not match the explicit expectation: '2001-02-03T04:05:06Z' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 58,
+          "ok": false
+        },
+        "x249_original_anchor_reject": true
+      },
+      {
+        "category": "timestamp_anchor",
+        "expected_valid": false,
+        "id": "forged_naive",
+        "mutated_generated_utc": "2001-02-03T04:05:06",
+        "mutation_is_valid_utc": false,
+        "wall_s": 1.4528877288103104,
+        "x127_default": {
+          "errors": [],
+          "n_independent_checks": 44,
+          "ok": true
+        },
+        "x127_default_false_accept": true,
+        "x127_default_mode": {
+          "mode": "in_process_run_audit",
+          "returncode": null
+        },
+        "x249_mutated_anchor": {
+          "errors": [
+            "expected_generated_utc: timestamp must be timezone-aware UTC"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "x249_mutated_anchor_accept": false,
+        "x249_original_anchor": {
+          "errors": [
+            "report.generated_utc: timestamp must be timezone-aware UTC",
+            "report.generated_utc does not match the explicit expectation",
+            "generated_utc does not match the explicit expectation: '2001-02-03T04:05:06' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 58,
+          "ok": false
+        },
+        "x249_original_anchor_reject": true
+      },
+      {
+        "category": "timestamp_anchor",
+        "expected_valid": false,
+        "id": "forged_date_only",
+        "mutated_generated_utc": "2001-02-03",
+        "mutation_is_valid_utc": false,
+        "wall_s": 1.4523410610854626,
+        "x127_default": {
+          "errors": [],
+          "n_independent_checks": 44,
+          "ok": true
+        },
+        "x127_default_false_accept": true,
+        "x127_default_mode": {
+          "mode": "in_process_run_audit",
+          "returncode": null
+        },
+        "x249_mutated_anchor": {
+          "errors": [
+            "expected_generated_utc: timestamp must be timezone-aware UTC"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "x249_mutated_anchor_accept": false,
+        "x249_original_anchor": {
+          "errors": [
+            "report.generated_utc: timestamp must be timezone-aware UTC",
+            "report.generated_utc does not match the explicit expectation",
+            "generated_utc does not match the explicit expectation: '2001-02-03' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 58,
+          "ok": false
+        },
+        "x249_original_anchor_reject": true
+      },
+      {
+        "category": "timestamp_anchor",
+        "expected_valid": false,
+        "id": "forged_non_utc_offset",
+        "mutated_generated_utc": "2001-02-03T04:05:06+14:00",
+        "mutation_is_valid_utc": false,
+        "wall_s": 1.625668779015541,
+        "x127_default": {
+          "errors": [],
+          "n_independent_checks": 44,
+          "ok": true
+        },
+        "x127_default_false_accept": true,
+        "x127_default_mode": {
+          "mode": "in_process_run_audit",
+          "returncode": null
+        },
+        "x249_mutated_anchor": {
+          "errors": [
+            "expected_generated_utc: timestamp must be timezone-aware UTC"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "x249_mutated_anchor_accept": false,
+        "x249_original_anchor": {
+          "errors": [
+            "report.generated_utc: timestamp must be timezone-aware UTC",
+            "report.generated_utc does not match the explicit expectation",
+            "generated_utc does not match the explicit expectation: '2001-02-03T04:05:06+14:00' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 58,
+          "ok": false
+        },
+        "x249_original_anchor_reject": true
+      },
+      {
+        "category": "timestamp_anchor",
+        "expected_valid": false,
+        "id": "forged_surrounding_whitespace",
+        "mutated_generated_utc": " 2001-02-03T04:05:06+00:00 ",
+        "mutation_is_valid_utc": false,
+        "wall_s": 1.4762813113629818,
+        "x127_default": {
+          "errors": [],
+          "n_independent_checks": 44,
+          "ok": true
+        },
+        "x127_default_false_accept": true,
+        "x127_default_mode": {
+          "mode": "in_process_run_audit",
+          "returncode": null
+        },
+        "x249_mutated_anchor": {
+          "errors": [
+            "expected_generated_utc: timestamp must not contain surrounding whitespace"
+          ],
+          "n_independent_checks": 1,
+          "ok": false
+        },
+        "x249_mutated_anchor_accept": false,
+        "x249_original_anchor": {
+          "errors": [
+            "report.generated_utc: timestamp must not contain surrounding whitespace",
+            "report.generated_utc does not match the explicit expectation",
+            "generated_utc does not match the explicit expectation: ' 2001-02-03T04:05:06+00:00 ' != '2026-12-29T16:26:29.906949+00:00'"
+          ],
+          "n_independent_checks": 58,
+          "ok": false
+        },
+        "x249_original_anchor_reject": true
+      }
+    ]
+  },
+  "reviewed_artifacts": {
+    "x07_markdown": {
+      "path": "docs/suboff_accuracy/X07_throughput_table.md",
+      "sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+    },
+    "x07_report": {
+      "path": "docs/suboff_accuracy/X07_throughput_table.json",
+      "sha256": "efbcde26dc80670797bf584e6a6e5d170087cbc619a22170497e9f95f731c106"
+    },
+    "x113_tool": {
+      "path": "tools/suboff_accuracy/x113_x87_provenance_audit.py",
+      "sha256": "0a32e70a97980bae87e7f2efb36aa589f65d972d54dad0a8a2899f071fd386f6"
+    },
+    "x127_tool": {
+      "path": "tools/suboff_accuracy/x127_x113_adversarial_audit.py",
+      "sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+    },
+    "x154_tool": {
+      "path": "tools/suboff_accuracy/x154_x127_adversarial_audit.py",
+      "sha256": "b64bacdad26efd48de4f4196d0001d657bd4856777a54522387781da62889e3e"
+    },
+    "x62_manifest": {
+      "path": "docs/suboff_accuracy/X62_x07_input_manifest.json",
+      "sha256": "3ba27de2f1e807eb2ec49d359d138bc3b094db84c3ef6638523da98e2d0f307f"
+    }
+  },
+  "reviewed_commit": "28eff7742259017015b7e25f64b262992db3b835",
+  "schema": "suboff-accuracy-x249-x127-timestamp-anchor-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 6,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "Only report.generated_utc and matching X62 manifest hashes change; source inputs, tools, Markdown, and other report fields stay fixed in a pinned fixture."
+  },
+  "summary": {
+    "n_crashes": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 6,
+    "n_invalid_syntax_reject": 4,
+    "n_valid_mutated_anchor_accept": 2,
+    "n_x127_default_false_accept": 6,
+    "n_x249_honest_accept": 4,
+    "n_x249_original_anchor_reject": 6,
+    "target_gate_pass": false,
+    "thresholds_passed": true
+  },
+  "thresholds": {
+    "required_crashes": 0,
+    "required_honest_controls": 4,
+    "required_invalid_cases": 6,
+    "required_invalid_syntax_reject": 4,
+    "required_valid_mutated_anchor_accept": 2,
+    "required_x127_default_false_accept": 6,
+    "required_x249_honest_accept": 4,
+    "required_x249_original_anchor_reject": 6
+  }
+}
