@@ -1,0 +1,94 @@
+{
+  "generated_utc": "2026-12-30T15:47:30.728914+00:00",
+  "re1e3_fit": {
+    "critical_L_at_2pct": null,
+    "critical_L_at_2pct_ci95": null,
+    "critical_L_uncertainty_method": "delta-method multivariate normal draw, 20000 samples, fixed seed",
+    "fixed_slope_minus_one": {
+      "coefficient_c": 0.9171459271066326,
+      "coefficient_standard_error": 0.4743521040906334,
+      "critical_L_at_2pct": 45.85729635533163,
+      "critical_L_at_2pct_ci95": [
+        -255.49859537344773,
+        347.21318808411104
+      ]
+    },
+    "hypothesis_checks": {
+      "critical_L_median_ge_120": false,
+      "measured_delta_at_L120_le_2pct": true,
+      "slope_ci95_includes_minus_one": true
+    },
+    "intercept": -14.747256398214967,
+    "model": "log(delta) = intercept + slope * log(L)",
+    "n": 3,
+    "points": [
+      {
+        "C_T_BFL": 0.0776920045093384,
+        "C_T_stair": 0.07784144524314614,
+        "L": 60.0,
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "bfl_ci95_pct": 0.0005011780878191431,
+        "bfl_run_id": "sah5r2_re1e3_L060_bfl",
+        "bfl_stationary": true,
+        "delta_abs": 0.00014944073380773748,
+        "delta_rel": 0.0019235020997530711,
+        "delta_signed_rel": 0.0019235020997530711,
+        "stair_ci95_pct": 0.0005524265435163438,
+        "stair_run_id": "sah5r2_re1e3_L060_stair",
+        "stair_stationary": true
+      },
+      {
+        "C_T_BFL": 0.07608975224287677,
+        "C_T_stair": 0.07757542016876977,
+        "L": 90.0,
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "bfl_ci95_pct": 0.0002496718950290808,
+        "bfl_run_id": "sah5r2_re1e3_L090_bfl",
+        "bfl_stationary": true,
+        "delta_abs": 0.0014856679258929972,
+        "delta_rel": 0.01952520388226234,
+        "delta_signed_rel": 0.01952520388226234,
+        "stair_ci95_pct": 0.0005801524801323991,
+        "stair_run_id": "sah5r2_re1e3_L090_stair",
+        "stair_stationary": true
+      },
+      {
+        "C_T_BFL": 0.07553427701923685,
+        "C_T_stair": 0.07498113994550824,
+        "L": 120.0,
+        "Ma": 0.1,
+        "Re": 1000.0,
+        "bfl_ci95_pct": 0.00024816677689188825,
+        "bfl_run_id": "sah5r2_re1e3_L120_bfl",
+        "bfl_stationary": true,
+        "delta_abs": 0.0005531370737286018,
+        "delta_rel": 0.0073229942160925226,
+        "delta_signed_rel": -0.0073229942160925226,
+        "stair_ci95_pct": 0.0003550918487686764,
+        "stair_run_id": "sah5r2_re1e3_L120_stair",
+        "stair_stationary": true
+      }
+    ],
+    "r_squared": 0.4247815636300939,
+    "slope": 2.1772640207548917,
+    "slope_ci95": [
+      -30.01514788378391,
+      34.36967592529369
+    ],
+    "slope_standard_error": 2.533638588425846,
+    "status": "ok"
+  },
+  "re1e5_spot_check": null,
+  "run_count": 6,
+  "runs": [
+    "sah5r2_re1e3_L060_bfl",
+    "sah5r2_re1e3_L060_stair",
+    "sah5r2_re1e3_L090_bfl",
+    "sah5r2_re1e3_L090_stair",
+    "sah5r2_re1e3_L120_bfl",
+    "sah5r2_re1e3_L120_stair"
+  ],
+  "schema": "suboff-h5r2-fit/v1"
+}
