@@ -1,0 +1,18 @@
+{
+  "benchmarks/theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py": [],
+  "tools/theme-siteadapt-1230-1826-57_bf16_timing_witness.py": [],
+  "tests/test_theme-siteadapt-1230-1826-57_bf16_timing_witness.py": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/after.json": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/before.json": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/legal_report.json": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest.exitcode": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest.txt": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest_audit.exitcode": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest_audit.txt": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest_gemm.exitcode": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest_gemm.txt": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest_sme.exitcode": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/pytest_sme.txt": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/report.md": [],
+  "docs/theme-siteadapt-1230-1826-57_bf16_timing_witness/witness_check.txt": []
+}

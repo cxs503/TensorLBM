@@ -1,0 +1,108 @@
+{
+  "schema": "tensorlbm.bf16_timing_witness.v1",
+  "benchmark_source_sha256": "b67a0fed4c65cbb011f628554e25ffcc199928bd8d043a963f2c2209ec1e9180",
+  "operator_source_sha256": "99fd3f75dccd88dd17682598520515453c366da733fb3d8e44c143ecef0cd593",
+  "python_version": "3.11.6",
+  "torch_version": "2.7.1",
+  "repeats": 3,
+  "legal_control": {
+    "fault": "legal",
+    "outcome": "accepted",
+    "exception": null,
+    "message": "",
+    "report_written": true,
+    "report_passed": true,
+    "sample_counts": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "operator_calls": 60
+  },
+  "fault_cases": [
+    {
+      "fault": "cache_by_shape",
+      "outcome": "accepted",
+      "exception": null,
+      "message": "",
+      "report_written": true,
+      "report_passed": true,
+      "sample_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "operator_calls": 60
+    },
+    {
+      "fault": "stopwrite_after_warmup",
+      "outcome": "accepted",
+      "exception": null,
+      "message": "",
+      "report_written": true,
+      "report_passed": true,
+      "sample_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "operator_calls": 60
+    },
+    {
+      "fault": "mutate_after_first",
+      "outcome": "accepted",
+      "exception": null,
+      "message": "",
+      "report_written": true,
+      "report_passed": true,
+      "sample_counts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "operator_calls": 60
+    }
+  ],
+  "gate": {
+    "expect": "vulnerable",
+    "passed": true,
+    "false_accepts": 3,
+    "expected_false_accepts": 3
+  }
+}
