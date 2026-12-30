@@ -1,0 +1,10 @@
+{
+  "command": "PYTHONPATH=$PWD/src pytest -q --junitxml=docs/theme-siteadapt-1230-1346-04/pytest.xml tests/test_theme_siteadapt_t08_micro.py tests/test_theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py tests/test_theme_siteadapt_1229_1733_34_t08_audit.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py tests/test_theme_siteadapt_1229_2348_22_t08_config.py tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py",
+  "exit_code": 0,
+  "tests": 245,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_s": 54.01,
+  "status": "PASS"
+}

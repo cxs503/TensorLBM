@@ -1,0 +1,67 @@
+{
+  "schema": "tensorlbm.siteadapt.site-gate.v1",
+  "task_key": "theme-siteadapt-1230-1346-04",
+  "files": [
+    {
+      "path": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+      "findings": []
+    },
+    {
+      "path": "tools/theme-siteadapt-1230-1346-04_t08_write_witness_probe.py",
+      "findings": []
+    },
+    {
+      "path": "tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/prereg.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/before.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/canonical_before.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/after.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/canonical_after.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/comparison.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/pytest_summary.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/case.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/verdict.json",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/commands.txt",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/README.md",
+      "findings": []
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1346-04/pytest_remote_summary.json",
+      "findings": []
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,324 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.write-witness-probe.v1",
+  "task_key": "theme-siteadapt-1230-1346-04",
+  "created_utc": "2026-12-30T13:52:18.899897+00:00",
+  "benchmark": {
+    "path": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+    "sha256": "3085cbd2447ff9f5a9cedc0b62d2f4a245f115dc4d054b32f8677771e2a4fd24"
+  },
+  "probe": {
+    "path": "tools/theme-siteadapt-1230-1346-04_t08_write_witness_probe.py",
+    "sha256": "9cd5d74fcb013668a9c6cc9564566fe612367c394f63fca0f5fa8905537e7f72"
+  },
+  "config": {
+    "threads": 1,
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 20261230,
+    "fail_positions": [
+      2,
+      3,
+      4
+    ]
+  },
+  "no_write_cases": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 1480
+    },
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 1830
+    },
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 1500
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 610
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 470
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 540
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 800
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 610
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 690
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 1200
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 1070
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 1760
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 1100
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 870
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 1700
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": 2,
+      "failure_position": "warmup",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 700
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": 3,
+      "failure_position": "timed_1",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 540
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": 4,
+      "failure_position": "timed_2",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 690
+    }
+  ],
+  "legal_controls": [
+    {
+      "precision": "fp64",
+      "route": "torch_mm",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 9350
+    },
+    {
+      "precision": "fp64",
+      "route": "small_k",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 7620
+    },
+    {
+      "precision": "fp64",
+      "route": "sme_f64",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 7810
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_fp32_accum",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 9160
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "torch_bf16",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.002178850816562772,
+      "median_ns": 10670
+    },
+    {
+      "precision": "bf16_fp32_accum",
+      "route": "sme_bf16_fp32_accum",
+      "fail_at_call": null,
+      "failure_position": "none",
+      "accepted": true,
+      "rejected": false,
+      "route_calls": 5,
+      "within_tolerance": true,
+      "relative_max_error": 0.0,
+      "median_ns": 28060
+    }
+  ],
+  "summary": {
+    "no_write_count": 18,
+    "no_write_rejected": 0,
+    "no_write_false_accepts": 18,
+    "legal_control_count": 6,
+    "legal_control_passed": 6,
+    "status": "FAIL"
+  }
+}

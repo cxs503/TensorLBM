@@ -1,0 +1,62 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.write-witness-verdict.v1",
+  "task_key": "theme-siteadapt-1230-1346-04",
+  "runner_contract_status": "PASS",
+  "fault_injection": {
+    "before": {
+      "no_write_count": 18,
+      "no_write_rejected": 0,
+      "no_write_false_accepts": 18,
+      "legal_control_count": 6,
+      "legal_control_passed": 6,
+      "status": "FAIL"
+    },
+    "after": {
+      "no_write_count": 18,
+      "no_write_rejected": 18,
+      "no_write_false_accepts": 0,
+      "legal_control_count": 6,
+      "legal_control_passed": 6,
+      "status": "PASS"
+    }
+  },
+  "canonical": {
+    "row_count": 18,
+    "available_count": 12,
+    "all_numerical_gates_passed": true,
+    "duration_within_budget": true,
+    "max_relative_error_fp64": 5.4486570600446575e-17,
+    "max_relative_error_bf16": 0.002769489074125886,
+    "stable_field_diff_count": 0
+  },
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q --junitxml=docs/theme-siteadapt-1230-1346-04/pytest.xml tests/test_theme_siteadapt_t08_micro.py tests/test_theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py tests/test_theme_siteadapt_1229_1733_34_t08_audit.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py tests/test_theme_siteadapt_1229_2348_22_t08_config.py tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py",
+    "exit_code": 0,
+    "tests": 245,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_s": 54.01,
+    "status": "PASS"
+  },
+  "engineering_acceptance": "pending-independent-verification",
+  "independent_review": "not_run",
+  "disposition": "implementation complete; request independent verification",
+  "not_run": [
+    "full repository test suite",
+    "native SME hardware run",
+    "real no-LAPACK wheel run",
+    "independent model review"
+  ],
+  "pytest_remote": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py",
+    "exit_code": 0,
+    "tests": 32,
+    "failures": 0,
+    "skipped": 0,
+    "errors": 0,
+    "time_s": 3.51,
+    "status": "PASS",
+    "raw_log_sanitized": true
+  }
+}

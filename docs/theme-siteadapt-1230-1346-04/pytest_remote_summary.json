@@ -1,0 +1,11 @@
+{
+  "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py",
+  "exit_code": 0,
+  "tests": 32,
+  "failures": 0,
+  "skipped": 0,
+  "errors": 0,
+  "time_s": 3.51,
+  "status": "PASS",
+  "raw_log_sanitized": true
+}
