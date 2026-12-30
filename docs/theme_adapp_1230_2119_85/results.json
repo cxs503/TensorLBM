@@ -1,0 +1,754 @@
+{
+  "schema_version": "tensorlbm.roll-step-contract-parity/v1",
+  "task_key": "theme-adapp-1230-2119-85",
+  "source_sha256": {
+    "src/tensorlbm/gemm_step.py": "c300542b578285c51691e2773e7185994c8d332f03222b112d841a37e72b14a4",
+    "src/tensorlbm/theme_adapp_1230_0850_71_roll_step.py": "4a3af4e8d89936269029115257420f6f25f375809b56439cd70f77aaa596aed5"
+  },
+  "config": {
+    "shape": [
+      4,
+      4,
+      4
+    ],
+    "tau": 0.8,
+    "dtypes": [
+      "torch.float32",
+      "torch.float64"
+    ],
+    "valid_scopes": [
+      "none",
+      "band",
+      "full",
+      "noncontiguous"
+    ],
+    "closures": {
+      "C_s": 0.1,
+      "C_w": 0.5,
+      "C_v": 0.025
+    },
+    "loss": "mean(output^2) + 0.3*mean(probe^2)",
+    "hvp": "d/d f of <grad_f loss, fixed direction>"
+  },
+  "invalid_weights": [
+    {
+      "case": "complex128",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must be a real floating-point tensor, got torch.complex128",
+        "warning_count": 0
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must be a real floating-point tensor, got torch.complex128",
+        "warning_count": 0
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "bool",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must be a real floating-point tensor, got torch.bool",
+        "warning_count": 0
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must be a real floating-point tensor, got torch.bool",
+        "warning_count": 0
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "int64",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must be a real floating-point tensor, got torch.int64",
+        "warning_count": 0
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must be a real floating-point tensor, got torch.int64",
+        "warning_count": 0
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "wrong_shape",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must have shape (4, 4, 4); got (1, 4, 4)",
+        "warning_count": 0
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "fluid weight must have shape (4, 4, 4); got (1, 4, 4)",
+        "warning_count": 0
+      },
+      "contract_equal": true
+    }
+  ],
+  "valid_weights": [
+    {
+      "dtype": "torch.float32",
+      "scope": "none",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "58fe99f10fae80c360144918215ade75a0f0a0c7fbe4ed49be14a0f6bfb5055c",
+        "grad_1": "15e7538acdc1f2af0d8604b0aa6331e5d00ca314b637ad36490e3d2b2a73511c",
+        "hvp_f": "9c4f78f3900e4480ecbdd0c3c8962a711445e2b8e2dbd30da74d68f39a1699d1",
+        "output": "09eec0a0f848e1913d9d1316bd2fd321a067275be82d3c6e1c7ac789be6a047d",
+        "probe": "09eec0a0f848e1913d9d1316bd2fd321a067275be82d3c6e1c7ac789be6a047d"
+      },
+      "right_sha256": {
+        "grad_0": "58fe99f10fae80c360144918215ade75a0f0a0c7fbe4ed49be14a0f6bfb5055c",
+        "grad_1": "15e7538acdc1f2af0d8604b0aa6331e5d00ca314b637ad36490e3d2b2a73511c",
+        "hvp_f": "9c4f78f3900e4480ecbdd0c3c8962a711445e2b8e2dbd30da74d68f39a1699d1",
+        "output": "09eec0a0f848e1913d9d1316bd2fd321a067275be82d3c6e1c7ac789be6a047d",
+        "probe": "09eec0a0f848e1913d9d1316bd2fd321a067275be82d3c6e1c7ac789be6a047d"
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "scope": "band",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "068674b32c3b8f55ace2b5a7fd775d1058b8022cda32710044ec67ea4e81dea0",
+        "grad_1": "cc74c0c353fe2c007aff8dc7db556638f52260fea1dc0bce2f04002db6ad90ce",
+        "grad_2": "150fb5f2bfdc6b42cea0ed52cb261b32a97d4bba032a9924fbba1abfada05558",
+        "hvp_f": "16179ffcd27f6b1f4a1330c1e3c60a53d992706e84e3bf9bd8e8e22d973c3b94",
+        "output": "beba9dc4e9558cd16b80799419fecd33995b14f465d0039fb4c315f416aa8b5d",
+        "probe": "d31e111d009a33ca325af4084cd1c082c6ea152c3418a912328591d070c53c7a"
+      },
+      "right_sha256": {
+        "grad_0": "068674b32c3b8f55ace2b5a7fd775d1058b8022cda32710044ec67ea4e81dea0",
+        "grad_1": "cc74c0c353fe2c007aff8dc7db556638f52260fea1dc0bce2f04002db6ad90ce",
+        "grad_2": "150fb5f2bfdc6b42cea0ed52cb261b32a97d4bba032a9924fbba1abfada05558",
+        "hvp_f": "16179ffcd27f6b1f4a1330c1e3c60a53d992706e84e3bf9bd8e8e22d973c3b94",
+        "output": "beba9dc4e9558cd16b80799419fecd33995b14f465d0039fb4c315f416aa8b5d",
+        "probe": "d31e111d009a33ca325af4084cd1c082c6ea152c3418a912328591d070c53c7a"
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "scope": "full",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "a490ee24e82a81bd0bbc200edb852089c76462243e83ffb9b3a268f1090b1e57",
+        "grad_1": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "grad_2": "504b6199e04b3c871969b49040637e2eb56bf047eeff4bd5e4c1951d638d2fc7",
+        "hvp_f": "cb7529bfb11a0f818937875af7384d468b3dda2e41609079f3c08d05a4ec2155",
+        "output": "06393180f059aa9488dad7c184bd2261ee414c0082e29e621d969e38d90c86f2",
+        "probe": "befca968beec4c3a3391aeb964b01d0c32e7e533f371b2d17de6f86985a77711"
+      },
+      "right_sha256": {
+        "grad_0": "a490ee24e82a81bd0bbc200edb852089c76462243e83ffb9b3a268f1090b1e57",
+        "grad_1": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "grad_2": "504b6199e04b3c871969b49040637e2eb56bf047eeff4bd5e4c1951d638d2fc7",
+        "hvp_f": "cb7529bfb11a0f818937875af7384d468b3dda2e41609079f3c08d05a4ec2155",
+        "output": "06393180f059aa9488dad7c184bd2261ee414c0082e29e621d969e38d90c86f2",
+        "probe": "befca968beec4c3a3391aeb964b01d0c32e7e533f371b2d17de6f86985a77711"
+      }
+    },
+    {
+      "dtype": "torch.float32",
+      "scope": "noncontiguous",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "068674b32c3b8f55ace2b5a7fd775d1058b8022cda32710044ec67ea4e81dea0",
+        "grad_1": "cc74c0c353fe2c007aff8dc7db556638f52260fea1dc0bce2f04002db6ad90ce",
+        "grad_2": "150fb5f2bfdc6b42cea0ed52cb261b32a97d4bba032a9924fbba1abfada05558",
+        "hvp_f": "16179ffcd27f6b1f4a1330c1e3c60a53d992706e84e3bf9bd8e8e22d973c3b94",
+        "output": "beba9dc4e9558cd16b80799419fecd33995b14f465d0039fb4c315f416aa8b5d",
+        "probe": "d31e111d009a33ca325af4084cd1c082c6ea152c3418a912328591d070c53c7a"
+      },
+      "right_sha256": {
+        "grad_0": "068674b32c3b8f55ace2b5a7fd775d1058b8022cda32710044ec67ea4e81dea0",
+        "grad_1": "cc74c0c353fe2c007aff8dc7db556638f52260fea1dc0bce2f04002db6ad90ce",
+        "grad_2": "150fb5f2bfdc6b42cea0ed52cb261b32a97d4bba032a9924fbba1abfada05558",
+        "hvp_f": "16179ffcd27f6b1f4a1330c1e3c60a53d992706e84e3bf9bd8e8e22d973c3b94",
+        "output": "beba9dc4e9558cd16b80799419fecd33995b14f465d0039fb4c315f416aa8b5d",
+        "probe": "d31e111d009a33ca325af4084cd1c082c6ea152c3418a912328591d070c53c7a"
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "scope": "none",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "e102b1b285c0212ddade878ca64f4ad6cd338ffd702ce3d2631c290522102d07",
+        "grad_1": "2aecff20a67e64c812563b60fd1c25eca2d5e27569c02db82d8161286e0584d7",
+        "hvp_f": "e3f3298290d349a43440e483706eb68ad7876cc4863317b6c3d77f1e7e62cf91",
+        "output": "31d30d53371eecf004c6330203dff96de9ecd987163e9eed885d791bdc34510f",
+        "probe": "31d30d53371eecf004c6330203dff96de9ecd987163e9eed885d791bdc34510f"
+      },
+      "right_sha256": {
+        "grad_0": "e102b1b285c0212ddade878ca64f4ad6cd338ffd702ce3d2631c290522102d07",
+        "grad_1": "2aecff20a67e64c812563b60fd1c25eca2d5e27569c02db82d8161286e0584d7",
+        "hvp_f": "e3f3298290d349a43440e483706eb68ad7876cc4863317b6c3d77f1e7e62cf91",
+        "output": "31d30d53371eecf004c6330203dff96de9ecd987163e9eed885d791bdc34510f",
+        "probe": "31d30d53371eecf004c6330203dff96de9ecd987163e9eed885d791bdc34510f"
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "scope": "band",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "0ec08bdaee6a478bfe39cb727a6494054f1c41163d15a7869070424bf8cf3b01",
+        "grad_1": "e058b58c0555dcd034c8da75ad535ec29ab7b41419b35385c7c150a3f8eaadde",
+        "grad_2": "6fe273bfa5737d694db63f2a8cc15f7ebe837ffdf83e0bd179a06d2f89544599",
+        "hvp_f": "805cc194e7196284b5aacde6f1e93dfc986b6bbf9521e9a91310e0afb184aa8d",
+        "output": "c7b5d7bea982b767563fe21403f89a797e35dd9d5312ac73481acb6da17fbd29",
+        "probe": "743969d9b04ca5beeb8732a4d530b735616118040008fb278a5411610db64fb7"
+      },
+      "right_sha256": {
+        "grad_0": "0ec08bdaee6a478bfe39cb727a6494054f1c41163d15a7869070424bf8cf3b01",
+        "grad_1": "e058b58c0555dcd034c8da75ad535ec29ab7b41419b35385c7c150a3f8eaadde",
+        "grad_2": "6fe273bfa5737d694db63f2a8cc15f7ebe837ffdf83e0bd179a06d2f89544599",
+        "hvp_f": "805cc194e7196284b5aacde6f1e93dfc986b6bbf9521e9a91310e0afb184aa8d",
+        "output": "c7b5d7bea982b767563fe21403f89a797e35dd9d5312ac73481acb6da17fbd29",
+        "probe": "743969d9b04ca5beeb8732a4d530b735616118040008fb278a5411610db64fb7"
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "scope": "full",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "4fb03f63f2b3c8a97108cb919b71ddb7977c4280d6091f01688197cda3c263b7",
+        "grad_1": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "grad_2": "308c8ee7690bb8a17b7223a58abe660ed94b5ce9e02f07a8afa17a098159ea7b",
+        "hvp_f": "fead891c91b589eaefa503d49226b41784e369c4c25480b006f477923c135ebc",
+        "output": "a38d7f6b0b99d2f3423af742b30f60067002b5f22e4ee94a39dfc149a6630215",
+        "probe": "f2eff4722e57b6d2a10d3476c595e4d0a333e0f60c7004f59b77aec60eab8180"
+      },
+      "right_sha256": {
+        "grad_0": "4fb03f63f2b3c8a97108cb919b71ddb7977c4280d6091f01688197cda3c263b7",
+        "grad_1": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+        "grad_2": "308c8ee7690bb8a17b7223a58abe660ed94b5ce9e02f07a8afa17a098159ea7b",
+        "hvp_f": "fead891c91b589eaefa503d49226b41784e369c4c25480b006f477923c135ebc",
+        "output": "a38d7f6b0b99d2f3423af742b30f60067002b5f22e4ee94a39dfc149a6630215",
+        "probe": "f2eff4722e57b6d2a10d3476c595e4d0a333e0f60c7004f59b77aec60eab8180"
+      }
+    },
+    {
+      "dtype": "torch.float64",
+      "scope": "noncontiguous",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "0ec08bdaee6a478bfe39cb727a6494054f1c41163d15a7869070424bf8cf3b01",
+        "grad_1": "e058b58c0555dcd034c8da75ad535ec29ab7b41419b35385c7c150a3f8eaadde",
+        "grad_2": "6fe273bfa5737d694db63f2a8cc15f7ebe837ffdf83e0bd179a06d2f89544599",
+        "hvp_f": "805cc194e7196284b5aacde6f1e93dfc986b6bbf9521e9a91310e0afb184aa8d",
+        "output": "c7b5d7bea982b767563fe21403f89a797e35dd9d5312ac73481acb6da17fbd29",
+        "probe": "743969d9b04ca5beeb8732a4d530b735616118040008fb278a5411610db64fb7"
+      },
+      "right_sha256": {
+        "grad_0": "0ec08bdaee6a478bfe39cb727a6494054f1c41163d15a7869070424bf8cf3b01",
+        "grad_1": "e058b58c0555dcd034c8da75ad535ec29ab7b41419b35385c7c150a3f8eaadde",
+        "grad_2": "6fe273bfa5737d694db63f2a8cc15f7ebe837ffdf83e0bd179a06d2f89544599",
+        "hvp_f": "805cc194e7196284b5aacde6f1e93dfc986b6bbf9521e9a91310e0afb184aa8d",
+        "output": "c7b5d7bea982b767563fe21403f89a797e35dd9d5312ac73481acb6da17fbd29",
+        "probe": "743969d9b04ca5beeb8732a4d530b735616118040008fb278a5411610db64fb7"
+      }
+    }
+  ],
+  "cumulant_sgs": [
+    {
+      "closure": "C_s",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "grad_3": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "grad_3": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "d116911755084089e35bb512d5e9b65343343f5f1230494d05fd6bcb3abb56fe",
+        "grad_1": "b38abc04b3578615d1ea35ba38e8186273f9159d6ab78e67dcf7358b0fafafa4",
+        "grad_2": "7b2befe6606e4a34cf4560fc49d5854b6d97db2ba3f92d9fdb3824104bf91928",
+        "grad_3": "889e5a176c76b80d4934ea4456c2292da58f661928951229b1961c70cc655c4e",
+        "hvp_f": "dcc50327c67d73e2c120a0ab9cc2f3625e723febfe45f0e634163773823ca9eb",
+        "output": "afe43a370ff6a5c3abd144a1c0b65f8cebc1e4b0077fee449efd13fdf7fb64bb",
+        "probe": "0b971b0c7faea392bde5ce1f94874c8a52eac6a3aecbf24879e70d8f0a6caf26"
+      },
+      "right_sha256": {
+        "grad_0": "d116911755084089e35bb512d5e9b65343343f5f1230494d05fd6bcb3abb56fe",
+        "grad_1": "b38abc04b3578615d1ea35ba38e8186273f9159d6ab78e67dcf7358b0fafafa4",
+        "grad_2": "7b2befe6606e4a34cf4560fc49d5854b6d97db2ba3f92d9fdb3824104bf91928",
+        "grad_3": "889e5a176c76b80d4934ea4456c2292da58f661928951229b1961c70cc655c4e",
+        "hvp_f": "dcc50327c67d73e2c120a0ab9cc2f3625e723febfe45f0e634163773823ca9eb",
+        "output": "afe43a370ff6a5c3abd144a1c0b65f8cebc1e4b0077fee449efd13fdf7fb64bb",
+        "probe": "0b971b0c7faea392bde5ce1f94874c8a52eac6a3aecbf24879e70d8f0a6caf26"
+      }
+    },
+    {
+      "closure": "C_w",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "grad_3": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "grad_3": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "8c42909e85a5d1c4a7ffcae02811d1daaef3098bf57e26e8370b2c286100f75d",
+        "grad_1": "3f8d0b77946e82e59fc4c276bfdf021426df41e55b94791a5beda1059b1f9701",
+        "grad_2": "7b2befe6606e4a34cf4560fc49d5854b6d97db2ba3f92d9fdb3824104bf91928",
+        "grad_3": "6dc3bffedfd9fde3fe5b8e661dfd113ede359b4f535522e7f0782bcdc6e4f71c",
+        "hvp_f": "740e7f6c37a2331ec6a6763d6884a770ff97d7f4b6cc03c9a5b75014835301bd",
+        "output": "afe43a370ff6a5c3abd144a1c0b65f8cebc1e4b0077fee449efd13fdf7fb64bb",
+        "probe": "0b971b0c7faea392bde5ce1f94874c8a52eac6a3aecbf24879e70d8f0a6caf26"
+      },
+      "right_sha256": {
+        "grad_0": "8c42909e85a5d1c4a7ffcae02811d1daaef3098bf57e26e8370b2c286100f75d",
+        "grad_1": "3f8d0b77946e82e59fc4c276bfdf021426df41e55b94791a5beda1059b1f9701",
+        "grad_2": "7b2befe6606e4a34cf4560fc49d5854b6d97db2ba3f92d9fdb3824104bf91928",
+        "grad_3": "6dc3bffedfd9fde3fe5b8e661dfd113ede359b4f535522e7f0782bcdc6e4f71c",
+        "hvp_f": "740e7f6c37a2331ec6a6763d6884a770ff97d7f4b6cc03c9a5b75014835301bd",
+        "output": "afe43a370ff6a5c3abd144a1c0b65f8cebc1e4b0077fee449efd13fdf7fb64bb",
+        "probe": "0b971b0c7faea392bde5ce1f94874c8a52eac6a3aecbf24879e70d8f0a6caf26"
+      }
+    },
+    {
+      "closure": "C_v",
+      "bitwise_equal": true,
+      "fields_equal": {
+        "grad_0": true,
+        "grad_1": true,
+        "grad_2": true,
+        "grad_3": true,
+        "hvp_f": true,
+        "output": true,
+        "probe": true
+      },
+      "max_abs_diff": {
+        "grad_0": 0.0,
+        "grad_1": 0.0,
+        "grad_2": 0.0,
+        "grad_3": 0.0,
+        "hvp_f": 0.0,
+        "output": 0.0,
+        "probe": 0.0
+      },
+      "left_sha256": {
+        "grad_0": "5e313d949d4154e76ede809457973034c8768bd2550075f5703ba52b9abc9415",
+        "grad_1": "d9bd07a03b70f34065fb779dd8ac22f7811982ee265d1ce5cd633ccb1707ea60",
+        "grad_2": "7b2befe6606e4a34cf4560fc49d5854b6d97db2ba3f92d9fdb3824104bf91928",
+        "grad_3": "10cb2f1d4d7f8b2dae7ad00e3b9f8ad89490c9c3dc13acb2f9ad92a2080ec6ec",
+        "hvp_f": "d3c310f851c1213bbe56d1445e4a23a71186bf5da400b6d1e9efebed6798472c",
+        "output": "afe43a370ff6a5c3abd144a1c0b65f8cebc1e4b0077fee449efd13fdf7fb64bb",
+        "probe": "0b971b0c7faea392bde5ce1f94874c8a52eac6a3aecbf24879e70d8f0a6caf26"
+      },
+      "right_sha256": {
+        "grad_0": "5e313d949d4154e76ede809457973034c8768bd2550075f5703ba52b9abc9415",
+        "grad_1": "d9bd07a03b70f34065fb779dd8ac22f7811982ee265d1ce5cd633ccb1707ea60",
+        "grad_2": "7b2befe6606e4a34cf4560fc49d5854b6d97db2ba3f92d9fdb3824104bf91928",
+        "grad_3": "10cb2f1d4d7f8b2dae7ad00e3b9f8ad89490c9c3dc13acb2f9ad92a2080ec6ec",
+        "hvp_f": "d3c310f851c1213bbe56d1445e4a23a71186bf5da400b6d1e9efebed6798472c",
+        "output": "afe43a370ff6a5c3abd144a1c0b65f8cebc1e4b0077fee449efd13fdf7fb64bb",
+        "probe": "0b971b0c7faea392bde5ce1f94874c8a52eac6a3aecbf24879e70d8f0a6caf26"
+      }
+    }
+  ],
+  "invalid_sgs": [
+    {
+      "case": "negative",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be non-negative"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be non-negative"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "nan",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w must be finite"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w must be finite"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "inf",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be finite"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be finite"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "bool",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a real scalar or 0-dim tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a real scalar or 0-dim tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "complex",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w must be a real scalar or 0-dim tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w must be a real scalar or 0-dim tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "list",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be a real scalar or 0-dim tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be a real scalar or 0-dim tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "string",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a real scalar or 0-dim tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a real scalar or 0-dim tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "vector-tensor",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w must be a scalar or 0-dim tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w must be a scalar or 0-dim tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "sparse-tensor",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be a materialized dense tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be a materialized dense tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "meta-tensor",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a materialized dense tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a materialized dense tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "learnable-zero",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "learnable C_s must be greater than 0"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "learnable C_s must be greater than 0"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "multiple-active",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "only one cumulant SGS coefficient may be active; got ['C_s', 'C_w']"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "only one cumulant SGS coefficient may be active; got ['C_s', 'C_w']"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "bgk-active",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s is only accepted for collision='cumulant'"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s is only accepted for collision='cumulant'"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "mrt-active",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w is only accepted for collision='cumulant'"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_w is only accepted for collision='cumulant'"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "bgk-vector",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a scalar or 0-dim tensor"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_s must be a scalar or 0-dim tensor"
+      },
+      "contract_equal": true
+    },
+    {
+      "case": "mrt-nan",
+      "reference": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be finite"
+      },
+      "roll": {
+        "accepted": false,
+        "exception": "ValueError",
+        "message": "C_v must be finite"
+      },
+      "contract_equal": true
+    }
+  ],
+  "summary": {
+    "checks": 6,
+    "passed": 6,
+    "pass": true,
+    "check_results": {
+      "invalid_weights_reference_rejected_4_of_4": true,
+      "invalid_weights_roll_rejected_4_of_4": true,
+      "invalid_weights_contract_equal_4_of_4": true,
+      "valid_weight_forward_vjp_hvp_bitwise_8_of_8": true,
+      "cumulant_sgs_forward_vjp_hvp_bitwise_3_of_3": true,
+      "invalid_sgs_contract_equal_16_of_16": true
+    },
+    "roll_invalid_weight_false_accepts": 0,
+    "valid_weight_bitwise_equal": 8,
+    "cumulant_sgs_bitwise_equal": 3,
+    "invalid_sgs_contract_equal": 16
+  }
+}

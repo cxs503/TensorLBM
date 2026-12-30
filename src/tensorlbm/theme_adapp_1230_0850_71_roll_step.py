@@ -172,6 +172,9 @@ def differentiable_step_gemm_roll(
     collision: str = "bgk",
     collision_rates: dict | None = None,
     backward_precision: str = "float64",
+    C_s: float | torch.Tensor = 0.0,
+    C_w: float | torch.Tensor = 0.0,
+    C_v: float | torch.Tensor = 0.0,
     force: torch.Tensor | None = None,
 ):
     """Roll-stream drop-in for :func:`differentiable_step_gemm`.
@@ -214,6 +217,11 @@ def differentiable_step_gemm_roll(
         rates = _gs._collision_rates(collision_rates, _gs._MRT_RATE_KEYS, "MRT")
     else:
         rates = _gs._collision_rates(collision_rates, _gs._CUMULANT_RATE_KEYS, "cumulant")
+    rates.update(
+        _gs._cumulant_sgs_coefficients(
+            collision, C_s, C_w, C_v, device=f.device, dtype=f.dtype
+        )
+    )
     if collision != "bgk" and form == "packed":
         raise ValueError(
             "form='packed' selects the BGK GEMM form; use form='split' with collision="
@@ -247,9 +255,11 @@ def differentiable_step_gemm_roll(
         )
     w = None
     if weight is not None:
+        _gs._validate_fluid_weight_tensor(weight, f)
         w = weight.to(dtype=f.dtype, device=f.device)
     elif soft is not None:
         w = soft.fluid_weight(f.shape[1], f.shape[2], f.shape[3], dtype=f.dtype, device=f.device)
+        _gs._validate_fluid_weight_tensor(w, f)
     elif mask is not None:
         w = 1.0 - mask.to(dtype=f.dtype)
     if w is not None and (weight is not None or soft is not None):
