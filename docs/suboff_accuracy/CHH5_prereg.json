@@ -1,0 +1,43 @@
+{
+  "lane": "CH-H5",
+  "kind": "audit",
+  "target": "H5-r2 (docs/suboff_accuracy/H5R2_geometry_fidelity.md, H5R2_fit.json, H5R2_results/*.json, tools/suboff_accuracy/h5r2_runner.py)",
+  "hypothesis": "The H5-r2 reported C_T values and Delta(L) are reproducible on the compute queue with the same merged runner and the same settings (same backend, same odd cross-grid, same step counts). The stationarity triple (half-window drift, linear trend, CI95) will be re-confirmed from the raw force history. However, the K3 'no finite critical L' claim is not statistically supported by a 3-point log-log fit (the slope 95% interval includes negative slopes, so a finite critical L is not excluded), and the K5 z=0 half-domain force reconstruction '2 F_upper - F_center' is only validated by a 40-step L=20 smoke and needs an independent short-run full-vs-half check at the production L.",
+  "predicted_sign": "reproduction C_T will match reported C_T (signed relative difference ~0, within 3x CI95). For the L=120 signed Delta flip (stair < BFL), I predict the flip is real but weakly evidenced because it rests on the half-domain reconstruction.",
+  "predicted_magnitude": {
+    "repro_vs_reported_CT": "|C_T_repro - C_T_reported| / C_T_reported <= 0.01% (3x CI95 ~ 0.0015-0.0017%); the L=60 stair Python-backend arm may deviate up to ~0.1% if the node BLAS differs from the original worker",
+    "delta_L": "Delta(60) ~ 0.19%, Delta(90) ~ 1.95%, Delta(120) ~ 0.73% if the C_T values reproduce",
+    "k3_slope": "free log-log slope point estimate +2.18 but 95% interval spans negative values -> 'no finite critical L' is UNVERIFIABLE as a strong claim"
+  },
+  "distinguishing_experiment": "Run the merged h5r2_runner.py unchanged on the compute queue (different node than the original) for L=60 stair+BFL and L=90 stair+BFL with identical settings; recompute C_T and the stationarity triple from the raw force history with an independent tool. If C_T matches within 3x CI95, the reported values are reproducible (CONFIRMED); if not, the difference is a node/BLAS/backend effect and the reported values are not robust. Separately, a short-run L=120 full-vs-half comparison tests whether the half-domain reconstruction equals the full-domain force.",
+  "falsification_condition": "K1/K2 REFUTED if any reproduction |C_T_repro - C_T_reported| exceeds 3x the reported CI95. K3 REFUTED/UNVERIFIABLE if the leave-one-out or alternative-model analysis shows the data are consistent with a negative slope (finite critical L not excluded). K5 REFUTED if the L=120 short-run full-vs-half C_T difference exceeds the CI95 of the half-domain run.",
+  "planned_runs": [
+    "chh5_re1e3_L060_stair (backend python, 432180 cells, 31198 steps)",
+    "chh5_re1e3_L060_bfl (backend c, 432180 cells, 31198 steps)",
+    "chh5_re1e3_L090_stair (backend c, 1438830 cells, 93614 steps)",
+    "chh5_re1e3_L090_bfl (backend c, 1438830 cells, 93614 steps)",
+    "chh5_L120_half_vs_full_short (backend c, ~2000-4000 steps, half vs full, refutation K5)",
+    "threshold_sensitivity (recompute K1/K2 from existing raw force history with 5%/5% gates and alternative sample windows)"
+  ],
+  "created_at": "2026-12-30T19:00:00Z",
+  "updates": [
+    {
+      "attempt": "third attempt",
+      "timestamp_utc": "2026-12-30T20:40:30.469629+00:00",
+      "plan": {
+        "queue_jobs_max": 4,
+        "runs": [
+          "L=60 stair",
+          "L=60 BFL",
+          "L=90 stair",
+          "L=90 BFL"
+        ],
+        "settings": "merged h5r2_runner.py unchanged; Re=1e3; Ma=0.1; original production step counts (31198 for L=60, 46807 for L=90); original backends where identifiable",
+        "acceptance": "absolute relative C_T difference <= 3 times the reported CI95 half-width; otherwise trace cause",
+        "k5": "short full-vs-half comparison only if it fits within the four-job cap; otherwise discrete-identity argument with limitations",
+        "stop_rule": "two consecutive queue failures -> mark affected reproduction UNVERIFIABLE and do not retry"
+      },
+      "immutable_original": true
+    }
+  ]
+}

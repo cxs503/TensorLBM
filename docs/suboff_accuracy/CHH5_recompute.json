@@ -1,0 +1,2612 @@
+{
+  "schema": "suboff-chh5-recompute/v1",
+  "runs": {
+    "sah5r2_re1e3_L060_stair.json": {
+      "file": "sah5r2_re1e3_L060_stair.json",
+      "run_id": "sah5r2_re1e3_L060_stair",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 60.0,
+        "wall_treatment": "stair",
+        "backend": "python",
+        "half_domain_symmetry": false,
+        "completed_steps": 31198,
+        "requested_steps": 31198
+      },
+      "C_T": 0.07784144524314614,
+      "C_T_sample_std": 4.389376999881862e-05,
+      "C_T_reported": 0.07784144524314614,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1249,
+        "block_size": 156,
+        "block_count": 8,
+        "block_means": [
+          0.07784130658817098,
+          0.07784091287866426,
+          0.07784203721197895,
+          0.07784111108838536,
+          0.07784145506112317,
+          0.07784190385164358,
+          0.0778407208072621,
+          0.07784203866778149
+        ],
+        "mean": 0.07784143576937624,
+        "half_window_mean_difference_pct": 0.00024107360153359967,
+        "linear_trend_pct": 0.00043979276095167276,
+        "ci95_half_width_pct": 0.0005524265435040308,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 2.0,
+          "linear_trend": 1.0,
+          "ci95": 1.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.000241073601551428,
+        "linear_trend_pct": 0.0004397927609784153,
+        "ci95_half_width_pct": 0.0005524265435163438,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07784144524314614,
+          "recomputed": 0.07784144524314614,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.000241073601551428,
+          "recomputed": 0.00024107360153359967,
+          "absolute_difference": -1.78283223687542e-14,
+          "relative_difference": -7.395385581009335e-11
+        },
+        "linear_trend_pct": {
+          "reported": 0.0004397927609784153,
+          "recomputed": 0.00043979276095167276,
+          "absolute_difference": -2.6742551315767082e-14,
+          "relative_difference": -6.080716575750911e-11
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0005524265435163438,
+          "recomputed": 0.0005524265435040308,
+          "absolute_difference": -1.2312958812266128e-14,
+          "relative_difference": -2.2288861671799526e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 24962.0,
+        "requested_steps": 31198.0,
+        "sample_fraction": 0.8001153920123085,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 0.0,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 1136.75,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 1829.26,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 1136.75,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 1136.753463185735,
+        "bfl": null,
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.414365821519048,
+        "voxel_prismatic_coefficient": 0.7727806370593907,
+        "voxel_solid_cells": 1785
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L060_bfl.json": {
+      "file": "sah5r2_re1e3_L060_bfl.json",
+      "run_id": "sah5r2_re1e3_L060_bfl",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 60.0,
+        "wall_treatment": "bfl",
+        "backend": "c",
+        "half_domain_symmetry": false,
+        "completed_steps": 31198,
+        "requested_steps": 31198
+      },
+      "C_T": 0.0776920045093384,
+      "C_T_sample_std": 3.094142757001337e-05,
+      "C_T_reported": 0.0776920045093384,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1249,
+        "block_size": 156,
+        "block_count": 8,
+        "block_means": [
+          0.07769266859143578,
+          0.07769144381402321,
+          0.07769199000467689,
+          0.07769219877054617,
+          0.07769176117898262,
+          0.07769245324609518,
+          0.07769136376378857,
+          0.07769223758564575
+        ],
+        "mean": 0.07769201461939927,
+        "half_window_mean_difference_pct": 0.00015619564388420955,
+        "linear_trend_pct": 0.0002644157429538703,
+        "ci95_half_width_pct": 0.0005011780878079503,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 2.0,
+          "linear_trend": 1.0,
+          "ci95": 1.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00015619564386634696,
+        "linear_trend_pct": 0.000264415742961313,
+        "ci95_half_width_pct": 0.0005011780878191431,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.0776920045093384,
+          "recomputed": 0.0776920045093384,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00015619564386634696,
+          "recomputed": 0.00015619564388420955,
+          "absolute_difference": 1.7862583157404743e-14,
+          "relative_difference": 1.1436031578889196e-10
+        },
+        "linear_trend_pct": {
+          "reported": 0.000264415742961313,
+          "recomputed": 0.0002644157429538703,
+          "absolute_difference": -7.442722653461242e-15,
+          "relative_difference": -2.81478045524324e-11
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0005011780878191431,
+          "recomputed": 0.0005011780878079503,
+          "absolute_difference": -1.1192869547871354e-14,
+          "relative_difference": -2.233311834636803e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 24962.0,
+        "requested_steps": 31198.0,
+        "sample_fraction": 0.8001153920123085,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 1.3877787807814457e-17,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 1136.75,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 1829.26,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 1136.75,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 1136.753463185735,
+        "bfl": {
+          "boundary_link_count": 6298,
+          "q_linear_fraction": 0.5252461098761512,
+          "q_max": 0.99951171875,
+          "q_mean": 0.43414746620951095,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.01708984375
+        },
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.414365821519048,
+        "voxel_prismatic_coefficient": 0.7727806370593907,
+        "voxel_solid_cells": 1785
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L090_stair.json": {
+      "file": "sah5r2_re1e3_L090_stair.json",
+      "run_id": "sah5r2_re1e3_L090_stair",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 90.0,
+        "wall_treatment": "stair",
+        "backend": "c",
+        "half_domain_symmetry": false,
+        "completed_steps": 46807,
+        "requested_steps": 46807
+      },
+      "C_T": 0.07757542016876977,
+      "C_T_sample_std": 4.2250295507928915e-05,
+      "C_T_reported": 0.07757542016876977,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1873,
+        "block_size": 234,
+        "block_count": 8,
+        "block_means": [
+          0.07757526792915637,
+          0.07757483686408823,
+          0.07757605510728624,
+          0.07757477740889793,
+          0.07757584485924303,
+          0.07757548608526274,
+          0.07757490168219645,
+          0.0775760504035292
+        ],
+        "mean": 0.07757540254245752,
+        "half_window_mean_difference_pct": 0.0004336815403390036,
+        "linear_trend_pct": 0.0005544922806747952,
+        "ci95_half_width_pct": 0.0005801524801404169,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 2.0,
+          "linear_trend": 1.0,
+          "ci95": 1.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.0004336815403390036,
+        "linear_trend_pct": 0.0005544922806777768,
+        "ci95_half_width_pct": 0.0005801524801323991,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07757542016876977,
+          "recomputed": 0.07757542016876977,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.0004336815403390036,
+          "recomputed": 0.0004336815403390036,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "linear_trend_pct": {
+          "reported": 0.0005544922806777768,
+          "recomputed": 0.0005544922806747952,
+          "absolute_difference": -2.981555974335137e-15,
+          "relative_difference": -5.377091942002635e-12
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0005801524801323991,
+          "recomputed": 0.0005801524801404169,
+          "absolute_difference": 8.017783485747554e-15,
+          "relative_difference": 1.3820131362564856e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 37453.0,
+        "requested_steps": 46807.0,
+        "sample_fraction": 0.8001580960112804,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 0.0,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 2557.68,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 6173.74,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 2557.68,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 2557.695292167903,
+        "bfl": null,
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.163725658459074,
+        "voxel_prismatic_coefficient": 0.8090345434893375,
+        "voxel_solid_cells": 6307
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L090_bfl.json": {
+      "file": "sah5r2_re1e3_L090_bfl.json",
+      "run_id": "sah5r2_re1e3_L090_bfl",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 90.0,
+        "wall_treatment": "bfl",
+        "backend": "c",
+        "half_domain_symmetry": false,
+        "completed_steps": 46807,
+        "requested_steps": 46807
+      },
+      "C_T": 0.07608975224287677,
+      "C_T_sample_std": 2.6079075094473705e-05,
+      "C_T_reported": 0.07608975224287677,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1873,
+        "block_size": 234,
+        "block_count": 8,
+        "block_means": [
+          0.07608990120866484,
+          0.07608964321347288,
+          0.07608988873689299,
+          0.07608937322827537,
+          0.07609004757412277,
+          0.0760896505669446,
+          0.07608955114008961,
+          0.07608991726567431
+        ],
+        "mean": 0.07608974661676716,
+        "half_window_mean_difference_pct": 0.00011833379043085236,
+        "linear_trend_pct": 4.2508119801990025e-05,
+        "ci95_half_width_pct": 0.00024967189504213587,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 2.0,
+          "linear_trend": 1.0,
+          "ci95": 1.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00011833379046732976,
+        "linear_trend_pct": 4.25081197655126e-05,
+        "ci95_half_width_pct": 0.0002496718950290808,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07608975224287677,
+          "recomputed": 0.07608975224287677,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00011833379046732976,
+          "recomputed": 0.00011833379043085236,
+          "absolute_difference": -3.6477399334607086e-14,
+          "relative_difference": -3.082585218520315e-10
+        },
+        "linear_trend_pct": {
+          "reported": 4.25081197655126e-05,
+          "recomputed": 4.2508119801990025e-05,
+          "absolute_difference": 3.64774264396614e-14,
+          "relative_difference": 8.581284385402532e-10
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0002496718950290808,
+          "recomputed": 0.00024967189504213587,
+          "absolute_difference": 1.3055040989223832e-14,
+          "relative_difference": 5.2288788803013774e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 37453.0,
+        "requested_steps": 46807.0,
+        "sample_fraction": 0.8001580960112804,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 0.0,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 2557.68,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 6173.74,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 2557.68,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 2557.695292167903,
+        "bfl": {
+          "boundary_link_count": 14834,
+          "q_linear_fraction": 0.4241607118781178,
+          "q_max": 0.99951171875,
+          "q_mean": 0.5444478136165228,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.00048828125
+        },
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.163725658459074,
+        "voxel_prismatic_coefficient": 0.8090345434893375,
+        "voxel_solid_cells": 6307
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L120_stair.json": {
+      "file": "sah5r2_re1e3_L120_stair.json",
+      "run_id": "sah5r2_re1e3_L120_stair",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 120.0,
+        "wall_treatment": "stair",
+        "backend": "c",
+        "half_domain_symmetry": true,
+        "completed_steps": 62395,
+        "requested_steps": 62395
+      },
+      "C_T": 0.07498113994550824,
+      "C_T_sample_std": 3.2417373544948274e-05,
+      "C_T_reported": 0.07498113994550824,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 2497,
+        "block_size": 312,
+        "block_count": 8,
+        "block_means": [
+          0.07498056420936909,
+          0.07498110209454308,
+          0.07498151583079642,
+          0.07498105707337607,
+          0.07498119330593071,
+          0.07498095670650283,
+          0.07498111644774805,
+          0.07498157798915446
+        ],
+        "mean": 0.07498113545717759,
+        "half_window_mean_difference_pct": 0.00020179784145182248,
+        "linear_trend_pct": 0.0006253888797067616,
+        "ci95_half_width_pct": 0.00035509184874723144,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 2.0,
+          "linear_trend": 1.0,
+          "ci95": 1.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00020179784150734764,
+        "linear_trend_pct": 0.0006253888798008458,
+        "ci95_half_width_pct": 0.0003550918487686764,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07498113994550824,
+          "recomputed": 0.07498113994550824,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00020179784150734764,
+          "recomputed": 0.00020179784145182248,
+          "absolute_difference": -5.55251645443372e-14,
+          "relative_difference": -2.751524205094903e-10
+        },
+        "linear_trend_pct": {
+          "reported": 0.0006253888798008458,
+          "recomputed": 0.0006253888797067616,
+          "absolute_difference": -9.408424560264361e-14,
+          "relative_difference": -1.5044118730189863e-10
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0003550918487686764,
+          "recomputed": 0.00035509184874723144,
+          "absolute_difference": -2.1444976870677035e-14,
+          "relative_difference": -6.039276019722802e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0000375575177287,
+        "warmup_at_least_2": true,
+        "sample_steps": 49924.0,
+        "requested_steps": 62395.0,
+        "sample_fraction": 0.8001282154018752,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 1.3877787807814457e-17,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 4546.98,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 14634.06,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 4546.98,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 4547.01385274294,
+        "bfl": null,
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.489536828239162,
+        "voxel_equivalent_volume_lu3": 14269.0,
+        "voxel_prismatic_coefficient": 0.7721853578571741,
+        "voxel_solid_cells": 7876,
+        "voxel_volume_correction": "half-domain center-plane de-duplication: 2*N_solid - N_center_plane"
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "1f222524e",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L120_bfl.json": {
+      "file": "sah5r2_re1e3_L120_bfl.json",
+      "run_id": "sah5r2_re1e3_L120_bfl",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 120.0,
+        "wall_treatment": "bfl",
+        "backend": "c",
+        "half_domain_symmetry": true,
+        "completed_steps": 62395,
+        "requested_steps": 62395
+      },
+      "C_T": 0.07553427701923685,
+      "C_T_sample_std": 2.4699934513185445e-05,
+      "C_T_reported": 0.07553427701923685,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 2497,
+        "block_size": 312,
+        "block_count": 8,
+        "block_means": [
+          0.07553457694853495,
+          0.07553415722679034,
+          0.07553463406200142,
+          0.07553414470279185,
+          0.07553418397558694,
+          0.07553414832102842,
+          0.07553402909804575,
+          0.07553440476679506
+        ],
+        "mean": 0.07553428488769684,
+        "half_window_mean_difference_pct": 0.0002471654638415328,
+        "linear_trend_pct": 0.0003600865963222382,
+        "ci95_half_width_pct": 0.000248166776875725,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 2.0,
+          "linear_trend": 1.0,
+          "ci95": 1.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00024716546385990566,
+        "linear_trend_pct": 0.00036008659636817025,
+        "ci95_half_width_pct": 0.00024816677689188825,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07553427701923685,
+          "recomputed": 0.07553427701923685,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00024716546385990566,
+          "recomputed": 0.0002471654638415328,
+          "absolute_difference": -1.8372835804830734e-14,
+          "relative_difference": -7.433415461006529e-11
+        },
+        "linear_trend_pct": {
+          "reported": 0.00036008659636817025,
+          "recomputed": 0.0003600865963222382,
+          "absolute_difference": -4.593206240702252e-14,
+          "relative_difference": -1.2755837865194881e-10
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.00024816677689188825,
+          "recomputed": 0.000248166776875725,
+          "absolute_difference": -1.6163231777305276e-14,
+          "relative_difference": -6.513052222274962e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0000375575177287,
+        "warmup_at_least_2": true,
+        "sample_steps": 49924.0,
+        "requested_steps": 62395.0,
+        "sample_fraction": 0.8001282154018752,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 1.3877787807814457e-17,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 4546.98,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 14634.06,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 4546.98,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 4547.01385274294,
+        "bfl": {
+          "boundary_link_count": 13317,
+          "q_linear_fraction": 0.6135015393857476,
+          "q_max": 0.99951171875,
+          "q_mean": 0.4472676416305286,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.00341796875
+        },
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.489536828239162,
+        "voxel_equivalent_volume_lu3": 14269.0,
+        "voxel_prismatic_coefficient": 0.7721853578571741,
+        "voxel_solid_cells": 7876,
+        "voxel_volume_correction": "half-domain center-plane de-duplication: 2*N_solid - N_center_plane"
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    }
+  },
+  "pairs": {
+    "60": {
+      "stair": {
+        "file": "sah5r2_re1e3_L060_stair.json",
+        "run_id": "sah5r2_re1e3_L060_stair",
+        "parameters": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 60.0,
+          "wall_treatment": "stair",
+          "backend": "python",
+          "half_domain_symmetry": false,
+          "completed_steps": 31198,
+          "requested_steps": 31198
+        },
+        "C_T": 0.07784144524314614,
+        "C_T_sample_std": 4.389376999881862e-05,
+        "C_T_reported": 0.07784144524314614,
+        "C_T_relative_difference": 0.0,
+        "stationarity": {
+          "finite": true,
+          "sample_count": 1249,
+          "block_size": 156,
+          "block_count": 8,
+          "block_means": [
+            0.07784130658817098,
+            0.07784091287866426,
+            0.07784203721197895,
+            0.07784111108838536,
+            0.07784145506112317,
+            0.07784190385164358,
+            0.0778407208072621,
+            0.07784203866778149
+          ],
+          "mean": 0.07784143576937624,
+          "half_window_mean_difference_pct": 0.00024107360153359967,
+          "linear_trend_pct": 0.00043979276095167276,
+          "ci95_half_width_pct": 0.0005524265435040308,
+          "sufficiently_sampled": true,
+          "stationary": true,
+          "criteria": {
+            "finite": true,
+            "minimum_blocks": true,
+            "half_window": true,
+            "linear_trend": true,
+            "ci95": true
+          },
+          "limits_pct": {
+            "half_window": 2.0,
+            "linear_trend": 1.0,
+            "ci95": 1.0
+          }
+        },
+        "stationarity_reported": {
+          "stationary": true,
+          "half_window_mean_difference_pct": 0.000241073601551428,
+          "linear_trend_pct": 0.0004397927609784153,
+          "ci95_half_width_pct": 0.0005524265435163438,
+          "block_count": 8
+        },
+        "comparisons": {
+          "C_T": {
+            "reported": 0.07784144524314614,
+            "recomputed": 0.07784144524314614,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "half_window_mean_difference_pct": {
+            "reported": 0.000241073601551428,
+            "recomputed": 0.00024107360153359967,
+            "absolute_difference": -1.78283223687542e-14,
+            "relative_difference": -7.395385581009335e-11
+          },
+          "linear_trend_pct": {
+            "reported": 0.0004397927609784153,
+            "recomputed": 0.00043979276095167276,
+            "absolute_difference": -2.6742551315767082e-14,
+            "relative_difference": -6.080716575750911e-11
+          },
+          "ci95_half_width_pct": {
+            "reported": 0.0005524265435163438,
+            "recomputed": 0.0005524265435040308,
+            "absolute_difference": -1.2312958812266128e-14,
+            "relative_difference": -2.2288861671799526e-11
+          }
+        },
+        "sampling_contract": {
+          "warmup_flowthroughs": 2.0001979325925037,
+          "warmup_at_least_2": true,
+          "sample_steps": 24962.0,
+          "requested_steps": 31198.0,
+          "sample_fraction": 0.8001153920123085,
+          "sample_at_least_20pct": true
+        },
+        "normalization_max_abs_error": 0.0,
+        "geometry": {
+          "analytic": {
+            "L_D_ratio": 8.57,
+            "bare_hull_wetted_area_lu2": 1136.75,
+            "bow_fraction": 0.233,
+            "displacement_lu3": 1829.26,
+            "fin_scale": 1.0,
+            "hull_type": "bare_hull",
+            "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+            "prismatic_coefficient": 0.7919,
+            "r_over_l": 0.05834,
+            "sail_scale": 1.0,
+            "stern_fraction": 0.252,
+            "wetted_area_lu2": 1136.75,
+            "wetted_area_method": "profile_meridional_metric_quadrature",
+            "wetted_area_scope": "bare_hull_surface_of_revolution"
+          },
+          "analytic_prismatic_coefficient": 0.7919,
+          "analytic_wetted_area_lu2": 1136.753463185735,
+          "bfl": null,
+          "geometry_validation": {
+            "B_equals_D": true,
+            "L_matches_request": true,
+            "L_over_D_matches_analytic": true,
+            "voxel_cb_within_3pct": true
+          },
+          "voxel_cb_relative_difference_pct": 2.414365821519048,
+          "voxel_prismatic_coefficient": 0.7727806370593907,
+          "voxel_solid_cells": 1785
+        },
+        "status": "ok",
+        "termination_reason": "completed",
+        "source_commit": "f41686f3d",
+        "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+      },
+      "bfl": {
+        "file": "sah5r2_re1e3_L060_bfl.json",
+        "run_id": "sah5r2_re1e3_L060_bfl",
+        "parameters": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 60.0,
+          "wall_treatment": "bfl",
+          "backend": "c",
+          "half_domain_symmetry": false,
+          "completed_steps": 31198,
+          "requested_steps": 31198
+        },
+        "C_T": 0.0776920045093384,
+        "C_T_sample_std": 3.094142757001337e-05,
+        "C_T_reported": 0.0776920045093384,
+        "C_T_relative_difference": 0.0,
+        "stationarity": {
+          "finite": true,
+          "sample_count": 1249,
+          "block_size": 156,
+          "block_count": 8,
+          "block_means": [
+            0.07769266859143578,
+            0.07769144381402321,
+            0.07769199000467689,
+            0.07769219877054617,
+            0.07769176117898262,
+            0.07769245324609518,
+            0.07769136376378857,
+            0.07769223758564575
+          ],
+          "mean": 0.07769201461939927,
+          "half_window_mean_difference_pct": 0.00015619564388420955,
+          "linear_trend_pct": 0.0002644157429538703,
+          "ci95_half_width_pct": 0.0005011780878079503,
+          "sufficiently_sampled": true,
+          "stationary": true,
+          "criteria": {
+            "finite": true,
+            "minimum_blocks": true,
+            "half_window": true,
+            "linear_trend": true,
+            "ci95": true
+          },
+          "limits_pct": {
+            "half_window": 2.0,
+            "linear_trend": 1.0,
+            "ci95": 1.0
+          }
+        },
+        "stationarity_reported": {
+          "stationary": true,
+          "half_window_mean_difference_pct": 0.00015619564386634696,
+          "linear_trend_pct": 0.000264415742961313,
+          "ci95_half_width_pct": 0.0005011780878191431,
+          "block_count": 8
+        },
+        "comparisons": {
+          "C_T": {
+            "reported": 0.0776920045093384,
+            "recomputed": 0.0776920045093384,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "half_window_mean_difference_pct": {
+            "reported": 0.00015619564386634696,
+            "recomputed": 0.00015619564388420955,
+            "absolute_difference": 1.7862583157404743e-14,
+            "relative_difference": 1.1436031578889196e-10
+          },
+          "linear_trend_pct": {
+            "reported": 0.000264415742961313,
+            "recomputed": 0.0002644157429538703,
+            "absolute_difference": -7.442722653461242e-15,
+            "relative_difference": -2.81478045524324e-11
+          },
+          "ci95_half_width_pct": {
+            "reported": 0.0005011780878191431,
+            "recomputed": 0.0005011780878079503,
+            "absolute_difference": -1.1192869547871354e-14,
+            "relative_difference": -2.233311834636803e-11
+          }
+        },
+        "sampling_contract": {
+          "warmup_flowthroughs": 2.0001979325925037,
+          "warmup_at_least_2": true,
+          "sample_steps": 24962.0,
+          "requested_steps": 31198.0,
+          "sample_fraction": 0.8001153920123085,
+          "sample_at_least_20pct": true
+        },
+        "normalization_max_abs_error": 1.3877787807814457e-17,
+        "geometry": {
+          "analytic": {
+            "L_D_ratio": 8.57,
+            "bare_hull_wetted_area_lu2": 1136.75,
+            "bow_fraction": 0.233,
+            "displacement_lu3": 1829.26,
+            "fin_scale": 1.0,
+            "hull_type": "bare_hull",
+            "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+            "prismatic_coefficient": 0.7919,
+            "r_over_l": 0.05834,
+            "sail_scale": 1.0,
+            "stern_fraction": 0.252,
+            "wetted_area_lu2": 1136.75,
+            "wetted_area_method": "profile_meridional_metric_quadrature",
+            "wetted_area_scope": "bare_hull_surface_of_revolution"
+          },
+          "analytic_prismatic_coefficient": 0.7919,
+          "analytic_wetted_area_lu2": 1136.753463185735,
+          "bfl": {
+            "boundary_link_count": 6298,
+            "q_linear_fraction": 0.5252461098761512,
+            "q_max": 0.99951171875,
+            "q_mean": 0.43414746620951095,
+            "q_method": "analytic SUBOFF surface bisection",
+            "q_min": 0.01708984375
+          },
+          "geometry_validation": {
+            "B_equals_D": true,
+            "L_matches_request": true,
+            "L_over_D_matches_analytic": true,
+            "voxel_cb_within_3pct": true
+          },
+          "voxel_cb_relative_difference_pct": 2.414365821519048,
+          "voxel_prismatic_coefficient": 0.7727806370593907,
+          "voxel_solid_cells": 1785
+        },
+        "status": "ok",
+        "termination_reason": "completed",
+        "source_commit": "f41686f3d",
+        "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+      },
+      "delta": {
+        "C_T_stair": 0.07784144524314614,
+        "C_T_BFL": 0.0776920045093384,
+        "delta_abs": 0.0019235020997530711,
+        "delta_rel": 0.0019235020997530711,
+        "delta_signed_rel": 0.0019235020997530711,
+        "L": 60.0,
+        "Re": 1000.0,
+        "Ma": 0.1
+      },
+      "both_stationary": true
+    },
+    "90": {
+      "stair": {
+        "file": "sah5r2_re1e3_L090_stair.json",
+        "run_id": "sah5r2_re1e3_L090_stair",
+        "parameters": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 90.0,
+          "wall_treatment": "stair",
+          "backend": "c",
+          "half_domain_symmetry": false,
+          "completed_steps": 46807,
+          "requested_steps": 46807
+        },
+        "C_T": 0.07757542016876977,
+        "C_T_sample_std": 4.2250295507928915e-05,
+        "C_T_reported": 0.07757542016876977,
+        "C_T_relative_difference": 0.0,
+        "stationarity": {
+          "finite": true,
+          "sample_count": 1873,
+          "block_size": 234,
+          "block_count": 8,
+          "block_means": [
+            0.07757526792915637,
+            0.07757483686408823,
+            0.07757605510728624,
+            0.07757477740889793,
+            0.07757584485924303,
+            0.07757548608526274,
+            0.07757490168219645,
+            0.0775760504035292
+          ],
+          "mean": 0.07757540254245752,
+          "half_window_mean_difference_pct": 0.0004336815403390036,
+          "linear_trend_pct": 0.0005544922806747952,
+          "ci95_half_width_pct": 0.0005801524801404169,
+          "sufficiently_sampled": true,
+          "stationary": true,
+          "criteria": {
+            "finite": true,
+            "minimum_blocks": true,
+            "half_window": true,
+            "linear_trend": true,
+            "ci95": true
+          },
+          "limits_pct": {
+            "half_window": 2.0,
+            "linear_trend": 1.0,
+            "ci95": 1.0
+          }
+        },
+        "stationarity_reported": {
+          "stationary": true,
+          "half_window_mean_difference_pct": 0.0004336815403390036,
+          "linear_trend_pct": 0.0005544922806777768,
+          "ci95_half_width_pct": 0.0005801524801323991,
+          "block_count": 8
+        },
+        "comparisons": {
+          "C_T": {
+            "reported": 0.07757542016876977,
+            "recomputed": 0.07757542016876977,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "half_window_mean_difference_pct": {
+            "reported": 0.0004336815403390036,
+            "recomputed": 0.0004336815403390036,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "linear_trend_pct": {
+            "reported": 0.0005544922806777768,
+            "recomputed": 0.0005544922806747952,
+            "absolute_difference": -2.981555974335137e-15,
+            "relative_difference": -5.377091942002635e-12
+          },
+          "ci95_half_width_pct": {
+            "reported": 0.0005801524801323991,
+            "recomputed": 0.0005801524801404169,
+            "absolute_difference": 8.017783485747554e-15,
+            "relative_difference": 1.3820131362564856e-11
+          }
+        },
+        "sampling_contract": {
+          "warmup_flowthroughs": 2.0001979325925037,
+          "warmup_at_least_2": true,
+          "sample_steps": 37453.0,
+          "requested_steps": 46807.0,
+          "sample_fraction": 0.8001580960112804,
+          "sample_at_least_20pct": true
+        },
+        "normalization_max_abs_error": 0.0,
+        "geometry": {
+          "analytic": {
+            "L_D_ratio": 8.57,
+            "bare_hull_wetted_area_lu2": 2557.68,
+            "bow_fraction": 0.233,
+            "displacement_lu3": 6173.74,
+            "fin_scale": 1.0,
+            "hull_type": "bare_hull",
+            "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+            "prismatic_coefficient": 0.7919,
+            "r_over_l": 0.05834,
+            "sail_scale": 1.0,
+            "stern_fraction": 0.252,
+            "wetted_area_lu2": 2557.68,
+            "wetted_area_method": "profile_meridional_metric_quadrature",
+            "wetted_area_scope": "bare_hull_surface_of_revolution"
+          },
+          "analytic_prismatic_coefficient": 0.7919,
+          "analytic_wetted_area_lu2": 2557.695292167903,
+          "bfl": null,
+          "geometry_validation": {
+            "B_equals_D": true,
+            "L_matches_request": true,
+            "L_over_D_matches_analytic": true,
+            "voxel_cb_within_3pct": true
+          },
+          "voxel_cb_relative_difference_pct": 2.163725658459074,
+          "voxel_prismatic_coefficient": 0.8090345434893375,
+          "voxel_solid_cells": 6307
+        },
+        "status": "ok",
+        "termination_reason": "completed",
+        "source_commit": "f41686f3d",
+        "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+      },
+      "bfl": {
+        "file": "sah5r2_re1e3_L090_bfl.json",
+        "run_id": "sah5r2_re1e3_L090_bfl",
+        "parameters": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 90.0,
+          "wall_treatment": "bfl",
+          "backend": "c",
+          "half_domain_symmetry": false,
+          "completed_steps": 46807,
+          "requested_steps": 46807
+        },
+        "C_T": 0.07608975224287677,
+        "C_T_sample_std": 2.6079075094473705e-05,
+        "C_T_reported": 0.07608975224287677,
+        "C_T_relative_difference": 0.0,
+        "stationarity": {
+          "finite": true,
+          "sample_count": 1873,
+          "block_size": 234,
+          "block_count": 8,
+          "block_means": [
+            0.07608990120866484,
+            0.07608964321347288,
+            0.07608988873689299,
+            0.07608937322827537,
+            0.07609004757412277,
+            0.0760896505669446,
+            0.07608955114008961,
+            0.07608991726567431
+          ],
+          "mean": 0.07608974661676716,
+          "half_window_mean_difference_pct": 0.00011833379043085236,
+          "linear_trend_pct": 4.2508119801990025e-05,
+          "ci95_half_width_pct": 0.00024967189504213587,
+          "sufficiently_sampled": true,
+          "stationary": true,
+          "criteria": {
+            "finite": true,
+            "minimum_blocks": true,
+            "half_window": true,
+            "linear_trend": true,
+            "ci95": true
+          },
+          "limits_pct": {
+            "half_window": 2.0,
+            "linear_trend": 1.0,
+            "ci95": 1.0
+          }
+        },
+        "stationarity_reported": {
+          "stationary": true,
+          "half_window_mean_difference_pct": 0.00011833379046732976,
+          "linear_trend_pct": 4.25081197655126e-05,
+          "ci95_half_width_pct": 0.0002496718950290808,
+          "block_count": 8
+        },
+        "comparisons": {
+          "C_T": {
+            "reported": 0.07608975224287677,
+            "recomputed": 0.07608975224287677,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "half_window_mean_difference_pct": {
+            "reported": 0.00011833379046732976,
+            "recomputed": 0.00011833379043085236,
+            "absolute_difference": -3.6477399334607086e-14,
+            "relative_difference": -3.082585218520315e-10
+          },
+          "linear_trend_pct": {
+            "reported": 4.25081197655126e-05,
+            "recomputed": 4.2508119801990025e-05,
+            "absolute_difference": 3.64774264396614e-14,
+            "relative_difference": 8.581284385402532e-10
+          },
+          "ci95_half_width_pct": {
+            "reported": 0.0002496718950290808,
+            "recomputed": 0.00024967189504213587,
+            "absolute_difference": 1.3055040989223832e-14,
+            "relative_difference": 5.2288788803013774e-11
+          }
+        },
+        "sampling_contract": {
+          "warmup_flowthroughs": 2.0001979325925037,
+          "warmup_at_least_2": true,
+          "sample_steps": 37453.0,
+          "requested_steps": 46807.0,
+          "sample_fraction": 0.8001580960112804,
+          "sample_at_least_20pct": true
+        },
+        "normalization_max_abs_error": 0.0,
+        "geometry": {
+          "analytic": {
+            "L_D_ratio": 8.57,
+            "bare_hull_wetted_area_lu2": 2557.68,
+            "bow_fraction": 0.233,
+            "displacement_lu3": 6173.74,
+            "fin_scale": 1.0,
+            "hull_type": "bare_hull",
+            "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+            "prismatic_coefficient": 0.7919,
+            "r_over_l": 0.05834,
+            "sail_scale": 1.0,
+            "stern_fraction": 0.252,
+            "wetted_area_lu2": 2557.68,
+            "wetted_area_method": "profile_meridional_metric_quadrature",
+            "wetted_area_scope": "bare_hull_surface_of_revolution"
+          },
+          "analytic_prismatic_coefficient": 0.7919,
+          "analytic_wetted_area_lu2": 2557.695292167903,
+          "bfl": {
+            "boundary_link_count": 14834,
+            "q_linear_fraction": 0.4241607118781178,
+            "q_max": 0.99951171875,
+            "q_mean": 0.5444478136165228,
+            "q_method": "analytic SUBOFF surface bisection",
+            "q_min": 0.00048828125
+          },
+          "geometry_validation": {
+            "B_equals_D": true,
+            "L_matches_request": true,
+            "L_over_D_matches_analytic": true,
+            "voxel_cb_within_3pct": true
+          },
+          "voxel_cb_relative_difference_pct": 2.163725658459074,
+          "voxel_prismatic_coefficient": 0.8090345434893375,
+          "voxel_solid_cells": 6307
+        },
+        "status": "ok",
+        "termination_reason": "completed",
+        "source_commit": "f41686f3d",
+        "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+      },
+      "delta": {
+        "C_T_stair": 0.07757542016876977,
+        "C_T_BFL": 0.07608975224287677,
+        "delta_abs": 0.01952520388226234,
+        "delta_rel": 0.01952520388226234,
+        "delta_signed_rel": 0.01952520388226234,
+        "L": 90.0,
+        "Re": 1000.0,
+        "Ma": 0.1
+      },
+      "both_stationary": true
+    },
+    "120": {
+      "stair": {
+        "file": "sah5r2_re1e3_L120_stair.json",
+        "run_id": "sah5r2_re1e3_L120_stair",
+        "parameters": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 120.0,
+          "wall_treatment": "stair",
+          "backend": "c",
+          "half_domain_symmetry": true,
+          "completed_steps": 62395,
+          "requested_steps": 62395
+        },
+        "C_T": 0.07498113994550824,
+        "C_T_sample_std": 3.2417373544948274e-05,
+        "C_T_reported": 0.07498113994550824,
+        "C_T_relative_difference": 0.0,
+        "stationarity": {
+          "finite": true,
+          "sample_count": 2497,
+          "block_size": 312,
+          "block_count": 8,
+          "block_means": [
+            0.07498056420936909,
+            0.07498110209454308,
+            0.07498151583079642,
+            0.07498105707337607,
+            0.07498119330593071,
+            0.07498095670650283,
+            0.07498111644774805,
+            0.07498157798915446
+          ],
+          "mean": 0.07498113545717759,
+          "half_window_mean_difference_pct": 0.00020179784145182248,
+          "linear_trend_pct": 0.0006253888797067616,
+          "ci95_half_width_pct": 0.00035509184874723144,
+          "sufficiently_sampled": true,
+          "stationary": true,
+          "criteria": {
+            "finite": true,
+            "minimum_blocks": true,
+            "half_window": true,
+            "linear_trend": true,
+            "ci95": true
+          },
+          "limits_pct": {
+            "half_window": 2.0,
+            "linear_trend": 1.0,
+            "ci95": 1.0
+          }
+        },
+        "stationarity_reported": {
+          "stationary": true,
+          "half_window_mean_difference_pct": 0.00020179784150734764,
+          "linear_trend_pct": 0.0006253888798008458,
+          "ci95_half_width_pct": 0.0003550918487686764,
+          "block_count": 8
+        },
+        "comparisons": {
+          "C_T": {
+            "reported": 0.07498113994550824,
+            "recomputed": 0.07498113994550824,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "half_window_mean_difference_pct": {
+            "reported": 0.00020179784150734764,
+            "recomputed": 0.00020179784145182248,
+            "absolute_difference": -5.55251645443372e-14,
+            "relative_difference": -2.751524205094903e-10
+          },
+          "linear_trend_pct": {
+            "reported": 0.0006253888798008458,
+            "recomputed": 0.0006253888797067616,
+            "absolute_difference": -9.408424560264361e-14,
+            "relative_difference": -1.5044118730189863e-10
+          },
+          "ci95_half_width_pct": {
+            "reported": 0.0003550918487686764,
+            "recomputed": 0.00035509184874723144,
+            "absolute_difference": -2.1444976870677035e-14,
+            "relative_difference": -6.039276019722802e-11
+          }
+        },
+        "sampling_contract": {
+          "warmup_flowthroughs": 2.0000375575177287,
+          "warmup_at_least_2": true,
+          "sample_steps": 49924.0,
+          "requested_steps": 62395.0,
+          "sample_fraction": 0.8001282154018752,
+          "sample_at_least_20pct": true
+        },
+        "normalization_max_abs_error": 1.3877787807814457e-17,
+        "geometry": {
+          "analytic": {
+            "L_D_ratio": 8.57,
+            "bare_hull_wetted_area_lu2": 4546.98,
+            "bow_fraction": 0.233,
+            "displacement_lu3": 14634.06,
+            "fin_scale": 1.0,
+            "hull_type": "bare_hull",
+            "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+            "prismatic_coefficient": 0.7919,
+            "r_over_l": 0.05834,
+            "sail_scale": 1.0,
+            "stern_fraction": 0.252,
+            "wetted_area_lu2": 4546.98,
+            "wetted_area_method": "profile_meridional_metric_quadrature",
+            "wetted_area_scope": "bare_hull_surface_of_revolution"
+          },
+          "analytic_prismatic_coefficient": 0.7919,
+          "analytic_wetted_area_lu2": 4547.01385274294,
+          "bfl": null,
+          "geometry_validation": {
+            "B_equals_D": true,
+            "L_matches_request": true,
+            "L_over_D_matches_analytic": true,
+            "voxel_cb_within_3pct": true
+          },
+          "voxel_cb_relative_difference_pct": 2.489536828239162,
+          "voxel_equivalent_volume_lu3": 14269.0,
+          "voxel_prismatic_coefficient": 0.7721853578571741,
+          "voxel_solid_cells": 7876,
+          "voxel_volume_correction": "half-domain center-plane de-duplication: 2*N_solid - N_center_plane"
+        },
+        "status": "ok",
+        "termination_reason": "completed",
+        "source_commit": "1f222524e",
+        "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+      },
+      "bfl": {
+        "file": "sah5r2_re1e3_L120_bfl.json",
+        "run_id": "sah5r2_re1e3_L120_bfl",
+        "parameters": {
+          "Re": 1000.0,
+          "Ma": 0.1,
+          "L": 120.0,
+          "wall_treatment": "bfl",
+          "backend": "c",
+          "half_domain_symmetry": true,
+          "completed_steps": 62395,
+          "requested_steps": 62395
+        },
+        "C_T": 0.07553427701923685,
+        "C_T_sample_std": 2.4699934513185445e-05,
+        "C_T_reported": 0.07553427701923685,
+        "C_T_relative_difference": 0.0,
+        "stationarity": {
+          "finite": true,
+          "sample_count": 2497,
+          "block_size": 312,
+          "block_count": 8,
+          "block_means": [
+            0.07553457694853495,
+            0.07553415722679034,
+            0.07553463406200142,
+            0.07553414470279185,
+            0.07553418397558694,
+            0.07553414832102842,
+            0.07553402909804575,
+            0.07553440476679506
+          ],
+          "mean": 0.07553428488769684,
+          "half_window_mean_difference_pct": 0.0002471654638415328,
+          "linear_trend_pct": 0.0003600865963222382,
+          "ci95_half_width_pct": 0.000248166776875725,
+          "sufficiently_sampled": true,
+          "stationary": true,
+          "criteria": {
+            "finite": true,
+            "minimum_blocks": true,
+            "half_window": true,
+            "linear_trend": true,
+            "ci95": true
+          },
+          "limits_pct": {
+            "half_window": 2.0,
+            "linear_trend": 1.0,
+            "ci95": 1.0
+          }
+        },
+        "stationarity_reported": {
+          "stationary": true,
+          "half_window_mean_difference_pct": 0.00024716546385990566,
+          "linear_trend_pct": 0.00036008659636817025,
+          "ci95_half_width_pct": 0.00024816677689188825,
+          "block_count": 8
+        },
+        "comparisons": {
+          "C_T": {
+            "reported": 0.07553427701923685,
+            "recomputed": 0.07553427701923685,
+            "absolute_difference": 0.0,
+            "relative_difference": 0.0
+          },
+          "half_window_mean_difference_pct": {
+            "reported": 0.00024716546385990566,
+            "recomputed": 0.0002471654638415328,
+            "absolute_difference": -1.8372835804830734e-14,
+            "relative_difference": -7.433415461006529e-11
+          },
+          "linear_trend_pct": {
+            "reported": 0.00036008659636817025,
+            "recomputed": 0.0003600865963222382,
+            "absolute_difference": -4.593206240702252e-14,
+            "relative_difference": -1.2755837865194881e-10
+          },
+          "ci95_half_width_pct": {
+            "reported": 0.00024816677689188825,
+            "recomputed": 0.000248166776875725,
+            "absolute_difference": -1.6163231777305276e-14,
+            "relative_difference": -6.513052222274962e-11
+          }
+        },
+        "sampling_contract": {
+          "warmup_flowthroughs": 2.0000375575177287,
+          "warmup_at_least_2": true,
+          "sample_steps": 49924.0,
+          "requested_steps": 62395.0,
+          "sample_fraction": 0.8001282154018752,
+          "sample_at_least_20pct": true
+        },
+        "normalization_max_abs_error": 1.3877787807814457e-17,
+        "geometry": {
+          "analytic": {
+            "L_D_ratio": 8.57,
+            "bare_hull_wetted_area_lu2": 4546.98,
+            "bow_fraction": 0.233,
+            "displacement_lu3": 14634.06,
+            "fin_scale": 1.0,
+            "hull_type": "bare_hull",
+            "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+            "prismatic_coefficient": 0.7919,
+            "r_over_l": 0.05834,
+            "sail_scale": 1.0,
+            "stern_fraction": 0.252,
+            "wetted_area_lu2": 4546.98,
+            "wetted_area_method": "profile_meridional_metric_quadrature",
+            "wetted_area_scope": "bare_hull_surface_of_revolution"
+          },
+          "analytic_prismatic_coefficient": 0.7919,
+          "analytic_wetted_area_lu2": 4547.01385274294,
+          "bfl": {
+            "boundary_link_count": 13317,
+            "q_linear_fraction": 0.6135015393857476,
+            "q_max": 0.99951171875,
+            "q_mean": 0.4472676416305286,
+            "q_method": "analytic SUBOFF surface bisection",
+            "q_min": 0.00341796875
+          },
+          "geometry_validation": {
+            "B_equals_D": true,
+            "L_matches_request": true,
+            "L_over_D_matches_analytic": true,
+            "voxel_cb_within_3pct": true
+          },
+          "voxel_cb_relative_difference_pct": 2.489536828239162,
+          "voxel_equivalent_volume_lu3": 14269.0,
+          "voxel_prismatic_coefficient": 0.7721853578571741,
+          "voxel_solid_cells": 7876,
+          "voxel_volume_correction": "half-domain center-plane de-duplication: 2*N_solid - N_center_plane"
+        },
+        "status": "ok",
+        "termination_reason": "completed",
+        "source_commit": "f41686f3d",
+        "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+      },
+      "delta": {
+        "C_T_stair": 0.07498113994550824,
+        "C_T_BFL": 0.07553427701923685,
+        "delta_abs": 0.0073229942160925226,
+        "delta_rel": 0.0073229942160925226,
+        "delta_signed_rel": -0.0073229942160925226,
+        "L": 120.0,
+        "Re": 1000.0,
+        "Ma": 0.1
+      },
+      "both_stationary": true
+    }
+  },
+  "points": [
+    {
+      "C_T_stair": 0.07784144524314614,
+      "C_T_BFL": 0.0776920045093384,
+      "delta_abs": 0.0019235020997530711,
+      "delta_rel": 0.0019235020997530711,
+      "delta_signed_rel": 0.0019235020997530711,
+      "L": 60.0,
+      "Re": 1000.0,
+      "Ma": 0.1
+    },
+    {
+      "C_T_stair": 0.07757542016876977,
+      "C_T_BFL": 0.07608975224287677,
+      "delta_abs": 0.01952520388226234,
+      "delta_rel": 0.01952520388226234,
+      "delta_signed_rel": 0.01952520388226234,
+      "L": 90.0,
+      "Re": 1000.0,
+      "Ma": 0.1
+    },
+    {
+      "C_T_stair": 0.07498113994550824,
+      "C_T_BFL": 0.07553427701923685,
+      "delta_abs": 0.0073229942160925226,
+      "delta_rel": 0.0073229942160925226,
+      "delta_signed_rel": -0.0073229942160925226,
+      "L": 120.0,
+      "Re": 1000.0,
+      "Ma": 0.1
+    }
+  ],
+  "fits": {
+    "free_loglog": {
+      "model": "log(delta) = intercept + slope * log(L)",
+      "n": 3,
+      "slope": 2.1772640207548917,
+      "intercept": -14.747256398214967,
+      "r_squared": 0.4247815636300941,
+      "residuals_log": [
+        -0.4208204498257313,
+        1.0139335615623524,
+        -0.5931131117366251
+      ],
+      "residuals_relative_pct": [
+        -34.34920330526604,
+        175.64222747277455,
+        -44.73957147051104
+      ],
+      "slope_standard_error": 2.533638588425857,
+      "slope_ci95": [
+        -30.015147883784053,
+        34.36967592529383
+      ],
+      "critical_L_at_2pct": null,
+      "leave_one_out": [
+        {
+          "omitted_L": 60.0,
+          "slope": -3.408925829738273,
+          "intercept": 11.403468272897305,
+          "r_squared": 1.0,
+          "critical_L_at_2pct": 89.36790940607008
+        },
+        {
+          "omitted_L": 90.0,
+          "slope": 1.9286982518344853,
+          "intercept": -14.150362943706872,
+          "r_squared": 1.0,
+          "critical_L_at_2pct": null
+        },
+        {
+          "omitted_L": 120.0,
+          "slope": 5.715802806699787,
+          "intercept": -29.656073884486155,
+          "r_squared": 1.0,
+          "critical_L_at_2pct": null
+        }
+      ],
+      "leave_one_out_slope_interval": [
+        -3.408925829738273,
+        5.715802806699787
+      ],
+      "leave_one_out_critical_L_interval": [
+        89.36790940607008,
+        89.36790940607008
+      ],
+      "leave_one_out_finite_critical_count": 1
+    },
+    "linear_delta": {
+      "model": "delta = intercept + slope * L",
+      "n": 3,
+      "intercept": 0.0014913285581934677,
+      "slope": 8.999153527232423e-05,
+      "r_squared": 0.0896384720063611,
+      "residuals": [
+        -0.0049673185747798505,
+        0.009934637149559694,
+        -0.004967318574779851
+      ],
+      "critical_L_at_2pct": null
+    },
+    "intercept_power": {
+      "model": "delta = a + b * (L/L0)^p",
+      "n": 3,
+      "L0": 86.53497421844449,
+      "a": 0.01347759543814551,
+      "b": -0.00029301763657901207,
+      "p": -10.01,
+      "r_squared": 0.5279998670646862,
+      "sse": 7.675797401304699e-05,
+      "critical_L_at_2pct": null,
+      "critical_reason": "asymptote already below 2 percent",
+      "search_range_p": [
+        -10.0,
+        10.0
+      ]
+    }
+  },
+  "relaxed_gates": {
+    "sah5r2_re1e3_L060_stair.json": {
+      "file": "sah5r2_re1e3_L060_stair.json",
+      "run_id": "sah5r2_re1e3_L060_stair",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 60.0,
+        "wall_treatment": "stair",
+        "backend": "python",
+        "half_domain_symmetry": false,
+        "completed_steps": 31198,
+        "requested_steps": 31198
+      },
+      "C_T": 0.07784144524314614,
+      "C_T_sample_std": 4.389376999881862e-05,
+      "C_T_reported": 0.07784144524314614,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1249,
+        "block_size": 156,
+        "block_count": 8,
+        "block_means": [
+          0.07784130658817098,
+          0.07784091287866426,
+          0.07784203721197895,
+          0.07784111108838536,
+          0.07784145506112317,
+          0.07784190385164358,
+          0.0778407208072621,
+          0.07784203866778149
+        ],
+        "mean": 0.07784143576937624,
+        "half_window_mean_difference_pct": 0.00024107360153359967,
+        "linear_trend_pct": 0.00043979276095167276,
+        "ci95_half_width_pct": 0.0005524265435040308,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 5.0,
+          "linear_trend": 1.0,
+          "ci95": 5.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.000241073601551428,
+        "linear_trend_pct": 0.0004397927609784153,
+        "ci95_half_width_pct": 0.0005524265435163438,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07784144524314614,
+          "recomputed": 0.07784144524314614,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.000241073601551428,
+          "recomputed": 0.00024107360153359967,
+          "absolute_difference": -1.78283223687542e-14,
+          "relative_difference": -7.395385581009335e-11
+        },
+        "linear_trend_pct": {
+          "reported": 0.0004397927609784153,
+          "recomputed": 0.00043979276095167276,
+          "absolute_difference": -2.6742551315767082e-14,
+          "relative_difference": -6.080716575750911e-11
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0005524265435163438,
+          "recomputed": 0.0005524265435040308,
+          "absolute_difference": -1.2312958812266128e-14,
+          "relative_difference": -2.2288861671799526e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 24962.0,
+        "requested_steps": 31198.0,
+        "sample_fraction": 0.8001153920123085,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 0.0,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 1136.75,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 1829.26,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 1136.75,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 1136.753463185735,
+        "bfl": null,
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.414365821519048,
+        "voxel_prismatic_coefficient": 0.7727806370593907,
+        "voxel_solid_cells": 1785
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L060_bfl.json": {
+      "file": "sah5r2_re1e3_L060_bfl.json",
+      "run_id": "sah5r2_re1e3_L060_bfl",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 60.0,
+        "wall_treatment": "bfl",
+        "backend": "c",
+        "half_domain_symmetry": false,
+        "completed_steps": 31198,
+        "requested_steps": 31198
+      },
+      "C_T": 0.0776920045093384,
+      "C_T_sample_std": 3.094142757001337e-05,
+      "C_T_reported": 0.0776920045093384,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1249,
+        "block_size": 156,
+        "block_count": 8,
+        "block_means": [
+          0.07769266859143578,
+          0.07769144381402321,
+          0.07769199000467689,
+          0.07769219877054617,
+          0.07769176117898262,
+          0.07769245324609518,
+          0.07769136376378857,
+          0.07769223758564575
+        ],
+        "mean": 0.07769201461939927,
+        "half_window_mean_difference_pct": 0.00015619564388420955,
+        "linear_trend_pct": 0.0002644157429538703,
+        "ci95_half_width_pct": 0.0005011780878079503,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 5.0,
+          "linear_trend": 1.0,
+          "ci95": 5.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00015619564386634696,
+        "linear_trend_pct": 0.000264415742961313,
+        "ci95_half_width_pct": 0.0005011780878191431,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.0776920045093384,
+          "recomputed": 0.0776920045093384,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00015619564386634696,
+          "recomputed": 0.00015619564388420955,
+          "absolute_difference": 1.7862583157404743e-14,
+          "relative_difference": 1.1436031578889196e-10
+        },
+        "linear_trend_pct": {
+          "reported": 0.000264415742961313,
+          "recomputed": 0.0002644157429538703,
+          "absolute_difference": -7.442722653461242e-15,
+          "relative_difference": -2.81478045524324e-11
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0005011780878191431,
+          "recomputed": 0.0005011780878079503,
+          "absolute_difference": -1.1192869547871354e-14,
+          "relative_difference": -2.233311834636803e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 24962.0,
+        "requested_steps": 31198.0,
+        "sample_fraction": 0.8001153920123085,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 1.3877787807814457e-17,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 1136.75,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 1829.26,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 1136.75,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 1136.753463185735,
+        "bfl": {
+          "boundary_link_count": 6298,
+          "q_linear_fraction": 0.5252461098761512,
+          "q_max": 0.99951171875,
+          "q_mean": 0.43414746620951095,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.01708984375
+        },
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.414365821519048,
+        "voxel_prismatic_coefficient": 0.7727806370593907,
+        "voxel_solid_cells": 1785
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L090_stair.json": {
+      "file": "sah5r2_re1e3_L090_stair.json",
+      "run_id": "sah5r2_re1e3_L090_stair",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 90.0,
+        "wall_treatment": "stair",
+        "backend": "c",
+        "half_domain_symmetry": false,
+        "completed_steps": 46807,
+        "requested_steps": 46807
+      },
+      "C_T": 0.07757542016876977,
+      "C_T_sample_std": 4.2250295507928915e-05,
+      "C_T_reported": 0.07757542016876977,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1873,
+        "block_size": 234,
+        "block_count": 8,
+        "block_means": [
+          0.07757526792915637,
+          0.07757483686408823,
+          0.07757605510728624,
+          0.07757477740889793,
+          0.07757584485924303,
+          0.07757548608526274,
+          0.07757490168219645,
+          0.0775760504035292
+        ],
+        "mean": 0.07757540254245752,
+        "half_window_mean_difference_pct": 0.0004336815403390036,
+        "linear_trend_pct": 0.0005544922806747952,
+        "ci95_half_width_pct": 0.0005801524801404169,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 5.0,
+          "linear_trend": 1.0,
+          "ci95": 5.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.0004336815403390036,
+        "linear_trend_pct": 0.0005544922806777768,
+        "ci95_half_width_pct": 0.0005801524801323991,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07757542016876977,
+          "recomputed": 0.07757542016876977,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.0004336815403390036,
+          "recomputed": 0.0004336815403390036,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "linear_trend_pct": {
+          "reported": 0.0005544922806777768,
+          "recomputed": 0.0005544922806747952,
+          "absolute_difference": -2.981555974335137e-15,
+          "relative_difference": -5.377091942002635e-12
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0005801524801323991,
+          "recomputed": 0.0005801524801404169,
+          "absolute_difference": 8.017783485747554e-15,
+          "relative_difference": 1.3820131362564856e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 37453.0,
+        "requested_steps": 46807.0,
+        "sample_fraction": 0.8001580960112804,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 0.0,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 2557.68,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 6173.74,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 2557.68,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 2557.695292167903,
+        "bfl": null,
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.163725658459074,
+        "voxel_prismatic_coefficient": 0.8090345434893375,
+        "voxel_solid_cells": 6307
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L090_bfl.json": {
+      "file": "sah5r2_re1e3_L090_bfl.json",
+      "run_id": "sah5r2_re1e3_L090_bfl",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 90.0,
+        "wall_treatment": "bfl",
+        "backend": "c",
+        "half_domain_symmetry": false,
+        "completed_steps": 46807,
+        "requested_steps": 46807
+      },
+      "C_T": 0.07608975224287677,
+      "C_T_sample_std": 2.6079075094473705e-05,
+      "C_T_reported": 0.07608975224287677,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 1873,
+        "block_size": 234,
+        "block_count": 8,
+        "block_means": [
+          0.07608990120866484,
+          0.07608964321347288,
+          0.07608988873689299,
+          0.07608937322827537,
+          0.07609004757412277,
+          0.0760896505669446,
+          0.07608955114008961,
+          0.07608991726567431
+        ],
+        "mean": 0.07608974661676716,
+        "half_window_mean_difference_pct": 0.00011833379043085236,
+        "linear_trend_pct": 4.2508119801990025e-05,
+        "ci95_half_width_pct": 0.00024967189504213587,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 5.0,
+          "linear_trend": 1.0,
+          "ci95": 5.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00011833379046732976,
+        "linear_trend_pct": 4.25081197655126e-05,
+        "ci95_half_width_pct": 0.0002496718950290808,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07608975224287677,
+          "recomputed": 0.07608975224287677,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00011833379046732976,
+          "recomputed": 0.00011833379043085236,
+          "absolute_difference": -3.6477399334607086e-14,
+          "relative_difference": -3.082585218520315e-10
+        },
+        "linear_trend_pct": {
+          "reported": 4.25081197655126e-05,
+          "recomputed": 4.2508119801990025e-05,
+          "absolute_difference": 3.64774264396614e-14,
+          "relative_difference": 8.581284385402532e-10
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0002496718950290808,
+          "recomputed": 0.00024967189504213587,
+          "absolute_difference": 1.3055040989223832e-14,
+          "relative_difference": 5.2288788803013774e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0001979325925037,
+        "warmup_at_least_2": true,
+        "sample_steps": 37453.0,
+        "requested_steps": 46807.0,
+        "sample_fraction": 0.8001580960112804,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 0.0,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 2557.68,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 6173.74,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 2557.68,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 2557.695292167903,
+        "bfl": {
+          "boundary_link_count": 14834,
+          "q_linear_fraction": 0.4241607118781178,
+          "q_max": 0.99951171875,
+          "q_mean": 0.5444478136165228,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.00048828125
+        },
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.163725658459074,
+        "voxel_prismatic_coefficient": 0.8090345434893375,
+        "voxel_solid_cells": 6307
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L120_stair.json": {
+      "file": "sah5r2_re1e3_L120_stair.json",
+      "run_id": "sah5r2_re1e3_L120_stair",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 120.0,
+        "wall_treatment": "stair",
+        "backend": "c",
+        "half_domain_symmetry": true,
+        "completed_steps": 62395,
+        "requested_steps": 62395
+      },
+      "C_T": 0.07498113994550824,
+      "C_T_sample_std": 3.2417373544948274e-05,
+      "C_T_reported": 0.07498113994550824,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 2497,
+        "block_size": 312,
+        "block_count": 8,
+        "block_means": [
+          0.07498056420936909,
+          0.07498110209454308,
+          0.07498151583079642,
+          0.07498105707337607,
+          0.07498119330593071,
+          0.07498095670650283,
+          0.07498111644774805,
+          0.07498157798915446
+        ],
+        "mean": 0.07498113545717759,
+        "half_window_mean_difference_pct": 0.00020179784145182248,
+        "linear_trend_pct": 0.0006253888797067616,
+        "ci95_half_width_pct": 0.00035509184874723144,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 5.0,
+          "linear_trend": 1.0,
+          "ci95": 5.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00020179784150734764,
+        "linear_trend_pct": 0.0006253888798008458,
+        "ci95_half_width_pct": 0.0003550918487686764,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07498113994550824,
+          "recomputed": 0.07498113994550824,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00020179784150734764,
+          "recomputed": 0.00020179784145182248,
+          "absolute_difference": -5.55251645443372e-14,
+          "relative_difference": -2.751524205094903e-10
+        },
+        "linear_trend_pct": {
+          "reported": 0.0006253888798008458,
+          "recomputed": 0.0006253888797067616,
+          "absolute_difference": -9.408424560264361e-14,
+          "relative_difference": -1.5044118730189863e-10
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.0003550918487686764,
+          "recomputed": 0.00035509184874723144,
+          "absolute_difference": -2.1444976870677035e-14,
+          "relative_difference": -6.039276019722802e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0000375575177287,
+        "warmup_at_least_2": true,
+        "sample_steps": 49924.0,
+        "requested_steps": 62395.0,
+        "sample_fraction": 0.8001282154018752,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 1.3877787807814457e-17,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 4546.98,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 14634.06,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 4546.98,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 4547.01385274294,
+        "bfl": null,
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.489536828239162,
+        "voxel_equivalent_volume_lu3": 14269.0,
+        "voxel_prismatic_coefficient": 0.7721853578571741,
+        "voxel_solid_cells": 7876,
+        "voxel_volume_correction": "half-domain center-plane de-duplication: 2*N_solid - N_center_plane"
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "1f222524e",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    },
+    "sah5r2_re1e3_L120_bfl.json": {
+      "file": "sah5r2_re1e3_L120_bfl.json",
+      "run_id": "sah5r2_re1e3_L120_bfl",
+      "parameters": {
+        "Re": 1000.0,
+        "Ma": 0.1,
+        "L": 120.0,
+        "wall_treatment": "bfl",
+        "backend": "c",
+        "half_domain_symmetry": true,
+        "completed_steps": 62395,
+        "requested_steps": 62395
+      },
+      "C_T": 0.07553427701923685,
+      "C_T_sample_std": 2.4699934513185445e-05,
+      "C_T_reported": 0.07553427701923685,
+      "C_T_relative_difference": 0.0,
+      "stationarity": {
+        "finite": true,
+        "sample_count": 2497,
+        "block_size": 312,
+        "block_count": 8,
+        "block_means": [
+          0.07553457694853495,
+          0.07553415722679034,
+          0.07553463406200142,
+          0.07553414470279185,
+          0.07553418397558694,
+          0.07553414832102842,
+          0.07553402909804575,
+          0.07553440476679506
+        ],
+        "mean": 0.07553428488769684,
+        "half_window_mean_difference_pct": 0.0002471654638415328,
+        "linear_trend_pct": 0.0003600865963222382,
+        "ci95_half_width_pct": 0.000248166776875725,
+        "sufficiently_sampled": true,
+        "stationary": true,
+        "criteria": {
+          "finite": true,
+          "minimum_blocks": true,
+          "half_window": true,
+          "linear_trend": true,
+          "ci95": true
+        },
+        "limits_pct": {
+          "half_window": 5.0,
+          "linear_trend": 1.0,
+          "ci95": 5.0
+        }
+      },
+      "stationarity_reported": {
+        "stationary": true,
+        "half_window_mean_difference_pct": 0.00024716546385990566,
+        "linear_trend_pct": 0.00036008659636817025,
+        "ci95_half_width_pct": 0.00024816677689188825,
+        "block_count": 8
+      },
+      "comparisons": {
+        "C_T": {
+          "reported": 0.07553427701923685,
+          "recomputed": 0.07553427701923685,
+          "absolute_difference": 0.0,
+          "relative_difference": 0.0
+        },
+        "half_window_mean_difference_pct": {
+          "reported": 0.00024716546385990566,
+          "recomputed": 0.0002471654638415328,
+          "absolute_difference": -1.8372835804830734e-14,
+          "relative_difference": -7.433415461006529e-11
+        },
+        "linear_trend_pct": {
+          "reported": 0.00036008659636817025,
+          "recomputed": 0.0003600865963222382,
+          "absolute_difference": -4.593206240702252e-14,
+          "relative_difference": -1.2755837865194881e-10
+        },
+        "ci95_half_width_pct": {
+          "reported": 0.00024816677689188825,
+          "recomputed": 0.000248166776875725,
+          "absolute_difference": -1.6163231777305276e-14,
+          "relative_difference": -6.513052222274962e-11
+        }
+      },
+      "sampling_contract": {
+        "warmup_flowthroughs": 2.0000375575177287,
+        "warmup_at_least_2": true,
+        "sample_steps": 49924.0,
+        "requested_steps": 62395.0,
+        "sample_fraction": 0.8001282154018752,
+        "sample_at_least_20pct": true
+      },
+      "normalization_max_abs_error": 1.3877787807814457e-17,
+      "geometry": {
+        "analytic": {
+          "L_D_ratio": 8.57,
+          "bare_hull_wetted_area_lu2": 4546.98,
+          "bow_fraction": 0.233,
+          "displacement_lu3": 14634.06,
+          "fin_scale": 1.0,
+          "hull_type": "bare_hull",
+          "label": "SUBOFF Bare Hull (AFF-1 inspired)",
+          "prismatic_coefficient": 0.7919,
+          "r_over_l": 0.05834,
+          "sail_scale": 1.0,
+          "stern_fraction": 0.252,
+          "wetted_area_lu2": 4546.98,
+          "wetted_area_method": "profile_meridional_metric_quadrature",
+          "wetted_area_scope": "bare_hull_surface_of_revolution"
+        },
+        "analytic_prismatic_coefficient": 0.7919,
+        "analytic_wetted_area_lu2": 4547.01385274294,
+        "bfl": {
+          "boundary_link_count": 13317,
+          "q_linear_fraction": 0.6135015393857476,
+          "q_max": 0.99951171875,
+          "q_mean": 0.4472676416305286,
+          "q_method": "analytic SUBOFF surface bisection",
+          "q_min": 0.00341796875
+        },
+        "geometry_validation": {
+          "B_equals_D": true,
+          "L_matches_request": true,
+          "L_over_D_matches_analytic": true,
+          "voxel_cb_within_3pct": true
+        },
+        "voxel_cb_relative_difference_pct": 2.489536828239162,
+        "voxel_equivalent_volume_lu3": 14269.0,
+        "voxel_prismatic_coefficient": 0.7721853578571741,
+        "voxel_solid_cells": 7876,
+        "voxel_volume_correction": "half-domain center-plane de-duplication: 2*N_solid - N_center_plane"
+      },
+      "status": "ok",
+      "termination_reason": "completed",
+      "source_commit": "f41686f3d",
+      "runner_sha256": "3b833ae022924ffc1b65e5777293cfb56c6d300233e0a305909176b7219f4784"
+    }
+  },
+  "window_means": {
+    "sah5r2_re1e3_L060_stair.json": {
+      "full": 0.07784144524314614,
+      "first_half": 0.0778413419417999,
+      "second_half": 0.07784154837921022,
+      "first_75pct": 0.07784145444666106,
+      "last_75pct": 0.07784146162588929
+    },
+    "sah5r2_re1e3_L060_bfl.json": {
+      "full": 0.0776920045093384,
+      "first_half": 0.07769207529517051,
+      "second_half": 0.07769193383676362,
+      "first_75pct": 0.07769208593429332,
+      "last_75pct": 0.07769189520209953
+    },
+    "sah5r2_re1e3_L090_stair.json": {
+      "full": 0.07757542016876977,
+      "first_half": 0.0775752343273572,
+      "second_half": 0.07757560581184568,
+      "first_75pct": 0.07757537804232244,
+      "last_75pct": 0.07757548339975794
+    },
+    "sah5r2_re1e3_L090_bfl.json": {
+      "full": 0.07608975224287677,
+      "first_half": 0.07608970159682651,
+      "second_half": 0.07608980283487575,
+      "first_75pct": 0.07608975075472892,
+      "last_75pct": 0.07608969672905729
+    },
+    "sah5r2_re1e3_L120_stair.json": {
+      "full": 0.07498113994550824,
+      "first_half": 0.07498105980202116,
+      "second_half": 0.0749812200248292,
+      "first_75pct": 0.07498106487008635,
+      "last_75pct": 0.07498119808521184
+    },
+    "sah5r2_re1e3_L120_bfl.json": {
+      "full": 0.07553427701923685,
+      "first_half": 0.07553437823502963,
+      "second_half": 0.07553417588448151,
+      "first_75pct": 0.07553430753945564,
+      "last_75pct": 0.07553420931427177
+    }
+  },
+  "geometry": {
+    "60": {
+      "voxel_cb": 0.7727806370593907,
+      "analytic_cb": 0.7919,
+      "relative_difference": 0.02414365821519048,
+      "reported_relative_difference": 2.414365821519048,
+      "within_3pct": true
+    },
+    "90": {
+      "voxel_cb": 0.8090345434893375,
+      "analytic_cb": 0.7919,
+      "relative_difference": 0.021637256584590737,
+      "reported_relative_difference": 2.163725658459074,
+      "within_3pct": true
+    },
+    "120": {
+      "voxel_cb": 0.7721853578571741,
+      "analytic_cb": 0.7919,
+      "relative_difference": 0.024895368282391618,
+      "reported_relative_difference": 2.489536828239162,
+      "within_3pct": true
+    }
+  }
+}
