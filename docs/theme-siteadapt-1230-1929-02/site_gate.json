@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "n_files": 16,
+  "files": [
+    {
+      "file": "tools/theme-siteadapt-1230-1929-02_t14_snapshot_gate.py",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "tools/theme-siteadapt-1230-1929-02_t14_snapshot_audit.py",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "tests/test_theme-siteadapt-1230-1929-02_t14_snapshot_gate.py",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/README.md",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/audit.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/audit.md",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/pytest_known_baseline_failure.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/pytest_new.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/pytest_new.txt",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/pytest_regression.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/pytest_regression.txt",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/report_receipt.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/site_gate.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/summary.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/verification.json",
+      "findings": [],
+      "passed": true
+    },
+    {
+      "file": "docs/theme-siteadapt-1230-1929-02/verification.txt",
+      "findings": [],
+      "passed": true
+    }
+  ]
+}

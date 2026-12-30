@@ -1,0 +1,12 @@
+{
+  "report_id": 40558,
+  "title": "DONE — T14 snapshot gate rejects 12/12 link and TOCTOU cases; 28 tests pass",
+  "readback_ok": true,
+  "ledger_ok": true,
+  "checked_fields": [
+    "markdown",
+    "figures",
+    "mission_id"
+  ],
+  "independent_review": "pending"
+}
