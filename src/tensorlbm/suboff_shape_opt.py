@@ -563,25 +563,55 @@ def project_volume(
     lo: dict[str, float],
     hi: dict[str, float],
 ) -> dict[str, float]:
-    """Project scaled variables onto the box and onto the linearised volume band.
+    """Euclidean projection onto a box and the linearised volume band.
 
     ``gv`` is the gradient of ``V / V0`` at the baseline in scaled variables; the first-order
-    model ``V / V0 ~ 1 + gv . (x - 1)`` is moved to the nearest boundary of ``|v - 1| <= tol``.
+    model is ``V / V0 ~ 1 + gv . (x - 1)``.  The historical implementation made one gradient
+    correction and then clamped again, which could leave the band when the correction hit an
+    active box face.  Here the box projection is checked first; if it violates the band, the
+    exact projection onto the violated boundary hyperplane is found by a monotone scalar solve.
+    If that hyperplane does not intersect the box, the box projection is returned.
     """
     names = list(x)
     out = {n: min(max(float(x[n]), lo[n]), hi[n]) for n in names}
     g2 = sum(gv[n] * gv[n] for n in names)
     if g2 <= 0.0 or tol <= 0.0:
         return out
-    v_lin = 1.0 + sum(gv[n] * (out[n] - 1.0) for n in names)
-    excess = 0.0
-    if v_lin > 1.0 + tol:
-        excess = v_lin - (1.0 + tol)
-    elif v_lin < 1.0 - tol:
-        excess = v_lin - (1.0 - tol)
-    if excess != 0.0:
-        out = {n: min(max(out[n] - excess * gv[n] / g2, lo[n]), hi[n]) for n in names}
-    return out
+
+    def volume(point: dict[str, float]) -> float:
+        return 1.0 + sum(gv[n] * (point[n] - 1.0) for n in names)
+
+    v_box = volume(out)
+    if 1.0 - tol <= v_box <= 1.0 + tol:
+        return out
+    target = 1.0 + tol if v_box > 1.0 + tol else 1.0 - tol
+
+    # Extremal linearised volumes attainable in the box.  A boundary outside this
+    # interval means the band and box are disjoint, so the box projection is the
+    # closest admissible point under the historical "box wins" convention.
+    v_min = 1.0 + sum(gv[n] * ((lo[n] if gv[n] >= 0.0 else hi[n]) - 1.0) for n in names)
+    v_max = 1.0 + sum(gv[n] * ((hi[n] if gv[n] >= 0.0 else lo[n]) - 1.0) for n in names)
+    if target < v_min or target > v_max:
+        return out
+
+    # For a multiplier lambda, the box-constrained hyperplane projection has the
+    # form clamp(x + lambda*gv).  Its volume is monotone in lambda.  The extreme
+    # breakpoints bracket the unique multiplier for an attainable target.
+    breakpoints = []
+    for n in names:
+        if gv[n] != 0.0:
+            breakpoints.append((lo[n] - float(x[n])) / gv[n])
+            breakpoints.append((hi[n] - float(x[n])) / gv[n])
+    left, right = min(breakpoints), max(breakpoints)
+    for _ in range(100):
+        middle = 0.5 * (left + right)
+        trial = {n: min(max(float(x[n]) + middle * gv[n], lo[n]), hi[n]) for n in names}
+        if volume(trial) < target:
+            left = middle
+        else:
+            right = middle
+    multiplier = 0.5 * (left + right)
+    return {n: min(max(float(x[n]) + multiplier * gv[n], lo[n]), hi[n]) for n in names}
 
 
 def _directions(
