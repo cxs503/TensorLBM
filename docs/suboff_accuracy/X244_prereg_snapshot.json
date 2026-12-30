@@ -1,0 +1,22 @@
+{
+  "lane": "X244",
+  "kind": "audit",
+  "target": "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py validate_strict (pre-check then path-based X154 load/read)",
+  "hypothesis": "X240 的预检与 X154 的按路径加载/读取之间存在 TOCTOU，且 X127/X62/X07 可执行工具未绑定可信 SHA-256；12 类常规文件代码替换、校验后数据/清单/Markdown 变异与校验后硬链接将全部被 X240 假接受。预检固定工具哈希并在核心门前后比较同文件描述符字节与身份快照的 X244 严格门将拒绝 12/12，同时接受 4/4 合法控件。",
+  "predicted_sign": "X240 false-accept all 12; X244 reject all 12 and accept all 4 controls",
+  "predicted_magnitude": {
+    "x240_false_accept": 12,
+    "x244_invalid_reject": 12,
+    "honest_accept": 4,
+    "crashes": 0
+  },
+  "distinguishing_experiment": "在固定 X154/X127/X62/X07 工件夹具中分别替换常规可执行工具，或让受信 X154 校验返回后变异 report/manifest/Markdown/X07 链接；比较 X240 与 X244 的返回及最终文件哈希/身份。",
+  "falsification_condition": "任一案例 X240 正确拒绝、X244 假接受、X244 误拒合法控件、或出现非零 crash。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x244_x240_toctou_audit.py audit",
+    "python3 tools/suboff_accuracy/x244_x240_toctou_audit.py check",
+    "PYTHONPATH=$PWD pytest -q tools/suboff_accuracy/x244_test_x240_toctou_audit.py"
+  ],
+  "created_at": "2026-12-30T19:56:40.804358+00:00",
+  "source": "prereg"
+}

@@ -1,0 +1,35 @@
+{
+  "check": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "{\n  \"baseline_x240_reproduced\": true,\n  \"n_crashes\": 0,\n  \"n_honest_controls\": 4,\n  \"n_invalid_cases\": 12,\n  \"n_x240_false_accept\": 12,\n  \"n_x240_honest_accept\": 4,\n  \"n_x244_honest_accept\": 4,\n  \"n_x244_invalid_reject\": 12,\n  \"target_gate_pass\": false,\n  \"thresholds_passed\": true,\n  \"x240_hash_matches\": true\n}\n"
+  },
+  "commit": "ff46af849c72ff30f7a23149896e1bbede2f1111",
+  "extended_pytest": {
+    "failed": 17,
+    "passed": 206,
+    "skipped": 0
+  },
+  "focused_pytest": {
+    "failed": 0,
+    "passed": 155,
+    "skipped": 0
+  },
+  "generated_utc": "2026-12-30T20:03:38.464112+00:00",
+  "git_diff_check": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "schema": "suboff-accuracy-x244-post-commit-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X244_prereg_snapshot.json": [],
+    "docs/suboff_accuracy/X244_verification.json": [],
+    "docs/suboff_accuracy/X244_x240_toctou_audit.json": [],
+    "docs/suboff_accuracy/X244_x240_toctou_audit.md": [],
+    "tools/suboff_accuracy/x244_test_x240_toctou_audit.py": [],
+    "tools/suboff_accuracy/x244_x240_toctou_audit.py": []
+  },
+  "status": "pending_independent_review",
+  "worktree_clean": true
+}
