@@ -1,0 +1,17 @@
+{
+  "figure_count": 1,
+  "figure_ok": true,
+  "figure_readback_note": "Readback returns figure name and caption; image bytes are not echoed by the report endpoint.",
+  "markdown_sha256": "d104c748fed4ec52c537eaa2bb2448d8465f9140a8baee4f9a307b80908ab5a3",
+  "mission_id": 36559,
+  "mission_listing_ok": true,
+  "note": "No field cloud was generated because the audit produced no solver field; the embedded figure compares evidence invariants and gate outcomes.",
+  "posted_at_utc": "2026-12-30T06:37:00.319125+00:00",
+  "readback_ok": true,
+  "report_id": 40105,
+  "scenario_key": "suboff",
+  "schema": "suboff-accuracy/x153-report-receipt/v1",
+  "six_sections_ok": true,
+  "status": "published",
+  "title": "DONE — X153 audits X150: 4 stale checks, 149.6x field ambiguity, 3 ct_ref false accepts"
+}

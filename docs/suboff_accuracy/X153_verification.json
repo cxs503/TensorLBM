@@ -1,0 +1,73 @@
+{
+  "base_commit": "d51a3440cc74370d891c6f5cc73a48681192f9c6",
+  "commands": {
+    "audit_evidence_check": {
+      "command": "python3 tools/suboff_accuracy/x153_x150_adversarial_audit.py --check-evidence",
+      "passed": null,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "CHECK PASS\n",
+      "wall_s": 5.215449098497629
+    },
+    "combined_regression": {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x150_test_x55_normalization_repair.py tools/suboff_accuracy/x55_test_normalization_provenance.py tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py tools/suboff_accuracy/x153_test_x150_adversarial_audit.py",
+      "passed": 175,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 41%]\n........................................................................ [ 82%]\n...............................                                          [100%]\n=============================== warnings summary ===============================\n../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n175 passed, 1 warning in 7.38s\n",
+      "wall_s": 10.877172689884901
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "passed": null,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.07749385759234428
+    },
+    "target_strict_check": {
+      "command": "python3 tools/suboff_accuracy/x153_x150_adversarial_audit.py --check",
+      "passed": null,
+      "rc": 1,
+      "stderr_tail": "",
+      "stdout_tail": "{\"accepted\": false, \"cases\": {\"L12_rest\": [\"embedded check actual relative error 0.0010745763267359853 exceeds 9.9999999999999998e-13\", \"ct_area_correction_increase_pct must be a JSON number\", \"normalization_increase_pct lacks the required explicit definition\"], \"L12_uniform\": [\"embedded check actual relative error 0.0010745763267357941 exceeds 9.9999999999999998e-13\", \"ct_area_correction_increase_pct must be a JSON number\", \"normalization_increase_pct lacks the required explicit definition\"], \"L20_rest\": [\"embedded check actual relative error 0.0010745763267357943 exceeds 9.9999999999999998e-13\", \"ct_area_correction_increase_pct must be a JSON number\", \"normalization_increase_pct lacks the required explicit definition\"], \"L20_uniform\": [\"embedded check actual relative error 0.0010745763267359855 exceeds 9.9999999999999998e-13\", \"ct_area_correction_increase_pct must be a JSON number\", \"normalization_increase_pct lacks the required explicit definition\"]}}\n",
+      "wall_s": 5.804143261164427
+    },
+    "x153_pytest": {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x153_test_x150_adversarial_audit.py",
+      "passed": 48,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "................................................                         [100%]\n=============================== warnings summary ===============================\n../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n48 passed, 1 warning in 4.19s\n",
+      "wall_s": 5.669487297534943
+    }
+  },
+  "expected": {
+    "audit_evidence_check_rc": 0,
+    "combined_regression_rc": 0,
+    "git_diff_check_rc": 0,
+    "target_strict_check_rc": 1
+  },
+  "remote_jobs": 0,
+  "report": {
+    "figure_count": 1,
+    "figure_ok": true,
+    "mission_listing_ok": true,
+    "readback_ok": true,
+    "report_id": 40105,
+    "six_sections_ok": true,
+    "status": "published"
+  },
+  "schema": "suboff-accuracy/x153-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X153_prereg.json": [],
+    "docs/suboff_accuracy/X153_report_receipt.json": [],
+    "docs/suboff_accuracy/X153_verification.json": [],
+    "docs/suboff_accuracy/X153_x150_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X153_x150_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x153_test_x150_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x153_x150_adversarial_audit.py": []
+  },
+  "solver_steps": 0,
+  "status": "pending_independent_review"
+}

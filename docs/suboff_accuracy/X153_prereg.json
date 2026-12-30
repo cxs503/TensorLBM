@@ -1,0 +1,33 @@
+{
+  "lane": "X153",
+  "kind": "audit",
+  "target": "X150",
+  "hypothesis": "X150 的迁移输出在系数已切换到解析面积后仍保留旧 WSA 口径的内嵌检查与汇总，并沿用歧义 normalization_increase_pct 字段；migrate_case 还不校验每案例 ct_ref。预声明 4/4 残留检查、4/4 字段歧义、3/3 ct_ref 假接受均可复现。",
+  "predicted_sign": "stale_check_expected < new_area_ratio; ambiguous_field > true_area_correction; invalid_ct_ref accepted",
+  "predicted_magnitude": "stale check relative difference 0.0010745763267357988 (0.1074576327%); ambiguous field 16.092793243982094% vs true correction 0.10757322831811411% (149.59849672255535x); 3/3 invalid ct_ref accepted",
+  "distinguishing_experiment": "独立从 X48 原始力史重算解析面积归一化，比较 X150 输出内嵌 check/summary 与新生系数；对原始案例仅替换 ct_ref 为 0.123、null、字符串，观察 migrate_case 是否拒绝；检查 X150 生成补丁是否仍含 πDL→WSA 标签。",
+  "falsification_condition": "若 4/4 残留检查均与新生系数一致、歧义字段等于真实修正且 3/3 ct_ref 变异均被拒绝，则本审计假设证伪。",
+  "planned_runs": [
+    "x153_static_audit_v1 (0 solver steps, deterministic static audit)",
+    "x153_mutation_audit_v1 (12 predeclared mutations + 4 controls, deterministic)"
+  ],
+  "created_at": "2026-12-30T06:23:10.668797+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T06:24:00Z",
+      "note": "Numeric correction only: 16.092793243982094 / 0.10757322831811411 = 149.59849672255535. Hypothesis, thresholds, and planned runs unchanged."
+    },
+    {
+      "created_at": "2026-12-30T06:25:00Z",
+      "note": "Strict reference contract fixed before implementation: refresh embedded check/summary to the analytic-area ratio; require ct_area_correction_increase_pct; remove or explicitly define normalization_increase_pct; require finite positive per-case ct_ref matching the reference within 1e-12."
+    },
+    {
+      "created_at": "2026-12-30T06:27:15.227574+00:00",
+      "note": "Numerical propagation note: the WSA-to-analytic correction subtracts two nearly equal area ratios, so the independent X01/X150 area difference (5.577e-11 relative) propagates to 5.190e-8 relative in the correction. The correction-field tolerance is therefore fixed at 1e-6; embedded-check and ct_ref tolerances remain 1e-12. This does not affect the 149.6x ambiguity finding."
+    },
+    {
+      "created_at": "2026-12-30T06:34:47.023300+00:00",
+      "note": "Lane renamed to X153 after concurrent occupancy of the previous lane; hypothesis, thresholds, mutations, controls, and planned runs unchanged."
+    }
+  ]
+}
