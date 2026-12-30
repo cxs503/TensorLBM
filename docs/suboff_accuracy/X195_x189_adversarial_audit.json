@@ -1,0 +1,730 @@
+{
+  "canonical": {
+    "accepted": true,
+    "n_rows": 5,
+    "x189": {
+      "eligible_count": 0,
+      "exception": null,
+      "group_count": 0,
+      "row_reasons": [
+        "rc must be integer zero",
+        "rc must be integer zero",
+        "budget_grade must be A or B",
+        "budget_grade must be A or B",
+        "budget_absent"
+      ],
+      "row_statuses": [
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "NOT_SUPPORTED"
+      ],
+      "selected_id": null
+    },
+    "x195": {
+      "eligible_count": 0,
+      "exception": null,
+      "group_count": 0,
+      "row_reasons": [
+        "rc must be integer zero",
+        "rc must be integer zero",
+        "budget_grade must be A or B",
+        "budget_grade must be A or B",
+        "budget_absent"
+      ],
+      "row_statuses": [
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "WITHHELD",
+        "NOT_SUPPORTED"
+      ],
+      "selected_id": null
+    }
+  },
+  "checks_not_run": [
+    "Flow-solver execution, stationarity, grid convergence, and experimental C_T accuracy.",
+    "Remote or accelerator jobs.",
+    "Independent reproduction of the underlying confirmation-budget runs.",
+    "Concurrency, permissions, rollback, and resource-exhaustion testing.",
+    "Different-model independent review."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X189_STRICT_GATE",
+  "findings": [
+    {
+      "evidence": "M01-M03 and M10 set cfd_validation, physical_C_T_accuracy_evaluated, engineering_acceptance, or disposition while X189 still selected the control row.",
+      "id": "X195-F1",
+      "impact": "A payload can assert CFD validation, physical accuracy, engineering acceptance, or approval without any supporting run.",
+      "remediation": "Require validation flags to be false, acceptance to remain pending, and disposition to remain REQUEST_CHANGES.",
+      "severity": "HIGH",
+      "title": "Top-level engineering and disposition claims are not bound"
+    },
+    {
+      "evidence": "M04-M07 added stationary, C_T, physical_C_T_accuracy_evaluated, or engineering_acceptance fields; X189 eligible_count remained 1 and selected_id remained x143_valid_control.",
+      "id": "X195-F2",
+      "impact": "An unsteady or unvalidated candidate can carry fabricated physical claims into downstream budget consumers.",
+      "remediation": "Reject unregistered row-level physical, stationarity, verdict, and acceptance claim fields.",
+      "severity": "HIGH",
+      "title": "Row-level stationarity and C_T claims are not bound"
+    },
+    {
+      "evidence": "M08 added C_T=0.003142 and M09 added physical_error_pct=-100 as extra REAL coverage dimensions; both remained eligible.",
+      "id": "X195-F3",
+      "impact": "Coverage semantics can be confused with result or error claims, including impossible negative error values.",
+      "remediation": "Reject unregistered physical-result and error dimensions in coverage while retaining safe extra configuration dimensions.",
+      "severity": "HIGH",
+      "title": "Extra coverage dimensions can smuggle physical result claims"
+    },
+    {
+      "evidence": "X189 reports 36 passing tests and 10/10 rejections, but none of its ten mutations adds top-level, row-level, or extra-coverage physical claims.",
+      "id": "X195-F4",
+      "impact": "A green self-test does not establish semantic completeness of the strict gate.",
+      "remediation": "Add predeclared claim-binding mutations and legal controls to the regression suite.",
+      "severity": "MEDIUM",
+      "title": "The X189 mutation campaign omits claim-binding families"
+    }
+  ],
+  "independence_limitations": [
+    "Same repository and executor; no different-model review.",
+    "X195 independently implements the missing claim-binding layer but delegates baseline row, plan, source, and cost checks to X189/X180.",
+    "Anchor and budget identities are recomputed by separately coded arithmetic in this tool."
+  ],
+  "independent_recompute": {
+    "archived_anchor": {
+      "C_T_case_wsa": 0.0031420662705313055,
+      "L_m": 4.356,
+      "Re": 11647265.09120281,
+      "WSA_m2": 5.998,
+      "nu_m2_s": 1.139e-06,
+      "resistance_n": 87.4,
+      "rho_kg_m3": 1000.0,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/case.json + src/tensorlbm/suboff_reference_data.py",
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848
+    },
+    "archived_anchor_max_rel_diff": 0.0,
+    "budget_identity_max_rel_diff": 0.0,
+    "direct_anchor": {
+      "C_T_case_wsa": 0.0031420662705313055,
+      "L_m": 4.356,
+      "Re": 11647265.09120281,
+      "WSA_m2": 5.998,
+      "nu_m2_s": 1.139e-06,
+      "resistance_n": 87.4,
+      "rho_kg_m3": 1000.0,
+      "source": "benchmarks/LBM-SUBOFF-BENCH/case.json + src/tensorlbm/suboff_reference_data.py",
+      "speed_kn": 5.92,
+      "speed_mps": 3.04550848
+    },
+    "max_relative_diff": 0.0,
+    "tolerance": 1e-12
+  },
+  "invariants": {
+    "all_10_correct": true,
+    "all_10_x189_false_accepts_reproduced": true,
+    "all_10_x195_mutations_rejected": true,
+    "all_8_legal_controls_accepted": true,
+    "canonical_archive_accepted": true,
+    "independent_anchor_exact": true,
+    "independent_budget_identity_exact": true,
+    "target_identity_matches": true
+  },
+  "lane": "X195",
+  "legal_controls": {
+    "n_accepted": 8,
+    "n_controls": 8,
+    "rows": [
+      {
+        "accepted": true,
+        "description": "L=240 exact ten-flow-through minimum with bound run metadata",
+        "id": "L01",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "L=120 exact ten-flow-through minimum",
+        "id": "L02",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "zero Mach",
+        "id": "L03",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "Mach 0.249 below the exclusive limit",
+        "id": "L04",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "smallk GEMM backend",
+        "id": "L05",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "BGK collision",
+        "id": "L06",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "bounce-back wall treatment",
+        "id": "L07",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      },
+      {
+        "accepted": true,
+        "description": "20 total flow-throughs with two warm-up and 18 sampled",
+        "id": "L08",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x195": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        }
+      }
+    ]
+  },
+  "mutations": {
+    "n_correct": 10,
+    "n_mutations": 10,
+    "n_x189_false_accepts": 10,
+    "n_x195_strict_rejections": 10,
+    "rows": [
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "set top-level cfd_validation=true",
+        "family": "top_level_cfd_claim",
+        "id": "M01",
+        "input_sha256": "41017a65cca19acbeef0a1b1bd4f26058b67c758b4e4c8c5a93ae2b4eeb9cf27",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "set top-level physical_C_T_accuracy_evaluated=true",
+        "family": "top_level_physical_claim",
+        "id": "M02",
+        "input_sha256": "7d8e6da5654a435ba8a6cb4e05da8e189ede609dc6e0a190fbaa8d406b65749c",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "set top-level engineering_acceptance=PASS",
+        "family": "top_level_acceptance_claim",
+        "id": "M03",
+        "input_sha256": "169b00f1b5cf3636e68492d90623e0508896237856de11ae3a436cd97ce4a1c4",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "add row stationary=true",
+        "family": "row_stationarity_claim",
+        "id": "M04",
+        "input_sha256": "7428f919a488ff07e2a41c6916276cfcb8b7dc867d9293260dbd75313deb7e5b",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "add row C_T=0.003142",
+        "family": "row_C_T_claim",
+        "id": "M05",
+        "input_sha256": "84c74eb65879cff13cf8f06a6af7c12ee4c2547ec8b74c1567ce3d3b9f35d1ed",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "add row physical_C_T_accuracy_evaluated=true",
+        "family": "row_physical_claim",
+        "id": "M06",
+        "input_sha256": "72f2818f1f01f2c2c30d227d66204d2819992c7b2cf958a1cbfa2f9669b68212",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "add row engineering_acceptance=PASS",
+        "family": "row_acceptance_claim",
+        "id": "M07",
+        "input_sha256": "7b41181e8b6f2104b1f4165fe8318fb6e03dcd215d749c3cc08a620f7d184751",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "add extra coverage C_T dimension",
+        "family": "coverage_C_T_dimension",
+        "id": "M08",
+        "input_sha256": "852ec9d3229e17f0b0962929fa85b6efdc908f60a510008c2179d2bddde2213a",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "add extra coverage physical_error_pct=-100",
+        "family": "coverage_error_dimension",
+        "id": "M09",
+        "input_sha256": "e9510f673745460d29ed1880f133b995d7c7eed90432a9cd9e79f2409d572a67",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      },
+      {
+        "budget_identity_max_rel_diff": 0.0,
+        "correct": true,
+        "description": "set top-level disposition=APPROVED",
+        "family": "top_level_disposition_claim",
+        "id": "M10",
+        "input_sha256": "16f9cb2797ac761b98575b0374e5ac054aa5e07265a98500209d951e53027f0b",
+        "x189": {
+          "eligible_count": 1,
+          "exception": null,
+          "group_count": 1,
+          "row_reasons": [
+            "all_bindings_consistent"
+          ],
+          "row_statuses": [
+            "ELIGIBLE"
+          ],
+          "selected_id": "x143_valid_control"
+        },
+        "x189_false_accept": true,
+        "x195": {
+          "eligible_count": null,
+          "exception": "ValueError",
+          "group_count": null,
+          "row_reasons": [],
+          "row_statuses": [],
+          "selected_id": null
+        },
+        "x195_strict_reject": true
+      }
+    ]
+  },
+  "overstated_claims_avoided": [
+    "No archived or synthetic candidate is claimed physically accurate or stationary.",
+    "No engineering acceptance or usability claim is made.",
+    "No remote compute or solver validation is claimed."
+  ],
+  "prereg": {
+    "created_at": "2026-12-30T13:29:51.147068+00:00",
+    "kind": "audit",
+    "lane": "X195",
+    "predicted_x189_false_accepts": 10,
+    "predicted_x195_rejections": 10
+  },
+  "schema": "suboff-acc/x195-x189-adversarial-audit/v1",
+  "scope": {
+    "engineering_acceptance_claimed": false,
+    "note": "Static evidence-gate audit; no flow-solver execution or physical accuracy claim.",
+    "physical_C_T_accuracy_evaluated": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "source_sha256": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "docs/suboff_accuracy/X189_x185_adversarial_audit.json": "7876231199febb0865f4d4ddd8792010b4471e69e654052b406a1f02b40d9a7d",
+    "docs/suboff_accuracy/X189_x185_adversarial_audit.md": "ad0b3fd3379b938f4edc7ef1019b843add41156e2070968cf54861c0332fdb38",
+    "src/tensorlbm/suboff_reference_data.py": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+    "tools/suboff_accuracy/x119_confirm_budget.py": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+    "tools/suboff_accuracy/x143_x141_adversarial_audit.py": "db3ebf4ab8b106509f17ef79860738592b3a1c2fb35454417662a4f9f4af9f35",
+    "tools/suboff_accuracy/x180_confirm_budget_repair.py": "a2ad4af1a9ff6159d8946f16b2dda5620a7fb106a225282c20294aa4a500a787",
+    "tools/suboff_accuracy/x189_x185_adversarial_audit.py": "c0465833a2b88430f45907650da356792a3a81bf228ebf800f23a5ad174e6718"
+  },
+  "stable_sha256": "4ef754d4516ba3e3175dc98089210010fe2989686253e1c8dbe12dafb3e218c1",
+  "summary": {
+    "canonical_accepted": true,
+    "gate_pass": true,
+    "independent_anchor_max_rel_diff": 0.0,
+    "independent_budget_identity_max_rel_diff": 0.0,
+    "legal_control_count": 8,
+    "legal_controls_accepted": 8,
+    "mutation_count": 10,
+    "x189_false_accepts": 10,
+    "x195_strict_rejections": 10
+  },
+  "target": {
+    "commit": "12e0882ec5c8acdccdb00bfc15781fcb5ca6e07f",
+    "identity_matches": true,
+    "json_sha256": "7876231199febb0865f4d4ddd8792010b4471e69e654052b406a1f02b40d9a7d",
+    "lane": "X189",
+    "markdown_sha256": "ad0b3fd3379b938f4edc7ef1019b843add41156e2070968cf54861c0332fdb38",
+    "tool_sha256": "c0465833a2b88430f45907650da356792a3a81bf228ebf800f23a5ad174e6718"
+  }
+}

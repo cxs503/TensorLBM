@@ -1,0 +1,19 @@
+{
+  "lane": "X195",
+  "kind": "audit",
+  "target": "X189 strict confirmation-budget gate (tools/suboff_accuracy/x189_x185_adversarial_audit.py)",
+  "hypothesis": "X189 strict_repair_payload 只验证部分行/计划/覆盖字段，不绑定顶层工程声明、行级定常与 C_T 声明以及额外覆盖中的物理量名称；10 类预声明单概念语义变异将全部保持 eligible/selected，而 X195 严格门可全部拒绝且不拒绝合法控件。",
+  "predicted_sign": "X189 false_accept=10/10；X195 strict_reject=10/10；canonical 与 8/8 X143 合法控件接受。",
+  "predicted_magnitude": "10/10 false accepts；target anchor 与 budget identity 最大相对差 <=1e-12；0 solver steps。",
+  "distinguishing_experiment": "从 X143 合法对照行构造 payload，分别只改一个顶层声明、行声明或额外覆盖维度；直接调用 X189 strict_repair_payload 与 X195 严格门，比较 selected_id/eligible_count，并重放 8/8 X143 合法控件。",
+  "falsification_condition": "任一预声明变异被 X195 严格门接受，或 canonical/任一合法控件被 X195 拒绝，或 X189 未假接受全部 10 类。",
+  "planned_runs": [
+    {
+      "run_id": "x195_local_static_v1",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "scope": "local static mutation replay and pytest"
+    }
+  ],
+  "created_at": "2026-12-30T13:29:51.147068+00:00"
+}
