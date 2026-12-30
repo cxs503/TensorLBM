@@ -74,6 +74,7 @@ from dataclasses import dataclass
 from typing import Any, Sequence
 
 import numpy as np
+from ..linalg_safe import inverse_f64
 
 # ---------------------------------------------------------------------------
 # D2Q9 lattice (same velocity ordering as tensorlbm.constants.D2Q9)
@@ -110,7 +111,7 @@ M_D2Q9 = np.array(
     ],
     dtype=float,
 )
-M_INV_D2Q9 = np.linalg.inv(M_D2Q9)
+M_INV_D2Q9 = inverse_f64(M_D2Q9)
 
 _I9 = np.eye(9)
 

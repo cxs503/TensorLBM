@@ -43,6 +43,7 @@ from .d3q19 import C as _C19
 from .d3q19 import equilibrium3d, macroscopic3d
 from .d3q27 import C as _C27
 from .d3q27 import equilibrium27, macroscopic27
+from .linalg_safe import inverse_f64, rank_f64
 
 # ---------------------------------------------------------------------------
 # Moment degree orderings
@@ -177,7 +178,7 @@ def _build_moment_matrix(
     matrix = np.zeros((Q, Q), dtype=np.float64)
     for i, (a, b, d) in enumerate(degrees):
         matrix[i, :] = c_np[:, 0] ** a * c_np[:, 1] ** b * c_np[:, 2] ** d
-    assert np.linalg.matrix_rank(matrix) == Q, "moment matrix is rank-deficient"
+    assert rank_f64(matrix) == Q, "moment matrix is rank-deficient"
     return matrix
 
 
@@ -187,7 +188,6 @@ _M19_DATA = _build_moment_matrix(_C19, _D3Q19_DEGREES)
 # this well-conditioned matrix, which made every cascaded run go non-finite
 # on the first collision.  ``inverse_f64`` computes with torch's LAPACK and
 # verifies M @ M^-1 = I before accepting the result.
-from .linalg_safe import inverse_f64  # noqa: E402
 
 _M19_INV_DATA = inverse_f64(_M19_DATA)
 _M27_DATA = _build_moment_matrix(_C27, _D3Q27_DEGREES)

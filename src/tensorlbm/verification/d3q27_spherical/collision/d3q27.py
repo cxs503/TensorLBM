@@ -30,6 +30,7 @@ import functools
 
 import numpy as np
 import torch
+from ....linalg_safe import inverse_f64, rank_f64
 
 # ── D3Q27 lattice descriptor ──────────────────────────────────────────────
 
@@ -141,12 +142,12 @@ def _build_moment_matrix():
     matrix = np.zeros((Q, Q), dtype=np.float64)
     for i, (a, b, d) in enumerate(_D3Q27_DEGREES):
         matrix[i, :] = c_np[:, 0] ** a * c_np[:, 1] ** b * c_np[:, 2] ** d
-    assert np.linalg.matrix_rank(matrix) == Q, "moment matrix is rank-deficient"
+    assert rank_f64(matrix) == Q, "moment matrix is rank-deficient"
     return matrix
 
 
 _M27_DATA = _build_moment_matrix()
-_M27_INV_DATA = np.linalg.inv(_M27_DATA)
+_M27_INV_DATA = inverse_f64(_M27_DATA)
 
 
 @functools.cache
