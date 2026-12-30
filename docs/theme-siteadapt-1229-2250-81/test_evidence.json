@@ -1,0 +1,48 @@
+{
+  "schema": "tensorlbm.siteadapt.jacobi-convergence-test-evidence/v1",
+  "runs": [
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_2250_81_jacobi_convergence.py",
+      "exit_code": 0,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_seconds": 17.22
+    },
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py",
+      "exit_code": 0,
+      "passed": 45,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_seconds": 53.28
+    },
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_2214_54_no_lapack_smoke.py",
+      "exit_code": 0,
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_seconds": 23.76
+    },
+    {
+      "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_solver3d.py",
+      "exit_code": 0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_seconds": 5.15
+    }
+  ],
+  "totals": {
+    "passed": 136,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 4
+  },
+  "note": "Four separate pytest invocations; totals are arithmetic sums, not one combined collection."
+}

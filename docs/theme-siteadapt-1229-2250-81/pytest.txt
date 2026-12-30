@@ -1,0 +1,23 @@
+Test evidence for the Jacobi convergence remediation
+
+1. New regression suite
+Command: PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_2250_81_jacobi_convergence.py
+Exit code: 0
+Result: 40 passed, 0 failed, 0 skipped, 1 warning in 17.22 s
+
+2. Existing rank and inverse suites
+Command: PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py
+Exit code: 0
+Result: 45 passed, 0 failed, 0 skipped, 1 warning in 53.28 s
+
+3. Existing no-LAPACK smoke suite
+Command: PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1229_2214_54_no_lapack_smoke.py
+Exit code: 0
+Result: 35 passed, 0 failed, 0 skipped, 1 warning in 23.76 s
+
+4. Existing 3D solver suite
+Command: PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_solver3d.py
+Exit code: 0
+Result: 16 passed, 0 failed, 0 skipped, 1 warning in 5.15 s
+
+Arithmetic total across the four separate invocations: 136 passed, 0 failed, 0 skipped.
