@@ -1,0 +1,80 @@
+{
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x133_x120_adversarial_audit.py tools/suboff_accuracy/x133_test_x120_adversarial_audit.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x133_x120_adversarial_audit.py --check",
+      "exit_code": 1,
+      "result": "expected target-defect exit; hypothesis_supported=true"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x133_test_x120_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 66,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x120_test_boundary_variants.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 85,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x133_test_x120_adversarial_audit.py tools/suboff_accuracy/x120_test_boundary_variants.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 151,
+      "skipped": 0,
+      "warnings": 1
+    }
+  ],
+  "completion": "partially measured: static audit and synthetic operator probes measured; production solver and independent second-model review not run",
+  "created_at": "2026-12-30T02:20:13.690712+00:00",
+  "key_numbers": {
+    "baseline_repeats_reproduced": 2,
+    "ct_samples_reproduced": 720,
+    "domain_ftt_ratio": [
+      2.0,
+      2.0
+    ],
+    "force_samples_reproduced": 720,
+    "free_slip_exact_operator_changed_populations": 0,
+    "free_slip_wrong_operator_max_difference": 0.3039055555555556,
+    "max_reproduced_difference": 0.0,
+    "pairwise_rows_reproduced": 20,
+    "runs_reproduced": 12,
+    "synthetic_rows_reproduced": 5,
+    "x120_false_accepts": 18,
+    "x133_strict_rejections": 18
+  },
+  "resource": {
+    "audit_internal_wall_s": 13.63830390945077,
+    "gpu_hours": 0.0,
+    "gpu_jobs": 0,
+    "remote_cores": 0,
+    "remote_jobs": 0,
+    "remote_node_hours": 0.0,
+    "remote_rc": null,
+    "remote_waited_s": 0,
+    "remote_wall_s": 0,
+    "tool_calls": null,
+    "tool_calls_note": "not instrumented by the execution harness",
+    "wall_since_claim_seconds": 924.930126
+  },
+  "review_status": "pending independent review",
+  "schema": "suboff-accuracy/x133-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X133_prereg.json": [],
+    "docs/suboff_accuracy/X133_x120_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X133_x120_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x133_test_x120_adversarial_audit.py": [],
+    "tools/suboff_accuracy/x133_x120_adversarial_audit.py": []
+  }
+}
