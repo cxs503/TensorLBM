@@ -163,3 +163,39 @@ def test_report_matches_committed_json_schema(report):
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)
     jsonschema.validate(report, schema)
+
+
+def test_environment_detects_machine_class(report):
+    """Verify environment.machine_class is a recognized string."""
+    machine_class = report["environment"]["machine_class"]
+    assert isinstance(machine_class, str) and len(machine_class) > 0
+    # Should be one of the known classes
+    assert machine_class in ("arm64", "x86-64", "other")
+
+
+def test_schema_version_is_consistent(report):
+    """Verify schema_version matches the expected format."""
+    version = report["schema_version"]
+    assert version == "tensorlbm.siteadapt.t08.micro.v1"
+
+
+def test_control_table_matches_rows_count(report):
+    """Verify control_table has exactly one entry per row."""
+    assert len(report["control_table"]) == len(report["rows"])
+
+
+def test_timing_samples_are_positive_integers(report):
+    """Verify all timing samples are positive integers."""
+    for row in report["rows"]:
+        if row["available"]:
+            samples = row["samples_ns"]
+            assert isinstance(samples, list) and len(samples) > 0
+            assert all(isinstance(s, int) and s > 0 for s in samples)
+
+
+def test_gflops_are_positive(report):
+    """Verify all GFLOP values are positive for available rows."""
+    for row in report["rows"]:
+        if row["available"]:
+            assert isinstance(row["gflops"], (int, float))
+            assert row["gflops"] > 0
