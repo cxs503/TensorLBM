@@ -1,0 +1,9 @@
+{
+  "commit": "08139f48872a0b0d90233065d48e0323e1c7a9d0",
+  "figures": 1,
+  "payload_bytes": 43511,
+  "report_id": 40619,
+  "schema": "suboff-accuracy/x256/report-receipt/v1",
+  "status": "published",
+  "title": "DONE — X256 finds 4/4 X252 meta-schema false accepts; strict gate rejects 4/4"
+}

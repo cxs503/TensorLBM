@@ -1,0 +1,42 @@
+{
+  "acceptance": "Exact counts 4/4 target false accepts and persistence, 4/4 strict rejections, 6/6 strict legal accepts; deterministic evidence and tests.",
+  "controls": [
+    "canonical_safe_merge",
+    "json_roundtrip",
+    "reordered_keys",
+    "runner_carried_prefix",
+    "one_then_three_chunks",
+    "benign_audit_note"
+  ],
+  "created_at": "2026-12-30T21:07:43.717342+00:00",
+  "distinguishing_experiment": "Inject engineering_acceptance, independent_verdict, reference_qualification, and stationarity_status into current.benchmark_meta; recompute the safe merge; compare X235, X252, and X256 strict residual validation; replay all six X252 legal controls.",
+  "falsification_condition": "Any target rejection, any injection not persisted, any strict-gate acceptance of a mutation, or any strict-gate rejection of a legal control.",
+  "hypothesis": "X252 leaves benchmark_meta key sets unconstrained; four coherent decision-declaration injections into current benchmark_meta will be accepted by X235 and X252 and persist in the safe-merged artifact. A strict residual gate allowing only canonical benchmark_meta keys plus the existing benign audit_note extension will reject all four while preserving all six X252 legal controls.",
+  "kind": "audit",
+  "lane": "X256",
+  "mutations": [
+    "meta_engineering_acceptance",
+    "meta_independent_verdict",
+    "meta_reference_qualification",
+    "meta_stationarity_status"
+  ],
+  "planned_runs": 1,
+  "predicted_magnitude": {
+    "legal_controls": 6,
+    "persisted": 4,
+    "strict_legal_accepts": 6,
+    "strict_rejections": 4,
+    "x235_false_accepts": 4,
+    "x252_false_accepts": 4
+  },
+  "predicted_sign": "target_false_accept",
+  "resource_plan": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy/x256/prereg/v1",
+  "target": "X252 coherent current/merged schema gate",
+  "target_commit": "4ccc3796e24141c7776b4cc7174cce2856cb9724"
+}
