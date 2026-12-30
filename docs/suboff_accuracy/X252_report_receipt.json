@@ -1,0 +1,75 @@
+{
+  "posted_at": "2026-12-30T20:43:41.636083+00:00",
+  "http_status": 200,
+  "response": {
+    "id": 40601,
+    "title": "DONE — X252 finds 8/8 coherent schema false accepts in X235; strict gate rejects 8/8",
+    "summary": "X252 preregistered audit: X235 accepts and persists 8/8 coherent current/merged schema injections; cumulative X252 rejects 8/8 and accepts 6/6 legal controls. 42 focused + 34 regression tests pass; 0 solver steps and 0 remote jobs.",
+    "scenario_key": "suboff",
+    "mission_id": 37044,
+    "stage": null,
+    "tags": [
+      "SUBOFF",
+      "X252",
+      "evidence-gate",
+      "adversarial-review",
+      "schema"
+    ],
+    "figures": [],
+    "status": "published",
+    "created_by": 1,
+    "created_at": "2026-12-30T20:43:38.641507+00:00",
+    "markdown": "# X252 — adversarial audit of X235 coherent resume-artifact schema binding\n\n## 1. Case, contract, and reference qualification\n\nThe audited object is X235 `strict_validate_merged_artifact` at base commit `9a605ed6b` (source SHA-256 `15fc1b2567e79cc5fd9dd1f3236cba4126ed7afd2b8bf3528bcbdd029ac64f54`). X235 claims complete output binding by comparing a claimed merge with a fresh safe merge. The input is X235's archived four-sample homogeneous SUBOFF resume evidence. This is a static evidence-gate audit: no flow-solver step was run, so it does not reproduce physical C_T, stationarity, grid convergence, or the main-anchor accuracy. The four-sample artifact is a schema test fixture, not a physical validation case.\n\n## 2. Method and execution path\n\nThe experiment was preregistered before execution with eight coherent mutation classes and six legal controls. For each mutation, the executor changed `current`, generated `merged` through the real X231 merge, and then called X235 and X252. X252 is cumulative: it first invokes X235, then enforces canonical key sets for previous/current/merged top-level, result, configuration, and chunk objects. The legal controls cover canonical merge, JSON round-trip, key reordering, runner-carried prefix, one-plus-three chunking, and a benign `benchmark_meta.audit_note` extension. Evidence is rebuilt from source and inputs by `--check`; the input payload is SHA-256 bound.\n\n## 3. Results\n\n- X235 coherent-mutation false accepts: **8/8**.\n- X235 persisted injected claims: **8/8**.\n- X252 mutation rejections: **8/8**.\n- Legal controls: X235 **6/6**, X252 **6/6**.\n- Solver steps, remote jobs, GPU jobs, and node-hours: **0**.\n\n| Coherent mutation | Injected path | X235 | X252 | Persisted |\n|---|---|---|---|---|\n| `coherent_top_level_approval` | `engineering_acceptance` | accept | reject | yes |\n| `coherent_top_level_verdict` | `independent_verdict` | accept | reject | yes |\n| `coherent_result_approval` | `result.engineering_approved` | accept | reject | yes |\n| `coherent_result_stationarity_claim` | `result.stationarity_status` | accept | reject | yes |\n| `coherent_result_reference_qualification` | `result.reference_qualification` | accept | reject | yes |\n| `coherent_config_verification` | `configuration.wall_model_verified` | accept | reject | yes |\n| `coherent_chunk_approval` | `benchmark_meta.chunks.0.engineering_acceptance` | accept | reject | yes |\n| `coherent_chunk_verdict` | `benchmark_meta.chunks.0.independent_verdict` | accept | reject | yes |\n\n| Legal control | Samples | X235 | X252 |\n|---|---:|---|---|\n| `canonical_safe_merge` | 4 | accept | accept |\n| `json_roundtrip` | 4 | accept | accept |\n| `reordered_keys` | 4 | accept | accept |\n| `runner_carried_prefix` | 4 | accept | accept |\n| `one_then_three_chunks` | 4 | accept | accept |\n| `benign_audit_note` | 4 | accept | accept |\n\n## 4. Figures\n\nNo figure is included because this is a static JSON/subprocess evidence-gate audit with no spatial field, force-history plot, or physical reference curve. The two tables above are the complete result visualization; adding a synthetic plot would imply physical evidence that was not generated.\n\n## 5. Notes, severity, and limitations\n\n**F1 — high:** X235 derives its expected artifact from the same untrusted `current`. Extra top-level, result, configuration, and chunk keys therefore appear in both expected and merged; exact equality does not enforce a canonical schema. All eight predeclared coherent mutations returned an empty X235 error list and persisted in merged output.\n\n**F2 — high:** accepted unbound fields include approval, independent-verdict, stationarity, reference-qualification, wall-model-verification, and chunk-level approval/verdict claims. A downstream consumer that treats an empty X235 error list as trust could misread these as independent verification or reference qualification in the SUBOFF evidence chain.\n\nVerification: focused pytest **42 passed, 0 failed, 0 skipped**; unmodified X235 regression **34 passed**; combined **76 passed**; normal and optimized `--check` rc=0; `py_compile` rc=0; strict site scan **6/6 []**. Commit: `1906448d4`.\n\nNot run: production-driver integration, full-repository tests, remote/GPU solving, physical stationarity, grid convergence, main-anchor accuracy, concurrent filesystem replacement, permissions, and resource exhaustion. Implementation and tests were performed by the same executor/context; independent review is pending.\n\n## 6. Error judgment and disposition\n\nThere is no physical reference value in this audit, so the question “C_T error <3%” is **not applicable**, not passed. The applicable evidence-gate criterion was zero false accepts out of eight: X235 achieved **8/8 false accepts** (target 0/8), while X252 achieved **0/8 false accepts** and **0/6 legal-control false rejects**. X252 proves the residual defect and a fail-closed proposal; it does not prove engineering usability.\n\n**Disposition: request changes to X235 canonical-schema binding before reuse as a strict resume-artifact authority; pending independent review.**\n",
+    "ownership": {
+      "mission_id": 37044,
+      "owner": "1",
+      "bypass": null,
+      "figures_checked": 0
+    },
+    "readback": {
+      "submission_id": "7db2228e40f8484494cfe0a683073737",
+      "report_id": 40601,
+      "ok": true,
+      "readback": {
+        "ok": true,
+        "record_missing": false,
+        "codes": [],
+        "checks": [
+          {
+            "field": "markdown",
+            "ok": true,
+            "expected_digest": "e103ac03f657dcfe96aefedda657de5b2bd1c91bb96c9ebf90540ca63ca1ac3d",
+            "observed_digest": "e103ac03f657dcfe96aefedda657de5b2bd1c91bb96c9ebf90540ca63ca1ac3d",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "figures",
+            "ok": true,
+            "expected_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "observed_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "mission_id",
+            "ok": true,
+            "expected_digest": "83d98606f36026c423e1855571129539801d21ec8d45ad82c715906292685b10",
+            "observed_digest": "83d98606f36026c423e1855571129539801d21ec8d45ad82c715906292685b10",
+            "code": "",
+            "detail": ""
+          }
+        ],
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ]
+      },
+      "ledger_ok": true,
+      "ledger_error": null
+    }
+  },
+  "payload_sha256": "d4f1d799ad62c716dd8b5887be9fee5b1305bf1149438f7e8026767aecf5efae",
+  "report_id": 40601
+}

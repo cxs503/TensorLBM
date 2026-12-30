@@ -1,0 +1,98 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x252-verification/v1",
+  "verified_at": "2026-12-30T20:42:41.784595+00:00",
+  "commands": [
+    {
+      "name": "focused_pytest",
+      "cmd": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py",
+      "rc": 0,
+      "wall_s": 2.077096,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "name": "x235_regression",
+      "cmd": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x235_test_x231_output_binding_audit.py",
+      "rc": 0,
+      "wall_s": 2.064331,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "name": "combined_pytest",
+      "cmd": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x235_test_x231_output_binding_audit.py tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py",
+      "rc": 0,
+      "wall_s": 3.219709,
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "name": "check",
+      "cmd": "PYTHONPATH=. python3 tools/suboff_accuracy/x252_x235_coherent_schema_audit.py --check docs/suboff_accuracy/X252_x235_coherent_schema_audit.json",
+      "rc": 0,
+      "wall_s": 0.272001,
+      "result": {
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "name": "optimized_check",
+      "cmd": "PYTHONPATH=. python3 -O tools/suboff_accuracy/x252_x235_coherent_schema_audit.py --check docs/suboff_accuracy/X252_x235_coherent_schema_audit.json",
+      "rc": 0,
+      "wall_s": 0.296683,
+      "result": {
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "name": "py_compile",
+      "cmd": "PYTHONPATH=. python3 -m py_compile tools/suboff_accuracy/x252_x235_coherent_schema_audit.py tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py",
+      "rc": 0,
+      "wall_s": 0.070205
+    },
+    {
+      "name": "git_diff_check",
+      "cmd": "PYTHONPATH=. git diff --check",
+      "rc": 0,
+      "wall_s": 0.040806
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X252_prereg.json": [],
+    "docs/suboff_accuracy/X252_x235_coherent_schema_audit.json": [],
+    "docs/suboff_accuracy/X252_x235_coherent_schema_audit.md": [],
+    "tools/suboff_accuracy/x252_x235_coherent_schema_audit.py": [],
+    "tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py": [],
+    "docs/suboff_accuracy/X252_report_receipt.json": []
+  },
+  "sha256": {
+    "docs/suboff_accuracy/X252_prereg.json": "c4bd9bca5696f3740b68d5e10270c72de0d8714c29489bf7972ffc3ad13db913",
+    "docs/suboff_accuracy/X252_x235_coherent_schema_audit.json": "a53c9ef05b7a1a36720eee33cb267eb447c001021298c954131459621b23c6c6",
+    "docs/suboff_accuracy/X252_x235_coherent_schema_audit.md": "3e384e642e5137778ae23c7f9a5158fd8650fa7f7b20ca2146c9dba46c021c2f",
+    "tools/suboff_accuracy/x252_x235_coherent_schema_audit.py": "9a701687453a66761d63bef862df22c06b2ee94ab02208a08eae096ae25f2d10",
+    "tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py": "6c66fac4fb7908e0e9ec23909e6a14db5aeea1e692d5c7405af96e6c5c00824c"
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "status": "implementation-complete-pending-independent-verification",
+  "independent_review": "not_run",
+  "report_id": 40601,
+  "report_post": {
+    "http_status": 200,
+    "posted_at": "2026-12-30T20:43:41.636083+00:00",
+    "receipt_path": "docs/suboff_accuracy/X252_report_receipt.json",
+    "receipt_sha256": "d98f3a7b49a286797d3a15539d702737d020ccd8f3dc3de3a2bf3a6cae852a45"
+  }
+}
