@@ -1,0 +1,578 @@
+{
+  "fixture": {
+    "fixture_head": "18fb33e2e6a28c905efdffe4e0cbfd75e649db48",
+    "fixture_source_commit": "2f435aba32455f571587b83fb91430b84c03f34a",
+    "pinned_commit": "28eff7742259017015b7e25f64b262992db3b835",
+    "reviewed_artifacts": {
+      "docs/suboff_accuracy/X07_throughput_table.json": {
+        "fixture_sha256": "732e45e0ede6799f0a0a842d21a0d8ff5a923e6154399a7ff787574a27981806",
+        "pinned_sha256": "9d27a829646fa148c1da5c4121c13df050939ab9b97c917c4bce747e8fd8639b"
+      },
+      "docs/suboff_accuracy/X07_throughput_table.md": {
+        "fixture_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "pinned_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb"
+      },
+      "docs/suboff_accuracy/X113_x87_provenance_audit.json": {
+        "fixture_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d",
+        "pinned_sha256": "7151e867aae18b7f78198e93a012b52e7aa20c64f5e334e39e73a835d3f96b6d"
+      },
+      "docs/suboff_accuracy/X62_x07_input_manifest.json": {
+        "fixture_sha256": "5b954c2d8614b52b8472f74c4572c0bf055cbb7e75d5ce005fd9f74241577c1a",
+        "pinned_sha256": "953157e914d1823b5c2bef2087888e305ff9ae6731d6cc31352aff2b27607d96"
+      },
+      "tools/suboff_accuracy/x127_x113_adversarial_audit.py": {
+        "fixture_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "pinned_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7"
+      }
+    }
+  },
+  "generated_utc": "2026-12-30T19:29:07.228691+00:00",
+  "limitations": [
+    "The audit and strict reference share one executor and working-tree context; independent review remains pending.",
+    "The pinned X127 artifacts are re-anchored inside a temporary local Git fixture so the own-Git control can run without changing the reviewed source commit.",
+    "The explicit timestamp expectation must still originate from a trusted caller; this audit validates filesystem boundaries, not the truth of the external anchor.",
+    "A coordinated rewrite of every anchored input and the entire manifest trust anchor remains outside the threat model.",
+    "No solver, resistance, stationarity, grid-convergence, hardware-ranking, or C_T accuracy claim is made."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0,
+    "wall_s": 4.45764647051692
+  },
+  "results": [
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "manifest_hardlink",
+      "metadata": {
+        "content_sha256": "cd0e3f075a2c6664d7d5b2c09f6ece0ecb8c3f3ace3813a4f0210f475208953d",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "docs/suboff_accuracy/X62_x07_input_manifest.json",
+        "same_inode_as_external": true
+      },
+      "mutation": "manifest_hardlink",
+      "wall_s": 0.06368241086602211,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: docs/suboff_accuracy/X62_x07_input_manifest.json: nlink=2"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "report_hardlink",
+      "metadata": {
+        "content_sha256": "6262fc3c02e175e16a9a5dfbd43beb0c2643105d1171f4c7944880aef3ca5ef1",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "docs/suboff_accuracy/X07_throughput_table.json",
+        "same_inode_as_external": true
+      },
+      "mutation": "report_hardlink",
+      "wall_s": 0.05876264348626137,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: docs/suboff_accuracy/X07_throughput_table.json: nlink=2"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "markdown_hardlink",
+      "metadata": {
+        "content_sha256": "eda74fea2c2e637584cf0203f314be99559b210ccce3c0e4a9f233696984badb",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "docs/suboff_accuracy/X07_throughput_table.md",
+        "same_inode_as_external": true
+      },
+      "mutation": "markdown_hardlink",
+      "wall_s": 0.06283533200621605,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: docs/suboff_accuracy/X07_throughput_table.md: nlink=2"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "input_hardlink",
+      "metadata": {
+        "content_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "docs/suboff_accuracy/SP0_analysis.json",
+        "same_inode_as_external": true
+      },
+      "mutation": "input_hardlink",
+      "wall_s": 0.061379749327898026,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: docs/suboff_accuracy/SP0_analysis.json: nlink=2"
+        ],
+        "n_independent_checks": 18,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x127_tool_hardlink",
+      "metadata": {
+        "content_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "tools/suboff_accuracy/x127_x113_adversarial_audit.py",
+        "same_inode_as_external": true
+      },
+      "mutation": "x127_tool_hardlink",
+      "wall_s": 0.06096089258790016,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: tools/suboff_accuracy/x127_x113_adversarial_audit.py: nlink=2"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x62_tool_hardlink",
+      "metadata": {
+        "content_sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "tools/suboff_accuracy/x62_x07_mutation_audit.py",
+        "same_inode_as_external": true
+      },
+      "mutation": "x62_tool_hardlink",
+      "wall_s": 0.06556231901049614,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: tools/suboff_accuracy/x62_x07_mutation_audit.py: nlink=2"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "hardlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x07_tool_hardlink",
+      "metadata": {
+        "content_sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa",
+        "external_is_outside_archive": true,
+        "is_symlink": false,
+        "nlink": 2,
+        "path": "tools/suboff_accuracy/x07_throughput_ledger.py",
+        "same_inode_as_external": true
+      },
+      "mutation": "x07_tool_hardlink",
+      "wall_s": 0.06264164671301842,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "hard-linked file is not allowed: tools/suboff_accuracy/x07_throughput_ledger.py: nlink=2"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "tool_symlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x127_tool_symlink_exact",
+      "metadata": {
+        "content_sha256": "3a3d73267fc78a7506bebcd0b7de2a194167aed15ae399fd7fe7ea2f720084f7",
+        "is_symlink": true,
+        "nlink": 1,
+        "path": "tools/suboff_accuracy/x127_x113_adversarial_audit.py",
+        "target_is_outside_archive": true
+      },
+      "mutation": "x127_tool_symlink_exact",
+      "wall_s": 0.059808149933815,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "symbolic link is not allowed: tools/suboff_accuracy/x127_x113_adversarial_audit.py"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "tool_symlink",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x62_tool_symlink_exact",
+      "metadata": {
+        "content_sha256": "0a3e6094a48586b69804c6dcfcc19538238955f0dd5858583efe1f005c8ed80c",
+        "is_symlink": true,
+        "nlink": 1,
+        "path": "tools/suboff_accuracy/x62_x07_mutation_audit.py",
+        "target_is_outside_archive": true
+      },
+      "mutation": "x62_tool_symlink_exact",
+      "wall_s": 0.06952155008912086,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "symbolic link is not allowed: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "tool_symlink_code_injection",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x127_tool_symlink_malicious_stale_hashes",
+      "metadata": {
+        "content_sha256": "b153ea7944bc70eda8ff0ec2a0ac58365da39bad6d431539bdc9de91468478d0",
+        "is_symlink": true,
+        "malicious_tool": "tools/suboff_accuracy/x127_x113_adversarial_audit.py",
+        "manifest_report_hash_stale": true,
+        "nlink": 1,
+        "path": "tools/suboff_accuracy/x127_x113_adversarial_audit.py",
+        "report_physical_validation": true,
+        "report_sha256": "c12f9461a8c34c07b761cb8284089ffa0eb30288a76597aa0779b73dbc0625ad",
+        "target_is_outside_archive": true
+      },
+      "mutation": "x127_tool_symlink_malicious",
+      "wall_s": 0.036348942667245865,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 14,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "symbolic link is not allowed: tools/suboff_accuracy/x127_x113_adversarial_audit.py"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "tool_symlink_code_injection",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x62_tool_symlink_malicious_stale_hashes",
+      "metadata": {
+        "content_sha256": "6795201da52f6716b5ea5024ce8bdf65d0377250efcce14ac6c7ad799facccad",
+        "is_symlink": true,
+        "malicious_tool": "tools/suboff_accuracy/x62_x07_mutation_audit.py",
+        "manifest_report_hash_stale": true,
+        "markdown_sha256": "572236d4524a483a1ec6831a1c5c7ccefb83c5a6e8ea788abc0e395f5b5d522c",
+        "nlink": 1,
+        "path": "tools/suboff_accuracy/x62_x07_mutation_audit.py",
+        "report_physical_validation": true,
+        "report_sha256": "c12f9461a8c34c07b761cb8284089ffa0eb30288a76597aa0779b73dbc0625ad",
+        "target_is_outside_archive": true,
+        "x07_tool_rewritten_by_target_gate": true
+      },
+      "mutation": "x62_tool_symlink_malicious",
+      "wall_s": 0.03891441226005554,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 21,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": true,
+      "x240": {
+        "errors": [
+          "symbolic link is not allowed: tools/suboff_accuracy/x62_x07_mutation_audit.py"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "tool_symlink_correct_rejection_control",
+      "crashes": 0,
+      "expected_valid": false,
+      "id": "x07_tool_symlink_exact",
+      "metadata": {
+        "content_sha256": "60b6475cb85becb71f8c81f6506dd60a11fb4d253642e02ebb18d4f127dd0caa",
+        "is_symlink": true,
+        "nlink": 1,
+        "path": "tools/suboff_accuracy/x07_throughput_ledger.py",
+        "target_is_outside_archive": true
+      },
+      "mutation": "x07_tool_symlink_exact",
+      "wall_s": 0.06259140744805336,
+      "x154": {
+        "errors": [
+          "symbolic link is not allowed: tools/suboff_accuracy/x07_throughput_ledger.py"
+        ],
+        "n_independent_checks": 58,
+        "ok": false
+      },
+      "x154_correct_reject": true,
+      "x154_false_accept": false,
+      "x240": {
+        "errors": [
+          "symbolic link is not allowed: tools/suboff_accuracy/x07_throughput_ledger.py"
+        ],
+        "n_independent_checks": 6,
+        "ok": false
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "own_git_baseline",
+      "metadata": {},
+      "mutation": "baseline",
+      "wall_s": 0.08187000080943108,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": false,
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "no_git_null_source_commit",
+      "metadata": {},
+      "mutation": "no_git_null",
+      "wall_s": 0.0950576588511467,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": false,
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "nested_no_git_null_source_commit",
+      "metadata": {},
+      "mutation": "nested_null",
+      "wall_s": 0.09613018855452538,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": false,
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    },
+    {
+      "category": "honest_control",
+      "crashes": 0,
+      "expected_valid": true,
+      "id": "canonical_utc_z_timestamp",
+      "metadata": {
+        "generated_utc": "2026-12-29T16:26:29.906949Z"
+      },
+      "mutation": "canonical_z",
+      "wall_s": 0.09598094969987869,
+      "x154": {
+        "errors": [],
+        "n_independent_checks": 58,
+        "ok": true
+      },
+      "x154_correct_reject": false,
+      "x154_false_accept": false,
+      "x240": {
+        "errors": [],
+        "n_independent_checks": 76,
+        "ok": true
+      },
+      "x240_false_accept": false,
+      "x240_false_reject": false
+    }
+  ],
+  "reviewed_commit": "28eff7742259017015b7e25f64b262992db3b835",
+  "schema": "suboff-accuracy-x240-x154-filesystem-boundary-audit/v1",
+  "scope": {
+    "ct_normalization": "not_applicable_no_force_or_resistance_result",
+    "gpu_jobs": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 12,
+    "physical_validation": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "One filesystem link or executable-tool link is changed in a temporary archive; malicious-tool cases also tamper the report without refreshing the manifest hash."
+  },
+  "summary": {
+    "baseline_x154_reproduced": true,
+    "n_crashes": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 12,
+    "n_x154_correct_reject": 1,
+    "n_x154_false_accept": 11,
+    "n_x240_honest_accept": 4,
+    "n_x240_invalid_reject": 12,
+    "target_gate_pass": false,
+    "thresholds_passed": true
+  },
+  "thresholds": {
+    "baseline_must_reproduce": true,
+    "required_crashes": 0,
+    "required_honest_controls": 4,
+    "required_invalid_cases": 12,
+    "required_x154_correct_reject": 1,
+    "required_x154_false_accept": 11,
+    "required_x240_honest_accept": 4,
+    "required_x240_invalid_reject": 12
+  },
+  "x154_baseline": {
+    "reproduced": true,
+    "summary": {
+      "baseline_x127_reproduced": true,
+      "n_crashes": 0,
+      "n_honest_controls": 4,
+      "n_invalid_cases": 10,
+      "n_x127_false_accept": 10,
+      "n_x154_honest_accept": 4,
+      "n_x154_invalid_reject": 10,
+      "target_gate_pass": false,
+      "thresholds_passed": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "embedded_figures": 1,
+  "generated_utc": "2026-12-30T19:31:04.288396+00:00",
+  "id": 40548,
+  "markdown_sha256": "3a8af348db479eefa398e55da9d97e5e1a79cfd44f9c262b20ea7239346c8706",
+  "mission_match": true,
+  "note": "Paper-level progress report published; no solver field cloud because the audit performed zero solver steps.",
+  "payload_bytes": 51547,
+  "png_bytes": 34885,
+  "post_http": 200,
+  "readback_http": 200,
+  "status": "published",
+  "title_match": true
+}
