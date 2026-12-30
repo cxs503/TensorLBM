@@ -1,0 +1,128 @@
+{
+  "commands": [
+    {
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x151_inlet_turbulence_sensitivity.py --check",
+      "exit_code": 0,
+      "name": "x151_check",
+      "stderr_tail": "",
+      "stdout_tail": "X151 check PASS: TRANSIENT_OR_PHASE_SENSITIVE_MICRO, runs=10, max tail dC_T=35.4122455799%\n",
+      "wall_s": 9.185828022658825
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x151_test_inlet_turbulence_sensitivity.py",
+      "exit_code": 0,
+      "failed": 0,
+      "name": "x151_pytest",
+      "passed": 42,
+      "skipped": 0,
+      "stderr_tail": "",
+      "stdout_tail": "..........................................                               [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n42 passed, 1 warning in 13.99s\n",
+      "wall_s": 15.850653387606144
+    },
+    {
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x155_x151_prereg_audit.py --check",
+      "exit_code": 0,
+      "name": "x155_check",
+      "stderr_tail": "",
+      "stdout_tail": "{\"all_nonstationary\": true, \"control_count\": 4, \"controls_accepted\": 4, \"max_abs_ct_delta_vs_archive\": 0.0, \"max_tail_abs_delta_pct\": 35.41224557985552, \"mutation_count\": 12, \"strict_rejections\": 12, \"x151_check_exit_code\": 0, \"x151_false_accepts\": 12, \"x151_pytest_exit_code\": 0}\n",
+      "wall_s": 7.652318280190229
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x155_test_x151_prereg_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "name": "x155_pytest",
+      "passed": 62,
+      "skipped": 0,
+      "stderr_tail": "",
+      "stdout_tail": "..............................................................           [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n62 passed, 1 warning in 76.31s (0:01:16)\n",
+      "wall_s": 78.15620667114854
+    }
+  ],
+  "independence": "Independent execution and arithmetic by the audit executor; same production inlet operator; no second-model review.",
+  "key_numbers": {
+    "all_nonstationary": true,
+    "control_count": 4,
+    "controls_accepted": 4,
+    "max_abs_ct_delta_vs_archive": 0.0,
+    "max_tail_abs_delta_pct": 35.41224557985552,
+    "mutation_count": 12,
+    "strict_rejections": 12,
+    "x151_check_exit_code": 0,
+    "x151_false_accepts": 12,
+    "x151_pytest_exit_code": 0
+  },
+  "lane": "X155",
+  "not_run": [
+    "independent second-model review",
+    "remote or GPU computation",
+    "main-anchor C_T accuracy comparison"
+  ],
+  "post_rebase": {
+    "base_commit": "188d322480277cacdc9bba4b73053cbca6e5e719",
+    "site_gate_files": 7,
+    "site_gate_nonempty": 0,
+    "x155_check_exit_code": 0,
+    "x155_pytest_failed": 0,
+    "x155_pytest_passed": 62,
+    "x155_pytest_skipped": 0
+  },
+  "report": {
+    "figures_count": 1,
+    "payload_bytes": 185006,
+    "readback_all_checks_pass": true,
+    "report_id": 40122,
+    "status": "published"
+  },
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0,
+    "remote_jobs": 0,
+    "solver_runs": 6,
+    "solver_steps": 480,
+    "wall_s_sum": 137.0514908283949
+  },
+  "schema": "suboff-accuracy/x155-verification/v1",
+  "site_gate": {
+    "files_scanned": 7,
+    "nonempty_results": 0,
+    "results": [
+      {
+        "exit_code": 0,
+        "file": "docs/suboff_accuracy/X155_prereg.json",
+        "result": "[]"
+      },
+      {
+        "exit_code": 0,
+        "file": "docs/suboff_accuracy/X155_x151_prereg_audit.json",
+        "result": "[]"
+      },
+      {
+        "exit_code": 0,
+        "file": "docs/suboff_accuracy/X155_x151_prereg_audit.md",
+        "result": "[]"
+      },
+      {
+        "exit_code": 0,
+        "file": "tools/suboff_accuracy/x155_x151_prereg_audit.py",
+        "result": "[]"
+      },
+      {
+        "exit_code": 0,
+        "file": "tools/suboff_accuracy/x155_test_x151_prereg_audit.py",
+        "result": "[]"
+      },
+      {
+        "exit_code": 0,
+        "file": "docs/suboff_accuracy/X155_verification.json",
+        "result": "[]"
+      },
+      {
+        "exit_code": 0,
+        "file": "docs/suboff_accuracy/X155_report_receipt.json",
+        "result": "[]"
+      }
+    ]
+  },
+  "status": "pending independent review"
+}
