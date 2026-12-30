@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "schema_correct": true,
+    "task_key_correct": true,
+    "20_records": true,
+    "15_groups": true,
+    "cross_validation_pass": true,
+    "rss_at_measured_window_matches": true,
+    "rss_monotonic_in_window": true,
+    "wmax_consistent": true,
+    "cheapest_path_consistent": true
+  },
+  "passed": 9,
+  "total": 9,
+  "pass": true
+}
