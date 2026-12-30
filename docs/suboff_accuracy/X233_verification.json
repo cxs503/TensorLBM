@@ -1,0 +1,88 @@
+{
+  "schema": "suboff-x233-verification/v1",
+  "created_utc": "2026-12-30T18:52:55.906290+00:00",
+  "target_commit": "43a5f27c3",
+  "target_source_sha256": "4c64c7aa3f1416c72256eaf21fe22d8ac527def1d52c7dd51c2458a78e8d6140",
+  "lane_correction": "Renamed from X232 after a concurrent lane collision; final X233 evidence was generated after the X233 preregistration.",
+  "checks": {
+    "x233_pytest": {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x233_test_x228_source_binding_audit.py",
+      "exit_code": 0,
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    "x228_regression_pytest": {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x228_test_x224_reference_contract_audit.py",
+      "exit_code": 0,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    "cli_check": {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x233_x228_source_binding_audit.py --check",
+      "exit_code": 0
+    },
+    "optimized_cli_check": {
+      "command": "PYTHONPATH=src:. python3 -O tools/suboff_accuracy/x233_x228_source_binding_audit.py --check",
+      "exit_code": 0
+    },
+    "py_compile": {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x233_x228_source_binding_audit.py tools/suboff_accuracy/x233_test_x228_source_binding_audit.py",
+      "exit_code": 0
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "site_gate": {
+      "files": [
+        "docs/suboff_accuracy/X233_prereg.json",
+        "docs/suboff_accuracy/X233_x228_source_binding_audit.json",
+        "docs/suboff_accuracy/X233_x228_source_binding_audit.md",
+        "docs/suboff_accuracy/X233_verification.json",
+        "tools/suboff_accuracy/x233_x228_source_binding_audit.py",
+        "tools/suboff_accuracy/x233_test_x228_source_binding_audit.py"
+      ],
+      "results": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "evidence_summary": {
+    "n_mutations": 12,
+    "x228_false_accepts": 12,
+    "x233_rejections": 12,
+    "n_legal_controls": 11,
+    "x233_legal_control_accepts": 11,
+    "n_bare_table14_controls": 6,
+    "n_bare_diagnostic_controls": 2,
+    "n_full_controls": 3,
+    "production_unbound_x228_accept": true,
+    "production_unbound_x233_reject": true,
+    "prior_x228_mutation_rejections": 12,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "resource_usage": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "checks_not_run": [
+    "Combined two-file pytest in one process was blocked by the local compute guard; both files were run separately and passed.",
+    "No physical solver run, stationarity assessment, grid study, or engineering acceptance was performed."
+  ],
+  "independence": "Same executor implemented and tested the audit; independent review is pending.",
+  "disposition": "REQUEST_CHANGES_TO_X228_SOURCE_BINDING_BEFORE_REUSE"
+}

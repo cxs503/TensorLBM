@@ -1,0 +1,29 @@
+{
+  "lane": "X233",
+  "kind": "audit",
+  "target": "X228 tools/suboff_accuracy/x228_x224_reference_contract_audit.py at commit 43a5f27c3",
+  "hypothesis": "X228 只验证 reference_source 中 Table 14/构型词条存在，不把来源速度、单位、阻力、湿面积或矛盾构型绑定到命中的 Table 14 锚点；因此 12/12 预声明来源变异会被 X228 假接受。要求来源等于由命中锚点生成的 canonical 字符串的 X232 门将 12/12 拒绝，接受 X228 的 11/11 合法控件，并拒绝生产 driver 当前不含速度的无绑定来源。",
+  "predicted_sign": "X228 accepted=true 且 X232 accepted=false（12/12 变异）；X228 accepted=true 且 X232 accepted=true（11/11 合法控件）；生产无速度来源 X228=true、X232=false。",
+  "predicted_magnitude": "12/12 X228 false accepts；12/12 X232 rejections；11/11 legal-control accepts；1/1 production-unbound rejection；0 solver steps；0 remote jobs。",
+  "distinguishing_experiment": "固定每个配置的精确 Table 14 C_T，只替换 reference_source；分别调用 X228 与 X232。错速/缺速/多速/错单位/错阻力/错湿面积/矛盾构型/速度-C_T 互换/生产无速度来源用于区分“数值注册表检查”与“来源-锚点绑定”。合法控件覆盖 6 个裸艇锚点、2 个诊断零值和 3 个附体控件。",
+  "falsification_condition": "若任一预声明变异被 X228 拒绝，或 X232 接受任一变异/生产无速度来源，或 X232 拒绝任一 11/11 合法控件，则原假设证伪或严格门需修正；不得修改预声明计数。",
+  "planned_runs": [
+    {
+      "run_id": "x233_static_source_binding_audit",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "node_hours": 0.0,
+      "scope": "local static audit and pytest only"
+    }
+  ],
+  "created_at": "2026-12-30T18:51:24.885154+00:00",
+  "target_source_sha256": "4c64c7aa3f1416c72256eaf21fe22d8ac527def1d52c7dd51c2458a78e8d6140",
+  "lane_correction": "Renamed from X232 after a concurrent lane collision; final X233 evidence is generated only after this preregistration.",
+  "updates": [
+    {
+      "created_at": "2026-12-30T18:52:12.223837+00:00",
+      "update": "All X232 gate references in the original prediction text are superseded by X233 because of the concurrent lane-name collision; predicted counts and falsification conditions are unchanged."
+    }
+  ]
+}

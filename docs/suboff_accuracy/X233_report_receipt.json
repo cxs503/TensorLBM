@@ -1,0 +1,25 @@
+{
+  "schema": "suboff-acc/x233-report-receipt/v1",
+  "lane": "X233",
+  "report_id": 40517,
+  "title": "DONE — implementation complete, pending independent verification — X233: 12/12 source-binding false accepts",
+  "status": "published",
+  "scenario_key": "suboff",
+  "mission_id": 36955,
+  "markdown_sha256": "d71d906f75ea036b7868f65776332aea0a24924d26dd47ef8201e57172fecd0b",
+  "figures": 1,
+  "readback": {
+    "http_status": 200,
+    "id_matched": true,
+    "title_matched": true,
+    "mission_id_matched": true,
+    "markdown_sha256_matched": true,
+    "figure_count_matched": true
+  },
+  "resource_use": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  }
+}
