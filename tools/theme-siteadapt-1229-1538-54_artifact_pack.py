@@ -58,6 +58,10 @@ class SourceChangedError(ArtifactHygieneError):
     """Raised when a source file changes while it is being collected or packed."""
 
 
+class ArchiveChangedError(ArtifactHygieneError):
+    """Raised when an archive path no longer identifies the verified snapshot."""
+
+
 class ManifestError(ArtifactHygieneError):
     """Raised when a manifest is malformed or missing."""
 
@@ -99,12 +103,65 @@ def _load_strict_auditor():
     return _STRICT_AUDITOR
 
 
-def _validate_strict_contract(tar_path: str, manifest_path: Optional[str]) -> None:
+def _validate_strict_contract(archive_file, manifest_path: Optional[str]) -> None:
     auditor = _load_strict_auditor()
     try:
-        auditor.audit_archive(tar_path, manifest_path)
+        auditor.audit_archive_fileobj(archive_file, manifest_path)
     except auditor.ContractError as exc:
         raise StrictContractError(exc.code, exc.message) from exc
+
+
+def _open_archive_snapshot(tar_path: str, *, strict: bool):
+    """Open one archive snapshot and retain its identity for later checks."""
+
+    try:
+        fd = os.open(
+            tar_path,
+            os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0),
+        )
+    except OSError as exc:
+        message = f"cannot open archive: {type(exc).__name__}"
+        if strict:
+            raise StrictContractError("invalid_archive", message) from exc
+        raise ArtifactHygieneError(message) from exc
+    try:
+        opened_stat = os.fstat(fd)
+        if not stat.S_ISREG(opened_stat.st_mode):
+            message = "archive is not a regular file"
+            if strict:
+                raise StrictContractError("invalid_archive", message)
+            raise ArtifactHygieneError(message)
+        return os.fdopen(fd, "rb"), opened_stat
+    except Exception:
+        os.close(fd)
+        raise
+
+
+def _assert_archive_snapshot(tar_path: str, opened_stat) -> None:
+    """Fail closed if the path no longer names the opened archive inode."""
+
+    try:
+        current = os.stat(tar_path)
+    except OSError as exc:
+        raise ArchiveChangedError(
+            f"archive path changed after verification: {type(exc).__name__}"
+        ) from exc
+    opened_identity = (
+        opened_stat.st_dev,
+        opened_stat.st_ino,
+        opened_stat.st_size,
+        getattr(opened_stat, "st_mtime_ns", int(opened_stat.st_mtime * 1_000_000_000)),
+        getattr(opened_stat, "st_ctime_ns", int(opened_stat.st_ctime * 1_000_000_000)),
+    )
+    current_identity = (
+        current.st_dev,
+        current.st_ino,
+        current.st_size,
+        getattr(current, "st_mtime_ns", int(current.st_mtime * 1_000_000_000)),
+        getattr(current, "st_ctime_ns", int(current.st_ctime * 1_000_000_000)),
+    )
+    if not stat.S_ISREG(current.st_mode) or current_identity != opened_identity:
+        raise ArchiveChangedError("archive path changed after verification")
 
 
 def md5_file(path: str, chunk: int = _CHUNK) -> str:
@@ -685,13 +742,14 @@ def pack(
     }
 
 
-def _load_manifest(path: Optional[str], tar_path: str) -> Dict[str, Any]:
+def _load_manifest(path: Optional[str], archive_file) -> Dict[str, Any]:
     if path:
         with open(path, "rb") as fh:
             raw = fh.read()
     else:
         try:
-            with tarfile.open(tar_path, mode="r:*") as tf:
+            archive_file.seek(0)
+            with tarfile.open(fileobj=archive_file, mode="r:*") as tf:
                 member = tf.getmember(MANIFEST_NAME)
                 fh = tf.extractfile(member)
                 if fh is None:
@@ -714,34 +772,17 @@ def _load_manifest(path: Optional[str], tar_path: str) -> Dict[str, Any]:
     return manifest
 
 
-def unpack(
+def _verify_archive_snapshot(
     tar_path: str,
-    dest: str,
-    manifest_path: Optional[str] = None,
-    strict: bool = False,
-) -> Dict[str, Any]:
-    """Verify and extract an artifact archive into ``dest``.
+    archive_file,
+    expected: Dict[str, Dict[str, Any]],
+    opened_stat,
+) -> None:
+    """Verify every expected member, then confirm the path still names it."""
 
-    Validation is two-pass: every listed member is hashed before anything is
-    written, so a corrupt archive never leaves a partial destination tree.
-    ``strict=True`` first enforces the complete schema-1 manifest/archive
-    contract through the independent auditor; the default preserves legacy
-    behavior for existing callers.
-    """
-
-    if strict:
-        _validate_strict_contract(tar_path, manifest_path)
-    manifest = _load_manifest(manifest_path, tar_path)
-    expected: Dict[str, Dict[str, Any]] = {}
-    for entry in manifest["files"]:
-        if not isinstance(entry, dict):
-            raise ManifestError("malformed manifest entry")
-        rel = _safe_relpath(entry.get("path", ""))
-        expected[rel] = entry
-
-    # Pass 1: verify member paths and md5 without touching the destination.
     seen = set()
-    with tarfile.open(tar_path, mode="r:*") as tf:
+    archive_file.seek(0)
+    with tarfile.open(fileobj=archive_file, mode="r:*") as tf:
         for member in tf.getmembers():
             name = _safe_relpath(member.name)
             if name == MANIFEST_NAME:
@@ -765,34 +806,75 @@ def unpack(
     missing = sorted(set(expected) - seen)
     if missing:
         raise IntegrityError(f"archive missing {len(missing)} manifest member(s): {missing[:3]}")
+    _assert_archive_snapshot(tar_path, opened_stat)
 
-    # Pass 2: extract verified content. Preflight every destination path before
-    # writing so an existing symlink cannot cause a partial extraction.
-    dest, root_fd = _prepare_destination(dest, expected)
-    written = 0
-    total = 0
+
+def unpack(
+    tar_path: str,
+    dest: str,
+    manifest_path: Optional[str] = None,
+    strict: bool = False,
+) -> Dict[str, Any]:
+    """Verify and extract an artifact archive into ``dest``.
+
+    Validation is two-pass: every listed member is hashed before anything is
+    written, so a corrupt archive never leaves a partial destination tree.
+    ``strict=True`` first enforces the complete schema-1 manifest/archive
+    contract through the independent auditor; the default preserves legacy
+    behavior for existing callers.  All passes share one open archive snapshot,
+    and the path identity is rechecked before extraction.
+    """
+
+    tar_path = os.path.abspath(tar_path)
+    archive_file, opened_stat = _open_archive_snapshot(tar_path, strict=strict)
     try:
-        with tarfile.open(tar_path, mode="r:*") as tf:
-            for member in tf.getmembers():
-                name = _safe_relpath(member.name)
-                if name == MANIFEST_NAME or member.isdir() or name not in expected:
-                    continue
-                if root_fd is None:
-                    _extract_member_portable(tf, member, name, dest)
-                else:
-                    _extract_member_posix(tf, member, name, root_fd)
-                written += 1
-                total += member.size
-    finally:
-        if root_fd is not None:
-            os.close(root_fd)
+        if strict:
+            _validate_strict_contract(archive_file, manifest_path)
+            # The strict auditor already compared any external manifest with the
+            # embedded one.  Read the embedded copy from the same snapshot so a
+            # later external-manifest replacement cannot change verification.
+            manifest = _load_manifest(None, archive_file)
+        else:
+            manifest = _load_manifest(manifest_path, archive_file)
+        expected: Dict[str, Dict[str, Any]] = {}
+        for entry in manifest["files"]:
+            if not isinstance(entry, dict):
+                raise ManifestError("malformed manifest entry")
+            rel = _safe_relpath(entry.get("path", ""))
+            expected[rel] = entry
 
-    return {
-        "dest": dest,
-        "files": written,
-        "bytes": total,
-        "manifest_sha256": manifest_sha256(manifest),
-    }
+        _verify_archive_snapshot(tar_path, archive_file, expected, opened_stat)
+
+        # Pass 2: extract verified content. Preflight every destination path before
+        # writing so an existing symlink cannot cause a partial extraction.
+        dest, root_fd = _prepare_destination(dest, expected)
+        written = 0
+        total = 0
+        try:
+            archive_file.seek(0)
+            with tarfile.open(fileobj=archive_file, mode="r:*") as tf:
+                for member in tf.getmembers():
+                    name = _safe_relpath(member.name)
+                    if name == MANIFEST_NAME or member.isdir() or name not in expected:
+                        continue
+                    if root_fd is None:
+                        _extract_member_portable(tf, member, name, dest)
+                    else:
+                        _extract_member_posix(tf, member, name, root_fd)
+                    written += 1
+                    total += member.size
+        finally:
+            if root_fd is not None:
+                os.close(root_fd)
+
+        return {
+            "dest": dest,
+            "files": written,
+            "bytes": total,
+            "manifest_sha256": manifest_sha256(manifest),
+        }
+    finally:
+        archive_file.close()
 
 
 def _read_baseline(path: str) -> Dict[str, str]:

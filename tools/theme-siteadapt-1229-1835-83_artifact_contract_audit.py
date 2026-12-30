@@ -236,6 +236,115 @@ def _open_archive(path: str) -> tarfile.TarFile:
         raise ContractError("invalid_archive", f"cannot open archive: {type(exc).__name__}") from exc
 
 
+def _audit_open_archive(
+    archive: tarfile.TarFile,
+    manifest_path: str | os.PathLike[str] | None,
+    max_manifest_bytes: int,
+) -> dict[str, Any]:
+    members = archive.getmembers()
+    manifest_members = [member for member in members if member.name == MANIFEST_NAME]
+    if len(manifest_members) != 1:
+        raise ContractError(
+            "manifest_member_count",
+            "archive must contain exactly one manifest.json member",
+        )
+    manifest_member = manifest_members[0]
+    if not manifest_member.isfile():
+        raise ContractError("non_regular_manifest", "manifest.json must be a regular file")
+    if manifest_member.size > max_manifest_bytes:
+        raise ContractError("manifest_too_large", "embedded manifest exceeds the allowed size")
+    manifest_handle = archive.extractfile(manifest_member)
+    if manifest_handle is None:
+        raise ContractError("manifest_read_error", "cannot read embedded manifest")
+    embedded_raw = manifest_handle.read(max_manifest_bytes + 1)
+    if len(embedded_raw) > max_manifest_bytes:
+        raise ContractError("manifest_too_large", "embedded manifest exceeds the allowed size")
+    embedded = _parse_json(embedded_raw, source="embedded manifest")
+    summary = validate_manifest(embedded)
+
+    if manifest_path is not None:
+        external_raw = _read_capped(manifest_path, max_manifest_bytes)
+        external = _parse_json(external_raw, source="external manifest")
+        validate_manifest(external)
+        if external != embedded:
+            raise ContractError(
+                "external_manifest_mismatch",
+                "external manifest differs from the embedded manifest",
+            )
+
+    expected = summary["files"]
+    seen: dict[str, tarfile.TarInfo] = {}
+    for member in members:
+        if member.name == MANIFEST_NAME:
+            if member is not manifest_member:
+                raise ContractError("duplicate_member", "duplicate manifest member")
+            continue
+        name = _validate_path(member.name, field="archive member name")
+        if name in seen:
+            raise ContractError("duplicate_member", f"duplicate archive member: {name}")
+        if name not in expected:
+            raise ContractError("unexpected_member", f"unexpected archive member: {name}")
+        if not member.isfile():
+            raise ContractError("non_regular_member", f"non-regular archive member: {name}")
+        if member.size != expected[name]["size"]:
+            raise ContractError("member_size_mismatch", f"size mismatch for {name}")
+        seen[name] = member
+
+    missing = sorted(set(expected) - set(seen))
+    if missing:
+        raise ContractError("missing_member", f"archive is missing {len(missing)} file(s)")
+
+    actual_total = 0
+    for name in sorted(expected):
+        member = seen[name]
+        handle = archive.extractfile(member)
+        if handle is None:
+            raise ContractError("member_read_error", f"cannot read archive member: {name}")
+        digest = hashlib.md5()
+        size = 0
+        while True:
+            chunk = handle.read(1024 * 1024)
+            if not chunk:
+                break
+            size += len(chunk)
+            digest.update(chunk)
+        if size != expected[name]["size"]:
+            raise ContractError("member_size_mismatch", f"size mismatch for {name}")
+        if digest.hexdigest() != expected[name]["md5"]:
+            raise ContractError("content_md5_mismatch", f"MD5 mismatch for {name}")
+        actual_total += size
+    if actual_total != summary["total_bytes"]:
+        raise ContractError("total_bytes_mismatch", "archive bytes do not match total_bytes")
+
+    return {
+        "status": "PASS",
+        "schema": SCHEMA,
+        "file_count": summary["file_count"],
+        "total_bytes": summary["total_bytes"],
+        "member_count": len(members),
+        "manifest_sha256": summary["manifest_sha256"],
+    }
+
+
+def audit_archive_fileobj(
+    archive_file,
+    manifest_path: str | os.PathLike[str] | None = None,
+    *,
+    max_manifest_bytes: int = DEFAULT_MAX_MANIFEST_BYTES,
+) -> dict[str, Any]:
+    """Audit an already-open seekable archive without taking ownership of it."""
+
+    if not _is_int(max_manifest_bytes) or max_manifest_bytes <= 0:
+        raise ValueError("max_manifest_bytes must be a positive integer")
+    try:
+        archive_file.seek(0)
+        archive = tarfile.open(fileobj=archive_file, mode="r:*")
+    except (OSError, tarfile.TarError) as exc:
+        raise ContractError("invalid_archive", f"cannot open archive: {type(exc).__name__}") from exc
+    with archive:
+        return _audit_open_archive(archive, manifest_path, max_manifest_bytes)
+
+
 def audit_archive(
     archive_path: str | os.PathLike[str],
     manifest_path: str | os.PathLike[str] | None = None,
@@ -251,91 +360,16 @@ def audit_archive(
 
     if not _is_int(max_manifest_bytes) or max_manifest_bytes <= 0:
         raise ValueError("max_manifest_bytes must be a positive integer")
-
-    with _open_archive(os.fspath(archive_path)) as archive:
-        members = archive.getmembers()
-        manifest_members = [member for member in members if member.name == MANIFEST_NAME]
-        if len(manifest_members) != 1:
-            raise ContractError(
-                "manifest_member_count",
-                "archive must contain exactly one manifest.json member",
-            )
-        manifest_member = manifest_members[0]
-        if not manifest_member.isfile():
-            raise ContractError("non_regular_manifest", "manifest.json must be a regular file")
-        if manifest_member.size > max_manifest_bytes:
-            raise ContractError("manifest_too_large", "embedded manifest exceeds the allowed size")
-        manifest_handle = archive.extractfile(manifest_member)
-        if manifest_handle is None:
-            raise ContractError("manifest_read_error", "cannot read embedded manifest")
-        embedded_raw = manifest_handle.read(max_manifest_bytes + 1)
-        if len(embedded_raw) > max_manifest_bytes:
-            raise ContractError("manifest_too_large", "embedded manifest exceeds the allowed size")
-        embedded = _parse_json(embedded_raw, source="embedded manifest")
-        summary = validate_manifest(embedded)
-
-        if manifest_path is not None:
-            external_raw = _read_capped(manifest_path, max_manifest_bytes)
-            external = _parse_json(external_raw, source="external manifest")
-            validate_manifest(external)
-            if external != embedded:
-                raise ContractError(
-                    "external_manifest_mismatch",
-                    "external manifest differs from the embedded manifest",
-                )
-
-        expected = summary["files"]
-        seen: dict[str, tarfile.TarInfo] = {}
-        for member in members:
-            if member.name == MANIFEST_NAME:
-                if member is not manifest_member:
-                    raise ContractError("duplicate_member", "duplicate manifest member")
-                continue
-            name = _validate_path(member.name, field="archive member name")
-            if name in seen:
-                raise ContractError("duplicate_member", f"duplicate archive member: {name}")
-            if name not in expected:
-                raise ContractError("unexpected_member", f"unexpected archive member: {name}")
-            if not member.isfile():
-                raise ContractError("non_regular_member", f"non-regular archive member: {name}")
-            if member.size != expected[name]["size"]:
-                raise ContractError("member_size_mismatch", f"size mismatch for {name}")
-            seen[name] = member
-
-        missing = sorted(set(expected) - set(seen))
-        if missing:
-            raise ContractError("missing_member", f"archive is missing {len(missing)} file(s)")
-
-        actual_total = 0
-        for name in sorted(expected):
-            member = seen[name]
-            handle = archive.extractfile(member)
-            if handle is None:
-                raise ContractError("member_read_error", f"cannot read archive member: {name}")
-            digest = hashlib.md5()
-            size = 0
-            while True:
-                chunk = handle.read(1024 * 1024)
-                if not chunk:
-                    break
-                size += len(chunk)
-                digest.update(chunk)
-            if size != expected[name]["size"]:
-                raise ContractError("member_size_mismatch", f"size mismatch for {name}")
-            if digest.hexdigest() != expected[name]["md5"]:
-                raise ContractError("content_md5_mismatch", f"MD5 mismatch for {name}")
-            actual_total += size
-        if actual_total != summary["total_bytes"]:
-            raise ContractError("total_bytes_mismatch", "archive bytes do not match total_bytes")
-
-    return {
-        "status": "PASS",
-        "schema": SCHEMA,
-        "file_count": summary["file_count"],
-        "total_bytes": summary["total_bytes"],
-        "member_count": len(members),
-        "manifest_sha256": summary["manifest_sha256"],
-    }
+    try:
+        handle = open(archive_path, "rb")
+    except OSError as exc:
+        raise ContractError("invalid_archive", f"cannot open archive: {type(exc).__name__}") from exc
+    with handle:
+        return audit_archive_fileobj(
+            handle,
+            manifest_path,
+            max_manifest_bytes=max_manifest_bytes,
+        )
 
 
 def main(argv: Iterable[str] | None = None) -> int:
