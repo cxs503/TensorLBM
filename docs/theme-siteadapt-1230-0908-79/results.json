@@ -1,0 +1,782 @@
+{
+  "controls": [
+    {
+      "id": "real_evidence",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    },
+    {
+      "id": "timestamp_shift",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    },
+    {
+      "id": "duration_rescale",
+      "old_accepted": true,
+      "old_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    }
+  ],
+  "mutations": [
+    {
+      "description": "top-level source commit is forged",
+      "id": "subject_commit_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: subject.commit: 'ed12880015b87b8bacaa515605a67d9cedfbf025' != '0000000000000000000000000000000000000000'"
+    },
+    {
+      "description": "a bound source-file SHA-256 is forged",
+      "id": "subject_file_hash_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: subject.files.benchmarks/theme-siteadapt-1230-0737-20_replay_evidence_audit.py: '10dd9c51dfa58763d3db4f1d75a9c10eac70f2066430e40918c0e6ef9aa195aa' != '0000000000000000000000000000000000000000000000000000000000000000'"
+    },
+    {
+      "description": "an unbound source file is added to the subject",
+      "id": "subject_extra_file",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: subject.files fields: missing=[], extra=['forged.py']"
+    },
+    {
+      "description": "the nested baseline evidence is forged",
+      "id": "baseline_metric_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: import.public_api_ok"
+    },
+    {
+      "description": "old-CLI receipt and summary are coherently forged",
+      "id": "actual_old_cli_returncode_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "medium",
+      "strict_accepted": false,
+      "strict_error": "ValueError: actual_old_cli[0].returncode"
+    },
+    {
+      "description": "strict-CLI receipt and summary are coherently forged",
+      "id": "strict_cli_real_returncode_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "medium",
+      "strict_accepted": false,
+      "strict_error": "ValueError: strict_cli.real.returncode"
+    },
+    {
+      "description": "an extra root field is injected",
+      "id": "extra_root_field",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: evidence fields: missing=[], extra=['forged_root_field']"
+    },
+    {
+      "description": "an extra mutation-row field is injected",
+      "id": "extra_mutation_field",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: mutations[0] fields: missing=[], extra=['forged_mutation_field']"
+    },
+    {
+      "description": "a mutation description is forged",
+      "id": "mutation_description_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "medium",
+      "strict_accepted": false,
+      "strict_error": "ValueError: mutations[0].description"
+    },
+    {
+      "description": "a positive-control identifier is forged",
+      "id": "control_id_forged",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "medium",
+      "strict_accepted": false,
+      "strict_error": "ValueError: controls[0].id order"
+    },
+    {
+      "description": "a duplicate root suite key is injected",
+      "id": "duplicate_json_key",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: duplicate JSON key: suite"
+    },
+    {
+      "description": "a non-finite environment value is injected",
+      "id": "nonfinite_environment",
+      "old_accepted": true,
+      "old_error": null,
+      "severity": "high",
+      "strict_accepted": false,
+      "strict_error": "ValueError: non-finite JSON constant: NaN"
+    }
+  ],
+  "real_evidence": {
+    "actual_old_cli": [
+      {
+        "id": "cli_returncode_forged",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": {
+          "checked_mutations": 12,
+          "mismatches": [],
+          "ok": true
+        }
+      },
+      {
+        "id": "mutation_replay_error_forged",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": {
+          "checked_mutations": 12,
+          "mismatches": [],
+          "ok": true
+        }
+      },
+      {
+        "id": "extra_root_field",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": {
+          "checked_mutations": 12,
+          "mismatches": [],
+          "ok": true
+        }
+      },
+      {
+        "id": "duplicate_json_key",
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": {
+          "checked_mutations": 12,
+          "mismatches": [],
+          "ok": true
+        }
+      }
+    ],
+    "baseline_evidence": {
+      "baseline": {
+        "checks": [
+          {
+            "duration_s": 5.522225219756365,
+            "metrics": {
+              "numpy_version": "2.4.6",
+              "public_api_ok": true,
+              "public_api_symbols": [
+                "equilibrium",
+                "macroscopic",
+                "collide_bgk",
+                "stream"
+              ],
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "name": "import",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.026320062577724457,
+            "metrics": {
+              "inverse_residual_max": 4.440892098500626e-16,
+              "matrix_size": 8,
+              "numpy_linalg_inv_available": true,
+              "rank": 8,
+              "tolerance": 1e-12,
+              "torch_linalg_inv_available": true
+            },
+            "name": "linalg",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.0017250478267669678,
+            "metrics": {
+              "absolute_max_error": 1.3322676295501878e-15,
+              "dtype": "float64",
+              "finite": true,
+              "relative_max_error": 1.7935364305017586e-16,
+              "shape": [
+                16,
+                19,
+                13
+              ],
+              "tolerance": 1e-12
+            },
+            "name": "gemm",
+            "status": "PASS"
+          },
+          {
+            "duration_s": 0.0032476000487804413,
+            "metrics": {
+              "finite": true,
+              "grid": [
+                16,
+                16
+              ],
+              "mass_after": 255.69393143822828,
+              "mass_before": 255.69393143822833,
+              "mass_relative_drift": 2.2231039485792604e-16,
+              "min_population": 0.02355551282146607,
+              "reference_max_abs_error": 0.0,
+              "tau": 0.8,
+              "tolerance": 1e-12
+            },
+            "name": "single_step",
+            "status": "PASS"
+          }
+        ],
+        "duration_s": 5.553589910268784,
+        "environment": {
+          "numpy_version": "2.4.6",
+          "python_version": "3.11.6",
+          "tensorlbm_version": "0.3.0",
+          "torch_num_threads": 1,
+          "torch_version": "2.7.1"
+        },
+        "finished_at": "2026-12-30T09:15:13.755931+00:00",
+        "schema_version": "1.0",
+        "started_at": "2026-12-30T09:15:08.202345+00:00",
+        "suite": "tensorlbm.torch_wheel_smoke",
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 4,
+          "skipped": 0,
+          "total": 4
+        }
+      },
+      "baseline_replay": {
+        "accepted": true,
+        "error": null,
+        "mismatches": []
+      },
+      "cli": {
+        "file_sha256": "bee252df28f880ce8ec5a4c67dc88663fcd0aeb4bf2265c84d463407f21c472a",
+        "returncode": 0,
+        "stderr_bytes": 0,
+        "stdout_file_bytes_equal": true,
+        "stdout_sha256": "bee252df28f880ce8ec5a4c67dc88663fcd0aeb4bf2265c84d463407f21c472a"
+      },
+      "mutations": [
+        {
+          "description": "coherently forged Python version",
+          "id": "python_version",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[0].metrics.python_version: '3.11.6' != '0.0.0'",
+            "$.environment.python_version: '3.11.6' != '0.0.0'"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "coherently forged torch version",
+          "id": "torch_version",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[0].metrics.torch_version: '2.7.1' != '0.0.0'",
+            "$.environment.torch_version: '2.7.1' != '0.0.0'"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "coherently forged NumPy version",
+          "id": "numpy_version",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[0].metrics.numpy_version: '2.4.6' != '0.0.0'",
+            "$.environment.numpy_version: '2.4.6' != '0.0.0'"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "coherently forged TensorLBM version",
+          "id": "tensorlbm_version",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[0].metrics.tensorlbm_version: '0.3.0' != '0.0.0'",
+            "$.environment.tensorlbm_version: '0.3.0' != '0.0.0'"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "coherently forged thread count",
+          "id": "thread_count",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.environment.torch_num_threads: 2 != 1",
+            "$.checks[0].metrics.torch_num_threads: 1 != 2",
+            "$.environment.torch_num_threads: 1 != 2"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "valid-range but non-executed inverse residual",
+          "id": "linalg_residual",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[1].metrics.inverse_residual_max: 4.440892098500626e-16 != 5e-13"
+          ],
+          "severity": "medium",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "valid but non-executed backend availability flags",
+          "id": "linalg_backends",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[1].metrics.numpy_linalg_inv_available: True != False",
+            "$.checks[1].metrics.torch_linalg_inv_available: True != False"
+          ],
+          "severity": "medium",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "valid-range but non-executed absolute GEMM error",
+          "id": "gemm_absolute_error",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[2].metrics.absolute_max_error: 1.3322676295501878e-15 != 1.0000000000000013"
+          ],
+          "severity": "medium",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "valid-range but non-executed relative GEMM error",
+          "id": "gemm_relative_error",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[2].metrics.relative_max_error: 1.7935364305017586e-16 != 5e-13"
+          ],
+          "severity": "medium",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "coherently scaled mass values with unchanged drift",
+          "id": "single_step_mass_scale",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[3].metrics.mass_after: 255.69393143822828 != 511.38786287645655",
+            "$.checks[3].metrics.mass_before: 255.69393143822833 != 511.38786287645667"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "valid-range but non-executed reference error",
+          "id": "single_step_reference_error",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.checks[3].metrics.reference_max_abs_error: 0.0 != 5e-13"
+          ],
+          "severity": "medium",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        },
+        {
+          "description": "self-consistent import-failure report replacing a real pass",
+          "id": "coherent_import_failure",
+          "replay_accepted": false,
+          "replay_error": "ValueError: stable report mismatch",
+          "replay_mismatches": [
+            "$.environment.torch_num_threads: None != 1",
+            "$.checks[0].metrics: missing",
+            "$.checks[0].error: unexpected",
+            "$.checks[0].status: 'PASS' != 'FAIL'",
+            "$.checks[1].metrics: missing",
+            "$.checks[1].reason: unexpected",
+            "$.checks[1].status: 'PASS' != 'SKIP'",
+            "$.checks[2].metrics: missing",
+            "$.checks[2].reason: unexpected",
+            "$.checks[2].status: 'PASS' != 'SKIP'",
+            "$.checks[3].metrics: missing",
+            "$.checks[3].reason: unexpected",
+            "$.checks[3].status: 'PASS' != 'SKIP'",
+            "$.environment.numpy_version: type str != NoneType",
+            "$.environment.python_version: type str != NoneType",
+            "$.environment.tensorlbm_version: type str != NoneType",
+            "$.environment.torch_num_threads: type int != NoneType",
+            "$.environment.torch_version: type str != NoneType",
+            "$.summary.failed: 0 != 1",
+            "$.summary.overall: 'PASS' != 'FAIL'",
+            "$.summary.passed: 4 != 0",
+            "$.summary.skipped: 0 != 3"
+          ],
+          "severity": "high",
+          "strict_validator_accepted": true,
+          "strict_validator_error": null
+        }
+      ],
+      "schema_version": "1.0",
+      "subject": {
+        "commit": "98a98b9a6540f2eb46e652f0f780450b36620dd8",
+        "files": {
+          "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "tools/theme_siteadapt_1229_1809_61_wheel_smoke_audit.py": "8bcd4a57fb836f88ab6d4fc76ce3a7534325db68fbc58da1460a82b792449111"
+        },
+        "strict_suite": "tensorlbm.torch_wheel_smoke.adversarial_audit",
+        "subject_suite": "tensorlbm.torch_wheel_smoke"
+      },
+      "suite": "tensorlbm.torch_wheel_smoke.replay_audit",
+      "summary": {
+        "all_replay_rejected": true,
+        "baseline_mismatch_count": 0,
+        "baseline_overall": "PASS",
+        "baseline_passed": 4,
+        "cross_thread_rejected": true,
+        "mutation_count": 12,
+        "replay_rejected_count": 12,
+        "stdout_file_bytes_equal": true,
+        "strict_accepted_count": 12,
+        "thread_control_passed": true
+      },
+      "thread_control": {
+        "cross_thread_error": "ValueError: stable report mismatch",
+        "cross_thread_rejected": true,
+        "mismatches": [],
+        "replay_accepted": true,
+        "replay_error": null,
+        "threads": 2
+      }
+    },
+    "controls": [
+      {
+        "accepted": true,
+        "error": null,
+        "id": "real_evidence",
+        "mismatches": []
+      },
+      {
+        "accepted": true,
+        "error": null,
+        "id": "timestamp_shift",
+        "mismatches": []
+      },
+      {
+        "accepted": true,
+        "error": null,
+        "id": "duration_rescale",
+        "mismatches": []
+      },
+      {
+        "accepted": true,
+        "error": null,
+        "id": "format_key_order",
+        "mismatches": []
+      }
+    ],
+    "environment": {
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.6",
+      "tensorlbm_version": "0.3.0",
+      "torch_num_threads": 1,
+      "torch_version": "2.7.1"
+    },
+    "mutations": [
+      {
+        "description": "CLI return code is forged to failure",
+        "id": "cli_returncode_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: cli.returncode must be integer zero",
+        "strict_mismatches": []
+      },
+      {
+        "description": "CLI stdout SHA-256 is forged",
+        "id": "cli_stdout_hash_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: cli.stdout_sha256 does not match baseline bytes",
+        "strict_mismatches": []
+      },
+      {
+        "description": "CLI output-file SHA-256 is forged",
+        "id": "cli_file_hash_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: cli.file_sha256 does not match baseline bytes",
+        "strict_mismatches": []
+      },
+      {
+        "description": "CLI stderr byte count is forged",
+        "id": "cli_stderr_bytes_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: evidence mismatch",
+        "strict_mismatches": [
+          "cli.stderr_bytes: 999999 != 0"
+        ]
+      },
+      {
+        "description": "accepted baseline replay carries a forged error",
+        "id": "baseline_replay_error_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: baseline_replay.error must be null",
+        "strict_mismatches": []
+      },
+      {
+        "description": "mutation replay error text is forged",
+        "id": "mutation_replay_error_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: evidence mismatch",
+        "strict_mismatches": [
+          "mutations[0].replay_error: 'ValueError: forged mutation replay error' != 'ValueError: stable report mismatch'"
+        ]
+      },
+      {
+        "description": "mutation strict-validator error is injected",
+        "id": "mutation_strict_error_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: mutations[0].strict_validator_error must be null",
+        "strict_mismatches": []
+      },
+      {
+        "description": "mutation severity is forged",
+        "id": "mutation_severity_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: mutations[0].severity",
+        "strict_mismatches": []
+      },
+      {
+        "description": "mutation description is forged",
+        "id": "mutation_description_forged",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: mutations[0].description",
+        "strict_mismatches": []
+      },
+      {
+        "description": "an extra root field is injected",
+        "id": "extra_root_field",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: evidence fields: missing=[], extra=['forged_root_field']",
+        "strict_mismatches": []
+      },
+      {
+        "description": "an extra CLI field is injected",
+        "id": "extra_cli_field",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: cli fields: missing=[], extra=['forged_cli_field']",
+        "strict_mismatches": []
+      },
+      {
+        "description": "an extra mutation-row field is injected",
+        "id": "extra_mutation_field",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: mutations[0] fields: missing=[], extra=['forged_mutation_field']",
+        "strict_mismatches": []
+      },
+      {
+        "description": "an integer summary count is coerced to float",
+        "id": "summary_float_count",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: summary.mutation_count: type int != float",
+        "strict_mismatches": []
+      },
+      {
+        "description": "an integer zero summary count is coerced to bool",
+        "id": "summary_bool_zero",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: summary.baseline_mismatch_count: type int != bool",
+        "strict_mismatches": []
+      },
+      {
+        "description": "the integer thread count is coerced to float",
+        "id": "thread_float_count",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: thread_control.threads must be integer 2",
+        "strict_mismatches": []
+      },
+      {
+        "description": "a duplicate root suite key is injected",
+        "id": "duplicate_json_key",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: duplicate JSON key: suite",
+        "strict_mismatches": []
+      },
+      {
+        "description": "a non-finite NaN CLI field is injected",
+        "id": "nonfinite_cli_field",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "high",
+        "strict_accepted": false,
+        "strict_error": "ValueError: non-finite JSON constant: NaN",
+        "strict_mismatches": []
+      },
+      {
+        "description": "the CLI return code is coerced to bool",
+        "id": "cli_returncode_bool",
+        "old_check_accepted": true,
+        "old_check_error": null,
+        "severity": "medium",
+        "strict_accepted": false,
+        "strict_error": "ValueError: cli.returncode must be integer zero",
+        "strict_mismatches": []
+      }
+    ],
+    "schema_version": "1.0",
+    "strict_cli": {
+      "real": {
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout": {
+          "checked_mutations": 12,
+          "evidence_sha256": "fc385c12a3a57c1aa9458e0432aeec72abd765b3ac63b9d9050239835164fccc",
+          "mismatches": [],
+          "ok": true
+        }
+      },
+      "representative_mutation": {
+        "returncode": 1,
+        "stderr_tail": "",
+        "stdout": {
+          "error": "ValueError: cli.returncode must be integer zero",
+          "mismatches": [],
+          "ok": false
+        }
+      }
+    },
+    "subject": {
+      "commit": "ed12880015b87b8bacaa515605a67d9cedfbf025",
+      "files": {
+        "benchmarks/theme-siteadapt-1230-0737-20_replay_evidence_audit.py": "10dd9c51dfa58763d3db4f1d75a9c10eac70f2066430e40918c0e6ef9aa195aa",
+        "tools/theme-siteadapt-1230-0737-20_replay_evidence_gate.py": "4c836ade804f3c8a4a3670e8bdbe42f55ecb880e4e2ce3691a14d3924e288319",
+        "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+        "tools/theme_siteadapt_1229_1809_61_wheel_smoke_audit.py": "8bcd4a57fb836f88ab6d4fc76ce3a7534325db68fbc58da1460a82b792449111",
+        "tools/theme_siteadapt_1229_2107_05_wheel_smoke_replay_audit.py": "cd8323ff7822a0513dc5d9b3d868ac91fb9411b99e2e649ec4d87c9b5cbf709d"
+      },
+      "git_available": true
+    },
+    "suite": "tensorlbm.torch_wheel_smoke.replay_evidence_audit",
+    "summary": {
+      "actual_old_cli_accepted_count": 4,
+      "actual_old_cli_count": 4,
+      "all_controls_accepted": true,
+      "all_old_accepted": true,
+      "all_strict_rejected": true,
+      "control_count": 4,
+      "mutation_count": 18,
+      "old_check_accepted_count": 18,
+      "old_check_crash_count": 0,
+      "strict_cli_mutation_returncode": 1,
+      "strict_cli_real_returncode": 0,
+      "strict_control_accepted_count": 4,
+      "strict_rejected_count": 18
+    }
+  },
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "ed12880015b87b8bacaa515605a67d9cedfbf025",
+    "files": {
+      "benchmarks/theme-siteadapt-1230-0737-20_replay_evidence_audit.py": "10dd9c51dfa58763d3db4f1d75a9c10eac70f2066430e40918c0e6ef9aa195aa",
+      "tools/theme-siteadapt-1230-0737-20_replay_evidence_gate.py": "4c836ade804f3c8a4a3670e8bdbe42f55ecb880e4e2ce3691a14d3924e288319",
+      "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+      "tools/theme_siteadapt_1229_1809_61_wheel_smoke_audit.py": "8bcd4a57fb836f88ab6d4fc76ce3a7534325db68fbc58da1460a82b792449111",
+      "tools/theme_siteadapt_1229_2107_05_wheel_smoke_replay_audit.py": "cd8323ff7822a0513dc5d9b3d868ac91fb9411b99e2e649ec4d87c9b5cbf709d"
+    },
+    "git_available": true
+  },
+  "suite": "tensorlbm.torch_wheel_smoke.replay_evidence_adversarial_audit",
+  "summary": {
+    "all_controls_accepted": true,
+    "all_old_accepted": true,
+    "all_strict_rejected": true,
+    "control_count": 3,
+    "mutation_count": 12,
+    "old_accepted_count": 12,
+    "old_crash_count": 0,
+    "strict_control_accepted_count": 3,
+    "strict_rejected_count": 12
+  }
+}

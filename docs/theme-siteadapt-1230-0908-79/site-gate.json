@@ -1,0 +1,12 @@
+{
+  "benchmarks/theme-siteadapt-1230-0908-79_replay_audit_adversarial.py": [],
+  "docs/theme-siteadapt-1230-0908-79/README.md": [],
+  "docs/theme-siteadapt-1230-0908-79/commands.txt": [],
+  "docs/theme-siteadapt-1230-0908-79/pytest.txt": [],
+  "docs/theme-siteadapt-1230-0908-79/pytest_related.txt": [],
+  "docs/theme-siteadapt-1230-0908-79/real_evidence.json": [],
+  "docs/theme-siteadapt-1230-0908-79/results.json": [],
+  "docs/theme-siteadapt-1230-0908-79/site-gate.json": [],
+  "tests/test_theme-siteadapt-1230-0908-79_replay_audit_gate.py": [],
+  "tools/theme-siteadapt-1230-0908-79_replay_audit_gate.py": []
+}
