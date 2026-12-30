@@ -1,0 +1,336 @@
+{
+  "artifact": "docs/theme_adapp_1229_1759_53/theme_adapp_1229_1759_53_results.json",
+  "artifact_sha256": "ee393644bf3fe4c4df931359776072bef06ee7f67ff09d89cc2f02cbe46078bc",
+  "base_errors": [],
+  "calibration_replay": {
+    "cases": 4,
+    "errors": [],
+    "max_gradient_relative_l2": 0.0001426656469850085,
+    "pass": true,
+    "timing_fields_compared": false
+  },
+  "calibration_stable_sha256": "eb5d699f51dbaf0dac36141c92b3161d5a74f17952366a168af059800118658d",
+  "controls": [
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "original",
+      "strict_accepted": true,
+      "strict_error_count": 0
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "json_roundtrip",
+      "strict_accepted": true,
+      "strict_error_count": 0
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "reversed_top_level_keys",
+      "strict_accepted": true,
+      "strict_error_count": 0
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "reversed_hash_and_backend_keys",
+      "strict_accepted": true,
+      "strict_error_count": 0
+    }
+  ],
+  "ledger_tool": "tools/theme_adapp_1229_1759_53_scale_ledger.py",
+  "ledger_tool_sha256": "32cbf15fa3fe9c0a9be406f2292f34ab7a52d4251633559c9c1e9cd8726bf6f3",
+  "mutations": [
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "omit_bf16_source_hash",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "source_sha256.tools/theme_adapp_1229_1559_63_bf16_vjp.py: missing"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "omit_all_source_hashes",
+      "strict_error_count": 7,
+      "strict_errors_first": [
+        "source_sha256.docs/evidence/ad_shard1/runs_p1p.json: missing",
+        "source_sha256.docs/evidence/ad_shard1/runs_p1q.json: missing",
+        "source_sha256.docs/evidence/ad_shard1/runs_p1r.json: missing"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "add_unexpected_source_hash",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "source_sha256.README.md: unexpected key"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "path_traversal_source_hash",
+      "strict_error_count": 2,
+      "strict_errors_first": [
+        "source_sha256.docs/../README.md: unexpected key",
+        "source_sha256.docs/../README.md: unsafe source path"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "subset_l120_sources",
+      "strict_error_count": 72,
+      "strict_errors_first": [
+        "config.l120_sources: list length mismatch",
+        "l120_records: list length mismatch",
+        "l120_record_count: expected 20"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "duplicate_l120_sources",
+      "strict_error_count": 79,
+      "strict_errors_first": [
+        "config.l120_sources: list length mismatch",
+        "l120_records: list length mismatch",
+        "l120_record_count: expected 20"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "change_bf16_reference_tool",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "config.bf16_reference_tool: 'README.md' != 'tools/theme_adapp_1229_1559_63_bf16_vjp.py'"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "relax_gradient_limit_config",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "config.benchmark.gradient_relative_l2_limit: 1.0 != 0.001"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "change_memory_caps",
+      "strict_error_count": 21,
+      "strict_errors_first": [
+        "config.memory_caps_gib_per_rank[0]: 1.0 != 6.0",
+        "config.memory_caps_gib_per_rank[1]: 2.0 != 8.0",
+        "config.memory_caps_gib_per_rank[2]: 4.0 != 12.0"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "change_extrapolation_windows",
+      "strict_error_count": 228,
+      "strict_errors_first": [
+        "config.extrapolation_windows[0]: 10 != 20",
+        "config.extrapolation_windows[1]: 100 != 200",
+        "config.extrapolation_windows[2]: 1000 != 2000"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "change_task_key",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "task_key: mismatch"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "change_record_count",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "l120_record_count: expected 20"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "add_record_extra_field",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "l120_records[0].unexpected: unexpected key"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "add_group_extra_field",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "l120_groups[0].unexpected: unexpected key"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "add_summary_extra_field",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "calibration_summary.unexpected: unexpected key"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "add_top_level_extra_field",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "result.unexpected: unexpected key"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "zero_gradient_error",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "bf16_calibration: stable-field fingerprint mismatch"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "false_forward_flag",
+      "strict_error_count": 4,
+      "strict_errors_first": [
+        "bf16_calibration[0].forward_bitwise_equal: expected true",
+        "bf16_calibration: stable-field fingerprint mismatch",
+        "calibration_summary.all_forward_bitwise_equal: expected true"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "alter_saved_bytes",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "bf16_calibration: stable-field fingerprint mismatch"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "inconsistent_timing_ratio",
+      "strict_error_count": 1,
+      "strict_errors_first": [
+        "bf16_calibration[0].backward_time_ratio: 2.279174666463506 != 1.139587333231753"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "mismatched_loss_flag",
+      "strict_error_count": 2,
+      "strict_errors_first": [
+        "bf16_calibration[0]: loss values differ while equality flag is true",
+        "bf16_calibration: stable-field fingerprint mismatch"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "reorder_calibration_cases",
+      "strict_error_count": 17,
+      "strict_errors_first": [
+        "bf16_calibration[0].shape[0]: 8 != 6",
+        "bf16_calibration[0].shape[1]: 8 != 6",
+        "bf16_calibration[0].shape[2]: 8 != 6"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "duplicate_calibration_case",
+      "strict_error_count": 5,
+      "strict_errors_first": [
+        "bf16_calibration[3].shape[0]: 6 != 8",
+        "bf16_calibration[3].shape[1]: 6 != 8",
+        "bf16_calibration[3].shape[2]: 6 != 8"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "legacy_accepted": true,
+      "legacy_error_count": 0,
+      "name": "change_calibration_shape",
+      "strict_error_count": 4,
+      "strict_errors_first": [
+        "bf16_calibration[0].shape[2]: 7 != 6",
+        "bf16_calibration[0].exact.saved_bytes_per_cell_step: 177.0888888888889 != 151.7904761904762",
+        "bf16_calibration[0].split_bf16.saved_bytes_per_cell_step: 177.0888888888889 != 151.7904761904762"
+      ],
+      "strict_rejected": true
+    }
+  ],
+  "predeclared": {
+    "gradient_relative_l2_limit": 0.001,
+    "minimum_legacy_false_accepts": 20,
+    "mutation_count": 24,
+    "required_controls": 4,
+    "required_strict_rejects": 24
+  },
+  "schema": "tensorlbm.adapp-scale-ledger-strict-audit/v1",
+  "source_sha256": {
+    "docs/evidence/ad_shard1/runs_p1p.json": "75fdcefe407d4cf863199b145bdf15666a5710e5d7e5a1300c78d3e5bf5dddb3",
+    "docs/evidence/ad_shard1/runs_p1q.json": "583f11137822bca75143bcb5d180a6c66ececab1721c725507659fa9513cd531",
+    "docs/evidence/ad_shard1/runs_p1r.json": "95979e7d60874ecd3c3790ca2cc0108c9e2e20878a13d993e5c0facb13651cd3",
+    "docs/evidence/ad_shard1/runs_p1s.json": "e3e40f81f181c6f4680d5bb0d1b298a0594b09e94097e5fa0f3e875da305cd01",
+    "docs/evidence/ad_shard1/runs_p1t.json": "9e20d53049840694daf134c790373fd92bb4cf93d02fda2777765792da84db4b",
+    "docs/evidence/ad_shard1/runs_p1u.json": "29d6193af0666cfce60e5491ffe736f580c7f45db7a9c1f4925b987a9419979e",
+    "tools/theme_adapp_1229_1559_63_bf16_vjp.py": "d4a81bcfbf1d4742d8f7b00c099b86c8ece0e6f53fed77be3c8d6ba6f2562aab"
+  },
+  "strict_gate": "tools/theme-adapp-1230-1945-13_scale_ledger_gate.py",
+  "strict_gate_sha256": "3df8e939ed99026d60b24e2744ff03c58cb36300fb2704f7c36e8ea993fa3ade",
+  "summary": {
+    "base_error_count": 0,
+    "control_count": 4,
+    "controls_accepted": 4,
+    "legacy_false_accepts": 24,
+    "mutation_count": 24,
+    "pass": true,
+    "strict_rejects": 24
+  },
+  "task_key": "theme-adapp-1230-1945-13"
+}

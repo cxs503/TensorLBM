@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "mutation_count": 24,
+    "legacy_false_accepts": 24,
+    "strict_rejects": 24,
+    "control_count": 4,
+    "controls_accepted": 4,
+    "base_error_count": 0,
+    "pass": true
+  },
+  "calibration_replay": {
+    "pass": true,
+    "cases": 4,
+    "max_gradient_relative_l2": 0.0001426656469850085,
+    "errors": [],
+    "timing_fields_compared": false
+  },
+  "artifact_sha256": "ee393644bf3fe4c4df931359776072bef06ee7f67ff09d89cc2f02cbe46078bc"
+}
