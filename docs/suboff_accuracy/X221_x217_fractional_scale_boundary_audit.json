@@ -1,0 +1,5442 @@
+{
+  "schema_version": 1,
+  "lane": "X221",
+  "target": "X217 fractional-FTT stationarity gate",
+  "target_commit": "9f405e77bcdb80ddd7de3c397cd8549ca79504a3",
+  "prereg_created_at": "2026-12-30T17:44:10.209356+00:00",
+  "target_source_sha256": {
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": "c45564e8d1485e1d401904f6f9013603abea78acc78d2baffca9fcb992a86838",
+    "tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py": "e1f07bbb96ff8f6e9866221381d7b01bc437367807bd264d0c103ccc9bf3e949",
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": "34c04d9037c95bb1895386c873dc3f7660021ca3c98980ba8d47ea39adf65e7e",
+    "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py": "f80678cfeb6724fb053f442e1bf92518ac9883bc98f5512080aca71337efb505",
+    "docs/suboff_accuracy/X221_prereg.json": "ea2b3b061b54b7802dad0fd947e10c4eed98dc5a659a1fce5b1c6db1e2304a42",
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": "c45564e8d1485e1d401904f6f9013603abea78acc78d2baffca9fcb992a86838",
+    "tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py": "e1f07bbb96ff8f6e9866221381d7b01bc437367807bd264d0c103ccc9bf3e949",
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+  },
+  "target_hashes_ok": {
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": true,
+    "tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py": true,
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": true,
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": true,
+    "tools/suboff_accuracy/x59_stationarity_gate.py": true
+  },
+  "summary": {
+    "n_mutations": 16,
+    "n_scale_mutations": 12,
+    "x217_scale_false_accepts": 12,
+    "reference_scale_rejections": 12,
+    "n_boundary_mutations": 4,
+    "x217_boundary_false_accepts": 4,
+    "exact_boundary_seven_block_counts": 4,
+    "reference_rejections": 16,
+    "x221_rejections": 16,
+    "n_legal_controls": 6,
+    "x221_legal_control_accepts": 6,
+    "n_normal_scale_negatives": 3,
+    "x221_normal_scale_negative_rejections": 3,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "mutations": [
+    {
+      "name": "symmetric_12_scale_1e-18",
+      "kind": "scale",
+      "scale": 1e-18,
+      "delta": null,
+      "series_sha256_le_f64": "6e1e8e1b37002eb8d4b7a8ad027f900dc5bf023aa4a2ee3458de3418559fc873",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000329,
+        "ci95_pct": 10.8369,
+        "note": "Trend 1.78% > 1.0%; CI95 10.84% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.2e-18,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_12_scale_1e-20",
+      "kind": "scale",
+      "scale": 1e-20,
+      "delta": null,
+      "series_sha256_le_f64": "d745dc13403c9976aa72b555e9b11e2fe96fd85871de479dcfd9f8357b96c00b",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000329,
+        "ci95_pct": 10.8369,
+        "note": "Trend 1.78% > 1.0%; CI95 10.84% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.2e-20,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_12_scale_1e-22",
+      "kind": "scale",
+      "scale": 1e-22,
+      "delta": null,
+      "series_sha256_le_f64": "0a0cc89540a731a49cdda6ee273c4fff393bff5828132c9a9992f775325a75d8",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000329,
+        "ci95_pct": 10.8369,
+        "note": "Trend 1.78% > 1.0%; CI95 10.84% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.2e-22,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_12_scale_1e-25",
+      "kind": "scale",
+      "scale": 1e-25,
+      "delta": null,
+      "series_sha256_le_f64": "2ec9a9cbd516ec1e4f01edf67c23323ceb9fed482df84142fbfb944eac94ec4c",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000329,
+        "ci95_pct": 10.8369,
+        "note": "Trend 1.78% > 1.0%; CI95 10.84% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.2e-25,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_8_scale_1e-18",
+      "kind": "scale",
+      "scale": 1e-18,
+      "delta": null,
+      "series_sha256_le_f64": "b1e9ac7fad9a8094a0de2d84de3a394242b7502217bccfa56bf949fb21d72bd2",
+      "kwargs": {
+        "total_steps": 95,
+        "warmup_steps": 19,
+        "flow_through_time": 9.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000594,
+        "ci95_pct": 20.7146,
+        "note": "Trend 2.87% > 1.0%; CI95 20.71% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4e-18,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              48,
+              57
+            ],
+            [
+              57,
+              67
+            ],
+            [
+              67,
+              76
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_8_scale_1e-20",
+      "kind": "scale",
+      "scale": 1e-20,
+      "delta": null,
+      "series_sha256_le_f64": "e05a4436c89b516e21f587c754367b97c9281df13b0b23ea7d5367641adffd0f",
+      "kwargs": {
+        "total_steps": 95,
+        "warmup_steps": 19,
+        "flow_through_time": 9.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000594,
+        "ci95_pct": 20.7146,
+        "note": "Trend 2.87% > 1.0%; CI95 20.71% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.3999999999999998e-20,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              48,
+              57
+            ],
+            [
+              57,
+              67
+            ],
+            [
+              67,
+              76
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_8_scale_1e-22",
+      "kind": "scale",
+      "scale": 1e-22,
+      "delta": null,
+      "series_sha256_le_f64": "8d365a91ba09130b626400528fcef8a17e6a3b8a609f333f082f686828fc0467",
+      "kwargs": {
+        "total_steps": 95,
+        "warmup_steps": 19,
+        "flow_through_time": 9.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000594,
+        "ci95_pct": 20.7146,
+        "note": "Trend 2.87% > 1.0%; CI95 20.71% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4e-22,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              48,
+              57
+            ],
+            [
+              57,
+              67
+            ],
+            [
+              67,
+              76
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_8_scale_1e-25",
+      "kind": "scale",
+      "scale": 1e-25,
+      "delta": null,
+      "series_sha256_le_f64": "8bb332e21e5ba19c6426dc5556b423ee8d1da7f48f6fb4fc73011fd5449144db",
+      "kwargs": {
+        "total_steps": 95,
+        "warmup_steps": 19,
+        "flow_through_time": 9.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000594,
+        "ci95_pct": 20.7146,
+        "note": "Trend 2.87% > 1.0%; CI95 20.71% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4e-25,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              48,
+              57
+            ],
+            [
+              57,
+              67
+            ],
+            [
+              67,
+              76
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_16_scale_1e-18",
+      "kind": "scale",
+      "scale": 1e-18,
+      "delta": null,
+      "series_sha256_le_f64": "4b885a7cc662c5a697c7b982ee9e368a174c8cc71a239bdbed891e9433f7fd05",
+      "kwargs": {
+        "total_steps": 135,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000238,
+        "ci95_pct": 11.1872,
+        "note": "Trend 1.82% > 1.0%; CI95 11.19% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4e-18,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 16,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ],
+            [
+              90,
+              98
+            ],
+            [
+              98,
+              105
+            ],
+            [
+              105,
+              113
+            ],
+            [
+              113,
+              120
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_16_scale_1e-20",
+      "kind": "scale",
+      "scale": 1e-20,
+      "delta": null,
+      "series_sha256_le_f64": "c3608356abccf966792bfb0407a8b0f5ea729426835b525da80f067b35ac2198",
+      "kwargs": {
+        "total_steps": 135,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000238,
+        "ci95_pct": 11.1872,
+        "note": "Trend 1.82% > 1.0%; CI95 11.19% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.3999999999999998e-20,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 16,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ],
+            [
+              90,
+              98
+            ],
+            [
+              98,
+              105
+            ],
+            [
+              105,
+              113
+            ],
+            [
+              113,
+              120
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_16_scale_1e-22",
+      "kind": "scale",
+      "scale": 1e-22,
+      "delta": null,
+      "series_sha256_le_f64": "e23e8bbed7f5553c50bdd4cc74e11eaf206e4641cd4924709b8129f2200007ca",
+      "kwargs": {
+        "total_steps": 135,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000238,
+        "ci95_pct": 11.1872,
+        "note": "Trend 1.82% > 1.0%; CI95 11.19% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4e-22,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 16,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ],
+            [
+              90,
+              98
+            ],
+            [
+              98,
+              105
+            ],
+            [
+              105,
+              113
+            ],
+            [
+              113,
+              120
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_16_scale_1e-25",
+      "kind": "scale",
+      "scale": 1e-25,
+      "delta": null,
+      "series_sha256_le_f64": "a930e7f4108b715203c4e8c5e596825e34dfcd199fc880351b2aad993f080a97",
+      "kwargs": {
+        "total_steps": 135,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "method": "x59_scale_safe_reference",
+        "reason": "X59 uses a 1e-30 scale floor rather than X217's 1e-15 floor"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000238,
+        "ci95_pct": 11.1872,
+        "note": "Trend 1.82% > 1.0%; CI95 11.19% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4e-25,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 16,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ],
+            [
+              90,
+              98
+            ],
+            [
+              98,
+              105
+            ],
+            [
+              105,
+              113
+            ],
+            [
+              113,
+              120
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "near_integer_ftt_delta_1e-14",
+      "kind": "boundary",
+      "scale": null,
+      "delta": 1e-14,
+      "series_sha256_le_f64": "d8b0f5d9219d6e51b21c70e1c4b40fc9069c2329f7d12c1a3c3733eb68a2961d",
+      "kwargs": {
+        "total_steps": 101,
+        "warmup_steps": 21,
+        "flow_through_time": 10.00000000000001,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "method": "exact_fraction_untruncated_ftt",
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact rational FTT block validation failed; stationarity rejected",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "normalized_blocks_match": false,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "near_integer_ftt_delta_5e-14",
+      "kind": "boundary",
+      "scale": null,
+      "delta": 5e-14,
+      "series_sha256_le_f64": "d8b0f5d9219d6e51b21c70e1c4b40fc9069c2329f7d12c1a3c3733eb68a2961d",
+      "kwargs": {
+        "total_steps": 101,
+        "warmup_steps": 21,
+        "flow_through_time": 10.00000000000005,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "method": "exact_fraction_untruncated_ftt",
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact rational FTT block validation failed; stationarity rejected",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "normalized_blocks_match": false,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "near_integer_ftt_delta_1e-13",
+      "kind": "boundary",
+      "scale": null,
+      "delta": 1e-13,
+      "series_sha256_le_f64": "d8b0f5d9219d6e51b21c70e1c4b40fc9069c2329f7d12c1a3c3733eb68a2961d",
+      "kwargs": {
+        "total_steps": 101,
+        "warmup_steps": 21,
+        "flow_through_time": 10.0000000000001,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "method": "exact_fraction_untruncated_ftt",
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact rational FTT block validation failed; stationarity rejected",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "normalized_blocks_match": false,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "near_integer_ftt_delta_1e-13",
+      "kind": "boundary",
+      "scale": null,
+      "delta": 1.2e-13,
+      "series_sha256_le_f64": "d8b0f5d9219d6e51b21c70e1c4b40fc9069c2329f7d12c1a3c3733eb68a2961d",
+      "kwargs": {
+        "total_steps": 101,
+        "warmup_steps": 21,
+        "flow_through_time": 10.00000000000012,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "method": "exact_fraction_untruncated_ftt",
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact rational FTT block validation failed; stationarity rejected",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "normalized_blocks_match": false,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical_integer_constant",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.0,
+        "dt": 1.0
+      },
+      "expected_stationary": true,
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "canonical_fractional_constant",
+      "series_sha256_le_f64": "ad3bbba3ae7ce67aee9a5969ade551948a38371c72b8f2ca6933352fdad5cda8",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "expected_stationary": true,
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "low_scale_constant",
+      "series_sha256_le_f64": "f662cb49eddd0fbe9a31af8bfa9529c2e74a075aa16b33a5ec44d6ebc88401ee",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.0,
+        "dt": 1.0
+      },
+      "expected_stationary": true,
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": {
+          "input_max": 3.142e-28,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "float32_fractional_constant",
+      "series_sha256_le_f64": "92deb95b420c85367fff2f0d0fca84a91feebed0c53e5560dcae10a6a99f7d3c",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "expected_stationary": true,
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": {
+          "input_max": 0.0031419999431818724,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "noncontiguous_fractional_constant",
+      "series_sha256_le_f64": "ad3bbba3ae7ce67aee9a5969ade551948a38371c72b8f2ca6933352fdad5cda8",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "expected_stationary": true,
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "stricter_min_blocks",
+      "series_sha256_le_f64": "ad3bbba3ae7ce67aee9a5969ade551948a38371c72b8f2ca6933352fdad5cda8",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0,
+        "min_blocks": 9
+      },
+      "expected_stationary": true,
+      "x217": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "scale_normalization": {
+          "input_max": 0.003142,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    }
+  ],
+  "normal_scale_negatives": [
+    {
+      "name": "symmetric_12_scale_1e+00",
+      "series_sha256_le_f64": "13a22a5a9518335f051259992d72de03a228b828961e70892d4b8d40ed7e2e5b",
+      "kwargs": {
+        "total_steps": 105,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000395,
+        "ci95_pct": 10.8369,
+        "note": "Trend 1.78% > 1.0%; CI95 10.84% > 1.0%",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 12,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000329,
+        "ci95_pct": 10.8369,
+        "note": "Trend 1.78% > 1.0%; CI95 10.84% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.2,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 12,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_8_scale_1e+00",
+      "series_sha256_le_f64": "17006632fc39f0ccdad6ed494c7dd5f97887284de835ddc631b587ec6940311e",
+      "kwargs": {
+        "total_steps": 95,
+        "warmup_steps": 19,
+        "flow_through_time": 9.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000832,
+        "ci95_pct": 20.7146,
+        "note": "Trend 2.87% > 1.0%; CI95 20.71% > 1.0%",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            57
+          ],
+          [
+            57,
+            67
+          ],
+          [
+            67,
+            76
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000594,
+        "ci95_pct": 20.7146,
+        "note": "Trend 2.87% > 1.0%; CI95 20.71% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              19
+            ],
+            [
+              19,
+              29
+            ],
+            [
+              29,
+              38
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              48,
+              57
+            ],
+            [
+              57,
+              67
+            ],
+            [
+              67,
+              76
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    },
+    {
+      "name": "symmetric_16_scale_1e+00",
+      "series_sha256_le_f64": "ff38f52efa1ea4fe0aa865057bf4b8453eb1c1aa345f784efe1cc720631aed87",
+      "kwargs": {
+        "total_steps": 135,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x217": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000333,
+        "ci95_pct": 11.1872,
+        "note": "Trend 1.82% > 1.0%; CI95 11.19% > 1.0%",
+        "scale_normalization": null,
+        "exact_ftt_validation": null
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 16,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ],
+          [
+            60,
+            68
+          ],
+          [
+            68,
+            75
+          ],
+          [
+            75,
+            83
+          ],
+          [
+            83,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ],
+          [
+            105,
+            113
+          ],
+          [
+            113,
+            120
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": -0.000238,
+        "ci95_pct": 11.1872,
+        "note": "Trend 1.82% > 1.0%; CI95 11.19% > 1.0%",
+        "scale_normalization": {
+          "input_max": 1.4,
+          "normalized_max": 1.0,
+          "method": "divide_by_positive_max"
+        },
+        "exact_ftt_validation": {
+          "n_blocks": 16,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ],
+            [
+              60,
+              68
+            ],
+            [
+              68,
+              75
+            ],
+            [
+              75,
+              83
+            ],
+            [
+              83,
+              90
+            ],
+            [
+              90,
+              98
+            ],
+            [
+              98,
+              105
+            ],
+            [
+              105,
+              113
+            ],
+            [
+              113,
+              120
+            ]
+          ],
+          "target_blocks_match": true,
+          "normalized_blocks_match": true,
+          "method": "Fraction.from_float_untruncated_boundaries"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "X217 absolute 1e-15 guards falsely accept low-scale non-stationary histories",
+      "evidence": "12/12 predeclared fractional-FTT waveforms were accepted by X217 while the scale-safe X59 reference rejected all of them.",
+      "affected_scope": "Any positive C_T history below the absolute guard scale can enter SP1 without a valid relative CI95 test.",
+      "remediation": "Normalize by the positive maximum before evaluating relative stationarity metrics."
+    },
+    {
+      "id": "F2",
+      "severity": "MEDIUM",
+      "title": "X217 boundary epsilon counts an incomplete eighth FTT block",
+      "evidence": "4/4 near-integer cases were accepted with eight blocks although exact rational arithmetic found only seven complete untruncated FTT blocks.",
+      "affected_scope": "A force history can satisfy the eight-block precondition without containing eight complete flow-through times.",
+      "remediation": "Use exact rational untruncated boundaries or fail closed on any block-count/boundary mismatch."
+    },
+    {
+      "id": "F3",
+      "severity": "INFO",
+      "title": "The X221 companion gate rejects all mutations and preserves legal controls",
+      "evidence": "X221 rejected 16/16 mutations and accepted 6/6 legal controls.",
+      "affected_scope": "New-file repair proposal only; no existing production file was modified.",
+      "remediation": "Keep the companion gate pending independent review and integration."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step or physical C_T computation.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model independent review.",
+    "No filesystem permission, symlink, concurrent-writer, retry, or rollback testing."
+  ],
+  "independence_limitations": [
+    "The audit was executed by the same worker family as the target implementation.",
+    "X59 is an in-repository scale reference, not an external standard.",
+    "The boundary reference uses exact rational arithmetic on the supplied binary float.",
+    "The X221 repair is a new-file proposal pending independent review."
+  ],
+  "overstated_claims": [
+    "This audit establishes numerical stationarity-gate defects, not physical resistance accuracy.",
+    "No engineering-acceptance or experimental-accuracy claim is made."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X217_SCALE_AND_BOUNDARY_GUARDS_BEFORE_REUSE"
+}

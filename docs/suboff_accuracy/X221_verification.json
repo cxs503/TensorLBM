@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "lane": "X221",
+  "checks": [
+    {
+      "name": "x221_check",
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": {
+        "exact_boundary_seven_block_counts": 4,
+        "gpu_jobs": 0,
+        "n_boundary_mutations": 4,
+        "n_legal_controls": 6,
+        "n_mutations": 16,
+        "n_normal_scale_negatives": 3,
+        "n_scale_mutations": 12,
+        "node_hours": 0.0,
+        "reference_rejections": 16,
+        "reference_scale_rejections": 12,
+        "remote_jobs": 0,
+        "solver_steps": 0,
+        "x217_boundary_false_accepts": 4,
+        "x217_scale_false_accepts": 12,
+        "x221_legal_control_accepts": 6,
+        "x221_normal_scale_negative_rejections": 3,
+        "x221_rejections": 16
+      }
+    },
+    {
+      "name": "x221_check_optimized",
+      "command": [
+        "python3",
+        "-O",
+        "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "summary": {
+        "exact_boundary_seven_block_counts": 4,
+        "gpu_jobs": 0,
+        "n_boundary_mutations": 4,
+        "n_legal_controls": 6,
+        "n_mutations": 16,
+        "n_normal_scale_negatives": 3,
+        "n_scale_mutations": 12,
+        "node_hours": 0.0,
+        "reference_rejections": 16,
+        "reference_scale_rejections": 12,
+        "remote_jobs": 0,
+        "solver_steps": 0,
+        "x217_boundary_false_accepts": 4,
+        "x217_scale_false_accepts": 12,
+        "x221_legal_control_accepts": 6,
+        "x221_normal_scale_negative_rejections": 3,
+        "x221_rejections": 16
+      }
+    },
+    {
+      "name": "combined_pytest",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x217_test_x210_fractional_ftt_audit.py",
+        "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py"
+      ],
+      "exit_code": 0,
+      "passed": 132
+    }
+  ],
+  "site_scans": {
+    "docs/suboff_accuracy/X221_prereg.json": [],
+    "docs/suboff_accuracy/X221_x217_fractional_scale_boundary_audit.json": [],
+    "docs/suboff_accuracy/X221_x217_fractional_scale_boundary_audit.md": [],
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": [],
+    "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py": []
+  },
+  "all_site_scans_empty": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "independent_review": "not_run",
+  "physical_C_T_accuracy": "not_evaluated",
+  "notes": [
+    "The initial four failing assertions expected the seventh exact block to end at sample 80; the correct exact boundary is 71 because eight untruncated blocks do not fit. Only the new X221 test was corrected; no target assertion or tolerance was changed.",
+    "A verification-harness invocation initially passed a command list with shell=True and recorded null summaries; it was discarded and replaced by this shell=False run with parsed summaries and pytest counts.",
+    "All final commands were rerun after the correction, evidence regeneration, and rebase onto current origin/main."
+  ],
+  "base_commit": "4a1145ee91b8a3bfc19621d661334e521960f1de"
+}
