@@ -1,0 +1,39 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.witness_baseline_provenance.v1",
+  "task_key": "theme-siteadapt-1230-1858-78",
+  "baseline_file": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json",
+  "what": "Witness-hardened GEMM throughput baseline for the active T08 microbenchmark labels. Measured with the witness contract (per-iteration seeded input variation + independent einsum-f64 2-norm witness), 8 runs, arithmetic mean per label. Supersedes the timing of benchmarks/baseline.json (which was measured without the witness contract) for regression gating of the witnessed runner.",
+  "hardware": {
+    "instruction_set_family": "loongarch64",
+    "machine_class": "other",
+    "runner": "the CPU runner (single node, no accelerator)",
+    "note": "The baseline is hardware-specific: valid for regression gating on the same instruction-set family. Regenerate (run the witnessed microbenchmark several times and take the mean) before gating on a different hardware class."
+  },
+  "method": {
+    "benchmark": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py",
+    "runs": 8,
+    "target_s_per_label": 0.5,
+    "aggregation": "arithmetic mean of the per-run witnessed throughput_gflops for each label",
+    "witness": "independent einsum-f64 2-norm (fsum recorded as diagnostic only)",
+    "input_variation": "per-iteration seeded randn (defeats cache/no-op reuse)",
+    "note": "The witnessed throughput includes input-generation and witness overhead, so it is a lower bound on the pure GEMM throughput; the gate compares witnessed-vs-witnessed, so the comparison is consistent."
+  },
+  "observed_run_to_run_cv_percent": {
+    "FP64_64x64x64": 6.97,
+    "FP64_128x128x128": 14.77,
+    "FP64_256x256x256": 19.37,
+    "BF16_64x64x64": 6.45,
+    "BF16_128x128x128": 8.01,
+    "FP16_64x64x64": 7.32,
+    "FP16_128x128x128": 8.1
+  },
+  "gate_tolerance_percent": 40.0,
+  "tolerance_rationale": "The gate flags a regression when a label's witnessed throughput drops by more than 40% below this baseline. The largest observed run-to-run coefficient of variation is 19.4% (FP64_256x256x256), so 40% is about 2x the worst-case noise and still catches a real GEMM dispatch regression (typically a 2-10x slowdown). This matches the pre-existing T08 baseline-gate tolerance.",
+  "measured_utc": "2026-12-30T19:32:20.776868+00:00",
+  "environment": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "machine": "loongarch64",
+    "machine_class": "other"
+  }
+}
