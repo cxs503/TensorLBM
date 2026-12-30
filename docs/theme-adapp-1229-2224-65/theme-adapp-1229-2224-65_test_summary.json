@@ -1,0 +1,70 @@
+{
+  "local": {
+    "combined_attempt": {
+      "command": "combined core suite plus tests/test_suboff_ad_fp32_gradient.py",
+      "note": "not counted as a passing run; file was rerun in six selected groups",
+      "passed_observed": 19,
+      "rc": -9,
+      "status": "timeout_after_120s"
+    },
+    "differentiable_step": {
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_differentiable_step_equivalence.py -q",
+      "failed": 0,
+      "passed": 4,
+      "rc": 0,
+      "skipped": 0
+    },
+    "mixed_related": {
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_mixed_ad.py tests/test_shared_vjp_collision.py tests/test_theme_adapp_1229_1651_08_mixed_vjp_overhead.py -q",
+      "failed": 0,
+      "passed": 18,
+      "rc": 0,
+      "skipped": 0
+    },
+    "new_regression": {
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_theme_adapp_1229_2224_65_mixed_vjp_second_order.py -q",
+      "failed": 0,
+      "passed": 24,
+      "rc": 0,
+      "skipped": 0
+    },
+    "smallk_dispatch": {
+      "command": "PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1229_1732_29_smallk_dispatch.py -q",
+      "failed": 0,
+      "passed": 17,
+      "rc": 0,
+      "skipped": 0
+    },
+    "suboff_ad_fp32_gradient_groups": {
+      "command": "six -k selected groups of tests/test_suboff_ad_fp32_gradient.py",
+      "failed": 0,
+      "passed": 14,
+      "rc": 0,
+      "skipped": 0
+    }
+  },
+  "remote": {
+    "post_fix": {
+      "cores": 8,
+      "failed": 0,
+      "passed": 61,
+      "rc": 0,
+      "run_id": "remote_run_2",
+      "skipped": 2
+    },
+    "pre_fix": {
+      "cores": 8,
+      "failed": 2,
+      "passed": 57,
+      "rc": 1,
+      "run_id": "remote_run_1",
+      "skipped": 2
+    }
+  },
+  "schema": "tensorlbm.ad.mixed_vjp_second_order.test_summary/v1",
+  "site_gate": {
+    "files_checked": 9,
+    "nonempty_findings": 0
+  },
+  "task_key": "theme-adapp-1229-2224-65"
+}

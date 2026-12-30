@@ -1,10 +1,17 @@
-"""Experimental first-order mixed precision VJP for constant left GEMMs."""
+"""Mixed-precision VJP for constant left GEMMs.
+
+The FP64 forward is paired with an FP32 or BF16 first-order state VJP.  The FP32
+backward is written with differentiable cast and matrix-product operations, so
+``create_graph=True`` preserves the graph and a double backward differentiates
+the approximate VJP instead of silently returning a missing Hessian.  The BF16
+VJP quantizes its upstream gradient and has no trustworthy second derivative;
+double backward through that mode raises explicitly.
+"""
 
 import os
 
 import torch
 import torch.nn.functional as F
-from torch.autograd.function import once_differentiable
 
 try:
     torch.is_autocast_enabled("cpu")
@@ -35,6 +42,10 @@ def bf16_mm_fp32(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
         raise TypeError("bf16_mm_fp32 requires two bfloat16 matrices")
     try:
         return torch.mm(a, b, out_dtype=torch.float32)
+    except NotImplementedError:
+        # Some builds expose the keyword but do not register an out_dtype
+        # kernel.  Promoting the already-quantized operands is exact.
+        return torch.mm(a.float(), b.float())
     except TypeError as exc:
         if "out_dtype" not in str(exc):
             raise
@@ -72,8 +83,9 @@ class _MixedMM(torch.autograd.Function):
         return torch.mm(a, x)
 
     @staticmethod
-    @once_differentiable
     def backward(ctx, g):
+        if torch.is_grad_enabled() and ctx.mode == "bfloat16":
+            raise RuntimeError("BF16 mixed VJP does not support double backward")
         (_a, a_t) = ctx.saved_tensors
         if _autocast_enabled(g.device.type):
             with torch.autocast(device_type=g.device.type, enabled=False):
@@ -85,7 +97,12 @@ class _MixedMM(torch.autograd.Function):
 
 
 def mixed_mm(a, x, mode="float64"):
-    """FP64 forward, approximate first-order VJP; no trainable left matrix."""
+    """FP64 forward with an approximate state VJP; no trainable left matrix.
+
+    The local FP32 mode supports double backward and differentiates the
+    approximate VJP.  The local BF16 mode is first-order only and raises on
+    double backward; an external shared backend retains its own contract.
+    """
     if mode == "float64":
         return torch.mm(a, x)
     backend = os.environ.get("TENSORLBM_VJP_BACKEND", "local")
