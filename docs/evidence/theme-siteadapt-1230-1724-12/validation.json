@@ -1,0 +1,51 @@
+{
+  "new_pytest": {
+    "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme-siteadapt-1230-1724-12_t07_residual_audit.py",
+    "exit_code": 0,
+    "summary": "43 passed, 1 warning in 28.62s"
+  },
+  "related_pytest": {
+    "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme_siteadapt_1229_1851_01_mixed_stability.py tests/test_common_mixed_gemm.py tests/test_conservative_mixed_gemm.py",
+    "exit_code": 0,
+    "summary": "12 passed, 1 warning in 17.19s"
+  },
+  "archived_evidence_pytest": {
+    "command": "PYTHONPATH=src python3 -m pytest -q tests/test_theme-siteadapt-1230-1438-31_t07_stability_evidence.py",
+    "exit_code": 1,
+    "summary": "63 passed, 3 failed, 1 warning in 18.44s",
+    "status": "pre-existing stale archived source hash",
+    "failures": [
+      "test_canonical_bundle_validates",
+      "test_run_identity_binds_script_and_sources",
+      "test_cli_check_accepts_canonical_bundle"
+    ],
+    "note": "The archived bundle records gemm_collision.py hash 5e83df66e9f5c0b629b7cc455018f80ac35b62385d4827ead259f2679e39c32c; the current source hash is f8f0ffb4f2076f4808b09bc29a522de019324ca566dc1a8dc393d8ad5e7101ab. No existing test or archived artifact was modified."
+  },
+  "strict_check": {
+    "command": "PYTHONPATH=src python3 benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py --check docs/evidence/theme-siteadapt-1230-1724-12/recomputed_baseline.json",
+    "exit_code": 0,
+    "stdout": "{\"status\": \"ok\", \"task_key\": \"theme-siteadapt-1230-1724-12\", \"engineering_acceptance\": \"not_evaluated_pending_independent_verification\"}"
+  },
+  "audit": {
+    "command": "PYTHONPATH=src python3 benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py --out docs/evidence/theme-siteadapt-1230-1724-12/results.json --mutation-report docs/evidence/theme-siteadapt-1230-1724-12/mutation_report.json",
+    "exit_code": 0,
+    "old_gate_accepted": 17,
+    "strict_gate_rejected": 17,
+    "strict_gate_crashes": 0
+  },
+  "python_optimized_check": {
+    "command": "PYTHONPATH=src python3 -O benchmarks/theme-siteadapt-1230-1724-12_t07_residual_audit.py --check docs/evidence/theme-siteadapt-1230-1724-12/recomputed_baseline.json",
+    "exit_code": 0,
+    "stdout": "{\"status\": \"ok\", \"task_key\": \"theme-siteadapt-1230-1724-12\", \"engineering_acceptance\": \"not_evaluated_pending_independent_verification\"}"
+  },
+  "benchmark_registry": {
+    "command": "python3 tools/benchmark_registry.py --case benchmarks/theme-siteadapt-1230-1724-12_history/benchmark_case.json",
+    "exit_code": 1,
+    "status": "baseline_failure_unrelated",
+    "error": "benchmarks/lbm_micro_gemm_bench_history/benchmark_case.json: a case requires a source and a result",
+    "note": "The failing manifest is unchanged from HEAD and has an empty results list."
+  },
+  "remote_jobs": 0,
+  "engineering_acceptance": "not_evaluated_pending_independent_verification",
+  "independent_verification": "pending"
+}
