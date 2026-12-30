@@ -1,0 +1,24 @@
+{
+  "lane": "X254",
+  "kind": "audit",
+  "target": "X251 StrictModuleProxy/_result_contract_error ok/errors consistency",
+  "hypothesis": "X251 严格代理只验证 ok/errors 的类型，不验证二者一致性；ok=True 且 errors 非空时 X251.strict_validate 会经 X244 忽略 errors 并最终假接受。X254 双向一致代理将拒绝全部 12/12 预声明变异并接受 6/6 合法控件。",
+  "predicted_sign": "X251 对 ok=True+errors 非空变异正向假接受；对 ok=False+errors 非空的合法失败保持拒绝；X254 对不一致变异全部拒绝。",
+  "predicted_magnitude": {
+    "n_mutations": 12,
+    "x251_final_false_accept_min": 8,
+    "x251_final_false_accept_max": 12,
+    "x251_crash": 0,
+    "x254_reject": 12,
+    "legal_controls": 6
+  },
+  "distinguishing_experiment": "固定真实 X244 归档快照，仅在 X240 或 X154 的 validate_strict 返回值注入 ok/errors 组合；分别观察 X251.strict_validate 与 X254.strict_validate 的最终 ok，合法控件覆盖真实模块、成功空错误、失败非空错误与允许的额外键。",
+  "falsification_condition": "若 X251 最终假接受少于 8/12 或出现崩溃，或 X254 未拒绝 12/12，或合法控件少于 6/6，则按实际结果证伪并报告。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x254_x251_consistency_audit.py --write",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x254_test_x251_consistency_audit.py",
+    "python3 tools/suboff_accuracy/x254_x251_consistency_audit.py --check"
+  ],
+  "created_at": "2026-12-30T20:54:58.122582+00:00",
+  "updates": []
+}

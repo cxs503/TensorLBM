@@ -1,0 +1,57 @@
+{
+  "checks_not_run": [
+    "solver steps",
+    "remote compute",
+    "GPU",
+    "physical C_T",
+    "stationarity",
+    "grid convergence",
+    "filesystem TOCTOU stress",
+    "independent human review"
+  ],
+  "independence_limitations": [
+    "Same executor and shared context; no second-model review.",
+    "Static/module-boundary audit only; no solver field or physical C_T computation."
+  ],
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x254_test_x251_consistency_audit.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 40,
+    "skipped": 0
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x254-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X254_prereg.json": [],
+      "docs/suboff_accuracy/X254_verification.json": [],
+      "docs/suboff_accuracy/X254_x251_consistency_audit.json": [],
+      "docs/suboff_accuracy/X254_x251_consistency_audit.md": [],
+      "tools/suboff_accuracy/x254_test_x251_consistency_audit.py": [],
+      "tools/suboff_accuracy/x254_x251_consistency_audit.py": []
+    }
+  },
+  "summary": {
+    "prediction_mismatch": 1,
+    "x251_final_correct_reject": 3,
+    "x251_final_crash": 0,
+    "x251_final_false_accept": 9,
+    "x254_contract_reject": 12,
+    "x254_final_reject": 12,
+    "x254_legal_contract_accept": 6
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x254_x251_consistency_audit.py --check",
+    "evidence_match": true,
+    "exit_code": 0,
+    "strict_gate_pass": true,
+    "target_gate_pass": false
+  }
+}
