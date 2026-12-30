@@ -1,0 +1,67 @@
+{
+  "schema": "suboff-accuracy-x184-verification/v1",
+  "target_commit": "9cc31341f678",
+  "checks": {
+    "x184_pytest": {
+      "command": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x184_test_x114_evidence_audit.py",
+      "exit_code": 0,
+      "wall_s": 10.524,
+      "stdout_tail": ".........................................                                [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n41 passed, 1 warning in 6.90s\n",
+      "stderr_tail": ""
+    },
+    "x184_check": {
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x184_x114_evidence_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 6.983,
+      "stdout_tail": "{\"mode\": \"check\", \"pass\": true, \"summary\": {\"n_mutations\": 16, \"old_false_accepts\": 12, \"old_expected_pattern_matched\": true, \"strict_rejects\": 16, \"n_legal_controls\": 4, \"legal_accepts\": 4, \"max_independent_error\": 1.4823838978506815e-16, \"verdict\": \"X114_GATE_FAIL_OPEN_CONFIRMED\"}}\n",
+      "stderr_tail": ""
+    },
+    "py_compile": {
+      "command": "/usr/bin/python3 -m py_compile tools/suboff_accuracy/x184_x114_evidence_audit.py tools/suboff_accuracy/x184_test_x114_evidence_audit.py",
+      "exit_code": 0,
+      "wall_s": 0.072,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "x114_baseline_check": {
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x114_x10_normalization_audit.py --check",
+      "exit_code": 1,
+      "wall_s": 4.714,
+      "stdout_tail": "{\"mode\": \"check\", \"pass\": false, \"errors\": [\"sources: hash map does not match reviewed source files\", \"mutation_campaign: stored results do not match replay\"], \"n_runs\": 6, \"n_not_stationary\": 6, \"mutations_rejected\": 25, \"mutations_total\": 25}\n",
+      "stderr_tail": ""
+    },
+    "x114_baseline_pytest": {
+      "command": "/usr/bin/python3 -m pytest -q tools/suboff_accuracy/x114_test_x10_normalization_audit.py",
+      "exit_code": 1,
+      "wall_s": 9.506,
+      "stdout_tail": "ation-audit/v1', 'generated_at': '2026-12-29T23:10:55.154445+00:00', 'sou...x_file 日志数与尾窗样本数。', ...}, 'canonical_sha256': 'ebb143587de8442dd8d21cf4488e40208c2cccdb29c4af6edf7b251ba758967b'}, ...}\n\n    def test_committed_evidence_passes_full_replay(evidence: dict) -> None:\n>       assert audit.validate_evidence(evidence) == []\nE       AssertionError: assert ['sources: ha...match replay'] == []\nE         \nE         Left contains 2 more items, first extra item: 'sources: hash map does not match reviewed source files'\nE         Use -v to get more diff\n\ntools/suboff_accuracy/x114_test_x10_normalization_audit.py:30: AssertionError\n___________________ test_source_hashes_match_reviewed_files ____________________\n\nevidence = {'schema': 'suboff-accuracy-x114-x10-normalization-audit/v1', 'generated_at': '2026-12-29T23:10:55.154445+00:00', 'sou...x_file 日志数与尾窗样本数。', ...}, 'canonical_sha256': 'ebb143587de8442dd8d21cf4488e40208c2cccdb29c4af6edf7b251ba758967b'}, ...}\n\n    def test_source_hashes_match_reviewed_files(evidence: dict) -> None:\n>       assert evidence[\"sources\"] == audit.source_hashes()\nE       AssertionError: assert {'x10': 'bd77...ab6cb15', ...} == {'x10': 'bd77...ab6cb15', ...}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'production': 'c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5'} != {'production': '6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc'}\nE         Use -v to get more diff\n\ntools/suboff_accuracy/x114_test_x10_normalization_audit.py:103: AssertionError\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tools/suboff_accuracy/x114_test_x10_normalization_audit.py::test_committed_evidence_passes_full_replay\nFAILED tools/suboff_accuracy/x114_test_x10_normalization_audit.py::test_source_hashes_match_reviewed_files\n2 failed, 43 passed, 1 warning in 7.73s\n",
+      "stderr_tail": ""
+    }
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x184_x114_evidence_audit.py": "[]",
+    "tools/suboff_accuracy/x184_test_x114_evidence_audit.py": "[]",
+    "docs/suboff_accuracy/X184_prereg.json": "[]",
+    "docs/suboff_accuracy/X184_x114_evidence_audit.json": "[]",
+    "docs/suboff_accuracy/X184_x114_evidence_audit.md": "[]",
+    "docs/suboff_accuracy/X184_review.md": "[]",
+    "docs/suboff_accuracy/X184_verification.json": "[]"
+  },
+  "expected_failures": {
+    "x114_baseline_check": "rc=1 because current production source hash differs from the historical target snapshot",
+    "x114_baseline_pytest": "2 failed, 43 passed; both failures are the production-source hash binding"
+  },
+  "summary": {
+    "x184_pytest_passed": 41,
+    "x184_pytest_failed": 0,
+    "x184_pytest_skipped": 0,
+    "x184_check_pass": true,
+    "x114_baseline_check_exit_code": 1,
+    "x114_baseline_pytest_exit_code": 1,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "status": "pending_independent_review",
+    "all_site_gate_empty": true
+  }
+}
