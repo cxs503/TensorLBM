@@ -1,0 +1,148 @@
+{
+  "clean_control": {
+    "baseline_accepted": true,
+    "changed_file_present": true,
+    "delta_files": [
+      "changed.txt",
+      "new.txt"
+    ],
+    "new_file_present": true,
+    "unchanged": 2
+  },
+  "label": "before",
+  "mutations": [
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "missing_manifest_hash",
+      "message": "",
+      "mutation": "missing_hash"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "manifest_hash_mismatch",
+      "message": "",
+      "mutation": "stale_hash"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "file_count_mismatch",
+      "message": "",
+      "mutation": "file_count_mismatch"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "total_bytes_mismatch",
+      "message": "",
+      "mutation": "total_bytes_mismatch"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "invalid_md5",
+      "message": "",
+      "mutation": "invalid_md5"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "duplicate_path",
+      "message": "",
+      "mutation": "duplicate_path"
+    },
+    {
+      "accepted": true,
+      "entry_count": 4,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "duplicate_path",
+      "message": "",
+      "mutation": "case_collision"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "noncanonical_path",
+      "message": "",
+      "mutation": "noncanonical_path"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "noncanonical_path",
+      "message": "",
+      "mutation": "parent_traversal"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "reserved_path",
+      "message": "",
+      "mutation": "reserved_path"
+    },
+    {
+      "accepted": true,
+      "entry_count": 4,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "path_prefix_conflict",
+      "message": "",
+      "mutation": "prefix_conflict"
+    },
+    {
+      "accepted": true,
+      "entry_count": 3,
+      "error_code": null,
+      "error_type": null,
+      "expected_code": "manifest_keys",
+      "message": "",
+      "mutation": "extra_top_key"
+    }
+  ],
+  "production_tool": "theme-siteadapt-1229-1538-54_artifact_pack.py",
+  "production_tool_sha256": "82a8ce4c2c63f8106db0cf0fbeb48bf0e6ecdb1b4f2b595b076c37c60b90dfe0",
+  "schema": 1,
+  "stale_hash_drop": {
+    "baseline_changed_md5": "0497bd9719fcbec97a67c0148cdcb122",
+    "baseline_path": "stale-hash-drop.json",
+    "changed_file_omitted": true,
+    "current_changed_md5": "0497bd9719fcbec97a67c0148cdcb122",
+    "delta_files": [
+      "new.txt"
+    ],
+    "error_code": null,
+    "error_type": null,
+    "pack_accepted": true
+  },
+  "summary": {
+    "accepted": 12,
+    "clean_control_accepted": true,
+    "clean_delta_complete": true,
+    "expected_codes_matched": 0,
+    "mutation_cases": 12,
+    "rejected": 0,
+    "stale_hash_drop_reproduced": true
+  },
+  "task_key": "theme-siteadapt-1230-1141-50"
+}
