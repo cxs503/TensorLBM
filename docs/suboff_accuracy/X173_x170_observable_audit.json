@@ -1,0 +1,596 @@
+{
+  "arms": [
+    {
+      "L": 20,
+      "Ma": 0.05196152422706631,
+      "all_history_observer_difference_pct": 188.60030869770688,
+      "ct_cv_mean": 0.5404165610856293,
+      "ct_friction_mean": 0.08088030681853861,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.11787287898019116,
+      "repeat": false,
+      "run_id": "x170_L20_u0.03",
+      "same_window_observer_difference_pct": 78.18851466294828,
+      "sample_steps": 80,
+      "stationary": false,
+      "u_in": 0.03,
+      "warmup_steps": 14,
+      "x170_C_T": 0.5404165610856293,
+      "x170_reported_observer_difference_pct": 188.6003086977069
+    },
+    {
+      "L": 20,
+      "Ma": 0.05196152422706631,
+      "all_history_observer_difference_pct": 188.60030869770688,
+      "ct_cv_mean": 0.5404165610856293,
+      "ct_friction_mean": 0.08088030681853861,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.11787287898019116,
+      "repeat": true,
+      "run_id": "x170_L20_u0.03_repeat",
+      "same_window_observer_difference_pct": 78.18851466294828,
+      "sample_steps": 80,
+      "stationary": false,
+      "u_in": 0.03,
+      "warmup_steps": 14,
+      "x170_C_T": 0.5404165610856293,
+      "x170_reported_observer_difference_pct": 188.6003086977069
+    },
+    {
+      "L": 20,
+      "Ma": 0.10392304845413262,
+      "all_history_observer_difference_pct": 204.86114144199527,
+      "ct_cv_mean": 0.2974843484151566,
+      "ct_friction_mean": 0.08067038945940738,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12198497339963392,
+      "repeat": false,
+      "run_id": "x170_L20_u0.06",
+      "same_window_observer_difference_pct": 58.994490281755304,
+      "sample_steps": 40,
+      "stationary": false,
+      "u_in": 0.06,
+      "warmup_steps": 7,
+      "x170_C_T": 0.2974843484151566,
+      "x170_reported_observer_difference_pct": 204.86114144199527
+    },
+    {
+      "L": 20,
+      "Ma": 0.10392304845413262,
+      "all_history_observer_difference_pct": 204.86114144199527,
+      "ct_cv_mean": 0.2974843484151566,
+      "ct_friction_mean": 0.08067038945940738,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12198497339963392,
+      "repeat": true,
+      "run_id": "x170_L20_u0.06_repeat",
+      "same_window_observer_difference_pct": 58.994490281755304,
+      "sample_steps": 40,
+      "stationary": false,
+      "u_in": 0.06,
+      "warmup_steps": 7,
+      "x170_C_T": 0.2974843484151566,
+      "x170_reported_observer_difference_pct": 204.86114144199527
+    },
+    {
+      "L": 20,
+      "Ma": 0.15588457268119893,
+      "all_history_observer_difference_pct": 232.22604615168768,
+      "ct_cv_mean": 0.2222818888094131,
+      "ct_friction_mean": 0.08053275039108077,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.1325206211055189,
+      "repeat": false,
+      "run_id": "x170_L20_u0.09",
+      "same_window_observer_difference_pct": 40.38172798722998,
+      "sample_steps": 27,
+      "stationary": false,
+      "u_in": 0.09,
+      "warmup_steps": 5,
+      "x170_C_T": 0.2222818888094131,
+      "x170_reported_observer_difference_pct": 232.2260461516877
+    },
+    {
+      "L": 20,
+      "Ma": 0.15588457268119893,
+      "all_history_observer_difference_pct": 232.22604615168768,
+      "ct_cv_mean": 0.2222818888094131,
+      "ct_friction_mean": 0.08053275039108077,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.1325206211055189,
+      "repeat": true,
+      "run_id": "x170_L20_u0.09_repeat",
+      "same_window_observer_difference_pct": 40.38172798722998,
+      "sample_steps": 27,
+      "stationary": false,
+      "u_in": 0.09,
+      "warmup_steps": 5,
+      "x170_C_T": 0.2222818888094131,
+      "x170_reported_observer_difference_pct": 232.2260461516877
+    },
+    {
+      "L": 30,
+      "Ma": 0.05196152422706631,
+      "all_history_observer_difference_pct": 330.9261832807493,
+      "ct_cv_mean": 0.10896551990662656,
+      "ct_friction_mean": 0.1233951200561862,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12646707473146818,
+      "repeat": false,
+      "run_id": "x170_L30_u0.03",
+      "same_window_observer_difference_pct": 16.061553085635566,
+      "sample_steps": 120,
+      "stationary": false,
+      "u_in": 0.03,
+      "warmup_steps": 20,
+      "x170_C_T": 0.10896551990662656,
+      "x170_reported_observer_difference_pct": 330.92618328074934
+    },
+    {
+      "L": 30,
+      "Ma": 0.05196152422706631,
+      "all_history_observer_difference_pct": 330.9261832807493,
+      "ct_cv_mean": 0.10896551990662656,
+      "ct_friction_mean": 0.1233951200561862,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12646707473146818,
+      "repeat": true,
+      "run_id": "x170_L30_u0.03_repeat",
+      "same_window_observer_difference_pct": 16.061553085635566,
+      "sample_steps": 120,
+      "stationary": false,
+      "u_in": 0.03,
+      "warmup_steps": 20,
+      "x170_C_T": 0.10896551990662656,
+      "x170_reported_observer_difference_pct": 330.92618328074934
+    },
+    {
+      "L": 30,
+      "Ma": 0.10392304845413262,
+      "all_history_observer_difference_pct": 315.38262018515394,
+      "ct_cv_mean": 0.056779023973084396,
+      "ct_friction_mean": 0.12316009106059198,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12502669841285896,
+      "repeat": false,
+      "run_id": "x170_L30_u0.06",
+      "same_window_observer_difference_pct": 120.19874535378906,
+      "sample_steps": 60,
+      "stationary": false,
+      "u_in": 0.06,
+      "warmup_steps": 10,
+      "x170_C_T": 0.056779023973084396,
+      "x170_reported_observer_difference_pct": 315.38262018515394
+    },
+    {
+      "L": 30,
+      "Ma": 0.10392304845413262,
+      "all_history_observer_difference_pct": 315.38262018515394,
+      "ct_cv_mean": 0.056779023973084396,
+      "ct_friction_mean": 0.12316009106059198,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12502669841285896,
+      "repeat": true,
+      "run_id": "x170_L30_u0.06_repeat",
+      "same_window_observer_difference_pct": 120.19874535378906,
+      "sample_steps": 60,
+      "stationary": false,
+      "u_in": 0.06,
+      "warmup_steps": 10,
+      "x170_C_T": 0.056779023973084396,
+      "x170_reported_observer_difference_pct": 315.38262018515394
+    },
+    {
+      "L": 30,
+      "Ma": 0.15588457268119893,
+      "all_history_observer_difference_pct": 322.4969923788978,
+      "ct_cv_mean": 0.03567259260811918,
+      "ct_friction_mean": 0.12298733894780219,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12774923560372237,
+      "repeat": false,
+      "run_id": "x170_L30_u0.09",
+      "same_window_observer_difference_pct": 258.1159267202975,
+      "sample_steps": 40,
+      "stationary": false,
+      "u_in": 0.09,
+      "warmup_steps": 7,
+      "x170_C_T": 0.03567259260811918,
+      "x170_reported_observer_difference_pct": 322.49699237889774
+    },
+    {
+      "L": 30,
+      "Ma": 0.15588457268119893,
+      "all_history_observer_difference_pct": 322.4969923788978,
+      "ct_cv_mean": 0.03567259260811918,
+      "ct_friction_mean": 0.12298733894780219,
+      "ct_recompute_abs_delta": 0.0,
+      "ct_wall_total_mean": 0.12774923560372237,
+      "repeat": true,
+      "run_id": "x170_L30_u0.09_repeat",
+      "same_window_observer_difference_pct": 258.1159267202975,
+      "sample_steps": 40,
+      "stationary": false,
+      "u_in": 0.09,
+      "warmup_steps": 7,
+      "x170_C_T": 0.03567259260811918,
+      "x170_reported_observer_difference_pct": 322.49699237889774
+    }
+  ],
+  "checks_not_run": [
+    "New solver or remote computation.",
+    "Main-anchor experimental C_T comparison.",
+    "Independent solver or independent force-observer implementation.",
+    "Long-time stationarity or grid-convergence study."
+  ],
+  "comparisons": [
+    {
+      "L": 20,
+      "Ma": [
+        0.05196152422706631,
+        0.10392304845413262,
+        0.15588457268119893
+      ],
+      "ct_cv": {
+        "classification": "DETECTED_MICRO",
+        "fit": {
+          "intercept": 0.6715289383796159,
+          "r2": 0.9152005160652191,
+          "slope": -3.061252311287114
+        },
+        "max_rel_span_pct": 90.0225902881891,
+        "monotonic_direction": "nonincreasing",
+        "values": [
+          0.5404165610856293,
+          0.2974843484151566,
+          0.2222818888094131
+        ]
+      },
+      "ct_wall_total": {
+        "classification": "DETECTED_MICRO",
+        "fit": {
+          "intercept": 0.10947841570312025,
+          "r2": 0.9397573891280828,
+          "slope": 0.14094796431796988
+        },
+        "max_rel_span_pct": 11.800689219408579,
+        "monotonic_direction": "nondecreasing",
+        "values": [
+          0.11787287898019116,
+          0.12198497339963392,
+          0.1325206211055189
+        ]
+      },
+      "same_window_observer_difference_pct": [
+        78.18851466294828,
+        58.994490281755304,
+        40.38172798722998
+      ],
+      "slope_sign_disagreement": true
+    },
+    {
+      "L": 30,
+      "Ma": [
+        0.05196152422706631,
+        0.10392304845413262,
+        0.15588457268119893
+      ],
+      "ct_cv": {
+        "classification": "DETECTED_MICRO",
+        "fit": {
+          "intercept": 0.14043197279445077,
+          "r2": 0.9434494208552487,
+          "slope": -0.7052615217581486
+        },
+        "max_rel_span_pct": 109.16587621570496,
+        "monotonic_direction": "nonincreasing",
+        "values": [
+          0.10896551990662656,
+          0.056779023973084396,
+          0.03567259260811918
+        ]
+      },
+      "ct_wall_total": {
+        "classification": "INCONCLUSIVE_MICRO",
+        "fit": {
+          "intercept": 0.12513217537709564,
+          "r2": 0.22153827983751917,
+          "slope": 0.012337598745672699
+        },
+        "max_rel_span_pct": 2.1536617377741507,
+        "monotonic_direction": "mixed",
+        "values": [
+          0.12646707473146818,
+          0.12502669841285896,
+          0.12774923560372237
+        ]
+      },
+      "same_window_observer_difference_pct": [
+        16.061553085635566,
+        120.19874535378906,
+        258.1159267202975
+      ],
+      "slope_sign_disagreement": true
+    }
+  ],
+  "created_at": "2026-12-30T10:32:26.594801+00:00",
+  "disposition": "REQUEST_CHANGES_TO_OBSERVABLE_QUALIFICATION_AND_EVIDENCE_BINDING",
+  "findings": [
+    {
+      "affected_scope": "Any use of X170 DETECTED_MICRO as an observable-invariant physical drag or compressibility trend.",
+      "evidence": {
+        "comparisons": [
+          {
+            "L": 20,
+            "Ma": [
+              0.05196152422706631,
+              0.10392304845413262,
+              0.15588457268119893
+            ],
+            "ct_cv": {
+              "classification": "DETECTED_MICRO",
+              "fit": {
+                "intercept": 0.6715289383796159,
+                "r2": 0.9152005160652191,
+                "slope": -3.061252311287114
+              },
+              "max_rel_span_pct": 90.0225902881891,
+              "monotonic_direction": "nonincreasing",
+              "values": [
+                0.5404165610856293,
+                0.2974843484151566,
+                0.2222818888094131
+              ]
+            },
+            "ct_wall_total": {
+              "classification": "DETECTED_MICRO",
+              "fit": {
+                "intercept": 0.10947841570312025,
+                "r2": 0.9397573891280828,
+                "slope": 0.14094796431796988
+              },
+              "max_rel_span_pct": 11.800689219408579,
+              "monotonic_direction": "nondecreasing",
+              "values": [
+                0.11787287898019116,
+                0.12198497339963392,
+                0.1325206211055189
+              ]
+            },
+            "same_window_observer_difference_pct": [
+              78.18851466294828,
+              58.994490281755304,
+              40.38172798722998
+            ],
+            "slope_sign_disagreement": true
+          },
+          {
+            "L": 30,
+            "Ma": [
+              0.05196152422706631,
+              0.10392304845413262,
+              0.15588457268119893
+            ],
+            "ct_cv": {
+              "classification": "DETECTED_MICRO",
+              "fit": {
+                "intercept": 0.14043197279445077,
+                "r2": 0.9434494208552487,
+                "slope": -0.7052615217581486
+              },
+              "max_rel_span_pct": 109.16587621570496,
+              "monotonic_direction": "nonincreasing",
+              "values": [
+                0.10896551990662656,
+                0.056779023973084396,
+                0.03567259260811918
+              ]
+            },
+            "ct_wall_total": {
+              "classification": "INCONCLUSIVE_MICRO",
+              "fit": {
+                "intercept": 0.12513217537709564,
+                "r2": 0.22153827983751917,
+                "slope": 0.012337598745672699
+              },
+              "max_rel_span_pct": 2.1536617377741507,
+              "monotonic_direction": "mixed",
+              "values": [
+                0.12646707473146818,
+                0.12502669841285896,
+                0.12774923560372237
+              ]
+            },
+            "same_window_observer_difference_pct": [
+              16.061553085635566,
+              120.19874535378906,
+              258.1159267202975
+            ],
+            "slope_sign_disagreement": true
+          }
+        ],
+        "same_window_observer_difference_max_pct": 258.1159267202975,
+        "same_window_observer_difference_min_pct": 16.061553085635566,
+        "slope_sign_disagreement_count": 2
+      },
+      "remediation": "Report CV-only and wall-total results side by side; require observer agreement or an independently validated force observable before entering the H3 error budget.",
+      "severity": "BLOCKING",
+      "title": "The fixed-Re Mach trend is force-observable dependent"
+    },
+    {
+      "affected_scope": "Interpretation of observer_difference_pct as a quality check on the reported post-warmup C_T values.",
+      "evidence": {
+        "reason": "The production artifact uses warmup_steps=0; X170 later slices its own warmup_steps but does not recompute observer_difference_pct on that slice.",
+        "same_window_range_pct": [
+          16.061553085635566,
+          258.1159267202975
+        ],
+        "x170_reported_range_pct": [
+          188.6003086977069,
+          330.92618328074934
+        ]
+      },
+      "remediation": "Add a same-window observer difference computed from ct_cv and ct_wall_total after applying X170 warmup_steps.",
+      "severity": "HIGH",
+      "title": "X170's observer diagnostic is all-history, not the reported sample window"
+    },
+    {
+      "affected_scope": "Source provenance, raw configuration, reference-area normalization and stationarity evidence integrity.",
+      "evidence": {
+        "mutation_campaign": [
+          {
+            "expected_x170_accept": true,
+            "expected_x173_reject": true,
+            "mutation": "source_commit_rebind",
+            "x170_check_accepted": true,
+            "x170_check_rc": 0,
+            "x173_rejection_reason": "source commit is not the frozen solver source commit",
+            "x173_strict_accepted": false
+          },
+          {
+            "expected_x170_accept": true,
+            "expected_x173_reject": true,
+            "mutation": "artifact_configuration_rebind",
+            "x170_check_accepted": true,
+            "x170_check_rc": 0,
+            "x173_rejection_reason": "x170_L20_u0.03: raw configuration lattice_speed is not bound",
+            "x173_strict_accepted": false
+          },
+          {
+            "expected_x170_accept": true,
+            "expected_x173_reject": true,
+            "mutation": "artifact_result_reference_area_rebind",
+            "x170_check_accepted": true,
+            "x170_check_rc": 0,
+            "x173_rejection_reason": "x170_L20_u0.03: raw result reference area is not bound",
+            "x173_strict_accepted": false
+          },
+          {
+            "expected_x170_accept": true,
+            "expected_x173_reject": true,
+            "mutation": "stationarity_metrics_rebind",
+            "x170_check_accepted": true,
+            "x170_check_rc": 0,
+            "x173_rejection_reason": "x170_L20_u0.03: stationarity record is not reproducible",
+            "x173_strict_accepted": false
+          }
+        ],
+        "x170_mutations_accepted": 4,
+        "x173_mutations_rejected": 4
+      },
+      "remediation": "Adopt the X173 cross-field bindings: frozen source commit, exact factorial identities, raw configuration/result binding, analytic area recomputation, full stationarity recomputation and geometry recomputation.",
+      "severity": "HIGH",
+      "title": "The X170 evidence gate accepts four semantic rebindings"
+    },
+    {
+      "affected_scope": "Reproduction of the exact evidence transformation rather than only the solver run.",
+      "evidence": {
+        "note": "The current evidence-bundler file hash is recorded separately because post-processing changed after the solver source commit.",
+        "solver_source_commit": "6ef063a716f596c90ac050d61208d356fdae23fa",
+        "x170_tool_sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+      },
+      "remediation": "Carry both solver_source_commit and evidence_tool_sha256 in downstream evidence manifests.",
+      "severity": "MEDIUM",
+      "title": "Solver source commit and evidence-bundler identity are conflated"
+    },
+    {
+      "affected_scope": "Physical accuracy claims; none are made by this audit.",
+      "evidence": {
+        "all_runs_stationary": false,
+        "max_ct_recompute_abs_delta": 0.0
+      },
+      "remediation": "Keep the result diagnostic and require the frozen stationarity triple plus experimental reference for any accuracy claim.",
+      "severity": "LOW",
+      "title": "All arms remain non-stationary micro diagnostics"
+    }
+  ],
+  "independence_limitations": [
+    "The audit uses the same repository and the same embedded solver artifacts as X170.",
+    "No independent solver, new physical run, experimental comparison or human review was performed.",
+    "Exploratory raw-artifact inspection preceded the formal archive-audit prereg; no blind solver prediction is claimed."
+  ],
+  "mutation_campaign": [
+    {
+      "expected_x170_accept": true,
+      "expected_x173_reject": true,
+      "mutation": "source_commit_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x173_rejection_reason": "source commit is not the frozen solver source commit",
+      "x173_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x173_reject": true,
+      "mutation": "artifact_configuration_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x173_rejection_reason": "x170_L20_u0.03: raw configuration lattice_speed is not bound",
+      "x173_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x173_reject": true,
+      "mutation": "artifact_result_reference_area_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x173_rejection_reason": "x170_L20_u0.03: raw result reference area is not bound",
+      "x173_strict_accepted": false
+    },
+    {
+      "expected_x170_accept": true,
+      "expected_x173_reject": true,
+      "mutation": "stationarity_metrics_rebind",
+      "x170_check_accepted": true,
+      "x170_check_rc": 0,
+      "x173_rejection_reason": "x170_L20_u0.03: stationarity record is not reproducible",
+      "x173_strict_accepted": false
+    }
+  ],
+  "overstated_claims": [
+    "X170 appropriately disclaims main-anchor accuracy and thermodynamic compressibility attribution.",
+    "The remaining risk is downstream use of DETECTED_MICRO without the CV-only/observer-dependence qualification."
+  ],
+  "reference_qualification": "No experimental reference is used. This is an archive consistency and observable-dependence audit, not a physical accuracy validation.",
+  "schema": "tensorlbm.suboff-accuracy/x173-x170-observable-audit/v1",
+  "scope_checks": [
+    "Recomputed all twelve post-warmup CV C_T means from raw ct_cv entries.",
+    "Recomputed wall-total and friction means on the identical window from raw artifact entries.",
+    "Recomputed per-L OLS slopes, R-squared, spans, classifications and monotonicity for both observers.",
+    "Recomputed same-window and all-history observer differences.",
+    "Ran four predeclared semantic mutations through X170 --check and the X173 strict gate.",
+    "Recomputed stationarity, geometry and analytic reference-area bindings."
+  ],
+  "status": "待独立复核",
+  "summary": {
+    "all_runs_stationary": false,
+    "arms_recomputed": 12,
+    "max_ct_recompute_abs_delta": 0.0,
+    "mutation_campaign_passed": true,
+    "repeat_pairs": 6,
+    "same_window_observer_difference_max_pct": 258.1159267202975,
+    "same_window_observer_difference_min_pct": 16.061553085635566,
+    "slope_sign_disagreement_count": 2,
+    "x170_mutations_accepted": 4,
+    "x170_reported_observer_difference_max_pct": 330.92618328074934,
+    "x170_reported_observer_difference_min_pct": 188.6003086977069,
+    "x173_mutations_rejected": 4
+  },
+  "target": {
+    "artifact": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+    "artifact_sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76",
+    "markdown": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.md",
+    "prereg": "docs/suboff_accuracy/X173_prereg.json",
+    "prereg_sha256": "2ae75c3fa3896256878607e257c68a8f2aadbb5d2f53f72f9fbf8446fec501a5",
+    "solver_source_commit": "6ef063a716f596c90ac050d61208d356fdae23fa",
+    "tool": "tools/suboff_accuracy/x170_fixed_re_ma_sensitivity.py",
+    "tool_sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+  },
+  "thresholds": {
+    "ct_recompute_tolerance": 1e-12,
+    "expected_slope_sign_disagreement_count": 2,
+    "expected_x170_mutation_accept_count": 4,
+    "expected_x173_mutation_reject_count": 4,
+    "observer_difference_detected_pct": 15.0
+  }
+}

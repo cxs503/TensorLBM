@@ -1,0 +1,42 @@
+{
+  "lane": "X173",
+  "kind": "audit",
+  "target": "X170 fixed-Re Mach sensitivity evidence bundle",
+  "hypothesis": "X170 的固定 Re/Ma 负 C_T 斜率不是力观测器不变结论：从同一原始工件、同一 X170 后热身窗口复算，控制体积总力 C_T 在 L=20/30 的斜率为负，而壁面摩擦+边界链总力斜率为正；同窗观测器差超过 15%。此外 X170 验证门会接受源提交、原始配置、原始结果参考面积、定常指标四类语义重绑。",
+  "predicted_sign": "CV dC_T/dMa < 0；wall-total dC_T/dMa > 0；两类斜率在 L=20/30 均反号",
+  "predicted_magnitude": "同窗 |mean(C_T_cv)-mean(C_T_wall_total)|/|mean(C_T_cv)| 为 16%–120%；X170 --check 对 4/4 预声明语义变异返回 0",
+  "distinguishing_experiment": "不运行新求解器：对 X170 嵌入的 12 个原始工件按各自 warmup_steps 切同一窗口，独立复算 ct_cv 与 ct_wall_total 的均值、Ma 线性斜率、R²、跨度和观测器差；再用临时 JSON/Markdown 调用 X170 --check 验证 4 类语义变异，并由 X173 严格门复判。",
+  "falsification_condition": "若任 L 的 wall-total 斜率不为正、同窗观测器差均 <15%，或 X170 --check 拒绝任一预声明变异，则相应预测证伪；不得修改阈值。",
+  "planned_runs": "0 个求解器/远端作业；1 次 12 臂归档复算 + 1 次 4 类语义变异 campaign + pytest/--check。",
+  "created_at": "2026-12-30T10:24:22.820274+00:00",
+  "thresholds": {
+    "observer_difference_detected_pct": 15.0,
+    "slope_sign_disagreement_count": 2,
+    "mutation_accept_count": 4,
+    "mutation_reject_count": 4,
+    "ct_recompute_tolerance": 1e-12
+  },
+  "analysis": {
+    "primary": "per-L OLS slope of C_T vs Ma for ct_cv and ct_wall_total on the identical post-warmup window",
+    "secondary": "window-matched observer difference and X170 all-history observer_difference_pct comparison",
+    "mutation_classes": [
+      "source_commit_rebind",
+      "artifact_configuration_rebind",
+      "artifact_result_reference_area_rebind",
+      "stationarity_metrics_rebind"
+    ],
+    "stopping_rule": "12 arms and 4 predeclared mutation classes only; no new solver arms"
+  },
+  "independence_limitations": [
+    "Same repository and same embedded solver artifacts; no independent solver or new physical run.",
+    "Exploratory raw-artifact inspection preceded this formal archive-audit prereg; no blind solver prediction is claimed."
+  ],
+  "prior_exploratory_inspection": true,
+  "remote_or_solver_runs": 0,
+  "updates": [
+    {
+      "created_at": "2026-12-30T10:24:51.179090+00:00",
+      "update": "Numerical prereg correction before the formal mutation campaign: same-window observer difference range is 16.06155309%–258.11592672%, not 16%–120%. The 15% detection threshold, two slope signs, four mutation classes and stopping rule are unchanged."
+    }
+  ]
+}
