@@ -116,6 +116,14 @@ def mixed_mm(a, x, mode="float64"):
         raise ValueError(mode)
     if a.requires_grad or a.dtype != torch.float64 or x.dtype != torch.float64:
         raise ValueError("mixed VJP requires constant FP64 matrix and FP64 state")
-    if mode == "bfloat16" and (x.device.type != "cuda" or not torch.cuda.is_bf16_supported()):
-        raise RuntimeError("BF16 mode requires supported CUDA hardware")
+    if mode == "bfloat16":
+        if x.device.type == "cuda":
+            if not torch.cuda.is_bf16_supported():
+                raise RuntimeError("BF16 mode requires supported CUDA hardware")
+        elif os.environ.get("TENSORLBM_BF16_CPU", "0") != "1":
+            # The local BF16 VJP is device-agnostic by construction (BF16
+            # quantization plus FP32 accumulation via ``bf16_mm_fp32``); CPU
+            # use is an explicit opt-in so the default contract stays
+            # CUDA-only and the public error is unchanged.
+            raise RuntimeError("BF16 mode requires supported CUDA hardware")
     return _MixedMM.apply(a, x, mode)
