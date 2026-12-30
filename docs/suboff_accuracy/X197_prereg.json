@@ -1,0 +1,14 @@
+{
+  "lane": "X197",
+  "kind": "audit",
+  "target": "X195 strict confirmation-budget claim-binding gate",
+  "hypothesis": "X195 只黑名单精确声明键名，未冻结顶层/行级模式与 coverage 维度规范化；12 类大小写/空白/连字符别名、未知声明键和嵌套工程通过声明将全部保持候选 eligible/selected。",
+  "predicted_sign": "X195 false_accept_count = 12; X197 strict_reject_count = 12",
+  "predicted_magnitude": "12/12 X195 false accepts; 12/12 X197 rejections; canonical and 10/10 legal controls accepted",
+  "distinguishing_experiment": "从同一 X143 合法对照行出发，对 12 个预声明单概念声明变异分别调用 X195 与 X197；X197 先执行精确顶层/行级模式、声明值与 coverage 维度规范化，再委托 X195/X189 基线检查。",
+  "falsification_condition": "任一预声明变异未在 X195 保持 selected，或 X197 未拒绝任一变异，或 canonical/合法控件被误拒。",
+  "planned_runs": [
+    "local_static_x197_v1: 0 solver steps, 0 remote jobs"
+  ],
+  "created_at": "2026-12-30T13:54:02.708820+00:00"
+}
