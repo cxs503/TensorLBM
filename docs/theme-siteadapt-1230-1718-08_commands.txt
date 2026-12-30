@@ -1,0 +1,10 @@
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme_siteadapt_1230_0753_29_rank_boundary.py --cases-per-family 50 --output docs/theme-siteadapt-1230-1718-08_canonical.json
+exit_code: 0
+
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme-siteadapt-1230-1718-08_rank_evidence_audit.py --report docs/theme-siteadapt-1230-1718-08_canonical.json --audit --output docs/theme-siteadapt-1230-1718-08_results.json
+exit_code: 0
+
+command: PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme-siteadapt-1230-1718-08_rank_evidence_audit.py tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py
+exit_code: 0
+result: 78 passed, 1 warning in 71.09s
+warning: upstream pytest deprecation; third-party path omitted
