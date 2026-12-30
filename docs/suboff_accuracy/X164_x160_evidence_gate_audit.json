@@ -1,0 +1,224 @@
+{
+  "schema": "suboff-accuracy/x164-x160-evidence-gate-audit/v1",
+  "target": {
+    "path": "tools/suboff_accuracy/x160_x158_strict_gate_audit.py",
+    "commit": "46d2f32645798bdf5c74dde930e81534798ea7bc",
+    "sha256": "0aafb3d97b93827e7b4c9908dbcca64529e44e3b9373e824bfcae67f7f720f39",
+    "matches_prereg": true
+  },
+  "prereg": {
+    "path": "docs/suboff_accuracy/X164_prereg.json",
+    "sha256": "443c94d7d7a7f2a06186f89087ec3ac9e92b518fc57593105f1c2533c9bd9d53"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_validation": false,
+    "ct_normalization": "not_applicable_static_evidence_audit",
+    "threat_model": "Pinned code/input replay plus one-variable provenance, type, and protocol probes."
+  },
+  "input": {
+    "artifact": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+    "artifact_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "results_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+    "case_sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "x160_evidence_json_sha256": "e367f6e98d65c35d1e56712b7a8471d1adcbc0ef77367e4beea2ef009e09c3c5",
+    "x160_evidence_markdown_sha256": "9d42e25f9d98aab481d8c4a023821ba49dfade1d6fbbc872a7cf8b1f9990b19c"
+  },
+  "mutations": [
+    {
+      "probe": "committed_prereg_hash_stale",
+      "category": "broken_reproduction",
+      "x160_accepted": false,
+      "x160_cli_rc": 1,
+      "recorded_prereg_sha256": "0bd504723657f5327b271455c07960f9d000f0053e0e65e9a7bee2d52db897ee",
+      "repository_prereg_sha256": "0fada597035a334d47535a94c261d44a63f0e92924ec1f720a9f5e3f1f2915bd",
+      "registered_prereg_sha256": "f60b1a32db010abbac070feb5051cba66550db3da0793d449579e2642ac7ebba",
+      "x164_rejected": true
+    },
+    {
+      "probe": "wrong_prereg_target_x157",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": false,
+      "prereg_sha256_is_null": false,
+      "recorded_target_sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3",
+      "recorded_prereg_sha256": "0fada597035a334d47535a94c261d44a63f0e92924ec1f720a9f5e3f1f2915bd",
+      "git_blob_matches_recorded_sha": true,
+      "x164_rejected": true
+    },
+    {
+      "probe": "missing_prereg",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": false,
+      "prereg_sha256_is_null": true,
+      "recorded_target_sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3",
+      "recorded_prereg_sha256": null,
+      "git_blob_matches_recorded_sha": true,
+      "x164_rejected": true
+    },
+    {
+      "probe": "no_git_source_commit",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": true,
+      "prereg_sha256_is_null": false,
+      "recorded_target_sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3",
+      "recorded_prereg_sha256": "f60b1a32db010abbac070feb5051cba66550db3da0793d449579e2642ac7ebba",
+      "git_blob_matches_recorded_sha": false,
+      "x164_rejected": true
+    },
+    {
+      "probe": "uncommitted_target_drift",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": false,
+      "prereg_sha256_is_null": false,
+      "recorded_target_sha256": "a021bc92523aaaa8d4ebcc2efab4e889f80926de05bdc1553d4ddb032fb57c14",
+      "recorded_prereg_sha256": "f60b1a32db010abbac070feb5051cba66550db3da0793d449579e2642ac7ebba",
+      "git_blob_matches_recorded_sha": false,
+      "x164_rejected": true
+    },
+    {
+      "probe": "prereg_wrong_lane",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": false,
+      "prereg_sha256_is_null": false,
+      "recorded_target_sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3",
+      "recorded_prereg_sha256": "9b234eabefb717c232de36923699be78ba7edb43e52870277a359738dc8653ea",
+      "git_blob_matches_recorded_sha": true,
+      "x164_rejected": true
+    },
+    {
+      "probe": "prereg_empty_hypothesis",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": false,
+      "prereg_sha256_is_null": false,
+      "recorded_target_sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3",
+      "recorded_prereg_sha256": "8cfe71d5632357ea1364d1283a12fb064c9191804481dcf12e4be227a3e22309",
+      "git_blob_matches_recorded_sha": true,
+      "x164_rejected": true
+    },
+    {
+      "probe": "prereg_missing_predicted_magnitude",
+      "category": "evidence_provenance",
+      "x160_accepted": true,
+      "target_commit_is_null": false,
+      "prereg_sha256_is_null": false,
+      "recorded_target_sha256": "b2ab34075484701352e0c157018618be755c189f26aad507a0423b7246a7d7b3",
+      "recorded_prereg_sha256": "abe0ed3a4804fbc8016888e0d634ba45a6854cc1fbfebf4f84091d1f84eadf43",
+      "git_blob_matches_recorded_sha": true,
+      "x164_rejected": true
+    },
+    {
+      "probe": "grid_shape_int_to_float",
+      "category": "artifact_type",
+      "x160_accepted": true,
+      "x160_errors": [],
+      "x164_rejected": true,
+      "x164_errors": [
+        "benchmark_meta.grid_shape must contain strict positive integers"
+      ]
+    },
+    {
+      "probe": "anchor_speed_float_to_int",
+      "category": "artifact_type",
+      "x160_accepted": true,
+      "x160_errors": [],
+      "x164_rejected": true,
+      "x164_errors": [
+        "benchmark_meta.anchor_speed_kn must be a strict finite float"
+      ]
+    },
+    {
+      "probe": "ftt_ci_false_eligible",
+      "category": "protocol_ci",
+      "x160_accepted": true,
+      "x160_equal_block_ci95_pct": 0.6860450400297214,
+      "x164_ftt_block_ci95_pct": 1.4982109207063166,
+      "x164_rejected": true
+    },
+    {
+      "probe": "transposed_grid_flow_through",
+      "category": "protocol_dimension",
+      "x160_accepted": null,
+      "x160_flow_through_steps": 133.33333333333334,
+      "x164_flow_through_steps": 66.66666666666667,
+      "x160_defect_observed": true,
+      "x164_rejected": true
+    }
+  ],
+  "controls": [
+    {
+      "control": "correct_prereg_git_bundle",
+      "x160_accepted": true,
+      "x164_accepted": true
+    },
+    {
+      "control": "strict_artifact_original",
+      "x160_accepted": true,
+      "x164_accepted": true
+    },
+    {
+      "control": "harmless_artifact_metadata",
+      "x160_accepted": true,
+      "x164_accepted": true
+    },
+    {
+      "control": "constant_stationary_protocol",
+      "x160_accepted": true,
+      "x164_accepted": true
+    }
+  ],
+  "summary": {
+    "n_invalid_probes": 12,
+    "current_x160_check_evidence_rc": 1,
+    "n_x160_false_accept": 10,
+    "n_x160_ftt_ci_false_eligible": 1,
+    "n_x160_dimension_diagnostic_defect": 1,
+    "n_x164_strict_rejection": 12,
+    "n_controls": 4,
+    "n_x164_control_accept": 4,
+    "defect_reproduced": true
+  },
+  "findings": [
+    {
+      "id": "X164-F1",
+      "severity": "high",
+      "finding": "The committed X158-audit bundle is stale: its recorded preregistration hash matches neither the repository file nor the registered X158 preregistration, and X160 --check-evidence exits 1.",
+      "remediation": "Version the registered X158 preregistration with the evidence and require its pinned SHA-256 before reproduction."
+    },
+    {
+      "id": "X164-F2",
+      "severity": "high",
+      "finding": "After evidence regeneration, X160 accepts wrong or missing preregistration, null Git provenance, uncommitted target drift, and preregistration semantic drift.",
+      "remediation": "Require pinned preregistration/input/target hashes, a 40-hex commit, and a Git blob whose SHA-256 equals the recorded target hash."
+    },
+    {
+      "id": "X164-F3",
+      "severity": "medium",
+      "finding": "The X160 artifact gate accepts grid-shape int-to-float and anchor-speed float-to-int coercion through ordinary Python equality and numeric comparison.",
+      "remediation": "Require strict integer grid dimensions and strict finite floats for registered numeric metadata."
+    },
+    {
+      "id": "X164-F4",
+      "severity": "high",
+      "finding": "X160 protocol diagnostics use equal-sized blocks for CI95 and the maximum grid dimension for flow-through time; a synthetic history is falsely eligible with equal-block CI95 below 1% but FTT-block CI95 above 1%.",
+      "remediation": "Use the streamwise x dimension and complete flow-through-time blocks with at least eight blocks for CI95."
+    }
+  ],
+  "checks_not_run": [
+    "No solver step, new force history, remote job, GPU job, concurrency, permission, rollback, or resource-exhaustion test was performed.",
+    "No physical C_T accuracy or engineering acceptance is claimed; synthetic histories test protocol semantics only.",
+    "No different-model or human independent review was performed."
+  ],
+  "overstated_claims": [
+    "The 12 invalid probes are a predeclared adversarial sample, not a proof that all possible evidence attacks are covered.",
+    "A strict evidence gate does not establish physical accuracy or engineering acceptance."
+  ],
+  "disposition": "request_changes_to_x160_preregistration_provenance_type_and_protocol_contracts"
+}

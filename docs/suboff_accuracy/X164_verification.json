@@ -1,0 +1,82 @@
+{
+  "schema": "suboff-accuracy/x164-verification/v1",
+  "code_commit": "eab1cb587902903d7ef8451d2a4850c7d93599d0",
+  "worktree_clean_before_verification_write": true,
+  "commands": [
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x164_x160_evidence_gate_audit.py tools/suboff_accuracy/x164_test_x160_evidence_gate_audit.py",
+      "exit_code": 0,
+      "result": "compile-ok"
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x164_test_x160_evidence_gate_audit.py --disable-warnings",
+      "exit_code": 0,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "wall_s": 82.34
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x160_test_x157_strict_gate_audit.py tools/suboff_accuracy/x160_test_x158_strict_gate_audit.py --disable-warnings",
+      "exit_code": 1,
+      "passed": 120,
+      "failed": 1,
+      "skipped": 0,
+      "wall_s": 11.93,
+      "note": "Expected target defect: X160 X158 --check-evidence returns 1; no existing test was modified."
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x164_x160_evidence_gate_audit.py --check-evidence",
+      "exit_code": 0,
+      "stdout": "{\"evidence_reproduces\": true}",
+      "wall_s": null
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x160_x158_strict_gate_audit.py --check-evidence",
+      "exit_code": 1,
+      "stdout": "{\"evidence_reproduces\": false}",
+      "wall_s": null
+    }
+  ],
+  "key_numbers": {
+    "current_x160_check_evidence_rc": 1,
+    "n_invalid_probes": 12,
+    "n_x160_false_accept": 10,
+    "n_x160_ftt_ci_false_eligible": 1,
+    "n_x160_dimension_diagnostic_defect": 1,
+    "n_x164_strict_rejection": 12,
+    "n_legal_controls": 4,
+    "n_x164_control_accept": 4,
+    "synthetic_equal_block_ci95_pct": 0.6860450400297214,
+    "synthetic_ftt_block_ci95_pct": 1.4982109207063166,
+    "transposed_x160_flow_through_steps": 133.33333333333334,
+    "transposed_x164_flow_through_steps": 66.66666666666667
+  },
+  "site_gate": {
+    "files_scanned": 6,
+    "all_empty": true,
+    "results": [
+      "docs/suboff_accuracy/X164_claim.md: []",
+      "docs/suboff_accuracy/X164_prereg.json: []",
+      "docs/suboff_accuracy/X164_x160_evidence_gate_audit.json: []",
+      "docs/suboff_accuracy/X164_x160_evidence_gate_audit.md: []",
+      "tools/suboff_accuracy/x164_x160_evidence_gate_audit.py: []",
+      "tools/suboff_accuracy/x164_test_x160_evidence_gate_audit.py: []"
+    ]
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0,
+    "local_test_wall_s": 94.27,
+    "note": "Local static arithmetic and regression tests only; no remote or accelerator job was submitted."
+  },
+  "independence_limitations": [
+    "Same executor and model family; no different-model or human review.",
+    "No solver, new force history, physical C_T comparison, stationarity acceptance, or engineering acceptance.",
+    "No concurrency, permission, rollback, or resource-exhaustion test."
+  ],
+  "disposition": "request_changes_to_x160_preregistration_provenance_type_and_protocol_contracts",
+  "status": "pending independent review"
+}

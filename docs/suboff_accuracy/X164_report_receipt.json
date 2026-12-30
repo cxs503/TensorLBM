@@ -1,0 +1,16 @@
+{
+  "schema": "suboff-accuracy/x164-report-receipt/v1",
+  "report_id": 40162,
+  "status": "published",
+  "title": "DONE — X164 finds 10 false accepts and FTT-CI defect in X160; 12/12 strict rejections, 48 tests",
+  "mission_id": 36620,
+  "scenario_key": "suboff",
+  "markdown_sha256": "b15eb7931cddb5c9ebf27a02ce5542831ff2a8e372f1c251a9a49634b2bd0f94",
+  "figure_sha256": "12efb23a2e7ff9344981f04c31e7f15844494e0594b9e51db30c67a3ed07795c",
+  "post_http_status": 200,
+  "readback_available": true,
+  "readback_status": "published",
+  "readback_title": "DONE — X164 finds 10 false accepts and FTT-CI defect in X160; 12/12 strict rejections, 48 tests",
+  "solver_steps": 0,
+  "remote_jobs": 0
+}
