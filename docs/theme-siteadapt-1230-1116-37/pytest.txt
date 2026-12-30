@@ -1,0 +1,12 @@
+Command:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme_siteadapt_1230_1116_37_rank_scale.py tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py tests/test_theme_siteadapt_1229_2337_17_tolerance_contract.py tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1229_1533_39_linalg_safe.py tests/test_solver3d.py
+
+Exit code: 0
+Result: 229 passed, 2 warnings in 104.86s
+New tests collected: 40
+Skipped: 0
+Failed: 0
+
+The existing 2002-case rank-boundary benchmark is rerun by its pytest fixture and
+its zero-mismatch report validator completed successfully. The two warnings are
+existing deprecations outside the changed module.

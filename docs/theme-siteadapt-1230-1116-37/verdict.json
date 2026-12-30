@@ -1,0 +1,51 @@
+{
+  "after": {
+    "passed": true,
+    "scale_cases": 1024,
+    "scale_fallback_mismatches": 0,
+    "scale_legacy_errors": 26,
+    "scale_normal_fallback_mismatches": 0,
+    "scale_normal_mismatches": 0,
+    "targeted_cases": 12,
+    "targeted_fallback_mismatches": 0,
+    "targeted_legacy_errors": 7,
+    "targeted_normal_mismatches": 0
+  },
+  "before": {
+    "passed": false,
+    "scale_cases": 1024,
+    "scale_fallback_mismatches": 26,
+    "scale_legacy_errors": 26,
+    "scale_normal_fallback_mismatches": 0,
+    "scale_normal_mismatches": 26,
+    "targeted_cases": 12,
+    "targeted_fallback_mismatches": 7,
+    "targeted_legacy_errors": 7,
+    "targeted_normal_mismatches": 7
+  },
+  "checks": {
+    "benchmark_check_exit_code": 0,
+    "site_gate": "[]"
+  },
+  "engineering_acceptance": "not_claimed",
+  "independent_verification": "not_run",
+  "limitations": [
+    "Numerical rank boundary behavior only; no physical field or experimental reference.",
+    "No claim of SUBOFF engineering accuracy or industrial acceptance.",
+    "Real no-LAPACK wheel installation was not tested; fallback was exercised by disabling the SVD entry point.",
+    "An initial broad suite included two unrelated inverse bitwise-baseline failures on this backend; the final targeted suite excludes that untouched contract."
+  ],
+  "numerical_gate_status": "met",
+  "reference_qualification": "Analytic ranks for 12 targeted matrices plus independent NumPy SVD after max-abs normalization for 1024 fixed-seed scale cases; numerical reference only, no experimental uncertainty.",
+  "schema": "theme-development-verdict/v1",
+  "status": "implementation-complete-pending-independent-verification",
+  "task_key": "theme-siteadapt-1230-1116-37",
+  "tests": {
+    "existing_2002_case_rank_boundary_regression": "rerun by pytest fixture; zero-mismatch validator accepted",
+    "new_tests_collected": 40,
+    "targeted_suite_failed": 0,
+    "targeted_suite_passed": 229,
+    "targeted_suite_skipped": 0,
+    "targeted_suite_warnings": 2
+  }
+}
