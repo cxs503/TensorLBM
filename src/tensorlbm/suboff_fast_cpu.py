@@ -58,7 +58,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from multiprocessing import shared_memory
-from numbers import Real
+from numbers import Integral, Real
 
 import numpy as np
 
@@ -98,6 +98,57 @@ class SuboffGrid:
         )
 
 
+def _require_positive_real(name: str, value: object) -> float:
+    """Reject non-numeric, boolean, non-finite and non-positive physical scalars."""
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError(f"{name} must be a finite positive real scalar")
+    numeric = float(value)
+    if not math.isfinite(numeric) or numeric <= 0.0:
+        raise ValueError(f"{name} must be a finite positive real scalar")
+    return numeric
+
+
+def _require_integer(name: str, value: object, minimum: int) -> int:
+    """Reject booleans, non-integral numbers and values below ``minimum``."""
+    if isinstance(value, bool) or not isinstance(value, Integral) or int(value) < minimum:
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+    return int(value)
+
+
+def _validate_fast_config(cfg, *, check_deadline: bool = True) -> SuboffGrid:
+    """Fail-closed contract for the physical, count and placement fields shared by the CPU
+    and distributed SUBOFF fast paths.  Returns the grid derived from ``L``.
+
+    Called at construction (``check_deadline=False`` keeps the wall-clock deadline checked
+    by the driver, as established for ``max_wall``) and again before the driver allocates
+    shared memory or spawns workers, so a config mutated after construction cannot reach
+    the solver either."""
+    length = _require_positive_real("L", cfg.L)
+    for name in ("re", "u_in", "eps", "rho0"):
+        _require_positive_real(name, getattr(cfg, name))
+    if check_deadline:
+        cfg.max_wall = _coerce_max_wall(cfg.max_wall)
+    _require_integer("steps", cfg.steps, 0)  # 0 = legal zero-step dump run
+    _require_integer("warm", cfg.warm, 0)
+    _require_integer("log_every", cfg.log_every, 1)
+    _require_integer("threads", cfg.threads, 0)
+    if not isinstance(cfg.mults, dict):
+        raise ValueError("mults must be a dict")
+    if cfg.init not in ("uniform", "rest"):
+        raise ValueError(f"init must be 'uniform' or 'rest', got {cfg.init!r}")
+    if cfg.stream not in ("slice", "roll"):
+        raise ValueError(f"stream must be 'slice' or 'roll', got {cfg.stream!r}")
+    if cfg.pin not in ("numa", "none"):
+        raise ValueError(f"pin must be 'numa' or 'none', got {cfg.pin!r}")
+    for name in ("wfile", "dump_final", "dump_w", "fx_file", "tag"):
+        if not isinstance(getattr(cfg, name), str):
+            raise ValueError(f"{name} must be a string")
+    grid = SuboffGrid.big(length)
+    if min(grid.nz, grid.ny, grid.nx) < 1:
+        raise ValueError("L is too small for at least one cell on every axis")
+    return grid
+
+
 @dataclass
 class SuboffFastConfig:
     L: float
@@ -123,9 +174,13 @@ class SuboffFastConfig:
     max_wall: float = 0.0  # wall-clock deadline in seconds; 0 disables it
 
     def __post_init__(self) -> None:
-        self.grid = SuboffGrid.big(float(self.L))
-        self.shape = (self.grid.nz, self.grid.ny, self.grid.nx)
-        self.tau = 0.5 + 3.0 * self.u_in * float(self.L) / self.re
+        grid = _validate_fast_config(self, check_deadline=False)
+        _require_integer("P", self.P, 1)
+        if self.P > grid.nz:
+            raise ValueError("P must be in 1..%d, got %r" % (grid.nz, self.P))
+        self.grid = grid
+        self.shape = (grid.nz, grid.ny, grid.nx)
+        self.tau = 0.5 + 3.0 * float(self.u_in) * float(self.L) / float(self.re)
         if not self.mults:
             self.mults = dict(BASE_MULTS)
 
@@ -406,8 +461,15 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
     ``max_wall`` bounds the complete driver wait; expiry terminates and reaps all workers,
     releases shared memory, and returns a structured error instead of hanging indefinitely.
     """
-    cfg.max_wall = _coerce_max_wall(cfg.max_wall)
-    assert 1 <= cfg.P <= cfg.shape[0], "P must be in 1..nz"
+    grid = _validate_fast_config(cfg)
+    _require_integer("P", cfg.P, 1)
+    if cfg.P > grid.nz:
+        raise ValueError("P must be in 1..%d, got %r" % (grid.nz, cfg.P))
+    cfg.grid = grid
+    cfg.shape = (grid.nz, grid.ny, grid.nx)
+    cfg.tau = 0.5 + 3.0 * float(cfg.u_in) * float(cfg.L) / float(cfg.re)
+    if not cfg.mults:
+        cfg.mults = dict(BASE_MULTS)
     if cfg.wfile:
         meta = os.path.splitext(cfg.wfile)[0] + ".json"
         if os.path.exists(meta):

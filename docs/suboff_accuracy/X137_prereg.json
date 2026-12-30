@@ -1,0 +1,16 @@
+{
+  "lane": "X137",
+  "kind": "audit",
+  "target": "X126",
+  "hypothesis": "X126 对 X124 的 28/28 归档复算、14/14 证据变异和 10/10 数值探针可复现，但 strict_check_bundle 不读取 bundle 的 tool/test，check_evidence 也不校验 prereg 与多数 verification 字段；因此预声明的工具、测试、命令、资源账、独立性声明和报告回执变异会被 X126 假接受，而全工件严格参考门会拒绝。",
+  "predicted_sign": "X126 两道门对工具/测试与未校验元数据变异假接受，对主 JSON/Markdown/summary/site-gate 核心变异拒绝；X137 对全部变异拒绝、对合法重排控件接受。",
+  "predicted_magnitude": "32 类预声明变异中 X126 合计假接受 >=24 类（预计 28/32），X137 严格门拒绝 32/32；8/8 合法控件通过；X126 基线 28/28 行、14/14 变异、10/10 数值探针复现。",
+  "distinguishing_experiment": "在临时副本上分别调用 X126.strict_check_bundle 与 X126.check_evidence：一组只改 X124 bundle 的 tool/test/verification 忽略字段，另一组只改 X126 verification 忽略字段；X137 参考门同时绑定五工件/六工件内容、严格 JSON 类型、重复键与原始哈希。",
+  "falsification_condition": "若 X126 基线复算失败，或 X126 假接受 <24/32，或 X137 严格门未拒绝全部 32 类变异，或合法控件 <8/8，则预测证伪并按实际结果报告。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x137_x126_adversarial_audit.py --write",
+    "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x137_test_x126_adversarial_audit.py",
+    "python3 tools/suboff_accuracy/x137_x126_adversarial_audit.py --check"
+  ],
+  "created_at": "2026-12-30T03:29:37.583622+00:00"
+}

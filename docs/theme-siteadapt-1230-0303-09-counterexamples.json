@@ -1,0 +1,76 @@
+{
+  "note": "Observed on the pre-change source (HEAD copy of suboff_fast_cpu.py) with a tiny L=4 real solver run; the post-change source rejects every configuration below at construction with ValueError.",
+  "rows": {
+    "eps_negative_inverted_hull": {
+      "accepted_at_construction": true,
+      "error_head": null,
+      "finite": true,
+      "fx_last_hex": "-0x1.4a0f6c0000000p+7",
+      "has_error": false,
+      "nerr": null,
+      "reported": null,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "eps_positive_control": {
+      "accepted_at_construction": true,
+      "error_head": null,
+      "finite": true,
+      "fx_last_hex": "0x1.0aab8c0000000p+0",
+      "has_error": false,
+      "nerr": null,
+      "reported": null,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "init_typo_silently_uniform": {
+      "accepted_at_construction": true,
+      "error_head": null,
+      "finite": true,
+      "fx_last_hex": "0x1.0aab8c0000000p+0",
+      "has_error": false,
+      "nerr": null,
+      "reported": null,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "init_uniform_control": {
+      "accepted_at_construction": true,
+      "error_head": null,
+      "finite": true,
+      "fx_last_hex": "0x1.0aab8c0000000p+0",
+      "has_error": false,
+      "nerr": null,
+      "reported": null,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "log_every_zero_deferred_crash": {
+      "accepted_at_construction": true,
+      "error_head": "ZeroDivisionError: integer modulo by zero",
+      "finite": null,
+      "fx_last_hex": null,
+      "has_error": true,
+      "nerr": 1,
+      "reported": 1,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "re_negative_negative_viscosity": {
+      "accepted_at_construction": true,
+      "error_head": "ValueError: tau must be finite and greater than 0.5",
+      "finite": null,
+      "fx_last_hex": null,
+      "has_error": true,
+      "nerr": 1,
+      "reported": 1,
+      "tau_hex": "0x1.ff43419e30015p-2"
+    },
+    "u_in_negative_reversed_inflow": {
+      "accepted_at_construction": true,
+      "error_head": "ValueError: tau must be finite and greater than 0.5",
+      "finite": null,
+      "fx_last_hex": null,
+      "has_error": true,
+      "nerr": 1,
+      "reported": 1,
+      "tau_hex": "0x1.ff43419e30015p-2"
+    }
+  },
+  "schema": "tensorlbm.siteadapt.config-contract-counterexamples/1"
+}

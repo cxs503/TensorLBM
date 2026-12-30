@@ -31,6 +31,7 @@ from benchmarks.theme_siteadapt_1229_1559_62_gemm_consistency import (  # noqa: 
     THRESHOLD,
     _initial_state,
     _run_path,
+    _difference,
     compare_metrics,
 )
 from tensorlbm import gemm_step as gemm_step_module  # noqa: E402
@@ -40,6 +41,13 @@ SCHEMA_VERSION = 1
 BACKENDS = ("torch", "smallk")
 FORMS = ("split", "packed")
 PATHS = ("eager", *FORMS)
+PROBE_SHAPES = ((4, 19), (19, 29), (19, 4), (19, 6))
+CELLS = math.prod(CASE["grid_nz_ny_nx"])
+METRIC_DEFINITIONS = {
+    "cd": "signed Fx / (0.5*rho0*U^2*pi*radius^2), lattice units",
+    "kinetic_energy": "0.5*sum(fluid_weight*rho*|u|^2), lattice units",
+    "final_state": "max elementwise relative difference of final populations",
+}
 ENV_VAR = "TENSORLBM_GEMM_MM"
 DEFAULT_OUT = ROOT / "docs" / "theme_siteadapt_1230_0003_31" / "results.json"
 SOURCE_FILES = (
@@ -133,8 +141,8 @@ def _smallk_probe() -> dict:
     _require(info.get("available") is True, "small-K kernel is unavailable")
     generator = torch.Generator().manual_seed(3100)
     calls = []
-    for rows, inner in ((4, 19), (19, 29), (19, 4), (19, 6)):
-        cells = CASE["grid_nz_ny_nx"][0] * CASE["grid_nz_ny_nx"][1] * CASE["grid_nz_ny_nx"][2]
+    for rows, inner in PROBE_SHAPES:
+        cells = CELLS
         a = torch.randn((rows, inner), generator=generator, dtype=torch.float64)
         x = torch.randn((inner, cells), generator=generator, dtype=torch.float64)
         got = small_k_gemm.small_k_mm(a, x)
@@ -225,11 +233,7 @@ def run_case(*, threads: int = 1) -> dict:
         "torch_version": torch.__version__,
         "python_version": sys.version.split()[0],
         "threshold_max_rel": THRESHOLD,
-        "metric_definitions": {
-            "cd": "signed Fx / (0.5*rho0*U^2*pi*radius^2), lattice units",
-            "kinetic_energy": "0.5*sum(fluid_weight*rho*|u|^2), lattice units",
-            "final_state": "max elementwise relative difference of final populations",
-        },
+        "metric_definitions": METRIC_DEFINITIONS,
         "backend_contract": {
             "environment_variable": ENV_VAR,
             "backends": list(BACKENDS),
@@ -283,8 +287,19 @@ def _validate_metric(metric: object, *, threshold: float, name: str) -> None:
 
 def _validate_comparison(row: object, *, threshold: float, steps: int, name: str) -> None:
     _require(isinstance(row, dict), f"{name} must be an object")
+    _require(
+        set(row) == {"cd", "kinetic_energy", "final_state", "checks", "pass"},
+        f"{name} has invalid keys",
+    )
     for metric_name in ("cd", "kinetic_energy", "final_state"):
         _require(metric_name in row, f"{name}.{metric_name} is required")
+        expected_keys = {"max_abs", "max_rel"}
+        if metric_name in ("cd", "kinetic_energy"):
+            expected_keys.add("argmax_rel_step_1based")
+        _require(
+            isinstance(row[metric_name], dict) and set(row[metric_name]) == expected_keys,
+            f"{name}.{metric_name} has invalid keys",
+        )
         _validate_metric(row[metric_name], threshold=threshold, name=f"{name}.{metric_name}")
     for metric_name in ("cd", "kinetic_energy"):
         argmax = row[metric_name].get("argmax_rel_step_1based")
@@ -310,6 +325,10 @@ def _validate_paths(paths: object, *, steps: int, name: str) -> None:
     for form in PATHS:
         row = paths[form]
         _require(isinstance(row, dict), f"{name}.{form} must be an object")
+        _require(
+            set(row) == {"cd", "kinetic_energy", "final_state_sha256"},
+            f"{name}.{form} has invalid keys",
+        )
         _validate_history(
             row.get("cd"), steps=steps, name=f"{name}.{form}.cd", nonzero=True
         )
@@ -323,6 +342,41 @@ def _validate_paths(paths: object, *, steps: int, name: str) -> None:
         _require(
             isinstance(digest, str) and _SHA256_RE.fullmatch(digest) is not None,
             f"{name}.{form}.final_state_sha256 is invalid",
+        )
+
+
+def _validate_reported_history_metric(
+    reported: dict,
+    reference: dict,
+    candidate: dict,
+    metric: str,
+    *,
+    name: str,
+) -> None:
+    """Recompute a history metric instead of trusting the reported summary."""
+    expected = _difference(reference[metric], candidate[metric])
+    for key in ("max_abs", "max_rel", "argmax_rel_step_1based"):
+        _require(
+            reported[metric].get(key) == expected[key],
+            f"{name}.{metric}.{key} does not match the archived histories",
+        )
+
+
+def _validate_final_state_consistency(
+    reference: dict, candidate: dict, comparison: dict, *, name: str
+) -> None:
+    """Check the hash/metric invariants that are possible without raw populations."""
+    same_hash = reference["final_state_sha256"] == candidate["final_state_sha256"]
+    metric = comparison["final_state"]
+    if same_hash:
+        _require(
+            metric["max_abs"] == 0.0 and metric["max_rel"] == 0.0,
+            f"{name}.final_state must be zero when hashes match",
+        )
+    else:
+        _require(
+            metric["max_abs"] > 0.0,
+            f"{name}.final_state must be nonzero when hashes differ",
         )
 
 
@@ -358,14 +412,11 @@ def verify_evidence(data: object, *, expected_sources: dict[str, str] | None = N
         )
     definitions = data.get("metric_definitions")
     _require(isinstance(definitions, dict), "metric_definitions must be an object")
-    _require(
-        set(definitions) == {"cd", "kinetic_energy", "final_state"}
-        and all(isinstance(value, str) and value for value in definitions.values()),
-        "metric_definitions is incomplete",
-    )
+    _require(definitions == METRIC_DEFINITIONS, "metric_definitions do not match the frozen contract")
     contract = data.get("backend_contract")
     _require(
         isinstance(contract, dict)
+        and set(contract) == {"environment_variable", "backends"}
         and contract.get("environment_variable") == ENV_VAR
         and contract.get("backends") == list(BACKENDS),
         "backend_contract is invalid",
@@ -374,6 +425,7 @@ def verify_evidence(data: object, *, expected_sources: dict[str, str] | None = N
     sources = data.get("source_sha256")
     expected = _source_hashes() if expected_sources is None else expected_sources
     _require(isinstance(sources, dict), "source_sha256 must be an object")
+    _require(set(sources) == set(expected), "source_sha256 keys do not match the contract")
     for relative, digest in expected.items():
         _require(
             sources.get(relative) == digest,
@@ -382,16 +434,20 @@ def verify_evidence(data: object, *, expected_sources: dict[str, str] | None = N
 
     probe = data.get("smallk_probe")
     _require(isinstance(probe, dict) and probe.get("available") is True, "smallk_probe is unavailable")
+    _require(set(probe) == {"available", "calls"}, "smallk_probe has invalid keys")
     calls = probe.get("calls")
     _require(isinstance(calls, list) and len(calls) == 4, "smallk_probe must contain four calls")
+    expected_shapes = [[rows, inner, CELLS] for rows, inner in PROBE_SHAPES]
     for index, call in enumerate(calls):
         _require(isinstance(call, dict), f"smallk_probe.calls[{index}] must be an object")
+        _require(
+            set(call) == {"shape", "returned_tensor", "max_abs", "max_rel"},
+            f"smallk_probe.calls[{index}] has invalid keys",
+        )
         shape = call.get("shape")
         _require(
-            isinstance(shape, list)
-            and len(shape) == 3
-            and all(isinstance(v, int) and not isinstance(v, bool) and v > 0 for v in shape),
-            f"smallk_probe.calls[{index}].shape is invalid",
+            shape == expected_shapes[index],
+            f"smallk_probe.calls[{index}].shape does not match the frozen probe",
         )
         _require(call.get("returned_tensor") is True, f"smallk_probe.calls[{index}] fell back")
         _validate_metric(
@@ -406,6 +462,11 @@ def verify_evidence(data: object, *, expected_sources: dict[str, str] | None = N
     for backend in BACKENDS:
         row = backends[backend]
         _require(isinstance(row, dict), f"backends.{backend} must be an object")
+        _require(
+            set(row)
+            == {"requested_backend", "resolved_backend", "smallk_dispatch", "paths", "comparisons_vs_eager"},
+            f"backends.{backend} has invalid keys",
+        )
         _require(row.get("requested_backend") == backend, f"backends.{backend} request mismatch")
         _require(row.get("resolved_backend") == backend, f"backends.{backend} resolution mismatch")
         dispatch = row.get("smallk_dispatch")
@@ -440,6 +501,20 @@ def verify_evidence(data: object, *, expected_sources: dict[str, str] | None = N
                 steps=steps,
                 name=f"backends.{backend}.comparisons_vs_eager.{form}",
             )
+            for metric in ("cd", "kinetic_energy"):
+                _validate_reported_history_metric(
+                    comparisons[form],
+                    row["paths"]["eager"],
+                    row["paths"][form],
+                    metric,
+                    name=f"backends.{backend}.comparisons_vs_eager.{form}",
+                )
+            _validate_final_state_consistency(
+                row["paths"]["eager"],
+                row["paths"][form],
+                comparisons[form],
+                name=f"backends.{backend}.comparisons_vs_eager.{form}",
+            )
 
     cross = data.get("comparisons_cross_backend")
     _require(isinstance(cross, dict), "comparisons_cross_backend must be an object")
@@ -447,6 +522,20 @@ def verify_evidence(data: object, *, expected_sources: dict[str, str] | None = N
     for form in FORMS:
         _validate_comparison(
             cross[form], threshold=THRESHOLD, steps=steps, name=f"cross_backend.{form}"
+        )
+        for metric in ("cd", "kinetic_energy"):
+            _validate_reported_history_metric(
+                cross[form],
+                backends["torch"]["paths"][form],
+                backends["smallk"]["paths"][form],
+                metric,
+                name=f"cross_backend.{form}",
+            )
+        _validate_final_state_consistency(
+            backends["torch"]["paths"][form],
+            backends["smallk"]["paths"][form],
+            cross[form],
+            name=f"cross_backend.{form}",
         )
     _require(data.get("all_pass") is True, "all_pass must be true")
 

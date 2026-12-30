@@ -1,0 +1,35 @@
+{
+  "scope": "Historical SUBOFF fast CPU and distributed configuration contract audit, including negative controls and archived test receipts.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "src/tensorlbm/suboff_fast_cpu.py",
+    "src/tensorlbm/suboff_fast_dist.py",
+    "tools/theme-siteadapt-1230-0303-09_config_contract_check.py",
+    "tests/test_theme_siteadapt_1230_0303_09_config_contract.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "documentation": [
+    "docs/architecture/migrations/suboff-fast-config-and-t12-contract-2026-12-30.json",
+    "docs/theme-siteadapt-1230-0303-09-report.md"
+  ],
+  "results": [
+    "docs/theme-siteadapt-1230-0303-09-after.json"
+  ],
+  "evidence": [
+    "docs/theme-siteadapt-1230-0303-09-before.json",
+    "docs/theme-siteadapt-1230-0303-09-counterexamples.json",
+    "docs/theme-siteadapt-1230-0303-09_pytest_deadline.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_dist_failure.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_fast_cpu.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_fast_dist.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_gemm_routes.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_new.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_preexisting_0044_44.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_preexisting_1943_42.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_smoke_launcher.txt",
+    "docs/theme-siteadapt-1230-0303-09_pytest_soft_hard.txt"
+  ]
+}

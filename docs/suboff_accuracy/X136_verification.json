@@ -1,0 +1,72 @@
+{
+  "schema": "suboff-accuracy-x136-verification/v1",
+  "checks": {
+    "selftest": {
+      "command": "python3 tools/suboff_accuracy/x136_x132_adversarial_audit.py --selftest",
+      "exit_code": 0,
+      "wall_s": 0.7033638805150986,
+      "stdout_tail": "{\"ok\": true, \"summary\": {\"baseline_pass\": true, \"clean_control_pass\": true, \"max_baseline_independent_relative_error\": 3.68660124718245e-15, \"max_baseline_relative_error\": 0.0, \"n_baseline_hash_matches\": 89, \"n_baseline_independent_row_matches\": 94, \"n_baseline_mutations\": 16, \"n_baseline_row_matches\": 94, \"n_baseline_rows\": 94, \"n_baseline_source_files\": 89, \"n_baseline_x132_rejections\": 16, \"n_baseline_x136_rejections\": 16, \"n_baseline_x21_accepts\": 16, \"n_new_mutations\": 16, \"n_x132_false_accepts\": 15, \"n_x136_strict_rejections\": 16, \"strict_reference_pass\": true, \"target_gate_pass\": false}}",
+      "stderr_tail": ""
+    },
+    "expected_fail_closed_check": {
+      "command": "python3 tools/suboff_accuracy/x136_x132_adversarial_audit.py --check",
+      "exit_code": 1,
+      "wall_s": 0.668876089155674,
+      "stdout_tail": "{\"errors\": [], \"gate_pass\": false, \"ok\": true, \"strict_reference_pass\": true, \"summary\": {\"baseline_pass\": true, \"clean_control_pass\": true, \"max_baseline_independent_relative_error\": 3.68660124718245e-15, \"max_baseline_relative_error\": 0.0, \"n_baseline_hash_matches\": 89, \"n_baseline_independent_row_matches\": 94, \"n_baseline_mutations\": 16, \"n_baseline_row_matches\": 94, \"n_baseline_rows\": 94, \"n_baseline_source_files\": 89, \"n_baseline_x132_rejections\": 16, \"n_baseline_x136_rejections\": 16, \"n_baseline_x21_accepts\": 16, \"n_new_mutations\": 16, \"n_x132_false_accepts\": 15, \"n_x136_strict_rejections\": 16, \"strict_reference_pass\": true, \"target_gate_pass\": false}}",
+      "stderr_tail": ""
+    },
+    "pytest": {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x136_test_x132_adversarial_audit.py tools/suboff_accuracy/x132_test_x21_adversarial_audit.py tools/suboff_accuracy/x21_test_implied_re_audit.py",
+      "exit_code": 0,
+      "wall_s": 5.476672001183033,
+      "stdout_tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n195 passed, 1 warning in 4.69s",
+      "stderr_tail": "",
+      "passed": 195,
+      "failed": 0,
+      "skipped": 0
+    },
+    "site_gate": [
+      {
+        "path": "tools/suboff_accuracy/x136_x132_adversarial_audit.py",
+        "exit_code": 0,
+        "result": "[]"
+      },
+      {
+        "path": "tools/suboff_accuracy/x136_test_x132_adversarial_audit.py",
+        "exit_code": 0,
+        "result": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X136_prereg.json",
+        "exit_code": 0,
+        "result": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X136_x132_adversarial_audit.json",
+        "exit_code": 0,
+        "result": "[]"
+      },
+      {
+        "path": "docs/suboff_accuracy/X136_x132_adversarial_audit.md",
+        "exit_code": 0,
+        "result": "[]"
+      }
+    ],
+    "git_diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.04063532128930092,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  },
+  "prereg_sha256": "4b36875162ddbcd091cd1f6d9c2d520a3ee7ab9615b1d230b9399a095dfdab99",
+  "summary": {
+    "selftest_exit_code": 0,
+    "check_exit_code": 1,
+    "check_exit_code_expected": 1,
+    "pytest_passed": 195,
+    "site_gate_all_empty": true,
+    "git_diff_check_exit_code": 0
+  }
+}

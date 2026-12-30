@@ -1,0 +1,36 @@
+{
+  "lane": "X135",
+  "kind": "audit",
+  "target": "X134",
+  "hypothesis": "X134 的严格参考门在预算恒等式、类别语义和行身份三类合同上 fail-open：预声明 23 个单变量变异全部被其判为 ELIGIBLE；独立更严格参考门应全部拒绝，同时保留成本-only 与完整预算等合法控件。",
+  "predicted_sign": "X134 reference false-accepts; X135 strict reference rejects.",
+  "predicted_magnitude": "23/23 X134 false accepts; 23/23 X135 strict rejections; 8/8 legal controls accepted; X134 baseline 35/35 target defects and 7/7 original controls reproduced.",
+  "distinguishing_experiment": "从同一合法行出发，每次只改一个预算恒等式/类别类型/行身份字段；分别调用 X134.reference_selection_status 与 X135 独立严格门，并用完整预算、成本-only 预算、字符串类别、零 Mach、L=120、grade B 等正控排除“一律拒绝”。",
+  "falsification_condition": "若 X134 拒绝任一预声明变异，或 X135 严格门接受任一变异，或 X135 拒绝任一合法控件，则假设证伪。",
+  "planned_runs": [
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x135_x134_adversarial_audit.py --check",
+    "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x135_test_x134_adversarial_audit.py"
+  ],
+  "created_at": "2026-12-30T03:12:27.251183+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T03:14:57.086293+00:00",
+      "observed": {
+        "x134_baseline_artifact_reproduced": true,
+        "x134_source_hashes": "5/5",
+        "x134_budget_rows": "4/4",
+        "x134_target_defects": "35/35",
+        "x134_original_controls": "7/7",
+        "x135_probes": 23,
+        "x134_false_accepts": 23,
+        "x135_strict_rejections": 23,
+        "x135_legal_controls": "8/8",
+        "x135_pytest": "82 passed",
+        "combined_pytest": "186 passed",
+        "site_gate": "4/4 []",
+        "check_rc": 0
+      },
+      "conclusion": "Preregistered hypothesis supported; disposition REQUEST_CHANGES to X134; pending independent review."
+    }
+  ]
+}

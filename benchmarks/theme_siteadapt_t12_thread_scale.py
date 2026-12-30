@@ -51,6 +51,8 @@ DEFAULT_WARMUP = 3
 WORKER_TIMEOUT_S = 120.0
 MIN_WORKER_BUDGET_S = 0.25
 TAU = 0.8  # BGK relaxation time for the collision step
+_MIN_SEED = -(1 << 63)
+_MAX_SEED = (1 << 64) - 1
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -69,6 +71,22 @@ def _validate_max_duration(value: object) -> None:
         return
     if not _is_finite_number(value) or value < 0:
         raise ValueError("max_duration_s must be None or a finite non-negative number")
+
+
+def _validate_git_sha(value: object) -> None:
+    if value is None:
+        return
+    if (
+        not isinstance(value, str)
+        or len(value) != 40
+        or any(character not in "0123456789abcdef" for character in value)
+    ):
+        raise ValueError("git_sha must be null or a 40-character lowercase hexadecimal SHA")
+
+
+def _validate_seed(value: object) -> None:
+    if not _is_int(value) or not _MIN_SEED <= value <= _MAX_SEED:
+        raise ValueError(f"seed must be an integer in [{_MIN_SEED}, {_MAX_SEED}]")
 
 
 def _git_sha(timeout: float | None = None) -> str | None:
@@ -106,6 +124,37 @@ def _thread_list(requested: list[int]) -> list[int] | None:
     """Requested thread counts, capped at the allowed core count."""
     cap = _allowed_cores()
     return [t for t in requested if 1 <= t <= cap]
+
+
+def _validate_run_config(
+    *,
+    threads: object,
+    repeats: object,
+    warmup: object,
+    seed: object,
+    git_sha: object,
+    max_duration_s: object,
+) -> list[int]:
+    """Validate the complete parent configuration before any worker starts."""
+    _validate_max_duration(max_duration_s)
+    if not isinstance(threads, list):
+        raise ValueError("threads must be a list of positive integers")
+    if not threads:
+        raise ValueError("threads must not be empty")
+    if any(not _is_int(value) or value < 1 for value in threads):
+        raise ValueError("threads must be a list of positive integers")
+    if len(set(threads)) != len(threads):
+        raise ValueError("threads must not contain duplicate counts")
+    if not _is_int(repeats) or repeats < 1:
+        raise ValueError("repeats must be a positive integer")
+    if not _is_int(warmup) or warmup < 0:
+        raise ValueError("warmup must be a non-negative integer")
+    _validate_seed(seed)
+    _validate_git_sha(git_sha)
+    resolved = _thread_list(threads)
+    if not resolved:
+        raise ValueError("no usable thread counts remain after the affinity cap")
+    return resolved
 
 
 def _median_ms(samples: list[float]) -> float:
@@ -204,53 +253,176 @@ def _recommend(rows: list[dict[str, object]]) -> dict[str, object]:
 
 
 def _validate_report(report: dict[str, object]) -> None:
-    """Raise ``ValueError`` on any structural or numerical inconsistency."""
+    """Raise ``ValueError`` on structural, identity, or numerical inconsistency."""
     if report.get("schema") != SCHEMA_VERSION:
         raise ValueError(f"unexpected schema: {report.get('schema')!r}")
-    if not isinstance(report.get("threads"), list) or not all(
-        _is_int(t) for t in report["threads"]
-    ):
+    threads = report.get("threads")
+    if not isinstance(threads, list) or not all(_is_int(value) and value >= 1 for value in threads):
         raise ValueError("threads must be a list of positive integers")
-    if not report["threads"]:
+    if not threads:
         raise ValueError("threads must not be empty")
+    if len(set(threads)) != len(threads):
+        raise ValueError("threads must not contain duplicate counts")
     if not _is_int(report.get("repeats")) or report["repeats"] < 1:
         raise ValueError("repeats must be a positive integer")
     if not _is_int(report.get("warmup")) or report["warmup"] < 0:
         raise ValueError("warmup must be a non-negative integer")
+
     for section in ("gemm", "step"):
-        if not isinstance(report.get(section), list) or not report[section]:
+        workloads = report.get(section)
+        if not isinstance(workloads, list) or not workloads:
             raise ValueError(f"{section} must be a non-empty list")
-        for workload in report[section]:
+        for workload in workloads:
+            if not isinstance(workload, dict):
+                raise ValueError(f"{section} workloads must be dictionaries")
             rows = workload.get("rows")
             if not isinstance(rows, list) or not rows:
                 raise ValueError(f"{section} workload rows must be a non-empty list")
-            if len(rows) != len(report["threads"]):
+            if len(rows) != len(threads):
                 raise ValueError(
-                    f"{section} workload has {len(rows)} rows but {len(report['threads'])} threads"
+                    f"{section} workload has {len(rows)} rows but {len(threads)} threads"
                 )
+            if section == "gemm":
+                workload_shape = workload.get("shape")
+                if workload_shape is not None and (
+                    not isinstance(workload_shape, list)
+                    or len(workload_shape) != 3
+                    or any(not _is_int(size) or size < 1 for size in workload_shape)
+                ):
+                    raise ValueError("gemm workload shape must contain three positive integers")
+            else:
+                workload_grid = workload.get("grid")
+                workload_cells = workload.get("cells")
+                if workload_grid is not None and (
+                    not _is_int(workload_grid) or workload_grid < 1
+                ):
+                    raise ValueError("step workload grid must be a positive integer")
+                if workload_cells is not None and (
+                    not _is_int(workload_cells) or workload_cells < 1
+                ):
+                    raise ValueError("step workload cells must be a positive integer")
+                if (
+                    workload_grid is not None
+                    and workload_cells is not None
+                    and workload_cells != workload_grid**3
+                ):
+                    raise ValueError("step workload cells must equal grid cubed")
+
+            seen_threads: set[int] = set()
             for row in rows:
-                if not _is_int(row.get("threads")) or row["threads"] < 1:
+                if not isinstance(row, dict):
+                    raise ValueError(f"{section} workload rows must be dictionaries")
+                row_threads = row.get("threads")
+                if not _is_int(row_threads) or row_threads < 1:
                     raise ValueError("row threads must be a positive integer")
-                if not _is_finite_number(row.get("median_ms")) or row["median_ms"] < 0:
-                    raise ValueError("row medians must be a non-negative finite number")
-                if not _is_finite_number(row.get("min_ms")) or row["min_ms"] < 0:
-                    raise ValueError("row min_ms must be a non-negative finite number")
-                if not _is_finite_number(row.get("max_ms")) or row["max_ms"] < 0:
-                    raise ValueError("row max_ms must be a non-negative finite number")
-                if row["min_ms"] > row["median_ms"] or row["median_ms"] > row["max_ms"]:
+                if row_threads not in threads:
+                    raise ValueError("row threads must be one of report.threads")
+                if row_threads in seen_threads:
+                    raise ValueError("row threads must be unique within each workload")
+                seen_threads.add(row_threads)
+
+                median = row.get("median_ms")
+                minimum = row.get("min_ms")
+                maximum = row.get("max_ms")
+                timing_fields = (
+                    ("median_ms", median),
+                    ("min_ms", minimum),
+                    ("max_ms", maximum),
+                )
+                for name, value in timing_fields:
+                    if not _is_finite_number(value) or value < 0:
+                        raise ValueError(f"row {name} must be a non-negative finite number")
+                if minimum > median or median > maximum:
                     raise ValueError("row min/median/max ordering is inconsistent")
-            rec = workload.get("recommended")
-            if not isinstance(rec, dict):
+
+                samples = row.get("samples_ms")
+                if samples is not None:
+                    if not isinstance(samples, list) or len(samples) != report["repeats"]:
+                        raise ValueError("row samples_ms must contain exactly repeats values")
+                    if any(
+                        not _is_finite_number(value) or value < 0 for value in samples
+                    ):
+                        raise ValueError("row samples_ms must contain non-negative finite numbers")
+                    if median != float(statistics.median(samples)):
+                        raise ValueError("row median_ms is inconsistent with samples_ms")
+                    if minimum != min(samples) or maximum != max(samples):
+                        raise ValueError("row min/max_ms is inconsistent with samples_ms")
+
+                if section == "gemm":
+                    row_shape = row.get("shape")
+                    if row_shape is not None:
+                        if (
+                            not isinstance(row_shape, list)
+                            or len(row_shape) != 3
+                            or any(not _is_int(size) or size < 1 for size in row_shape)
+                        ):
+                            raise ValueError("gemm row shape must contain three positive integers")
+                        if workload_shape is not None and row_shape != workload_shape:
+                            raise ValueError("gemm row shape does not match its workload")
+                else:
+                    row_grid = row.get("grid")
+                    row_cells = row.get("cells")
+                    if row_grid is not None and (
+                        not _is_int(row_grid) or row_grid < 1
+                    ):
+                        raise ValueError("step row grid must be a positive integer")
+                    if row_cells is not None and (
+                        not _is_int(row_cells) or row_cells < 1
+                    ):
+                        raise ValueError("step row cells must be a positive integer")
+                    if row_grid is not None and row_cells is not None and row_cells != row_grid**3:
+                        raise ValueError("step row cells must equal grid cubed")
+                    if (
+                        workload_grid is not None
+                        and row_grid is not None
+                        and row_grid != workload_grid
+                    ):
+                        raise ValueError("step row grid does not match its workload")
+                    if (
+                        workload_cells is not None
+                        and row_cells is not None
+                        and row_cells != workload_cells
+                    ):
+                        raise ValueError("step row cells does not match its workload")
+
+            recommended = workload.get("recommended")
+            if not isinstance(recommended, dict):
                 raise ValueError("workload recommended must be a dict")
-            if not _is_int(rec.get("recommended_threads")) or rec["recommended_threads"] < 1:
+            recommended_threads = recommended.get("recommended_threads")
+            if not _is_int(recommended_threads) or recommended_threads < 1:
                 raise ValueError("recommended_threads must be a positive integer")
-            if rec["recommended_threads"] not in report["threads"]:
+            if recommended_threads not in threads:
                 raise ValueError("recommended_threads must be one of the tested thread counts")
-            if (
-                not _is_finite_number(rec.get("full_core_penalty_ratio"))
-                or rec["full_core_penalty_ratio"] < 1.0
-            ):
+            penalty = recommended.get("full_core_penalty_ratio")
+            if not _is_finite_number(penalty) or penalty < 1.0:
                 raise ValueError("full_core_penalty_ratio must be a finite number >= 1")
+
+            best = min(rows, key=lambda row: float(row["median_ms"]))
+            full = max(rows, key=lambda row: int(row["threads"]))
+            if recommended_threads != best["threads"]:
+                raise ValueError("recommended_threads is not the lowest-median row")
+            if recommended.get("best_median_ms") != best["median_ms"]:
+                raise ValueError("recommended best_median_ms is inconsistent with rows")
+            if recommended.get("full_core_threads") != full["threads"]:
+                raise ValueError("recommended full_core_threads is inconsistent with rows")
+            if recommended.get("full_core_median_ms") != full["median_ms"]:
+                raise ValueError("recommended full_core_median_ms is inconsistent with rows")
+            if best["median_ms"] <= 0:
+                raise ValueError("recommended best median must be positive")
+            expected_penalty = float(full["median_ms"]) / float(best["median_ms"])
+            if penalty != expected_penalty:
+                raise ValueError("recommended full_core_penalty_ratio is inconsistent with rows")
+
+    if "git_sha" in report:
+        _validate_git_sha(report["git_sha"])
+    if "seed" in report:
+        _validate_seed(report["seed"])
+    if "duration_s" in report and (
+        not _is_finite_number(report["duration_s"]) or report["duration_s"] < 0
+    ):
+        raise ValueError("duration_s must be a non-negative finite number")
+    if "machine_class" in report and report["machine_class"] not in {"arm64", "x86-64", "other"}:
+        raise ValueError("machine_class must be arm64, x86-64, or other")
 
 
 def _worker_main(threads: int, repeats: int, warmup: int, seed: int, out_path: Path) -> int:
@@ -295,10 +467,14 @@ def run_benchmark(
     deadline: budgets below the worker startup reserve fail before spawning,
     and each worker plus git metadata is bounded by the remaining budget.
     """
-    _validate_max_duration(max_duration_s)
-    thread_list = _thread_list(list(threads) if threads is not None else list(DEFAULT_THREADS))
-    if not thread_list:
-        raise ValueError("no usable thread counts (allowed core count < 1)")
+    thread_list = _validate_run_config(
+        threads=list(DEFAULT_THREADS) if threads is None else threads,
+        repeats=repeats,
+        warmup=warmup,
+        seed=seed,
+        git_sha=git_sha,
+        max_duration_s=max_duration_s,
+    )
     start = time.perf_counter()
     deadline = None if max_duration_s is None else time.monotonic() + max_duration_s
     if max_duration_s is not None and max_duration_s < MIN_WORKER_BUDGET_S:

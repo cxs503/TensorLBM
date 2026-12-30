@@ -68,6 +68,8 @@ import numpy as np
 from tensorlbm.suboff_fast_cpu import (
     SuboffFastConfig,
     SuboffGrid,
+    _require_integer,
+    _validate_fast_config,
     drag_coefficient,
     fluid_weight_slab,
     numa_cpus,
@@ -146,6 +148,33 @@ def loopback_address() -> str:
 # --------------------------------------------------------------------------- #
 # config
 # --------------------------------------------------------------------------- #
+def _validate_dist_config(cfg, *, check_deadline: bool = True) -> SuboffGrid:
+    """Fail-closed contract for the distributed fast-path placement fields on top of the
+    shared physical/count checks in ``_validate_fast_config``."""
+    grid = _validate_fast_config(cfg, check_deadline=check_deadline)
+    _require_integer("n_nodes", cfg.n_nodes, 1)
+    _require_integer("p_local", cfg.p_local, 1)
+    _require_integer("node", cfg.node, 0)
+    if cfg.node >= cfg.n_nodes:
+        raise ValueError("node must be smaller than n_nodes")
+    _require_integer("nstrip", cfg.nstrip, 1)
+    _require_integer("halo_groups", cfg.halo_groups, 1)
+    _require_integer("local_rank", cfg.local_rank, 0)
+    if cfg.local_rank >= cfg.p_local:
+        raise ValueError("local_rank must be smaller than p_local")
+    if cfg.mode not in ("driver", "fullnode"):
+        raise ValueError(f"mode must be 'driver' or 'fullnode', got {cfg.mode!r}")
+    if not isinstance(cfg.overlap, bool):
+        raise ValueError("overlap must be a bool")
+    for name in ("balance_file", "master_addr"):
+        if not isinstance(getattr(cfg, name), str):
+            raise ValueError(f"{name} must be a string")
+    _require_integer("master_port", cfg.master_port, 0)
+    if int(cfg.master_port) > 65535:
+        raise ValueError("master_port must be in 0..65535")
+    return grid
+
+
 @dataclass
 class SuboffFastDistConfig:
     """Two-level z-decomposition config.
@@ -187,14 +216,17 @@ class SuboffFastDistConfig:
     max_wall: float = 0.0  # >0: stop the timed loop (collectively) after this many seconds
 
     def __post_init__(self) -> None:
-        self.grid = SuboffGrid.big(float(self.L))
-        self.shape = (self.grid.nz, self.grid.ny, self.grid.nx)
-        self.tau = 0.5 + 3.0 * self.u_in * float(self.L) / self.re
+        grid = _validate_dist_config(self, check_deadline=False)
+        self.grid = grid
+        self.shape = (grid.nz, grid.ny, grid.nx)
+        self.tau = 0.5 + 3.0 * float(self.u_in) * float(self.L) / float(self.re)
         if not self.mults:
             from tensorlbm.suboff_fast_cpu import BASE_MULTS
 
             self.mults = dict(BASE_MULTS)
-        self.P = self.n_nodes * self.p_local  # global slab count
+        self.P = int(self.n_nodes) * int(self.p_local)  # global slab count
+        if self.P > grid.nz:
+            raise ValueError("P must be in 1..%d, got %r" % (grid.nz, self.P))
 
     def bounds(self) -> list[tuple[int, int]]:
         """(z0, nzl) of every global slab; equal split unless ``balance_file`` is given."""
@@ -869,6 +901,7 @@ def _fullnode_rank(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
     With ``overlap`` the two boundary planes of a slab that feed an inter-node link are collided
     first and posted immediately, so the bulk collision runs while the messages are on the wire.
     """
+    _validate_dist_config(cfg)
     import torch
     import torch.distributed as dist
 
@@ -1325,6 +1358,17 @@ def _fullnode_rank(cfg: SuboffFastDistConfig, out_dir: str) -> dict:
 # --------------------------------------------------------------------------- #
 def run_suboff_fast_dist(cfg: SuboffFastDistConfig, out_dir: str = ".") -> dict:
     """Run this node's driver.  Returns the per-node SRES record (dict)."""
+    grid = _validate_dist_config(cfg)
+    cfg.grid = grid
+    cfg.shape = (grid.nz, grid.ny, grid.nx)
+    cfg.tau = 0.5 + 3.0 * float(cfg.u_in) * float(cfg.L) / float(cfg.re)
+    cfg.P = int(cfg.n_nodes) * int(cfg.p_local)
+    if cfg.P > grid.nz:
+        raise ValueError("P must be in 1..%d, got %r" % (grid.nz, cfg.P))
+    if not cfg.mults:
+        from tensorlbm.suboff_fast_cpu import BASE_MULTS
+
+        cfg.mults = dict(BASE_MULTS)
     os.makedirs(out_dir, exist_ok=True)
     return _driver(cfg, out_dir)
 

@@ -1,0 +1,1190 @@
+{
+  "invalid": [
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero length divides the grid scale",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative length yields negative grid sizes",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite length",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_inf",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite length",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_string",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "wrong type reaches float()/round()",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_bool",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "bool passes as an int without a type check",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_complex",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "complex is not a real scalar",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "L is too small for at least one cell on every axis",
+      "name": "L_subcell",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "positive but rounds to a zero-cell axis",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "re must be a finite positive real scalar",
+      "name": "re_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "division by zero in tau",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "re must be a finite positive real scalar",
+      "name": "re_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative viscosity tau < 0.5",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "re must be a finite positive real scalar",
+      "name": "re_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite tau",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "re must be a finite positive real scalar",
+      "name": "re_inf",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "tau collapses to 0.5",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "u_in must be a finite positive real scalar",
+      "name": "u_in_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "degenerate zero-speed flow",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "u_in must be a finite positive real scalar",
+      "name": "u_in_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "reversed inflow and tau < 0.5",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "u_in must be a finite positive real scalar",
+      "name": "u_in_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite inflow",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "u_in must be a finite positive real scalar",
+      "name": "u_in_inf",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite inflow",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "eps must be a finite positive real scalar",
+      "name": "eps_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero soft bandwidth divides the SDF ratio",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "eps must be a finite positive real scalar",
+      "name": "eps_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative bandwidth inverts the hull mask",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "eps must be a finite positive real scalar",
+      "name": "eps_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite soft weight",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "eps must be a finite positive real scalar",
+      "name": "eps_inf",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "weight collapses to the constant 0.5",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "rho0 must be a finite positive real scalar",
+      "name": "rho0_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero equilibrium density",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "rho0 must be a finite positive real scalar",
+      "name": "rho0_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative equilibrium density",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "rho0 must be a finite positive real scalar",
+      "name": "rho0_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite density",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "steps must be an integer >= 0",
+      "name": "steps_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "silent success with zero force rows",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "steps must be an integer >= 0",
+      "name": "steps_float",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-integral step count reaches range()",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "steps must be an integer >= 0",
+      "name": "steps_bool",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "bool step count accepted as 1",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "warm must be an integer >= 0",
+      "name": "warm_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative warm-up silently skipped",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "warm must be an integer >= 0",
+      "name": "warm_float",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-integral warm-up",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "log_every must be an integer >= 1",
+      "name": "log_every_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "deferred ZeroDivisionError in the worker",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "log_every must be an integer >= 1",
+      "name": "log_every_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative sampling period",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "P must be an integer >= 1",
+      "name": "P_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "no slabs allocated",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "P must be an integer >= 1",
+      "name": "P_bool",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "bool slab count",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "P must be in 1..8, got 10000",
+      "name": "P_above_nz",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "more slabs than z-planes",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "init must be 'uniform' or 'rest', got 'Rest'",
+      "name": "init_wrong_case",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "typo silently degrades to uniform",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "init must be 'uniform' or 'rest', got 'typo'",
+      "name": "init_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown mode silently degrades to uniform",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "init must be 'uniform' or 'rest', got 1",
+      "name": "init_int",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "wrong type for an enum field",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "stream must be 'slice' or 'roll', got 'copy'",
+      "name": "stream_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown stream mode fails only in the worker",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "pin must be 'numa' or 'none', got 'core'",
+      "name": "pin_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown pin silently disables placement",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "threads must be an integer >= 0",
+      "name": "threads_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "deferred torch.set_num_threads failure",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "threads must be an integer >= 0",
+      "name": "threads_bool",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "bool thread count",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "mults must be a dict",
+      "name": "mults_list",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-dict geometry multipliers",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "mults must be a dict",
+      "name": "mults_string",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-dict geometry multipliers",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "tag must be a string",
+      "name": "tag_int",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-string tag in the result record",
+      "value_error": true
+    },
+    {
+      "arm": "cpu",
+      "message": "fx_file must be a string",
+      "name": "fx_file_path",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-string output path",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "L must be a finite positive real scalar",
+      "name": "L_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative length in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "eps must be a finite positive real scalar",
+      "name": "eps_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "inverted hull mask in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "re must be a finite positive real scalar",
+      "name": "re_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "division by zero in the distributed tau",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "u_in must be a finite positive real scalar",
+      "name": "u_in_nan",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-finite inflow in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "rho0 must be a finite positive real scalar",
+      "name": "rho0_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative density in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "warm must be an integer >= 0",
+      "name": "warm_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative warm-up in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "log_every must be an integer >= 1",
+      "name": "log_every_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero log period in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "init must be 'uniform' or 'rest', got 'bogus'",
+      "name": "init_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown init in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "pin must be 'numa' or 'none', got 'core'",
+      "name": "pin_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown pin in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "stream must be 'slice' or 'roll', got 'roll2'",
+      "name": "stream_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown stream in the distributed config",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "threads must be an integer >= 0",
+      "name": "threads_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative thread count",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "mults must be a dict",
+      "name": "mults_tuple",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-dict multipliers",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "n_nodes must be an integer >= 1",
+      "name": "n_nodes_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero nodes",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "n_nodes must be an integer >= 1",
+      "name": "n_nodes_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative nodes",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "p_local must be an integer >= 1",
+      "name": "p_local_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero workers per node",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "p_local must be an integer >= 1",
+      "name": "p_local_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative workers per node",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "node must be an integer >= 0",
+      "name": "node_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative node index",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "node must be smaller than n_nodes",
+      "name": "node_out_of_range",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "node index >= n_nodes",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "nstrip must be an integer >= 1",
+      "name": "nstrip_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero communication strips",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "nstrip must be an integer >= 1",
+      "name": "nstrip_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative communication strips",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "halo_groups must be an integer >= 1",
+      "name": "halo_groups_zero",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "zero halo groups",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "mode must be 'driver' or 'fullnode', got 'full'",
+      "name": "mode_unknown",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "unknown distributed mode",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "overlap must be a bool",
+      "name": "overlap_string",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-bool overlap flag",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "local_rank must be an integer >= 0",
+      "name": "local_rank_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative local rank",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "local_rank must be smaller than p_local",
+      "name": "local_rank_out_of_range",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "local rank >= p_local",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "master_port must be an integer >= 0",
+      "name": "master_port_negative",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "negative port",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "master_port must be in 0..65535",
+      "name": "master_port_too_large",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "port above 65535",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "balance_file must be a string",
+      "name": "balance_file_int",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-string balance file path",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "master_addr must be a string",
+      "name": "master_addr_int",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "non-string master address",
+      "value_error": true
+    },
+    {
+      "arm": "dist",
+      "message": "P must be in 1..8, got 10000",
+      "name": "P_above_nz",
+      "outcome": "raised",
+      "raise_type": "ValueError",
+      "rationale": "more slabs than z-planes",
+      "value_error": true
+    }
+  ],
+  "mutations": {
+    "rows": [
+      {
+        "arm": "cpu",
+        "message": "L must be a finite positive real scalar",
+        "name": "L=0.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "re must be a finite positive real scalar",
+        "name": "re=0.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "re must be a finite positive real scalar",
+        "name": "re=-1000.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "u_in must be a finite positive real scalar",
+        "name": "u_in=-0.06",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "eps must be a finite positive real scalar",
+        "name": "eps=-0.5",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "rho0 must be a finite positive real scalar",
+        "name": "rho0=-1.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "steps must be an integer >= 0",
+        "name": "steps=-1",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "warm must be an integer >= 0",
+        "name": "warm=-1",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "log_every must be an integer >= 1",
+        "name": "log_every=0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "P must be an integer >= 1",
+        "name": "P=0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "init must be 'uniform' or 'rest', got 'typo'",
+        "name": "init='typo'",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "stream must be 'slice' or 'roll', got 'copy'",
+        "name": "stream='copy'",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "pin must be 'numa' or 'none', got 'core'",
+        "name": "pin='core'",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "threads must be an integer >= 0",
+        "name": "threads=-1",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "mults must be a dict",
+        "name": "mults=[]",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "max_wall=nan",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "max_wall=-1.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "max_wall=True",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "cpu",
+        "message": "tag must be a string",
+        "name": "tag=5",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "L must be a finite positive real scalar",
+        "name": "dist.L=-20.0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "eps must be a finite positive real scalar",
+        "name": "dist.eps=-0.5",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "steps must be an integer >= 0",
+        "name": "dist.steps=-1",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "init must be 'uniform' or 'rest', got 'typo'",
+        "name": "dist.init='typo'",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "n_nodes must be an integer >= 1",
+        "name": "dist.n_nodes=0",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "mode must be 'driver' or 'fullnode', got 'full'",
+        "name": "dist.mode='full'",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "dist.max_wall=nan",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      },
+      {
+        "arm": "dist",
+        "message": "max_wall must be a finite non-negative real scalar",
+        "name": "dist.max_wall=True",
+        "outcome": "raised",
+        "raise_type": "ValueError",
+        "value_error": true
+      }
+    ]
+  },
+  "schema": "tensorlbm.siteadapt.config-contract/1",
+  "smoke": {
+    "rest": {
+      "L": 4.0,
+      "finite": true,
+      "fx_last": "0x1.db84040000000p-1",
+      "fx_mean_tail": "0x1.db84040000000p-1",
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "has_error": false,
+      "steps": 2,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    },
+    "uniform": {
+      "L": 4.0,
+      "finite": true,
+      "fx_last": "0x1.0aab8c0000000p+0",
+      "fx_mean_tail": "0x1.0aab8c0000000p+0",
+      "grid": [
+        8,
+        8,
+        24
+      ],
+      "has_error": false,
+      "steps": 2,
+      "tau_hex": "0x1.005e5f30e7ff6p-1"
+    }
+  },
+  "summary": {
+    "invalid_accepted": 0,
+    "invalid_raised_other": 0,
+    "invalid_rejected_value_error": 74,
+    "invalid_total": 74,
+    "mutation_accepted": 0,
+    "mutation_rejected_value_error": 27,
+    "mutation_total": 27,
+    "smoke_ok": true,
+    "valid_ok": true,
+    "verdict_pass": true
+  },
+  "valid": {
+    "cpu": [
+      {
+        "fingerprint": {
+          "P": 1,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.0000000000000p+2",
+            "cx_hex": "0x1.0000000000000p+3",
+            "cy_hex": "0x1.0000000000000p+2",
+            "cz_hex": "0x1.0000000000000p+2",
+            "nx": 24,
+            "ny": 8,
+            "nz": 8
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            8,
+            8,
+            24
+          ],
+          "tau_hex": "0x1.005e5f30e7ff6p-1"
+        },
+        "index": 0
+      },
+      {
+        "fingerprint": {
+          "P": 2,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 1
+      },
+      {
+        "fingerprint": {
+          "P": 8,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.e000000000000p+5",
+            "cx_hex": "0x1.e000000000000p+6",
+            "cy_hex": "0x1.f800000000000p+5",
+            "cz_hex": "0x1.f800000000000p+5",
+            "nx": 360,
+            "ny": 126,
+            "nz": 126
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            126,
+            126,
+            360
+          ],
+          "tau_hex": "0x1.058793dd97f63p-1"
+        },
+        "index": 2
+      },
+      {
+        "fingerprint": {
+          "P": 1,
+          "class": "SuboffFastConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x1.e000000000000p+4",
+          "mults": [
+            [
+              "r_over_l",
+              "0x1.a92a305532618p-5"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 3
+      }
+    ],
+    "dist": [
+      {
+        "fingerprint": {
+          "P": 2,
+          "class": "SuboffFastDistConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 0
+      },
+      {
+        "fingerprint": {
+          "P": 4,
+          "class": "SuboffFastDistConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 1
+      },
+      {
+        "fingerprint": {
+          "P": 2,
+          "class": "SuboffFastDistConfig",
+          "grid": {
+            "L_hex": "0x1.4000000000000p+4",
+            "cx_hex": "0x1.4000000000000p+5",
+            "cy_hex": "0x1.5000000000000p+4",
+            "cz_hex": "0x1.5000000000000p+4",
+            "nx": 120,
+            "ny": 42,
+            "nz": 42
+          },
+          "max_wall_hex": "0x0.0p+0",
+          "mults": [
+            [
+              "l_over_d_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "nose_len_mult",
+              "0x1.0000000000000p+0"
+            ],
+            [
+              "stern_len_mult",
+              "0x1.0000000000000p+0"
+            ]
+          ],
+          "shape": [
+            42,
+            42,
+            120
+          ],
+          "tau_hex": "0x1.01d7dbf487fccp-1"
+        },
+        "index": 2
+      }
+    ]
+  }
+}

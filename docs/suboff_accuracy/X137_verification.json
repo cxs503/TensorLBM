@@ -1,0 +1,58 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "independence_limitations": [
+    "The same executor performed the review; no second model or human repeated it.",
+    "The X126 baseline is replayed, but the frozen X59 statistical gate is not reimplemented.",
+    "No solver step, remote job, grid-convergence study, or experimental accuracy comparison was performed."
+  ],
+  "pytest": {
+    "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x137_test_x126_adversarial_audit.py",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 67,
+    "skipped": 0
+  },
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy-x137-verification/v1",
+  "site_gate": {
+    "invocation": "site_gate.scan_strict(file_text)",
+    "results": {
+      "docs/suboff_accuracy/X137_prereg.json": [],
+      "docs/suboff_accuracy/X137_verification.json": [],
+      "docs/suboff_accuracy/X137_x126_adversarial_audit.json": [],
+      "docs/suboff_accuracy/X137_x126_adversarial_audit.md": [],
+      "tools/suboff_accuracy/x137_test_x126_adversarial_audit.py": [],
+      "tools/suboff_accuracy/x137_x126_adversarial_audit.py": []
+    }
+  },
+  "summary": {
+    "n_baseline_evidence_mutations": 14,
+    "n_baseline_fields_compared": 633,
+    "n_baseline_numeric_probes": 10,
+    "n_baseline_runs_reconstructed": 28,
+    "n_legal_control_strict_accepts": 8,
+    "n_legal_controls": 8,
+    "n_new_mutations": 32,
+    "n_strict_rejections": 32,
+    "n_target_false_accepts": 28,
+    "n_target_rejections": 4
+  },
+  "tool_check": {
+    "command": "python3 tools/suboff_accuracy/x137_x126_adversarial_audit.py --check",
+    "evidence_match": true,
+    "exit_code": 1,
+    "strict_gate_pass": true,
+    "target_gate_pass": false
+  }
+}
