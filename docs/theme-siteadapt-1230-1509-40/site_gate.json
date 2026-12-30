@@ -1,0 +1,18 @@
+{
+  "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py": [],
+  "tools/theme-siteadapt-1230-1509-40_t08_input_witness_probe.py": [],
+  "tests/test_theme-siteadapt-1230-1509-40_t08_input_witness.py": [],
+  "docs/theme-siteadapt-1230-1509-40/after.json": [],
+  "docs/theme-siteadapt-1230-1509-40/before_final.json": [],
+  "docs/theme-siteadapt-1230-1509-40/canonical.json": [],
+  "docs/theme-siteadapt-1230-1509-40/canonical_stdout.txt": [],
+  "docs/theme-siteadapt-1230-1509-40/case.json": [],
+  "docs/theme-siteadapt-1230-1509-40/commands.txt": [],
+  "docs/theme-siteadapt-1230-1509-40/comparison.json": [],
+  "docs/theme-siteadapt-1230-1509-40/prereg.json": [],
+  "docs/theme-siteadapt-1230-1509-40/pytest.txt": [],
+  "docs/theme-siteadapt-1230-1509-40/report.md": [],
+  "docs/theme-siteadapt-1230-1509-40/report_receipt.json": [],
+  "docs/theme-siteadapt-1230-1509-40/site_gate.json": [],
+  "docs/theme-siteadapt-1230-1509-40/verdict.json": []
+}

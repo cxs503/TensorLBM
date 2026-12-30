@@ -1,0 +1,1 @@
+{"out": "docs/theme-siteadapt-1230-1509-40/canonical.json", "rows": 18, "available": 12, "duration_s": 0.08956273272633553, "numerical_gates_passed": true, "duration_within_budget": true}

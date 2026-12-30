@@ -1,0 +1,9 @@
+# Commands and exit codes
+
+- `curl -sS --max-time 10 http://127.0.0.1:8010/health` -> rc=0, status healthy.
+- `PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-1509-40_t08_input_witness_probe.py --output docs/theme-siteadapt-1230-1509-40/before_final.json` -> rc=1 (expected pre-fix FAIL: 6/6 cached false accepts).
+- `PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-1509-40_t08_input_witness_probe.py --output docs/theme-siteadapt-1230-1509-40/after.json` -> rc=0 (6/6 cached rejects, 6/6 legal controls).
+- `PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py --out docs/theme-siteadapt-1230-1509-40/canonical.json --threads 1 --repeats 3 --warmup 1 --max-duration 30` -> rc=0, 18 rows, numerical gates true, duration within budget true.
+- `PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme-siteadapt-1230-1509-40_t08_input_witness.py` -> rc=0, 39 passed.
+- `PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_t08_micro.py tests/test_theme-siteadapt-1230-1346-04_t08_write_witness.py tests/test_theme-siteadapt-1230-0824-47_t08_strict_evidence_gate.py tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py tests/test_theme_siteadapt_1229_2348_22_t08_config.py` -> rc=0, 210 passed.
+- Combined 249-test run was submitted as `cj17883` (8 cores) because the local guard intercepted the combined command; final rc=0, `249 passed in 113.21s`, output in `pytest.txt`. Exact scheduler waited_s/wall_s were not exposed by the status receipt; observed queue age was about 5.3 min and observed run age about 3.1 min.

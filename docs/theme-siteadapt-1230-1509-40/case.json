@@ -1,0 +1,40 @@
+{
+  "schema": "tensorlbm.siteadapt.t08.input-witness-case.v1",
+  "task_key": "theme-siteadapt-1230-1509-40",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card: SUBOFF production wall time and effective engineering output",
+  "problem": "The T08 microbenchmark's NaN output sentinel proves a write but not input dependence. A route can cache the availability-probe output and replay it while being timed as a GEMM.",
+  "subject": "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.py",
+  "workload": {
+    "fp64_shapes": [[19, 19, 257], [27, 19, 257], [19, 19, 1024]],
+    "bf16_shapes": [[19, 518, 257], [27, 29, 257], [64, 64, 64]],
+    "routes": ["torch_mm", "small_k", "sme_f64", "torch_fp32_accum", "torch_bf16", "sme_bf16_fp32_accum"],
+    "threads": 1,
+    "repeats": 3,
+    "warmup": 1,
+    "seed": 20261229
+  },
+  "fault_injection": {
+    "cached_cases": 6,
+    "behavior": "Compute and clone the first verified output; on every later call copy the clone and return success without reading the current input.",
+    "legal_controls": 6,
+    "control_behavior": "Recompute the current output on every call."
+  },
+  "acceptance": {
+    "before_cached_false_accepts": 6,
+    "after_cached_rejects": 6,
+    "after_cached_false_accepts": 0,
+    "legal_controls_accepted": 6,
+    "legal_control_unique_input_min": 5,
+    "cached_unique_input_max": 2,
+    "canonical_rows": 18,
+    "canonical_numerical_gates_passed": true,
+    "canonical_duration_within_budget": true,
+    "new_pytest_minimum": 20
+  },
+  "non_claims": [
+    "No performance improvement is claimed.",
+    "No native SME availability or speed is claimed.",
+    "No SUBOFF physical accuracy or engineering acceptance is claimed."
+  ]
+}
