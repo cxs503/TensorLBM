@@ -1,0 +1,13 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x246-report-receipt/v1",
+  "report_id": 40582,
+  "post_status": 200,
+  "get_status": 200,
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X246 rejects 16/16 coherent resume metadata mutations",
+  "mission_id": 37019,
+  "markdown_sha256": "3fd85e1fa0fb2d017ff63e1c3981de76026ecb762bb06dd6b2b57480a169171a",
+  "figures": 0,
+  "no_figure_reason": "Static zero-solver-step data-contract audit; no field quantity exists to plot.",
+  "published_at": "2026-12-30T20:16:14.787962+00:00"
+}

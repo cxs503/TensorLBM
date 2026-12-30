@@ -1,0 +1,2153 @@
+{
+  "canonical_output": {
+    "config_extra_keys": [
+      "resumed_from_step",
+      "steps",
+      "warmup_steps"
+    ],
+    "config_resumed_from_step": 2,
+    "config_steps": 4,
+    "config_warmup_steps": 0,
+    "meta_chunks": [
+      {
+        "n_series": 2,
+        "resumed_from_step": null,
+        "steps": 2
+      }
+    ],
+    "meta_extra_keys": [
+      "chunks",
+      "n_series_samples",
+      "steps"
+    ],
+    "meta_n_series_samples": 4,
+    "meta_steps": 4
+  },
+  "inputs": {
+    "cross_anchor": {
+      "previous": {
+        "benchmark_meta": {
+          "L_max_m": 4.356,
+          "anchor": "A1",
+          "anchor_RT_N": 87.4,
+          "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+          "anchor_speed_kn": 5.92,
+          "anchor_speed_mps": 3.04550848,
+          "chunks": [],
+          "ct_reference": 0.0031420662705313055,
+          "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+          "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+          "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "device": "cpu",
+          "grid": "G1",
+          "grid_shape": [
+            80,
+            40,
+            40
+          ],
+          "hull_configuration": "S0",
+          "hull_length_lu": 40.0,
+          "hull_type": "BARE_HULL",
+          "mesh_source": "suboff",
+          "n_series_samples": 2,
+          "nu_m2_s": 1.139e-06,
+          "re_anchor": 11647265.09120281,
+          "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+          "resolved_reynolds": 100000.0,
+          "rho_kg_m3": 1000.0,
+          "run_id": "S0-A1",
+          "steps": 2,
+          "window_start_steps": 0,
+          "wsa_m2": 5.998
+        },
+        "configuration": {
+          "collision_kernel": "bgk_smag",
+          "collision_nu": 2.4e-05,
+          "cv_margin": 8,
+          "device": "cpu",
+          "guo_direction_chunk_size": 19,
+          "guo_forcing": true,
+          "hull_length": 40.0,
+          "hull_type": "BARE_HULL",
+          "lattice_speed": 0.06,
+          "low_memory_macroscopic": false,
+          "mesh_source": "suboff",
+          "positivity_limiter": true,
+          "ramp_steps": 300,
+          "reference_area_convention": "analytic bare hull (refs_lock)",
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "resolved_reynolds": 100000.0,
+          "resumed_from_step": 0,
+          "reynolds": 11647265.09120281,
+          "shape_zyx": [
+            40,
+            40,
+            80
+          ],
+          "smagorinsky_cs": 0.05,
+          "solid_handling": "marine_bounce",
+          "sponge_strength": 0.2,
+          "sponge_width": 8,
+          "steps": 2,
+          "stress_exchange_distance": null,
+          "tau": 0.500072,
+          "wall_law": "reichardt",
+          "wall_mode": "wall_model_slip",
+          "wall_nu": 2.0605695682265547e-07,
+          "warmup_steps": 0,
+          "y_plus_bounds": [
+            30.0,
+            5000.0
+          ]
+        },
+        "ct_time_series": [
+          {
+            "ct_cv": 0.18773693602626038,
+            "ct_cv_change": -0.00036379434013185657,
+            "ct_cv_import": 0.18737314168612854,
+            "ct_fric": 8.026730087463487e-08,
+            "ct_wall_total": -7.8952372630059084,
+            "step": 1
+          },
+          {
+            "ct_cv": 0.19364531897035947,
+            "ct_cv_change": -0.0003806449393811629,
+            "ct_cv_import": 0.1932646740309783,
+            "ct_fric": 3.210597337913467e-07,
+            "ct_wall_total": -5.734959442575623,
+            "step": 2
+          }
+        ],
+        "result": {
+          "Ct_cv": 0.1906911274983099,
+          "Ct_fric": 2.0066351733299078e-07,
+          "Ct_wall_total": -6.815098352790766,
+          "ct_reference": 0.0031420662705313055,
+          "diverged_at_step": null,
+          "drag_stationarity": {
+            "autocorrelation_standard_error_pct": 1.0954515032841359,
+            "autocorrelation_zero_crossing_lag": 1,
+            "block_count": 2,
+            "block_means": [
+              0.18773693602626038,
+              0.19364531897035947
+            ],
+            "block_size": 1,
+            "confidence95_half_width_pct": 19.684165349640733,
+            "dominant_period_power_fraction": 0.0,
+            "dominant_period_steps": null,
+            "effective_sample_count": 2.0,
+            "finite": true,
+            "half_mean_drift_pct": 3.09840474573284,
+            "integrated_autocorrelation_time_steps": 1.0,
+            "linear_trend_pct": 3.09840474573284,
+            "mean": 0.1906911274983099,
+            "relative_range_pct": 3.09840474573284,
+            "sample_count": 2,
+            "standard_error_pct": 1.5492023728664202,
+            "sufficiently_sampled": false
+          },
+          "finite": true,
+          "observer_difference_pct": 3673.8937842565156,
+          "reference_area": 505.2237614158821,
+          "reference_error_pct": 5968.972169261889,
+          "steps_completed": 2
+        },
+        "schema": "tensorlbm.suboff-wallmodel-les/v1",
+        "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+      },
+      "production": {
+        "benchmark_meta": {
+          "L_max_m": 4.356,
+          "anchor": "A3",
+          "anchor_RT_N": 332.9,
+          "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+          "anchor_speed_kn": 11.84,
+          "anchor_speed_mps": 6.09101696,
+          "chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "ct_reference": 0.002991973287928694,
+          "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+          "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+          "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "device": "cpu",
+          "grid": "G1",
+          "grid_shape": [
+            80,
+            40,
+            40
+          ],
+          "hull_configuration": "S0",
+          "hull_length_lu": 40.0,
+          "hull_type": "BARE_HULL",
+          "mesh_source": "suboff",
+          "n_series_samples": 4,
+          "nu_m2_s": 1.139e-06,
+          "re_anchor": 23294530.18240562,
+          "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+          "resolved_reynolds": 100000.0,
+          "rho_kg_m3": 1000.0,
+          "run_id": "S0-A3",
+          "steps": 2,
+          "window_start_steps": 0,
+          "wsa_m2": 5.998
+        },
+        "configuration": {
+          "collision_kernel": "bgk_smag",
+          "collision_nu": 2.4e-05,
+          "cv_margin": 8,
+          "device": "cpu",
+          "guo_direction_chunk_size": 19,
+          "guo_forcing": true,
+          "hull_length": 40.0,
+          "hull_type": "BARE_HULL",
+          "lattice_speed": 0.06,
+          "low_memory_macroscopic": false,
+          "mesh_source": "suboff",
+          "positivity_limiter": true,
+          "ramp_steps": 300,
+          "reference_area_convention": "analytic bare hull (refs_lock)",
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "resolved_reynolds": 100000.0,
+          "resumed_from_step": 0,
+          "reynolds": 23294530.18240562,
+          "shape_zyx": [
+            40,
+            40,
+            80
+          ],
+          "smagorinsky_cs": 0.05,
+          "solid_handling": "marine_bounce",
+          "sponge_strength": 0.2,
+          "sponge_width": 8,
+          "steps": 2,
+          "stress_exchange_distance": null,
+          "tau": 0.500072,
+          "wall_law": "reichardt",
+          "wall_mode": "wall_model_slip",
+          "wall_nu": 1.0302847841132774e-07,
+          "warmup_steps": 0,
+          "y_plus_bounds": [
+            30.0,
+            5000.0
+          ]
+        },
+        "ct_time_series": [
+          {
+            "ct_cv": 0.18773693602626038,
+            "ct_cv_change": -0.00036379434013185657,
+            "ct_cv_import": 0.18737314168612854,
+            "ct_fric": 8.026730087463487e-08,
+            "ct_wall_total": -7.8952372630059084,
+            "step": 1
+          },
+          {
+            "ct_cv": 0.19364531897035947,
+            "ct_cv_change": -0.0003806449393811629,
+            "ct_cv_import": 0.1932646740309783,
+            "ct_fric": 3.210597337913467e-07,
+            "ct_wall_total": -5.734959442575623,
+            "step": 2
+          },
+          {
+            "ct_cv": 0.18773693602626038,
+            "ct_cv_change": -0.00036379434013185657,
+            "ct_cv_import": 0.18737314168612854,
+            "ct_fric": 7.166324368126498e-08,
+            "ct_wall_total": -7.8952372716099655,
+            "step": 1
+          },
+          {
+            "ct_cv": 0.19364531897035947,
+            "ct_cv_change": -0.0003806449393811629,
+            "ct_cv_import": 0.1932646740309783,
+            "ct_fric": 2.8664453637211584e-07,
+            "ct_wall_total": -5.734959476990821,
+            "step": 2
+          }
+        ],
+        "result": {
+          "Ct_cv": 0.1906911274983099,
+          "Ct_fric": 1.7915389002669042e-07,
+          "Ct_wall_total": -6.815098374300393,
+          "ct_reference": 0.002991973287928694,
+          "diverged_at_step": null,
+          "drag_stationarity": {
+            "autocorrelation_standard_error_pct": 1.0954515032841359,
+            "autocorrelation_zero_crossing_lag": 1,
+            "block_count": 2,
+            "block_means": [
+              0.18773693602626038,
+              0.19364531897035947
+            ],
+            "block_size": 1,
+            "confidence95_half_width_pct": 19.684165349640733,
+            "dominant_period_power_fraction": 0.0,
+            "dominant_period_steps": null,
+            "effective_sample_count": 2.0,
+            "finite": true,
+            "half_mean_drift_pct": 3.09840474573284,
+            "integrated_autocorrelation_time_steps": 1.0,
+            "linear_trend_pct": 3.09840474573284,
+            "mean": 0.1906911274983099,
+            "relative_range_pct": 3.09840474573284,
+            "sample_count": 2,
+            "standard_error_pct": 1.5492023728664202,
+            "sufficiently_sampled": false
+          },
+          "finite": true,
+          "observer_difference_pct": 3673.8937955363417,
+          "reference_area": 505.2237614158821,
+          "reference_error_pct": 6273.423461621978,
+          "steps_completed": 2
+        },
+        "schema": "tensorlbm.suboff-wallmodel-les/v1",
+        "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+      },
+      "raw_current": {
+        "benchmark_meta": {
+          "L_max_m": 4.356,
+          "anchor": "A3",
+          "anchor_RT_N": 332.9,
+          "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+          "anchor_speed_kn": 11.84,
+          "anchor_speed_mps": 6.09101696,
+          "chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "ct_reference": 0.002991973287928694,
+          "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+          "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+          "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "device": "cpu",
+          "grid": "G1",
+          "grid_shape": [
+            80,
+            40,
+            40
+          ],
+          "hull_configuration": "S0",
+          "hull_length_lu": 40.0,
+          "hull_type": "BARE_HULL",
+          "mesh_source": "suboff",
+          "n_series_samples": 2,
+          "nu_m2_s": 1.139e-06,
+          "re_anchor": 23294530.18240562,
+          "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+          "resolved_reynolds": 100000.0,
+          "rho_kg_m3": 1000.0,
+          "run_id": "S0-A3",
+          "steps": 2,
+          "window_start_steps": 0,
+          "wsa_m2": 5.998
+        },
+        "configuration": {
+          "collision_kernel": "bgk_smag",
+          "collision_nu": 2.4e-05,
+          "cv_margin": 8,
+          "device": "cpu",
+          "guo_direction_chunk_size": 19,
+          "guo_forcing": true,
+          "hull_length": 40.0,
+          "hull_type": "BARE_HULL",
+          "lattice_speed": 0.06,
+          "low_memory_macroscopic": false,
+          "mesh_source": "suboff",
+          "positivity_limiter": true,
+          "ramp_steps": 300,
+          "reference_area_convention": "analytic bare hull (refs_lock)",
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "resolved_reynolds": 100000.0,
+          "resumed_from_step": 0,
+          "reynolds": 23294530.18240562,
+          "shape_zyx": [
+            40,
+            40,
+            80
+          ],
+          "smagorinsky_cs": 0.05,
+          "solid_handling": "marine_bounce",
+          "sponge_strength": 0.2,
+          "sponge_width": 8,
+          "steps": 2,
+          "stress_exchange_distance": null,
+          "tau": 0.500072,
+          "wall_law": "reichardt",
+          "wall_mode": "wall_model_slip",
+          "wall_nu": 1.0302847841132774e-07,
+          "warmup_steps": 0,
+          "y_plus_bounds": [
+            30.0,
+            5000.0
+          ]
+        },
+        "ct_time_series": [
+          {
+            "ct_cv": 0.18773693602626038,
+            "ct_cv_change": -0.00036379434013185657,
+            "ct_cv_import": 0.18737314168612854,
+            "ct_fric": 7.166324368126498e-08,
+            "ct_wall_total": -7.8952372716099655,
+            "step": 1
+          },
+          {
+            "ct_cv": 0.19364531897035947,
+            "ct_cv_change": -0.0003806449393811629,
+            "ct_cv_import": 0.1932646740309783,
+            "ct_fric": 2.8664453637211584e-07,
+            "ct_wall_total": -5.734959476990821,
+            "step": 2
+          }
+        ],
+        "result": {
+          "Ct_cv": 0.1906911274983099,
+          "Ct_fric": 1.7915389002669042e-07,
+          "Ct_wall_total": -6.815098374300393,
+          "ct_reference": 0.002991973287928694,
+          "diverged_at_step": null,
+          "drag_stationarity": {
+            "autocorrelation_standard_error_pct": 1.0954515032841359,
+            "autocorrelation_zero_crossing_lag": 1,
+            "block_count": 2,
+            "block_means": [
+              0.18773693602626038,
+              0.19364531897035947
+            ],
+            "block_size": 1,
+            "confidence95_half_width_pct": 19.684165349640733,
+            "dominant_period_power_fraction": 0.0,
+            "dominant_period_steps": null,
+            "effective_sample_count": 2.0,
+            "finite": true,
+            "half_mean_drift_pct": 3.09840474573284,
+            "integrated_autocorrelation_time_steps": 1.0,
+            "linear_trend_pct": 3.09840474573284,
+            "mean": 0.1906911274983099,
+            "relative_range_pct": 3.09840474573284,
+            "sample_count": 2,
+            "standard_error_pct": 1.5492023728664202,
+            "sufficiently_sampled": false
+          },
+          "finite": true,
+          "observer_difference_pct": 3673.8937955363417,
+          "reference_area": 505.2237614158821,
+          "reference_error_pct": 6273.423461621978,
+          "steps_completed": 2
+        },
+        "schema": "tensorlbm.suboff-wallmodel-les/v1",
+        "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+      }
+    },
+    "same_resume": {
+      "previous": {
+        "benchmark_meta": {
+          "L_max_m": 4.356,
+          "anchor": "A1",
+          "anchor_RT_N": 87.4,
+          "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+          "anchor_speed_kn": 5.92,
+          "anchor_speed_mps": 3.04550848,
+          "chunks": [],
+          "ct_reference": 0.0031420662705313055,
+          "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+          "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+          "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "device": "cpu",
+          "grid": "G1",
+          "grid_shape": [
+            80,
+            40,
+            40
+          ],
+          "hull_configuration": "S0",
+          "hull_length_lu": 40.0,
+          "hull_type": "BARE_HULL",
+          "mesh_source": "suboff",
+          "n_series_samples": 2,
+          "nu_m2_s": 1.139e-06,
+          "re_anchor": 11647265.09120281,
+          "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+          "resolved_reynolds": 100000.0,
+          "rho_kg_m3": 1000.0,
+          "run_id": "S0-A1",
+          "steps": 2,
+          "window_start_steps": 0,
+          "wsa_m2": 5.998
+        },
+        "configuration": {
+          "collision_kernel": "bgk_smag",
+          "collision_nu": 2.4e-05,
+          "cv_margin": 8,
+          "device": "cpu",
+          "guo_direction_chunk_size": 19,
+          "guo_forcing": true,
+          "hull_length": 40.0,
+          "hull_type": "BARE_HULL",
+          "lattice_speed": 0.06,
+          "low_memory_macroscopic": false,
+          "mesh_source": "suboff",
+          "positivity_limiter": true,
+          "ramp_steps": 300,
+          "reference_area_convention": "analytic bare hull (refs_lock)",
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "resolved_reynolds": 100000.0,
+          "resumed_from_step": 0,
+          "reynolds": 11647265.09120281,
+          "shape_zyx": [
+            40,
+            40,
+            80
+          ],
+          "smagorinsky_cs": 0.05,
+          "solid_handling": "marine_bounce",
+          "sponge_strength": 0.2,
+          "sponge_width": 8,
+          "steps": 2,
+          "stress_exchange_distance": null,
+          "tau": 0.500072,
+          "wall_law": "reichardt",
+          "wall_mode": "wall_model_slip",
+          "wall_nu": 2.0605695682265547e-07,
+          "warmup_steps": 0,
+          "y_plus_bounds": [
+            30.0,
+            5000.0
+          ]
+        },
+        "ct_time_series": [
+          {
+            "ct_cv": 0.18773693602626038,
+            "ct_cv_change": -0.00036379434013185657,
+            "ct_cv_import": 0.18737314168612854,
+            "ct_fric": 8.026730087463487e-08,
+            "ct_wall_total": -7.8952372630059084,
+            "step": 1
+          },
+          {
+            "ct_cv": 0.19364531897035947,
+            "ct_cv_change": -0.0003806449393811629,
+            "ct_cv_import": 0.1932646740309783,
+            "ct_fric": 3.210597337913467e-07,
+            "ct_wall_total": -5.734959442575623,
+            "step": 2
+          }
+        ],
+        "result": {
+          "Ct_cv": 0.1906911274983099,
+          "Ct_fric": 2.0066351733299078e-07,
+          "Ct_wall_total": -6.815098352790766,
+          "ct_reference": 0.0031420662705313055,
+          "diverged_at_step": null,
+          "drag_stationarity": {
+            "autocorrelation_standard_error_pct": 1.0954515032841359,
+            "autocorrelation_zero_crossing_lag": 1,
+            "block_count": 2,
+            "block_means": [
+              0.18773693602626038,
+              0.19364531897035947
+            ],
+            "block_size": 1,
+            "confidence95_half_width_pct": 19.684165349640733,
+            "dominant_period_power_fraction": 0.0,
+            "dominant_period_steps": null,
+            "effective_sample_count": 2.0,
+            "finite": true,
+            "half_mean_drift_pct": 3.09840474573284,
+            "integrated_autocorrelation_time_steps": 1.0,
+            "linear_trend_pct": 3.09840474573284,
+            "mean": 0.1906911274983099,
+            "relative_range_pct": 3.09840474573284,
+            "sample_count": 2,
+            "standard_error_pct": 1.5492023728664202,
+            "sufficiently_sampled": false
+          },
+          "finite": true,
+          "observer_difference_pct": 3673.8937842565156,
+          "reference_area": 505.2237614158821,
+          "reference_error_pct": 5968.972169261889,
+          "steps_completed": 2
+        },
+        "schema": "tensorlbm.suboff-wallmodel-les/v1",
+        "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+      },
+      "production": {
+        "benchmark_meta": {
+          "L_max_m": 4.356,
+          "anchor": "A1",
+          "anchor_RT_N": 87.4,
+          "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+          "anchor_speed_kn": 5.92,
+          "anchor_speed_mps": 3.04550848,
+          "chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "ct_reference": 0.0031420662705313055,
+          "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+          "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+          "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "device": "cpu",
+          "grid": "G1",
+          "grid_shape": [
+            80,
+            40,
+            40
+          ],
+          "hull_configuration": "S0",
+          "hull_length_lu": 40.0,
+          "hull_type": "BARE_HULL",
+          "mesh_source": "suboff",
+          "n_series_samples": 4,
+          "nu_m2_s": 1.139e-06,
+          "re_anchor": 11647265.09120281,
+          "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+          "resolved_reynolds": 100000.0,
+          "rho_kg_m3": 1000.0,
+          "run_id": "S0-A1",
+          "steps": 4,
+          "window_start_steps": 0,
+          "wsa_m2": 5.998
+        },
+        "configuration": {
+          "collision_kernel": "bgk_smag",
+          "collision_nu": 2.4e-05,
+          "cv_margin": 8,
+          "device": "cpu",
+          "guo_direction_chunk_size": 19,
+          "guo_forcing": true,
+          "hull_length": 40.0,
+          "hull_type": "BARE_HULL",
+          "lattice_speed": 0.06,
+          "low_memory_macroscopic": false,
+          "mesh_source": "suboff",
+          "positivity_limiter": true,
+          "ramp_steps": 300,
+          "reference_area_convention": "analytic bare hull (refs_lock)",
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "resolved_reynolds": 100000.0,
+          "resumed_from_step": 2,
+          "reynolds": 11647265.09120281,
+          "shape_zyx": [
+            40,
+            40,
+            80
+          ],
+          "smagorinsky_cs": 0.05,
+          "solid_handling": "marine_bounce",
+          "sponge_strength": 0.2,
+          "sponge_width": 8,
+          "steps": 4,
+          "stress_exchange_distance": null,
+          "tau": 0.500072,
+          "wall_law": "reichardt",
+          "wall_mode": "wall_model_slip",
+          "wall_nu": 2.0605695682265547e-07,
+          "warmup_steps": 0,
+          "y_plus_bounds": [
+            30.0,
+            5000.0
+          ]
+        },
+        "ct_time_series": [
+          {
+            "ct_cv": 0.18773693602626038,
+            "ct_cv_change": -0.00036379434013185657,
+            "ct_cv_import": 0.18737314168612854,
+            "ct_fric": 8.026730087463487e-08,
+            "ct_wall_total": -7.8952372630059084,
+            "step": 1
+          },
+          {
+            "ct_cv": 0.19364531897035947,
+            "ct_cv_change": -0.0003806449393811629,
+            "ct_cv_import": 0.1932646740309783,
+            "ct_fric": 3.210597337913467e-07,
+            "ct_wall_total": -5.734959442575623,
+            "step": 2
+          },
+          {
+            "ct_cv": 0.20860949291683345,
+            "ct_cv_change": 0.000293534694325493,
+            "ct_cv_import": 0.20890302761115892,
+            "ct_fric": 7.209713753901753e-07,
+            "ct_wall_total": -1.4232400779219623,
+            "step": 3
+          },
+          {
+            "ct_cv": 0.26637798018776093,
+            "ct_cv_change": -0.0003963751693841618,
+            "ct_cv_import": 0.26598160501837675,
+            "ct_fric": 1.2791886746878348e-06,
+            "ct_wall_total": -1.3124609479315432,
+            "step": 4
+          }
+        ],
+        "result": {
+          "Ct_cv": 0.2374937365522972,
+          "Ct_fric": 1.000080025039005e-06,
+          "Ct_wall_total": -1.3678505129267529,
+          "ct_reference": 0.0031420662705313055,
+          "diverged_at_step": null,
+          "drag_stationarity": {
+            "autocorrelation_standard_error_pct": 8.599908713627602,
+            "autocorrelation_zero_crossing_lag": 1,
+            "block_count": 2,
+            "block_means": [
+              0.20860949291683345,
+              0.26637798018776093
+            ],
+            "block_size": 1,
+            "confidence95_half_width_pct": 154.53173837760832,
+            "dominant_period_power_fraction": 0.0,
+            "dominant_period_steps": null,
+            "effective_sample_count": 2.0,
+            "finite": true,
+            "half_mean_drift_pct": 24.324215075965423,
+            "integrated_autocorrelation_time_steps": 1.0,
+            "linear_trend_pct": 24.324215075965423,
+            "mean": 0.2374937365522972,
+            "relative_range_pct": 24.324215075965423,
+            "sample_count": 2,
+            "standard_error_pct": 12.162107537982711,
+            "sufficiently_sampled": false
+          },
+          "finite": true,
+          "observer_difference_pct": 2011.0784973357624,
+          "reference_area": 505.2237614158821,
+          "reference_error_pct": 7458.520925535359,
+          "steps_completed": 4
+        },
+        "schema": "tensorlbm.suboff-wallmodel-les/v1",
+        "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+      },
+      "raw_current": {
+        "benchmark_meta": {
+          "L_max_m": 4.356,
+          "anchor": "A1",
+          "anchor_RT_N": 87.4,
+          "anchor_source_citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23",
+          "anchor_speed_kn": 5.92,
+          "anchor_speed_mps": 3.04550848,
+          "chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "ct_reference": 0.0031420662705313055,
+          "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+          "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
+          "ct_reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "device": "cpu",
+          "grid": "G1",
+          "grid_shape": [
+            80,
+            40,
+            40
+          ],
+          "hull_configuration": "S0",
+          "hull_length_lu": 40.0,
+          "hull_type": "BARE_HULL",
+          "mesh_source": "suboff",
+          "n_series_samples": 2,
+          "nu_m2_s": 1.139e-06,
+          "re_anchor": 11647265.09120281,
+          "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
+          "resolved_reynolds": 100000.0,
+          "rho_kg_m3": 1000.0,
+          "run_id": "S0-A1",
+          "steps": 4,
+          "window_start_steps": 0,
+          "wsa_m2": 5.998
+        },
+        "configuration": {
+          "collision_kernel": "bgk_smag",
+          "collision_nu": 2.4e-05,
+          "cv_margin": 8,
+          "device": "cpu",
+          "guo_direction_chunk_size": 19,
+          "guo_forcing": true,
+          "hull_length": 40.0,
+          "hull_type": "BARE_HULL",
+          "lattice_speed": 0.06,
+          "low_memory_macroscopic": false,
+          "mesh_source": "suboff",
+          "positivity_limiter": true,
+          "ramp_steps": 300,
+          "reference_area_convention": "analytic bare hull (refs_lock)",
+          "reference_source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23 [configuration 1, bare hull; C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = 5.998 m^2]",
+          "resolved_reynolds": 100000.0,
+          "resumed_from_step": 2,
+          "reynolds": 11647265.09120281,
+          "shape_zyx": [
+            40,
+            40,
+            80
+          ],
+          "smagorinsky_cs": 0.05,
+          "solid_handling": "marine_bounce",
+          "sponge_strength": 0.2,
+          "sponge_width": 8,
+          "steps": 4,
+          "stress_exchange_distance": null,
+          "tau": 0.500072,
+          "wall_law": "reichardt",
+          "wall_mode": "wall_model_slip",
+          "wall_nu": 2.0605695682265547e-07,
+          "warmup_steps": 0,
+          "y_plus_bounds": [
+            30.0,
+            5000.0
+          ]
+        },
+        "ct_time_series": [
+          {
+            "ct_cv": 0.20860949291683345,
+            "ct_cv_change": 0.000293534694325493,
+            "ct_cv_import": 0.20890302761115892,
+            "ct_fric": 7.209713753901753e-07,
+            "ct_wall_total": -1.4232400779219623,
+            "step": 3
+          },
+          {
+            "ct_cv": 0.26637798018776093,
+            "ct_cv_change": -0.0003963751693841618,
+            "ct_cv_import": 0.26598160501837675,
+            "ct_fric": 1.2791886746878348e-06,
+            "ct_wall_total": -1.3124609479315432,
+            "step": 4
+          }
+        ],
+        "result": {
+          "Ct_cv": 0.2374937365522972,
+          "Ct_fric": 1.000080025039005e-06,
+          "Ct_wall_total": -1.3678505129267529,
+          "ct_reference": 0.0031420662705313055,
+          "diverged_at_step": null,
+          "drag_stationarity": {
+            "autocorrelation_standard_error_pct": 8.599908713627602,
+            "autocorrelation_zero_crossing_lag": 1,
+            "block_count": 2,
+            "block_means": [
+              0.20860949291683345,
+              0.26637798018776093
+            ],
+            "block_size": 1,
+            "confidence95_half_width_pct": 154.53173837760832,
+            "dominant_period_power_fraction": 0.0,
+            "dominant_period_steps": null,
+            "effective_sample_count": 2.0,
+            "finite": true,
+            "half_mean_drift_pct": 24.324215075965423,
+            "integrated_autocorrelation_time_steps": 1.0,
+            "linear_trend_pct": 24.324215075965423,
+            "mean": 0.2374937365522972,
+            "relative_range_pct": 24.324215075965423,
+            "sample_count": 2,
+            "standard_error_pct": 12.162107537982711,
+            "sufficiently_sampled": false
+          },
+          "finite": true,
+          "observer_difference_pct": 2011.0784973357624,
+          "reference_area": 505.2237614158821,
+          "reference_error_pct": 7458.520925535359,
+          "steps_completed": 4
+        },
+        "schema": "tensorlbm.suboff-wallmodel-les/v1",
+        "wall_traction_source_scheme": "mass_conservative_post_collision_guo_v2"
+      }
+    }
+  },
+  "legal_controls": [
+    {
+      "name": "canonical_safe_merge",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "json_roundtrip",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "reordered_keys",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "runner_carried_prefix",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "runner_carried_prefix",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "runner_carried_prefix",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "valid_one_then_three_chunks",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 1,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 1,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 1,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 1,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "name": "inherited_benign_note",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "audit_note",
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "audit_note",
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Static public-input contract audit of archived X241 evidence; no solver run.",
+    "No physical C_T accuracy, stationarity, grid-convergence, or engineering-acceptance claim.",
+    "The target production driver, X231, X236, and X241 modules are not modified.",
+    "Same executor performed implementation and tests; independent review is pending."
+  ],
+  "mutation_campaign": [
+    {
+      "name": "coherent_warmup_shift",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 1,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current configuration.warmup_steps conflicts with previous artifact",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_warmup_bool",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": false,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current configuration.warmup_steps conflicts with previous artifact",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_resumed_shift",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 1,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current configuration.resumed_from_step does not match previous last step",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_resumed_null",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": null,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current configuration.resumed_from_step must be an integer",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_config_steps_shift",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": false,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current configuration.steps does not match current force series",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_meta_steps_shift",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": false,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.steps does not match current force series",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_meta_n_series_shift",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": false,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.n_series_samples does not match current force series",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_chunks_cleared",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.chunks does not match production resume provenance",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_chunks_n_series",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 3,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.chunks does not match production resume provenance",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_chunks_resumed_from_step",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": 1,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.chunks does not match production resume provenance",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_chunks_steps",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 3
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.chunks does not match production resume provenance",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_chunk_extra_approval",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "engineering_acceptance": "PASS",
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.chunks does not match production resume provenance",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_meta_extra_approval",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "engineering_acceptance",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta keys differ from previous artifact: missing=[], extra=['engineering_acceptance']",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_config_extra_verification",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "verification",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current configuration keys differ from previous artifact: missing=[], extra=['verification']",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "coherent_meta_extra_stationarity",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "stationarity",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": true,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta keys differ from previous artifact: missing=[], extra=['stationarity']",
+        "error_type": "ValueError"
+      }
+    },
+    {
+      "name": "inconsistent_one_then_three_legacy_control",
+      "x241": {
+        "accepted": true,
+        "crashed": false,
+        "error": null,
+        "error_type": null,
+        "mode": "append_new_chunk",
+        "n_samples": 4,
+        "output": {
+          "config_extra_keys": [
+            "resumed_from_step",
+            "steps",
+            "warmup_steps"
+          ],
+          "config_resumed_from_step": 2,
+          "config_steps": 4,
+          "config_warmup_steps": 0,
+          "meta_chunks": [
+            {
+              "n_series": 2,
+              "resumed_from_step": null,
+              "steps": 2
+            }
+          ],
+          "meta_extra_keys": [
+            "chunks",
+            "n_series_samples",
+            "steps"
+          ],
+          "meta_n_series_samples": 4,
+          "meta_steps": 4
+        },
+        "output_differs_from_canonical": false,
+        "steps": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "x246": {
+        "accepted": false,
+        "crashed": false,
+        "error": "current benchmark_meta.n_series_samples does not match current force series",
+        "error_type": "ValueError"
+      }
+    }
+  ],
+  "schema": "tensorlbm.suboff_accuracy.x246-coherent-resume-audit/v1",
+  "summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 6,
+    "mutation_total": 16,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x241_crashes": 0,
+    "x241_false_accepts": 16,
+    "x241_legal_control_accepts": 6,
+    "x241_persisted_output_mutations": 12,
+    "x246_crashes": 0,
+    "x246_legal_control_accepts": 6,
+    "x246_mutation_rejections": 16
+  },
+  "target": {
+    "all_hashes_ok": true,
+    "blob": null,
+    "commit": "15b208042",
+    "sha256": {
+      "docs/suboff_accuracy/X241_override_binding_audit.json": "24b1299eaa4dd51a1c600b3d143af298d68641d5d945dcdef9b6a23bdec47918",
+      "docs/suboff_accuracy/X241_override_binding_audit.md": "e492e9ef97c4b4e6f4c9181779bd4418ce1df2bceb2197ce8da53bcb1dd749a0",
+      "tools/suboff_accuracy/x241_test_x236_override_binding_audit.py": "2fc3c5e3871c926c7904ece8921d7d39614603b1264b6c21360ba8ca73f0fedc",
+      "tools/suboff_accuracy/x241_x236_override_binding_audit.py": "0f487f0bcb9db6ac0a2faf9f81b30d60da60977447ec675c93a97a837bd37c62"
+    }
+  }
+}
