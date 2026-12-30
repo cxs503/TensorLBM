@@ -1,0 +1,9 @@
+{
+  "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_0339_27_m36124_audit.py --junitxml=docs/theme-adapp-1230-0339-27/pytest.xml",
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_seconds": 26.195,
+  "warnings": 1
+}
