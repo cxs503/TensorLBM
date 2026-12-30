@@ -1,0 +1,375 @@
+{
+  "base_commit": "d51a3440cc74370d891c6f5cc73a48681192f9c6",
+  "checks_not_run": [
+    "No flow-solver step, new force history, stationarity assessment, or physical C_T comparison.",
+    "No remote compute or GPU job.",
+    "No second-model or human independent review.",
+    "No application of the X150 patch to the production source tree."
+  ],
+  "control_results": [
+    {
+      "accepted": true,
+      "errors": [],
+      "name": "L12_uniform"
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "name": "L12_rest"
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "name": "L20_uniform"
+    },
+    {
+      "accepted": true,
+      "errors": [],
+      "name": "L20_rest"
+    }
+  ],
+  "findings": [
+    {
+      "evidence": "max relative difference 0.0010745763267357943",
+      "finding": "Embedded ct_over_cd checks and summary remain on the old WSA ratio after coefficients move to the analytic area.",
+      "id": "X153-F1",
+      "likelihood": "certain",
+      "remediation": "Refresh embedded check actual/expected and summary error from the migrated coefficients before emitting evidence.",
+      "scope": "4/4 migrated cases",
+      "severity": "major"
+    },
+    {
+      "evidence": "field/correction ratio 149.59849672255535",
+      "finding": "normalization_increase_pct is 16.092793% while the WSA-to-analytic correction is 0.107573%; the patch also retains a πDL→WSA table label for an analytic ratio.",
+      "id": "X153-F2",
+      "likelihood": "certain",
+      "remediation": "Add ct_area_correction_increase_pct and rename or explicitly define the πDL/analytic ratio field; update the table label.",
+      "scope": "4/4 migrated cases and the proposed X48 patch",
+      "severity": "major"
+    },
+    {
+      "evidence": "3/3 mutations accepted",
+      "finding": "migrate_case accepts mismatched, null, and string per-case ct_ref values and propagates them unchanged.",
+      "id": "X153-F3",
+      "likelihood": "certain",
+      "remediation": "Require a finite positive per-case ct_ref equal to the frozen reference within 1e-12 before migration.",
+      "scope": "reference provenance for every migrated case",
+      "severity": "major"
+    },
+    {
+      "evidence": "target_check_evidence_pass=true; strict gate rejects 4/4 target cases",
+      "finding": "X150 check_evidence returns true and repair_proposal_valid remains true despite F1-F3.",
+      "id": "X153-F4",
+      "likelihood": "certain",
+      "remediation": "Extend the gate to validate semantic consistency, not only deterministic equality with regenerated output.",
+      "scope": "X150 evidence gate",
+      "severity": "info"
+    }
+  ],
+  "independence_limitations": [
+    "Same executor and working-tree context as the reviewed implementation; no second-model or human review.",
+    "The audit recomputes normalization algebra but does not rerun the flow solver.",
+    "Synthetic mutations test the evidence contract only and are not physical results."
+  ],
+  "mutation_results": [
+    {
+      "errors": [
+        "embedded check actual relative error 0.01000000000000004 exceeds 9.9999999999999998e-13"
+      ],
+      "mutation": "stale_check_actual",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "embedded check expected relative error 0.01000000000000004 exceeds 9.9999999999999998e-13"
+      ],
+      "mutation": "stale_check_expected",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "summary.ct_over_cd_scaled_error relative error 5228354603938.9785 exceeds 9.9999999999999998e-13"
+      ],
+      "mutation": "stale_summary_error",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "ct_area_correction_increase_pct must be a JSON number"
+      ],
+      "mutation": "missing_area_correction_field",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "ct_area_correction_increase_pct relative error 9.2959937441437912 exceeds 9.9999999999999995e-07"
+      ],
+      "mutation": "wrong_area_correction_field",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "normalization_increase_pct lacks the required explicit definition"
+      ],
+      "mutation": "ambiguous_normalization_field",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "normalization_increase_pct lacks the required explicit definition"
+      ],
+      "mutation": "wrong_normalization_definition",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "migrated.ct_ref relative error 38.146214436527913 exceeds 9.9999999999999998e-13"
+      ],
+      "mutation": "ct_ref_mismatch",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "migrated.ct_ref must be a JSON number"
+      ],
+      "mutation": "ct_ref_null",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "migrated.ct_ref must be a JSON number"
+      ],
+      "mutation": "ct_ref_string",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "area_analytic_lu2 relative error 0.0099999999436721811 exceeds 1e-08",
+        "new force[0] relative error 0.010000000000000118 exceeds 9.9999999999999998e-13",
+        "cannot validate embedded check without a valid area ratio",
+        "normalization_increase_pct relative error 0.076919355726462302 exceeds 9.9999999999999998e-13"
+      ],
+      "mutation": "analytic_area_mismatch",
+      "rejected": true
+    },
+    {
+      "errors": [
+        "new force[0] relative error 0.0099999999999999464 exceeds 9.9999999999999998e-13"
+      ],
+      "mutation": "force_series_mismatch",
+      "rejected": true
+    }
+  ],
+  "overstated_claims": [
+    "X150's force-invariance claim is supported, but its repair_proposal_valid flag does not cover embedded-check freshness, field semantics, or ct_ref provenance.",
+    "This audit does not establish physical SUBOFF accuracy or engineering usability."
+  ],
+  "predeclared_contract": {
+    "area_tolerance": 1e-08,
+    "controls": "four real X150 cases with only stale metadata/checks refreshed",
+    "correction_tolerance": 1e-06,
+    "mutations": [
+      "stale_check_actual",
+      "stale_check_expected",
+      "stale_summary_error",
+      "missing_area_correction_field",
+      "wrong_area_correction_field",
+      "ambiguous_normalization_field",
+      "wrong_normalization_definition",
+      "ct_ref_mismatch",
+      "ct_ref_null",
+      "ct_ref_string",
+      "analytic_area_mismatch",
+      "force_series_mismatch"
+    ],
+    "normalization_definition": "100*(S_piDL/S_analytic - 1)",
+    "tolerance": 1e-12
+  },
+  "reviewed_commit": "61affcee3cb97842a10d1cc96b3e7d444696ab11",
+  "schema": "suboff-accuracy/x153-x150-adversarial-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "stationarity_assessed": false
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X01_geometry_fidelity.json": "3f12845372adc1555c990e5a8bf780155892558397d324806f9d94df17917112",
+    "docs/suboff_accuracy/X150_x55_normalization_repair.json": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8",
+    "docs/suboff_accuracy/X150_x55_normalization_repair.md": "2e2265c71988aed020db7470e35b77272c8d0783499ac9814bf957fae22c9e3f",
+    "docs/suboff_accuracy/X153_prereg.json": "01fd0caa206d91c31cb395e1e207e1c1e2c61bd98374c52e7ccfc9a63d57a630",
+    "docs/suboff_accuracy/X48_fast_force_ct.json": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+    "tools/suboff_accuracy/x150_test_x55_normalization_repair.py": "2f2a6a422322926d2d143d52dbb01053ae797a72319d0c6f926bca9b60dc671b",
+    "tools/suboff_accuracy/x150_x55_normalization_repair.py": "fc7998d12b430d2933f02d500f7b7c7caa574b4a3fa58f6422ce27e7d1233289"
+  },
+  "summary": {
+    "ambiguous_field_cases": 4,
+    "ambiguous_field_ratio_max": 149.59849672255535,
+    "ambiguous_field_ratio_min": 149.59849672255515,
+    "area_crosscheck_relative_difference": 5.5770098761467637e-11,
+    "audit_complete": true,
+    "ct_ref_mutations_accepted": 3,
+    "ct_ref_mutations_total": 3,
+    "disposition": "request_changes_to_x150",
+    "independent_force_max_relative_error": 3.2896452241432685e-16,
+    "max_stale_check_relative_difference": 0.0010745763267357943,
+    "n_cases": 4,
+    "patch_label_mismatch": true,
+    "stale_check_cases": 4,
+    "strict_controls_accepted": 4,
+    "strict_controls_total": 4,
+    "strict_mutations_rejected": 12,
+    "strict_mutations_total": 12,
+    "strict_target_cases_rejected": 4,
+    "target_checker_false_accept": true
+  },
+  "target": {
+    "ambiguous_field_cases": 4,
+    "area_crosscheck_relative_difference": 5.5770098761467637e-11,
+    "base_commit": "d51a3440cc74370d891c6f5cc73a48681192f9c6",
+    "cases": [
+      {
+        "ambiguous_field_delta_percentage_points": 15.98522001566398,
+        "ambiguous_field_ratio": 149.59849672255535,
+        "correction_crosscheck_relative_difference": 5.1899536861374485e-08,
+        "ct_ref": 0.0031420662705313055,
+        "ct_ref_matches_reference": true,
+        "embedded_check_expected": 1.159680426766575,
+        "expected_analytic_lu2": 45.470138587424884,
+        "expected_wsa_lu2": 45.5190522808855,
+        "hull_length_lu": 12.0,
+        "independent_area_correction_increase_pct": 0.10757322273511338,
+        "independent_force_relative_error": 3.2896452241432685e-16,
+        "name": "L12_uniform",
+        "new_area_ratio": 1.1609279324398212,
+        "new_measured_ratio": 1.160927932439821,
+        "normalization_increase_pct": 16.092793243982094,
+        "recomputed_summary_error": 1.912647621962024e-16,
+        "stale_check_relative_difference": 0.001074576326735794,
+        "stale_summary_error": 0.0,
+        "x150_reported_correction_increase_pct": 0.10757322831811411
+      },
+      {
+        "ambiguous_field_delta_percentage_points": 15.98522001566398,
+        "ambiguous_field_ratio": 149.59849672255535,
+        "correction_crosscheck_relative_difference": 5.1899536861374485e-08,
+        "ct_ref": 0.0031420662705313055,
+        "ct_ref_matches_reference": true,
+        "embedded_check_expected": 1.159680426766575,
+        "expected_analytic_lu2": 45.470138587424884,
+        "expected_wsa_lu2": 45.5190522808855,
+        "hull_length_lu": 12.0,
+        "independent_area_correction_increase_pct": 0.10757322273511338,
+        "independent_force_relative_error": 3.1805791955391584e-16,
+        "name": "L12_rest",
+        "new_area_ratio": 1.1609279324398212,
+        "new_measured_ratio": 1.160927932439821,
+        "normalization_increase_pct": 16.092793243982094,
+        "recomputed_summary_error": 1.912647621962024e-16,
+        "stale_check_relative_difference": 0.001074576326735794,
+        "stale_summary_error": 1.9147051187553183e-16,
+        "x150_reported_correction_increase_pct": 0.10757322831811411
+      },
+      {
+        "ambiguous_field_delta_percentage_points": 15.985220015663959,
+        "ambiguous_field_ratio": 149.59849672255515,
+        "correction_crosscheck_relative_difference": 5.1899536861374485e-08,
+        "ct_ref": 0.0031420662705313055,
+        "ct_ref_matches_reference": true,
+        "embedded_check_expected": 1.1596804267665748,
+        "expected_analytic_lu2": 126.30594052062467,
+        "expected_wsa_lu2": 126.4418118913486,
+        "hull_length_lu": 20.0,
+        "independent_area_correction_increase_pct": 0.10757322273511338,
+        "independent_force_relative_error": 2.879558205319645e-16,
+        "name": "L20_uniform",
+        "new_area_ratio": 1.160927932439821,
+        "new_measured_ratio": 1.1609279324398207,
+        "normalization_increase_pct": 16.092793243982072,
+        "recomputed_summary_error": 1.9126476219620242e-16,
+        "stale_check_relative_difference": 0.0010745763267357943,
+        "stale_summary_error": 1.9147051187553185e-16,
+        "x150_reported_correction_increase_pct": 0.10757322831811411
+      },
+      {
+        "ambiguous_field_delta_percentage_points": 15.985220015663959,
+        "ambiguous_field_ratio": 149.59849672255515,
+        "correction_crosscheck_relative_difference": 5.1899536861374485e-08,
+        "ct_ref": 0.0031420662705313055,
+        "ct_ref_matches_reference": true,
+        "embedded_check_expected": 1.1596804267665748,
+        "expected_analytic_lu2": 126.30594052062467,
+        "expected_wsa_lu2": 126.4418118913486,
+        "hull_length_lu": 20.0,
+        "independent_area_correction_increase_pct": 0.10757322273511338,
+        "independent_force_relative_error": 2.2941624202625523e-16,
+        "name": "L20_rest",
+        "new_area_ratio": 1.160927932439821,
+        "new_measured_ratio": 1.1609279324398207,
+        "normalization_increase_pct": 16.092793243982072,
+        "recomputed_summary_error": 1.9126476219620242e-16,
+        "stale_check_relative_difference": 0.0010745763267357943,
+        "stale_summary_error": 0.0,
+        "x150_reported_correction_increase_pct": 0.10757322831811411
+      }
+    ],
+    "ct_ref_mutations": [
+      {
+        "accepted": true,
+        "error": null,
+        "mutation": "mismatch",
+        "value": 0.123
+      },
+      {
+        "accepted": true,
+        "error": null,
+        "mutation": "null",
+        "value": null
+      },
+      {
+        "accepted": true,
+        "error": null,
+        "mutation": "string",
+        "value": "0.003142"
+      }
+    ],
+    "ct_ref_mutations_accepted": 3,
+    "independent_area_m2": 5.991554691526388,
+    "patch_has_explicit_normalization_definition": false,
+    "patch_label_mismatch": true,
+    "stale_check_cases": 4,
+    "target_check_evidence_pass": true,
+    "target_commit": "61affcee3cb97842a10d1cc96b3e7d444696ab11",
+    "target_repair_proposal_valid": true,
+    "x150_area_m2": 5.991554691192238,
+    "x150_test_blind_spots": {
+      "asserts_area_correction_field": false,
+      "asserts_ct_ref_validation": false,
+      "asserts_embedded_check_refresh": false
+    }
+  },
+  "target_strict_errors": {
+    "L12_rest": [
+      "embedded check actual relative error 0.0010745763267359853 exceeds 9.9999999999999998e-13",
+      "ct_area_correction_increase_pct must be a JSON number",
+      "normalization_increase_pct lacks the required explicit definition"
+    ],
+    "L12_uniform": [
+      "embedded check actual relative error 0.0010745763267357941 exceeds 9.9999999999999998e-13",
+      "ct_area_correction_increase_pct must be a JSON number",
+      "normalization_increase_pct lacks the required explicit definition"
+    ],
+    "L20_rest": [
+      "embedded check actual relative error 0.0010745763267357943 exceeds 9.9999999999999998e-13",
+      "ct_area_correction_increase_pct must be a JSON number",
+      "normalization_increase_pct lacks the required explicit definition"
+    ],
+    "L20_uniform": [
+      "embedded check actual relative error 0.0010745763267359855 exceeds 9.9999999999999998e-13",
+      "ct_area_correction_increase_pct must be a JSON number",
+      "normalization_increase_pct lacks the required explicit definition"
+    ]
+  }
+}
