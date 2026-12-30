@@ -1,0 +1,81 @@
+{
+  "lane": "X231",
+  "kind": "audit",
+  "target": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py resume/merge path; residual of X156/X158",
+  "hypothesis": "生产 driver 在 --out 已存在时无条件前置旧力史；同构 --resume 时 runner 已从 checkpoint 载入完整历史，因此 2 步首段 + 2 步续段会被合并为 6 样本且步号重复；跨锚点复用同一输出会把 A1 的 2 样本混入 A3 的 2 样本。身份绑定并识别 runner 已含前缀的严格合并门将拒绝重复/混合，同时保留合法续接。",
+  "predicted_sign": "positive sample-count inflation and identity contamination",
+  "predicted_magnitude": "same-run resume: 2 previous + 4 current-runner samples -> 6 stored samples, steps [1,2,1,2,3,4]; cross-anchor: 2 A1 + 2 A3 -> 4 stored samples, steps [1,2,1,2] under A3 metadata",
+  "distinguishing_experiment": "Use the real production solver_run.py on G0 (60x30x30, hull length 30 lu): run A1 for 2 steps with checkpoint, resume the same A1 to 4 steps with the same --out, and separately run A3 for 2 steps against a copied A1 --out. Record raw step sequences, identities, stored Ct_cv, and independently recomputed series means. The strict gate must distinguish runner-carried history from a genuinely new chunk.",
+  "falsification_condition": "Falsified if same-run resume stores 4 monotonic samples rather than 6 duplicated samples, if cross-anchor reuse is rejected before merge, or if the strict gate cannot accept a legitimate same-identity resume while rejecting the reproduced defects.",
+  "planned_runs": [
+    {
+      "run_id": "x231_a1_seed",
+      "solver_steps": 2,
+      "grid": "G0",
+      "purpose": "create real previous artifact and checkpoint"
+    },
+    {
+      "run_id": "x231_a1_resume",
+      "solver_steps": 4,
+      "grid": "G0",
+      "resume": true,
+      "purpose": "reproduce same-identity duplicate merge"
+    },
+    {
+      "run_id": "x231_a3_cross",
+      "solver_steps": 2,
+      "grid": "G0",
+      "purpose": "reproduce cross-anchor output reuse"
+    }
+  ],
+  "controls": [
+    "same-identity resume with runner-carried prefix",
+    "same-identity non-resume continuation",
+    "copied artifact with identical identity",
+    "reordered JSON keys",
+    "extra non-physics metadata",
+    "two legal sequential chunks"
+  ],
+  "mutations": [
+    "wrong_run_id",
+    "wrong_anchor",
+    "wrong_grid",
+    "wrong_shape",
+    "wrong_hull_type",
+    "wrong_mesh_source",
+    "wrong_reference",
+    "wrong_reynolds",
+    "duplicate_prefix",
+    "nonmonotonic_steps",
+    "step_gap",
+    "cross_anchor_series"
+  ],
+  "resource_limits": {
+    "container_max_hull_length_lu": 60,
+    "max_steps_per_invocation": 4,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "created_at": "2026-12-30T18:37:44.251000+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T18:39:07.823810+00:00",
+      "pilot_result": "original duplication prediction falsified",
+      "observed": "Same-identity resume stored 4 monotonic samples [1,2,3,4], not 6 duplicated samples. The runner does not serialize ct_time_series in checkpoints; the driver prepended the 2 previous samples to the 2 new samples. However stored Ct_cv=0.2374937365522972 is the mean of only new steps [3,4], while the 4-sample merged mean is 0.21409243202530356. Cross-anchor output reuse stored 4 samples [1,2,1,2] under S0-A3 metadata.",
+      "corrected_hypothesis": "The production resume path avoids duplicate samples but leaves a stale chunk-only summary after merge; the same unguarded output path also permits cross-anchor identity contamination. A strict gate must bind previous/current identity, require monotonic contiguous steps, accept legitimate same-identity continuation, and recompute or reject summary/series mean mismatch.",
+      "corrected_accept": "Real same-identity resume: 4 monotonic samples with stored-vs-merged Ct_cv mismatch quantified; real cross-anchor reuse: 4 mixed samples [1,2,1,2]. New gate rejects 12/12 invalid identity/step/summary variants and accepts 6/6 legal controls; pytest>=30 passed; 0 remote jobs; site_gate=[] on all added files."
+    },
+    {
+      "updated_at": "2026-12-30T18:49:33.783230+00:00",
+      "deviation": "The planned --grid G0 argument is overridden by solver_run.py from the registered run id; S0-A1/S0-A3 therefore used G1 (80x40x40, hull length 40 lu). This remains within the L<=60 micro-smoke limit.",
+      "result": "Original duplication prediction falsified. Corrected campaign confirmed 4 monotonic same-identity samples with a +10.930467885117876% stored-vs-merged Ct_cv mismatch, and 4 cross-anchor mixed samples [1,2,1,2]. Strict gate rejected 12/12 mutations and accepted 6/6 legal controls; pytest 42 passed.",
+      "resource_use": {
+        "solver_invocations": 6,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0
+      }
+    }
+  ]
+}
