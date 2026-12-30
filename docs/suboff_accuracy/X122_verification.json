@@ -1,0 +1,107 @@
+{
+  "schema": "x122-verification-v1",
+  "generated_at_utc": "2026-12-30T00:02:38.716102+00:00",
+  "checks": [
+    {
+      "name": "x122_pytest",
+      "command": "/usr/bin/python3 -m pytest tools/suboff_accuracy/x122_test_h6_stationarity_audit.py -q",
+      "exit_code": 0,
+      "wall_s": 1.4160957597196102,
+      "passed": 48,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "x59_regression",
+      "command": "/usr/bin/python3 -m pytest tools/suboff_accuracy/x59_test_stationarity_gate.py -q",
+      "exit_code": 0,
+      "wall_s": 1.695207480341196,
+      "passed": 53,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "x46_selftest",
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x46_bench_stationarity.py --selftest",
+      "exit_code": 0,
+      "wall_s": 0.06930141896009445,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "x122_check",
+      "command": "/usr/bin/python3 tools/suboff_accuracy/x122_h6_stationarity_audit.py --repo-root . --check",
+      "exit_code": 1,
+      "wall_s": 0.5539323203265667,
+      "expected_exit_code": 1
+    },
+    {
+      "name": "py_compile",
+      "command": "/usr/bin/python3 -m py_compile tools/suboff_accuracy/x122_h6_stationarity_audit.py tools/suboff_accuracy/x122_test_h6_stationarity_audit.py",
+      "exit_code": 0,
+      "wall_s": 0.06487413868308067,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.029906947165727615,
+      "expected_exit_code": 0
+    }
+  ],
+  "site_scans": [
+    {
+      "path": "tools/suboff_accuracy/x122_h6_stationarity_audit.py",
+      "findings": [],
+      "pass": true
+    },
+    {
+      "path": "tools/suboff_accuracy/x122_test_h6_stationarity_audit.py",
+      "findings": [],
+      "pass": true
+    },
+    {
+      "path": "docs/suboff_accuracy/X122_h6_stationarity_audit.json",
+      "findings": [],
+      "pass": true
+    },
+    {
+      "path": "docs/suboff_accuracy/X122_h6_stationarity_audit.md",
+      "findings": [],
+      "pass": true
+    }
+  ],
+  "all_site_scans_pass": true,
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "status": "pending_independent_review",
+  "repository_commit": "cdd4a055b3a3d83a9228f5cbc98c2b02b3a1c7ab",
+  "post_commit": {
+    "x122_pytest": {
+      "exit_code": 0,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    "x122_check": {
+      "exit_code": 1,
+      "expected": true,
+      "evidence_reproduced": true,
+      "gate_pass": false
+    },
+    "site_scans": {
+      "files": 5,
+      "all_empty": true
+    },
+    "git_diff_check": {
+      "exit_code": 0
+    }
+  },
+  "progress_report": {
+    "report_id": 39903,
+    "status": "published",
+    "readback_ok": true,
+    "ledger_ok": true,
+    "payload_bytes": 56137
+  }
+}
