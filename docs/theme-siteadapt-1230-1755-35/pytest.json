@@ -1,0 +1,9 @@
+{
+  "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1755-35_t12_output_witness.py --junitxml=docs/theme-siteadapt-1230-1755-35/pytest.xml",
+  "exit_code": 0,
+  "tests": 26,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time_s": 13.484
+}
