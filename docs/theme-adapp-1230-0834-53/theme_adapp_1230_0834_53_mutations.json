@@ -1,0 +1,57 @@
+{
+  "schema": "tensorlbm.suboff.geometric-sensitivity-strict-gate-mutations.v1",
+  "mutation_count": 6,
+  "old_false_accept_count": 6,
+  "strict_reject_count": 6,
+  "positive_control_failure_count": 0,
+  "rows": [
+    {
+      "mutation": "source_commit_unbound",
+      "old_failure_count": 0,
+      "old_accepts": true,
+      "strict_failure_count": 4,
+      "strict_rejects": true,
+      "first_strict_failure": "source_files.src/tensorlbm/suboff_ad.py: commit/blob unavailable for 0000000000000000000000000000000000000000"
+    },
+    {
+      "mutation": "config_float_int_coercion",
+      "old_failure_count": 0,
+      "old_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_strict_failure": "config.L: expected strict float, got int"
+    },
+    {
+      "mutation": "baseline_bool_coercion",
+      "old_failure_count": 0,
+      "old_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_strict_failure": "parameters.baseline.sail_scale: expected a finite float without coercion"
+    },
+    {
+      "mutation": "archive_duplicate_keys",
+      "old_failure_count": 0,
+      "old_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_strict_failure": "archive JSON: invalid or ambiguous (duplicate JSON key: ad_grads)"
+    },
+    {
+      "mutation": "archive_symlink_escape",
+      "old_failure_count": 0,
+      "old_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_strict_failure": "archive.path: resolved target escapes the repository root"
+    },
+    {
+      "mutation": "archive_numeric_string",
+      "old_failure_count": 0,
+      "old_accepts": true,
+      "strict_failure_count": 1,
+      "strict_rejects": true,
+      "first_strict_failure": "archive.ad_grads.r_over_l: expected a finite float without coercion"
+    }
+  ]
+}

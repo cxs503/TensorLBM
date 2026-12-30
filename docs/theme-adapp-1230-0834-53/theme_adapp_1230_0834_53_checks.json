@@ -1,0 +1,37 @@
+{
+  "schema": "tensorlbm.suboff.geometric-sensitivity-strict-gate-checks.v1",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/theme_adapp_1230_0834_53_sensitivity_gate.py --check docs/theme-adapp-1230-0722-12/theme_adapp_1230_0722_12_results.json",
+      "exit_code": 0,
+      "stdout_file": "theme_adapp_1230_0834_53_check_real.txt"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/theme_adapp_1230_0834_53_sensitivity_gate.py --check /tmp/theme_adapp_1230_0834_53_tampered.json",
+      "exit_code": 1,
+      "stdout_file": "theme_adapp_1230_0834_53_check_tampered.txt"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/theme_adapp_1230_0834_53_sensitivity_gate.py --mutation-audit docs/theme-adapp-1230-0722-12/theme_adapp_1230_0722_12_results.json --output docs/theme-adapp-1230-0834-53/theme_adapp_1230_0834_53_mutations.json --markdown docs/theme-adapp-1230-0834-53/theme_adapp_1230_0834_53_mutations.md",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py",
+      "exit_code": 0,
+      "passed": 25,
+      "stdout_file": "theme_adapp_1230_0834_53_pytest.txt"
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tests/test_theme_adapp_1230_0722_12_sensitivity_audit.py tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py",
+      "exit_code": 0,
+      "passed": 54,
+      "stdout_file": "theme_adapp_1230_0834_53_pytest_combined.txt"
+    }
+  ],
+  "counts": {
+    "mutation_count": 6,
+    "old_false_accept_count": 6,
+    "strict_reject_count": 6,
+    "positive_control_failure_count": 0
+  }
+}
