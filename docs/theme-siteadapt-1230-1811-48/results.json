@@ -1,0 +1,287 @@
+{
+  "all_expectations": true,
+  "cases": [
+    {
+      "name": "policy_max_bytes_bool",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_entry_count_negative",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_inventory_digest_bad",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_snapshot_dir_wrong",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_extra_key",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "counts_tracked_mismatch",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "schema_version_bool",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "schema_version_float",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_not_object",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "counts_tracked_zero",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_digest_uppercase",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "policy_max_bytes_zero",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "drift_missing_fields",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "oversize_missing_fields",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "finding_extra_key",
+      "old_accepted": true,
+      "strict_accepted": false
+    },
+    {
+      "name": "finding_reason_whitespace",
+      "old_accepted": true,
+      "strict_accepted": false
+    }
+  ],
+  "contract": {
+    "alternatives": [
+      "retain the structural-only report validator",
+      "require typed equality with a fresh source-bound repository audit"
+    ],
+    "analysis": "Exact counts plus recursive type-sensitive equality; no sampling or statistical inference.",
+    "baseline": "validate_report from the snapshot ratchet identified by the recorded source SHA-256 values",
+    "confounders": [
+      "Python bool/int and int/float equality aliases",
+      "JSON object key order",
+      "temporary repository identity"
+    ],
+    "decision": "Whether the existing singular-snapshot report validator is a fail-closed evidence gate.",
+    "environment": "Python standard library and Git CLI; pytest is used only by the test suite; no remote compute.",
+    "hypothesis": "The old validator accepts all 16 predeclared single-concept mutations; strict recomputation rejects 16/16 and accepts 5/5 legitimate controls.",
+    "metrics": [
+      "old_false_accept_count",
+      "strict_rejection_count",
+      "strict_control_accept_count"
+    ],
+    "predeclared_thresholds": {
+      "old_false_accept_count": 16,
+      "strict_control_accept_count": 5,
+      "strict_rejection_count": 16
+    },
+    "reference_qualification": "The baseline is the reviewed implementation, not an experimental or scientific reference.",
+    "repetition_rationale": "All cases are deterministic pure-function checks; one run per case is sufficient, and --check performs a complete independent rerun.",
+    "safety_and_limits": "The live repository is read-only. Synthetic controls use temporary Git repositories. This is a software evidence-gate audit, not a physics or engineering validation.",
+    "variables": [
+      "report policy fields",
+      "report count fields",
+      "report schema type",
+      "finding required fields and reason text"
+    ]
+  },
+  "controls": [
+    {
+      "name": "canonical",
+      "report": {
+        "all_pass": true,
+        "counts": {
+          "oversize_snapshot_tracked": 0,
+          "total_findings": 0,
+          "tracked_snapshot_entries": 8
+        },
+        "findings": [],
+        "policy": {
+          "entry_count": 8,
+          "inventory_sha256": "2c36ece75a8a55eaec96e31ecbc53d1aae446d3b1928e6f2c1fb0e3c14a90b96",
+          "max_bytes": 20971520,
+          "snapshot_dir_name": "snapshot"
+        },
+        "schema_version": 1,
+        "task_key": "theme-siteadapt-1230-1632-81"
+      },
+      "strict_accepted": true
+    },
+    {
+      "name": "compact_json",
+      "report": {
+        "all_pass": true,
+        "counts": {
+          "oversize_snapshot_tracked": 0,
+          "total_findings": 0,
+          "tracked_snapshot_entries": 8
+        },
+        "findings": [],
+        "policy": {
+          "entry_count": 8,
+          "inventory_sha256": "2c36ece75a8a55eaec96e31ecbc53d1aae446d3b1928e6f2c1fb0e3c14a90b96",
+          "max_bytes": 20971520,
+          "snapshot_dir_name": "snapshot"
+        },
+        "schema_version": 1,
+        "task_key": "theme-siteadapt-1230-1632-81"
+      },
+      "strict_accepted": true
+    },
+    {
+      "name": "reordered_keys",
+      "report": {
+        "all_pass": true,
+        "counts": {
+          "oversize_snapshot_tracked": 0,
+          "total_findings": 0,
+          "tracked_snapshot_entries": 8
+        },
+        "findings": [],
+        "policy": {
+          "entry_count": 8,
+          "inventory_sha256": "2c36ece75a8a55eaec96e31ecbc53d1aae446d3b1928e6f2c1fb0e3c14a90b96",
+          "max_bytes": 20971520,
+          "snapshot_dir_name": "snapshot"
+        },
+        "schema_version": 1,
+        "task_key": "theme-siteadapt-1230-1632-81"
+      },
+      "strict_accepted": true
+    },
+    {
+      "name": "legitimate_inventory_drift",
+      "policy_sha256": "e6f7581d09e20ef3994b64d8ab44b4b5626626a87ed4f4de55efbba779697e26",
+      "report": {
+        "all_pass": false,
+        "counts": {
+          "oversize_snapshot_tracked": 0,
+          "total_findings": 1,
+          "tracked_snapshot_entries": 1
+        },
+        "findings": [
+          {
+            "actual_entry_count": 1,
+            "actual_inventory_sha256": "a50d8de3a196988616bd4b3e9b1deb12d127ffd32d3c00cf242e281e6b98d282",
+            "expected_entry_count": 0,
+            "expected_inventory_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "kind": "snapshot_inventory_drift",
+            "reason": "singular snapshot inventory differs from the frozen baseline"
+          }
+        ],
+        "policy": {
+          "entry_count": 0,
+          "inventory_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "max_bytes": 1024,
+          "snapshot_dir_name": "snapshot"
+        },
+        "schema_version": 1,
+        "task_key": "theme-siteadapt-1230-1632-81"
+      },
+      "strict_accepted": true
+    },
+    {
+      "name": "legitimate_oversize",
+      "policy_sha256": "3bd6ba335998f5c344ac8d6d81a06033c29cc62e31bb064c7bbeae959b5a0d6a",
+      "report": {
+        "all_pass": false,
+        "counts": {
+          "oversize_snapshot_tracked": 1,
+          "total_findings": 1,
+          "tracked_snapshot_entries": 1
+        },
+        "findings": [
+          {
+            "kind": "oversize_snapshot_tracked",
+            "path": "snapshot/state.bin",
+            "reason": "singular snapshot file exceeds the hard size cap",
+            "size_bytes": 2048,
+            "threshold_bytes": 1024
+          }
+        ],
+        "policy": {
+          "entry_count": 1,
+          "inventory_sha256": "25c82fb2a36c3965f07bf015285302dd707a043998dbb47ed765a57237bf84ac",
+          "max_bytes": 1024,
+          "snapshot_dir_name": "snapshot"
+        },
+        "schema_version": 1,
+        "task_key": "theme-siteadapt-1230-1632-81"
+      },
+      "strict_accepted": true
+    }
+  ],
+  "live": {
+    "all_pass": true,
+    "counts": {
+      "oversize_snapshot_tracked": 0,
+      "total_findings": 0,
+      "tracked_snapshot_entries": 8
+    },
+    "findings": [],
+    "policy": {
+      "entry_count": 8,
+      "inventory_sha256": "2c36ece75a8a55eaec96e31ecbc53d1aae446d3b1928e6f2c1fb0e3c14a90b96",
+      "max_bytes": 20971520,
+      "snapshot_dir_name": "snapshot"
+    },
+    "schema_version": 1,
+    "task_key": "theme-siteadapt-1230-1632-81"
+  },
+  "schema_version": 1,
+  "sources": {
+    "legacy_tool": {
+      "path": "tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py",
+      "sha256": "baed514e666deb545a9e6032f8d756303a3fd995b3318e29c34aaed73f91c7ea"
+    },
+    "policy": {
+      "path": "tools/theme-siteadapt-1230-1632-81_snapshot_policy.json",
+      "sha256": "992cb9e94f917759d895010df593bab37109d0dd8c1a35483f5371adc92cbe48"
+    },
+    "snapshot_tool": {
+      "path": "tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py",
+      "sha256": "e22fe0c910e1020ca404b5428c2854c42cfd9fcf7f763c87a683bb454277b09c"
+    }
+  },
+  "summary": {
+    "cases": 16,
+    "controls": 5,
+    "live_findings": 0,
+    "old_false_accepts": 16,
+    "strict_control_accepts": 5,
+    "strict_rejections": 16
+  },
+  "task_key": "theme-siteadapt-1230-1811-48"
+}

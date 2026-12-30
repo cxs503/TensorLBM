@@ -1,0 +1,88 @@
+{
+  "commands": [
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1811-48_snapshot_report_audit.py --audit --output docs/theme-siteadapt-1230-1811-48/results.json --verdict docs/theme-siteadapt-1230-1811-48/verdict.json",
+      "exit_code": 0,
+      "result": {
+        "cases": 16,
+        "controls": 5,
+        "live_findings": 0,
+        "old_false_accepts": 16,
+        "strict_control_accepts": 5,
+        "strict_rejections": 16
+      }
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1811-48_snapshot_report_audit.py --check docs/theme-siteadapt-1230-1811-48/results.json",
+      "exit_code": 0,
+      "result": {
+        "status": "MATCH"
+      }
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-1811-48_snapshot_report_audit.py tests/test_theme-siteadapt-1230-1632-81_snapshot_ratchet.py tests/test_theme-siteadapt-1230-1632-81_policy_strictness.py",
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 80,
+        "skipped": 0,
+        "wall_seconds": 32.47,
+        "warnings": 1
+      }
+    },
+    {
+      "command": "python3 -m py_compile tools/theme-siteadapt-1230-1811-48_snapshot_report_audit.py tests/test_theme-siteadapt-1230-1811-48_snapshot_report_audit.py",
+      "exit_code": 0,
+      "result": "compiled"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_repository_layout.py",
+      "exit_code": 0,
+      "result": {
+        "failed": 0,
+        "passed": 23,
+        "subtests_passed": 300
+      }
+    },
+    {
+      "command": "python3 tools/check_repository_layout.py",
+      "exit_code": 1,
+      "result": {
+        "caused_by_this_change": false,
+        "pre_existing_findings": [
+          "root-file: regression_report.md",
+          "source-backup: src/tensorlbm/shape_gradient.py.bak",
+          "root-directory: claims/",
+          "root-directory: themes/"
+        ]
+      }
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py --policy tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet_policy.json",
+      "exit_code": 0,
+      "result": {
+        "heavy_tracked": 556,
+        "total_findings": 0,
+        "tracked_entries": 25435
+      }
+    },
+    {
+      "command": "python3 tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py --policy tools/theme-siteadapt-1230-1632-81_snapshot_policy.json",
+      "exit_code": 0,
+      "result": {
+        "total_findings": 0,
+        "tracked_snapshot_entries": 8
+      }
+    }
+  ],
+  "implementation_commit": "076f7c4ef",
+  "remote_jobs": [],
+  "resource_notes": {
+    "gpu_jobs": 0,
+    "live_repository_mutations": false,
+    "remote_node_hours": 0
+  },
+  "reviewed_baseline_commit": "e379c749745b24ac290bfba723cc4d1b23972bd7",
+  "schema_version": 1,
+  "task_key": "theme-siteadapt-1230-1811-48"
+}
