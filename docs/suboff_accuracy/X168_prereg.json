@@ -1,0 +1,84 @@
+{
+  "lane": "X168",
+  "kind": "audit",
+  "target": "X128/H5 stair-step geometry error estimation",
+  "hypothesis": "X128 的 6 个 L=20/30/40、eps=1e-6/0.5 微型算例可在当前求解器复跑，但其 500 步记录不满足协议§4：流经时间远小于 2、完整 FTT 块少于 8，故 6/6 必须判为未定常；因此 X128 仅凭未定常 C_T 拟合 p=-0.046 并宣称证伪 H5 的证据不足。此外，以 hard、soft、对称均值三种分母定义相对差时，幂律指数 p 的排序/符号不稳健，不能外推 L>=120 或 <2% 门槛。",
+  "predicted_sign": "6/6 stationary=false；三种归一化的 p 至少两种符号不同或极差>=0.1；p<=0 时 L_for_2pct=null。",
+  "predicted_magnitude": "各算例总步数 500、warmup 200；domain_Lf=6L，u_in=0.06，FTT_steps=100L，故总流经数 0.10/0.15/0.20，warmup 流经数 0.04/0.06/0.08，完整 FTT 块=0；C_T 独立复算相对差<=1e-12。",
+  "distinguishing_experiment": "保存每次求解的完整 fx 力史与配置；用独立公式 C_T=|mean_tail_fx|/(0.5*rho*u^2*pi*D*L) 复算；按流线域长 nx/u 计算 FTT，并执行热身>=2、采样窗>=20%、两半差<=2%、趋势<=1%、>=8 完整 FTT 块 CI95<=1% 五项门；对 hard/soft/symmetric 三种相对差分别拟合 p 并做留一法。",
+  "falsification_condition": "若任一算例满足全部协议§4 条件；或三种归一化的 p 同号且极差<0.1；或独立 C_T 复算相对差>1e-12；或无法从原始力史复算 X128 报告值且偏差>1e-6，则相应预测证伪并如实报告。",
+  "planned_runs": [
+    "python3 tools/suboff_accuracy/x168_x128_stairstep_audit.py --run",
+    "python3 tools/suboff_accuracy/x168_x128_stairstep_audit.py --check",
+    "python3 -m pytest -q tools/suboff_accuracy/x168_test_x128_stairstep_audit.py"
+  ],
+  "created_at": "2026-12-30T08:57:56.042359+00:00",
+  "mutation_catalogue": [
+    "missing_force_history",
+    "nonfinite_force",
+    "wrong_L",
+    "wrong_eps",
+    "wrong_u_in",
+    "wrong_re",
+    "wrong_warmup",
+    "wrong_steps",
+    "ct_summary_mismatch",
+    "stationary_true_injection",
+    "ftt_domain_length_shrink",
+    "ci95_blocks_inflated",
+    "prereg_target_drift",
+    "source_commit_missing"
+  ],
+  "independence_limitations": "Same executor and repository context; no second model has reviewed this audit. Reproduction is independent of X128 summary code but uses the same production solver kernel.",
+  "updates": [
+    {
+      "observed_at": "2026-12-30T09:11:52.472791+00:00",
+      "update": "Accounting correction before accepting evidence: SuboffFastConfig executes warmup before steps, so total solver steps are 200+500=700 per case and total flow-through is 700/(100L), not 500/(100L). The sample-window fraction is 50/700. Thresholds and classification logic are unchanged.",
+      "observed": {
+        "total_steps_per_case": 700,
+        "flow_through_L20": 0.35,
+        "flow_through_L30": 0.23333333333333334,
+        "flow_through_L40": 0.175
+      }
+    },
+    {
+      "observed_at": "2026-12-30T09:12:13.362823+00:00",
+      "update": "Add a preregistered distinguishing reproduction after observing that hard-case values reproduce while soft-case values do not: run the unchanged X128 run_case with its default steps=70/warmup=20 for L=20/30/40, eps=0.5. Prediction: 3/3 default C_T values match the prior X128 table within 1e-6 relative, while the 500/200 values differ by >10%.",
+      "predicted_magnitude": "3/3 default reproductions <=1e-6 relative; 3/3 long-run differences >10%.",
+      "falsification_condition": "If any default value differs by >1e-6 or any long-run difference is <=10%, this explanation is falsified."
+    },
+    {
+      "observed_at": "2026-12-30T09:24:04.822698+00:00",
+      "update": "Core audit hypothesis confirmed: 6/6 cases are not stationary, all three hard cases have dominant period-2 force modes, and p is denominator-sensitive with no finite 2% threshold. The added default-setting reproduction prediction was falsified 3/3; prior soft-case values are not reproduced at either 500/200 or 70/20. Hard-case prior values reproduce within 0.0294525%.",
+      "observed": {
+        "n_cases": 6,
+        "n_not_stationary": 6,
+        "n_period2_hard_cases": 3,
+        "max_dense_tail_relative_change": 0.998700013846614,
+        "p_range": 2.791304905979461,
+        "p_signs": [
+          -1,
+          -1,
+          -1
+        ],
+        "max_hard_prior_relative_difference": 0.000294525,
+        "soft_long_relative_difference_range": [
+          0.32928,
+          0.420126
+        ],
+        "default_match_prediction_falsified": 3,
+        "default_relative_difference_range": [
+          0.33471068038974416,
+          0.6141712109674307
+        ],
+        "mutation_false_accepts": 14,
+        "mutation_strict_rejections": 14,
+        "solver_steps": 4470,
+        "remote_jobs": 0,
+        "gpu_jobs": 0
+      },
+      "falsification_condition_triggered": true,
+      "triggered_condition": "default-setting reproduction did not match the prior X128 soft-case table"
+    }
+  ]
+}
