@@ -1,0 +1,1 @@
+{"alias_cases": 8, "alias_reached_kernel": 0, "alias_rejected_before_library": 8, "f64_non_tensor_raised": 0, "non_tensor_cases": 6, "non_tensor_raised": 0, "non_tensor_returned_false": 6, "valid_called_kernel_once": 8, "valid_controls": 8}

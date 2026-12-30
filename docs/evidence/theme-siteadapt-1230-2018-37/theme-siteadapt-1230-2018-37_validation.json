@@ -1,0 +1,81 @@
+{
+ "after": {
+  "alias_cases": 8,
+  "alias_reached_kernel": 0,
+  "alias_rejected_before_library": 8,
+  "f64_non_tensor_raised": 0,
+  "non_tensor_cases": 6,
+  "non_tensor_raised": 0,
+  "non_tensor_returned_false": 6,
+  "valid_called_kernel_once": 8,
+  "valid_controls": 8
+ },
+ "before": {
+  "alias_cases": 8,
+  "alias_reached_kernel": 8,
+  "alias_rejected_before_library": 0,
+  "f64_non_tensor_raised": 3,
+  "non_tensor_cases": 6,
+  "non_tensor_raised": 3,
+  "non_tensor_returned_false": 3,
+  "valid_called_kernel_once": 8,
+  "valid_controls": 8
+ },
+ "before_base_commit": "99a1a101c",
+ "before_source_hashes_match_base": {
+  "sme_bf16_gemm": true,
+  "sme_f64_gemm": true
+ },
+ "commands": [
+  {
+   "command": "PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-2018-37_sme_out_audit.py --out docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_before.json",
+   "exit_code": 0,
+   "phase": "before"
+  },
+  {
+   "command": "PYTHONPATH=$PWD/src python3 tools/theme-siteadapt-1230-2018-37_sme_out_audit.py --out docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_after.json",
+   "exit_code": 0,
+   "phase": "after"
+  },
+  {
+   "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q tests/test_theme-siteadapt-1230-2018-37_sme_out_contract.py tests/test_sme_bf16_gemm.py tests/test_sme_f64_gemm.py tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py tests/test_theme_siteadapt_1229_1959_55_out_contract.py tests/test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py",
+   "exit_code": 0,
+   "failed": 0,
+   "passed": 186,
+   "skipped": 29
+  },
+  {
+   "command": "cmp /tmp/theme-siteadapt-1230-2018-37_after_recheck.json docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_after.json",
+   "exit_code": 0,
+   "phase": "reproducibility"
+  }
+ ],
+ "commit": "9e1c74bf45bd39cae5420b4b183321f63695dedf",
+ "disposition": "implementation complete; independent verification pending",
+ "not_run": [
+  "Native SME numerical equivalence: runtime features unavailable; 29 hardware-gated tests skipped.",
+  "Native SME performance: no timing claim and no remote compute submitted.",
+  "Physical SUBOFF observable error: this task changes an output-contract guard only."
+ ],
+ "resources": {
+  "gpu_jobs": [],
+  "remote_jobs": [],
+  "tool_call_counter": "not instrumented by harness",
+  "wall_seconds_since_claim": 251
+ },
+ "scenario": "infra-for:suboff",
+ "serves": "pending-card: native GEMM output-contract fail-closed rate",
+ "site_gate": {
+  "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_REPORT.md": [],
+  "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_after.json": [],
+  "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_audit.txt": [],
+  "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_before.json": [],
+  "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_pytest.txt": [],
+  "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_validation.json": [],
+  "src/tensorlbm/kernels/sme_bf16_gemm.py": [],
+  "src/tensorlbm/kernels/sme_f64_gemm.py": [],
+  "tests/test_theme-siteadapt-1230-2018-37_sme_out_contract.py": [],
+  "tools/theme-siteadapt-1230-2018-37_sme_out_audit.py": []
+ },
+ "task_key": "theme-siteadapt-1230-2018-37"
+}

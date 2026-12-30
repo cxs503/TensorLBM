@@ -289,6 +289,12 @@ def try_sme_f64_mm(
     return out if rc == 0 else None
 
 
+def _shares_storage(a: torch.Tensor, b: torch.Tensor) -> bool:
+    """Conservatively reject dtype views and shifted views of one storage."""
+
+    return a.untyped_storage().data_ptr() == b.untyped_storage().data_ptr()
+
+
 def try_sme_f64_mm_out(
     A: torch.Tensor,
     X: torch.Tensor,
@@ -297,6 +303,8 @@ def try_sme_f64_mm_out(
     threads: int | None = None,
 ) -> bool:
     """Write ``out = A @ X`` with SME; return ``False`` when unsupported."""
+    if not isinstance(out, torch.Tensor):
+        return False
     if not _valid_f64_matrix(A) or not _valid_f64_matrix(X):
         return False
     M, K = A.shape
@@ -309,7 +317,10 @@ def try_sme_f64_mm_out(
         or out.shape != (M, N)
         or out.dtype != torch.float64
         or out.device.type != "cpu"
+        or out.layout != torch.strided
         or not out.is_contiguous()
+        or _shares_storage(A, out)
+        or _shares_storage(X, out)
     ):
         return False
     lib = library()

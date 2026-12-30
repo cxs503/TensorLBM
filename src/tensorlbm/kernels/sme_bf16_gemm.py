@@ -177,6 +177,12 @@ def try_sme_bf16_mm(
     return out if rc == 0 else None
 
 
+def _shares_storage(a: torch.Tensor, b: torch.Tensor) -> bool:
+    """Conservatively reject dtype views and shifted views of one storage."""
+
+    return a.untyped_storage().data_ptr() == b.untyped_storage().data_ptr()
+
+
 def try_sme_bf16_mm_out(
     A: torch.Tensor,
     X: torch.Tensor,
@@ -199,7 +205,10 @@ def try_sme_bf16_mm_out(
         or out.shape != (M, N)
         or out.dtype != torch.float32
         or out.device.type != "cpu"
+        or out.layout != torch.strided
         or not out.is_contiguous()
+        or _shares_storage(A, out)
+        or _shares_storage(X, out)
     ):
         return False
     lib = library()
