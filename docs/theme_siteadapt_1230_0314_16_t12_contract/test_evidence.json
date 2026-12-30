@@ -1,0 +1,10 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.contract_test_evidence.v1",
+  "command": "PYTHONPATH=$PWD/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q <five T12 test files>",
+  "exit_code": 0,
+  "passed": 193,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "log": "pytest.txt"
+}

@@ -1,0 +1,676 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.contract_probe.v1",
+  "mode": "after",
+  "sources": {
+    "target_sha256": "cbd129834d039c7b28024a4502faaf35c3b7a7d9c37abbcb01815f0d376130f7",
+    "probe_sha256": "607a186df9deadbc78edb09301cf9181db2e27a2441c71ce4ef04101891134de"
+  },
+  "design": {
+    "invalid_cases": 36,
+    "valid_cases": 10,
+    "evidence_mutations": 20,
+    "affinity_cap_for_probe": 4,
+    "worker_boundary": "sentinel only; no numerical worker is executed"
+  },
+  "invalid": [
+    {
+      "name": "threads_empty",
+      "kwargs": {
+        "threads": []
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must not be empty",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_zero",
+      "kwargs": {
+        "threads": [
+          0
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_negative",
+      "kwargs": {
+        "threads": [
+          -1
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_bool",
+      "kwargs": {
+        "threads": [
+          true
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_float",
+      "kwargs": {
+        "threads": [
+          1.0
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_string",
+      "kwargs": {
+        "threads": [
+          "1"
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_none_element",
+      "kwargs": {
+        "threads": [
+          null
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_duplicate",
+      "kwargs": {
+        "threads": [
+          1,
+          1
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must not contain duplicate counts",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_duplicate_above_cap",
+      "kwargs": {
+        "threads": [
+          8,
+          8
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must not contain duplicate counts",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_tuple",
+      "kwargs": {
+        "threads": [
+          1,
+          2
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_all_above_cap",
+      "kwargs": {
+        "threads": [
+          8
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: no usable thread counts remain after the affinity cap",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "threads_mixed_valid_invalid",
+      "kwargs": {
+        "threads": [
+          1,
+          0
+        ]
+      },
+      "status": "early_value_error",
+      "error": "ValueError: threads must be a list of positive integers",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "repeats_zero",
+      "kwargs": {
+        "repeats": 0
+      },
+      "status": "early_value_error",
+      "error": "ValueError: repeats must be a positive integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "repeats_negative",
+      "kwargs": {
+        "repeats": -1
+      },
+      "status": "early_value_error",
+      "error": "ValueError: repeats must be a positive integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "repeats_bool",
+      "kwargs": {
+        "repeats": true
+      },
+      "status": "early_value_error",
+      "error": "ValueError: repeats must be a positive integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "repeats_float",
+      "kwargs": {
+        "repeats": 1.0
+      },
+      "status": "early_value_error",
+      "error": "ValueError: repeats must be a positive integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "repeats_string",
+      "kwargs": {
+        "repeats": "1"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: repeats must be a positive integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "warmup_negative",
+      "kwargs": {
+        "warmup": -1
+      },
+      "status": "early_value_error",
+      "error": "ValueError: warmup must be a non-negative integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "warmup_bool",
+      "kwargs": {
+        "warmup": false
+      },
+      "status": "early_value_error",
+      "error": "ValueError: warmup must be a non-negative integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "warmup_float",
+      "kwargs": {
+        "warmup": 1.0
+      },
+      "status": "early_value_error",
+      "error": "ValueError: warmup must be a non-negative integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "warmup_string",
+      "kwargs": {
+        "warmup": "1"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: warmup must be a non-negative integer",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "seed_bool",
+      "kwargs": {
+        "seed": true
+      },
+      "status": "early_value_error",
+      "error": "ValueError: seed must be an integer in [-9223372036854775808, 18446744073709551615]",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "seed_float",
+      "kwargs": {
+        "seed": 1.0
+      },
+      "status": "early_value_error",
+      "error": "ValueError: seed must be an integer in [-9223372036854775808, 18446744073709551615]",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "seed_string",
+      "kwargs": {
+        "seed": "1"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: seed must be an integer in [-9223372036854775808, 18446744073709551615]",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "seed_below_range",
+      "kwargs": {
+        "seed": -9223372036854775809
+      },
+      "status": "early_value_error",
+      "error": "ValueError: seed must be an integer in [-9223372036854775808, 18446744073709551615]",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "seed_above_range",
+      "kwargs": {
+        "seed": 18446744073709551616
+      },
+      "status": "early_value_error",
+      "error": "ValueError: seed must be an integer in [-9223372036854775808, 18446744073709551615]",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_empty",
+      "kwargs": {
+        "git_sha": ""
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_short",
+      "kwargs": {
+        "git_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_long",
+      "kwargs": {
+        "git_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_uppercase",
+      "kwargs": {
+        "git_sha": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_nonhex",
+      "kwargs": {
+        "git_sha": "gggggggggggggggggggggggggggggggggggggggg"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_int",
+      "kwargs": {
+        "git_sha": 123
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "git_sha_bool",
+      "kwargs": {
+        "git_sha": true
+      },
+      "status": "early_value_error",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "max_duration_bool",
+      "kwargs": {
+        "max_duration_s": true
+      },
+      "status": "early_value_error",
+      "error": "ValueError: max_duration_s must be None or a finite non-negative number",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "max_duration_nan",
+      "kwargs": {
+        "max_duration_s": "NaN"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: max_duration_s must be None or a finite non-negative number",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    },
+    {
+      "name": "max_duration_inf",
+      "kwargs": {
+        "max_duration_s": "Infinity"
+      },
+      "status": "early_value_error",
+      "error": "ValueError: max_duration_s must be None or a finite non-negative number",
+      "tempdir_calls": 0,
+      "worker_calls": 0
+    }
+  ],
+  "valid": [
+    {
+      "name": "minimal",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "seed": 0
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "unsorted_threads",
+      "kwargs": {
+        "threads": [
+          2,
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "capped_threads",
+      "kwargs": {
+        "threads": [
+          1,
+          8
+        ],
+        "repeats": 1,
+        "warmup": 0
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "seed_min",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "seed": -9223372036854775808
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "seed_max",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "seed": 18446744073709551615
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "git_sha_lower",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "git_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "duration",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "max_duration_s": 1.0
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "warmup_repeats",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 3,
+        "warmup": 2
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "affinity_cap",
+      "kwargs": {
+        "threads": [
+          4
+        ],
+        "repeats": 1,
+        "warmup": 0
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    },
+    {
+      "name": "default_seed",
+      "kwargs": {
+        "threads": [
+          1
+        ],
+        "repeats": 1,
+        "warmup": 0,
+        "seed": 20261229
+      },
+      "status": "worker_reached",
+      "error": null,
+      "tempdir_calls": 1,
+      "worker_calls": 1
+    }
+  ],
+  "evidence_mutations": [
+    {
+      "name": "duplicate_threads",
+      "status": "rejected",
+      "error": "ValueError: threads must not contain duplicate counts"
+    },
+    {
+      "name": "duplicate_row_threads",
+      "status": "rejected",
+      "error": "ValueError: row threads must be unique within each workload"
+    },
+    {
+      "name": "row_thread_not_tested",
+      "status": "rejected",
+      "error": "ValueError: row threads must be one of report.threads"
+    },
+    {
+      "name": "samples_short",
+      "status": "rejected",
+      "error": "ValueError: row samples_ms must contain exactly repeats values"
+    },
+    {
+      "name": "samples_nonfinite",
+      "status": "rejected",
+      "error": "ValueError: row samples_ms must contain non-negative finite numbers"
+    },
+    {
+      "name": "median_mismatch",
+      "status": "rejected",
+      "error": "ValueError: row min/median/max ordering is inconsistent"
+    },
+    {
+      "name": "min_mismatch",
+      "status": "rejected",
+      "error": "ValueError: row min/max_ms is inconsistent with samples_ms"
+    },
+    {
+      "name": "max_mismatch",
+      "status": "rejected",
+      "error": "ValueError: row min/max_ms is inconsistent with samples_ms"
+    },
+    {
+      "name": "recommended_not_argmin",
+      "status": "rejected",
+      "error": "ValueError: recommended_threads is not the lowest-median row"
+    },
+    {
+      "name": "best_median_mismatch",
+      "status": "rejected",
+      "error": "ValueError: recommended best_median_ms is inconsistent with rows"
+    },
+    {
+      "name": "full_core_threads_mismatch",
+      "status": "rejected",
+      "error": "ValueError: recommended full_core_threads is inconsistent with rows"
+    },
+    {
+      "name": "full_core_median_mismatch",
+      "status": "rejected",
+      "error": "ValueError: recommended full_core_median_ms is inconsistent with rows"
+    },
+    {
+      "name": "penalty_ratio_mismatch",
+      "status": "rejected",
+      "error": "ValueError: recommended full_core_penalty_ratio is inconsistent with rows"
+    },
+    {
+      "name": "workload_shape_mismatch",
+      "status": "rejected",
+      "error": "ValueError: gemm row shape does not match its workload"
+    },
+    {
+      "name": "row_shape_mismatch",
+      "status": "rejected",
+      "error": "ValueError: gemm row shape does not match its workload"
+    },
+    {
+      "name": "workload_grid_mismatch",
+      "status": "rejected",
+      "error": "ValueError: step workload cells must equal grid cubed"
+    },
+    {
+      "name": "workload_cells_mismatch",
+      "status": "rejected",
+      "error": "ValueError: step workload cells must equal grid cubed"
+    },
+    {
+      "name": "git_sha_invalid",
+      "status": "rejected",
+      "error": "ValueError: git_sha must be null or a 40-character lowercase hexadecimal SHA"
+    },
+    {
+      "name": "seed_invalid",
+      "status": "rejected",
+      "error": "ValueError: seed must be an integer in [-9223372036854775808, 18446744073709551615]"
+    },
+    {
+      "name": "duration_invalid",
+      "status": "rejected",
+      "error": "ValueError: duration_s must be a non-negative finite number"
+    }
+  ],
+  "duplicate_artifact": {
+    "status": "early_value_error",
+    "error": "ValueError: threads must not contain duplicate counts",
+    "worker_output_basenames": [],
+    "same_output_basename": false,
+    "duplicate_rows": false,
+    "identical_samples": false
+  },
+  "summary": {
+    "invalid_total": 36,
+    "invalid_early_value_error": 36,
+    "invalid_worker_reached": 0,
+    "invalid_early_other": 0,
+    "valid_total": 10,
+    "valid_worker_reached": 10,
+    "evidence_total": 20,
+    "evidence_rejected": 20,
+    "evidence_accepted": 0,
+    "evidence_crashed": 0,
+    "duplicate_artifact_status": "early_value_error"
+  }
+}
