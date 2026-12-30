@@ -1,0 +1,16 @@
+{
+  "payload_bytes": 5173,
+  "pending_independent_review": true,
+  "physical_accuracy_claim": false,
+  "readback": {
+    "contains_11_of_14": true,
+    "contains_14_of_14": true,
+    "figures": [],
+    "markdown_present": true,
+    "status": "published",
+    "title": "DONE — X253 finds 11/14 false accepts and 3/14 crashes in X249; strict proxy rejects 14/14"
+  },
+  "report_id": 40609,
+  "schema": "suboff-accuracy-x253-report-receipt/v1",
+  "status": "published"
+}

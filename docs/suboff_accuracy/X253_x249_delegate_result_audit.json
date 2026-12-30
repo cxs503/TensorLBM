@@ -1,0 +1,496 @@
+{
+  "legal_controls": [
+    {
+      "name": "canonical_accept",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 3,
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 3,
+          "ok": true
+        }
+      },
+      "x249_contract_preserved": true,
+      "x253_accepted": true,
+      "x253_errors": []
+    },
+    {
+      "name": "canonical_reject",
+      "raw_delegate_result": {
+        "errors": [
+          "denied"
+        ],
+        "n_independent_checks": 3,
+        "ok": false
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": false,
+        "result": {
+          "errors": [
+            "denied"
+          ],
+          "n_independent_checks": 3,
+          "ok": false
+        }
+      },
+      "x249_contract_preserved": true,
+      "x253_accepted": true,
+      "x253_errors": []
+    },
+    {
+      "name": "unicode_reject",
+      "raw_delegate_result": {
+        "errors": [
+          "拒绝：证据不足"
+        ],
+        "n_independent_checks": 2,
+        "ok": false
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": false,
+        "result": {
+          "errors": [
+            "拒绝：证据不足"
+          ],
+          "n_independent_checks": 2,
+          "ok": false
+        }
+      },
+      "x249_contract_preserved": true,
+      "x253_accepted": true,
+      "x253_errors": []
+    },
+    {
+      "name": "zero_checks_reject",
+      "raw_delegate_result": {
+        "errors": [
+          "no checks performed"
+        ],
+        "n_independent_checks": 0,
+        "ok": false
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": false,
+        "result": {
+          "errors": [
+            "no checks performed"
+          ],
+          "n_independent_checks": 0,
+          "ok": false
+        }
+      },
+      "x249_contract_preserved": true,
+      "x253_accepted": true,
+      "x253_errors": []
+    }
+  ],
+  "limitations": [
+    "The delegate is injected to isolate the result contract; production provenance files are not modified.",
+    "The same executor performed implementation and tests; independent review is pending.",
+    "No solver step, physical C_T, stationarity, or grid-convergence claim is made."
+  ],
+  "mutation_campaign": [
+    {
+      "name": "ok_string_false",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 1,
+        "ok": "false"
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.ok must be a boolean"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "ok_string_no",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 1,
+        "ok": "no"
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.ok must be a boolean"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "ok_mapping",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 1,
+        "ok": {
+          "legacy": false
+        }
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.ok must be a boolean"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "ok_list",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 1,
+        "ok": [
+          false
+        ]
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.ok must be a boolean"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "ok_integer",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 1,
+        "ok": 1
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.ok must be a boolean"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "errors_string",
+      "raw_delegate_result": {
+        "errors": "denied",
+        "n_independent_checks": 1,
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [
+            "d",
+            "e",
+            "n",
+            "i",
+            "e",
+            "d"
+          ],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.errors must be a list of strings",
+        "successful delegate result must have an empty errors list"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "errors_mapping",
+      "raw_delegate_result": {
+        "errors": {
+          "denied": true
+        },
+        "n_independent_checks": 1,
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [
+            "denied"
+          ],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.errors must be a list of strings",
+        "successful delegate result must have an empty errors list"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "errors_none",
+      "raw_delegate_result": {
+        "errors": null,
+        "n_independent_checks": 1,
+        "ok": true
+      },
+      "x249": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x249_crash": true,
+      "x249_false_accept": false,
+      "x253_errors": [
+        "delegate result.errors must be a list of strings",
+        "successful delegate result must have an empty errors list"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "errors_integer",
+      "raw_delegate_result": {
+        "errors": 7,
+        "n_independent_checks": 1,
+        "ok": true
+      },
+      "x249": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x249_crash": true,
+      "x249_false_accept": false,
+      "x253_errors": [
+        "delegate result.errors must be a list of strings",
+        "successful delegate result must have an empty errors list"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "n_checks_string",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": "0",
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 0,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.n_independent_checks must be a non-negative integer"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "n_checks_bool",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": true,
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.n_independent_checks must be a non-negative integer"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "n_checks_negative",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": -1,
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": -1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.n_independent_checks must be a non-negative integer",
+        "successful delegate result must report at least one check"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "n_checks_float",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": 1.9,
+        "ok": true
+      },
+      "x249": {
+        "crashed": false,
+        "exception_type": null,
+        "false_accept": true,
+        "result": {
+          "errors": [],
+          "n_independent_checks": 1,
+          "ok": true
+        }
+      },
+      "x249_crash": false,
+      "x249_false_accept": true,
+      "x253_errors": [
+        "delegate result.n_independent_checks must be a non-negative integer"
+      ],
+      "x253_rejected": true
+    },
+    {
+      "name": "n_checks_none",
+      "raw_delegate_result": {
+        "errors": [],
+        "n_independent_checks": null,
+        "ok": true
+      },
+      "x249": {
+        "crashed": true,
+        "exception_type": "TypeError",
+        "false_accept": false,
+        "result": null
+      },
+      "x249_crash": true,
+      "x249_false_accept": false,
+      "x253_errors": [
+        "delegate result.n_independent_checks must be a non-negative integer"
+      ],
+      "x253_rejected": true
+    }
+  ],
+  "prereg": {
+    "falsification_condition": "若 X249 假接受或崩溃计数不等于 11/3，或 X253 未拒绝 14/14，或 X253 拒绝任一合法控件，则相应预测证伪并如实记录。",
+    "hypothesis": "X249 `_safe_result` 对委派结果使用 bool()/int() 且未验证 errors 类型或 ok/errors 一致性；14 类预声明变异中 11 类被假接受、3 类抛出异常。X253 严格代理要求精确键集、布尔 ok、字符串列表 errors、非负整数检查计数及 ok/errors 一致性，从而拒绝 14/14 并接受 4/4 合法控件。",
+    "kind": "audit",
+    "lane": "X253",
+    "predicted_magnitude": {
+      "legal_control_total": 4,
+      "mutation_total": 14,
+      "x249_crashes": 3,
+      "x249_false_accepts": 11,
+      "x253_legal_accepts": 4,
+      "x253_rejections": 14
+    }
+  },
+  "prereg_sha256": "bc57a4b0cc3c334dff1850868769593218b73410bd066645a74e5c1a0270045c",
+  "schema": "tensorlbm.suboff_accuracy.x253-delegate-result-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "physical_ct_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "summary": {
+    "gpu_jobs": 0,
+    "legal_control_total": 4,
+    "mutation_total": 14,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "x249_contract_preserved": 4,
+    "x249_crashes": 3,
+    "x249_false_accepts": 11,
+    "x253_legal_accepts": 4,
+    "x253_rejections": 14
+  },
+  "target": {
+    "commit": "d75ab203e721ccbb419cd83b7fa7aa3438e63e60",
+    "source_sha256": {
+      "docs/suboff_accuracy/X249_prereg.json": "4370e821b9199121086a88f23b3d080e4425d3c341a24303b3741177add2c970",
+      "docs/suboff_accuracy/X249_x127_timestamp_anchor_audit.json": "fb3f27e3fcb0e468036ccc1b6c6dd717fa29ffca81c8afae8b8383d2251ed5d4",
+      "docs/suboff_accuracy/X249_x127_timestamp_anchor_audit.md": "7f5cab4d0341610ccaf2da423d5999e4d7ff54ccdf497310d57d0ea86dd611a0",
+      "tools/suboff_accuracy/x249_test_x127_timestamp_anchor_audit.py": "0b66e4fc3e3dc9714b1a2ce33a7771f4f4746a73e07f675aa5c4507a6b414014",
+      "tools/suboff_accuracy/x249_x127_timestamp_anchor_audit.py": "3146b28d23fff3f376c6356136b2db302fba02f077a1ef03fc21e9a8c49c080a"
+    }
+  }
+}
