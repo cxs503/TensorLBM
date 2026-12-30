@@ -1,0 +1,88 @@
+{
+  "base_commit": "946233035b223921cf3852e68ca1bc1d0ce628f6",
+  "branch": "agent/m36547",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/suboff_accuracy/x150_test_x55_normalization_repair.py",
+        "tools/suboff_accuracy/x55_test_normalization_provenance.py"
+      ],
+      "exit_code": 0,
+      "name": "pytest",
+      "parsed": {
+        "failed": 0,
+        "passed": 88,
+        "skipped": 0
+      },
+      "stderr": "",
+      "stdout": "........................................................................ [ 81%]\n................                                                         [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n88 passed, 1 warning in 5.28s\n",
+      "wall_s": 8.3181038685143
+    },
+    {
+      "command": [
+        "python3",
+        "tools/suboff_accuracy/x150_x55_normalization_repair.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "evidence_check",
+      "stderr": "",
+      "stdout": "CHECK PASS\n",
+      "wall_s": 4.199037201702595
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "py_compile",
+        "tools/suboff_accuracy/x150_x55_normalization_repair.py",
+        "tools/suboff_accuracy/x150_test_x55_normalization_repair.py"
+      ],
+      "exit_code": 0,
+      "name": "py_compile",
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.06423358991742134
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "git_diff_check",
+      "stderr": "",
+      "stdout": "",
+      "wall_s": 0.0728839710354805
+    }
+  ],
+  "disposition": "pending_independent_review",
+  "resource_usage": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "verification_wall_s": 12.707085009664297
+  },
+  "schema": "suboff-accuracy/x150-verification/v1",
+  "site_gate": {
+    "results": {
+      "docs/suboff_accuracy/X150_verification.json": [],
+      "docs/suboff_accuracy/X150_x55_normalization_repair.json": [],
+      "docs/suboff_accuracy/X150_x55_normalization_repair.md": [],
+      "tools/suboff_accuracy/x150_test_x55_normalization_repair.py": [],
+      "tools/suboff_accuracy/x150_x55_normalization_repair.py": []
+    }
+  },
+  "summary": {
+    "all_commands_exit_zero": true,
+    "all_site_scans_empty": true,
+    "physical_accuracy_claimed": false,
+    "stationarity_claimed": false
+  }
+}
