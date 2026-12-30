@@ -1,0 +1,115 @@
+{
+  "task_key": "theme-siteadapt-1230-1842-71",
+  "generated_by": "test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+  "rel_tol": 1e-10,
+  "paths": {
+    "a": "tensorlbm.gemm_collision.collide_bgk_gemm (solver.py production path)",
+    "b": "tensorlbm.gemm_step.collide_gemm + build_mats (suboff_fast_cpu fast path)"
+  },
+  "collision_cases": [
+    {
+      "tau": 0.6,
+      "perturbation": 0.01,
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_rel_diff": 6.609074995822088e-16,
+      "pass": true
+    },
+    {
+      "tau": 0.6,
+      "perturbation": 0.05,
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_rel_diff": 6.317419634827653e-16,
+      "pass": true
+    },
+    {
+      "tau": 0.6,
+      "perturbation": 0.1,
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_rel_diff": 5.988429029342325e-16,
+      "pass": true
+    },
+    {
+      "tau": 1.0,
+      "perturbation": 0.01,
+      "max_abs_diff": 5.551115123125783e-17,
+      "max_rel_diff": 1.648741498855568e-16,
+      "pass": true
+    },
+    {
+      "tau": 1.0,
+      "perturbation": 0.05,
+      "max_abs_diff": 5.551115123125783e-17,
+      "max_rel_diff": 1.5635561398089872e-16,
+      "pass": true
+    },
+    {
+      "tau": 1.0,
+      "perturbation": 0.1,
+      "max_abs_diff": 5.551115123125783e-17,
+      "max_rel_diff": 1.4692830083637892e-16,
+      "pass": true
+    },
+    {
+      "tau": 2.0,
+      "perturbation": 0.01,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 3.262784981544736e-16,
+      "pass": true
+    },
+    {
+      "tau": 2.0,
+      "perturbation": 0.05,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.9764808471079005e-16,
+      "pass": true
+    },
+    {
+      "tau": 2.0,
+      "perturbation": 0.1,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.682414094226246e-16,
+      "pass": true
+    },
+    {
+      "tau": 5.0,
+      "perturbation": 0.01,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 3.2385815886777135e-16,
+      "pass": true
+    },
+    {
+      "tau": 5.0,
+      "perturbation": 0.05,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "max_rel_diff": 2.878314152928268e-16,
+      "pass": true
+    },
+    {
+      "tau": 5.0,
+      "perturbation": 0.1,
+      "max_abs_diff": 1.6653345369377348e-16,
+      "max_rel_diff": 3.79047880722267e-16,
+      "pass": true
+    }
+  ],
+  "fifty_step_case": {
+    "grid": [
+      24,
+      24,
+      24
+    ],
+    "steps": 50,
+    "tau": 1.0,
+    "u0": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "max_abs_diff_population": 1.6653345369377348e-16,
+    "max_rel_diff_population": 5.014278622823123e-16,
+    "max_rel_diff_rho": 5.550646380198485e-16,
+    "max_rel_diff_J": 8.630175298201373e-16,
+    "pass": true
+  },
+  "verdict": "PASS"
+}
