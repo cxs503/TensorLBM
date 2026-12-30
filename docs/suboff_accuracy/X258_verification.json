@@ -1,0 +1,98 @@
+{
+  "schema": "suboff-accuracy-x258-verification/v1",
+  "lane": "X258",
+  "generated_utc": "2026-12-30T21:23:02.095771+00:00",
+  "scope": "Focused numeric audit only; no solver or remote campaign.",
+  "commands": [
+    {
+      "name": "check",
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x258_sp1_budget.py --check",
+      "rc": 0,
+      "stdout": "X258 check: PASS",
+      "stderr": ""
+    },
+    {
+      "name": "pytest",
+      "command": "PYTHONPATH=$PWD python3 -m pytest -q tools/suboff_accuracy/x258_test_sp1_budget.py",
+      "rc": 0,
+      "stdout": ".......................                                                  [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n23 passed, 1 warning in 0.34s",
+      "stderr": ""
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x258_sp1_budget.py tools/suboff_accuracy/x258_test_sp1_budget.py",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "site_gate": [
+    {
+      "file": "tools/suboff_accuracy/x258_sp1_budget.py",
+      "rc": 0,
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "file": "tools/suboff_accuracy/x258_test_sp1_budget.py",
+      "rc": 0,
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "file": "docs/suboff_accuracy/X258_sp1_budget.json",
+      "rc": 0,
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "file": "docs/suboff_accuracy/X258_sp1_budget.md",
+      "rc": 0,
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "file": "docs/suboff_accuracy/X258_prereg.json",
+      "rc": 0,
+      "stdout": "[]",
+      "stderr": ""
+    },
+    {
+      "file": "docs/suboff_accuracy/X258_report_receipt.json",
+      "rc": 0,
+      "stdout": "[]",
+      "stderr": ""
+    }
+  ],
+  "test_summary": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "pytest_wall_s": 0.34
+  },
+  "resource_use": {
+    "remote_solver_jobs": 0,
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "queue_submissions_cancelled_before_dispatch": 1,
+    "local_solver_steps": 0
+  },
+  "independent_review": "pending",
+  "completion_level": "已实测（容器内原始 JSON 复算与 focused pytest；未跑求解器）",
+  "report": {
+    "report_id": 40631,
+    "title": "DONE — X258 reproduces 12/12 SP0 numbers; 0/9 error sources are additive and 0/3 anchors pass 5%",
+    "status": "published",
+    "created_at": "2026-12-30T21:24:06.659537+00:00",
+    "payload_bytes": 118490,
+    "readback_verified": true
+  }
+}

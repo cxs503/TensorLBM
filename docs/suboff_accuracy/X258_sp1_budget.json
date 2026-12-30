@@ -1,0 +1,737 @@
+{
+  "schema": "suboff-accuracy-x258-sp1-budget/v1",
+  "scope": "Independent recomputation and additivity audit; no solver run.",
+  "source_hashes": {
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+    "benchmarks/LBM-SUBOFF-BENCH/verdict.json": "7e3163789f007ddcb25b8953438b7b6eec6ab8a0ebd495f4a19450840f7a93b6",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+    "docs/suboff_accuracy/SP0_analysis.json": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+    "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json": "d4a9e46a03e16e63c5d20ede6657d199a955d7f59218f82beecbdf94767efa39",
+    "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json": "fc5412e27b125246e4fd54a78bc1edd7457db1ef8fdf3c01ed2148fab65221a4",
+    "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json": "f98ab69198bb8db8437280bd35f470d6c519d18093b8b26f7cd33e1594f9d14f",
+    "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json": "add3718e2b7747fb521efd9e6b2bc7119642e47bb0815b00b364f0517b591de4",
+    "docs/evidence/ad_opt120/eval_part_L120_baseline_r1.json": "11000537722e34223340f7b69c08a0b7d1d89f8145bdb7a2921094b8e4b632ce",
+    "docs/evidence/ad_opt1/geometry_check.json": "a2713b206589849eb5cff9a782e8930b7d88a10c12a87f2ff80791e511869f40",
+    "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json": "1282f72b8f238ea22065fe6b7e2ef4e10f8ba936487272d66857b4e9654888af",
+    "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json": "e8b29f4de2c04f027313bb721ad3d09be2983b8a27be6aa32e1754d1eac44f0e",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+  },
+  "numeric_checks": [
+    {
+      "id": "C01",
+      "quantity": "S0-A1 transcribed reference C_T",
+      "recomputed": {
+        "C_T_ref": 0.0031420662705313055
+      },
+      "claimed": {
+        "C_T_ref": 0.0031420662705313055
+      },
+      "relative_difference": {
+        "C_T_ref": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json"
+      ],
+      "note": "Recomputed as R_T/(0.5 rho V^2 S_case); reference remains grade C."
+    },
+    {
+      "id": "C02",
+      "quantity": "S0-A3 transcribed reference C_T",
+      "recomputed": {
+        "C_T_ref": 0.002991973287928694
+      },
+      "claimed": {
+        "C_T_ref": 0.002991973287928694
+      },
+      "relative_difference": {
+        "C_T_ref": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json"
+      ],
+      "note": "Recomputed as R_T/(0.5 rho V^2 S_case); reference remains grade C."
+    },
+    {
+      "id": "C03",
+      "quantity": "S0-A5 transcribed reference C_T",
+      "recomputed": {
+        "C_T_ref": 0.002839277854784621
+      },
+      "claimed": {
+        "C_T_ref": 0.002839277854784622
+      },
+      "relative_difference": {
+        "C_T_ref": 3.054867407664118e-16
+      },
+      "max_relative_difference": 3.054867407664118e-16,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json"
+      ],
+      "note": "Recomputed as R_T/(0.5 rho V^2 S_case); reference remains grade C."
+    },
+    {
+      "id": "C04",
+      "quantity": "S0-A1 post-warmup C_T from raw series",
+      "recomputed": {
+        "C_T_post_warmup": 0.08798992992151564
+      },
+      "claimed": {
+        "C_T_post_warmup": 0.08798992992151564
+      },
+      "relative_difference": {
+        "C_T_post_warmup": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "Arithmetic mean of ct_cv for step > warmup; no solver step is run."
+    },
+    {
+      "id": "C05",
+      "quantity": "S0-A3 post-warmup C_T from raw series",
+      "recomputed": {
+        "C_T_post_warmup": 0.08563190567904623
+      },
+      "claimed": {
+        "C_T_post_warmup": 0.08563190567904623
+      },
+      "relative_difference": {
+        "C_T_post_warmup": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "Arithmetic mean of ct_cv for step > warmup; no solver step is run."
+    },
+    {
+      "id": "C06",
+      "quantity": "S0-A5 post-warmup C_T from raw series",
+      "recomputed": {
+        "C_T_post_warmup": 0.0657192001533202
+      },
+      "claimed": {
+        "C_T_post_warmup": 0.0657192001533202
+      },
+      "relative_difference": {
+        "C_T_post_warmup": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "Arithmetic mean of ct_cv for step > warmup; no solver step is run."
+    },
+    {
+      "id": "C07",
+      "quantity": "S0-A1-G0 post-warmup C_T from raw series",
+      "recomputed": {
+        "C_T_post_warmup": 0.09302989085006451
+      },
+      "claimed": {
+        "C_T_post_warmup": 0.09302989085006451
+      },
+      "relative_difference": {
+        "C_T_post_warmup": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "Arithmetic mean of ct_cv for step > warmup; no solver step is run."
+    },
+    {
+      "id": "C08",
+      "quantity": "pi-D-L normalization area and C_T shift",
+      "recomputed": {
+        "piDL_area_excess_pct": 16.09279455838031,
+        "piDL_ct_drop_pct": 13.862009799658692
+      },
+      "claimed": {
+        "piDL_area_excess_pct": 16.09279455838031,
+        "piDL_ct_drop_pct": 13.862009799658692
+      },
+      "relative_difference": {
+        "piDL_area_excess_pct": 0.0,
+        "piDL_ct_drop_pct": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "Definition-only conversion; it is not a physical error contribution."
+    },
+    {
+      "id": "C09",
+      "quantity": "case-WSA to analytic-WSA reference shift",
+      "recomputed": {
+        "reference_basis_shift_pct": 0.10757335482185493,
+        "C_T_ref_analytic": 0.003145446296629242
+      },
+      "claimed": {
+        "reference_basis_shift_pct": 0.10757335482185493,
+        "C_T_ref_analytic": 0.0031454462966292417
+      },
+      "relative_difference": {
+        "reference_basis_shift_pct": 0.0,
+        "C_T_ref_analytic": 1.3787578235207756e-16
+      },
+      "max_relative_difference": 1.3787578235207756e-16,
+      "pass": true,
+      "sources": [
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "Same force and speed; only the wetted-area denominator changes."
+    },
+    {
+      "id": "C10",
+      "quantity": "v9 16k-to-32k mean and reference-error shift",
+      "recomputed": {
+        "mean_shift_pct": -12.72769539394213,
+        "err_16k_pct": -0.8319787273990298,
+        "err_32k_pct": -13.453782403175406
+      },
+      "claimed": {
+        "mean_shift_pct": -12.72769539394213,
+        "err_16k_pct": -0.8319787273990298,
+        "err_32k_pct": -13.453782403175406
+      },
+      "relative_difference": {
+        "mean_shift_pct": 0.0,
+        "err_16k_pct": 0.0,
+        "err_32k_pct": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+        "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json",
+        "docs/suboff_accuracy/SP0_analysis.json"
+      ],
+      "note": "The extension is nonstationary; the shift diagnoses window sensitivity, not grid error."
+    },
+    {
+      "id": "C11",
+      "quantity": "wall-exchange signed resistance effects",
+      "recomputed": {
+        "total_resistance_pct": -3.9008305516602837,
+        "pressure_resistance_pct": 35.66860694738973,
+        "wall_shear_resistance_pct": -13.521156843768988
+      },
+      "claimed": {
+        "total_resistance_pct": -3.9008305516602837,
+        "pressure_resistance_pct": 35.66860694738973,
+        "wall_shear_resistance_pct": -13.521156843768988
+      },
+      "relative_difference": {
+        "total_resistance_pct": 0.0,
+        "pressure_resistance_pct": 0.0,
+        "wall_shear_resistance_pct": 0.0
+      },
+      "max_relative_difference": 0.0,
+      "pass": true,
+      "sources": [
+        "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json"
+      ],
+      "note": "Matched model sensitivity, but both trajectories are nonstationary and the scaled y+ is outside policy."
+    },
+    {
+      "id": "C12",
+      "quantity": "domain 48->64->80 diagnostic C_T changes",
+      "recomputed": {
+        "abs_change_48_64_pct": 0.9735188140105544,
+        "abs_change_64_80_pct": 0.6918688324445865
+      },
+      "claimed": {
+        "abs_change_48_64_pct": 0.9735188140105575,
+        "abs_change_64_80_pct": 0.6918688324445919
+      },
+      "relative_difference": {
+        "abs_change_48_64_pct": 3.1931837620517997e-15,
+        "abs_change_64_80_pct": 7.7024289407162e-15
+      },
+      "max_relative_difference": 7.7024289407162e-15,
+      "pass": true,
+      "sources": [
+        "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json"
+      ],
+      "note": "Signed changes are negative; the source stores magnitudes. The artifact explicitly withholds convergence."
+    }
+  ],
+  "numeric_summary": {
+    "n_checks": 12,
+    "n_pass": 12,
+    "max_relative_difference": 7.7024289407162e-15,
+    "all_pass": true
+  },
+  "primary_anchors": [
+    {
+      "run_id": "S0-A1",
+      "anchor": "A1",
+      "Re": 11647265.09120281,
+      "C_T": 0.08798992992151564,
+      "C_T_ref": 0.0031420662705313055,
+      "rel_err_pct": 2700.3842804574915,
+      "abs_err_pct": 2700.3842804574915,
+      "pass_5pct": false,
+      "pass_3pct": false,
+      "stationary": false,
+      "reference_grade": "C"
+    },
+    {
+      "run_id": "S0-A3",
+      "anchor": "A3",
+      "Re": 23294530.18240562,
+      "C_T": 0.08563190567904623,
+      "C_T_ref": 0.002991973287928694,
+      "rel_err_pct": 2762.0544850628708,
+      "abs_err_pct": 2762.0544850628708,
+      "pass_5pct": false,
+      "pass_3pct": false,
+      "stationary": false,
+      "reference_grade": "C"
+    },
+    {
+      "run_id": "S0-A5",
+      "anchor": "A5",
+      "Re": 31479094.841088675,
+      "C_T": 0.0657192001533202,
+      "C_T_ref": 0.002839277854784621,
+      "rel_err_pct": 2214.644903195128,
+      "abs_err_pct": 2214.644903195128,
+      "pass_5pct": false,
+      "pass_3pct": false,
+      "stationary": false,
+      "reference_grade": "C"
+    }
+  ],
+  "stationarity": [
+    {
+      "run_id": "S0-A1",
+      "stationary": false,
+      "stationarity_verdict": "not_stationary",
+      "flow_through_steps": 1333.3333333333335,
+      "warmup_steps": 600,
+      "warmup_ftt": 0.44999999999999996,
+      "window_fraction": 0.5,
+      "n_post_warmup_samples": 600,
+      "n_complete_ftt_blocks": 0,
+      "half_mean_drift_pct": 22.365572222092627,
+      "trend_pct": 15.392834359669902,
+      "ci95_pct_ftt_blocks": null,
+      "precondition_warmup_ge_2ftt": false,
+      "precondition_window_ge_20pct": true,
+      "item2_split_half_le_2pct_and_trend_le_1pct": false,
+      "item3_ci95_ftt_le_1pct": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_required_complete_ftt_blocks"
+      ]
+    },
+    {
+      "run_id": "S0-A3",
+      "stationary": false,
+      "stationarity_verdict": "not_stationary",
+      "flow_through_steps": 1333.3333333333335,
+      "warmup_steps": 600,
+      "warmup_ftt": 0.44999999999999996,
+      "window_fraction": 0.5,
+      "n_post_warmup_samples": 600,
+      "n_complete_ftt_blocks": 0,
+      "half_mean_drift_pct": 25.00690389063893,
+      "trend_pct": 183.18300627338363,
+      "ci95_pct_ftt_blocks": null,
+      "precondition_warmup_ge_2ftt": false,
+      "precondition_window_ge_20pct": true,
+      "item2_split_half_le_2pct_and_trend_le_1pct": false,
+      "item3_ci95_ftt_le_1pct": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_required_complete_ftt_blocks"
+      ]
+    },
+    {
+      "run_id": "S0-A5",
+      "stationary": false,
+      "stationarity_verdict": "not_stationary",
+      "flow_through_steps": 1333.3333333333335,
+      "warmup_steps": 600,
+      "warmup_ftt": 0.44999999999999996,
+      "window_fraction": 0.5,
+      "n_post_warmup_samples": 600,
+      "n_complete_ftt_blocks": 0,
+      "half_mean_drift_pct": 90.82258133524857,
+      "trend_pct": 261.4326310056628,
+      "ci95_pct_ftt_blocks": null,
+      "precondition_warmup_ge_2ftt": false,
+      "precondition_window_ge_20pct": true,
+      "item2_split_half_le_2pct_and_trend_le_1pct": false,
+      "item3_ci95_ftt_le_1pct": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_required_complete_ftt_blocks"
+      ]
+    },
+    {
+      "run_id": "S0-A1-G0",
+      "stationary": false,
+      "stationarity_verdict": "not_stationary",
+      "flow_through_steps": 1000.0,
+      "warmup_steps": 600,
+      "warmup_ftt": 0.6,
+      "window_fraction": 0.5,
+      "n_post_warmup_samples": 600,
+      "n_complete_ftt_blocks": 0,
+      "half_mean_drift_pct": 18.5359875122834,
+      "trend_pct": 80.69394971060922,
+      "ci95_pct_ftt_blocks": null,
+      "precondition_warmup_ge_2ftt": false,
+      "precondition_window_ge_20pct": true,
+      "item2_split_half_le_2pct_and_trend_le_1pct": false,
+      "item3_ci95_ftt_le_1pct": false,
+      "reasons": [
+        "warmup_lt_2_ftt",
+        "split_or_trend_exceeds_threshold",
+        "fewer_than_required_complete_ftt_blocks"
+      ]
+    }
+  ],
+  "reference_qualification": {
+    "grade": "C",
+    "status": "TRANSCRIBED-SECONDARY",
+    "primary_experiment_verified": false,
+    "allowed_claim": "Agreement may be stated only against the in-repo transcription.",
+    "frozen_gate_reference": 0.003142,
+    "case_basis_A1_reference": 0.0031420662705313055,
+    "analytic_basis_A1_reference": 0.003145446296629242,
+    "A1_rel_err_vs_frozen_pct": 2700.4433456879583
+  },
+  "error_budget": [
+    {
+      "source": "分辨率/边界层",
+      "lane": "H1",
+      "classification": "unknown",
+      "quantified_effect_pct": null,
+      "same_configuration": false,
+      "same_reference": false,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "Cross-configuration diagnostics are nonstationary; the v8 configuration is incomplete.",
+        "No same-configuration stationary grid triplet exists."
+      ],
+      "evidence": [
+        "docs/evidence/suboff-v8-equivalent-l150-rejected-r1.json",
+        "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json"
+      ],
+      "supplemental": {}
+    },
+    {
+      "source": "壁面处理与 nu_floor",
+      "lane": "H2",
+      "classification": "diagnostic_only",
+      "quantified_effect_pct": 3.9008305516602837,
+      "same_configuration": true,
+      "same_reference": true,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "Only one sampling convective time is available and neither trajectory is stationary.",
+        "Scaled mean y+ is outside the declared wall-model policy; nu_floor has no quantified resistance effect."
+      ],
+      "evidence": [
+        "docs/evidence/suboff-v23-v29-wall-exchange-ab-final-r1.json",
+        "docs/evidence/suboff-cd-blockage-normalized-r1.json"
+      ],
+      "supplemental": {
+        "pressure_pct": 35.66860694738973,
+        "wall_shear_pct": -13.521156843768988,
+        "mean_y_plus_scaled": 5919.97224609375
+      }
+    },
+    {
+      "source": "几何保真",
+      "lane": "H5",
+      "classification": "diagnostic_only",
+      "quantified_effect_pct": 2.4066029578287518,
+      "same_configuration": false,
+      "same_reference": false,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "The quantified effect is area-denominator-only under fixed force.",
+        "The coupled geometry-to-force effect is not measured."
+      ],
+      "evidence": [
+        "docs/evidence/ad_opt120/eval_part_L120_baseline_r1.json",
+        "docs/evidence/ad_opt1/geometry_check.json"
+      ],
+      "supplemental": {
+        "wetted_area_rel_pct": -2.3500466652719654,
+        "volume_rel_pct": -0.9018953256530682
+      }
+    },
+    {
+      "source": "Ma/压缩性",
+      "lane": "H3",
+      "classification": "unknown",
+      "quantified_effect_pct": null,
+      "same_configuration": false,
+      "same_reference": false,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "Available sensitivity is low-Re or nonstationary and cannot be extrapolated to the main anchor.",
+        "No fixed-Re stationary Mach ladder at the anchor is admitted."
+      ],
+      "evidence": [
+        "docs/suboff_hullform_campaign_20260824.md",
+        "docs/suboff-cfd-development-log-2026-08-01.md"
+      ],
+      "supplemental": {}
+    },
+    {
+      "source": "计域与远场边界",
+      "lane": "H4",
+      "classification": "diagnostic_only",
+      "quantified_effect_pct": 0.9735188140105544,
+      "same_configuration": true,
+      "same_reference": true,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "The source is a 20-step Re=200 diagnostic and explicitly withholds convergence.",
+        "It is not the production far-field configuration."
+      ],
+      "evidence": [
+        "docs/assets/suboff-domain/suboff_domain_convergence_artifact.json",
+        "docs/suboff_domain_convergence_study_r1.md"
+      ],
+      "supplemental": {
+        "signed_changes_pct": [
+          -0.9735188140105544,
+          -0.6918688324445865
+        ],
+        "steps": 20,
+        "Re": 200.0
+      }
+    },
+    {
+      "source": "碰撞格式/闭合",
+      "lane": "H7",
+      "classification": "unknown",
+      "quantified_effect_pct": null,
+      "same_configuration": false,
+      "same_reference": false,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "No stationary same-configuration C_T comparison exists.",
+        "The 0.012% closure residual is bookkeeping; the 3.06 SGS ratio is a viscosity diagnostic, not resistance error."
+      ],
+      "evidence": [
+        "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json",
+        "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json"
+      ],
+      "supplemental": {
+        "closure_bookkeeping_pct": 0.011972471478647845,
+        "sgs_level1_ratio": 3.0615304389953013
+      }
+    },
+    {
+      "source": "统计不确定度",
+      "lane": "H6",
+      "classification": "diagnostic_only",
+      "quantified_effect_pct": 12.72769539394213,
+      "same_configuration": true,
+      "same_reference": true,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "Both windows are nonstationary and the mean moves materially with extension.",
+        "A window-dependent shift is not an additive physical error."
+      ],
+      "evidence": [
+        "docs/evidence/suboff-v9-l120-single-grid-rejected-r1.json",
+        "docs/evidence/suboff-v9-l120-32k-longtime-rejected-r1.json"
+      ],
+      "supplemental": {
+        "ci95_16k_pct": 9.904857416006362,
+        "ci95_32k_pct": 32.122048951053834
+      }
+    },
+    {
+      "source": "归一化/参考口径",
+      "lane": "H5/H3",
+      "classification": "diagnostic_only",
+      "quantified_effect_pct": 13.862009799658692,
+      "same_configuration": false,
+      "same_reference": false,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "This is a definition conversion, not a physical error source.",
+        "The experimental reference is a grade-C in-repo transcription."
+      ],
+      "evidence": [
+        "src/tensorlbm/suboff_ad.py",
+        "examples/suboff_experimental_resistance.py",
+        "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "scripts/s0_suboff_2d_axisymmetric.py"
+      ],
+      "supplemental": {
+        "piDL_area_excess_pct": 16.09279455838031,
+        "case_to_analytic_reference_shift_pct": 0.10757335482185493
+      }
+    },
+    {
+      "source": "吞吐",
+      "lane": "H8",
+      "classification": "excluded",
+      "quantified_effect_pct": null,
+      "same_configuration": false,
+      "same_reference": false,
+      "stationary": false,
+      "separable_physical_effect": false,
+      "additive_eligible": false,
+      "reasons": [
+        "Throughput changes affordable sampling and resolution but is not itself a physical resistance error."
+      ],
+      "evidence": [
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+        "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+        "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+      ],
+      "supplemental": {
+        "same_batch_scaling_efficiency": 0.8163
+      }
+    }
+  ],
+  "budget_summary": {
+    "classification_counts": {
+      "unknown": 3,
+      "diagnostic_only": 5,
+      "excluded": 1
+    },
+    "additive_eligible": 0,
+    "rss_inputs_pct": [],
+    "physical_total_error_bound_pct": null,
+    "largest_documented_diagnostic_component_pct": 35.66860694738973,
+    "diagnostic_values_are_additive": false,
+    "naive_sum_or_rss_permitted": false
+  },
+  "blocking_summary": {
+    "primary_anchors": 3,
+    "primary_pass_5pct": 0,
+    "primary_pass_3pct": 0,
+    "benchmark_runs": 4,
+    "benchmark_stationary": 0,
+    "engineering_ready": false
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "id": "F1",
+      "finding": "No documented error source is eligible for an additive physical error budget.",
+      "evidence": {
+        "additive_eligible": 0,
+        "sources": 9
+      },
+      "remediation": "Keep RSS bound null until same-configuration, same-reference, stationary, separable experiments exist."
+    },
+    {
+      "severity": "HIGH",
+      "id": "F2",
+      "finding": "No primary benchmark anchor meets 5%, and all four benchmark series are structurally nonstationary.",
+      "evidence": {
+        "primary_pass_5pct": 0,
+        "primary_total": 3,
+        "stationary": 0,
+        "benchmark_total": 4
+      },
+      "remediation": "Do not admit any current benchmark C_T as engineering accuracy evidence."
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "F3",
+      "finding": "Mixing pi-D-L and analytic wetted-area bases shifts C_T by 13.862% at fixed force.",
+      "evidence": {
+        "piDL_ct_drop_pct": 13.862009799658692,
+        "piDL_area_excess_pct": 16.09279455838031
+      },
+      "remediation": "Freeze one area convention and carry the conversion explicitly."
+    },
+    {
+      "severity": "MEDIUM",
+      "id": "F4",
+      "finding": "The v9 apparent -0.832% agreement becomes -13.454% after extension.",
+      "evidence": {
+        "err_16k_pct": -0.8319787273990298,
+        "err_32k_pct": -13.453782403175406,
+        "mean_shift_pct": -12.72769539394213
+      },
+      "remediation": "Reject short-window apparent agreement; require the frozen stationarity gate."
+    },
+    {
+      "severity": "LOW",
+      "id": "F5",
+      "finding": "The 0.012% force-closure residual is bookkeeping and coexists with large component cancellation.",
+      "evidence": {
+        "closure_bookkeeping_pct": 0.011972471478647845,
+        "sgs_level1_ratio": 3.0615304389953013
+      },
+      "remediation": "Exclude it from the physical error budget; retain it only as a numerical diagnostic."
+    }
+  ],
+  "independence_limitations": [
+    "No flow-solver step was run; this is a reanalysis of checked-in evidence.",
+    "The historical v9 raw per-step series is absent, so its CI95 cannot be independently rebuilt from raw samples.",
+    "Some historical evidence lacks Reynolds number or complete configuration; those terms remain unknown.",
+    "No different-model independent review was performed."
+  ],
+  "checks_not_run": [
+    "Full repository test suite",
+    "New solver or remote campaign",
+    "Filesystem permissions, symlink, and concurrent-writer behavior",
+    "Independent review by another model"
+  ],
+  "disposition": "approve_with_notes_as_inventory; request_changes_before_physical_error_budget_use"
+}
