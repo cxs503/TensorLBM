@@ -1,0 +1,1326 @@
+{
+ "schema": "suboff-fast-mults-contract-v1",
+ "task_key": "theme-siteadapt-1230-1934-07",
+ "pre_fix": {
+  "source_commit": "8b5fd1bc53990d8ff82f6d69b3e32d4d09e28a84",
+  "invalid_total": 50,
+  "old_accepted": 50,
+  "valid_micro_sha256": "d52bac8e801b984dd4227e6e8964c36729e18e3b68bf08b30d18e4269826f6e9"
+ },
+ "invalid": {
+  "classes": 50,
+  "rows": [
+   {
+    "arm": "cpu",
+    "name": "r_over_l_zero",
+    "mults": {
+     "r_over_l": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "r_over_l_negative",
+    "mults": {
+     "r_over_l": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "r_over_l_nan",
+    "mults": {
+     "r_over_l": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "r_over_l_pos_inf",
+    "mults": {
+     "r_over_l": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "r_over_l_neg_inf",
+    "mults": {
+     "r_over_l": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "r_over_l_bool",
+    "mults": {
+     "r_over_l": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_scale_zero",
+    "mults": {
+     "sail_scale": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_scale_negative",
+    "mults": {
+     "sail_scale": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_scale_nan",
+    "mults": {
+     "sail_scale": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_scale_pos_inf",
+    "mults": {
+     "sail_scale": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_scale_neg_inf",
+    "mults": {
+     "sail_scale": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_scale_bool",
+    "mults": {
+     "sail_scale": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "fin_scale_zero",
+    "mults": {
+     "fin_scale": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "fin_scale_negative",
+    "mults": {
+     "fin_scale": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "fin_scale_nan",
+    "mults": {
+     "fin_scale": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "fin_scale_pos_inf",
+    "mults": {
+     "fin_scale": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "fin_scale_neg_inf",
+    "mults": {
+     "fin_scale": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "fin_scale_bool",
+    "mults": {
+     "fin_scale": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "l_over_d_mult_zero",
+    "mults": {
+     "l_over_d_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "l_over_d_mult_negative",
+    "mults": {
+     "l_over_d_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "l_over_d_mult_nan",
+    "mults": {
+     "l_over_d_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "l_over_d_mult_pos_inf",
+    "mults": {
+     "l_over_d_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "l_over_d_mult_neg_inf",
+    "mults": {
+     "l_over_d_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "l_over_d_mult_bool",
+    "mults": {
+     "l_over_d_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "nose_len_mult_zero",
+    "mults": {
+     "nose_len_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "nose_len_mult_negative",
+    "mults": {
+     "nose_len_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "nose_len_mult_nan",
+    "mults": {
+     "nose_len_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "nose_len_mult_pos_inf",
+    "mults": {
+     "nose_len_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "nose_len_mult_neg_inf",
+    "mults": {
+     "nose_len_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "nose_len_mult_bool",
+    "mults": {
+     "nose_len_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "stern_len_mult_zero",
+    "mults": {
+     "stern_len_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "stern_len_mult_negative",
+    "mults": {
+     "stern_len_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "stern_len_mult_nan",
+    "mults": {
+     "stern_len_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "stern_len_mult_pos_inf",
+    "mults": {
+     "stern_len_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "stern_len_mult_neg_inf",
+    "mults": {
+     "stern_len_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "stern_len_mult_bool",
+    "mults": {
+     "stern_len_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_x_mult_zero",
+    "mults": {
+     "sail_x_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_x_mult_negative",
+    "mults": {
+     "sail_x_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_x_mult_nan",
+    "mults": {
+     "sail_x_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_x_mult_pos_inf",
+    "mults": {
+     "sail_x_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_x_mult_neg_inf",
+    "mults": {
+     "sail_x_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_x_mult_bool",
+    "mults": {
+     "sail_x_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "complex",
+    "mults": {
+     "r_over_l": "(1+0j)"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "string",
+    "mults": {
+     "r_over_l": "0.06"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "none",
+    "mults": {
+     "r_over_l": null
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "vector",
+    "mults": {
+     "r_over_l": {
+      "kind": "ndarray",
+      "dtype": "float64",
+      "shape": [
+       1
+      ]
+     }
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "matrix",
+    "mults": {
+     "r_over_l": {
+      "kind": "ndarray",
+      "dtype": "float64",
+      "shape": [
+       1,
+       1
+      ]
+     }
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "cpu",
+    "name": "unknown_key",
+    "mults": {
+     "r_over_l_mul": "0.06"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "unknown SUBOFF geometry multiplier(s): 'r_over_l_mul'"
+   },
+   {
+    "arm": "cpu",
+    "name": "collapsed_segment_layout",
+    "mults": {
+     "l_over_d_mult": "0.7",
+     "nose_len_mult": "2.6",
+     "stern_len_mult": "2.6"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "invalid SUBOFF geometry multipliers: hull-form multipliers collapse the segment layout (nodes (0.0, 8.6666658, 0.524998499999997, 9.1916669, 10.0041669)); keep the midbody length positive"
+   },
+   {
+    "arm": "cpu",
+    "name": "sail_off_deck",
+    "mults": {
+     "sail_x_mult": "3.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "invalid SUBOFF geometry multipliers: sail_x_mult=3.0 moves the sail footprint [10.307, 11.516] ft outside the supported window [1.667, 10.646] ft; the sail base would leave the hull deck"
+   },
+   {
+    "arm": "dist",
+    "name": "r_over_l_zero",
+    "mults": {
+     "r_over_l": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "r_over_l_negative",
+    "mults": {
+     "r_over_l": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "r_over_l_nan",
+    "mults": {
+     "r_over_l": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "r_over_l_pos_inf",
+    "mults": {
+     "r_over_l": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "r_over_l_neg_inf",
+    "mults": {
+     "r_over_l": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "r_over_l_bool",
+    "mults": {
+     "r_over_l": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_scale_zero",
+    "mults": {
+     "sail_scale": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_scale_negative",
+    "mults": {
+     "sail_scale": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_scale_nan",
+    "mults": {
+     "sail_scale": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_scale_pos_inf",
+    "mults": {
+     "sail_scale": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_scale_neg_inf",
+    "mults": {
+     "sail_scale": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_scale_bool",
+    "mults": {
+     "sail_scale": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_scale must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "fin_scale_zero",
+    "mults": {
+     "fin_scale": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "fin_scale_negative",
+    "mults": {
+     "fin_scale": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "fin_scale_nan",
+    "mults": {
+     "fin_scale": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "fin_scale_pos_inf",
+    "mults": {
+     "fin_scale": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "fin_scale_neg_inf",
+    "mults": {
+     "fin_scale": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "fin_scale_bool",
+    "mults": {
+     "fin_scale": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.fin_scale must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "l_over_d_mult_zero",
+    "mults": {
+     "l_over_d_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "l_over_d_mult_negative",
+    "mults": {
+     "l_over_d_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "l_over_d_mult_nan",
+    "mults": {
+     "l_over_d_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "l_over_d_mult_pos_inf",
+    "mults": {
+     "l_over_d_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "l_over_d_mult_neg_inf",
+    "mults": {
+     "l_over_d_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "l_over_d_mult_bool",
+    "mults": {
+     "l_over_d_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.l_over_d_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "nose_len_mult_zero",
+    "mults": {
+     "nose_len_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "nose_len_mult_negative",
+    "mults": {
+     "nose_len_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "nose_len_mult_nan",
+    "mults": {
+     "nose_len_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "nose_len_mult_pos_inf",
+    "mults": {
+     "nose_len_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "nose_len_mult_neg_inf",
+    "mults": {
+     "nose_len_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "nose_len_mult_bool",
+    "mults": {
+     "nose_len_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.nose_len_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "stern_len_mult_zero",
+    "mults": {
+     "stern_len_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "stern_len_mult_negative",
+    "mults": {
+     "stern_len_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "stern_len_mult_nan",
+    "mults": {
+     "stern_len_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "stern_len_mult_pos_inf",
+    "mults": {
+     "stern_len_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "stern_len_mult_neg_inf",
+    "mults": {
+     "stern_len_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "stern_len_mult_bool",
+    "mults": {
+     "stern_len_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.stern_len_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_x_mult_zero",
+    "mults": {
+     "sail_x_mult": "0.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_x_mult_negative",
+    "mults": {
+     "sail_x_mult": "-1.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_x_mult_nan",
+    "mults": {
+     "sail_x_mult": "nan"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_x_mult_pos_inf",
+    "mults": {
+     "sail_x_mult": "inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_x_mult_neg_inf",
+    "mults": {
+     "sail_x_mult": "-inf"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_x_mult_bool",
+    "mults": {
+     "sail_x_mult": true
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.sail_x_mult must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "complex",
+    "mults": {
+     "r_over_l": "(1+0j)"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "string",
+    "mults": {
+     "r_over_l": "0.06"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "none",
+    "mults": {
+     "r_over_l": null
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "vector",
+    "mults": {
+     "r_over_l": {
+      "kind": "ndarray",
+      "dtype": "float64",
+      "shape": [
+       1
+      ]
+     }
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "matrix",
+    "mults": {
+     "r_over_l": {
+      "kind": "ndarray",
+      "dtype": "float64",
+      "shape": [
+       1,
+       1
+      ]
+     }
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "mults.r_over_l must be a finite positive real scalar"
+   },
+   {
+    "arm": "dist",
+    "name": "unknown_key",
+    "mults": {
+     "r_over_l_mul": "0.06"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "unknown SUBOFF geometry multiplier(s): 'r_over_l_mul'"
+   },
+   {
+    "arm": "dist",
+    "name": "collapsed_segment_layout",
+    "mults": {
+     "l_over_d_mult": "0.7",
+     "nose_len_mult": "2.6",
+     "stern_len_mult": "2.6"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "invalid SUBOFF geometry multipliers: hull-form multipliers collapse the segment layout (nodes (0.0, 8.6666658, 0.524998499999997, 9.1916669, 10.0041669)); keep the midbody length positive"
+   },
+   {
+    "arm": "dist",
+    "name": "sail_off_deck",
+    "mults": {
+     "sail_x_mult": "3.0"
+    },
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "message": "invalid SUBOFF geometry multipliers: sail_x_mult=3.0 moves the sail footprint [10.307, 11.516] ft outside the supported window [1.667, 10.646] ft; the sail base would leave the hull deck"
+   }
+  ],
+  "cpu_rejected": 50,
+  "dist_rejected": 50,
+  "accepted": 0
+ },
+ "valid": {
+  "classes": 6,
+  "rows": [
+   {
+    "name": "defaults",
+    "cpu_accepted": true,
+    "dist_accepted": true,
+    "cpu_snapshot": true,
+    "dist_snapshot": true,
+    "cpu_mults": {
+     "l_over_d_mult": "0x1.0000000000000p+0",
+     "nose_len_mult": "0x1.0000000000000p+0",
+     "stern_len_mult": "0x1.0000000000000p+0"
+    },
+    "dist_mults": {
+     "l_over_d_mult": "0x1.0000000000000p+0",
+     "nose_len_mult": "0x1.0000000000000p+0",
+     "stern_len_mult": "0x1.0000000000000p+0"
+    }
+   },
+   {
+    "name": "partial",
+    "cpu_accepted": true,
+    "dist_accepted": true,
+    "cpu_snapshot": true,
+    "dist_snapshot": true,
+    "cpu_mults": {
+     "r_over_l": "0x1.eb851eb851eb8p-5"
+    },
+    "dist_mults": {
+     "r_over_l": "0x1.eb851eb851eb8p-5"
+    }
+   },
+   {
+    "name": "full_custom",
+    "cpu_accepted": true,
+    "dist_accepted": true,
+    "cpu_snapshot": true,
+    "dist_snapshot": true,
+    "cpu_mults": {
+     "r_over_l": "0x1.eb851eb851eb8p-5",
+     "sail_scale": "0x1.0cccccccccccdp+0",
+     "fin_scale": "0x1.e666666666666p-1",
+     "l_over_d_mult": "0x1.0cccccccccccdp+0",
+     "nose_len_mult": "0x1.199999999999ap+0",
+     "stern_len_mult": "0x1.f5c28f5c28f5cp-1",
+     "sail_x_mult": "0x1.028f5c28f5c29p+0"
+    },
+    "dist_mults": {
+     "r_over_l": "0x1.eb851eb851eb8p-5",
+     "sail_scale": "0x1.0cccccccccccdp+0",
+     "fin_scale": "0x1.e666666666666p-1",
+     "l_over_d_mult": "0x1.0cccccccccccdp+0",
+     "nose_len_mult": "0x1.199999999999ap+0",
+     "stern_len_mult": "0x1.f5c28f5c28f5cp-1",
+     "sail_x_mult": "0x1.028f5c28f5c29p+0"
+    }
+   },
+   {
+    "name": "numpy_scalars",
+    "cpu_accepted": true,
+    "dist_accepted": true,
+    "cpu_snapshot": true,
+    "dist_snapshot": true,
+    "cpu_mults": {
+     "r_over_l": "0x1.eb851e0000000p-5",
+     "sail_scale": "0x1.0cccccccccccdp+0"
+    },
+    "dist_mults": {
+     "r_over_l": "0x1.eb851e0000000p-5",
+     "sail_scale": "0x1.0cccccccccccdp+0"
+    }
+   },
+   {
+    "name": "integer_scalars",
+    "cpu_accepted": true,
+    "dist_accepted": true,
+    "cpu_snapshot": true,
+    "dist_snapshot": true,
+    "cpu_mults": {
+     "sail_scale": "0x1.0000000000000p+0",
+     "fin_scale": "0x1.0000000000000p+0"
+    },
+    "dist_mults": {
+     "sail_scale": "0x1.0000000000000p+0",
+     "fin_scale": "0x1.0000000000000p+0"
+    }
+   },
+   {
+    "name": "layout_boundary_control",
+    "cpu_accepted": true,
+    "dist_accepted": true,
+    "cpu_snapshot": true,
+    "dist_snapshot": true,
+    "cpu_mults": {
+     "l_over_d_mult": "0x1.0000000000000p+0",
+     "sail_x_mult": "0x1.0000000000000p+0"
+    },
+    "dist_mults": {
+     "l_over_d_mult": "0x1.0000000000000p+0",
+     "sail_x_mult": "0x1.0000000000000p+0"
+    }
+   }
+  ]
+ },
+ "snapshot": {
+  "external_mutation_isolated": true,
+  "before": {
+   "r_over_l": "0x1.eb851eb851eb8p-5"
+  },
+  "after": {
+   "r_over_l": "0x1.eb851eb851eb8p-5"
+  }
+ },
+ "preallocation": {
+  "rows": [
+   {
+    "arm": "cpu",
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "resource_allocation_attempted": false,
+    "message": "mults.r_over_l must be finite and positive"
+   },
+   {
+    "arm": "dist",
+    "outcome": "raised",
+    "raise_type": "ValueError",
+    "value_error": true,
+    "resource_allocation_attempted": false,
+    "message": "mults.r_over_l must be finite and positive"
+   }
+  ]
+ },
+ "parity": {
+  "cases": 200,
+  "fast_accepted": 87,
+  "fast_rejected": 113,
+  "mismatches": []
+ },
+ "micro": {
+  "L": 4.0,
+  "steps": 1,
+  "P": 1,
+  "threads": 1,
+  "mults": {
+   "r_over_l": 0.06,
+   "l_over_d_mult": 1.05,
+   "nose_len_mult": 1.1
+  },
+  "final_shape": [
+   19,
+   8,
+   8,
+   24
+  ],
+  "w_shape": [
+   8,
+   8,
+   24
+  ],
+  "finite": true,
+  "fx_last": 1.3895349502563477,
+  "sha256": "d52bac8e801b984dd4227e6e8964c36729e18e3b68bf08b30d18e4269826f6e9",
+  "baseline_sha256": "d52bac8e801b984dd4227e6e8964c36729e18e3b68bf08b30d18e4269826f6e9",
+  "baseline_match": true
+ },
+ "summary": {
+  "invalid_classes": 50,
+  "old_accepted": 50,
+  "new_cpu_rejected": 50,
+  "new_dist_rejected": 50,
+  "new_accepted": 0,
+  "valid_classes": 6,
+  "parity_cases": 200,
+  "parity_mismatches": 0,
+  "micro_baseline_match": true
+ }
+}

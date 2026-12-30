@@ -1,0 +1,335 @@
+{
+ "schema": "suboff-fast-mults-prefix-v1",
+ "task_key": "theme-siteadapt-1230-1934-07",
+ "source_commit": "8b5fd1bc53990d8ff82f6d69b3e32d4d09e28a84",
+ "invalid_total": 50,
+ "old_accepted": 50,
+ "rows": [
+  {
+   "name": "r_over_l_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "r_over_l_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "r_over_l_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "r_over_l_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "r_over_l_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "r_over_l_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_scale_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_scale_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_scale_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_scale_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_scale_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_scale_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "fin_scale_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "fin_scale_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "fin_scale_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "fin_scale_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "fin_scale_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "fin_scale_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "l_over_d_mult_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "l_over_d_mult_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "l_over_d_mult_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "l_over_d_mult_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "l_over_d_mult_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "l_over_d_mult_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "nose_len_mult_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "nose_len_mult_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "nose_len_mult_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "nose_len_mult_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "nose_len_mult_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "nose_len_mult_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "stern_len_mult_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "stern_len_mult_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "stern_len_mult_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "stern_len_mult_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "stern_len_mult_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "stern_len_mult_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_x_mult_zero",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_x_mult_negative",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_x_mult_nan",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_x_mult_pos_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_x_mult_neg_inf",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_x_mult_bool",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "complex",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "string",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "none",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "vector",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "matrix",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "unknown",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "collapsed",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  },
+  {
+   "name": "sail_off_deck",
+   "outcome": "accepted",
+   "raise_type": null,
+   "message": ""
+  }
+ ],
+ "valid_micro": {
+  "L": 4.0,
+  "steps": 1,
+  "P": 1,
+  "threads": 1,
+  "mults": {
+   "r_over_l": 0.06,
+   "l_over_d_mult": 1.05,
+   "nose_len_mult": 1.1
+  },
+  "final_shape": [
+   19,
+   8,
+   8,
+   24
+  ],
+  "w_shape": [
+   8,
+   8,
+   24
+  ],
+  "fx": "# step fx fy fz\n1 1.3895350e+00 0.0000000e+00 1.1920929e-07",
+  "sha256": "d52bac8e801b984dd4227e6e8964c36729e18e3b68bf08b30d18e4269826f6e9",
+  "finite": true,
+  "provenance": "observed before editing by /tmp/theme_siteadapt_1230_1934_07_baseline.py"
+ }
+}
