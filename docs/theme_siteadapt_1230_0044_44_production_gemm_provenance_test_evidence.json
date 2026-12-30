@@ -1,0 +1,24 @@
+{
+  "focused": {
+    "command": "PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py -q --junitxml=<temporary>",
+    "exit_code": 0,
+    "tests": 28,
+    "passed": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "time_s": 0.507
+  },
+  "regression": {
+    "command": "PYTHONPATH=src python3 -m pytest tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py tests/test_theme_siteadapt_1229_2219_63_fast_dist_gemm.py -q --junitxml=<temporary>",
+    "exit_code": 0,
+    "tests": 36,
+    "passed": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "time_s": 72.578
+  }
+}
