@@ -1,0 +1,193 @@
+{
+  "audit_tool": {
+    "path": "tools/theme_siteadapt_1230_1110_34_no_lapack_evidence_audit.py",
+    "sha256": "c2c3184fb7585ca84aa361c07a546cef873e1d215c34a5230d0a822b97a15dd9"
+  },
+  "checks_not_run": [
+    "real no-LAPACK wheel installation",
+    "remote CPU job",
+    "production SUBOFF C_T run",
+    "full repository test suite",
+    "independent engineering acceptance"
+  ],
+  "disposition": "request_changes",
+  "generated_at": "2026-12-30T11:24:15.308453Z",
+  "independence_limitations": [
+    "The subject validators and strict gate run in the same audit process.",
+    "The strict gate reuses production collision functions for output replay while independently checking hashes, residuals, and derivatives.",
+    "No real wheel without LAPACK, remote job, production SUBOFF run, or engineering acceptance was performed."
+  ],
+  "metrics": {
+    "canonical_reports_accepted": 2,
+    "mutations": 12,
+    "old_false_accepts": 12,
+    "strict_false_accepts": 0,
+    "strict_rejections": 12
+  },
+  "mutation_rows": [
+    {
+      "name": "base_linalg_inverse_value",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.linalg.residual: reported 4.440892098500626e-16, recomputed 0.5025000000000002",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_d3q19_inverse_value",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.d3q19_mrt.residual: reported 4.218847493575595e-15, recomputed 7.500000000000012",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_gemm_output_hash",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.gemm.output_sha256",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_d2q9_output_hash",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.d2q9_step.output_sha256",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_linalg_residual_metric",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.linalg.residual: reported 5e-13, recomputed 4.440892098500626e-16",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_d3q19_residual_metric",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.d3q19_mrt.residual: reported 0.0, recomputed 4.218847493575595e-15",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_gemm_error_metric",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.gemm.absolute_max_error: reported 0.0, recomputed 1.3322676295501878e-15",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "base_d2q9_min_population",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.d2q9_step.min_population: reported 0.27355551282146606, recomputed 0.02355551282146607",
+        "type": "ValueError"
+      },
+      "subject": "base"
+    },
+    {
+      "name": "cumulant_inverse_value",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.d3q27_mrt.inverse_sha256",
+        "type": "ValueError"
+      },
+      "subject": "cumulant"
+    },
+    {
+      "name": "cumulant_collision_value",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.collision.output_sha256",
+        "type": "ValueError"
+      },
+      "subject": "cumulant"
+    },
+    {
+      "name": "cumulant_comparison_metric",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "no_lapack.collision.output_sha256",
+        "type": "ValueError"
+      },
+      "subject": "cumulant"
+    },
+    {
+      "name": "cumulant_matrix_hash",
+      "old_validator_accepted": true,
+      "old_validator_error": null,
+      "strict_validator_accepted": false,
+      "strict_validator_error": {
+        "message": "control.d3q27_mrt.matrix_sha256",
+        "type": "ValueError"
+      },
+      "subject": "cumulant"
+    }
+  ],
+  "reference_qualification": "Independent NumPy LAPACK inverses and ranks of the deterministic stored float64 matrices; array hashes and comparison derivatives recomputed in the audit process.  These are numerical software references, not experimental data.",
+  "schema": "no-lapack-smoke-evidence-adversarial-audit-v1",
+  "subjects": {
+    "base": {
+      "path": "tools/theme_siteadapt_1229_2214_54_no_lapack_smoke.py",
+      "sha256": "bdcea18b6a158f7dea07a431df5b9138c9c5f2357ab543478b9009602713ebac",
+      "stable_fingerprint": "157f592f460521f2eae1883f5279e8a4c2270d71d645b60fb6054196bb5e3813",
+      "suite": "tensorlbm.no_lapack_fault_injection_smoke",
+      "summary": {
+        "checks_failed": 0,
+        "checks_passed": 10,
+        "checks_skipped": 0,
+        "comparison_passed": true,
+        "control_overall": "PASS",
+        "no_lapack_overall": "PASS",
+        "overall": "PASS"
+      }
+    },
+    "cumulant": {
+      "path": "tools/theme_siteadapt_1229_2256_86_cumulant_no_lapack.py",
+      "sha256": "49608bd961fb0d6ad001fab10f6f9fd3ecd6087a638c8badc7ddfea201aad127",
+      "stable_fingerprint": "8e00a0a0edd93816a5284ab28fc0882930f185c466b3417cd15069e51a8695d4",
+      "suite": "tensorlbm.d3q27_cumulant_no_lapack_smoke",
+      "summary": {
+        "failed": 0,
+        "overall": "PASS",
+        "passed": 8,
+        "skipped": 0
+      }
+    }
+  },
+  "task_key": "theme-siteadapt-1230-1110-34"
+}

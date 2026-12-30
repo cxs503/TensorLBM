@@ -1,0 +1,25 @@
+Commands run in the task worktree; all returned rc=0.
+
+1. Generate canonical reports, mutation evidence, and verdict:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme_siteadapt_1230_1110_34_no_lapack_evidence_audit.py --output docs/theme-siteadapt-1230-1110-34/theme-siteadapt-1230-1110-34-results.json --base-output docs/theme-siteadapt-1230-1110-34/theme-siteadapt-1230-1110-34-base-report.json --cumulant-output docs/theme-siteadapt-1230-1110-34/theme-siteadapt-1230-1110-34-cumulant-report.json --verdict docs/theme-siteadapt-1230-1110-34/verdict.json
+rc=0
+stdout: {"metrics": {"canonical_reports_accepted": 2, "mutations": 12, "old_false_accepts": 12, "strict_false_accepts": 0, "strict_rejections": 12}, "status": "request_changes"}
+
+2. Recompute and verify saved evidence:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme_siteadapt_1230_1110_34_no_lapack_evidence_audit.py --check --output docs/theme-siteadapt-1230-1110-34/theme-siteadapt-1230-1110-34-results.json --verdict docs/theme-siteadapt-1230-1110-34/verdict.json
+rc=0
+stdout: {"metrics": {"canonical_reports_accepted": 2, "mutations": 12, "old_false_accepts": 12, "strict_false_accepts": 0, "strict_rejections": 12}, "status": "PASS"}
+
+3. Run the new regression suite:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1110_34_no_lapack_evidence_audit.py --disable-warnings --maxfail=1
+rc=0
+result: 35 passed, 1 warning in 41.53s
+
+4. Site-information self-check for every added file:
+The task-harness site_gate strict scan was invoked for every added file.
+rc=0 for every file; all scan results were [].
+
+5. Run the two existing subject regression suites:
+PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1229_2214_54_no_lapack_smoke.py tests/test_theme_siteadapt_1229_2256_86_cumulant_no_lapack.py --disable-warnings --maxfail=1
+rc=0
+result: 51 passed, 1 warning in 35.16s
