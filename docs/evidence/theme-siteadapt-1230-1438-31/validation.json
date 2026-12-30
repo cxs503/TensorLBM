@@ -1,0 +1,34 @@
+{
+  "new_pytest": {
+    "command": "pytest -q tests/test_theme-siteadapt-1230-1438-31_t07_stability_evidence.py",
+    "exit_code": 0,
+    "summary": "54 passed, 1 warning"
+  },
+  "related_pytest": {
+    "command": "pytest -q tests/test_theme-siteadapt-1230-1438-31_t07_stability_evidence.py tests/test_theme_siteadapt_1229_1851_01_mixed_stability.py tests/test_common_mixed_gemm.py tests/test_conservative_mixed_gemm.py",
+    "exit_code": 0,
+    "summary": "66 passed, 1 warning"
+  },
+  "strict_check": {
+    "command": "python3 benchmarks/theme-siteadapt-1230-1438-31_t07_stability_evidence.py --check docs/evidence/theme-siteadapt-1230-1438-31/results.json",
+    "exit_code": 0,
+    "stdout": "{\"status\": \"ok\", \"engineering_acceptance\": \"not_evaluated_pending_independent_verification\"}"
+  },
+  "mutation_gate": {
+    "total": 12,
+    "caught": 12,
+    "survived": 0,
+    "crashes": 0
+  },
+  "benchmark_registry": {
+    "command": "PYTHONPATH=src:. pytest -q tests/test_benchmark_registry.py::BenchmarkRegistryTests::test_historical_engineering_receipts_have_exact_owners_without_promotion",
+    "exit_code": 1,
+    "status": "baseline_failure_unrelated",
+    "error": "benchmarks/lbm_micro_gemm_bench_history/benchmark_case.json: a case requires a source and a result",
+    "note": "The failing manifest is unchanged from HEAD and has an empty results list."
+  },
+  "git_diff_check": {
+    "command": "git diff --cached --check",
+    "exit_code": 0
+  }
+}
