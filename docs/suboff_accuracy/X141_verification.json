@@ -1,0 +1,114 @@
+{
+  "checks_not_run": [
+    "Remote solver execution",
+    "Independent run-length wall-clock validation",
+    "Main-anchor C_T accuracy or stationarity",
+    "Full repository test suite",
+    "Independent second-model review",
+    "Categorical vocabulary audit beyond non-empty string semantics",
+    "Concurrency, permissions, rollback, and large-allocation exhaustion"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x141_test_x135_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 75,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x141_test_x135_adversarial_audit.py tools/suboff_accuracy/x135_test_x134_adversarial_audit.py",
+      "exit_code": 0,
+      "failed": 0,
+      "passed": 157,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x141_x135_adversarial_audit.py --check",
+      "exit_code": 1,
+      "expected": true,
+      "result": {
+        "baseline_pass": true,
+        "reference_rejections": 18,
+        "strict_reference_pass": true,
+        "target_false_accepts": 18,
+        "target_gate_pass": false
+      }
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x135_x134_adversarial_audit.py --check",
+      "exit_code": 0,
+      "result": {
+        "baseline_pass": true,
+        "reference_rejections": 23,
+        "strict_reference_pass": true,
+        "target_false_accepts": 23,
+        "target_gate_pass": false
+      }
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x141_x135_adversarial_audit.py tools/suboff_accuracy/x141_test_x135_adversarial_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "commits": [
+    "36477a6bd19a2869db0b2f9fe5f4980847977a70"
+  ],
+  "generated_utc": "2026-12-30T04:04:57.882318+00:00",
+  "notes": [
+    "Same-executor verification; independent review pending.",
+    "No physical C_T accuracy or engineering acceptance is claimed.",
+    "The --check exit code 1 is expected because the target defect is reproduced."
+  ],
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "tool_calls": null,
+    "tool_calls_note": "not instrumented; approximately 50 calls",
+    "wall_s_since_claim": 227
+  },
+  "reviewed_commit": "5c689aab6b1133333dd604178dae7ead347a2eb7",
+  "schema": "suboff-x141-verification/v1",
+  "site_gate": {
+    "files": [
+      {
+        "exit_code": 0,
+        "output": "[]",
+        "path": "tools/suboff_accuracy/x141_x135_adversarial_audit.py"
+      },
+      {
+        "exit_code": 0,
+        "output": "[]",
+        "path": "tools/suboff_accuracy/x141_test_x135_adversarial_audit.py"
+      },
+      {
+        "exit_code": 0,
+        "output": "[]",
+        "path": "docs/suboff_accuracy/X141_prereg.json"
+      },
+      {
+        "exit_code": 0,
+        "output": "[]",
+        "path": "docs/suboff_accuracy/X141_x135_adversarial_audit.json"
+      },
+      {
+        "exit_code": 0,
+        "output": "[]",
+        "path": "docs/suboff_accuracy/X141_x135_adversarial_audit.md"
+      }
+    ],
+    "n_clean": 5,
+    "n_files": 5,
+    "status": "complete"
+  },
+  "target": "X135",
+  "tool": "X141"
+}

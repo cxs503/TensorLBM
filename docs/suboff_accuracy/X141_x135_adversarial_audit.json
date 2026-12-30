@@ -1,0 +1,526 @@
+{
+  "baseline": {
+    "committed_artifact_reproduced": true,
+    "counts_match": true,
+    "n_budget_matches": 4,
+    "n_budget_rows": 4,
+    "n_evidence_rows": 5,
+    "n_original_control_accepts": 7,
+    "n_original_controls": 7,
+    "n_source_hash_matches": 4,
+    "n_source_paths": 4,
+    "n_target_defects": 35,
+    "n_target_probes": 35,
+    "n_x135_control_accepts": 8,
+    "n_x135_controls": 8,
+    "n_x135_false_accepts": 23,
+    "n_x135_probes": 23,
+    "target_check_pass": true
+  },
+  "baseline_pass": true,
+  "checks_not_run": [
+    "Remote solver execution",
+    "Independent run-length wall-clock validation",
+    "Main-anchor C_T accuracy or stationarity",
+    "Full repository test suite",
+    "Independent second-model review",
+    "Categorical vocabulary audit beyond non-empty string semantics",
+    "Concurrency, permissions, rollback, and large-allocation exhaustion"
+  ],
+  "controls": {
+    "controls": [
+      {
+        "description": "full consistent L=240 budget and verified source",
+        "id": "L01",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "L=120 with exactly ten flow-throughs",
+        "id": "L02",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "valid explicit protocol_plan",
+        "id": "L03",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "zero Mach",
+        "id": "L04",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "Mach 0.249 below the frozen limit",
+        "id": "L05",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "budget grade B",
+        "id": "L06",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "null node pair with consistent rank pair",
+        "id": "L07",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      },
+      {
+        "description": "two completed runs and empty withheld_reasons",
+        "id": "L08",
+        "reference": {
+          "accepted": true,
+          "result": "ELIGIBLE"
+        },
+        "reference_accepted": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_accepted": true
+      }
+    ],
+    "n_controls": 8,
+    "n_reference_control_accepts": 8,
+    "n_target_control_accepts": 8
+  },
+  "disposition": "REQUEST_CHANGES",
+  "disposition_reason": "X135's strict reference still accepts under-length or malformed confirmation plans, Mach values outside the production preflight range, and unverified source records; do not use it to promote future confirmation candidates until repaired.",
+  "findings": [
+    {
+      "blocking": true,
+      "evidence": "5/5 under-length or cost-only rows were ELIGIBLE; X141 rejected 5/5.",
+      "id": "F1",
+      "remediation": "Require s_per_step, steps, and wall_s for confirmation candidates and reject steps below ten physical flow-throughs computed from L and the frozen confirmation defaults.",
+      "severity": "HIGH",
+      "title": "Confirmation candidates need not meet the ten-flow-through step minimum"
+    },
+    {
+      "blocking": true,
+      "evidence": "7/7 malformed plans were ELIGIBLE; X141 rejected 7/7.",
+      "id": "F2",
+      "remediation": "When protocol_plan is present, recompute physical FTT and validate warm-up, sample blocks, sample fraction, total steps, and row/budget binding before selection.",
+      "severity": "HIGH",
+      "title": "An explicit protocol_plan is ignored rather than validated"
+    },
+    {
+      "blocking": true,
+      "evidence": "3/3 Mach mutations were ELIGIBLE; X141 rejected 3/3.",
+      "id": "F3",
+      "remediation": "Require finite 0 <= Ma < 0.25, matching the checked-in production preflight contract.",
+      "severity": "HIGH",
+      "title": "Mach values at or above the production preflight limit are accepted"
+    },
+    {
+      "blocking": true,
+      "evidence": "3/3 empty, wrong-hash, or escaping source records were ELIGIBLE; X141 rejected 3/3.",
+      "id": "F4",
+      "remediation": "Require a non-empty source_files list, safe repository-relative paths, and recomputed SHA-256 matches before a row can be eligible.",
+      "severity": "HIGH",
+      "title": "source_hash_match is trusted without verifying source_files"
+    },
+    {
+      "blocking": false,
+      "evidence": "P01 was accepted by X135 and rejected by X141; X141 still accepted 8/8 full-budget legal controls.",
+      "id": "F5",
+      "remediation": "Replace the cost-only positive control with full step-time budgets and add invariant tests for minimum steps, Mach range, plan validation, and source hashes.",
+      "severity": "MEDIUM",
+      "title": "The X135 cost-only legal control encodes the missing-step defect"
+    }
+  ],
+  "hypothesis_supported": true,
+  "independence_limitations": [
+    "Same executor and working-tree context; no second model or human reviewer repeated this audit",
+    "The stricter reference shares the frozen protocol thresholds and checked-in X135 evidence",
+    "No solver run, remote job, accelerator job, or physical C_T accuracy evaluation"
+  ],
+  "overstated_claims_avoided": [
+    "No archived or new C_T is claimed accurate or stationary",
+    "No engineering acceptance or independent verification is claimed",
+    "The X135 baseline and current zero-eligible X119 snapshot are preserved"
+  ],
+  "probes": {
+    "n_probes": 18,
+    "n_reference_rejections": 18,
+    "n_target_false_accepts": 18,
+    "n_target_untyped_exceptions": 0,
+    "probes": [
+      {
+        "description": "cost-only budget has no step-time evidence",
+        "family": "protocol_length",
+        "id": "P01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "one-step budget is internally consistent",
+        "family": "protocol_length",
+        "id": "P02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "L=240 budget is one step below ten flow-throughs",
+        "family": "protocol_length",
+        "id": "P03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "L=120 budget is one step below ten flow-throughs",
+        "family": "protocol_length",
+        "id": "P04",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "huge L keeps the L=240 step count",
+        "family": "protocol_length",
+        "id": "P05",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan total_steps differs from budget steps",
+        "family": "protocol_plan",
+        "id": "P06",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan has zero warm-up steps",
+        "family": "protocol_plan",
+        "id": "P07",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan sample fraction is 0.1",
+        "family": "protocol_plan",
+        "id": "P08",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan has only seven sample blocks",
+        "family": "protocol_plan",
+        "id": "P09",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan has only nine total flow-throughs",
+        "family": "protocol_plan",
+        "id": "P10",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan physical FTT is off by one",
+        "family": "protocol_plan",
+        "id": "P11",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "protocol_plan L differs from row L",
+        "family": "protocol_plan",
+        "id": "P12",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "Mach equals the excluded 0.25 limit",
+        "family": "mach_range",
+        "id": "M01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "Mach is 1.0",
+        "family": "mach_range",
+        "id": "M02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "Mach is 1e308",
+        "family": "mach_range",
+        "id": "M03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "source_hash_match is true but source_files is empty",
+        "family": "source_provenance",
+        "id": "V01",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "source file hash is wrong",
+        "family": "source_provenance",
+        "id": "V02",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      },
+      {
+        "description": "source file path escapes the repository",
+        "family": "source_provenance",
+        "id": "V03",
+        "reference": {
+          "accepted": false,
+          "result": "WITHHELD"
+        },
+        "reference_rejected": true,
+        "target": {
+          "accepted": true,
+          "exception": null,
+          "result": "ELIGIBLE"
+        },
+        "target_false_accept": true
+      }
+    ]
+  },
+  "reviewed_commit": "5c689aab6b1133333dd604178dae7ead347a2eb7",
+  "schema": "suboff-x135-strict-reference-adversarial-audit/v1",
+  "scope": [
+    "Read-only reproduction of X135 committed evidence and its 23 X134 counterexamples",
+    "Eighteen predeclared single-concept mutations of protocol length, protocol_plan, Mach range, and source provenance",
+    "Eight legal controls covering L=120/240, valid plan, Mach boundaries, grade B, optional cost pairs, and empty withheld reasons",
+    "Independent Decimal step-budget, plan, Mach-boundary, and SHA-256 provenance reference"
+  ],
+  "source_sha256": {
+    "docs/suboff_accuracy/X135_x134_adversarial_audit.json": "51f8ab416a7a42036464880d03fda021eeaed1053719e9a4fe3e9f8e9af9c1b9",
+    "docs/suboff_accuracy/X135_x134_adversarial_audit.md": "8a7e4fd42e62bebbaa93f2a5e20431cb2a7665a7939a7680d73e5c671ac65468",
+    "tools/suboff_accuracy/x135_test_x134_adversarial_audit.py": "62ad3fe9237b3ef4550220cc2c2656b44d6d042706b9e9838613a9b7004c6448",
+    "tools/suboff_accuracy/x135_x134_adversarial_audit.py": "29d7b3cba7aeab9be5b63647c7279ff5de64b42a6564771127093fdfd46f6280"
+  },
+  "strict_reference_pass": true,
+  "target": "X135",
+  "target_gate_pass": false,
+  "tool": "X141"
+}
