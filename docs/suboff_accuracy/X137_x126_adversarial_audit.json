@@ -1,0 +1,1035 @@
+{
+  "baseline_reproduction": {
+    "expected_summary": {
+      "max_relative_difference": 1.3714285714239998e-16,
+      "n_current_ct_evidence_eligible": 0,
+      "n_evidence_mutations": 14,
+      "n_fields_compared": 633,
+      "n_numeric_controls": 2,
+      "n_numeric_defects": 8,
+      "n_numeric_probes": 10,
+      "n_runs_reconstructed": 28,
+      "n_strict_rejections": 14,
+      "n_target_false_accepts": 11
+    },
+    "stored_json_matches_fresh": true,
+    "stored_markdown_matches_fresh": true,
+    "strict_gate_pass": true,
+    "summary": {
+      "max_relative_difference": 1.3714285714239998e-16,
+      "n_current_ct_evidence_eligible": 0,
+      "n_evidence_mutations": 14,
+      "n_fields_compared": 633,
+      "n_numeric_controls": 2,
+      "n_numeric_defects": 8,
+      "n_numeric_probes": 10,
+      "n_runs_reconstructed": 28,
+      "n_strict_rejections": 14,
+      "n_target_false_accepts": 11
+    },
+    "summary_matches_expected": true,
+    "target_gate_pass": true,
+    "x124_original_errors": [],
+    "x124_original_strict_accepted": true,
+    "x126_original_check_accepted": true,
+    "x126_original_output": {
+      "evidence_match": true,
+      "json_match": true,
+      "markdown_match": true,
+      "strict_gate_pass": true,
+      "summary": {
+        "max_relative_difference": 1.3714285714239998e-16,
+        "n_current_ct_evidence_eligible": 0,
+        "n_evidence_mutations": 14,
+        "n_fields_compared": 633,
+        "n_numeric_controls": 2,
+        "n_numeric_defects": 8,
+        "n_numeric_probes": 10,
+        "n_runs_reconstructed": 28,
+        "n_strict_rejections": 14,
+        "n_target_false_accepts": 11
+      },
+      "target_gate_pass": false,
+      "verification_errors": []
+    }
+  },
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "future stationarity after extension",
+    "independent human review"
+  ],
+  "disposition": "request_changes_to_X126_evidence_gates",
+  "findings": [
+    {
+      "evidence": {
+        "mutations": [
+          "A01",
+          "A02",
+          "A14"
+        ]
+      },
+      "id": "X137-F1",
+      "remediation": "Bind tool and test bytes to the reviewed source hashes.",
+      "severity": "high_blocking",
+      "title": "X126 strict bundle gate ignores the bundled solver tool and test"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B13"
+        ]
+      },
+      "id": "X137-F2",
+      "remediation": "Compare the complete canonical verification artifact, not selected fields.",
+      "severity": "high_blocking",
+      "title": "X126 gates ignore material verification metadata"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "B14"
+        ]
+      },
+      "id": "X137-F3",
+      "remediation": "Include the preregistration artifact in the evidence bundle and compare it exactly.",
+      "severity": "high_blocking",
+      "title": "X126 check_evidence does not bind preregistration content"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "A15",
+          "A16",
+          "A17",
+          "A18"
+        ]
+      },
+      "id": "X137-F4",
+      "remediation": "Preserve these checks in the replacement gate.",
+      "severity": "medium",
+      "title": "Core JSON, Markdown, summary and duplicate-key controls remain effective"
+    }
+  ],
+  "independence_limitations": [
+    "The same executor performed the review; no second model or human repeated it.",
+    "The X126 baseline is replayed, but the frozen X59 statistical gate is not reimplemented.",
+    "No solver step, remote job, grid-convergence study, or experimental accuracy comparison was performed."
+  ],
+  "legal_controls": {
+    "cases": [
+      {
+        "gate": "X126.strict_check_bundle",
+        "id": "L01",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_errors": []
+      },
+      {
+        "gate": "X126.strict_check_bundle",
+        "id": "L02",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_errors": []
+      },
+      {
+        "gate": "X126.strict_check_bundle",
+        "id": "L03",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_errors": []
+      },
+      {
+        "gate": "X126.strict_check_bundle",
+        "id": "L04",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_errors": []
+      },
+      {
+        "gate": "X126.check_evidence",
+        "id": "L05",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "gate": "X126.check_evidence",
+        "id": "L06",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "gate": "X126.check_evidence",
+        "id": "L07",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "gate": "X126.check_evidence",
+        "id": "L08",
+        "strict_accepted": true,
+        "strict_errors": [],
+        "target_accepted": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      }
+    ],
+    "n_predeclared": 8,
+    "n_strict_accepts": 8,
+    "n_target_accepts": 8
+  },
+  "mutation_audit": {
+    "cases": [
+      {
+        "description": "X124 bundle tool appended with a comment",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A01",
+        "strict_accepted": false,
+        "strict_errors": [
+          "tool source hash mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 bundle test appended with a comment",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A02",
+        "strict_accepted": false,
+        "strict_errors": [
+          "test source hash mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 verification pytest command forged",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A03",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 verification pytest passed count 39 -> 40",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A04",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 verification gains a failing regression record",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A05",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 verification timestamp replaced",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A06",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 verification gains nonzero remote resource use",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A07",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 independence limitations erased",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A08",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 checks-not-run list erased",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A09",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 disposition changed to approved",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A10",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 tool-check command forged",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A11",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 site-gate invocation forged",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A12",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 verification gains an unvalidated key",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A13",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 bundle tool and test contents swapped",
+        "expected_target_accept": true,
+        "gate": "X126.strict_check_bundle",
+        "id": "A14",
+        "strict_accepted": false,
+        "strict_errors": [
+          "tool source hash mismatch",
+          "test source hash mismatch"
+        ],
+        "target_accepted": true,
+        "target_errors": [],
+        "target_false_accept": true
+      },
+      {
+        "description": "X124 main JSON gains an extra key",
+        "expected_target_accept": false,
+        "gate": "X126.strict_check_bundle",
+        "id": "A15",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON mismatch"
+        ],
+        "target_accepted": false,
+        "target_errors": [
+          "main JSON is not canonically equal to fresh X124 recomputation"
+        ],
+        "target_false_accept": false
+      },
+      {
+        "description": "X124 Markdown appended with a marker",
+        "expected_target_accept": false,
+        "gate": "X126.strict_check_bundle",
+        "id": "A16",
+        "strict_accepted": false,
+        "strict_errors": [
+          "Markdown mismatch"
+        ],
+        "target_accepted": false,
+        "target_errors": [
+          "Markdown is not equal to fresh rendering"
+        ],
+        "target_false_accept": false
+      },
+      {
+        "description": "X124 verification summary run count 28 -> 27",
+        "expected_target_accept": false,
+        "gate": "X126.strict_check_bundle",
+        "id": "A17",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": false,
+        "target_errors": [
+          "verification summary mismatch"
+        ],
+        "target_false_accept": false
+      },
+      {
+        "description": "X124 main JSON duplicates its schema key",
+        "expected_target_accept": false,
+        "gate": "X126.strict_check_bundle",
+        "id": "A18",
+        "strict_accepted": false,
+        "strict_errors": [
+          "main JSON parse failed: ValueError"
+        ],
+        "target_accepted": false,
+        "target_errors": [
+          "main JSON parse failed: ValueError"
+        ],
+        "target_false_accept": false
+      },
+      {
+        "description": "X126 verification regression passed 100 -> 0",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B01",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 verification regression command forged",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B02",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 verification timestamp replaced",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B03",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 verification remote resource use 0 -> 1",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B04",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 independence limitations erased",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B05",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 checks-not-run list erased",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B06",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 progress-report readback flag true -> false",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B07",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 verification pytest command forged",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B08",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 verification pytest passed 61 -> 40",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B09",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 disposition changed to approved",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B10",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 verification gains an unvalidated key",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B11",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 site-gate invocation forged",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B12",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 tool-check command forged",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B13",
+        "strict_accepted": false,
+        "strict_errors": [
+          "verification artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      },
+      {
+        "description": "X126 preregistration hypothesis replaced",
+        "expected_target_accept": true,
+        "gate": "X126.check_evidence",
+        "id": "B14",
+        "strict_accepted": false,
+        "strict_errors": [
+          "preregistration artifact mismatch"
+        ],
+        "target_accepted": true,
+        "target_false_accept": true,
+        "target_output": {
+          "evidence_match": true,
+          "json_match": true,
+          "markdown_match": true,
+          "strict_gate_pass": true,
+          "summary": {
+            "max_relative_difference": 1.3714285714239998e-16,
+            "n_current_ct_evidence_eligible": 0,
+            "n_evidence_mutations": 14,
+            "n_fields_compared": 633,
+            "n_numeric_controls": 2,
+            "n_numeric_defects": 8,
+            "n_numeric_probes": 10,
+            "n_runs_reconstructed": 28,
+            "n_strict_rejections": 14,
+            "n_target_false_accepts": 11
+          },
+          "target_gate_pass": false,
+          "verification_errors": []
+        }
+      }
+    ],
+    "n_predeclared": 32,
+    "n_strict_rejections": 32,
+    "n_target_false_accepts": 28,
+    "n_target_rejections": 4
+  },
+  "overstated_claims_avoided": [
+    "No archived C_T is claimed accurate or stationary.",
+    "No mutation is claimed to prove that the original archived data were fabricated.",
+    "No extension plan is claimed to guarantee future statistical passage."
+  ],
+  "reviewed_head": "f6bda8ce57c6374bd2cb61d322b696c0b418636d",
+  "reviewed_target_commit": "fe886ebf1c74b385432bc9a2b5ad1e8bbcab1e4a",
+  "schema": "suboff-accuracy-x137-x126-adversarial-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "target_checker_isolation": "X126.build_payload frozen to the fresh replayed payload while evidence-validation logic was mutated"
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X124_archive_stationarity_extension.json": "135f976d1131ddcd96fbdb7a0b426347584cad0df5d9ea72e7e3a7df5b8ed105",
+    "docs/suboff_accuracy/X124_archive_stationarity_extension.md": "566157806f3485fba6d8c1a9122534eab8c6e9317e69ed96f584bc8b4f9cd75c",
+    "docs/suboff_accuracy/X124_verification.json": "2e3ac4fed09b6bda520f9914e2439d34695b17c7265460a7963983428b451221",
+    "docs/suboff_accuracy/X126_prereg.json": "1832bd99256dd0c336b988fd40108d7c03d559e6a0dfe4ee5fa754e61c6527b9",
+    "docs/suboff_accuracy/X126_verification.json": "3853375f14f7486a5730bf53f0a65e3068248be3b69bab8978353e4a55873eb0",
+    "docs/suboff_accuracy/X126_x124_adversarial_audit.json": "ee06330b79e261b7e9d9dbc8add9cf0c4a0a050e6717feb54378de848191f260",
+    "docs/suboff_accuracy/X126_x124_adversarial_audit.md": "7b69fe48ff00b8308b3ac5da32fa66b9a3843445b60816d1ddd3a89171e8787a",
+    "docs/suboff_accuracy/X137_prereg.json": "3bdac9d12ccc5b8e95d44f216ceba72536b26c9d462325627fb0686634539b00",
+    "tools/suboff_accuracy/x124_archive_stationarity_extension.py": "de8d74145aec6d806ca651fefcabe53aafda6b321c686cb23ae22fb3fc8e45b8",
+    "tools/suboff_accuracy/x124_test_archive_stationarity_extension.py": "73029e08c8f4749589d3c42ae867216fd0544a646292051817e686a33455ee1f",
+    "tools/suboff_accuracy/x126_test_x124_adversarial_audit.py": "462e5b2a94e14e2d8ee1910785a7af244822255fea24b1cbc8322ba6c344858d",
+    "tools/suboff_accuracy/x126_x124_adversarial_audit.py": "6955668521b902251f5b740e1a39af2d0cb6604cf28dd2621c5740c7b4256761",
+    "tools/suboff_accuracy/x137_test_x126_adversarial_audit.py": "cccd34894aef425faaabcef6c01af4d1cc04ca0b2804a56833ba634372562bc0",
+    "tools/suboff_accuracy/x137_x126_adversarial_audit.py": "db8c9e2ca2f6270b7f337381612e671ee9b6a306ad7fc31075d22ef29d1036df"
+  },
+  "strict_gate_pass": true,
+  "summary": {
+    "n_baseline_evidence_mutations": 14,
+    "n_baseline_fields_compared": 633,
+    "n_baseline_numeric_probes": 10,
+    "n_baseline_runs_reconstructed": 28,
+    "n_legal_control_strict_accepts": 8,
+    "n_legal_controls": 8,
+    "n_new_mutations": 32,
+    "n_strict_rejections": 32,
+    "n_target_false_accepts": 28,
+    "n_target_rejections": 4
+  },
+  "target": "X126",
+  "target_gate_pass": false
+}
