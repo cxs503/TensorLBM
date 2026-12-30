@@ -1,0 +1,13 @@
+$ python3 tools/theme_siteadapt_1230_1427_22_sme_output_witness.py --check docs/theme-siteadapt-1230-1427-22/evidence.json
+{"ok": true, "summary": {"failure_cases": 18, "failure_rejected": 18, "failure_false_accepts": 0, "legal_controls": 6, "legal_passed": 6, "canonical_benchmarks": 2, "canonical_passed": 2, "status": "PASS"}}
+$ site_gate scan_strict
+benchmarks/sme_bf16_gemm_benchmark.py []
+benchmarks/sme_f64_gemm_benchmark.py []
+tools/theme_siteadapt_1230_1427_22_sme_output_witness.py []
+tests/test_theme_siteadapt_1230_1427_22_sme_output_witness.py []
+docs/theme-siteadapt-1230-1427-22/prefix_no_write.json []
+docs/theme-siteadapt-1230-1427-22/evidence.json []
+docs/theme-siteadapt-1230-1427-22/evidence.md []
+docs/theme-siteadapt-1230-1427-22/pytest.txt []
+docs/theme-siteadapt-1230-0447-52/results.json []
+docs/theme-siteadapt-1230-0447-52/results.md []
