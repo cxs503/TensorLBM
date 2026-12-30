@@ -1,0 +1,63 @@
+{
+  "schema": "tensorlbm-mem-checkpoint-case-v1",
+  "decision": "Determine whether the in-memory D3Q19 checkpoint variant preserves full-BPTT gradients and whether its reported peak-memory model covers measured allocations on non-cubic populations.",
+  "alternatives": [
+    "retain the current all-state cache and cubic-only accounting",
+    "store only segment checkpoints, recompute segment interiors, and account for the real population shape"
+  ],
+  "hypothesis": "The current implementation double-propagates adjoints at segment boundaries and understates peak memory; a shape-aware checkpoint-only implementation will match full BPTT within 1e-12 relative error and cover the measured peak.",
+  "metrics": [
+    "gradient relative error versus full BPTT",
+    "objective relative error versus full BPTT",
+    "fresh-process PyTorch CPU memory-event peak bytes",
+    "reported model bytes minus measured peak bytes",
+    "logical peak population-state count"
+  ],
+  "baseline_control": "The pre-fix implementation is archived in baseline.json; full BPTT is the arithmetic control for every case.",
+  "thresholds": {
+    "gradient_relative_error_max": 1e-12,
+    "value_relative_error_max": 1e-12,
+    "model_must_cover_measured_peak": true,
+    "logical_peak_states_max": "ceil(steps/segment) + segment",
+    "trace_must_close_to_zero": true
+  },
+  "variables": {
+    "controlled": [
+      "D3Q19 BGK step",
+      "tau=0.8",
+      "FP64",
+      "single thread",
+      "fresh process per case",
+      "ABC initial amplitude 0.03"
+    ],
+    "changed": [
+      "population shape",
+      "step count",
+      "checkpoint segment"
+    ]
+  },
+  "confounders": [
+    "allocator warm-up",
+    "profiler overhead",
+    "reference computation inside the memory window",
+    "cubic-shape accounting hiding non-cubic errors"
+  ],
+  "repetition_rationale": "Six predeclared cases cover three non-cubic shapes, two step counts, and three segment values; each is measured once in a fresh process because the decision concerns a deterministic allocation trace rather than a population estimate.",
+  "environment_record": [
+    "Python version",
+    "PyTorch version",
+    "thread count",
+    "command-line worker arguments"
+  ],
+  "analysis": "Compare each gradient and objective to full BPTT using relative error; integrate signed [memory] events by timestamp; require the reported model to cover the peak and the logical state count to satisfy the predeclared bound.",
+  "safety_and_resource_limits": "CPU only; populations at most 19x5x5x5; at most 16 steps; no remote compute; each worker timeout 90 seconds.",
+  "interpretation_limits": "This audit does not measure wall-time speedup, does not validate a SUBOFF resistance coefficient, and does not constitute independent engineering acceptance.",
+  "cases": [
+    {"shape": [19, 4, 4, 2], "steps": 8, "segment": 2},
+    {"shape": [19, 4, 4, 2], "steps": 16, "segment": 4},
+    {"shape": [19, 2, 3, 4], "steps": 8, "segment": 2},
+    {"shape": [19, 2, 3, 4], "steps": 16, "segment": 4},
+    {"shape": [19, 3, 2, 5], "steps": 8, "segment": 3},
+    {"shape": [19, 3, 2, 5], "steps": 16, "segment": 4}
+  ]
+}
