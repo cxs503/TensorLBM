@@ -4,14 +4,14 @@
 
 - Legacy hang reproduced: `True`
 - Checks: `9/9`
-- Source SHA-256: `745f5909dc9fd3339db916e2265a642f1a023808918731b2dabe62ec7e4e41a4`
+- Source SHA-256: `c6f9256a004dafb127fb653429870d1e3507fc32e499d3397ce17c147314f021`
 
 | probe | rc | internal elapsed (s) | reported | timed_out | survivors | descendant alive |
 |---|---:|---:|---:|---|---|---:|
-| hang_all | 1 | 0.310411 | 0 | True | 0 | False |
-| report_then_hang | 1 | 0.311299 | 1 | True | 0 | False |
-| ignore_sigterm | 1 | 0.560745 | 0 | True | 0 | False |
-| escape_descendant | 1 | 0.571308 | 0 | True | 0 | False |
+| hang_all | 1 | 0.313017 | 0 | True | 0 | False |
+| report_then_hang | 1 | 0.312495 | 1 | True | 0 | False |
+| ignore_sigterm | 1 | 0.565410 | 0 | True | 0 | False |
+| escape_descendant | 1 | 0.572317 | 0 | True | 0 | False |
 
 ## Interpretation limits
 
