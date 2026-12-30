@@ -1,0 +1,36 @@
+{
+  "scope": "Historical SUBOFF wetted-area normalization proposal and the X152 independent audit of its mixed-basis anchor comparison. The audit identifies a reference-basis inconsistency. These archive calculations do not establish stationarity or physical resistance accuracy.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "tools/suboff_accuracy/x150_x55_normalization_repair.py",
+    "tools/suboff_accuracy/x150_test_x55_normalization_repair.py",
+    "tools/suboff_accuracy/x152_x150_mixed_basis_audit.py",
+    "tools/suboff_accuracy/x152_test_x150_mixed_basis_audit.py"
+  ],
+  "config": [
+    "docs/suboff_accuracy/X152_prereg.json"
+  ],
+  "documentation": [
+    "docs/architecture/migrations/suboff-x150-x152-evidence-discovery-2026-12-30.json",
+    "docs/suboff_accuracy/X150_x55_normalization_repair.md",
+    "docs/suboff_accuracy/X152_claim.md",
+    "docs/suboff_accuracy/X152_x150_mixed_basis_audit.md"
+  ],
+  "reference_files": [
+    "docs/suboff_accuracy/X152_target_X150_evidence.json"
+  ],
+  "results": [
+    "docs/suboff_accuracy/X150_x55_normalization_repair.json",
+    "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/X150_report_receipt.json",
+    "docs/suboff_accuracy/X150_verification.json",
+    "docs/suboff_accuracy/X152_final_verification.json",
+    "docs/suboff_accuracy/X152_report_receipt.json",
+    "docs/suboff_accuracy/X152_target_code_reproduction.json",
+    "docs/suboff_accuracy/X152_verification.json"
+  ]
+}

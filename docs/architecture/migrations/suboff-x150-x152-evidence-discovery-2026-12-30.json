@@ -1,0 +1,130 @@
+{
+  "base_main": "8d0d1c3c1c1a4c8516dcdba9e382ac36421a44bd",
+  "base_tree": "213c267a86f0ee0aa4f6d5baa2dd013a1ca96072",
+  "scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "path": "docs/suboff_accuracy/X150_report_receipt.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "evidence",
+      "git_blob": "cd2da3c79ceb609e138a7e492c148c540dc9ebb1",
+      "git_mode": "100644",
+      "size_bytes": 949,
+      "sha256": "e22e35e6861c87083ffa4e41e096bb0d085adeb57327c905fdc87a7790701a46"
+    },
+    {
+      "path": "docs/suboff_accuracy/X150_verification.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "evidence",
+      "git_blob": "4e5a43c98d2bf6d2e8796276947dbc6a6ae1cb54",
+      "git_mode": "100644",
+      "size_bytes": 3011,
+      "sha256": "62e7e0f0228336ca9b3e4eb1a3d905dddb9645228a021ef5564073895b9e9d8d"
+    },
+    {
+      "path": "docs/suboff_accuracy/X150_x55_normalization_repair.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "results",
+      "git_blob": "b1123e45ba278dc0ed1d38747f6f6b7cbd81039b",
+      "git_mode": "100644",
+      "size_bytes": 82199,
+      "sha256": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8"
+    },
+    {
+      "path": "docs/suboff_accuracy/X150_x55_normalization_repair.md",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "documentation",
+      "git_blob": "1b5fba297d8957cb86f20e864bc8604cf70800c2",
+      "git_mode": "100644",
+      "size_bytes": 8808,
+      "sha256": "2e2265c71988aed020db7470e35b77272c8d0783499ac9814bf957fae22c9e3f"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_claim.md",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "documentation",
+      "git_blob": "935039e1b95fe0bce3518aa42ccd123fba6081f5",
+      "git_mode": "100644",
+      "size_bytes": 3300,
+      "sha256": "0af2eab105288f031ad2d5fe660f6b6cca9c5d75973d8cd25f34a53ac760982d"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_final_verification.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "evidence",
+      "git_blob": "ef09771e4a7a53261eee17bd3597081d3ac811b7",
+      "git_mode": "100644",
+      "size_bytes": 3920,
+      "sha256": "7a2e6ea19250845382db482f3156bfbc5268f34a4820c657ad1a5bad9bb8cc4b"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_prereg.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "config",
+      "git_blob": "0e70cd9f4c48290be14c0f6f9dd54fd01997a624",
+      "git_mode": "100644",
+      "size_bytes": 2212,
+      "sha256": "a707174902a7f0a2f1412983d9b28e9717c50bdd0b2119b9e90278297c06fcaf"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_report_receipt.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "evidence",
+      "git_blob": "41cdada4c9b82a3494fbd4041273d7e41ac5acf1",
+      "git_mode": "100644",
+      "size_bytes": 685,
+      "sha256": "24bf20b1268133f6b93b1753af8282149ba40676f8d1bfc7c6a28dd98026a84a"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_target_X150_evidence.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "reference_files",
+      "git_blob": "b1123e45ba278dc0ed1d38747f6f6b7cbd81039b",
+      "git_mode": "100644",
+      "size_bytes": 82199,
+      "sha256": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_target_code_reproduction.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "evidence",
+      "git_blob": "acfd1bc29f1ffa2c5bc5327b62c81f552150122f",
+      "git_mode": "100644",
+      "size_bytes": 1872,
+      "sha256": "b1427b7f5f8d4ca709cd2c900e539b721b878f4bc928b7ea42acb5d568daa58b"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_verification.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "evidence",
+      "git_blob": "0994ace09f019fd615153d87173aa6c327b4015e",
+      "git_mode": "100644",
+      "size_bytes": 4561,
+      "sha256": "40f7993a278611173a30dd66a27d2a5f5c80feca6698308f58482e1cc3abb020"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "results",
+      "git_blob": "a97aa50bd862288f337a744e6b78c68cf6800aa8",
+      "git_mode": "100644",
+      "size_bytes": 18518,
+      "sha256": "f1f9aedaaa7dfab9bccc68b3ee7deb8572020c77e2e1ff92f0fbcdfde33bddfd"
+    },
+    {
+      "path": "docs/suboff_accuracy/X152_x150_mixed_basis_audit.md",
+      "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+      "role": "documentation",
+      "git_blob": "4251ea6682599b2d8b464069a0cce5b3514f33d4",
+      "git_mode": "100644",
+      "size_bytes": 3221,
+      "sha256": "6bf87c6d36aa10ef310ba80d834e78acb5c8ccf9631546d97fd56d9f2e185aa0"
+    }
+  ],
+  "audit_input": {
+    "proposal": "docs/suboff_accuracy/X150_x55_normalization_repair.json",
+    "pinned_copy": "docs/suboff_accuracy/X152_target_X150_evidence.json",
+    "git_blob": "b1123e45ba278dc0ed1d38747f6f6b7cbd81039b",
+    "sha256": "a59372589d0ec3e6fbc36f138805da79c4bdbd8428a66cd0ff26b1b913abdaf8"
+  }
+}
