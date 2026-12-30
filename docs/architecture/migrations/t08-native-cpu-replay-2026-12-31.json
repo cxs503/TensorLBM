@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "batch": "T08 native CPU witnessed GEMM replay",
+  "observed_main": "9cf875cff9f853fb6ff87f7ec55800e4a98d2394",
+  "observed_main_tree": "244746089340a3a137d9d79817973c58633c7cd0",
+  "top_level_directories_added": [],
+  "top_level_directories_removed": [],
+  "case": {
+    "path": "benchmarks/t08_cpu_gemm_micro_history/benchmark_case.json",
+    "original_manifest": {
+      "git_blob": "1928f32b265fa471cdcf58d073c36957698a9714",
+      "sha256": "e3b0dcb70fe6ef9c1349bf3714f172a3f48fa907fc992ef8e10ccf0fdbce3262",
+      "size_bytes": 4702,
+      "git_mode": "100644"
+    }
+  },
+  "input_assets": [
+    {
+      "path": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py",
+      "git_blob": "2ffd091e3093056473a32aa5cadfd5143e8b6fbf",
+      "sha256": "b82458975e779048c9a0234d28c0ee9d105d829e360348d9b30b2c13c8b9173e",
+      "size_bytes": 12436,
+      "git_mode": "100644"
+    },
+    {
+      "path": "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py",
+      "git_blob": "8b6aae4d3d5f5b8ad696b273475a6b328d3502f3",
+      "sha256": "d2a2a7cbc971351d382a1264f9bc49f6c62276049cf55cbf0d19126657bd37d9",
+      "size_bytes": 10634,
+      "git_mode": "100644"
+    },
+    {
+      "path": "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py",
+      "git_blob": "3ff3df1956ddc6574dff56c23b9011d7287d5050",
+      "sha256": "2d9e750c552daa75785616ec560c45f7beba71285158d1ecc34fa83070d0445a",
+      "size_bytes": 9862,
+      "git_mode": "100644"
+    },
+    {
+      "path": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json",
+      "git_blob": "31591f9c64deff7f0b7ff2efe486f1e17442f5b2",
+      "sha256": "8cbf9f2ecf1eed4bb857f1ffd7dee20944c0da9cb5585640fce8f54aa14d4791",
+      "size_bytes": 510,
+      "git_mode": "100644"
+    }
+  ],
+  "produced_evidence": [
+    {
+      "path": "docs/evidence/t08-cpu-replay/2026-12-31/original-witness.json",
+      "git_blob": "f7bca0ab790de5c2b5cec17f25b0ffcf7a1f0c95",
+      "sha256": "2370c033a7ee0966875ad4b1b035be678538be994f4b7df35a4c923017abb04a",
+      "size_bytes": 31764,
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/evidence/t08-cpu-replay/2026-12-31/strict-baseline-run.json",
+      "git_blob": "9b76b1c7a2008adb518d1d66bf1350992e5fb812",
+      "sha256": "c2372226d473e51a0bc8def36c1eae572e7dfe4220c356fccbfbfa05978e08d1",
+      "size_bytes": 6601,
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/evidence/t08-cpu-replay/2026-12-31/strict-replay.json",
+      "git_blob": "3ca76c4f07f00a4ad694ff6f47bb0ea8feae388e",
+      "sha256": "07a2a557d9bbbddc80c17988b3fc44c6976906a417e9c3698b3f192bde4faeb9",
+      "size_bytes": 6597,
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate-baseline.json",
+      "git_blob": "11490ea813a3109417251d8c61b7bd722d945464",
+      "sha256": "6ae72b4159f61ff7a05f21fe815d5a456905783e7fe4863193f97f9c0effb233",
+      "size_bytes": 284,
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate.json",
+      "git_blob": "8e51d514889f0297dfdfe74987a266f7b6d96a2d",
+      "sha256": "8c16681bc9e65d1b74952e0d33485ac99245b83c0633a349b3c46e5867b40260",
+      "size_bytes": 241,
+      "git_mode": "100644"
+    }
+  ],
+  "execution": {
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.16.0+cpu",
+      "machine": "x86_64",
+      "machine_class": "x86-64"
+    },
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "thread_environment": {
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "commands_from_checkout_root": {
+      "original-witness": "python3 benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py --runs 8 --target-s 0.5 --out original-witness.json",
+      "strict-baseline": "python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py --runs 1 --seed 20261230 --min-iterations 128 --max-iterations 128 --warmup 4 --out strict-baseline-run.json",
+      "strict-replay": "python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py --runs 1 --seed 20261231 --min-iterations 128 --max-iterations 128 --warmup 4 --out strict-replay.json",
+      "strict-gate": "python3 benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py --results strict-replay.json --baseline strict-gate-baseline.json --tolerance-pct 40 --out strict-gate.json"
+    },
+    "baseline_preparation": "Map each label in strict-baseline-run.json to its observed throughput_gflops and write strict-gate-baseline.json.",
+    "exit_codes": {
+      "original-witness": 0,
+      "strict-baseline": 0,
+      "strict-replay": 0,
+      "strict-gate": 0
+    },
+    "command_output": {
+      "original-witness": "witness micro benchmark: 56 rows, wall 66.11s -> ../results/original-witness.json\n  FP64_64x64x64: mean 2.4718 GFLOPS (cv 5.86%) [ok]\n  FP64_128x128x128: mean 4.5561 GFLOPS (cv 4.77%) [ok]\n  FP64_256x256x256: mean 7.5502 GFLOPS (cv 3.17%) [ok]\n  BF16_64x64x64: mean 7.4999 GFLOPS (cv 7.88%) [ok]\n  BF16_128x128x128: mean 17.074 GFLOPS (cv 7.5%) [ok]\n  FP16_64x64x64: mean 2.4326 GFLOPS (cv 8.28%) [ok]\n  FP16_128x128x128: mean 2.7833 GFLOPS (cv 7.64%) [ok]",
+      "strict-baseline": "strict witness microbenchmark: 7 rows, 0 witness failures -> ../results/strict-baseline-run.json",
+      "strict-replay": "strict witness microbenchmark: 7 rows, 0 witness failures -> ../results/strict-replay.json",
+      "strict-gate": "strict gate: ok=True, labels=7, regressions=0"
+    }
+  },
+  "results": {
+    "original_witness_rows": 56,
+    "original_total_rows": 56,
+    "original_max_cv_percent": 8.28,
+    "strict_timed_products": 1792,
+    "strict_witnessed_products": 1792,
+    "strict_max_relative_l2": {
+      "torch.float64": 0.0,
+      "torch.bfloat16": 0.0017257747732074525,
+      "torch.float16": 0.00021421639371275794
+    },
+    "same_runner_throughput_gate_passed": true,
+    "same_runner_regressions": []
+  },
+  "acceptance": {
+    "scope": "Native CPU GEMM witness and same-runner throughput gate.",
+    "historical_scope": "The earlier archive is loongarch64. The two witness contracts time different regions. No cross-hardware or cross-method throughput verdict is assigned.",
+    "engineering_limits": "Neither SUBOFF drag nor native accelerator performance is evaluated. The repository-level scientific acceptance remains open.",
+    "github_ci": "pending"
+  }
+}

@@ -8,6 +8,14 @@
       "historical_hardware": "loongarch64",
       "current_acceptance": "not_evaluated",
       "scope": "GEMM microbenchmark including input generation and witness overhead"
+    },
+    "native_cpu_replay": {
+      "witnessed_legacy_rows": 56,
+      "total_legacy_rows": 56,
+      "strict_witnessed_timed_products": 1792,
+      "strict_timed_products": 1792,
+      "same_runner_throughput_gate": "pass",
+      "engineering_acceptance": "not_evaluated"
     }
   },
   "source": [
@@ -19,7 +27,9 @@
     "tools/theme_siteadapt_1229_1902_15_t08_regression_evidence.py",
     "tests/test_theme_siteadapt_1229_1902_15_t08_regression_gate.py",
     "tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py",
-    "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py"
+    "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py",
+    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py",
+    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py"
   ],
   "documentation": [
     "docs/evidence/theme_siteadapt_t08/summary.md",
@@ -29,7 +39,8 @@
     "docs/architecture/migrations/concurrent-t08-and-engineering-receipts-2026-12-30.json",
     "docs/theme-siteadapt-1230-1858-78_t08_witness/REPORT.md",
     "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_witness.png",
-    "docs/architecture/migrations/t08-witness-evidence-discovery-2026-12-31.json"
+    "docs/architecture/migrations/t08-witness-evidence-discovery-2026-12-31.json",
+    "docs/architecture/migrations/t08-native-cpu-replay-2026-12-31.json"
   ],
   "config": [
     "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.schema.json"
@@ -40,7 +51,12 @@
     "docs/theme-siteadapt-1229-1733-34_t08_audit.json",
     "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/gate_summary.json",
     "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_matrix.json",
-    "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json"
+    "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json",
+    "docs/evidence/t08-cpu-replay/2026-12-31/original-witness.json",
+    "docs/evidence/t08-cpu-replay/2026-12-31/strict-baseline-run.json",
+    "docs/evidence/t08-cpu-replay/2026-12-31/strict-replay.json",
+    "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate-baseline.json",
+    "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate.json"
   ],
   "evidence": [
     "docs/evidence/theme_siteadapt_t08/pytest.txt",
