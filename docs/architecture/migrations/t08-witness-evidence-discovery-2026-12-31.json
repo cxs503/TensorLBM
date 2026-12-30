@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "batch": "T08 witnessed GEMM evidence discovery",
+  "observed_main": "a63c80575e3f83f0bae0be389cc22a5b4b6258f0",
+  "observed_main_tree": "f3db52ff5d6eda48f74bf035685688dc9886b88c",
+  "source_pr": {
+    "number": 4527,
+    "merge_commit": "5be150984411a43e9b773b3d992d02c8dca94981"
+  },
+  "top_level_directory_change": {
+    "added": [],
+    "removed": []
+  },
+  "manifest": {
+    "path": "benchmarks/t08_cpu_gemm_micro_history/benchmark_case.json",
+    "original": {
+      "git_blob": "9469dc5c011795e5acf6f8a0c7eac6344f0cb5b2",
+      "git_mode": "100644",
+      "size_bytes": 3963,
+      "sha256": "a13d7a4be18e492b9cfb952975a392de110bfb4e464b8d444053046b20c185f6"
+    }
+  },
+  "assets": [
+    {
+      "path": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py",
+      "role": "source",
+      "git_blob": "2ffd091e3093056473a32aa5cadfd5143e8b6fbf",
+      "git_mode": "100644",
+      "size_bytes": 12436,
+      "sha256": "b82458975e779048c9a0234d28c0ee9d105d829e360348d9b30b2c13c8b9173e",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/a63c80575e3f83f0bae0be389cc22a5b4b6258f0/benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py"
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1858-78_t08_witness/REPORT.md",
+      "role": "documentation",
+      "git_blob": "6d03daedf109a30eb2937394cd59a64c75da8b45",
+      "git_mode": "100644",
+      "size_bytes": 5266,
+      "sha256": "e8abf3ed6234572e7d53fd9a217671441ea8db80b99ad8aa45a15379196133bd",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/a63c80575e3f83f0bae0be389cc22a5b4b6258f0/docs/theme-siteadapt-1230-1858-78_t08_witness/REPORT.md"
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_witness.png",
+      "role": "documentation",
+      "git_blob": "cfc6ac2b68bebfa356e7ef497703438229907c49",
+      "git_mode": "100644",
+      "size_bytes": 73528,
+      "sha256": "ef0063e10626cf00f9b4f269691a2ddfee1fd4bf1f1863479b344e7f1be98fd5",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/a63c80575e3f83f0bae0be389cc22a5b4b6258f0/docs/theme-siteadapt-1230-1858-78_t08_witness/figure_witness.png"
+    },
+    {
+      "path": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json",
+      "role": "results",
+      "git_blob": "31591f9c64deff7f0b7ff2efe486f1e17442f5b2",
+      "git_mode": "100644",
+      "size_bytes": 510,
+      "sha256": "8cbf9f2ecf1eed4bb857f1ffd7dee20944c0da9cb5585640fce8f54aa14d4791",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/a63c80575e3f83f0bae0be389cc22a5b4b6258f0/benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json"
+    },
+    {
+      "path": "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_provenance.json",
+      "role": "evidence",
+      "git_blob": "998d4e2be1f070e3d4d5cef2a9463e38aa623fbc",
+      "git_mode": "100644",
+      "size_bytes": 2476,
+      "sha256": "d6658bd3718b9eaea76a43b005998c0ca5f06c74db71f1c80534d676f3f3ea52",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/a63c80575e3f83f0bae0be389cc22a5b4b6258f0/benchmarks/theme-siteadapt-1230-1858-78_t08_witness_provenance.json"
+    },
+    {
+      "path": "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_meta.json",
+      "role": "evidence",
+      "git_blob": "8b156ba9a71c246388f319f51388c5a430fd9602",
+      "git_mode": "100644",
+      "size_bytes": 98426,
+      "sha256": "b76a773eecf31ec98b3c5c6f424a7ae4e5830a4e872aabf87eb51eaa3950bcf0",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/a63c80575e3f83f0bae0be389cc22a5b4b6258f0/docs/theme-siteadapt-1230-1858-78_t08_witness/figure_meta.json"
+    }
+  ],
+  "compatibility": {
+    "runner": "PYTHONPATH=src python benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py --runs 8 --out /tmp/t08-witness.json",
+    "paths": "All original assets, public paths and command entry points are retained.",
+    "comparability": "The archived eight-run aggregate is specific to the loongarch64 runner and includes input-generation and witness overhead. It is distinct from earlier T08 timings."
+  },
+  "validation": {
+    "aggregate_labels": 7,
+    "figure_metadata_matches_png": true,
+    "native_registry": "All manifest references resolve in an isolated Git index populated with the original blobs.",
+    "limitations": "The six indexed files do not include the eight individual run records. The report and figure also document historical fault injection, which is outside scientific acceptance. No benchmark or fault injection was run for this change.",
+    "current_scientific_acceptance": "not_evaluated",
+    "github_ci": "pending"
+  }
+}
