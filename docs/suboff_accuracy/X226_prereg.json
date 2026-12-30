@@ -1,0 +1,71 @@
+{
+  "lane": "X226",
+  "kind": "audit",
+  "target": "X221 tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py exact-FTT block validation",
+  "hypothesis": "X221 先把 flow_through_time/dt 做浮点除法，再对商调用 Fraction.from_float；当输入 float 的精确有理比严格小于 10、但浮点商舍入为 10.0 时，80 步常值后热身力史只有 7 个完整 FTT，却会被 X221 判为 8 块定常。直接按 Fraction.from_float(flow_through_time)/Fraction.from_float(dt) 计算块数的 X226 门将拒绝全部 4/4 反例，并保持 canonical 与 6/6 合法比值控件判定不变。",
+  "predicted_sign": "X221 false_accept_count=4; exact_input_ratio_seven_block_count=4; X226 rejection_count=4; legal_control_accept_count=6",
+  "predicted_magnitude": {
+    "n_mutations": 4,
+    "x221_false_accepts": 4,
+    "exact_input_ratio_seven_block_counts": 4,
+    "x226_rejections": 4,
+    "n_legal_controls": 6,
+    "x226_legal_control_accepts": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "distinguishing_experiment": "固定常值 C_T=0.003142、后热身采样 80 步、热身 20 步；仅改变 4 组预声明 (flow_through_time,dt)，每组精确有理比 <10 而 float 商 ==10.0。比较 X221、X226 与直接由两个输入 float 构造 Fraction 的独立块数参考。合法控件覆盖整数比 10 与非单位 dt、分数比 7.5、正常/低尺度和 float32。",
+  "falsification_condition": "若 X221 假接受少于 4/4、精确输入比值参考未在 4/4 案例找到 7 块、X226 未拒绝 4/4，或 canonical/6 个合法控件任一判定改变，则假设证伪并如实报告。",
+  "planned_runs": [
+    "container static mutation campaign",
+    "targeted pytest",
+    "X226 --write/--check and python -O --check",
+    "strict site scans"
+  ],
+  "created_at": "2026-12-30T18:10:06.396693+00:00",
+  "updates": [
+    {
+      "update": "Original direction falsified by pilot: ratio<10 still permits eight blocks in 80 samples. Corrected predeclared audit uses exact input ratio >10 with float quotient 10.0, so 8*ratio>80 and only seven complete blocks fit.",
+      "reason": "Preserve the original prediction and record the mathematical correction before the corrected campaign.",
+      "hypothesis": "X221 rounds flow_through_time/dt to 10.0 before exact rational block counting. For four predeclared input pairs whose exact rational ratio is >10, 80 post-warmup samples contain only seven complete FTT blocks, but X221 will accept the constant history as eight-block stationary. X226 will reject 4/4 and accept canonical plus 6/6 legal controls.",
+      "predicted_sign": "X221 false_accept_count=4; exact_input_ratio_seven_block_count=4; X226 rejection_count=4; legal_control_accept_count=6",
+      "predicted_magnitude": {
+        "n_mutations": 4,
+        "x221_false_accepts": 4,
+        "exact_input_ratio_seven_block_counts": 4,
+        "x226_rejections": 4,
+        "n_legal_controls": 6,
+        "x226_legal_control_accepts": 6,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0
+      },
+      "distinguishing_experiment": "Fixed constant C_T history, 20 warm-up steps, 80 post-warmup samples; only four (flow_through_time,dt) pairs change. Each exact rational ratio is >10 while the float quotient is 10.0. Compare X221, X226, and a direct Fraction.from_float(ftt)/Fraction.from_float(dt) reference.",
+      "falsification_condition": "If X221 false accepts fewer than 4/4, the exact input-ratio reference does not find seven blocks in 4/4, X226 does not reject 4/4, or any canonical/legal control changes classification, the corrected hypothesis is falsified.",
+      "created_at": "2026-12-30T18:12:06.578832+00:00"
+    },
+    {
+      "update": "Corrected ratio>10 campaign executed after the preserved pilot falsification.",
+      "observed": {
+        "n_mutations": 4,
+        "x221_false_accepts": 4,
+        "exact_input_ratio_seven_block_counts": 4,
+        "x226_rejections": 4,
+        "n_legal_controls": 6,
+        "x226_legal_control_accepts": 6,
+        "x226_pytest_passed": 51,
+        "combined_x221_x226_pytest_passed": 99,
+        "normal_check_rc": 0,
+        "optimized_check_rc": 0,
+        "solver_steps": 0,
+        "remote_jobs": 0,
+        "gpu_jobs": 0,
+        "node_hours": 0.0
+      },
+      "created_at": "2026-12-30T18:13:19.457356+00:00"
+    }
+  ]
+}

@@ -1,0 +1,1660 @@
+{
+  "schema_version": 1,
+  "lane": "X226",
+  "target": "X221 exact-FTT block validation",
+  "target_commit": "76b72bb2deaf0ed077700f5e7b6629f79e17de5d",
+  "prereg_created_at": "2026-12-30T18:10:06.396693+00:00",
+  "prereg_updated_at": "2026-12-30T18:12:06.578832+00:00",
+  "prereg": {
+    "lane": "X226",
+    "kind": "audit",
+    "target": "X221 tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py exact-FTT block validation",
+    "hypothesis": "X221 先把 flow_through_time/dt 做浮点除法，再对商调用 Fraction.from_float；当输入 float 的精确有理比严格小于 10、但浮点商舍入为 10.0 时，80 步常值后热身力史只有 7 个完整 FTT，却会被 X221 判为 8 块定常。直接按 Fraction.from_float(flow_through_time)/Fraction.from_float(dt) 计算块数的 X226 门将拒绝全部 4/4 反例，并保持 canonical 与 6/6 合法比值控件判定不变。",
+    "predicted_sign": "X221 false_accept_count=4; exact_input_ratio_seven_block_count=4; X226 rejection_count=4; legal_control_accept_count=6",
+    "predicted_magnitude": {
+      "n_mutations": 4,
+      "x221_false_accepts": 4,
+      "exact_input_ratio_seven_block_counts": 4,
+      "x226_rejections": 4,
+      "n_legal_controls": 6,
+      "x226_legal_control_accepts": 6,
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "gpu_jobs": 0,
+      "node_hours": 0.0
+    },
+    "distinguishing_experiment": "固定常值 C_T=0.003142、后热身采样 80 步、热身 20 步；仅改变 4 组预声明 (flow_through_time,dt)，每组精确有理比 <10 而 float 商 ==10.0。比较 X221、X226 与直接由两个输入 float 构造 Fraction 的独立块数参考。合法控件覆盖整数比 10 与非单位 dt、分数比 7.5、正常/低尺度和 float32。",
+    "falsification_condition": "若 X221 假接受少于 4/4、精确输入比值参考未在 4/4 案例找到 7 块、X226 未拒绝 4/4，或 canonical/6 个合法控件任一判定改变，则假设证伪并如实报告。",
+    "planned_runs": [
+      "container static mutation campaign",
+      "targeted pytest",
+      "X226 --write/--check and python -O --check",
+      "strict site scans"
+    ],
+    "created_at": "2026-12-30T18:10:06.396693+00:00",
+    "updates": [
+      {
+        "update": "Original direction falsified by pilot: ratio<10 still permits eight blocks in 80 samples. Corrected predeclared audit uses exact input ratio >10 with float quotient 10.0, so 8*ratio>80 and only seven complete blocks fit.",
+        "reason": "Preserve the original prediction and record the mathematical correction before the corrected campaign.",
+        "hypothesis": "X221 rounds flow_through_time/dt to 10.0 before exact rational block counting. For four predeclared input pairs whose exact rational ratio is >10, 80 post-warmup samples contain only seven complete FTT blocks, but X221 will accept the constant history as eight-block stationary. X226 will reject 4/4 and accept canonical plus 6/6 legal controls.",
+        "predicted_sign": "X221 false_accept_count=4; exact_input_ratio_seven_block_count=4; X226 rejection_count=4; legal_control_accept_count=6",
+        "predicted_magnitude": {
+          "n_mutations": 4,
+          "x221_false_accepts": 4,
+          "exact_input_ratio_seven_block_counts": 4,
+          "x226_rejections": 4,
+          "n_legal_controls": 6,
+          "x226_legal_control_accepts": 6,
+          "solver_steps": 0,
+          "remote_jobs": 0,
+          "gpu_jobs": 0,
+          "node_hours": 0.0
+        },
+        "distinguishing_experiment": "Fixed constant C_T history, 20 warm-up steps, 80 post-warmup samples; only four (flow_through_time,dt) pairs change. Each exact rational ratio is >10 while the float quotient is 10.0. Compare X221, X226, and a direct Fraction.from_float(ftt)/Fraction.from_float(dt) reference.",
+        "falsification_condition": "If X221 false accepts fewer than 4/4, the exact input-ratio reference does not find seven blocks in 4/4, X226 does not reject 4/4, or any canonical/legal control changes classification, the corrected hypothesis is falsified.",
+        "created_at": "2026-12-30T18:12:06.578832+00:00"
+      },
+      {
+        "update": "Corrected ratio>10 campaign executed after the preserved pilot falsification.",
+        "observed": {
+          "n_mutations": 4,
+          "x221_false_accepts": 4,
+          "exact_input_ratio_seven_block_counts": 4,
+          "x226_rejections": 4,
+          "n_legal_controls": 6,
+          "x226_legal_control_accepts": 6,
+          "x226_pytest_passed": 51,
+          "combined_x221_x226_pytest_passed": 99,
+          "normal_check_rc": 0,
+          "optimized_check_rc": 0,
+          "solver_steps": 0,
+          "remote_jobs": 0,
+          "gpu_jobs": 0,
+          "node_hours": 0.0
+        },
+        "created_at": "2026-12-30T18:13:19.457356+00:00"
+      }
+    ]
+  },
+  "target_source_sha256": {
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": "34c04d9037c95bb1895386c873dc3f7660021ca3c98980ba8d47ea39adf65e7e",
+    "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py": "f80678cfeb6724fb053f442e1bf92518ac9883bc98f5512080aca71337efb505",
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": "c45564e8d1485e1d401904f6f9013603abea78acc78d2baffca9fcb992a86838",
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+  },
+  "source_sha256": {
+    "tools/suboff_accuracy/x226_x221_input_ratio_audit.py": "63be7df60da06a1877a5797913711261b05da25f837f3bfafe80a8a4420912d7",
+    "tools/suboff_accuracy/x226_test_x221_input_ratio_audit.py": "eb30c77b64fd2603dd6f3426511c5c6b0fdc2f6b2a013c7bbdae13517f662aa9",
+    "docs/suboff_accuracy/X226_prereg.json": "4de9f2cba194a20d121e704339f87010d4223069abd01fdd35dfe31914678dfb",
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": "34c04d9037c95bb1895386c873dc3f7660021ca3c98980ba8d47ea39adf65e7e",
+    "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py": "f80678cfeb6724fb053f442e1bf92518ac9883bc98f5512080aca71337efb505",
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": "c45564e8d1485e1d401904f6f9013603abea78acc78d2baffca9fcb992a86838",
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": "3b19edf656c388386b1f2181736bd10445300884989f13389d24c0d62934b061",
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": "4832ff36de4d3ce351b32b42d6fbf02d92a57da6bfbb7c1ff45c7096beba6983",
+    "tools/suboff_accuracy/x59_stationarity_gate.py": "e207e9d220cbeb4f2aa8a118f3e90d53eb8100f622e6887e723df40f8aaa027b"
+  },
+  "target_hashes_ok": {
+    "tools/suboff_accuracy/x221_x217_fractional_scale_boundary_audit.py": true,
+    "tools/suboff_accuracy/x221_test_x217_fractional_scale_boundary_audit.py": true,
+    "tools/suboff_accuracy/x217_x210_fractional_ftt_audit.py": true,
+    "tools/suboff_accuracy/x210_stationarity_input_audit.py": true,
+    "tools/suboff_accuracy/x201_x06_stationarity_fix.py": true,
+    "tools/suboff_accuracy/x59_stationarity_gate.py": true
+  },
+  "summary": {
+    "n_mutations": 4,
+    "x221_false_accepts": 4,
+    "exact_input_ratio_seven_block_counts": 4,
+    "x226_rejections": 4,
+    "n_legal_controls": 6,
+    "x226_legal_control_accepts": 6,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "mutations": [
+    {
+      "name": "rounded_quotient_10_case_1",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 9.999999999999998,
+        "dt": 0.9999999999999998
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "exact_ratio": "45035996273704952/4503599627370495",
+        "float_quotient": 10.0,
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 9.999999999999998,
+          "dt": 0.9999999999999998,
+          "float_quotient": 10.0,
+          "exact_ratio": "45035996273704952/4503599627370495",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "rounded_quotient_10_case_2",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 9.999999999999995,
+        "dt": 0.9999999999999994
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "exact_ratio": "90071992547409872/9007199254740987",
+        "float_quotient": 10.0,
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 9.999999999999995,
+          "dt": 0.9999999999999994,
+          "float_quotient": 10.0,
+          "exact_ratio": "90071992547409872/9007199254740987",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "rounded_quotient_10_case_3",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.000000000000005,
+        "dt": 1.0000000000000004
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "exact_ratio": "22517998136852492/2251799813685249",
+        "float_quotient": 10.0,
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 10.000000000000005,
+          "dt": 1.0000000000000004,
+          "float_quotient": 10.0,
+          "exact_ratio": "22517998136852492/2251799813685249",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "rounded_quotient_10_case_4",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.000000000000007,
+        "dt": 1.0000000000000007
+      },
+      "reference": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "exact_ratio": "45035996273704992/4503599627370499",
+        "float_quotient": 10.0,
+        "reason": "fewer than eight complete FTT blocks"
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": false,
+        "n_blocks": 7,
+        "block_bounds": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            41,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": null,
+        "note": "Exact input-ratio FTT block validation failed; stationarity rejected",
+        "input_ratio_validation": {
+          "flow_through_time": 10.000000000000007,
+          "dt": 1.0000000000000007,
+          "float_quotient": 10.0,
+          "exact_ratio": "45035996273704992/4503599627370499",
+          "n_blocks": 7,
+          "block_bounds": [
+            [
+              0,
+              11
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              21,
+              31
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              41,
+              51
+            ],
+            [
+              51,
+              61
+            ],
+            [
+              61,
+              71
+            ]
+          ],
+          "target_blocks_match": false,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    }
+  ],
+  "legal_controls": [
+    {
+      "name": "canonical_integer_10",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.0,
+        "dt": 1.0
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 10.0,
+          "dt": 1.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "canonical_scaled_integer_20_2",
+      "series_sha256_le_f64": "99ecfd9822f329cb264a74c262e8cf802fb3a6045b4020ece2862b5a1f7d7aa9",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 20.0,
+        "dt": 2.0
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 20.0,
+          "dt": 2.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "canonical_fractional_7p5",
+      "series_sha256_le_f64": "fe208d58f042450cc8a71b58208f2f3d4f9ba2f4b219ba08b9457016e7d16e9d",
+      "kwargs": {
+        "total_steps": 75,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 7.5,
+          "dt": 1.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "canonical_nonunit_fractional_15_2",
+      "series_sha256_le_f64": "fe208d58f042450cc8a71b58208f2f3d4f9ba2f4b219ba08b9457016e7d16e9d",
+      "kwargs": {
+        "total_steps": 75,
+        "warmup_steps": 15,
+        "flow_through_time": 15.0,
+        "dt": 2.0
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 15.0,
+          "dt": 2.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "low_scale_integer_10",
+      "series_sha256_le_f64": "f662cb49eddd0fbe9a31af8bfa9529c2e74a075aa16b33a5ec44d6ebc88401ee",
+      "kwargs": {
+        "total_steps": 100,
+        "warmup_steps": 20,
+        "flow_through_time": 10.0,
+        "dt": 1.0
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            40,
+            50
+          ],
+          [
+            50,
+            60
+          ],
+          [
+            60,
+            70
+          ],
+          [
+            70,
+            80
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 10.0,
+          "dt": 1.0,
+          "float_quotient": 10.0,
+          "exact_ratio": "10/1",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              30
+            ],
+            [
+              30,
+              40
+            ],
+            [
+              40,
+              50
+            ],
+            [
+              50,
+              60
+            ],
+            [
+              60,
+              70
+            ],
+            [
+              70,
+              80
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    },
+    {
+      "name": "float32_fractional_7p5",
+      "series_sha256_le_f64": "22192fcbd7155ed457ce99d2ae15c210314910e3ee06f20a32a41d2f4924a7a5",
+      "kwargs": {
+        "total_steps": 75,
+        "warmup_steps": 15,
+        "flow_through_time": 7.5,
+        "dt": 1.0
+      },
+      "x221": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": null
+      },
+      "x226": {
+        "status": "returned",
+        "stationary": true,
+        "n_blocks": 8,
+        "block_bounds": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            45
+          ],
+          [
+            45,
+            53
+          ],
+          [
+            53,
+            60
+          ]
+        ],
+        "half_window_diff_pct": 0.0,
+        "trend_slope": 0.0,
+        "ci95_pct": 0.0,
+        "note": "All criteria met",
+        "input_ratio_validation": {
+          "flow_through_time": 7.5,
+          "dt": 1.0,
+          "float_quotient": 7.5,
+          "exact_ratio": "15/2",
+          "n_blocks": 8,
+          "block_bounds": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              15
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              23,
+              30
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              38,
+              45
+            ],
+            [
+              45,
+              53
+            ],
+            [
+              53,
+              60
+            ]
+          ],
+          "target_blocks_match": true,
+          "method": "Fraction.from_float(flow_through_time)/Fraction.from_float(dt)"
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "title": "X221 rounds the input ratio before exact rational block counting",
+      "evidence": "4/4 predeclared constant histories were accepted as eight-block stationary although the exact ratio of the two input floats contains only seven complete FTT blocks.",
+      "affected_scope": "Any stationarity evidence whose flow_through_time/dt quotient rounds across an integer block boundary can enter SP1 without the required number of complete flow-through blocks.",
+      "remediation": "Construct the rational ratio directly from the two validated input floats and fail closed on any block-count or boundary mismatch."
+    }
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X221_INPUT_RATIO_VALIDATION_BEFORE_REUSE",
+  "limits": {
+    "solver_steps": 0,
+    "physical_C_T_accuracy": "not_evaluated",
+    "independent_review": "not_run",
+    "same_executor": true,
+    "note": "Static numerical audit only; no engineering-acceptance claim."
+  }
+}
