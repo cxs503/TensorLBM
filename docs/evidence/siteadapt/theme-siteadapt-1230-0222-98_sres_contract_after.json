@@ -1,0 +1,294 @@
+{
+  "accepted_count": 0,
+  "baseline": {
+    "expected": {
+      "L": 20.0,
+      "P": 1,
+      "eps": 0.5,
+      "init": "rest",
+      "pin": "numa",
+      "re": 1000.0,
+      "steps": 2,
+      "stream": "slice",
+      "tag": "contract_probe_r",
+      "u_in": 0.06,
+      "warm": 0
+    },
+    "harness_source_sha256": "0504f2823557f2d8737adfefc0e72073c4da96a6f1150384c66fccc14870611c",
+    "solver_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+    "sres": {
+      "L": 20.0,
+      "P": 1,
+      "bbox_cells": 13357,
+      "cpus": [
+        32
+      ],
+      "eps": 0.5,
+      "finite": true,
+      "fx_last": 4.276826858520508,
+      "fx_max_tail": 4.276826858520508,
+      "fx_mean_tail": 4.276826858520508,
+      "fx_min_tail": 4.276826858520508,
+      "gemm_backend": "torch",
+      "grid": [
+        42,
+        42,
+        120
+      ],
+      "init": "rest",
+      "mlups": 3.179,
+      "ms_min": 63.767,
+      "ms_per_step": 66.592,
+      "n_cells": 211680,
+      "nzl": [
+        42
+      ],
+      "pin": "numa",
+      "r_over_l": 0.058343056589365005,
+      "re": 1000.0,
+      "setup_s_max": 5.3,
+      "steps": 2,
+      "stream": "slice",
+      "tag": "contract_probe_r",
+      "tau": 0.5036,
+      "threads": [
+        30
+      ],
+      "torch": "2.7.1",
+      "u_in": 0.06,
+      "wall_s": 5.6,
+      "warm": 0
+    }
+  },
+  "harness_smoke": {
+    "checks": {
+      "all_finite": true,
+      "complete": true,
+      "config_L": true,
+      "config_P": true,
+      "config_steps": true,
+      "config_tag": true,
+      "one_success": true,
+      "returncode_zero": true,
+      "sres_fields_present": true
+    },
+    "sres": {
+      "L": 20.0,
+      "P": 1,
+      "bbox_cells": 13357,
+      "cpus": [
+        32
+      ],
+      "eps": 0.5,
+      "finite": true,
+      "fx_last": 4.276826858520508,
+      "fx_max_tail": 4.276826858520508,
+      "fx_mean_tail": 4.276826858520508,
+      "fx_min_tail": 4.276826858520508,
+      "gemm_backend": "torch",
+      "grid": [
+        42,
+        42,
+        120
+      ],
+      "init": "rest",
+      "mlups": 3.557,
+      "ms_min": 53.636,
+      "ms_per_step": 59.508,
+      "n_cells": 211680,
+      "nzl": [
+        42
+      ],
+      "pin": "numa",
+      "r_over_l": 0.058343056589365005,
+      "re": 1000.0,
+      "setup_s_max": 5.2,
+      "steps": 2,
+      "stream": "slice",
+      "tag": "contract_probe_r",
+      "tau": 0.5036,
+      "threads": [
+        30
+      ],
+      "torch": "2.7.1",
+      "u_in": 0.06,
+      "wall_s": 5.6,
+      "warm": 0
+    },
+    "summary": {
+      "all_finite": true,
+      "cpu_total_s": {
+        "max": 16.399,
+        "mean": 16.399,
+        "min": 16.399,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          16.399
+        ]
+      },
+      "cpu_util": {
+        "max": 0.022,
+        "mean": 0.022,
+        "min": 0.022,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          0.022
+        ]
+      },
+      "fx_last": [
+        4.276826858520508
+      ],
+      "fx_mean_tail": [
+        4.276826858520508
+      ],
+      "grid": [
+        42,
+        42,
+        120
+      ],
+      "mean_cores": {
+        "max": 2.81,
+        "mean": 2.81,
+        "min": 2.81,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          2.81
+        ]
+      },
+      "mlups": {
+        "max": 3.557,
+        "mean": 3.557,
+        "min": 3.557,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          3.557
+        ]
+      },
+      "ms_min": {
+        "max": 53.636,
+        "mean": 53.636,
+        "min": 53.636,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          53.636
+        ]
+      },
+      "ms_per_step": {
+        "max": 59.508,
+        "mean": 59.508,
+        "min": 59.508,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          59.508
+        ]
+      },
+      "n_cells": 211680,
+      "n_ok": 1,
+      "n_repeats": 1,
+      "setup_s": {
+        "max": 5.2,
+        "mean": 5.2,
+        "min": 5.2,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          5.2
+        ]
+      },
+      "threads": [
+        30
+      ],
+      "wall_external_s": {
+        "max": 5.826,
+        "mean": 5.826,
+        "min": 5.826,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          5.826
+        ]
+      },
+      "wall_s": {
+        "max": 5.6,
+        "mean": 5.6,
+        "min": 5.6,
+        "range": 0.0,
+        "range_pct": 0.0,
+        "values": [
+          5.6
+        ]
+      }
+    }
+  },
+  "mutations": [
+    {
+      "accepted": false,
+      "error": "ValueError: expected exactly one SRES record, found 2",
+      "mutation": "duplicate_sres"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: missing final SDONE line",
+      "mutation": "missing_sdone"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES payload must be a JSON object",
+      "mutation": "non_object_payload"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: invalid SRES JSON on line 3: duplicate SRES key: steps",
+      "mutation": "duplicate_json_key"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES missing required fields: ms_per_step",
+      "mutation": "missing_required_field"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: invalid SRES JSON on line 3: non-finite JSON constant: NaN",
+      "mutation": "nonfinite_metric"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES finite must be true",
+      "mutation": "finite_false"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES configuration mismatch for steps: expected 2, got 3",
+      "mutation": "config_mismatch_steps"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES configuration mismatch for P: expected 1, got 2",
+      "mutation": "config_mismatch_rank_count"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: non-empty output follows SDONE",
+      "mutation": "trailing_after_sdone"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES record reports a solver error",
+      "mutation": "solver_error_record"
+    },
+    {
+      "accepted": false,
+      "error": "ValueError: SRES configuration mismatch for tag: expected 'contract_probe_r', got 'wrong_tag'",
+      "mutation": "config_mismatch_tag"
+    }
+  ],
+  "phase": "after",
+  "rejected_count": 12,
+  "schema": "tensorlbm.siteadapt.sres_contract.v1"
+}

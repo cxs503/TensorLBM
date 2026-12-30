@@ -1,0 +1,281 @@
+{
+  "new": {
+    "cases": [
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_valid_record_is_accepted_and_bound",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_duplicate_sres_is_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_missing_sdone_is_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_non_object_payload_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_duplicate_json_key_is_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_missing_required_field_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_nonfinite_metric_is_rejected[nan]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_nonfinite_metric_is_rejected[inf]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_nonfinite_metric_is_rejected[-inf]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_unrepresentably_large_metric_is_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_finite_false_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_trailing_output_after_sdone_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_solver_error_record_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[L-21.0]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[P-2]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[steps-3]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[warm-1]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[init-uniform]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[pin-none]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[stream-roll]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[re-999.0]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[u_in-0.07]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[eps-0.6]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_configuration_mismatch_is_rejected[tag-wrong]",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_grid_product_mismatch_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_duplicate_threads_are_rejected",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_boolean_metric_is_rejected",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_null_force_tail_is_allowed",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_negative_force_tail_is_allowed",
+        "status": "passed",
+        "time_s": 0.0
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_run_repeat_rejects_mismatched_solver_output",
+        "status": "passed",
+        "time_s": 0.004
+      },
+      {
+        "classname": "tests.test_theme_siteadapt_1230_0222_98_sres_contract",
+        "name": "test_main_returns_failure_when_any_repeat_fails",
+        "status": "passed",
+        "time_s": 0.006
+      }
+    ],
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 31,
+    "time_s": 0.408
+  },
+  "node_smoke": {
+    "cases": [
+      {
+        "classname": "tests.test_suboff_fast_cpu_node_smoke",
+        "name": "test_record_layout",
+        "status": "passed",
+        "time_s": 15.245
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu_node_smoke",
+        "name": "test_repeats_carry_sres_fields_and_finite",
+        "status": "passed",
+        "time_s": 0.002
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu_node_smoke",
+        "name": "test_node_snapshot_is_numeric_and_anonymous",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu_node_smoke",
+        "name": "test_summary_statistics",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu_node_smoke",
+        "name": "test_no_workspace_path_in_record",
+        "status": "passed",
+        "time_s": 7.456
+      }
+    ],
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 5,
+    "time_s": 23.079
+  },
+  "solver": {
+    "cases": [
+      {
+        "classname": "tests.test_suboff_fast_cpu",
+        "name": "test_d3q19_order_matches_tensorlbm",
+        "status": "passed",
+        "time_s": 0.001
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu",
+        "name": "test_slab_weight_is_the_full_weight_slice",
+        "status": "passed",
+        "time_s": 0.57
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu",
+        "name": "test_matches_production_chain[1]",
+        "status": "passed",
+        "time_s": 6.008
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu",
+        "name": "test_matches_production_chain[3]",
+        "status": "passed",
+        "time_s": 6.715
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu",
+        "name": "test_process_count_does_not_change_the_result",
+        "status": "passed",
+        "time_s": 19.164
+      },
+      {
+        "classname": "tests.test_suboff_fast_cpu",
+        "name": "test_rest_init_matches_reference_and_removes_the_interior_transient",
+        "status": "passed",
+        "time_s": 12.402
+      }
+    ],
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 6,
+    "time_s": 51.901
+  }
+}
