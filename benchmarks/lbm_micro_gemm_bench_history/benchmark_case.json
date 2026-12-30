@@ -1,19 +1,25 @@
 {
-  "scope": "CPU GEMM microbenchmark runner and its shipped comparison input. The tracked comparison values have no host or measurement provenance in the file.",
+  "scope": "CPU GEMM microbenchmark runner, shipped comparison input and T08 provenance. The original diagnostic run has seven NO_BASELINE rows. It records throughput only and does not establish a comparison verdict.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
   "source": [
     "benchmarks/lbm_micro_gemm_bench.py",
-    "tests/test_lbm_micro_gemm_bench.py"
+    "tests/test_lbm_micro_gemm_bench.py",
+    "tests/test_theme-siteadapt-1230-1745-01_t08_baseline_gate.py"
   ],
   "config": [
     "benchmarks/baseline.json"
   ],
   "documentation": [
-    "docs/architecture/migrations/benchmark-wheel-deadline-and-gemm-discovery-2026-12-30.json"
+    "docs/architecture/migrations/benchmark-wheel-deadline-and-gemm-discovery-2026-12-30.json",
+    "docs/architecture/migrations/concurrent-root-recovery-2026-12-31.json"
   ],
   "reference_files": [],
-  "results": [],
-  "evidence": []
+  "results": [
+    "benchmarks/lbm_micro_gemm_bench_history/regression_report.md"
+  ],
+  "evidence": [
+    "benchmarks/theme-siteadapt-1230-1745-01_baseline_provenance.json"
+  ]
 }

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "batch": "Concurrent T06 claim and GEMM report root recovery",
+  "observed_main": "cd1ef4e8e770b1843a17abe70638ba1d651dbb59",
+  "observed_main_tree": "db55f09b58115b50ffafc7a5c7c4c3d1bbb9c691",
+  "source_prs": [
+    {
+      "number": 4491,
+      "merge_commit": "36953adea77b3d951a725c45c0da41872da2edfd"
+    },
+    {
+      "number": 4474,
+      "merge_commit": "e379c749745b24ac290bfba723cc4d1b23972bd7"
+    }
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "themes",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "claims",
+    "themes"
+  ],
+  "entries": [
+    {
+      "old_path": "claims/theme-adapp-36811-drag-sens.md",
+      "new_path": "development/missions/m36811/claims/theme-adapp-36811-drag-sens.md",
+      "git_blob": "6a22ccb23ff4d3d0ac74a0aff82f0f772378d129",
+      "size_bytes": 900,
+      "git_mode": "100644",
+      "sha256": "1b80d8b06fa0051396870cbf1b53ffe8bb1396f4d6fd093422a65bf5fcd4d5db",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/cd1ef4e8e770b1843a17abe70638ba1d651dbb59/claims/theme-adapp-36811-drag-sens.md"
+    },
+    {
+      "old_path": "themes/CLAIMS.jsonl",
+      "new_path": "development/missions/m36811/claims/CLAIMS.jsonl",
+      "git_blob": "e96807d8ac4a868f15881221248e382be16c62d3",
+      "size_bytes": 518,
+      "git_mode": "100644",
+      "sha256": "0e1bad64fe72f852c2c0e81c2d242bb44439a07a51dea583049c329e919949f9",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/cd1ef4e8e770b1843a17abe70638ba1d651dbb59/themes/CLAIMS.jsonl"
+    },
+    {
+      "old_path": "src/tensorlbm/shape_gradient.py.bak",
+      "new_path": "development/missions/m36811/source_snapshots/shape_gradient.py.bak",
+      "git_blob": "dbe9eb16b45337e9d2ff2debdf6cdb2fc6ca376d",
+      "size_bytes": 23321,
+      "git_mode": "100644",
+      "sha256": "f6906e112ee0d9642b3b7505585801f851631b2780266904d75bdaa34a7b126c",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/cd1ef4e8e770b1843a17abe70638ba1d651dbb59/src/tensorlbm/shape_gradient.py.bak"
+    },
+    {
+      "old_path": "claims/theme-siteadapt-1230-1642-87-t06-linalg-fallback-consistency.md",
+      "new_path": "development/missions/m36874/claims/theme-siteadapt-1230-1642-87-t06-linalg-fallback-consistency.md",
+      "git_blob": "c6d28509c90e05695e9ee315eba91ec4c0384731",
+      "size_bytes": 1454,
+      "git_mode": "100644",
+      "sha256": "6b70c4ddc84147190b3d1919d54021782d1baac4d0c837d05b6546746bf36c0d",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/cd1ef4e8e770b1843a17abe70638ba1d651dbb59/claims/theme-siteadapt-1230-1642-87-t06-linalg-fallback-consistency.md"
+    },
+    {
+      "old_path": "regression_report.md",
+      "new_path": "benchmarks/lbm_micro_gemm_bench_history/regression_report.md",
+      "git_blob": "b286b9b4cf565e4c3a0010efca986e6daefb018d",
+      "size_bytes": 642,
+      "git_mode": "100644",
+      "sha256": "f086058377d9805a447014d1ba9d8319624f4ce256cac6a0e42cca31776cabd7",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/cd1ef4e8e770b1843a17abe70638ba1d651dbb59/regression_report.md"
+    }
+  ],
+  "compatibility": {
+    "t06": "The retained T06 test uses solver imports and does not read the archived claim.",
+    "gemm": "The unchanged --baseline CLI still writes regression_report.md in its working directory. The root-only ignore keeps local reports out of Git. The original report stays searchable via the benchmark manifest.",
+    "historical_scope": "All seven report rows are NO_BASELINE. T08 comparison provenance is indexed separately and no current acceptance is assigned.",
+    "retained_paths": {
+      "tests/test_theme-siteadapt-1230-1642-87-t06-linalg-fallback-consistency.py": "577a68ca697602ced19236d739c28bc1b81ae53c",
+      "benchmarks/lbm_micro_gemm_bench.py": "67eb4b04e6b244686ea7c1477ac4a5ead3e8eba3",
+      "benchmarks/theme-siteadapt-1230-1745-01_baseline_provenance.json": "c4da9e38458734044338919e3a67e2b3059fdee9",
+      "benchmarks/baseline.json": "7cbe62c610be99296828e92d0213d99150f953b2",
+      "src/tensorlbm/shape_gradient.py": "744508c45b5ec422062c5057d916e7f074d7b301",
+      "benchmarks/m36811_drag_sensitivity.py": "543cef8a7f783e918d7bb0bf3a7cc9d84159c5f7"
+    },
+    "deferred_roots": {
+      "app": "Supported product and deployment contract.",
+      "models": "Published checkpoint requires original inputs and consumer compatibility.",
+      "scripts": "Published entry points require owner-by-owner compatibility verification."
+    }
+  },
+  "validation": {
+    "baseline_scoped_layout_exit": 1,
+    "candidate_scoped_layout_exit": 0,
+    "byte_identical_moves": 5,
+    "baseline_full_tree_entries": 25622,
+    "full_tree_metadata_findings_before": [
+      "root-directory: claims/",
+      "root-directory: themes/",
+      "root-file: regression_report.md",
+      "source-backup: src/tensorlbm/shape_gradient.py.bak"
+    ],
+    "full_tree_metadata_findings_after": [],
+    "github_ci": "pending",
+    "scientific_acceptance": "not_evaluated"
+  }
+}
