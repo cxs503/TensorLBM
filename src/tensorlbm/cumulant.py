@@ -108,6 +108,21 @@ from .d2q9 import equilibrium, macroscopic
 from .d3q19 import equilibrium3d, macroscopic3d
 from .d3q27 import equilibrium27, macroscopic27
 
+
+def _sqrt_with_zero_subgradient(value: torch.Tensor) -> torch.Tensor:
+    """Square root with the zero vector chosen as the subgradient at zero.
+
+    The stress norm is not differentiable at zero, but its composition in the
+    Smagorinsky relaxation time has the finite zero subgradient there.  A plain
+    ``sqrt(0)`` propagates NaN through backward even though the forward collision
+    is the exact equilibrium fixed point.  Masking only the exact zero keeps the
+    forward bitwise unchanged for positive inputs and does not hide NaN inputs.
+    """
+    zero = value == 0
+    safe = torch.where(zero, torch.ones_like(value), value)
+    return torch.where(zero, torch.zeros_like(value), safe.sqrt())
+
+
 # ---------------------------------------------------------------------------
 # D2Q9 cumulant collision
 # ---------------------------------------------------------------------------
@@ -1318,7 +1333,9 @@ def collide_cumulant_d3q19(
         omega = 1.0 / tau_eff
     elif C_s > 0.0:
         # Smagorinsky: tau_eff = 0.5*(tau + sqrt(tau² + 18*C_s²*|Π|/ρ))
-        pi_norm = (pi_xx**2 + pi_yy**2 + pi_zz**2 + 2.0 * (pi_xy**2 + pi_xz**2 + pi_yz**2)).sqrt()
+        pi_norm = _sqrt_with_zero_subgradient(
+            pi_xx**2 + pi_yy**2 + pi_zz**2 + 2.0 * (pi_xy**2 + pi_xz**2 + pi_yz**2)
+        )
         rho_safe = rho.clamp(min=1e-12)
         tau_eff = 0.5 * (tau + torch.sqrt(tau * tau + 18.0 * C_s * C_s * pi_norm / rho_safe))
         omega = 1.0 / tau_eff  # per-cell tensor
@@ -1557,7 +1574,7 @@ def smagorinsky_effective_tau_d3q19(
     pi_xy = (cx * cy * fneq).sum(dim=0)
     pi_xz = (cx * cz * fneq).sum(dim=0)
     pi_yz = (cy * cz * fneq).sum(dim=0)
-    pi_norm = torch.sqrt(
+    pi_norm = _sqrt_with_zero_subgradient(
         pi_xx.square()
         + pi_yy.square()
         + pi_zz.square()
