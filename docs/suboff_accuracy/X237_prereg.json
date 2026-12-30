@@ -1,0 +1,25 @@
+{
+  "lane": "X237",
+  "kind": "audit",
+  "target": "X104 C_T(Re) ladder evidence contract",
+  "hypothesis": "X104 _check 只检查点数、有限正数、存储的 anchor 标志和 median，不验证归档 JSON、源数据身份或派生量一致性；12 类预声明语义变异会全部返回 0。X237 通过目标源码哈希、Table 14 源绑定、Decimal 独立复算和 canonical 全字段比较拒绝 12/12，同时接受 canonical 与 6/6 合法序列化控件。",
+  "predicted_sign": "X104 false accepts = positive (12/12); X237 rejections = positive (12/12); legal accepts = positive (6/6).",
+  "predicted_magnitude": "12/12 legacy false accepts; 12/12 strict rejections; 6/6 legal controls accepted; 6/6 points independently reproduced with max relative error <=1e-12.",
+  "distinguishing_experiment": "对同一 canonical X104 JSON 施加仅改源身份/原始字段/派生量/摘要的 12 类单缺陷变异，分别调用 X104 _check 与 X237 validate_report；合法对照仅改变 JSON 空白、键顺序、数字词法与 Unicode 转义，不改变语义。",
+  "falsification_condition": "若 X104 拒绝任一预声明变异，或 X237 接受任一变异/拒绝 canonical 或合法控件，或 Decimal 复算最大相对误差 >1e-12，则本假设证伪或实现不合格。",
+  "planned_runs": [
+    {
+      "run_id": "x237_static_mutation_campaign",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "scope": "local deterministic audit"
+    }
+  ],
+  "created_at": "2026-12-30T19:16:08.260930+00:00",
+  "updates": [
+    {
+      "at": "2026-12-30T19:16:50.531235+00:00",
+      "note": "Frozen mutation list before implementation: M01 inputs.rho_water_kg_m3; M02 inputs.nu_water_m2_s; M03 inputs.length_m; M04 inputs.wetted_area_m2; M05 inputs.source; M06 points[0].resistance_n; M07 points[1].speed_knots; M08 points[2].speed_mps; M09 points[3].re; M10 points[4].c_f; M11 form_factor_stats.spread_max_minus_min; M12 main_anchor.re_computed. Legal controls change JSON whitespace, key order, numeric lexical form, or Unicode escaping only."
+    }
+  ]
+}
