@@ -1,0 +1,38 @@
+{
+  "schema": "tensorlbm-site-gate-v1",
+  "all_clear": true,
+  "files": [
+    {
+      "file": "src/tensorlbm/gemm_step.py",
+      "findings": []
+    },
+    {
+      "file": "tools/theme-adapp-1230-1842-68_fluid_weight_contract_probe.py",
+      "findings": []
+    },
+    {
+      "file": "tests/test_theme_adapp_1230_1842_68_fluid_weight_tensor_contract.py",
+      "findings": []
+    },
+    {
+      "file": "docs/theme_adapp_1230_1842_68/pre_fix_results.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme_adapp_1230_1842_68/results.json",
+      "findings": []
+    },
+    {
+      "file": "docs/theme_adapp_1230_1842_68/pytest_contracts.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/theme_adapp_1230_1842_68/pytest_suboff.txt",
+      "findings": []
+    },
+    {
+      "file": "docs/theme_adapp_1230_1842_68/REPORT.md",
+      "findings": []
+    }
+  ]
+}

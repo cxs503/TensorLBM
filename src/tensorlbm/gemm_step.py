@@ -252,6 +252,28 @@ def _validate_mask(mask: torch.Tensor, f: torch.Tensor) -> None:
         raise ValueError("mask must be on the same device as f")
 
 
+def _validate_fluid_weight_tensor(weight: torch.Tensor, f: torch.Tensor) -> None:
+    """Validate the fluid-weight tensor contract before any dtype/device cast.
+
+    A soft weight is real floating-point geometry data, not a hard mask.  In
+    particular, casting a complex tensor to the state dtype silently discards
+    its imaginary part, while boolean/integer tensors are silently accepted as
+    0/1 weights.  A wrong-shaped all-ones field can also produce an empty band
+    and turn the solid into an identity.  Reject these cases before the cast
+    and before band planning; valid cross-dtype and non-contiguous tensors keep
+    their existing behaviour.
+    """
+    if not isinstance(weight, torch.Tensor):
+        raise TypeError(f"fluid weight must be a torch.Tensor, got {type(weight).__name__}")
+    if weight.is_complex() or weight.dtype == torch.bool or not weight.is_floating_point():
+        raise ValueError(f"fluid weight must be a real floating-point tensor, got {weight.dtype}")
+    if weight.layout != torch.strided or weight.is_nested:
+        raise ValueError("fluid weight must be a dense strided tensor")
+    expected = tuple(f.shape[1:])
+    if weight.ndim != 3 or tuple(weight.shape) != expected:
+        raise ValueError(f"fluid weight must have shape {expected}; got {tuple(weight.shape)}")
+
+
 def moment_matrices(
     tau: float | torch.Tensor,
     *,
@@ -1209,9 +1231,11 @@ def differentiable_step_gemm(
         )
     w = None
     if weight is not None:
+        _validate_fluid_weight_tensor(weight, f)
         w = weight.to(dtype=f.dtype, device=f.device)
     elif soft is not None:
         w = soft.fluid_weight(f.shape[1], f.shape[2], f.shape[3], dtype=f.dtype, device=f.device)
+        _validate_fluid_weight_tensor(w, f)
     elif mask is not None:
         w = 1.0 - mask.to(dtype=f.dtype)
     if w is not None and (weight is not None or soft is not None):
