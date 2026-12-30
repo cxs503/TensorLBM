@@ -1,0 +1,16 @@
+{
+  "lane": "X199",
+  "kind": "audit",
+  "target": "X188 OpenFOAM 12 reference-band strict gate and corrected companion artifact",
+  "hypothesis": "X188 validate_corrected 只从当前源文件重算 expected，未冻结源 JSON/实验档案/SP0/结果文件的哈希，也未冻结源记录 provenance、record_id、raw 标签、摘录与 H2 归一化语义；因此 12 类预声明单概念源语义变异在同步重算修正件后仍被接受。X199 通过冻结源哈希与记录身份可拒绝全部变异且接受 canonical 与合法控件。",
+  "predicted_sign": "X188 false-accept 12/12; X199 strict reject 12/12; canonical + 4/4 controls accepted",
+  "predicted_magnitude": "12/12 source-semantic mutations falsely accepted by X188 after corrected regeneration; 12/12 rejected by X199; independent identity/recompute max absolute difference = 0; pytest >= 24 passed",
+  "distinguishing_experiment": "在临时源副本上施加 12 类单概念语义变异，保持所有数值与物理结论不变；用 X188 build_core/build_corrected/validate_corrected 重算并判定，再用冻结 canonical 源哈希与记录身份的 X199 严格门判定。合法控件仅改变 JSON 键序、浮点末位或等价重序列化。",
+  "falsification_condition": "任一预声明变异被 X188 拒绝；或 X199 接受任一变异/拒绝 canonical/拒绝任一合法控件；或独立复算最大绝对差 > 0；或 pytest < 24。",
+  "planned_runs": [
+    "no solver steps",
+    "no remote jobs",
+    "one container static audit + pytest cycle"
+  ],
+  "created_at": "2026-12-30T14:15:04.229024+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "report_id": 40345,
+  "title": "DONE — X199 finds 12/12 X188 source-binding false accepts; strict gate rejects 12/12",
+  "mission_id": 36802,
+  "status": "published",
+  "payload_bytes": 45733,
+  "figures": [
+    {
+      "name": "x199_disposition.png",
+      "caption": "X188/X199 mutation dispositions and legal-control acceptance, injected from X199 audit JSON."
+    }
+  ],
+  "readback_verified_at": "2026-12-30T14:22:28.819451+00:00"
+}

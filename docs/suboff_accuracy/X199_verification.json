@@ -1,0 +1,77 @@
+{
+  "schema": "suboff-x199-verification/v1",
+  "lane": "X199",
+  "verified_at": "2026-12-30T14:20:08.368299+00:00",
+  "commands": [
+    {
+      "command": "python3 -m pytest tools/suboff_accuracy/x199_test_x188_source_binding_audit.py -q",
+      "exit_code": 0,
+      "wall_s": 5.494833,
+      "result": "33 passed"
+    },
+    {
+      "command": "python3 -m pytest tools/suboff_accuracy/x188_test_of12_band_gate.py -q",
+      "exit_code": 0,
+      "wall_s": 8.181087,
+      "result": "41 passed"
+    },
+    {
+      "command": "python3 -m pytest tests/test_suboff_of12_band.py -q",
+      "exit_code": 0,
+      "wall_s": 2.331568,
+      "result": "15 passed"
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x199_x188_source_binding_audit.py --check",
+      "exit_code": 0,
+      "wall_s": 3.222132,
+      "result": "CHECK-OK — X188 false accepts 12/12; X199 rejects 12/12; controls 4/4; recompute max_abs_diff=0.000e+00"
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x188_of12_band_gate.py --check",
+      "exit_code": 0,
+      "wall_s": 3.917199,
+      "result": "CHECK-OK — docs/suboff_accuracy/X188_of12_band_audit.json and docs/suboff_accuracy/X188_of12_band_corrected.json regenerate identically"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "wall_s": 0.051456,
+      "result": "no output"
+    }
+  ],
+  "key_numbers": {
+    "x188_false_accepts": 12,
+    "x199_strict_rejections": 12,
+    "expected_semantic_codes_present": 12,
+    "canonical_accepted": true,
+    "legal_controls_accepted": 4,
+    "legal_controls_total": 4,
+    "independent_recompute_max_abs_diff": 0.0,
+    "solver_steps": 0,
+    "remote_jobs": 0
+  },
+  "site_gate": {
+    "tools/suboff_accuracy/x199_x188_source_binding_audit.py": [],
+    "tools/suboff_accuracy/x199_test_x188_source_binding_audit.py": [],
+    "docs/suboff_accuracy/X199_prereg.json": [],
+    "docs/suboff_accuracy/X199_x188_source_binding_audit.json": [],
+    "docs/suboff_accuracy/X199_x188_source_binding_audit.md": [],
+    "docs/suboff_accuracy/X199_verification.json": []
+  },
+  "reference_qualification": "No physical C_T accuracy, experimental comparison, or engineering acceptance is claimed; this audit checks source identity and evidence integrity only.",
+  "independence_limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "The external source tree is unavailable; source authenticity is enforced by frozen repository hashes, not by refetching the external source.",
+    "Source rebinding was exercised through X188 path constants and temporary source copies; no existing repository file was modified.",
+    "No solver was run; no physical C_T accuracy or engineering acceptance is claimed.",
+    "The strict wrapper is a companion gate; X188 and its artifacts are left unchanged."
+  ],
+  "checks_not_run": [
+    "full solver execution",
+    "remote or accelerated computation",
+    "external source-tree refetch",
+    "independent human review"
+  ],
+  "status": "pending independent review"
+}
