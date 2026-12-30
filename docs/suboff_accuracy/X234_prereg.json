@@ -1,0 +1,16 @@
+{
+  "hypothesis": "X216.strict_validate_archive 只拒绝歧义 JSON 和 X208 语义错误，但不把归档绑定到四份冻结 SHA-256/run_id/源路径；因此 12 类语义合法但非 canonical 的归档变异会全部被假接受。新增 X234 以冻结字节哈希为身份门后可全部拒绝，并保留 4/4 canonical 归档。",
+  "predicted_sign": "X216 对非 canonical 归档假接受；X234 对同一组变异拒绝。",
+  "predicted_magnitude": "X216 false_accept=12/12；X234 reject=12/12；canonical_accept=4/4。",
+  "distinguishing_experiment": "从 S0-A1-G0 canonical JSON 构造 12 个单概念但通过 X208._load_archive 的变异（身份、步数、热身、网格、速度、样本值、额外元数据/配置/历史键、无关结果字段），分别调用 X216.strict_validate_archive 与 X234.strict_validate_archive；X234 先查冻结 SHA-256 再执行严格解析和语义检查。",
+  "falsification_condition": [
+    "任一预声明变异不能通过 X216.strict_validate_archive",
+    "X234 拒绝任一 canonical 归档",
+    "X234 接受任一非 canonical 变异"
+  ],
+  "planned_runs": [
+    "PYTHONPATH=$PWD:$PWD/src python3 tools/suboff_accuracy/x234_x216_archive_binding_audit.py --check",
+    "PYTHONPATH=$PWD:$PWD/src pytest -q tools/suboff_accuracy/x234_test_x216_archive_binding_audit.py"
+  ],
+  "created_at": "2026-12-30T19:00:13.891966+00:00"
+}

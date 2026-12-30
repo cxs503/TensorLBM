@@ -1,0 +1,72 @@
+{
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "command": "python3 tools/suboff_accuracy/x234_x216_archive_binding_audit.py --check",
+      "exit_code": 0,
+      "name": "one_click_check",
+      "output_tail": "X234: x216_false_accept=12/12, x234_reject=12/12, canonical_accept=4/4",
+      "passed": null,
+      "wall_s": 1.510468
+    },
+    {
+      "command": "pytest -q tools/suboff_accuracy/x208_test_archive_stationarity_audit.py tools/suboff_accuracy/x216_test_x208_residual_audit.py tools/suboff_accuracy/x234_test_x216_archive_binding_audit.py",
+      "exit_code": 0,
+      "name": "chain_pytest",
+      "output_tail": "    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n191 passed, 1 warning in 30.55s",
+      "passed": 191,
+      "wall_s": 31.236977
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x234_x216_archive_binding_audit.py tools/suboff_accuracy/x234_test_x216_archive_binding_audit.py",
+      "exit_code": 0,
+      "name": "py_compile",
+      "output_tail": "",
+      "passed": null,
+      "wall_s": 0.057485
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "name": "diff_check",
+      "output_tail": "",
+      "passed": null,
+      "wall_s": 0.037264
+    }
+  ],
+  "independent_review": "pending",
+  "resources": {
+    "accelerator_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "suboff-accuracy/x234/verification/v1",
+  "strict_site_scan": [
+    {
+      "exit_code": 0,
+      "path": "docs/suboff_accuracy/X234_prereg.json",
+      "result": "[]"
+    },
+    {
+      "exit_code": 0,
+      "path": "docs/suboff_accuracy/X234_x216_archive_binding_audit.json",
+      "result": "[]"
+    },
+    {
+      "exit_code": 0,
+      "path": "docs/suboff_accuracy/X234_x216_archive_binding_audit.md",
+      "result": "[]"
+    },
+    {
+      "exit_code": 0,
+      "path": "tools/suboff_accuracy/x234_x216_archive_binding_audit.py",
+      "result": "[]"
+    },
+    {
+      "exit_code": 0,
+      "path": "tools/suboff_accuracy/x234_test_x216_archive_binding_audit.py",
+      "result": "[]"
+    }
+  ]
+}
