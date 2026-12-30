@@ -1,0 +1,9 @@
+{
+  "commit": "68387d525daae2ff07a5134eaa006ad6f1c7e60b",
+  "mission_id": 36770,
+  "published_at": "2026-12-30T13:19:35.221665+00:00",
+  "report_id": 40314,
+  "summary": "Fixed T15 ratchet to audit Git index blobs instead of worktree files; reproduced 4/4 old false accepts, rejected 4/4 after fix, accepted 4/4 controls, live 556-entry policy clean, 29 tests pass.",
+  "task_key": "theme-siteadapt-1230-1309-86",
+  "title": "DONE — T15 index ratchet rejects 4/4 staged-content bypasses; 29 tests pass"
+}
