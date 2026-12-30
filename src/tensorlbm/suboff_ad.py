@@ -93,7 +93,10 @@ def suboff_fluid_weight(
 ) -> torch.Tensor:
     """Production SDF -> weight mapping of the bare hull: ``sigmoid(phi / epsilon)`` in lattice units,
     saturated to exactly 0 / 1 beyond ``|phi / epsilon| = 30`` (the same mapping as
-    :func:`tensorlbm.suboff_fast_cpu.fluid_weight_slab`)."""
+    :func:`tensorlbm.suboff_fast_cpu.fluid_weight_slab`).  ``epsilon`` must be a finite
+    positive real scalar; validation reads detached values only and preserves a valid
+    tensor's autograd graph."""
+    _validate_positive_scalar("epsilon", epsilon, allow_tensor=True)
     sdf_ft = suboff_component_sdfs(
         grid=grid, params=params, smooth_k=0.01, device=device, dtype=dtype
     )["hull"]
@@ -145,6 +148,7 @@ class SuboffAdGeometry:
         dtype: torch.dtype | None = None,
         weight_dtype: torch.dtype | str | None = "float64",
     ) -> None:
+        _validate_positive_scalar("epsilon", epsilon, allow_tensor=True)
         mults = _validate_suboff_mults(mults)
         self.grid = grid
         self.device = torch.device(device)
