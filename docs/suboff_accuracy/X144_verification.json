@@ -1,0 +1,60 @@
+{
+  "schema": "suboff-accuracy/x144/verification/v1",
+  "generated_at": "2026-12-30T04:40:23.240159+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x144_test_suboff_checkpoint_audit.py",
+      "exit_code": 0,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tests/test_checkpoint.py",
+      "exit_code": 0,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x144_suboff_checkpoint_audit.py --check",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x144_suboff_checkpoint_audit.py",
+      "exit_code": 0,
+      "summary": {
+        "continuity_bitwise": "3/3",
+        "equivalent_false_rejections": "1/1",
+        "true_mismatch_false_accepts": "0/1",
+        "strict_guard": "2/2",
+        "local_processes": 10,
+        "local_solver_steps": 220,
+        "remote_jobs": 0
+      }
+    },
+    {
+      "command": "POST $TENSOR_API_BASE/tensor/reports",
+      "exit_code": 200,
+      "report_id": 40051,
+      "status": "published"
+    }
+  ],
+  "site_gate": {
+    "tools/suboff_accuracy/x144_suboff_checkpoint_audit.py": [],
+    "tools/suboff_accuracy/x144_test_suboff_checkpoint_audit.py": [],
+    "docs/suboff_accuracy/X144_prereg.json": [],
+    "docs/suboff_accuracy/X144_suboff_checkpoint_audit.json": [],
+    "docs/suboff_accuracy/X144_suboff_checkpoint_audit.md": [],
+    "docs/suboff_accuracy/X144_report_receipt.json": []
+  },
+  "completion_level": "已实测（容器微型；projected_wall）",
+  "independent_review": "pending",
+  "notes": [
+    "No physical C_T or stationarity claim.",
+    "BFL, GPU, remote restart, and independent review were not run."
+  ]
+}

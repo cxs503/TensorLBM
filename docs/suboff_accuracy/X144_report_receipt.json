@@ -1,0 +1,10 @@
+{
+  "schema": "suboff-accuracy-x144-report-receipt/v1",
+  "report_id": 40051,
+  "status": "published",
+  "title": "DONE — X144 SUBOFF checkpoint audit: 3/3 bitwise restarts, 1 equivalent-config false rejection",
+  "figures": 0,
+  "markdown_sections": 6,
+  "physical_accuracy_claim": false,
+  "pending_independent_review": true
+}
