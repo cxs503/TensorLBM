@@ -1,0 +1,52 @@
+{
+  "schema": "tensorlbm-reconciliation-verification/1",
+  "records": [
+    {
+      "name": "pytest",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "tests/test_theme_adapp_1230_2103_71_shape_opt_evidence_reconcile.py"
+      ],
+      "returncode": 0,
+      "log": "pytest.txt",
+      "passed": 35
+    },
+    {
+      "name": "related_pytest",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "--disable-warnings",
+        "tests/test_theme_adapp_1229_1630_86_evidence_audit.py"
+      ],
+      "returncode": 0,
+      "log": "related_pytest.txt",
+      "passed": 21
+    },
+    {
+      "name": "check",
+      "command": [
+        "python3",
+        "tools/theme_adapp_1230_2103_71_shape_opt_evidence_reconcile.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "log": "check.txt"
+    },
+    {
+      "name": "site_gate",
+      "command": "strict scan of every added source/evidence file",
+      "returncode": 0,
+      "files": 12,
+      "all_empty": true,
+      "log": "site_gate.txt"
+    }
+  ],
+  "all_returncodes_zero": true
+}
