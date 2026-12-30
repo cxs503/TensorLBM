@@ -1,0 +1,33 @@
+{
+  "lane": "X189",
+  "kind": "audit",
+  "target": "X185 strict confirmation-budget evidence gate (commit abf6d81686afc46c70ba8869c0e942e500c126a2)",
+  "hypothesis": "X185 strict_repair_payload 仍会选择 10 类预声明单概念语义变异中的全部候选：未登记行号、额外 coverage 保留标签/布尔值、measured_steps 与预算步数不一致、completed_runs 与 n_repeats 不一致、保留硬件类标签、protocol_plan 未登记定常声明、reviewed_commit 错绑、coverage 项未登记证据等级，以及同组存在未计价行时仍选择已计价行。",
+  "predicted_sign": "X185 false-accept all 10; X189 strict gate rejects all 10",
+  "predicted_magnitude": "X185 selected_id != null for 10/10 mutations; X189 eligible/selected candidate absent for 10/10; canonical archive 0 eligible; 8/8 X143 legal controls accepted",
+  "distinguishing_experiment": "From one fully bound X143 control row, apply each mutation independently; observe X185 strict_repair_payload and an independently implemented X189 gate that registers synthetic IDs, validates extra coverage semantics and exact plan/item schemas, binds run counts, and blocks selection when any same-group eligible row lacks node_hours.",
+  "falsification_condition": "Any X185 mutation is not selected, any X189 mutation remains eligible/selected, canonical archive is not accepted with zero eligible rows, or any of the 8 X143 legal controls is rejected.",
+  "planned_runs": [
+    "local_x189_mutation_audit_v1",
+    "local_x189_pytest_v1",
+    "local_x189_check_v1"
+  ],
+  "created_at": "2026-12-30T12:39:57.324258+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T12:43:35.388223+00:00",
+      "observed": {
+        "x185_false_accepts": 10,
+        "x189_strict_rejections": 10,
+        "canonical_accepted": true,
+        "legal_controls_accepted": 8,
+        "x189_pytest_passed": 36,
+        "x185_regression_pytest_passed": 56,
+        "anchor_max_rel_diff": 0.0,
+        "budget_identity_max_rel_diff": 0.0,
+        "remote_jobs": 0
+      },
+      "conclusion": "All predeclared predictions reproduced; disposition REQUEST_CHANGES to X185; pending independent review."
+    }
+  ]
+}

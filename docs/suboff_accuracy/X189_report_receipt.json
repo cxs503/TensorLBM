@@ -1,0 +1,77 @@
+{
+  "http_status": 200,
+  "response": {
+    "created_at": "2026-12-30T12:50:04.553638+00:00",
+    "created_by": 1,
+    "figures": [
+      {
+        "caption": "X185 false accept versus X189 strict rejection for 10 predeclared single-concept mutations.",
+        "name": "x189_mutation_outcomes"
+      }
+    ],
+    "id": 40299,
+    "markdown": "# DONE — X189 finds 10/10 X185 false accepts; strict gate rejects 10/10, 36 tests pass\n\n## 1. Case introduction\n\nThe audited object is the X185 confirmation-budget evidence gate for the bare-hull AFF-1 SUBOFF case. The frozen physical anchor is Re_L=1.16472651e+07, C_T_exp=0.003142066270531305, L=4.356 m, and WSA=5.998 m². Reference qualification: values are recomputed only from the checked-in case file and the checked-in Table 14 transcription; no experimental number is supplied from memory. This task runs no flow solver and makes no physical accuracy claim.\n\n## 2. Method\n\nTen single-concept mutations are applied independently to one fully bound X143 control row. X185 is observed directly. X189 then applies an independent fail-closed gate that registers synthetic row ids, validates extra coverage semantics and exact plan/item schemas, binds measured and repeat counts, rejects reserved hardware labels, binds the reviewed commit, and blocks selection when any same-group eligible row lacks node_hours. The canonical five-row archive and all eight X143 legal controls are replayed. Anchor and budget identities are independently recomputed.\n\n## 3. Results\n\n- X185 false accepts: **10/10**.\n- X189 strict rejections: **10/10**.\n- Canonical archive accepted with zero eligible rows: **True**.\n- X143 legal controls accepted: **8/8**.\n- Independent anchor maximum relative difference: **0.000e+00**.\n- Independent budget-identity maximum relative difference: **0.000e+00**.\n- X189 pytest: **36 passed, 0 failed, 0 skipped**; X185 regression pytest: **56 passed**.\n\n| Mutation | X185 selected | X189 selected | Independent predicate |\n|---|---|---:|---:|\n| M01 — unregistered row id uses the synthetic-source fallback | forged_candidate | None | True |\n| M02 — extra REAL coverage dimension carries reserved value MOCK | x143_valid_control | None | True |\n| M03 — extra REAL coverage dimension carries a boolean value | x143_valid_control | None | True |\n| M04 — measured_steps differs from budget steps by one | x143_valid_control | None | True |\n| M05 — n_repeats differs from completed_runs | x143_valid_control | None | True |\n| M06 — hardware_class uses reserved not_applicable label | x143_valid_control | None | True |\n| M07 — protocol_plan adds an unregistered stationary claim | x143_valid_control | None | True |\n| M08 — top-level reviewed_commit is rebound to a false commit | x143_valid_control | None | True |\n| M09 — coverage item adds an unregistered evidence_level field | x143_valid_control | None | True |\n| M10 — same-group uncosted row does not block selection of a costed row | x143_valid_control | None | True |\n\n## 4. Figure\n\nThe figure contrasts the X185 false-accept outcome with the X189 strict-rejection outcome for every predeclared mutation. No field cloud is produced because the audit executes zero solver steps and retains no population field.\n\n## 5. Notes and limitations\n\n- X189 inherits X180 base budget/protocol arithmetic and independently audits the X185 semantic and selection additions.\n- The legal controls are synthetic evidence rows, not physical SUBOFF runs.\n- Missing optional hardware_class remains accepted for backward compatibility with the X143 controls; explicit reserved labels are rejected.\n- Concurrency, permissions, rollback, and resource-exhaustion behavior were not tested.\n- No second model or human reviewer repeated the audit. Engineering acceptance remains pending independent verification.\n- This computational evidence does not replace legally required professional review or sign-off for ship safety.\n\n## 6. Error judgment\n\nAll **10/10** predeclared mutations match the audit expectation. The independent numeric maximum relative difference is **0.000e+00**, below the frozen `1e-12` evidence-integrity threshold. The physical question “is the error <3%?” is **not applicable**: no physical C_T was computed. Disposition: **REQUEST_CHANGES** to X185 before its selection output is used in SP1.\n\nResource account: local verification wall time 3.397 s; remote jobs 0; solver steps 0.\n",
+    "mission_id": 36756,
+    "ownership": {
+      "bypass": null,
+      "figures_checked": 1,
+      "mission_id": 36756,
+      "owner": "1"
+    },
+    "readback": {
+      "ledger_error": null,
+      "ledger_ok": true,
+      "ok": true,
+      "readback": {
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ],
+        "checks": [
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "6f3f4824c720ba40377f4f22a2ea25d74af97bc343e04b0dee4028efa841bea7",
+            "field": "markdown",
+            "observed_digest": "6f3f4824c720ba40377f4f22a2ea25d74af97bc343e04b0dee4028efa841bea7",
+            "ok": true
+          },
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "a920466348b7d9e1427ea4c37de594642de32ea107ac9d13936907ac9738ca44",
+            "field": "figures",
+            "observed_digest": "a920466348b7d9e1427ea4c37de594642de32ea107ac9d13936907ac9738ca44",
+            "ok": true
+          },
+          {
+            "code": "",
+            "detail": "",
+            "expected_digest": "9977e88873441482762694504fb452ee9fe7f48090533a5084cea1e32af707d4",
+            "field": "mission_id",
+            "observed_digest": "9977e88873441482762694504fb452ee9fe7f48090533a5084cea1e32af707d4",
+            "ok": true
+          }
+        ],
+        "codes": [],
+        "ok": true,
+        "record_missing": false
+      },
+      "report_id": 40299,
+      "submission_id": "0f06eeb7d390453eb7aeeed8dcb058b7"
+    },
+    "scenario_key": "suboff",
+    "stage": null,
+    "status": "published",
+    "summary": "X189 independently reproduces 10/10 X185 false accepts and rejects 10/10 with a strict gate; 8/8 controls accepted; 36 X189 tests and 56 X185 regression tests pass.",
+    "tags": [
+      "SUBOFF",
+      "X189",
+      "adversarial-audit",
+      "evidence-gate"
+    ],
+    "title": "DONE — X189 finds 10/10 X185 false accepts; strict gate rejects 10/10, 36 tests pass"
+  },
+  "schema": "suboff-x189-report-receipt/v1"
+}
