@@ -1,0 +1,114 @@
+{
+  "schema": "suboff-accuracy/x194-verification/v1",
+  "created_at": "2026-12-30T13:28:04.054035+00:00",
+  "commit": "a400c7e2f600e237de744166eb4a53a342031b1f",
+  "independent_review": "pending",
+  "commands": [
+    {
+      "name": "x194_run",
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x194_x191_prereg_audit.py --run",
+      "exit_code": 0,
+      "canonical_sha256": "38a22e962d8ec6d88b7f3fe69142f98b365d9981c6cd3c4930eb7044c683e3d7"
+    },
+    {
+      "name": "x194_check",
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x194_x191_prereg_audit.py --check",
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"check\", \"strict_accepted\": true, \"max_recomputation_difference\": 0.0, \"target_false_accepts\": 12, \"strict_false_accepts\": 0, \"legal_controls_accepted\": 4, \"independent_exact\": 24}"
+    },
+    {
+      "name": "x194_pytest",
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x194_test_x191_prereg_audit.py",
+      "exit_code": 0,
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_s": 5.72
+    },
+    {
+      "name": "x191_regression",
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x191_test_free_slip_contract.py",
+      "exit_code": 0,
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_s": 41.97
+    },
+    {
+      "name": "py_compile",
+      "command": "python3 -m py_compile tools/suboff_accuracy/x194_x191_prereg_audit.py tools/suboff_accuracy/x194_test_x191_prereg_audit.py",
+      "exit_code": 0
+    },
+    {
+      "name": "git_diff_check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "site_gate": [
+    {
+      "path": "docs/suboff_accuracy/X194_prereg.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X194_x191_prereg_audit.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X194_x191_prereg_audit.md",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x194_x191_prereg_audit.py",
+      "findings": []
+    },
+    {
+      "path": "tools/suboff_accuracy/x194_test_x191_prereg_audit.py",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X194_verification.json",
+      "findings": []
+    },
+    {
+      "path": "docs/suboff_accuracy/X194_report_receipt.json",
+      "findings": []
+    }
+  ],
+  "key_numbers": {
+    "mutations_total": 12,
+    "target_false_accepts": 12,
+    "strict_false_accepts": 0,
+    "legal_controls_total": 4,
+    "legal_controls_accepted": 4,
+    "independent_cases": 24,
+    "independent_exact": 24,
+    "independent_max_abs_difference": 0.0
+  },
+  "resource": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "pytest_wall_s_sum": 47.69,
+    "tool_calls": null,
+    "tool_calls_note": "not instrumented by the execution harness"
+  },
+  "notes": [
+    "All checks are container-local algebraic/evidence probes.",
+    "No C_T or stationarity claim is made.",
+    "Deterministic X191 subroutines were memoized during the audit build; target validation logic was not changed.",
+    "The temporal check validates declared UTC ISO ordering, not an external wall-clock execution record.",
+    "The independent replay covers 24 production mirror-operator cases, not every X120 wrapper path."
+  ],
+  "report": {
+    "report_id": 40317,
+    "status": "published",
+    "readback_ok": true,
+    "receipt_path": "docs/suboff_accuracy/X194_report_receipt.json"
+  }
+}

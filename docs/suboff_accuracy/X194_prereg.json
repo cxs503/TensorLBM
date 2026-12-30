@@ -1,0 +1,30 @@
+{
+  "lane": "X194",
+  "kind": "audit",
+  "target": "X191 strict specular free-slip evidence gate",
+  "hypothesis": "X191 的严格门会接受预注册语义被篡改或证据时间戳非法的自洽哈希变异：其 validate_core 直接回显 created_at，且只核对 prereg 文件哈希而不解析预注册字段；新增语义与时间顺序检查后可拒绝全部 12 类预声明变异。",
+  "predicted_sign": "X191 target_accepted=True；X194 strict_accepted=False；canonical 与语义保持控件 target/strict 均接受。",
+  "predicted_magnitude": {
+    "predeclared_mutations": 12,
+    "x191_false_accepts": "12/12",
+    "x194_false_accepts": "0/12",
+    "legal_controls": "4/4",
+    "independent_mirror_cases": 24,
+    "independent_mirror_max_abs": 0.0
+  },
+  "distinguishing_experiment": "在临时目录中逐项修改 X191 prereg 的 lane/kind/target/hypothesis/predicted_sign/predicted_magnitude/distinguishing_experiment/falsification_condition/planned_runs/created_at，或修改证据 created_at；仅重算 prereg.sha256 与 canonical_sha256 后调用 X191 validate_payload，再用 X194 语义/时间门复核。",
+  "falsification_condition": [
+    "X191 拒绝任一预声明自洽哈希变异",
+    "X194 接受任一预声明变异",
+    "X194 拒绝 canonical 或任一语义保持合法控件",
+    "独立镜面复算任一用例 max_abs>0"
+  ],
+  "planned_runs": [
+    "x194_prereg_semantic_mutation_campaign",
+    "x194_timestamp_mutation_campaign",
+    "x194_independent_mirror_replay",
+    "x194_pytest_and_check"
+  ],
+  "created_at": "2026-12-30T13:18:15.232180+00:00",
+  "scope": "container-local algebraic/evidence audit only; no solver steps, no C_T, no remote or GPU jobs"
+}

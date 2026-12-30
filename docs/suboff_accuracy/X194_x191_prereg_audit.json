@@ -1,0 +1,514 @@
+{
+  "schema": "suboff-accuracy/x194-x191-prereg-audit/v1",
+  "created_at": "2026-12-30T13:26:18.025023+00:00",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "C_T": null,
+    "C_T_ref": null,
+    "rel_err": null,
+    "stationarity": "not_applicable_evidence_audit"
+  },
+  "target": {
+    "evidence_path": "docs/suboff_accuracy/X191_free_slip_contract.json",
+    "evidence_sha256": "f57e14d198365bb2ad773d5ee81d0d5b7bba011bae7d768fe94239352ebca64f",
+    "prereg_path": "docs/suboff_accuracy/X191_prereg.json",
+    "prereg_sha256": "d447fd29807826084f22449cd33d0fad3ec806d13fff29686343860517f92d8f",
+    "tool_path": "tools/suboff_accuracy/x191_free_slip_contract.py",
+    "tool_sha256": "5c1cce4f71cba7d6aab031d7bc124827174f93c37561808c6dd07fc909d2682d"
+  },
+  "method": {
+    "target_gate": "X191 validate_payload",
+    "memoized_target_components": [
+      "operator_matrix",
+      "wrapper_probe",
+      "wrong_operator_controls",
+      "source_hashes"
+    ],
+    "cache_rationale": "deterministic subroutines are computed once per audit build; target validation logic is unchanged",
+    "strict_additions": [
+      "strict prereg JSON and required semantic fields",
+      "explicit UTC ISO timestamps",
+      "evidence created_at not before prereg created_at",
+      "prereg file hash binding"
+    ]
+  },
+  "independent_mirror_replay": {
+    "reference": "separately declared D3Q19 stencil; flip only the wall-normal component",
+    "shape": [
+      19,
+      4,
+      5,
+      6
+    ],
+    "cases": [
+      {
+        "case_id": "axis0_float32_empty",
+        "axis": 0,
+        "dtype": "float32",
+        "mask_kind": "empty",
+        "mask_cells": 0,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "reference_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c"
+      },
+      {
+        "case_id": "axis0_float32_single_cell",
+        "axis": 0,
+        "dtype": "float32",
+        "mask_kind": "single_cell",
+        "mask_cells": 1,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "5fe2b394b89839c4b7d8b0bbcf06e959f2af182326fcbf492194eb5e4b55d41f",
+        "reference_sha256": "5fe2b394b89839c4b7d8b0bbcf06e959f2af182326fcbf492194eb5e4b55d41f"
+      },
+      {
+        "case_id": "axis0_float32_axis_faces",
+        "axis": 0,
+        "dtype": "float32",
+        "mask_kind": "axis_faces",
+        "mask_cells": 40,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "181b3b82f61593d4a1babada8bdad88119d980d1cda913fb399bf694dc09942b",
+        "reference_sha256": "181b3b82f61593d4a1babada8bdad88119d980d1cda913fb399bf694dc09942b"
+      },
+      {
+        "case_id": "axis0_float32_checkerboard",
+        "axis": 0,
+        "dtype": "float32",
+        "mask_kind": "checkerboard",
+        "mask_cells": 30,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "e0b0a8c6a8c157b8221040bbeb034f6b441e3009a407da8b9e39ebb59fff7154",
+        "reference_sha256": "e0b0a8c6a8c157b8221040bbeb034f6b441e3009a407da8b9e39ebb59fff7154"
+      },
+      {
+        "case_id": "axis0_float64_empty",
+        "axis": 0,
+        "dtype": "float64",
+        "mask_kind": "empty",
+        "mask_cells": 0,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "reference_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8"
+      },
+      {
+        "case_id": "axis0_float64_single_cell",
+        "axis": 0,
+        "dtype": "float64",
+        "mask_kind": "single_cell",
+        "mask_cells": 1,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "7813b8e9882164e3bf2e381b2715e0f3a7f13e8ace2cc4cf6d26d0c5bd0723e1",
+        "reference_sha256": "7813b8e9882164e3bf2e381b2715e0f3a7f13e8ace2cc4cf6d26d0c5bd0723e1"
+      },
+      {
+        "case_id": "axis0_float64_axis_faces",
+        "axis": 0,
+        "dtype": "float64",
+        "mask_kind": "axis_faces",
+        "mask_cells": 40,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "ca7a842fad86c37f29bd2d5400a6c3158ef86772ccf5b973188b21628925eb5f",
+        "reference_sha256": "ca7a842fad86c37f29bd2d5400a6c3158ef86772ccf5b973188b21628925eb5f"
+      },
+      {
+        "case_id": "axis0_float64_checkerboard",
+        "axis": 0,
+        "dtype": "float64",
+        "mask_kind": "checkerboard",
+        "mask_cells": 30,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "4c0335427b8021805c6ccb8c21fa14663dd9851999bbd69972c9620654f67fc9",
+        "reference_sha256": "4c0335427b8021805c6ccb8c21fa14663dd9851999bbd69972c9620654f67fc9"
+      },
+      {
+        "case_id": "axis1_float32_empty",
+        "axis": 1,
+        "dtype": "float32",
+        "mask_kind": "empty",
+        "mask_cells": 0,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "reference_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c"
+      },
+      {
+        "case_id": "axis1_float32_single_cell",
+        "axis": 1,
+        "dtype": "float32",
+        "mask_kind": "single_cell",
+        "mask_cells": 1,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "2536cd653d5d386c70437b0ad5159f18f69ff9a2ea0233633a4c3e12781e5968",
+        "reference_sha256": "2536cd653d5d386c70437b0ad5159f18f69ff9a2ea0233633a4c3e12781e5968"
+      },
+      {
+        "case_id": "axis1_float32_axis_faces",
+        "axis": 1,
+        "dtype": "float32",
+        "mask_kind": "axis_faces",
+        "mask_cells": 48,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "22d9fe638ca0c39cca82c5ac7f4ab7e4f8a221ed2b860b464e511e6ff445c545",
+        "reference_sha256": "22d9fe638ca0c39cca82c5ac7f4ab7e4f8a221ed2b860b464e511e6ff445c545"
+      },
+      {
+        "case_id": "axis1_float32_checkerboard",
+        "axis": 1,
+        "dtype": "float32",
+        "mask_kind": "checkerboard",
+        "mask_cells": 30,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "211535a6630faa20c0fb07111463d46321093c448d1f61e832f1b4cd7654d76b",
+        "reference_sha256": "211535a6630faa20c0fb07111463d46321093c448d1f61e832f1b4cd7654d76b"
+      },
+      {
+        "case_id": "axis1_float64_empty",
+        "axis": 1,
+        "dtype": "float64",
+        "mask_kind": "empty",
+        "mask_cells": 0,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "reference_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8"
+      },
+      {
+        "case_id": "axis1_float64_single_cell",
+        "axis": 1,
+        "dtype": "float64",
+        "mask_kind": "single_cell",
+        "mask_cells": 1,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "e63b4cdb3e3fa120f0fa4e08809b8958c75d02548e21cf967c4c4ad242507784",
+        "reference_sha256": "e63b4cdb3e3fa120f0fa4e08809b8958c75d02548e21cf967c4c4ad242507784"
+      },
+      {
+        "case_id": "axis1_float64_axis_faces",
+        "axis": 1,
+        "dtype": "float64",
+        "mask_kind": "axis_faces",
+        "mask_cells": 48,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "6fd72f57376388fc83f32ffb15b23437d936c8e13066c2f2e9e57db454eae66c",
+        "reference_sha256": "6fd72f57376388fc83f32ffb15b23437d936c8e13066c2f2e9e57db454eae66c"
+      },
+      {
+        "case_id": "axis1_float64_checkerboard",
+        "axis": 1,
+        "dtype": "float64",
+        "mask_kind": "checkerboard",
+        "mask_cells": 30,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "0207b80d1b893767ff2eee147e9f96615f41e571bcb702b72cdf73bd4e36e87c",
+        "reference_sha256": "0207b80d1b893767ff2eee147e9f96615f41e571bcb702b72cdf73bd4e36e87c"
+      },
+      {
+        "case_id": "axis2_float32_empty",
+        "axis": 2,
+        "dtype": "float32",
+        "mask_kind": "empty",
+        "mask_cells": 0,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "reference_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c"
+      },
+      {
+        "case_id": "axis2_float32_single_cell",
+        "axis": 2,
+        "dtype": "float32",
+        "mask_kind": "single_cell",
+        "mask_cells": 1,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "c1734af3716bb0aa8a1b1d60c0e041d63622df2787b6928d3c6f82ff6b0dc618",
+        "reference_sha256": "c1734af3716bb0aa8a1b1d60c0e041d63622df2787b6928d3c6f82ff6b0dc618"
+      },
+      {
+        "case_id": "axis2_float32_axis_faces",
+        "axis": 2,
+        "dtype": "float32",
+        "mask_kind": "axis_faces",
+        "mask_cells": 60,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "0baacf7350c1412cc137c249b82a7f85ac9e980d0413cd7ed1c14b1502e3414d",
+        "reference_sha256": "0baacf7350c1412cc137c249b82a7f85ac9e980d0413cd7ed1c14b1502e3414d"
+      },
+      {
+        "case_id": "axis2_float32_checkerboard",
+        "axis": 2,
+        "dtype": "float32",
+        "mask_kind": "checkerboard",
+        "mask_cells": 30,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "91a23e3f4944cfe71ef1fce5e9ed0a81c5fe580b366d36dc0c61a11415a2dd0c",
+        "production_sha256": "f224aa054b7fb6b9aeb0d1f95b753afe6ba44864c6978c66fb708a314c7b9071",
+        "reference_sha256": "f224aa054b7fb6b9aeb0d1f95b753afe6ba44864c6978c66fb708a314c7b9071"
+      },
+      {
+        "case_id": "axis2_float64_empty",
+        "axis": 2,
+        "dtype": "float64",
+        "mask_kind": "empty",
+        "mask_cells": 0,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "reference_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8"
+      },
+      {
+        "case_id": "axis2_float64_single_cell",
+        "axis": 2,
+        "dtype": "float64",
+        "mask_kind": "single_cell",
+        "mask_cells": 1,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "7fcd1298aff3a7ae3585e22a09924e4d6bf98ebf1f54a021422981d6cd7ac7f5",
+        "reference_sha256": "7fcd1298aff3a7ae3585e22a09924e4d6bf98ebf1f54a021422981d6cd7ac7f5"
+      },
+      {
+        "case_id": "axis2_float64_axis_faces",
+        "axis": 2,
+        "dtype": "float64",
+        "mask_kind": "axis_faces",
+        "mask_cells": 60,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "c87e23acd30a85a0e73689da1c0e6bbc14161f782289e46202fb3331b51c2132",
+        "reference_sha256": "c87e23acd30a85a0e73689da1c0e6bbc14161f782289e46202fb3331b51c2132"
+      },
+      {
+        "case_id": "axis2_float64_checkerboard",
+        "axis": 2,
+        "dtype": "float64",
+        "mask_kind": "checkerboard",
+        "mask_cells": 30,
+        "max_abs_difference": 0.0,
+        "exact_equal": true,
+        "input_sha256": "6239e816bf532dc4c753fe42c209ccc5c3fac614ca493b183a36315cf497c0b8",
+        "production_sha256": "070d3150ba2ead4bdccb48fd9dd41460437c22bbc4b0abd98dd643bdf5548907",
+        "reference_sha256": "070d3150ba2ead4bdccb48fd9dd41460437c22bbc4b0abd98dd643bdf5548907"
+      }
+    ],
+    "n_cases": 24,
+    "n_exact": 24,
+    "max_abs_difference": 0.0
+  },
+  "mutation_campaign": [
+    {
+      "id": "prereg_lane_changed",
+      "location": "prereg",
+      "field": "lane",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.lane: expected X191"
+    },
+    {
+      "id": "prereg_kind_changed",
+      "location": "prereg",
+      "field": "kind",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.kind: expected audit"
+    },
+    {
+      "id": "prereg_target_changed",
+      "location": "prereg",
+      "field": "target",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.target: unexpected audit target"
+    },
+    {
+      "id": "prereg_hypothesis_empty",
+      "location": "prereg",
+      "field": "hypothesis",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.hypothesis: expected non-empty text"
+    },
+    {
+      "id": "prereg_predicted_sign_empty",
+      "location": "prereg",
+      "field": "predicted_sign",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.predicted_sign: expected non-empty text"
+    },
+    {
+      "id": "prereg_predicted_magnitude_empty",
+      "location": "prereg",
+      "field": "predicted_magnitude",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.predicted_magnitude: expected a non-empty object"
+    },
+    {
+      "id": "prereg_distinguishing_experiment_empty",
+      "location": "prereg",
+      "field": "distinguishing_experiment",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.distinguishing_experiment: expected non-empty text"
+    },
+    {
+      "id": "prereg_falsification_empty",
+      "location": "prereg",
+      "field": "falsification_condition",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.falsification_condition: expected a non-empty list"
+    },
+    {
+      "id": "prereg_planned_runs_empty",
+      "location": "prereg",
+      "field": "planned_runs",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.planned_runs: expected a non-empty list"
+    },
+    {
+      "id": "prereg_created_at_invalid",
+      "location": "prereg",
+      "field": "created_at",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: prereg.created_at: invalid ISO timestamp"
+    },
+    {
+      "id": "evidence_created_at_invalid",
+      "location": "evidence",
+      "field": "created_at",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: evidence.created_at: invalid ISO timestamp"
+    },
+    {
+      "id": "evidence_created_at_backdated",
+      "location": "evidence",
+      "field": "created_at",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": false,
+      "strict_error": "ContractError: evidence.created_at: precedes prereg.created_at"
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "canonical",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    },
+    {
+      "id": "deep_copy",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    },
+    {
+      "id": "json_roundtrip",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    },
+    {
+      "id": "reversed_dict_order",
+      "target_accepted": true,
+      "target_error": null,
+      "strict_accepted": true,
+      "strict_error": null
+    }
+  ],
+  "summary": {
+    "mutations_total": 12,
+    "target_false_accepts": 12,
+    "strict_false_accepts": 0,
+    "legal_controls_total": 4,
+    "legal_controls_accepted": 4,
+    "independent_cases": 24,
+    "independent_exact": 24,
+    "independent_max_abs_difference": 0.0
+  },
+  "findings": [
+    {
+      "id": "X194-F1",
+      "severity": "HIGH",
+      "scope": "evidence provenance",
+      "finding": "X191 accepts self-consistent prereg hashes without validating prereg semantics.",
+      "evidence": "9/9 prereg content mutations accepted by the target gate."
+    },
+    {
+      "id": "X194-F2",
+      "severity": "HIGH",
+      "scope": "blind-prediction ordering",
+      "finding": "X191 accepts invalid or backdated evidence timestamps and invalid prereg timestamps.",
+      "evidence": "3/3 timestamp mutations accepted by the target gate."
+    },
+    {
+      "id": "X194-F3",
+      "severity": "INFO",
+      "scope": "operator algebra",
+      "finding": "The production free-slip operator still matches the independent mirror map.",
+      "evidence": "24/24 independent cases exact; max_abs_difference=0.0."
+    }
+  ],
+  "canonical_sha256": "38a22e962d8ec6d88b7f3fe69142f98b365d9981c6cd3c4930eb7044c683e3d7"
+}

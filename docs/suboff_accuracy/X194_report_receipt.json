@@ -1,0 +1,51 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x194.report_receipt.v1",
+  "created_at": "2026-12-30T13:29:25.352359+00:00",
+  "title": "DONE — X194 finds 12/12 X191 prereg false accepts; strict gate rejects 12/12",
+  "mission_id": 36771,
+  "http_status": 200,
+  "report_id": 40317,
+  "ok": true,
+  "readback": {
+    "ok": true,
+    "record_missing": false,
+    "checks": [
+      {
+        "field": "title",
+        "ok": true,
+        "expected_digest": "d8d9e232bd39b7bf272240ea06eddb56945d6bdda86afee7a04b796906f714b7",
+        "observed_digest": "d8d9e232bd39b7bf272240ea06eddb56945d6bdda86afee7a04b796906f714b7"
+      },
+      {
+        "field": "mission_id",
+        "ok": true,
+        "expected_digest": "a2e777035ec74a5d4ffc59681be5dbfd5c95e516225d55dc01e44e12bd497710",
+        "observed_digest": "a2e777035ec74a5d4ffc59681be5dbfd5c95e516225d55dc01e44e12bd497710"
+      },
+      {
+        "field": "markdown",
+        "ok": true,
+        "expected_digest": "d2dc863d52428adba2d19df405327b7295740b120491a19a14c93ca6f8f21c0c",
+        "observed_digest": "d2dc863d52428adba2d19df405327b7295740b120491a19a14c93ca6f8f21c0c"
+      },
+      {
+        "field": "figure_metadata",
+        "ok": true,
+        "expected_digest": "f1208126c9bf40de4995a66eecbffbd9fb5bf8952d7cf1b012d95b35ab63e3fe",
+        "observed_digest": "f1208126c9bf40de4995a66eecbffbd9fb5bf8952d7cf1b012d95b35ab63e3fe"
+      }
+    ],
+    "checked_fields": [
+      "title",
+      "mission_id",
+      "markdown",
+      "figure_metadata"
+    ],
+    "figure_payload": "not_exposed_by_detail_endpoint"
+  },
+  "markdown_sha256": "d2dc863d52428adba2d19df405327b7295740b120491a19a14c93ca6f8f21c0c",
+  "figures_sha256": "f1208126c9bf40de4995a66eecbffbd9fb5bf8952d7cf1b012d95b35ab63e3fe",
+  "report_status": "published",
+  "report_created_at": "2026-12-30T13:29:12.035366+00:00",
+  "site_gate": []
+}
