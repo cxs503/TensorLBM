@@ -1,0 +1,92 @@
+{
+  "schema": "suboff-accuracy-x147-stream-mode-sensitivity/v1",
+  "lane": "X147",
+  "prereg": "prereg/X147.json",
+  "config": {
+    "L": 40.0,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "steps": 60,
+    "warm": 0,
+    "P": 1,
+    "area_normalization": "analytical (S/L^2 = 0.315764851302)"
+  },
+  "arms": {
+    "slice": {
+      "stream": "slice",
+      "fx_mean_tail": 0.5660743713378906,
+      "fx_min_tail": 0.5660743713378906,
+      "fx_max_tail": 0.5660743713378906,
+      "fx_last": 0.5660743713378906,
+      "C_T": 1.7927086216334212,
+      "finite": true,
+      "tau": 0.5072,
+      "grid": [
+        84,
+        84,
+        240
+      ],
+      "n_cells": 1693440,
+      "ms_per_step": 73.709,
+      "wall_s": 9.25,
+      "steps": 60,
+      "warm": 0,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "eps": 0.5,
+      "init": "uniform",
+      "gemm_backend": "torch"
+    },
+    "roll": {
+      "stream": "roll",
+      "fx_mean_tail": 0.5660743713378906,
+      "fx_min_tail": 0.5660743713378906,
+      "fx_max_tail": 0.5660743713378906,
+      "fx_last": 0.5660743713378906,
+      "C_T": 1.7927086216334212,
+      "finite": true,
+      "tau": 0.5072,
+      "grid": [
+        84,
+        84,
+        240
+      ],
+      "n_cells": 1693440,
+      "ms_per_step": 84.861,
+      "wall_s": 9.6,
+      "steps": 60,
+      "warm": 0,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "eps": 0.5,
+      "init": "uniform",
+      "gemm_backend": "torch"
+    }
+  },
+  "stationarity": {
+    "slice": {
+      "fx_mean_tail": 0.5660743713378906,
+      "fx_min_tail": 0.5660743713378906,
+      "fx_max_tail": 0.5660743713378906,
+      "tail_rel_spread": 0.0,
+      "stationary": "未定常(微型尾窗, 仅 6 步, 不作正式定常判定)"
+    },
+    "roll": {
+      "fx_mean_tail": 0.5660743713378906,
+      "fx_min_tail": 0.5660743713378906,
+      "fx_max_tail": 0.5660743713378906,
+      "tail_rel_spread": 0.0,
+      "stationary": "未定常(微型尾窗, 仅 6 步, 不作正式定常判定)"
+    }
+  },
+  "comparison": {
+    "C_T_slice": 1.7927086216334212,
+    "C_T_roll": 1.7927086216334212,
+    "abs_diff": 0.0,
+    "rel_diff": 0.0,
+    "equiv_tol": 1e-06,
+    "equivalent": true,
+    "verdict": "等价 (负结果入账：流式实现非误差源)"
+  },
+  "wall_s_total": 18.85
+}
