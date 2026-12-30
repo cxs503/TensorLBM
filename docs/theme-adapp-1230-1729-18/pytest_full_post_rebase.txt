@@ -1,0 +1,51 @@
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+.......................................F                                 [100%]
+=================================== FAILURES ===================================
+_____________ test_suboff_drag_and_geometry_gradients_are_bitwise ______________
+
+    def test_suboff_drag_and_geometry_gradients_are_bitwise():
+        from tensorlbm.autograd_path import obstacle_force, rollout
+>       from tensorlbm.diff_voxelize import DIFF_PARAM_NAMES
+
+tests/test_theme_adapp_1230_0850_71_roll_step.py:168:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src/tensorlbm/diff_voxelize.py:90: in <module>
+    from .ai.drag_cond import (
+src/tensorlbm/ai/__init__.py:215: in <module>
+    from tensorlbm.ai.nn import attention_module, decoder_module, encoder_module
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    import torch
+>   from einops import rearrange, repeat
+E   ModuleNotFoundError: No module named 'einops'
+
+src/tensorlbm/ai/nn/attention_module.py:2: ModuleNotFoundError
+=============================== warnings summary ===============================
+../../../../..python/site-packages/_pytest/config/__init__.py:1636
+  python/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:22
+  repo/tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:22: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at runtime/aten/src/ATen/Context.cpp:760.)
+    "sparse_coo": torch.sparse_coo_tensor(
+
+tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:25
+  repo/tests/test_theme_adapp_1230_1729_18_mask_layout_contract.py:25: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at runtime/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+    "sparse_csr": torch.sparse_csr_tensor(
+
+../../../../..python/site-packages/torch/nested/__init__.py:256
+  python/site-packages/torch/nested/__init__.py:256: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at runtime/aten/src/ATen/NestedTensorImpl.cpp:178.)
+    return _nested.nested_tensor(
+
+tests/test_theme_adapp_1230_0850_71_roll_step.py::test_suboff_drag_and_geometry_gradients_are_bitwise
+  repo/src/tensorlbm/boundary/boundaries.py:783: SyntaxWarning: invalid escape sequence '\p'
+    """Zero-gradient (Neumann) outlet boundary condition (D2Q9).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+(fastapi absent): 6 files: test_apps_api.py, test_data_catalog_api.py, test_demo_mount.py, test_drag_echo_api.py, test_drag_surrogate_api.py, test_general_sim_d3q27.py
+=========================== short test summary info ============================
+FAILED tests/test_theme_adapp_1230_0850_71_roll_step.py::test_suboff_drag_and_geometry_gradients_are_bitwise
+1 failed, 183 passed, 5 warnings in 9.69s
