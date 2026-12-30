@@ -1,0 +1,285 @@
+{
+  "checks": {
+    "direct_partial_output_retained": true,
+    "direct_timeout_fast": true,
+    "direct_timeout_record": true,
+    "invalid_values_rejected": true,
+    "legacy_hang_reproduced": true,
+    "main_returns_failure": true,
+    "tree_child_not_alive": true,
+    "tree_timeout_fast": true,
+    "tree_timeout_record": true,
+    "valid_micro_unchanged": true
+  },
+  "design": {
+    "invalid_values": [
+      "0",
+      "-1",
+      "nan",
+      "inf"
+    ],
+    "max_elapsed_s": 2.0,
+    "timeout_s": 0.1,
+    "timing_sres_keys_excluded": [
+      "mlups",
+      "ms_min",
+      "ms_per_step",
+      "setup_s_max",
+      "wall_s"
+    ],
+    "valid_micro": {
+      "L": 4,
+      "P": 1,
+      "steps": 1,
+      "threads": 1
+    }
+  },
+  "direct": {
+    "elapsed_s": 0.105,
+    "record": {
+      "cpu_sys_s": 0.011,
+      "cpu_total_s": 0.036,
+      "cpu_user_s": 0.026,
+      "cpu_util": 0.0027,
+      "error": "wall timeout after 0.100 s",
+      "fx_file_rows": 0,
+      "mean_cores": 0.35,
+      "node_snapshot": {
+        "cpus_allowed_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "cpus_total_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "domain_free_kb": {
+          "node0_free_kb": 124622384,
+          "node1_free_kb": 120384032,
+          "node2_free_kb": 122066224,
+          "node3_free_kb": 102871456
+        },
+        "load1": 80.134,
+        "load15": 64.799,
+        "load5": 72.345,
+        "mem": {
+          "MemAvailable_kb": 964055920,
+          "MemFree_kb": 469944096,
+          "MemTotal_kb": 1062022400
+        },
+        "n_cpus_allowed": 128,
+        "n_cpus_node": 128,
+        "n_numa_domains": 4,
+        "n_numa_domains_node": 4,
+        "numa_source": "sysfs",
+        "utc": "2026-12-30T03:59:35Z"
+      },
+      "repeat": 1,
+      "returncode": 124,
+      "stderr_tail": "",
+      "stdout_tail": "started",
+      "timed_out": true,
+      "wall_external_s": 0.103
+    }
+  },
+  "invalid": [
+    {
+      "exit_code": 2,
+      "rejected": true,
+      "value": "0"
+    },
+    {
+      "exit_code": 2,
+      "rejected": true,
+      "value": "-1"
+    },
+    {
+      "exit_code": 2,
+      "rejected": true,
+      "value": "nan"
+    },
+    {
+      "exit_code": 2,
+      "rejected": true,
+      "value": "inf"
+    }
+  ],
+  "legacy": {
+    "elapsed_s": 1.002,
+    "returncode": null,
+    "status": "still_running_after_1s"
+  },
+  "main_timeout": {
+    "complete": true,
+    "repeat": {
+      "cpu_sys_s": 0.012,
+      "cpu_total_s": 0.038,
+      "cpu_user_s": 0.025,
+      "cpu_util": 0.0029,
+      "error": "wall timeout after 0.100 s",
+      "fx_file_rows": 0,
+      "mean_cores": 0.37,
+      "node_snapshot": {
+        "cpus_allowed_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "cpus_total_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "domain_free_kb": {
+          "node0_free_kb": 124619312,
+          "node1_free_kb": 120389376,
+          "node2_free_kb": 122068048,
+          "node3_free_kb": 102871776
+        },
+        "load1": 80.134,
+        "load15": 64.799,
+        "load5": 72.345,
+        "mem": {
+          "MemAvailable_kb": 964060336,
+          "MemFree_kb": 469948512,
+          "MemTotal_kb": 1062022400
+        },
+        "n_cpus_allowed": 128,
+        "n_cpus_node": 128,
+        "n_numa_domains": 4,
+        "n_numa_domains_node": 4,
+        "numa_source": "sysfs",
+        "utc": "2026-12-30T03:59:36Z"
+      },
+      "repeat": 1,
+      "returncode": 124,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "timed_out": true,
+      "wall_external_s": 0.103
+    },
+    "returncode": 1,
+    "summary": {
+      "error": "no successful repeat",
+      "n_ok": 0,
+      "n_repeats": 1
+    }
+  },
+  "schema": "theme-siteadapt-benchmark-deadline/1",
+  "sources": {
+    "harness_sha256": "26a41f7aded6fdbb12dfd7077d22ca5e3cdec85d560e34d3179fdc8cb39f6131"
+  },
+  "summary": {
+    "checks_passed": 10,
+    "checks_total": 10,
+    "passed": true
+  },
+  "tree": {
+    "child_alive": false,
+    "child_pid": 1110133,
+    "elapsed_s": 0.105,
+    "record": {
+      "cpu_sys_s": 0.016,
+      "cpu_total_s": 0.041,
+      "cpu_user_s": 0.025,
+      "cpu_util": 0.0031,
+      "error": "wall timeout after 0.100 s",
+      "fx_file_rows": 0,
+      "mean_cores": 0.39,
+      "node_snapshot": {
+        "cpus_allowed_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "cpus_total_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "domain_free_kb": {
+          "node0_free_kb": 124618976,
+          "node1_free_kb": 120382608,
+          "node2_free_kb": 122067184,
+          "node3_free_kb": 102871536
+        },
+        "load1": 80.134,
+        "load15": 64.799,
+        "load5": 72.345,
+        "mem": {
+          "MemAvailable_kb": 964052128,
+          "MemFree_kb": 469940304,
+          "MemTotal_kb": 1062022400
+        },
+        "n_cpus_allowed": 128,
+        "n_cpus_node": 128,
+        "n_numa_domains": 4,
+        "n_numa_domains_node": 4,
+        "numa_source": "sysfs",
+        "utc": "2026-12-30T03:59:35Z"
+      },
+      "repeat": 1,
+      "returncode": 124,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "timed_out": true,
+      "wall_external_s": 0.104
+    }
+  },
+  "valid": {
+    "all_finite_with": true,
+    "all_finite_without": true,
+    "complete_with": true,
+    "complete_without": true,
+    "excluded_timing_keys": [
+      "mlups",
+      "ms_min",
+      "ms_per_step",
+      "setup_s_max",
+      "wall_s"
+    ],
+    "fx_equal": true,
+    "fx_last": 1.2321416139602661,
+    "fx_rows": 2,
+    "max_wall_s": 10.0,
+    "returncode_with": 0,
+    "returncode_without": 0,
+    "stable_sres_equal": true,
+    "stable_sres_keys": [
+      "L",
+      "P",
+      "bbox_cells",
+      "cpus",
+      "eps",
+      "finite",
+      "fx_last",
+      "fx_max_tail",
+      "fx_mean_tail",
+      "fx_min_tail",
+      "gemm_backend",
+      "grid",
+      "init",
+      "n_cells",
+      "nzl",
+      "pin",
+      "r_over_l",
+      "re",
+      "steps",
+      "stream",
+      "tag",
+      "tau",
+      "threads",
+      "torch",
+      "u_in",
+      "warm"
+    ]
+  }
+}
