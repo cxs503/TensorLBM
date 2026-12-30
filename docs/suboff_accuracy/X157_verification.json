@@ -1,0 +1,72 @@
+{
+  "base_commit": "c9316262a2c6b10f82c83fe8a8ec3835aae6858e",
+  "commands": {
+    "audit_evidence_check": {
+      "command": "PYTHONPATH=$PWD/src python3 tools/suboff_accuracy/x157_x153_strict_gate_audit.py --check",
+      "passed": null,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "CHECK PASS\n",
+      "wall_s": 4.610485140234232
+    },
+    "combined_regression": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x153_test_audit_x152.py tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py --disable-warnings",
+      "passed": 148,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 48%]\n........................................................................ [ 97%]\n....                                                                     [100%]\n148 passed, 1 warning in 5.65s\n",
+      "wall_s": 8.167881481349468
+    },
+    "git_diff_check": {
+      "command": "git diff --check",
+      "passed": null,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "wall_s": 0.034623660147190094
+    },
+    "x157_pytest": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest -q tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py --disable-warnings",
+      "passed": 65,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": ".................................................................        [100%]\n65 passed, 1 warning in 4.28s\n",
+      "wall_s": 5.85585929825902
+    }
+  },
+  "expected": {
+    "audit_evidence_check_rc": 0,
+    "combined_regression_rc": 0,
+    "git_diff_check_rc": 0,
+    "x157_pytest_rc": 0
+  },
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "remote_jobs": 0,
+  "report": {
+    "created_at": "2026-12-30T07:15:48.384052+00:00",
+    "figure_count": 1,
+    "figure_ok": true,
+    "mission_id": 36583,
+    "mission_match": true,
+    "readback_ok": true,
+    "report_id": 40120,
+    "schema": "suboff-accuracy/x157-report-receipt/v1",
+    "six_sections_ok": true,
+    "status": "published",
+    "title": "DONE — X157 finds 14/14 semantic false accepts in X153; strict gate rejects 14/14"
+  },
+  "schema": "suboff-accuracy/x157-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X157_claim.md": [],
+    "docs/suboff_accuracy/X157_findings.md": [],
+    "docs/suboff_accuracy/X157_prereg.json": [],
+    "docs/suboff_accuracy/X157_report_receipt.json": [],
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.json": [],
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.md": [],
+    "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py": [],
+    "tools/suboff_accuracy/x157_x153_strict_gate_audit.py": []
+  },
+  "solver_steps": 0,
+  "status": "pending_independent_review"
+}
