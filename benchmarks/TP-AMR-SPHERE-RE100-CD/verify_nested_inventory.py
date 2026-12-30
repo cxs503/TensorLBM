@@ -22,7 +22,7 @@ from tensorlbm.static_block_amr import (
 
 
 def run(depth, steps, dtype, rounding, cap=.2, collision_policy="native", *, progress=None):
-    if collision_policy not in ("native", "fp64_nearest", "four_moment"):
+    if collision_policy not in ("native", "fp64_nearest", "four_moment", "four_moment_consensus"):
         raise ValueError("unknown collision policy")
     if collision_policy != "native" and dtype != torch.float32:
         raise ValueError("mixed collision policies require float32")
@@ -116,7 +116,7 @@ def main():
     p.add_argument("--steps",type=int,required=True)
     p.add_argument("--dtype",choices=("float32","float64"),default="float32")
     p.add_argument("--rounding",choices=("nearest","balanced","joint"),default="joint")
-    p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment"),default="native")
+    p.add_argument("--collision-policy",choices=("native","fp64_nearest","four_moment","four_moment_consensus"),default="native")
     p.add_argument("--cap",type=float,default=.2)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--progress-jsonl",type=Path,help="append each completed root step immediately")
