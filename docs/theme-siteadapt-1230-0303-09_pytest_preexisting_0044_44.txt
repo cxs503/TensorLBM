@@ -1,0 +1,73 @@
+F.........................FF                                             [100%]
+=================================== FAILURES ===================================
+________________________ test_evidence_contract_passes _________________________
+
+probe = <module 'theme_siteadapt_1230_0044_44_probe' from '/root/tp-agent/work/m36484/tools/theme_siteadapt_1230_0044_44_production_gemm_provenance.py'>
+evidence = {'schema': 'tensorlbm.production_gemm_provenance/v1', 'task_key': 'theme-siteadapt-1230-0044-44', 'config': {'L': 20.0, 'steps': 3, 'warm': 1, 'threads': 2, ...}, 'versions': {'python': '3.11.6', 'numpy': '2.4.6', 'torch': '2.7.1'}, ...}
+
+    def test_evidence_contract_passes(probe, evidence) -> None:
+>       assert probe.validate_evidence(evidence) == []
+E       AssertionError: assert ['subject hash mismatch'] == []
+E         
+E         Left contains one more item: 'subject hash mismatch'
+E         Use -v to get more diff
+
+tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py:39: AssertionError
+________________ test_provenance_binds_source_tool_and_subject _________________
+
+probe = <module 'theme_siteadapt_1230_0044_44_probe' from '/root/tp-agent/work/m36484/tools/theme_siteadapt_1230_0044_44_production_gemm_provenance.py'>
+evidence = {'schema': 'tensorlbm.production_gemm_provenance/v1', 'task_key': 'theme-siteadapt-1230-0044-44', 'config': {'L': 20.0, 'steps': 3, 'warm': 1, 'threads': 2, ...}, 'versions': {'python': '3.11.6', 'numpy': '2.4.6', 'torch': '2.7.1'}, ...}
+
+    def test_provenance_binds_source_tool_and_subject(probe, evidence) -> None:
+        provenance = evidence["provenance"]
+        assert len(provenance["source_commit"]) == 40
+        assert provenance["tool_sha256"] == probe._sha256_file(TOOL)
+>       assert provenance["subject_sha256"] == probe._subject_hashes()
+E       AssertionError: assert {'suboff_fast...e85e9da76c53'} == {'suboff_fast...e85e9da76c53'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'suboff_fast_dist.py': 'ce4ba2ca000a3f64c236bfbe66a78aa4cae7831df15c7356d6229312389f8f59'} != {'suboff_fast_dist.py': '6e7ca14498dbe29c0cf51e986f6a6965da4813319a99d8acc630566bd1c5afd8'}
+E         {'suboff_fast_cpu.py': 'c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5'} != {'suboff_fast_cpu.py': 'bad97125e5a6faac34727f690a4a6959cb962dc78cf074c20c464918ede27335'}
+E         {'gemm_step.py': 'e9e84da16b25cd83b451312695380f8d6d24ef452de99d24edd4d24058105a38'} != {'gemm_step.py': 'fd8763830f4988ac32977605051014fd5ecd482b3...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py:144: AssertionError
+____________________________ test_cli_check_passes _____________________________
+
+probe = <module 'theme_siteadapt_1230_0044_44_probe' from '/root/tp-agent/work/m36484/tools/theme_siteadapt_1230_0044_44_production_gemm_provenance.py'>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fffec71eb90>
+
+    def test_cli_check_passes(probe, capsys) -> None:
+>       assert probe.main(["--check", "--evidence", str(EVIDENCE)]) == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <function main at 0x7fffec7071a0>(['--check', '--evidence', '/root/tp-agent/work/m36484/docs/theme_siteadapt_1230_0044_44_production_gemm_provenance_evidence.json'])
+E        +    where <function main at 0x7fffec7071a0> = <module 'theme_siteadapt_1230_0044_44_probe' from '/root/tp-agent/work/m36484/tools/theme_siteadapt_1230_0044_44_production_gemm_provenance.py'>.main
+
+tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py:151: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+  "verdict": "FAIL",
+  "validation_errors": [
+    "subject hash mismatch"
+  ],
+  "mutations_rejected": 19,
+  "mutations_total": 19
+}
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py::test_evidence_contract_passes
+FAILED tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py::test_provenance_binds_source_tool_and_subject
+FAILED tests/test_theme_siteadapt_1230_0044_44_production_gemm_provenance.py::test_cli_check_passes
+3 failed, 25 passed, 1 warning in 0.51s

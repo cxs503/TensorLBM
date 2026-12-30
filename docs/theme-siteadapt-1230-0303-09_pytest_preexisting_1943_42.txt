@@ -1,0 +1,74 @@
+F........................F                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_committed_evidence_passes_contract ____________________
+
+evidence = {'arms': [{'backend_requested': 'torch', 'runs': [{'backend_requested': 'torch', 'ct': [[...], [...], [...], [...], [....ions': 10, ...}, 'kernel_build_info': {'available': True, 'axpy': False, 'grouped_axpy': False, 'max_k': 32, ...}, ...}
+
+    def test_committed_evidence_passes_contract(evidence: dict) -> None:
+        assert verify(evidence) == []
+>       assert verify(evidence, require_source_match=True, root=REPO) == []
+E       AssertionError: assert [{'code': 'so...h this tree'}] == []
+E         
+E         Left contains 3 more items, first extra item: {'code': 'source_digest_mismatch', 'where': 'src/tensorlbm/gemm_step.py', 'detail': 'digest does not match this tree'}
+E         Use -v to get more diff
+
+tests/test_theme_siteadapt_1229_1943_42_route_audit.py:61: AssertionError
+__________________________ test_audit_tool_micro_run ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-11049/test_audit_tool_micro_run0')
+
+    def test_audit_tool_micro_run(tmp_path: Path) -> None:
+        out = tmp_path / "micro_evidence.json"
+        env = dict(os.environ, PYTHONPATH=str(REPO / "src"))
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(AUDIT_TOOL),
+                "--out",
+                str(out),
+                "--stage",
+                "t",
+                "--L",
+                "8",
+                "--steps",
+                "2",
+                "--warm",
+                "1",
+                "--threads",
+                "2",
+                "--reps",
+                "1",
+                "--micro-reps",
+                "3",
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=600,
+        )
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        record = json.loads(out.read_text(encoding="utf-8"))
+        if record["kernel_build_info"]["available"] is not True:
+            pytest.skip("small-K kernel unavailable in this environment")
+>       assert verify(record, min_reps=1) == []
+E       assert [{'code': 'ex...'used': 0})"}] == []
+E         
+E         Left contains one more item: {'code': 'executed_kernel_missing', 'where': 'arms[smallk].runs[1]', 'detail': "product P_f fell back to the torch path ({'K': 19, 'R': 4, 'calls': 3, 'fallback': 3, 'product': 'P_f', 'used': 0})"}
+E         Use -v to get more diff
+
+tests/test_theme_siteadapt_1229_1943_42_route_audit.py:366: AssertionError
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme_siteadapt_1229_1943_42_route_audit.py::test_committed_evidence_passes_contract
+FAILED tests/test_theme_siteadapt_1229_1943_42_route_audit.py::test_audit_tool_micro_run
+2 failed, 24 passed, 1 warning in 38.90s
