@@ -79,6 +79,7 @@ Usage
 from __future__ import annotations
 
 import math
+import operator
 import os
 import tempfile
 import time
@@ -293,6 +294,65 @@ def checkpoint_disk_plan(n, steps, segment=1, dtype=torch.float64, q=19):
     }
 
 
+def _population_shape(shape, q=19):
+    """Validate and normalise a ``(q, nz, ny, nx)`` population shape."""
+    try:
+        dims = tuple(operator.index(dim) for dim in shape)
+    except TypeError as error:
+        raise ValueError("shape must contain four positive integers") from error
+    if len(dims) != 4 or dims[0] != q or any(dim < 1 for dim in dims):
+        raise ValueError(f"shape must be ({q}, nz, ny, nx) with positive dimensions")
+    return dims
+
+
+def state_bytes_shape(shape, dtype=torch.float64, q=19):
+    """Exact bytes of one population tensor with arbitrary positive 3-D extents."""
+    dims = _population_shape(shape, q=q)
+    return math.prod(dims) * torch.tensor([], dtype=dtype).element_size()
+
+
+def memory_model_bytes_shape(shape, segment=1, dtype=torch.float64, f_obs=False, q=19):
+    """Shape-aware counterpart of :func:`memory_model_bytes`.
+
+    The cubic helper is retained for backward compatibility.  This variant uses
+    the actual ``(q, nz, ny, nx)`` extents, so non-cubic domain partitions get
+    the same conservative reverse-mode envelope as cubic grids.
+    """
+    dims = _population_shape(shape, q=q)
+    if isinstance(segment, bool) or int(segment) != segment or segment < 1:
+        raise ValueError("segment must be a positive integer")
+    if not isinstance(f_obs, bool):
+        raise TypeError("f_obs must be a bool")
+    segment = int(segment)
+    per = state_bytes_shape(dims, dtype=dtype, q=q)
+    element_size = torch.tensor([], dtype=dtype).element_size()
+    cells = math.prod(dims[1:])
+    small_saved = 12 * cells * element_size + 7 * q * element_size + element_size
+    population_states = max(segment + 17, 30) + (1 if f_obs else 0)
+    return per * population_states + small_saved
+
+
+def checkpoint_disk_plan_shape(shape, steps, segment=1, dtype=torch.float64, q=19):
+    """Exact tensor-payload disk plan for an arbitrary population shape."""
+    dims = _population_shape(shape, q=q)
+    if isinstance(steps, bool) or int(steps) != steps or steps < 1:
+        raise ValueError("steps must be a positive integer")
+    if isinstance(segment, bool) or int(segment) != segment or segment < 1:
+        raise ValueError("segment must be a positive integer")
+    steps, segment = int(steps), int(segment)
+    count = (steps + segment - 1) // segment
+    per = state_bytes_shape(dims, dtype=dtype, q=q)
+    return {
+        "shape": list(dims),
+        "grid": dims[-1],
+        "steps": steps,
+        "segment": segment,
+        "checkpoint_count": count,
+        "state_bytes": per,
+        "payload_bytes": per * count,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Gradients
 # ---------------------------------------------------------------------------
@@ -367,8 +427,9 @@ def checkpointed_gradient(
     dtype = dtype if dtype is not None else f0.dtype
     c, w = constants(device=device, dtype=dtype)
     f0 = f0.to(dtype=dtype, device=device)
-    n = int(f0.shape[-1])
-    plan = checkpoint_disk_plan(n, steps, segment, dtype=dtype)
+    shape = tuple(f0.shape)
+    n = int(shape[-1])
+    plan = checkpoint_disk_plan_shape(shape, steps, segment, dtype=dtype)
 
     tmp = ckpt_dir is None
     ckpt_dir = ckpt_dir or tempfile.mkdtemp(prefix="diff3d_ckpt_")
@@ -455,13 +516,15 @@ def checkpointed_gradient(
             checkpoints=len(bounds),
             mode="checkpointed",
             n_forward_steps=n_fwd,
-            bytes_model=float(memory_model_bytes(n, segment, dtype)),
+            bytes_model=float(memory_model_bytes_shape(shape, segment, dtype)),
         )
         if grad_f0 is not None:
             result.extra["grad_f0_norm"] = float(grad_f0.norm())
         result.extra.update(
             {
                 "checkpoint_file_names": [os.path.basename(checkpoint_paths[b]) for b in bounds],
+                "checkpoint_state_shape": list(shape),
+                "checkpoint_state_bytes": int(plan["state_bytes"]),
                 "checkpoint_payload_bytes": int(plan["payload_bytes"]),
                 "checkpoint_write_bytes": int(write_bytes),
                 "checkpoint_read_bytes": int(read_bytes),
@@ -523,7 +586,7 @@ def full_bptt_gradient(
         checkpoints=steps,
         mode="full_bptt",
         n_forward_steps=steps,
-        bytes_model=float(state_bytes(f0.shape[-1], dtype) * (steps + 2)),
+        bytes_model=float(state_bytes_shape(f0.shape, dtype) * (steps + 2)),
     )
 
 

@@ -1,0 +1,8 @@
+{
+  "benchmarks/theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py": [],
+  "docs/theme_adapp_1230_1315_88/REPORT.md": [],
+  "docs/theme_adapp_1230_1315_88/baseline.json": [],
+  "docs/theme_adapp_1230_1315_88/results.json": [],
+  "src/tensorlbm/diff3d.py": [],
+  "tests/test_theme_adapp_1230_1315_88_non_cubic_checkpoint_accounting.py": []
+}
