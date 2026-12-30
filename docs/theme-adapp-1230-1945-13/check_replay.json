@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "errors": [],
+  "calibration_replay": {
+    "pass": true,
+    "cases": 4,
+    "max_gradient_relative_l2": 0.0001426656469850085,
+    "errors": [],
+    "timing_fields_compared": false
+  }
+}
