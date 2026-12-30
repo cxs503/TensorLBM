@@ -2,9 +2,9 @@
 """Tracked-inventory hygiene ratchet for heavy generated artifacts.
 
 Complements the existing T15 audits (ignore-rule probe audits), which verify
-that ``.gitignore`` covers synthetic probe paths.  This tool binds the *live*
-tracked-file inventory to a frozen allowlist so that the repository can only
-shrink, never silently grow:
+that ``.gitignore`` covers synthetic probe paths.  This tool binds the Git index
+inventory (the content that will be committed) to a frozen allowlist so that the
+repository can only shrink, never silently grow:
 
 * ``new_heavy_tracked``  -- a tracked file matches a heavy suffix or sits under
   a snapshot directory name but is not in the frozen allowlist.
@@ -30,7 +30,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any, Sequence
 
 TASK_KEY = "theme-siteadapt-1230-0947-98"
 SCHEMA_VERSION = 1
@@ -126,9 +126,12 @@ def _is_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
-def _run_git(root: Path, args: Sequence[str]) -> bytes:
+def _run_git(
+    root: Path, args: Sequence[str], input_bytes: bytes | None = None
+) -> bytes:
     result = subprocess.run(
         ["git", "-C", str(root), *args],
+        input=input_bytes,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=False,
@@ -139,12 +142,106 @@ def _run_git(root: Path, args: Sequence[str]) -> bytes:
     return result.stdout
 
 
-def tracked_paths(root: Path) -> list[str]:
-    """Return the NUL-delimited tracked inventory as sorted unique paths."""
+def index_entries(root: Path) -> list[dict[str, Any]]:
+    """Return stage-zero Git index entries with paths, modes, and object ids."""
 
-    raw = _run_git(root, ["ls-files", "-z"])
-    paths = [item.decode("utf-8") for item in raw.split(b"\0") if item]
-    return sorted(set(paths))
+    raw = _run_git(root, ["ls-files", "--stage", "-z"])
+    entries: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        try:
+            metadata, path_bytes = record.split(b"\t", 1)
+            mode, object_id, stage_text = metadata.decode("ascii").split()
+            stage = int(stage_text)
+            path = path_bytes.decode("utf-8")
+        except (UnicodeDecodeError, ValueError) as exc:
+            raise RatchetError("malformed git index entry") from exc
+        if stage != 0:
+            raise RatchetError(f"unmerged index entry: {path}")
+        if path in seen:
+            raise RatchetError(f"duplicate index path: {path}")
+        seen.add(path)
+        entries.append(
+            {"mode": mode, "object_id": object_id, "stage": stage, "path": path}
+        )
+    return sorted(entries, key=lambda item: item["path"])
+
+
+def tracked_paths(root: Path) -> list[str]:
+    """Return the Git index inventory as sorted unique paths."""
+
+    return [entry["path"] for entry in index_entries(root)]
+
+
+def _blob_sizes(
+    root: Path, entries: Sequence[dict[str, Any]]
+) -> dict[str, int]:
+    """Read indexed blob sizes in one Git batch, without touching the worktree."""
+
+    object_ids = sorted(
+        {entry["object_id"] for entry in entries if entry["mode"] != "160000"}
+    )
+    if not object_ids:
+        return {}
+    payload = ("\n".join(object_ids) + "\n").encode("ascii")
+    raw = _run_git(
+        root,
+        ["cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+        input_bytes=payload,
+    )
+    lines = raw.decode("ascii").splitlines()
+    if len(lines) != len(object_ids):
+        raise RatchetError("git cat-file returned an incomplete size batch")
+    sizes: dict[str, int] = {}
+    for object_id, line in zip(object_ids, lines):
+        fields = line.split()
+        if len(fields) != 3 or fields[0] != object_id or fields[1] != "blob":
+            raise RatchetError(f"indexed object is not a readable blob: {object_id}")
+        try:
+            size = int(fields[2])
+        except ValueError as exc:
+            raise RatchetError(f"invalid blob size for {object_id}") from exc
+        if size < 0:
+            raise RatchetError(f"negative blob size for {object_id}")
+        sizes[object_id] = size
+    return sizes
+
+
+def _blob_hashes(
+    root: Path, object_ids: Sequence[str]
+) -> dict[str, str]:
+    """Hash indexed blob bytes in one Git batch, without touching the worktree."""
+
+    unique_ids = list(dict.fromkeys(object_ids))
+    if not unique_ids:
+        return {}
+    payload = ("\n".join(unique_ids) + "\n").encode("ascii")
+    raw = _run_git(root, ["cat-file", "--batch"], input_bytes=payload)
+    hashes: dict[str, str] = {}
+    offset = 0
+    view = memoryview(raw)
+    for object_id in unique_ids:
+        newline = raw.find(b"\n", offset)
+        if newline < 0:
+            raise RatchetError("git cat-file returned a truncated blob header")
+        header = raw[offset:newline].decode("ascii").split()
+        if len(header) != 3 or header[0] != object_id or header[1] != "blob":
+            raise RatchetError(f"indexed object is not a readable blob: {object_id}")
+        try:
+            size = int(header[2])
+        except ValueError as exc:
+            raise RatchetError(f"invalid blob size for {object_id}") from exc
+        start = newline + 1
+        end = start + size
+        if size < 0 or end >= len(raw) or raw[end : end + 1] != b"\n":
+            raise RatchetError(f"git cat-file returned a truncated blob: {object_id}")
+        hashes[object_id] = hashlib.sha256(view[start:end]).hexdigest()
+        offset = end + 1
+    if offset != len(raw):
+        raise RatchetError("git cat-file returned trailing blob data")
+    return hashes
 
 
 def is_heavy_path(path: str) -> bool:
@@ -212,20 +309,24 @@ def load_policy(path: Path) -> dict[str, Any]:
 
 
 def build_policy(root: Path, max_bytes: int = DEFAULT_MAX_BYTES) -> dict[str, Any]:
-    """Freeze the current tracked inventory into a ratchet policy document."""
+    """Freeze the current Git index inventory into a ratchet policy document."""
 
+    entries = index_entries(root)
+    sizes = _blob_sizes(root, entries)
+    heavy_entries = [
+        entry
+        for entry in entries
+        if entry["mode"] != "160000" and is_heavy_path(entry["path"])
+    ]
+    hashes = _blob_hashes(root, [entry["object_id"] for entry in heavy_entries])
     allowlist: list[dict[str, Any]] = []
-    for path in tracked_paths(root):
-        if not is_heavy_path(path):
-            continue
-        full = root / path
-        if not full.is_file():
-            continue
+    for entry in heavy_entries:
+        object_id = entry["object_id"]
         allowlist.append(
             {
-                "path": path,
-                "size_bytes": full.stat().st_size,
-                "sha256": _sha256(full),
+                "path": entry["path"],
+                "size_bytes": sizes[object_id],
+                "sha256": hashes[object_id],
             }
         )
     return {
@@ -243,18 +344,36 @@ def audit_repository(root: Path, policy: dict[str, Any]) -> dict[str, Any]:
 
     max_bytes = policy["max_bytes"]
     allowlist = {entry["path"]: entry for entry in policy["allowlist"]}
-    inventory = tracked_paths(root)
+    entries = index_entries(root)
+    inventory = [entry["path"] for entry in entries]
     inventory_set = set(inventory)
+    sizes = _blob_sizes(root, entries)
+    heavy_entries = [
+        entry
+        for entry in entries
+        if entry["mode"] != "160000" and is_heavy_path(entry["path"])
+    ]
+    hashes = _blob_hashes(
+        root,
+        [
+            entry["object_id"]
+            for entry in heavy_entries
+            if entry["path"] in allowlist
+        ],
+    )
 
     findings: list[dict[str, Any]] = []
     heavy_tracked = 0
     oversize = 0
 
-    for path in inventory:
-        full = root / path
-        if not full.is_file():
+    for indexed in entries:
+        path = indexed["path"]
+        if indexed["mode"] == "160000":
+            if path in allowlist or is_heavy_path(path):
+                raise RatchetError(f"heavy tracked path is not a blob: {path}")
             continue
-        size = full.stat().st_size
+        object_id = indexed["object_id"]
+        size = sizes[object_id]
         if size > max_bytes:
             oversize += 1
             findings.append(
@@ -280,7 +399,7 @@ def audit_repository(root: Path, policy: dict[str, Any]) -> dict[str, Any]:
                 )
             )
             continue
-        digest = _sha256(full)
+        digest = hashes[object_id]
         if entry["size_bytes"] != size or entry["sha256"] != digest:
             findings.append(
                 _finding(
