@@ -1,0 +1,191 @@
+{
+  "schema": "tensorlbm.adapp.source-provenance-audit.v1",
+  "created_utc": "2026-12-30T11:17:51.621624Z",
+  "gate_source_sha256": "cadb62d9ed4861c9b6de1874e069cb71edac573087a98f031696673df43ef3c9",
+  "input_evidence_sha256": "6c921844451973735f19e3d9558be9ba121daeba5e209fcee1572b13a336e991",
+  "contract": {
+    "mutation_count": 12,
+    "control_count": 4,
+    "vulnerable_min_false_accepts": 4,
+    "fixed_required_rejects": 12,
+    "fixed_required_control_accepts": 4
+  },
+  "mutation_count": 12,
+  "mutation_accept_count": 5,
+  "mutation_reject_count": 7,
+  "control_count": 4,
+  "control_accept_count": 4,
+  "vulnerable_false_accept_names": [
+    "source_symlink_escape",
+    "source_symlink_internal",
+    "source_symlink_chain",
+    "regular_commit_worktree_symlink_escape",
+    "regular_commit_worktree_symlink_internal"
+  ],
+  "mutations": [
+    {
+      "name": "source_symlink_escape",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "120000",
+      "source_symlink_components": [
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "name": "source_symlink_internal",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "120000",
+      "source_symlink_components": [
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "name": "source_symlink_chain",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "120000",
+      "source_symlink_components": [
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "name": "regular_commit_worktree_symlink_escape",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "100644",
+      "source_symlink_components": [
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "name": "regular_commit_worktree_symlink_internal",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "100644",
+      "source_symlink_components": [
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "name": "source_commit_unbound",
+      "accepts": false,
+      "failure_count": 4,
+      "first_failures": [
+        "source_files.src/tensorlbm/suboff_ad.py: commit/blob unavailable for 0000000000000000000000000000000000000000",
+        "source_files.src/tensorlbm/diff_voxelize.py: commit/blob unavailable for 0000000000000000000000000000000000000000",
+        "source_files.src/tensorlbm/gemm_step.py: commit/blob unavailable for 0000000000000000000000000000000000000000",
+        "source_files.src/tensorlbm/autograd_path.py: commit/blob unavailable for 0000000000000000000000000000000000000000"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "source_hash_mismatch",
+      "accepts": false,
+      "failure_count": 2,
+      "first_failures": [
+        "source_files.src/tensorlbm/suboff_ad.py: hash differs from current source",
+        "source_files.src/tensorlbm/suboff_ad.py: hash differs from commit 28696a7a012e2dcde0a1941de1f67c463dc26f5f"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "source_missing_worktree",
+      "accepts": false,
+      "failure_count": 1,
+      "first_failures": [
+        "source_files.src/tensorlbm/suboff_ad.py: current file is missing"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "archive_symlink_escape",
+      "accepts": false,
+      "failure_count": 1,
+      "first_failures": [
+        "archive.path: resolved target escapes the repository root"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "archive_duplicate_keys",
+      "accepts": false,
+      "failure_count": 1,
+      "first_failures": [
+        "archive JSON: invalid or ambiguous (duplicate JSON key: ad_grads)"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "archive_numeric_string",
+      "accepts": false,
+      "failure_count": 1,
+      "first_failures": [
+        "archive.ad_grads.r_over_l: expected a finite float without coercion"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "archive_path_traversal",
+      "accepts": false,
+      "failure_count": 2,
+      "first_failures": [
+        "archive.path: expected a repository-relative path",
+        "archive.path: expected a repository-relative path without traversal"
+      ],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    }
+  ],
+  "controls": [
+    {
+      "name": "canonical_regular",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "executable_source",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "100755",
+      "source_symlink_components": []
+    },
+    {
+      "name": "archive_internal_symlink",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    },
+    {
+      "name": "source_hardlink_internal",
+      "accepts": true,
+      "failure_count": 0,
+      "first_failures": [],
+      "source_git_mode": "100644",
+      "source_symlink_components": []
+    }
+  ],
+  "limitations": [
+    "The audit changes filesystem and git metadata semantics only; it does not rerun the solver.",
+    "It cannot detect coherent fabrication of every raw numerical value.",
+    "It does not establish SUBOFF engineering accuracy or replace independent verification."
+  ]
+}

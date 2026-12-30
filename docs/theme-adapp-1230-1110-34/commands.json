@@ -1,0 +1,23 @@
+{
+  "schema": "tensorlbm.adapp.source-provenance-commands.v1",
+  "commands": [
+    {
+      "command": "pytest -q tests/test_theme_adapp_1230_1110_34_source_provenance.py",
+      "exit_code": 0,
+      "wall_s": 24.980981450527906,
+      "stdout_file": "pytest_new.txt"
+    },
+    {
+      "command": "pytest -q tests/test_theme_adapp_1230_0834_53_sensitivity_gate.py tests/test_theme_adapp_1230_0722_12_sensitivity_audit.py",
+      "exit_code": 1,
+      "wall_s": 35.62140402942896,
+      "stdout_file": "pytest_related.txt"
+    },
+    {
+      "command": "python3 tools/theme_adapp_1230_1110_34_source_provenance_audit.py --check docs/theme-adapp-1230-1110-34/source_provenance_after.json",
+      "exit_code": 0,
+      "wall_s": 4.539256568998098,
+      "stdout_file": "check.txt"
+    }
+  ]
+}
