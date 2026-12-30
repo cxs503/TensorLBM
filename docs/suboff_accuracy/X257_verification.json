@@ -1,0 +1,74 @@
+{
+  "commands": [
+    {
+      "command": "python3 tools/suboff_accuracy/x257_x252_audit_note_audit.py --check",
+      "exit_code": 0,
+      "name": "one_click_check",
+      "stderr_tail": "",
+      "stdout_tail": "{\"ok\": true, \"problems\": []}\n"
+    },
+    {
+      "command": "python3 -m pytest -q tools/suboff_accuracy/x252_test_x235_coherent_schema_audit.py tools/suboff_accuracy/x257_test_x252_audit_note_audit.py",
+      "exit_code": 0,
+      "name": "focused_and_related_pytest",
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 80%]\n.................                                                        [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n89 passed, 1 warning in 2.22s\n"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x257_x252_audit_note_audit.py tools/suboff_accuracy/x257_test_x252_audit_note_audit.py",
+      "exit_code": 0,
+      "name": "py_compile",
+      "stderr_tail": "",
+      "stdout_tail": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "name": "diff_check",
+      "stderr_tail": "",
+      "stdout_tail": ""
+    }
+  ],
+  "independent_review": "not_run",
+  "observed": {
+    "legal_controls_accepted": 11,
+    "persisted_output_mutations": 6,
+    "x252_correct_rejections": 3,
+    "x252_false_accepts": 5,
+    "x257_additional_rejections": 5,
+    "x257_strict_rejections": 8
+  },
+  "physical_accuracy": "not_applicable",
+  "prediction_match": false,
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "wall_seconds": 3.71
+  },
+  "schema": "x257_verification/v1",
+  "sha256": {
+    "docs/suboff_accuracy/X257_prereg.json": "57a836ace05c9c4325c61b99353bdfd8bd0ac2f1b5830ecf905e5377ba943c1d",
+    "docs/suboff_accuracy/X257_x252_audit_note_audit.json": "b21da905951cd1467ae8364446dbcbcf3a0363b2cf6e8b46ef62417ba1552d28",
+    "docs/suboff_accuracy/X257_x252_audit_note_audit.md": "2a6cf89a7a0100743b984e6a98c7c470b104df3c910bad84f174fd90ad9cb77a",
+    "tools/suboff_accuracy/x257_test_x252_audit_note_audit.py": "36472e03a6127f62e58d7dc23fecf41a87ad52ff297b73aadb018b3f9c4f99c1",
+    "tools/suboff_accuracy/x257_x252_audit_note_audit.py": "f71366afb3032e1b7bec11f6643dab5a86da1527b1667d203aea5bf5197ddd00"
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X257_prereg.json": [],
+    "docs/suboff_accuracy/X257_x252_audit_note_audit.json": [],
+    "docs/suboff_accuracy/X257_x252_audit_note_audit.md": [],
+    "tools/suboff_accuracy/x257_test_x252_audit_note_audit.py": [],
+    "tools/suboff_accuracy/x257_x252_audit_note_audit.py": []
+  },
+  "status": "implementation-complete-prediction-falsified-pending-independent-verification",
+  "tests": {
+    "failed": 0,
+    "passed": 89,
+    "skipped": 0,
+    "summary_line": "89 passed, 1 warning in 2.22s",
+    "warnings": 1
+  },
+  "verified_at": "2026-12-30T21:19:54.794019+00:00"
+}
