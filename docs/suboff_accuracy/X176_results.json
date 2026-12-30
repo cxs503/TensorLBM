@@ -1,0 +1,48 @@
+{
+  "lane": "X176",
+  "hypothesis": "H5: voxel stair-case error ∝ 1/L",
+  "method": "container micro-benchmark L=40/60/80, 200 steps, BGK D3Q19, U=0.05, tau=0.6",
+  "cases": [
+    {
+      "nx": 40,
+      "ny": 20,
+      "nz": 20,
+      "n_steps": 200,
+      "tau": 0.6,
+      "C_T_avg": 0.0,
+      "C_T_std": 0.0,
+      "elapsed_s": 7.819745779037476,
+      "diverged": false
+    },
+    {
+      "nx": 60,
+      "ny": 30,
+      "nz": 30,
+      "n_steps": 200,
+      "tau": 0.6,
+      "C_T_avg": 0.0,
+      "C_T_std": 0.0,
+      "elapsed_s": 22.8559832572937,
+      "diverged": false
+    },
+    {
+      "nx": 80,
+      "ny": 40,
+      "nz": 40,
+      "n_steps": 200,
+      "tau": 0.6,
+      "C_T_avg": 0.0,
+      "C_T_std": 0.0,
+      "elapsed_s": 31.842192888259888,
+      "diverged": false
+    }
+  ],
+  "fit": {
+    "model": "C_T = a * (1/L) + b",
+    "a": 0.0,
+    "b": 0.0,
+    "R2": 0.0,
+    "L_est_2pct": null
+  },
+  "note": "Container smoke test only; production validation requires far-end runs with ≥5 flow-throughs and stationarity checks."
+}
