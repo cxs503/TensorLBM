@@ -1,0 +1,32 @@
+{
+ "case": "ad_fast_path_minimal",
+ "L": 12.0,
+ "n_steps": 6,
+ "re": 1000.0,
+ "u_in": 0.06,
+ "rho0": 1.0,
+ "dtype": "float64",
+ "device": "cpu",
+ "solver": "gemm",
+ "form": "split",
+ "checkpoint": true,
+ "grid": [
+  25,
+  25,
+  72
+ ],
+ "tau": 0.50216,
+ "param": "l_over_d_mult",
+ "cd": 21.851358704742918,
+ "ad_grad": -10.398004021049056,
+ "fd_h": 0.001,
+ "cd_plus": 21.840975039864492,
+ "cd_minus": 21.861771077872667,
+ "fd_grad": -10.398019004087544,
+ "ad_fd_rel_err": 1.4409533269841823e-06,
+ "forward_s": 1.368783213198185,
+ "backward_s": 1.7918312400579453,
+ "torch_version": "2.7.1",
+ "ad_fd_rel_err_threshold": 0.0001,
+ "verdict": "PASS"
+}
