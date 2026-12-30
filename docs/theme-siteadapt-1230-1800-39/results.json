@@ -1,0 +1,891 @@
+{
+  "controls": {
+    "clean": {
+      "legacy_report": {
+        "base": {
+          "checks": [
+            {
+              "errors": [],
+              "name": "environment",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "tensorlbm",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "torch",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "numpy",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "wheel_match",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "smoke",
+              "status": "PASS"
+            }
+          ],
+          "duration_s": 6.392678711563349,
+          "environment": {
+            "cwd_shadow": false,
+            "expected_thread_count": 1,
+            "python_implementation": "CPython",
+            "python_version": "3.11.6",
+            "pythonpath_entry_count": 1,
+            "pythonpath_shadow_count": 0,
+            "sys_path_shadow_count": 0,
+            "thread_environment": {
+              "MKL_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1"
+            }
+          },
+          "execution": {
+            "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "mode": "single_process_child",
+            "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "threads": 1,
+            "wheel_file_count": 1620,
+            "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+          },
+          "finished_at": "2026-12-30T18:11:55Z",
+          "packages": {
+            "numpy": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1039,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.4.6",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": false,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+              "origin_within_expected_root": true,
+              "version": "2.4.6",
+              "version_matches": true
+            },
+            "tensorlbm": {
+              "direct_url_hash": null,
+              "direct_url_present": false,
+              "distribution_file_count": 1620,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "0.3.0",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+              "origin_within_expected_root": true,
+              "version": "0.3.0",
+              "version_matches": true
+            },
+            "torch": {
+              "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+              "direct_url_present": true,
+              "distribution_file_count": 6086,
+              "distribution_root_class": "site_packages",
+              "distribution_root_within_expected_root": true,
+              "distribution_version": "2.7.1",
+              "editable_install": false,
+              "expected_root_class": "site_packages",
+              "file_list_required": true,
+              "module_listed_by_distribution": true,
+              "origin_class": "expected_distribution",
+              "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+              "origin_within_expected_root": true,
+              "version": "2.7.1",
+              "version_matches": true
+            }
+          },
+          "schema_version": "1.0",
+          "smoke": {
+            "checks": [
+              {
+                "duration_s": 4.376600578427315,
+                "metrics": {
+                  "numpy_version": "2.4.6",
+                  "public_api_ok": true,
+                  "public_api_symbols": [
+                    "equilibrium",
+                    "macroscopic",
+                    "collide_bgk",
+                    "stream"
+                  ],
+                  "python_version": "3.11.6",
+                  "tensorlbm_version": "0.3.0",
+                  "torch_num_threads": 1,
+                  "torch_version": "2.7.1"
+                },
+                "name": "import",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.023773569613695145,
+                "metrics": {
+                  "inverse_residual_max": 4.440892098500626e-16,
+                  "matrix_size": 8,
+                  "numpy_linalg_inv_available": true,
+                  "rank": 8,
+                  "tolerance": 1e-12,
+                  "torch_linalg_inv_available": true
+                },
+                "name": "linalg",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.001325562596321106,
+                "metrics": {
+                  "absolute_max_error": 1.3322676295501878e-15,
+                  "dtype": "float64",
+                  "finite": true,
+                  "relative_max_error": 1.7935364305017586e-16,
+                  "shape": [
+                    16,
+                    19,
+                    13
+                  ],
+                  "tolerance": 1e-12
+                },
+                "name": "gemm",
+                "status": "PASS"
+              },
+              {
+                "duration_s": 0.0025999024510383606,
+                "metrics": {
+                  "finite": true,
+                  "grid": [
+                    16,
+                    16
+                  ],
+                  "mass_after": 255.69393143822828,
+                  "mass_before": 255.69393143822833,
+                  "mass_relative_drift": 2.2231039485792604e-16,
+                  "min_population": 0.02355551282146607,
+                  "reference_max_abs_error": 0.0,
+                  "tau": 0.8,
+                  "tolerance": 1e-12
+                },
+                "name": "single_step",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 4.404353499412537,
+            "environment": {
+              "numpy_version": "2.4.6",
+              "python_version": "3.11.6",
+              "tensorlbm_version": "0.3.0",
+              "torch_num_threads": 1,
+              "torch_version": "2.7.1"
+            },
+            "finished_at": "2026-12-30T18:11:53.860280+00:00",
+            "schema_version": "1.0",
+            "started_at": "2026-12-30T18:11:49.455925+00:00",
+            "suite": "tensorlbm.torch_wheel_smoke",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 4,
+              "skipped": 0,
+              "total": 4
+            }
+          },
+          "started_at": "2026-12-30T18:11:49Z",
+          "suite": "tensorlbm-installed-wheel-isolation-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 6,
+            "total": 6
+          },
+          "wheel_match": {
+            "file_count": 1620,
+            "matched_runtime_files": 1615,
+            "metadata_name": "tensorlbm",
+            "metadata_version": "0.3.0",
+            "mismatched_runtime_files": 0,
+            "missing_runtime_files": 0,
+            "runtime_file_count": 1615,
+            "sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+          }
+        },
+        "checks": [
+          {
+            "errors": [],
+            "name": "base_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "artifact_binding",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "runtime_inventory",
+            "status": "PASS"
+          }
+        ],
+        "execution": {
+          "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+          "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+          "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "threads": 1,
+          "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+        },
+        "inventory": {
+          "duplicate_wheel_members": [],
+          "errors": [],
+          "expected_runtime_files": 1615,
+          "expected_symlink_files": 0,
+          "expected_symlink_paths": [],
+          "extra_runtime_files": 0,
+          "extra_runtime_paths": [],
+          "installed_runtime_files": 1615,
+          "installed_special_files": [],
+          "installed_symlink_files": [],
+          "matched_runtime_files": 1615,
+          "mismatched_runtime_files": 0,
+          "mismatched_runtime_paths": [],
+          "missing_runtime_files": 0,
+          "missing_runtime_paths": [],
+          "overall": "PASS",
+          "unsafe_wheel_members": [],
+          "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7",
+          "wheel_symlink_members": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "overall": "PASS",
+      "residual_report": {
+        "checks": [
+          {
+            "errors": [],
+            "name": "legacy_gate",
+            "status": "PASS"
+          },
+          {
+            "errors": [],
+            "name": "residual_inventory",
+            "status": "PASS"
+          }
+        ],
+        "execution": {
+          "legacy_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+          "residual_gate_sha256": "4f704057a998c8f2b6cccd58d97aae8ce644a8f89e18c9ba3b586350d3aa4b4a",
+          "threads": 1,
+          "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+        },
+        "legacy": {
+          "base": {
+            "checks": [
+              {
+                "errors": [],
+                "name": "environment",
+                "status": "PASS"
+              },
+              {
+                "errors": [],
+                "name": "tensorlbm",
+                "status": "PASS"
+              },
+              {
+                "errors": [],
+                "name": "torch",
+                "status": "PASS"
+              },
+              {
+                "errors": [],
+                "name": "numpy",
+                "status": "PASS"
+              },
+              {
+                "errors": [],
+                "name": "wheel_match",
+                "status": "PASS"
+              },
+              {
+                "errors": [],
+                "name": "smoke",
+                "status": "PASS"
+              }
+            ],
+            "duration_s": 6.392678711563349,
+            "environment": {
+              "cwd_shadow": false,
+              "expected_thread_count": 1,
+              "python_implementation": "CPython",
+              "python_version": "3.11.6",
+              "pythonpath_entry_count": 1,
+              "pythonpath_shadow_count": 0,
+              "sys_path_shadow_count": 0,
+              "thread_environment": {
+                "MKL_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1"
+              }
+            },
+            "execution": {
+              "gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+              "mode": "single_process_child",
+              "subject_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+              "threads": 1,
+              "wheel_file_count": 1620,
+              "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+            },
+            "finished_at": "2026-12-30T18:11:55Z",
+            "packages": {
+              "numpy": {
+                "direct_url_hash": null,
+                "direct_url_present": false,
+                "distribution_file_count": 1039,
+                "distribution_root_class": "site_packages",
+                "distribution_root_within_expected_root": true,
+                "distribution_version": "2.4.6",
+                "editable_install": false,
+                "expected_root_class": "site_packages",
+                "file_list_required": false,
+                "module_listed_by_distribution": true,
+                "origin_class": "expected_distribution",
+                "origin_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+                "origin_within_expected_root": true,
+                "version": "2.4.6",
+                "version_matches": true
+              },
+              "tensorlbm": {
+                "direct_url_hash": null,
+                "direct_url_present": false,
+                "distribution_file_count": 1620,
+                "distribution_root_class": "site_packages",
+                "distribution_root_within_expected_root": true,
+                "distribution_version": "0.3.0",
+                "editable_install": false,
+                "expected_root_class": "site_packages",
+                "file_list_required": true,
+                "module_listed_by_distribution": true,
+                "origin_class": "expected_distribution",
+                "origin_sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+                "origin_within_expected_root": true,
+                "version": "0.3.0",
+                "version_matches": true
+              },
+              "torch": {
+                "direct_url_hash": "72bf08aad6b1788157fad464720e65c9504a95fec10223b97e6daf3dc6826404",
+                "direct_url_present": true,
+                "distribution_file_count": 6086,
+                "distribution_root_class": "site_packages",
+                "distribution_root_within_expected_root": true,
+                "distribution_version": "2.7.1",
+                "editable_install": false,
+                "expected_root_class": "site_packages",
+                "file_list_required": true,
+                "module_listed_by_distribution": true,
+                "origin_class": "expected_distribution",
+                "origin_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+                "origin_within_expected_root": true,
+                "version": "2.7.1",
+                "version_matches": true
+              }
+            },
+            "schema_version": "1.0",
+            "smoke": {
+              "checks": [
+                {
+                  "duration_s": 4.376600578427315,
+                  "metrics": {
+                    "numpy_version": "2.4.6",
+                    "public_api_ok": true,
+                    "public_api_symbols": [
+                      "equilibrium",
+                      "macroscopic",
+                      "collide_bgk",
+                      "stream"
+                    ],
+                    "python_version": "3.11.6",
+                    "tensorlbm_version": "0.3.0",
+                    "torch_num_threads": 1,
+                    "torch_version": "2.7.1"
+                  },
+                  "name": "import",
+                  "status": "PASS"
+                },
+                {
+                  "duration_s": 0.023773569613695145,
+                  "metrics": {
+                    "inverse_residual_max": 4.440892098500626e-16,
+                    "matrix_size": 8,
+                    "numpy_linalg_inv_available": true,
+                    "rank": 8,
+                    "tolerance": 1e-12,
+                    "torch_linalg_inv_available": true
+                  },
+                  "name": "linalg",
+                  "status": "PASS"
+                },
+                {
+                  "duration_s": 0.001325562596321106,
+                  "metrics": {
+                    "absolute_max_error": 1.3322676295501878e-15,
+                    "dtype": "float64",
+                    "finite": true,
+                    "relative_max_error": 1.7935364305017586e-16,
+                    "shape": [
+                      16,
+                      19,
+                      13
+                    ],
+                    "tolerance": 1e-12
+                  },
+                  "name": "gemm",
+                  "status": "PASS"
+                },
+                {
+                  "duration_s": 0.0025999024510383606,
+                  "metrics": {
+                    "finite": true,
+                    "grid": [
+                      16,
+                      16
+                    ],
+                    "mass_after": 255.69393143822828,
+                    "mass_before": 255.69393143822833,
+                    "mass_relative_drift": 2.2231039485792604e-16,
+                    "min_population": 0.02355551282146607,
+                    "reference_max_abs_error": 0.0,
+                    "tau": 0.8,
+                    "tolerance": 1e-12
+                  },
+                  "name": "single_step",
+                  "status": "PASS"
+                }
+              ],
+              "duration_s": 4.404353499412537,
+              "environment": {
+                "numpy_version": "2.4.6",
+                "python_version": "3.11.6",
+                "tensorlbm_version": "0.3.0",
+                "torch_num_threads": 1,
+                "torch_version": "2.7.1"
+              },
+              "finished_at": "2026-12-30T18:11:53.860280+00:00",
+              "schema_version": "1.0",
+              "started_at": "2026-12-30T18:11:49.455925+00:00",
+              "suite": "tensorlbm.torch_wheel_smoke",
+              "summary": {
+                "failed": 0,
+                "overall": "PASS",
+                "passed": 4,
+                "skipped": 0,
+                "total": 4
+              }
+            },
+            "started_at": "2026-12-30T18:11:49Z",
+            "suite": "tensorlbm-installed-wheel-isolation-gate",
+            "summary": {
+              "failed": 0,
+              "overall": "PASS",
+              "passed": 6,
+              "total": 6
+            },
+            "wheel_match": {
+              "file_count": 1620,
+              "matched_runtime_files": 1615,
+              "metadata_name": "tensorlbm",
+              "metadata_version": "0.3.0",
+              "mismatched_runtime_files": 0,
+              "missing_runtime_files": 0,
+              "runtime_file_count": 1615,
+              "sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+            }
+          },
+          "checks": [
+            {
+              "errors": [],
+              "name": "base_gate",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "artifact_binding",
+              "status": "PASS"
+            },
+            {
+              "errors": [],
+              "name": "runtime_inventory",
+              "status": "PASS"
+            }
+          ],
+          "execution": {
+            "base_gate_sha256": "4d7f44914c7ad54f2e70e4baedc81f3fd84f25ef213b607bf6cad1cfe3a1b5c7",
+            "smoke_sha256": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0",
+            "strict_gate_sha256": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+            "threads": 1,
+            "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+          },
+          "inventory": {
+            "duplicate_wheel_members": [],
+            "errors": [],
+            "expected_runtime_files": 1615,
+            "expected_symlink_files": 0,
+            "expected_symlink_paths": [],
+            "extra_runtime_files": 0,
+            "extra_runtime_paths": [],
+            "installed_runtime_files": 1615,
+            "installed_special_files": [],
+            "installed_symlink_files": [],
+            "matched_runtime_files": 1615,
+            "mismatched_runtime_files": 0,
+            "mismatched_runtime_paths": [],
+            "missing_runtime_files": 0,
+            "missing_runtime_paths": [],
+            "overall": "PASS",
+            "unsafe_wheel_members": [],
+            "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7",
+            "wheel_symlink_members": []
+          },
+          "schema_version": "1.0",
+          "suite": "tensorlbm-strict-wheel-runtime-inventory-gate",
+          "summary": {
+            "failed": 0,
+            "overall": "PASS",
+            "passed": 3,
+            "total": 3
+          }
+        },
+        "residual_inventory": {
+          "control_character_paths": [],
+          "errors": [],
+          "executable_permission_drift_paths": [],
+          "hardlinked_runtime_paths": [],
+          "hidden_pycache_paths": [],
+          "installed_special_permission_paths": [],
+          "legacy_errors": [],
+          "legacy_overall": "PASS",
+          "overall": "PASS",
+          "wheel_special_member_paths": [],
+          "wheel_special_permission_paths": []
+        },
+        "schema_version": "1.0",
+        "suite": "tensorlbm-residual-wheel-runtime-inventory-gate",
+        "summary": {
+          "failed": 0,
+          "overall": "PASS",
+          "passed": 2,
+          "total": 2
+        }
+      },
+      "wheel_sha256": "f68ef7851a2a13eccfd9d239a3aeee8304ea0a7904dc454dbef3bcb6bba3c8e7"
+    },
+    "generated_pycache": {
+      "errors": [],
+      "overall": "PASS"
+    },
+    "serialization": [
+      {
+        "id": "compact",
+        "old_accepted": true,
+        "strict_accepted": true
+      },
+      {
+        "id": "indent_two",
+        "old_accepted": true,
+        "strict_accepted": true
+      },
+      {
+        "id": "sorted_keys",
+        "old_accepted": true,
+        "strict_accepted": true
+      },
+      {
+        "id": "ascii_escaped",
+        "old_accepted": true,
+        "strict_accepted": true
+      },
+      {
+        "id": "trailing_newline",
+        "old_accepted": true,
+        "strict_accepted": true
+      },
+      {
+        "id": "reordered_keys",
+        "old_accepted": true,
+        "strict_accepted": true
+      }
+    ],
+    "source_shadow": {
+      "overall": "FAIL"
+    }
+  },
+  "mutations": [
+    {
+      "description": "replace an expected runtime file with a same-content hard link",
+      "finding_field": "hardlinked_runtime_paths",
+      "id": "hardlinked_runtime_file",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "high",
+      "strict_errors": [
+        "hardlinked runtime files"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "hide an unlisted Python source file under __pycache__",
+      "finding_field": "hidden_pycache_paths",
+      "id": "pycache_source_file",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "high",
+      "strict_errors": [
+        "hidden non-bytecode pycache payloads"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "hide unlisted package data under __pycache__",
+      "finding_field": "hidden_pycache_paths",
+      "id": "pycache_data_file",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "medium",
+      "strict_errors": [
+        "hidden non-bytecode pycache payloads"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "hide Python source in a nested directory below __pycache__",
+      "finding_field": "hidden_pycache_paths",
+      "id": "nested_pycache_source",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "high",
+      "strict_errors": [
+        "hidden non-bytecode pycache payloads"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "add a regular file named __pycache__ inside the runtime package",
+      "finding_field": "hidden_pycache_paths",
+      "id": "pycache_named_regular_file",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "medium",
+      "strict_errors": [
+        "hidden non-bytecode pycache payloads"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "set special permission bits on an expected runtime file",
+      "finding_field": "installed_special_permission_paths",
+      "id": "setuid_runtime_file",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "critical",
+      "strict_errors": [
+        "installed special permission bits",
+        "executable permission drift"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "add executable permission to an expected non-executable runtime file",
+      "finding_field": "executable_permission_drift_paths",
+      "id": "executable_runtime_file",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "high",
+      "strict_errors": [
+        "executable permission drift"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "595d98f3a24465c85c483548d2767cce5cd22df2c8b918f9756ccbccd58198bc"
+    },
+    {
+      "description": "declare a runtime wheel member as a FIFO while installing regular bytes",
+      "finding_field": "wheel_special_member_paths",
+      "id": "wheel_fifo_member",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "critical",
+      "strict_errors": [
+        "special wheel member types"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "9c7b93204eb0866af3984bfc76eb753751acfa5b4817d9868587634995a821d6"
+    },
+    {
+      "description": "declare a runtime wheel member as a directory while installing a regular file",
+      "finding_field": "wheel_special_member_paths",
+      "id": "wheel_directory_member",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "high",
+      "strict_errors": [
+        "executable permission drift",
+        "special wheel member types"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "8f8da1bce2afa9e02f41581095b74d946526f64021196cece3e93421a4e6bcdd"
+    },
+    {
+      "description": "add a runtime wheel member and installed file with a control character in its path",
+      "finding_field": "control_character_paths",
+      "id": "wheel_control_character_path",
+      "kind": "artifact",
+      "old_accepted": true,
+      "old_result": "PASS",
+      "severity": "high",
+      "strict_errors": [
+        "control character paths"
+      ],
+      "strict_rejected": true,
+      "strict_result": "FAIL",
+      "wheel_sha256": "6fbc5754fda640eb1330f395deea2be13120ca358614abb7c5e3206dc59e8855"
+    },
+    {
+      "description": "duplicate a missing runtime path while preserving counts",
+      "id": "duplicate_missing_path",
+      "kind": "report",
+      "old_accepted": true,
+      "old_error": null,
+      "old_result": "ACCEPT",
+      "severity": "high",
+      "strict_error": "inventory.missing_runtime_paths duplicate rows",
+      "strict_rejected": true,
+      "strict_result": "REJECT"
+    },
+    {
+      "description": "place the same path in both missing and mismatched lists",
+      "id": "overlapping_path_lists",
+      "kind": "report",
+      "old_accepted": true,
+      "old_error": null,
+      "old_result": "ACCEPT",
+      "severity": "high",
+      "strict_error": "inventory path lists overlap",
+      "strict_rejected": true,
+      "strict_result": "REJECT"
+    },
+    {
+      "description": "use a parent-directory traversal as a missing runtime path",
+      "id": "unsafe_missing_path",
+      "kind": "report",
+      "old_accepted": true,
+      "old_error": null,
+      "old_result": "ACCEPT",
+      "severity": "critical",
+      "strict_error": "inventory.missing_runtime_paths paths",
+      "strict_rejected": true,
+      "strict_result": "REJECT"
+    },
+    {
+      "description": "use a repeated-separator noncanonical runtime path",
+      "id": "noncanonical_missing_path",
+      "kind": "report",
+      "old_accepted": true,
+      "old_error": null,
+      "old_result": "ACCEPT",
+      "severity": "medium",
+      "strict_error": "inventory.missing_runtime_paths paths",
+      "strict_rejected": true,
+      "strict_result": "REJECT"
+    },
+    {
+      "description": "duplicate an inventory error while preserving status",
+      "id": "duplicate_inventory_errors",
+      "kind": "report",
+      "old_accepted": true,
+      "old_error": null,
+      "old_result": "ACCEPT",
+      "severity": "medium",
+      "strict_error": "inventory errors are not derived from findings",
+      "strict_rejected": true,
+      "strict_result": "REJECT"
+    },
+    {
+      "description": "replace an integer summary count with a boolean of equal value",
+      "id": "boolean_summary_count",
+      "kind": "report",
+      "old_accepted": true,
+      "old_error": null,
+      "old_result": "ACCEPT",
+      "severity": "high",
+      "strict_error": "summary count types",
+      "strict_rejected": true,
+      "strict_result": "REJECT"
+    }
+  ],
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "0a404f02293c911ec30d92e829d72a36bdf86354",
+    "files": {
+      "benchmarks/theme-siteadapt-1230-0507-57_wheel_inventory_audit.py": "b58f9cf3a1b2b433dc771300c8cf27946d2f2708b61175a3ec7b07d83c5ea7b8",
+      "benchmarks/theme-siteadapt-1230-1800-39_wheel_inventory_residual_audit.py": "9f5b363560d1c318e5a972fc3c5902406336c8c20e1d1fa80dbcf30bd062a4fc",
+      "tools/theme-siteadapt-1230-0507-57_wheel_inventory_gate.py": "bf7b236bb0592f503ad29a59865a406a224cf6ee5a14ebb4b74cd9d224c59643",
+      "tools/theme-siteadapt-1230-1800-39_wheel_inventory_residual_gate.py": "4f704057a998c8f2b6cccd58d97aae8ce644a8f89e18c9ba3b586350d3aa4b4a",
+      "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py": "d14acf9f921f59db449ca45c5d986ff1218676e826068ba319a10fb9b6b0f9c0"
+    },
+    "git_available": true
+  },
+  "suite": "tensorlbm-residual-wheel-inventory-audit",
+  "summary": {
+    "artifact_mutation_count": 10,
+    "clean_overall": "PASS",
+    "generated_pycache_overall": "PASS",
+    "mutation_count": 16,
+    "old_false_accept_count": 16,
+    "report_mutation_count": 6,
+    "serialization_accepted_count": 6,
+    "serialization_control_count": 6,
+    "source_shadow_overall": "FAIL",
+    "strict_rejected_count": 16
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tools/theme-siteadapt-1230-1800-39_wheel_inventory_residual_gate.py": [],
+  "benchmarks/theme-siteadapt-1230-1800-39_wheel_inventory_residual_audit.py": [],
+  "tests/test_theme-siteadapt-1230-1800-39_wheel_inventory_residual_gate.py": [],
+  "docs/theme-siteadapt-1230-1800-39/README.md": [],
+  "docs/theme-siteadapt-1230-1800-39/check.txt": [],
+  "docs/theme-siteadapt-1230-1800-39/commands.txt": [],
+  "docs/theme-siteadapt-1230-1800-39/pytest.txt": [],
+  "docs/theme-siteadapt-1230-1800-39/regression.txt": [],
+  "docs/theme-siteadapt-1230-1800-39/results.json": []
+}
