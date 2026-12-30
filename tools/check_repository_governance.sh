@@ -22,3 +22,7 @@ python tools/check_benchmark_manuals.py
 python tests/test_benchmark_registry.py -v
 python tools/benchmark_registry.py
 python benchmarks/status_ledger.py --check --check-artifacts
+python3 tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py \
+  --policy tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet_policy.json
+python3 tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py \
+  --policy tools/theme-siteadapt-1230-1632-81_snapshot_policy.json

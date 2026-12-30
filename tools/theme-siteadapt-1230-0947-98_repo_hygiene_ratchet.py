@@ -29,7 +29,7 @@ import hashlib
 import json
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any, Sequence
 
 TASK_KEY = "theme-siteadapt-1230-0947-98"
@@ -56,6 +56,9 @@ HEAVY_SUFFIXES = (
     ".pickle",
     ".pt",
     ".pth",
+    ".ckpt",
+    ".onnx",
+    ".safetensors",
 )
 
 # Snapshot/checkpoint directory names (union of the 2301-90 and 1922-24 sets).
@@ -124,6 +127,48 @@ class RatchetError(ValueError):
 
 def _is_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _reject_duplicate_keys(pairs: Sequence[tuple[str, Any]]) -> dict[str, Any]:
+    """Build a JSON object while rejecting ambiguous duplicate keys."""
+
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise RatchetError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite(token: str) -> None:
+    """Reject JavaScript-style non-finite JSON constants."""
+
+    raise RatchetError(f"non-finite JSON constant: {token}")
+
+
+def _validate_max_bytes(value: Any) -> None:
+    if not _is_int(value) or not 0 < value <= DEFAULT_MAX_BYTES:
+        raise RatchetError(
+            f"policy max_bytes must be an integer in [1, {DEFAULT_MAX_BYTES}]"
+        )
+
+
+def _valid_policy_path(path: Any) -> bool:
+    """Return whether *path* is a portable, canonical repository-relative path."""
+
+    if not isinstance(path, str) or not path or "\x00" in path or "\\" in path:
+        return False
+    if path.startswith("/") or PureWindowsPath(path).drive:
+        return False
+    return all(part not in ("", ".", "..") for part in path.split("/"))
+
+
+def _valid_sha256(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(char in "0123456789abcdef" for char in value)
+    )
 
 
 def _run_git(
@@ -272,45 +317,69 @@ def _finding(kind: str, path: str, reason: str, **extra: Any) -> dict[str, Any]:
 
 
 def load_policy(path: Path) -> dict[str, Any]:
-    """Load and validate a frozen ratchet policy document."""
+    """Load and strictly validate a frozen ratchet policy document."""
 
     with path.open("r", encoding="utf-8") as handle:
-        policy = json.load(handle)
+        policy = json.load(
+            handle,
+            object_pairs_hook=_reject_duplicate_keys,
+            parse_constant=_reject_nonfinite,
+        )
     if not isinstance(policy, dict):
         raise RatchetError("policy root must be an object")
-    missing = POLICY_KEYS - set(policy)
-    if missing:
-        raise RatchetError(f"policy missing keys: {sorted(missing)}")
-    if policy["schema_version"] != SCHEMA_VERSION:
-        raise RatchetError(f"unsupported policy schema_version: {policy['schema_version']!r}")
-    if not _is_int(policy["max_bytes"]) or policy["max_bytes"] <= 0:
-        raise RatchetError("policy max_bytes must be a positive integer")
-    for key in ("heavy_suffixes", "snapshot_dir_names"):
-        value = policy[key]
-        if not isinstance(value, list) or not all(isinstance(v, str) and v for v in value):
-            raise RatchetError(f"policy {key} must be a list of non-empty strings")
+    if set(policy) != POLICY_KEYS:
+        missing = sorted(POLICY_KEYS - set(policy))
+        extra = sorted(set(policy) - POLICY_KEYS)
+        raise RatchetError(f"policy keys mismatch: missing={missing}, extra={extra}")
+    if (
+        not _is_int(policy["schema_version"])
+        or policy["schema_version"] != SCHEMA_VERSION
+    ):
+        raise RatchetError(
+            f"unsupported policy schema_version: {policy['schema_version']!r}"
+        )
+    if policy["task_key"] != TASK_KEY:
+        raise RatchetError("policy task_key does not match the ratchet contract")
+    _validate_max_bytes(policy["max_bytes"])
+    if policy["heavy_suffixes"] != list(HEAVY_SUFFIXES):
+        raise RatchetError("policy heavy_suffixes does not match the ratchet contract")
+    if policy["snapshot_dir_names"] != sorted(SNAPSHOT_DIR_NAMES):
+        raise RatchetError(
+            "policy snapshot_dir_names does not match the ratchet contract"
+        )
+
     allowlist = policy["allowlist"]
     if not isinstance(allowlist, list):
         raise RatchetError("policy allowlist must be a list")
-    seen: set[str] = set()
+    previous: str | None = None
     for entry in allowlist:
         if not isinstance(entry, dict) or set(entry) != {"path", "size_bytes", "sha256"}:
-            raise RatchetError("allowlist entry must have exactly path/size_bytes/sha256")
-        if not isinstance(entry["path"], str) or not entry["path"]:
-            raise RatchetError("allowlist path must be a non-empty string")
+            raise RatchetError(
+                "allowlist entry must have exactly path/size_bytes/sha256"
+            )
+        entry_path = entry["path"]
+        if not _valid_policy_path(entry_path):
+            raise RatchetError(
+                "allowlist path must be a canonical repository-relative path"
+            )
+        if not is_heavy_path(entry_path):
+            raise RatchetError(f"allowlist path is not heavy: {entry_path}")
+        if previous is not None and entry_path <= previous:
+            raise RatchetError("allowlist paths must be unique and sorted")
+        previous = entry_path
         if not _is_int(entry["size_bytes"]) or entry["size_bytes"] < 0:
             raise RatchetError("allowlist size_bytes must be a non-negative integer")
-        if not isinstance(entry["sha256"], str) or len(entry["sha256"]) != 64:
-            raise RatchetError("allowlist sha256 must be a 64-hex string")
-        if entry["path"] in seen:
-            raise RatchetError(f"duplicate allowlist path: {entry['path']}")
-        seen.add(entry["path"])
+        if not _valid_sha256(entry["sha256"]):
+            raise RatchetError(
+                "allowlist sha256 must be a 64-character lowercase hex string"
+            )
     return policy
 
 
 def build_policy(root: Path, max_bytes: int = DEFAULT_MAX_BYTES) -> dict[str, Any]:
     """Freeze the current Git index inventory into a ratchet policy document."""
 
+    _validate_max_bytes(max_bytes)
     entries = index_entries(root)
     sizes = _blob_sizes(root, entries)
     heavy_entries = [
