@@ -1,0 +1,66 @@
+{
+  "schema": "suboff-accuracy/x239-verification/v1",
+  "lane": "X239",
+  "generated_at": "2026-12-30T19:24:40.080050+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x239_x88_type_contract_audit.py --check",
+      "exit_code": 0,
+      "pass": true,
+      "problems": [],
+      "target_gate_pass": false,
+      "summary": {
+        "mutation_classes": 12,
+        "x88_false_accepts": 12,
+        "x239_rejections": 12,
+        "crashes": 0,
+        "legal_controls": 6,
+        "legal_control_accepts": 6,
+        "baseline_x88_ok": true,
+        "baseline_x239_ok": true,
+        "independent_reproduction_ok": true,
+        "pass": true
+      }
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x82_test_uncertainty_sensitivity.py tools/suboff_accuracy/x88_test_x82_contract_audit.py tools/suboff_accuracy/x239_test_x88_type_contract_audit.py",
+      "exit_code": 0,
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0,
+      "warning": "third-party pytest deprecation warning"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_scans": [
+    {
+      "file": "tools/suboff_accuracy/x239_x88_type_contract_audit.py",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "file": "tools/suboff_accuracy/x239_test_x88_type_contract_audit.py",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "file": "docs/suboff_accuracy/X239_x88_type_contract_audit.json",
+      "exit_code": 0,
+      "result": "[]"
+    },
+    {
+      "file": "docs/suboff_accuracy/X239_x88_type_contract_audit.md",
+      "exit_code": 0,
+      "result": "[]"
+    }
+  ],
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "solver_steps": 0,
+  "physical_C_T_error_lt_3pct": null,
+  "physical_C_T_error_reason": "Not evaluated: no stationary solver result or qualified experimental comparison.",
+  "independent_review": "pending"
+}
