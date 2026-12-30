@@ -1,0 +1,48 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x187.report_receipt.v1",
+  "created_at": "2026-12-30T12:45:27.803831+00:00",
+  "title": "DONE — X187 audits X145 GEMM evidence: 18/18 mutations rejected, max error 7.06e-08",
+  "mission_id": 36747,
+  "http_status": 200,
+  "submission_id": "59e3a6f5d44f43c8a9f3513ee0758c32",
+  "report_id": 40296,
+  "ok": true,
+  "ledger_ok": true,
+  "ledger_error": null,
+  "readback": {
+    "ok": true,
+    "record_missing": false,
+    "codes": [],
+    "checks": [
+      {
+        "field": "markdown",
+        "ok": true,
+        "expected_digest": "190ec449e7fdaf0b0529c334a463887a456b18253c22e4d28b2203ef67baf193",
+        "observed_digest": "190ec449e7fdaf0b0529c334a463887a456b18253c22e4d28b2203ef67baf193",
+        "code": "",
+        "detail": ""
+      },
+      {
+        "field": "figures",
+        "ok": true,
+        "expected_digest": "7a703fedccd1fd277c5b252ea230802a6d81ef8ac6b5b588b8003682df143055",
+        "observed_digest": "7a703fedccd1fd277c5b252ea230802a6d81ef8ac6b5b588b8003682df143055",
+        "code": "",
+        "detail": ""
+      },
+      {
+        "field": "mission_id",
+        "ok": true,
+        "expected_digest": "49d085eed1edaf549dfd412a76abd7de3ab64110f8762600432130d8a429b814",
+        "observed_digest": "49d085eed1edaf549dfd412a76abd7de3ab64110f8762600432130d8a429b814",
+        "code": "",
+        "detail": ""
+      }
+    ],
+    "checked_fields": [
+      "markdown",
+      "figures",
+      "mission_id"
+    ]
+  }
+}
