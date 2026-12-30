@@ -24,10 +24,46 @@ SPALDING_KAPPA = 0.4
 SPALDING_A = 0.1108
 
 
+def _spalding_damping(ku: torch.Tensor) -> torch.Tensor:
+    """Evaluate ``exp(ku)-1-ku-ku^2/2-ku^3/6`` without small-ku cancellation."""
+    direct = torch.exp(ku) - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
+    series = ku.pow(4) * (
+        1.0 / 24.0
+        + ku
+        * (
+            1.0 / 120.0
+            + ku
+            * (
+                1.0 / 720.0
+                + ku * (1.0 / 5040.0 + ku * (1.0 / 40320.0 + ku / 362880.0))
+            )
+        )
+    )
+    return torch.where(ku < 1.0e-3, series, direct)
+
+
+def _spalding_damping_derivative(ku: torch.Tensor) -> torch.Tensor:
+    """Derivative of the damping term with respect to ``ku``."""
+    direct = torch.exp(ku) - 1.0 - ku - 0.5 * ku.square()
+    series = ku.pow(3) * (
+        1.0 / 6.0
+        + ku
+        * (
+            1.0 / 24.0
+            + ku
+            * (
+                1.0 / 120.0
+                + ku * (1.0 / 720.0 + ku * (1.0 / 5040.0 + ku / 40320.0))
+            )
+        )
+    )
+    return torch.where(ku < 1.0e-3, series, direct)
+
+
 def spalding_y_plus(u_plus: torch.Tensor) -> torch.Tensor:
     """Spalding unified law ``y+ = f(u+)``."""
     ku = SPALDING_KAPPA * u_plus.clamp(min=0.0, max=60.0)
-    return u_plus + SPALDING_A * (torch.exp(ku) - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0)
+    return u_plus + SPALDING_A * _spalding_damping(ku)
 
 
 class _SpaldingUPlus(torch.autograd.Function):
@@ -51,12 +87,7 @@ class _SpaldingUPlus(torch.autograd.Function):
     def backward(ctx, grad_output):
         y_plus, root = ctx.saved_tensors
         ku = SPALDING_KAPPA * root
-        dy_du_plus = 1.0 + SPALDING_A * (
-            SPALDING_KAPPA * torch.exp(ku)
-            - SPALDING_KAPPA
-            - SPALDING_KAPPA**2 * root
-            - 0.5 * SPALDING_KAPPA**3 * root.square()
-        )
+        dy_du_plus = 1.0 + SPALDING_A * SPALDING_KAPPA * _spalding_damping_derivative(ku)
         upper = spalding_y_plus(torch.full_like(y_plus, 60.0))
         active = (y_plus >= 0.0) & (y_plus < upper)
         grad = torch.where(active, grad_output / dy_du_plus, torch.zeros_like(grad_output))
@@ -66,8 +97,9 @@ class _SpaldingUPlus(torch.autograd.Function):
 def spalding_u_plus_from_y_plus(y_plus: torch.Tensor, iterations: int = 40) -> torch.Tensor:
     """Invert Spalding's monotone law by vectorised bisection.
 
-    The forward values are unchanged; the custom backward differentiates the
-    inverse law analytically instead of the Boolean bracket selections.
+    The bisection algorithm and ordinary-range values are unchanged; the
+    custom backward differentiates the inverse law analytically instead of the
+    Boolean bracket selections.  Small-argument damping uses a stable series.
     """
     return _SpaldingUPlus.apply(y_plus, iterations)
 
@@ -78,19 +110,33 @@ class _SpaldingFrictionVelocity(torch.autograd.Function):
     @staticmethod
     def forward(ctx, tangential_speed, wall_distance, nu, iterations):
         speed = tangential_speed.clamp_min(0.0)
-        active = speed > 1e-14
-        # Keep the established forward algorithm unchanged.  Differentiating
-        # these Boolean bisection selections directly does not produce the
-        # derivative of the root: the final bracket can retain only a fraction
-        # of the initial upper-bound gradient (and zero for ``nu``).
-        low = torch.full_like(speed, 1e-12)
-        high = torch.maximum(speed, torch.sqrt(nu * speed / wall_distance).clamp_min(1e-10))
+        active = speed > 0.0
+        # Keep the established forward algorithm unchanged for ordinary
+        # speeds.  Below the former 1e-14 activation floor, scale the bracket
+        # with the viscous root estimate instead of silently returning zero.
+        # Differentiating these Boolean bisection selections directly does not
+        # produce the derivative of the root: the final bracket can retain only
+        # a fraction of the initial upper-bound gradient (and zero for ``nu``).
+        viscous = torch.sqrt(nu * speed / wall_distance)
+        low = torch.where(
+            active,
+            torch.minimum(torch.full_like(speed, 1e-12), 0.25 * viscous),
+            torch.zeros_like(speed),
+        )
+        high = torch.where(
+            active,
+            torch.maximum(speed, viscous),
+            torch.full_like(speed, 1e-10),
+        )
+        safe = torch.ones_like(speed)
         for _ in range(8):
-            g_high = spalding_y_plus(speed / high.clamp_min(1e-20)) - wall_distance * high / nu
+            denominator = torch.where(active, high, safe)
+            g_high = spalding_y_plus(speed / denominator) - wall_distance * high / nu
             high = torch.where(g_high > 0.0, 2.0 * high, high)
         for _ in range(iterations):
             mid = 0.5 * (low + high)
-            g_mid = spalding_y_plus(speed / mid.clamp_min(1e-20)) - wall_distance * mid / nu
+            denominator = torch.where(active, mid, safe)
+            g_mid = spalding_y_plus(speed / denominator) - wall_distance * mid / nu
             low = torch.where(g_mid > 0.0, mid, low)
             high = torch.where(g_mid > 0.0, high, mid)
         root = torch.where(active, 0.5 * (low + high), torch.zeros_like(speed))
@@ -100,18 +146,16 @@ class _SpaldingFrictionVelocity(torch.autograd.Function):
     @staticmethod
     def backward(ctx, grad_output):
         speed, distance, nu, root = ctx.saved_tensors
-        active = speed > 1e-14
+        active = speed > 0.0
         ones = torch.ones_like(root)
         x = torch.where(active, root, ones)
         z = distance * x / nu
-        u_plus = spalding_u_plus_from_y_plus(z)
+        # At the solved root, the wall-law argument is exactly speed / root.
+        # Using that identity avoids a second bisection whose absolute bracket
+        # floor would corrupt gradients at very small positive speeds.
+        u_plus = speed / x
         ku = SPALDING_KAPPA * u_plus
-        dy_du_plus = 1.0 + SPALDING_A * (
-            SPALDING_KAPPA * torch.exp(ku)
-            - SPALDING_KAPPA
-            - SPALDING_KAPPA**2 * u_plus
-            - 0.5 * SPALDING_KAPPA**3 * u_plus.square()
-        )
+        dy_du_plus = 1.0 + SPALDING_A * SPALDING_KAPPA * _spalding_damping_derivative(ku)
         # The production inverse clamps u+ to 60.  Beyond that range the
         # forward is constant with respect to y+, so its local derivative is
         # zero rather than the analytic inverse slope.
@@ -145,11 +189,17 @@ def solve_spalding_friction_velocity(
 ) -> torch.Tensor:
     """Solve ``u2/u_tau`` and ``y2*u_tau/nu`` on the Spalding curve.
 
-    The forward remains the production vectorised bisection.  A custom
-    backward applies the implicit function theorem, so a scalar learnable
-    ``nu`` receives the derivative of the physical root rather than the
-    derivative of the bracket-selection algorithm.
+    The production vectorised bisection is retained.  Ordinary-speed forward
+    values remain bitwise unchanged, while positive speeds below the former
+    activation floor use a scaled bracket.  A custom backward applies the
+    implicit function theorem, so a scalar learnable ``nu`` receives the
+    derivative of the physical root rather than the derivative of the
+    bracket-selection algorithm.
     """
+    if not isinstance(tangential_speed, torch.Tensor):
+        raise TypeError("tangential_speed must be a torch.Tensor")
+    if isinstance(iterations, bool) or not isinstance(iterations, int) or iterations < 1:
+        raise ValueError("iterations must be a positive integer")
     speed = tangential_speed
     distance = torch.as_tensor(
         wall_distance,
@@ -157,6 +207,12 @@ def solve_spalding_friction_velocity(
         device=speed.device,
     ).expand_as(speed)
     nu_t = torch.as_tensor(nu, dtype=speed.dtype, device=speed.device)
+    if not bool(torch.isfinite(speed).all()):
+        raise ValueError("tangential_speed must be finite")
+    if not bool(torch.isfinite(distance).all()):
+        raise ValueError("wall_distance must be finite")
+    if not bool(torch.isfinite(nu_t).all()):
+        raise ValueError("nu must be finite")
     if bool((nu_t <= 0.0).any()):
         raise ValueError("nu must be positive")
     if bool((distance <= 0.0).any()):
