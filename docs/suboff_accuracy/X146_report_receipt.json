@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-30T05:08:24.744207+00:00",
+  "figure_sha256": "f25bcbfeae70835b9b497b8a6e776e5e382c11aac0980b1ec089997a3f4c3575",
+  "markdown_sha256": "13a4f33b424ef962f7f73f772b70f7a35371f594d0cb21afd6f676de14492629",
+  "mission_id": 36519,
+  "note": "Report published through the platform API; no physical C_T accuracy claim; pending independent review.",
+  "payload_bytes": 148052,
+  "post_response_keys": [
+    "created_at",
+    "created_by",
+    "figures",
+    "id",
+    "markdown",
+    "mission_id",
+    "ownership",
+    "readback",
+    "scenario_key",
+    "stage",
+    "status",
+    "summary",
+    "tags",
+    "title"
+  ],
+  "post_status": 200,
+  "readback_status": "published",
+  "report_id": 40061,
+  "title": "DONE — implementation complete, pending independent verification — inlet-profile tail delta 77.78%, 257 tests"
+}

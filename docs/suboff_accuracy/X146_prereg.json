@@ -1,0 +1,34 @@
+{
+  "lane": "X146",
+  "kind": "audit",
+  "target": "H4/X120 boundary-variant coverage",
+  "hypothesis": "X120/X133 的均匀平衡入口变体没有覆盖固定 bulk 速度下的非均匀入口剖面形状；在生产 SUBOFF 微型算例中，抛物线与 1/7 幂律入口会产生可测的 C_T 力史差，且该差异在 80 步内未必衰减到 2% 以下。",
+  "predicted_sign": "非均匀剖面相对均匀剖面的尾段 C_T 绝对差为正；方向性符号不预判，避免把微算例瞬态外推为主锚物理规律。",
+  "predicted_magnitude": "L=20/30 的尾段（后 20% 采样）相对差预计落在 0.5%–5%；晚/早绝对差衰减比预计 0.2–1.0。",
+  "distinguishing_experiment": "同一生产 runner、同一几何/Re/u_in/80 步下比较 production、uniform equilibrium inlet、等 bulk 抛物线入口、等 bulk 1/7 幂律入口；所有剖面仅改写 x- 入射 population，保持出射 population 不变；基线重复检验确定性；使用域长 FTT=2L/u 而非船长 FTT。",
+  "falsification_condition": "若两种非均匀剖面在两个 L 下的尾段相对差均 <=2%，且晚/早衰减比均 <0.8，则“入口剖面形状在微型尺度不可忽略”的假设证伪；若任一尾段差 >2% 或任一衰减比 >=0.8 且早段差 >0.1%，则判为不可忽略。",
+  "planned_runs": [
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 20 production",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 20 uniform",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 20 parabolic",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 20 power7",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 20 production --repeat",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 30 production",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 30 uniform",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 30 parabolic",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 30 power7",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --arm 30 production --repeat",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --assemble-raw",
+    "PYTHONPATH=src python3 tools/suboff_accuracy/x146_inlet_profile_sensitivity.py --check",
+    "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x146_test_inlet_profile_sensitivity.py"
+  ],
+  "resource_budget": {
+    "local_micro_runs": 10,
+    "steps_per_run": 80,
+    "max_L": 30,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0
+  },
+  "created_at": "2026-12-30T04:46:25.371644+00:00"
+}
