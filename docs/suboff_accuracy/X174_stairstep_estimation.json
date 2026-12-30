@@ -1,0 +1,59 @@
+{
+  "schema": "suboff-acc/x174-stairstep-estimation/v1",
+  "records": [
+    {
+      "tag": "x174_L20",
+      "L": 20,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 60,
+      "warm": 10,
+      "eps": 0.5,
+      "fx_mean_tail": 0.3690643310546875,
+      "ct": 1.1687948469657614,
+      "ftt": 333.33333333333337,
+      "warm_ftt": 0.029999999999999995,
+      "sample_ftt": 0.15,
+      "finite": true,
+      "stationary": "not_stationary",
+      "wall_s": 5.488100487738848
+    },
+    {
+      "tag": "x174_L30",
+      "L": 30,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 60,
+      "warm": 10,
+      "eps": 0.5,
+      "fx_mean_tail": 0.5129470825195312,
+      "ct": 1.624459088478295,
+      "ftt": 500.0,
+      "warm_ftt": 0.02,
+      "sample_ftt": 0.1,
+      "finite": true,
+      "stationary": "not_stationary",
+      "wall_s": 6.642882291227579
+    },
+    {
+      "tag": "x174_L40",
+      "L": 40,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "steps": 60,
+      "warm": 10,
+      "eps": 0.5,
+      "fx_mean_tail": 0.537017822265625,
+      "ct": 1.7006890413905407,
+      "ftt": 666.6666666666667,
+      "warm_ftt": 0.014999999999999998,
+      "sample_ftt": 0.075,
+      "finite": true,
+      "stationary": "not_stationary",
+      "wall_s": 9.362151112407446
+    }
+  ],
+  "p": -0.5588724523322939,
+  "L_for_2pct": 0.16362128941025608,
+  "sha256": "5ee8668761390f62bf6f239124047fb43866b96e180cb04bbac5b756e3db18d7"
+}
