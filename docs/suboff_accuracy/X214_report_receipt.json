@@ -1,0 +1,21 @@
+{
+  "engineering_acceptance": false,
+  "figure_count": 1,
+  "figure_sha256": "118a377d638990d3bb2c106046a32336e278ebae9ec06ba5c6cf133023352acf",
+  "http_status": 200,
+  "independent_review": "pending",
+  "markdown_sha256": "e2f86e875e0f5c04dc66233cc1976e2ab018b6e546788d42f8570862759c126a",
+  "payload_bytes": 60149,
+  "physical_C_T_claim": false,
+  "published_utc": "2026-12-30T17:07:39.921533+00:00",
+  "readback": {
+    "http_status": 200,
+    "id_matches": true,
+    "mission_id_matches": true,
+    "status": "published",
+    "title_matches": true
+  },
+  "report_id": 40433,
+  "schema": "suboff-x214-report-receipt/v1",
+  "title": "DONE — X214 audits X207 payload gate: 16/16 false accepts, 16/16 strict rejections"
+}
