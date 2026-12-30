@@ -1,0 +1,73 @@
+{
+  "checks_not_run": [
+    "long-run stationarity",
+    "remote or GPU execution",
+    "grid convergence",
+    "experimental C_T accuracy",
+    "different-model independent review"
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x207_audit_x200.py --out docs/suboff_accuracy/X207_x200_adversarial_audit.json --markdown docs/suboff_accuracy/X207_x200_adversarial_audit.md",
+      "exit_code": 0,
+      "result": "status=OK; old_false_accepts=16; strict_rejections=16"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x207_test_audit_x200.py",
+      "exit_code": 0,
+      "result": "39 passed, 1 third-party warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD pytest -q tools/suboff_accuracy/x200_test_bfl_observer_audit.py tests/test_bfl_sparse.py tests/test_bfl_common_consolidation.py tests/test_control_volume_force.py",
+      "exit_code": 0,
+      "result": "51 passed, 1 third-party warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD python3 tools/suboff_accuracy/x207_audit_x200.py --check",
+      "exit_code": 0,
+      "result": "status=OK; errors=[]"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    }
+  ],
+  "completion_level": "已实测（本地微型状态 parity 与静态证据变异）；待独立复核",
+  "created_utc": "2026-12-30T16:14:27.302263+00:00",
+  "disposition": "request changes to X200 evidence gate and claim wording; pending independent review",
+  "evidence_path": "docs/suboff_accuracy/X207_x200_adversarial_audit.json",
+  "evidence_sha256": "5b1a27ab2d39fafd1693ea901a4249f9d8547b8d1ee805e0ee389c2103d561f9",
+  "key_metrics": {
+    "old_x200_false_accepts": 16,
+    "parity_summary": {
+      "bitwise_identical": false,
+      "link_sets_identical": true,
+      "max_abs_force_difference": 6.332993507385254e-08,
+      "max_abs_population_difference": 7.450580596923828e-09,
+      "max_relative_population_difference_abs_floor_1e-6": 1.438144323628876e-07,
+      "within_preregistered_tolerance": true
+    },
+    "strict_legal_accepts": 6,
+    "strict_rejections": 16
+  },
+  "report_receipt_path": "docs/suboff_accuracy/X207_report_receipt.json",
+  "resources": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "parity_wall_s": 4.679843727499247,
+    "related_pytest_wall_s": 14.41,
+    "remote_jobs": 0,
+    "x207_pytest_wall_s": 9.08
+  },
+  "schema": "suboff-x207-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X207_prereg.json": [],
+    "docs/suboff_accuracy/X207_report_receipt.json": [],
+    "docs/suboff_accuracy/X207_verification.json": [],
+    "docs/suboff_accuracy/X207_x200_adversarial_audit.json": [],
+    "docs/suboff_accuracy/X207_x200_adversarial_audit.md": [],
+    "tools/suboff_accuracy/x207_audit_x200.py": [],
+    "tools/suboff_accuracy/x207_test_audit_x200.py": []
+  }
+}

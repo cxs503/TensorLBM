@@ -1,0 +1,65 @@
+{
+  "lane": "X207",
+  "kind": "audit",
+  "target": "X200 BFL force-observer audit (commit ea63d44a990bc9130ea22d8749856ea251ce30a8)",
+  "hypothesis": "X200 的本地稀疏 BFL 更新与生产 bfl_bounce_back_sparse 在相同输入上不是逐位一致（链接集合可能相同，但浮点算术次序不同），且 X200 validate_evidence 对预声明 16 类单概念证据变异中的至少 12 类 fail-open；严格门应拒绝全部变异并保留合法控件。",
+  "predicted_sign": "本地核减生产核的至少一个种群值为非零；旧证据门接受多数语义/摘要/身份变异。",
+  "predicted_magnitude": "L=20/30 同一 float32 状态下：链接集合对称差=0；max_abs_population_difference <= 1e-5，max_relative_difference <= 1e-5；旧门假接受 >=12/16。",
+  "distinguishing_experiment": "在完全相同 f_post_stream 与 f_post_collision 上分别执行 X200._apply_sparse_bfl_inplace 和生产 bfl_bounce_back_sparse，比较链接索引/方向/q 集合与输出种群；随后对冻结 X200 canonical 工件逐项施加 16 个预声明单概念变异，比较旧门与 X207 严格门。",
+  "falsification_condition": "若两核输出逐位一致且链接集合完全一致，则核 parity 子假设证伪；若旧门假接受 <12/16，则证据门子假设证伪。任一子假设证伪仍如实记录，不修改预测。",
+  "planned_runs": [
+    {
+      "run_id": "x207_parity_L20",
+      "L": 20,
+      "steps": 0,
+      "remote": false,
+      "note": "one identical post-collision/post-stream state; no trajectory"
+    },
+    {
+      "run_id": "x207_parity_L30",
+      "L": 30,
+      "steps": 0,
+      "remote": false,
+      "note": "one identical post-collision/post-stream state; no trajectory"
+    },
+    {
+      "run_id": "x207_mutation_replay",
+      "mutations": 16,
+      "remote": false,
+      "note": "static canonical evidence replay"
+    }
+  ],
+  "created_at": "2026-12-30T15:59:16.190047+00:00",
+  "updates": [
+    {
+      "created_at": "2026-12-30T16:12:33.993990+00:00",
+      "update": "Both predeclared sub-hypotheses were confirmed: the local X200 BFL update is not bit-identical to the production sparse kernel although link sets and q values match exactly, and the old X200 evidence validator falsely accepted all 16 predeclared mutations. The strict companion rejected 16/16 and accepted canonical plus 6/6 legal controls.",
+      "observed": {
+        "L20": {
+          "link_symmetric_difference": 0,
+          "q_mismatch_count": 0,
+          "differing_population_entries": 2973,
+          "max_abs_population_difference": 7.450580596923828e-09,
+          "max_relative_population_difference_abs_floor_1e-6": 1.438144323628876e-07,
+          "max_abs_force_difference": 5.587935447692871e-08
+        },
+        "L30": {
+          "link_symmetric_difference": 0,
+          "q_mismatch_count": 0,
+          "differing_population_entries": 7319,
+          "max_abs_population_difference": 7.450580596923828e-09,
+          "max_relative_population_difference_abs_floor_1e-6": 1.436116718878111e-07,
+          "max_abs_force_difference": 6.332993507385254e-08
+        },
+        "mutation_summary": {
+          "n_legal_controls": 6,
+          "n_mutations": 16,
+          "old_false_accepts": 16,
+          "old_legal_accepts": 6,
+          "strict_legal_accepts": 6,
+          "strict_rejections": 16
+        }
+      }
+    }
+  ]
+}

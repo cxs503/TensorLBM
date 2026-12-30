@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-12-30T16:21:12.005777+00:00",
+  "evidence_path": "docs/suboff_accuracy/X207_x200_adversarial_audit.json",
+  "report_id": 40402,
+  "scenario_key": "suboff",
+  "schema": "suboff-x207-report-receipt/v1",
+  "status": "published",
+  "title": "DONE — implementation complete, pending independent verification — X207: 16/16 false accepts"
+}
