@@ -1,0 +1,42 @@
+........................................................................ [ 84%]
+F............                                                            [100%]
+=================================== FAILURES ===================================
+__________________ test_case_and_verdict_match_after_evidence __________________
+
+report = {'schema': 'tensorlbm.inverse_scale_audit/v1', 'source_sha256': '4581b4b6742145bf23ca76a9341aea65a1766506f8c9773804d9e...20fceb6ff3326444359970', 'environment': {'python': '3.11.6', 'numpy': '2.4.6', 'torch': '2.7.1', 'device': 'cpu'}, ...}
+
+    def test_case_and_verdict_match_after_evidence(report: dict[str, object]) -> None:
+        evidence = ROOT / "docs" / "evidence" / "theme-siteadapt-1229-2159-45"
+        case = json.loads(
+            (evidence / "theme-siteadapt-1229-2159-45_case.json").read_text(encoding="utf-8")
+        )
+        verdict = json.loads(
+            (evidence / "theme-siteadapt-1229-2159-45_verdict.json").read_text(encoding="utf-8")
+        )
+        assert case["thresholds"]["relative_frobenius_error_max"] == (audit.RELATIVE_TOLERANCE)
+        assert case["thresholds"]["equilibrated_residual_max"] == (audit.RESIDUAL_TOLERANCE)
+        assert verdict["verdict"] == "PASS"
+        assert verdict["metrics"]["lapack_accepted"] == audit.SCALED_CASES
+        assert verdict["metrics"]["fallback_accepted"] == audit.SCALED_CASES
+        assert verdict["metrics"]["singular_public_rejected"] == audit.SINGULAR_CASES
+>       assert verdict["source_sha256"] == report["source_sha256"]
+E       AssertionError: assert '9df17cbd6152...fb71dda4542a3' == '4581b4b67421...9e2708fee35fb'
+E
+E         - 4581b4b6742145bf23ca76a9341aea65a1766506f8c9773804d9e2708fee35fb
+E         + 9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb71dda4542a3
+
+tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py:258: AssertionError
+=============================== warnings summary ===============================
+../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+=========================== short test summary info ============================
+FAILED tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py::test_case_and_verdict_match_after_evidence
+1 failed, 84 passed, 1 warning in 100.81s (0:01:40)

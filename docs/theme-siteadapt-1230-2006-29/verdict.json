@@ -1,0 +1,33 @@
+{
+  "task_key": "theme-siteadapt-1230-2006-29",
+  "disposition": "IMPLEMENTATION_COMPLETE_PENDING_INDEPENDENT_VERIFICATION",
+  "engineering_acceptance": "NOT_RUN",
+  "development_gate": {
+    "before": {
+      "total_cases": 16,
+      "rank_mismatches": 16,
+      "compatibility_svd_mismatches": 16,
+      "robust_svd_mismatches": 16,
+      "d3q19_compatibility_rank": 19,
+      "d3q19_robust_rank": 19,
+      "passed": false
+    },
+    "after": {
+      "total_cases": 16,
+      "rank_mismatches": 0,
+      "compatibility_svd_mismatches": 0,
+      "robust_svd_mismatches": 0,
+      "d3q19_compatibility_rank": 19,
+      "d3q19_robust_rank": 19,
+      "passed": true
+    }
+  },
+  "reference_qualification": "数值线性代数参考，不是实验数据；不用于声明 SUBOFF 物理阻力精度。",
+  "source_sha256": "4581b4b6742145bf23ca76a9341aea65a1766506f8c9773804d9e2708fee35fb",
+  "robust_module_sha256": "ae3cafd473fda3d75a435c0904b3b1656f788fe91f3058f107290def855ae3a4",
+  "known_limitations": [
+    "robust rank 的保守阈值政策未改变；本单修复其纯 torch 奇异值输出的微列丢失，并修复公共 compatibility rank 的 tol=0 假缺秩。",
+    "未运行远端作业；未测量 SUBOFF 物理阻力或墙上时间。",
+    "既有 inverse scale 归档哈希测试在 HEAD 上已陈旧；本单未修改该测试或归档证据。"
+  ]
+}

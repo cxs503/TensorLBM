@@ -1,0 +1,50 @@
+{
+  "before": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py --output docs/theme-siteadapt-1230-2006-29/before.json",
+    "exit_code": 1,
+    "expected": "development gate rejects 16/16 rank mismatches"
+  },
+  "after": {
+    "command": "PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py --output docs/theme-siteadapt-1230-2006-29/after.json",
+    "exit_code": 0
+  },
+  "pytest_new": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py",
+    "exit_code": 0,
+    "passed": 37,
+    "failed": 0
+  },
+  "pytest_related_core": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1432_24_t06_linalg_19x19.py tests/test_theme_siteadapt_1230_1837_62_svd_output_contract.py tests/test_theme_siteadapt_1230_1708_03_inverse_underflow_guard.py",
+    "exit_code": 0,
+    "passed": 57,
+    "failed": 0
+  },
+  "pytest_related_rank_boundary": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py",
+    "exit_code": 0,
+    "passed": 52,
+    "failed": 0
+  },
+  "pytest_related_rank_scale": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1116_37_rank_scale.py",
+    "exit_code": 0,
+    "passed": 40,
+    "failed": 0
+  },
+  "pytest_related_inverse": {
+    "command": "PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1229_2009_64_inverse_residual.py tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py tests/test_theme_siteadapt_1230_1003_05_inverse_scale.py",
+    "exit_code": 1,
+    "passed": 84,
+    "failed": 1,
+    "note": "唯一失败为既有归档 source_sha256 不一致；HEAD 源文件哈希与归档 verdict 也不相等。"
+  },
+  "ruff": {
+    "command": "python3 -m ruff check src/tensorlbm/linalg_safe.py src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py",
+    "exit_code": 0
+  },
+  "py_compile": {
+    "command": "python3 -m py_compile src/tensorlbm/linalg_safe.py src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py",
+    "exit_code": 0
+  }
+}

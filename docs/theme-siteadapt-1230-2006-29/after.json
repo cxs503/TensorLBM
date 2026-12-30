@@ -1,0 +1,524 @@
+{
+  "task_key": "theme-siteadapt-1230-2006-29",
+  "thresholds": {
+    "max_relative_largest_singular_value_error": 1e-12,
+    "max_small_singular_value_ulps": 4,
+    "random_cases": 32,
+    "max_random_relative_frobenius_error": 1e-10,
+    "d3q19_rank": 19
+  },
+  "cases": [
+    {
+      "name": "diagonal_0",
+      "kind": "diagonal",
+      "x": 1e-162,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1e-162
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-162
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-162
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_0",
+      "kind": "correlated",
+      "x": 1e-162,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.414213562373095e-162
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.4142135623730948e-162
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.4142135623730948e-162
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 1.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 1.0
+    },
+    {
+      "name": "diagonal_1",
+      "kind": "diagonal",
+      "x": 1e-170,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1e-170
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-170
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-170
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_1",
+      "kind": "correlated",
+      "x": 1e-170,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.4142135623730951e-170
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.414213562373095e-170
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.414213562373095e-170
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 1.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 1.0
+    },
+    {
+      "name": "diagonal_2",
+      "kind": "diagonal",
+      "x": 1e-200,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1e-200
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-200
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-200
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_2",
+      "kind": "correlated",
+      "x": 1e-200,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.414213562373095e-200
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.414213562373095e-200
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.414213562373095e-200
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "diagonal_3",
+      "kind": "diagonal",
+      "x": 1e-250,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1e-250
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-250
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-250
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_3",
+      "kind": "correlated",
+      "x": 1e-250,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.4142135623730953e-250
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.414213562373095e-250
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.414213562373095e-250
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 1.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 1.0
+    },
+    {
+      "name": "diagonal_4",
+      "kind": "diagonal",
+      "x": 1e-300,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1e-300
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-300
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-300
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_4",
+      "kind": "correlated",
+      "x": 1e-300,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.4142135623730952e-300
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.414213562373095e-300
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.414213562373095e-300
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 1.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 1.0
+    },
+    {
+      "name": "diagonal_5",
+      "kind": "diagonal",
+      "x": 1e-320,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1e-320
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-320
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-320
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_5",
+      "kind": "correlated",
+      "x": 1e-320,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.414e-320
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.414e-320
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.414e-320
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "diagonal_6",
+      "kind": "diagonal",
+      "x": 5e-324,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        5e-324
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        5e-324
+      ],
+      "robust_singular_values": [
+        1.0,
+        5e-324
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_6",
+      "kind": "correlated",
+      "x": 5e-324,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        5e-324
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1e-323
+      ],
+      "robust_singular_values": [
+        1.0,
+        1e-323
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 1.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 1.0
+    },
+    {
+      "name": "diagonal_7",
+      "kind": "diagonal",
+      "x": 1.1113793747425387e-162,
+      "shape": [
+        2,
+        2
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.1113793747425387e-162
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.1113793747425387e-162
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.1113793747425387e-162
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 0.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 0.0
+    },
+    {
+      "name": "correlated_7",
+      "kind": "correlated",
+      "x": 1.1113793747425387e-162,
+      "shape": [
+        2,
+        3
+      ],
+      "expected_rank": 2,
+      "reference_rank": 2,
+      "compatibility_rank": 2,
+      "rank_matches": true,
+      "reference_singular_values": [
+        1.0,
+        1.5717277847026288e-162
+      ],
+      "compatibility_singular_values": [
+        1.0,
+        1.5717277847026285e-162
+      ],
+      "robust_singular_values": [
+        1.0,
+        1.5717277847026285e-162
+      ],
+      "compatibility_singular_values_match": true,
+      "robust_singular_values_match": true,
+      "compatibility_largest_relative_error": 0.0,
+      "compatibility_small_ulps": 1.0,
+      "robust_largest_relative_error": 0.0,
+      "robust_small_ulps": 1.0
+    }
+  ],
+  "random_regression": {
+    "cases": 32,
+    "paths_per_case": 2,
+    "max_relative_frobenius_error": 7.97520198429677e-16,
+    "mismatches": [],
+    "passed": true
+  },
+  "summary": {
+    "total_cases": 16,
+    "rank_mismatches": 0,
+    "compatibility_svd_mismatches": 0,
+    "robust_svd_mismatches": 0,
+    "d3q19_compatibility_rank": 19,
+    "d3q19_robust_rank": 19,
+    "passed": true
+  }
+}

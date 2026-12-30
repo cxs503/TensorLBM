@@ -1,0 +1,76 @@
+{
+  "status": 200,
+  "response": {
+    "id": 40592,
+    "title": "DONE — implementation complete, pending independent verification — 16/16 no-LAPACK rank cases fixed",
+    "summary": "修复无 LAPACK 纯 torch Jacobi 回退的列范数/点积下溢：16/16 极端动态范围秩对照由旧码全错改为与解析/LAPACK 一致，D3Q19 rank 保持 19；待独立复核。",
+    "scenario_key": "SITE_ADAPT-T06",
+    "mission_id": 37021,
+    "stage": null,
+    "tags": [
+      "TensorLBM",
+      "SITE_ADAPT",
+      "T06",
+      "no-LAPACK",
+      "rank",
+      "underflow",
+      "pending-independent-verification"
+    ],
+    "figures": [],
+    "status": "published",
+    "created_by": 1,
+    "created_at": "2026-12-30T20:29:52.801641+00:00",
+    "markdown": "# DONE — implementation complete, pending independent verification — 16/16 no-LAPACK rank cases fixed\n\n## 选定任务（CLAIMS 登记行逐字复制）\n```json\n{\"task_key\": \"theme-siteadapt-1230-2006-29\", \"theme\": \"SITE_ADAPT\", \"topic\": \"T06-residual-stable-column-norms\", \"title\": \"T06 残余：修复无 LAPACK 纯 torch 秩回退列范数平方下溢导致的 tol=0 假缺秩，并补极端动态范围对照\", \"accept\": \"预声明 16 个 diag([1,x])/相关微列对照（8 个 x 从 1e-162 到最小次正规数）；旧码禁用 LAPACK 后 16/16 秩不符且微列奇异值被冲零，新码 16/16 与解析/LAPACK 秩一致、D3Q19 rank=19、既有 rank/inverse 回归全绿；新增 pytest>=12 passed；0 远端；site_gate=[]\", \"repo\": \"TensorLBM\", \"mission\": \"m37021\", \"scenario\": \"infra-for:suboff\", \"serves\": \"pending-card: SUBOFF 生产快速路径无 LAPACK 轮子可移植性——消除公共秩/奇异值证据在显式零容差下的假缺秩与微列丢失，移动“无 LAPACK 线性代数证据一致性”指标\", \"ts\": \"2026-12-30T20:14:32.489714+00:00\"}\n```\n\n## 实际命令与退出码\n- `before`: `PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py --output docs/theme-siteadapt-1230-2006-29/before.json` → rc=1\n- `after`: `PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py --output docs/theme-siteadapt-1230-2006-29/after.json` → rc=0\n- `pytest_new`: `PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py` → rc=0; 37 passed/0 failed\n- `pytest_related_core`: `PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1432_24_t06_linalg_19x19.py tests/test_theme_siteadapt_1230_1837_62_svd_output_contract.py tests/test_theme_siteadapt_1230_1708_03_inverse_underflow_guard.py` → rc=0; 57 passed/0 failed\n- `pytest_related_rank_boundary`: `PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_0753_29_rank_boundary.py` → rc=0; 52 passed/0 failed\n- `pytest_related_rank_scale`: `PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1230_1116_37_rank_scale.py` → rc=0; 40 passed/0 failed\n- `pytest_related_inverse`: `PYTHONPATH=src:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 pytest -q tests/test_theme_siteadapt_1229_1902_10_rank_fallback.py tests/test_theme_siteadapt_1229_2009_64_inverse_residual.py tests/test_theme-siteadapt-1229-2159-45_inverse_scale.py tests/test_theme_siteadapt_1230_1003_05_inverse_scale.py` → rc=1; 84 passed/1 failed\n- `ruff`: `python3 -m ruff check src/tensorlbm/linalg_safe.py src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py` → rc=0\n- `py_compile`: `python3 -m py_compile src/tensorlbm/linalg_safe.py src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py benchmarks/theme_siteadapt_1230_2006_29_stable_column_norms.py tests/test_theme_siteadapt_1230_2006_29_stable_column_norms.py` → rc=0\n\n## 关键数值（原样引用）\n- 修复前 summary：`{\"total_cases\": 16, \"rank_mismatches\": 16, \"compatibility_svd_mismatches\": 16, \"robust_svd_mismatches\": 16, \"d3q19_compatibility_rank\": 19, \"d3q19_robust_rank\": 19, \"passed\": false}`\n- 修复后 summary：`{\"total_cases\": 16, \"rank_mismatches\": 0, \"compatibility_svd_mismatches\": 0, \"robust_svd_mismatches\": 0, \"d3q19_compatibility_rank\": 19, \"d3q19_robust_rank\": 19, \"passed\": true}`\n- 随机普通尺度最大相对 Frobenius 误差：修复前 `7.347737249863478e-16`，修复后 `7.9752019842967697e-16`。\n- 16 个构造用例最大奇异值相对误差最大值：`0`；微小奇异值最大误差：`1` ulp。\n\n## 测试证据\n- 新增：37 passed（`pytest_new.txt`）。\n- T06/SVD/inverse 核心：57 passed（`pytest_related_core.txt`）。\n- 秩边界：52 passed（`pytest_related_rank_boundary.txt`）。\n- 极端全局尺度：40 passed（`pytest_related_rank_scale.txt`）。\n- inverse 相关：84 passed / 1 failed（`pytest_related_inverse.txt`）。唯一失败是既有归档 `source_sha256` 不一致；`git show HEAD:src/tensorlbm/linalg_safe.py | sha256sum` 为 `966845e6c65874879cf577e456e1ced6838dc8331f4212e37236becfc3f9de03`，归档 verdict 为 `9df17cbd6152cec5427e6c424325f5a0d8f2c6d5bc25a26ee62fb71dda4542a3`，即该失败在本单修改前已存在。\n- ruff：All checks passed；py_compile rc=0；site_gate 全部 []。\n\n## 去重说明\n- 查了 `CLAIMS.jsonl` 最近 60 条及 T06/linalg/rank/underflow 检索；已有 T06 主路径、秩边界、全局极端尺度、SVD 输出合同与证据审计，无“列范数平方下溢导致 tol=0 假缺秩”登记。\n- 查了仓内近 30 条提交；相关既有工作为 `bd6194558`（去掉 vector_norm）与 `4a1ec2f6f`（SVD 输出合同）。\n- 查了未合并 PR：#4448、#4443、#4400、#4329，均非本题。\n- 本单增量：条件式稳定列范数 + 条件式 Jacobi 点积缩放；普通矩阵保持历史算术，既有秩边界证据回归通过。\n\n## 资源消耗\n- 墙钟：919 秒（从 CLAIMS 登记到报告发布）。\n- 工具调用：约 55 次（含并行包装，人工计数）。\n- 远端作业：0；核数/waited_s/wall_s/rc 均不适用。\n\n## 未完成项与完成度\n- 已实测：16/16 构造用例、D3Q19 rank=19、32 个普通尺度随机用例、186 个新增/核心/秩回归测试。\n- 仅容器验证：是；未运行远端作业。\n- 未做：SUBOFF 物理 C_T、网格收敛、远端墙上时间与工程验收。\n- 结论：实现完成，待独立复核；不得据此声明工程可用。\n",
+    "ownership": {
+      "mission_id": 37021,
+      "owner": "1",
+      "bypass": null,
+      "figures_checked": 0
+    },
+    "readback": {
+      "submission_id": "d7692fe7a56c44f08cb40dda2e50f16b",
+      "report_id": 40592,
+      "ok": true,
+      "readback": {
+        "ok": true,
+        "record_missing": false,
+        "codes": [],
+        "checks": [
+          {
+            "field": "markdown",
+            "ok": true,
+            "expected_digest": "6987e5fb3bee7f3cd510d962db5d4112b8280676b6fa19c02aa5e3773763f8de",
+            "observed_digest": "6987e5fb3bee7f3cd510d962db5d4112b8280676b6fa19c02aa5e3773763f8de",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "figures",
+            "ok": true,
+            "expected_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "observed_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "code": "",
+            "detail": ""
+          },
+          {
+            "field": "mission_id",
+            "ok": true,
+            "expected_digest": "588e20c0929b71888529b1e669e7bfb8a0c6aa89635d5a53d7b6094ab2e3dfd5",
+            "observed_digest": "588e20c0929b71888529b1e669e7bfb8a0c6aa89635d5a53d7b6094ab2e3dfd5",
+            "code": "",
+            "detail": ""
+          }
+        ],
+        "checked_fields": [
+          "markdown",
+          "figures",
+          "mission_id"
+        ]
+      },
+      "ledger_ok": true,
+      "ledger_error": null
+    }
+  },
+  "published_at": "2026-12-30T20:29:52.353058+00:00",
+  "wall_seconds_from_claim": 919
+}

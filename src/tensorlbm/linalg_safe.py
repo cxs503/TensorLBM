@@ -196,6 +196,27 @@ def _jacobi_rotation_tangent(tau: float) -> float:
     return math.copysign(1.0, tau) / denominator
 
 
+def _column_norms_f64_pure_torch(matrix: torch.Tensor) -> torch.Tensor:
+    """Return Euclidean column norms without flushing tiny columns to zero.
+
+    Keep the historical arithmetic whenever its result is nonzero so ordinary
+    matrices remain bitwise unchanged.  Only columns whose squared norm
+    underflows to zero use the max-scaled evaluation.
+    """
+    if matrix.shape[0] == 0:
+        return torch.zeros(matrix.shape[1], dtype=matrix.dtype, device=matrix.device)
+    norms = torch.sqrt(torch.sum(matrix ** 2, dim=0))
+    nonzero = torch.any(matrix != 0.0, dim=0)
+    needs_scaling = (norms == 0.0) & nonzero
+    if bool(torch.any(needs_scaling)):
+        scale = torch.max(torch.abs(matrix), dim=0).values
+        safe_scale = torch.where(scale > 0.0, scale, torch.ones_like(scale))
+        normalized = matrix / safe_scale
+        scaled = scale * torch.sqrt(torch.sum(normalized * normalized, dim=0))
+        norms = torch.where(needs_scaling, scaled, norms)
+    return norms
+
+
 def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
     """Return singular values using one-sided Jacobi rotations.
 
@@ -216,7 +237,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
     work = work / scale
 
     eps = torch.finfo(torch.float64).eps
-    norms = torch.sqrt(torch.sum(work ** 2, dim=0))
+    norms = _column_norms_f64_pure_torch(work)
     active = torch.nonzero(norms > 0.0, as_tuple=False).flatten().tolist()
 
     for _ in range(50):
@@ -228,6 +249,18 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
                 alpha = float(torch.dot(left_column, left_column).item())
                 beta = float(torch.dot(right_column, right_column).item())
                 gamma = float(torch.dot(left_column, right_column).item())
+                if alpha == 0.0 or beta == 0.0 or gamma == 0.0:
+                    pair_scale = max(
+                        float(left_column.abs().max().item()),
+                        float(right_column.abs().max().item()),
+                    )
+                    if pair_scale == 0.0:
+                        continue
+                    left_scaled = left_column / pair_scale
+                    right_scaled = right_column / pair_scale
+                    alpha = float(torch.dot(left_scaled, left_scaled).item())
+                    beta = float(torch.dot(right_scaled, right_scaled).item())
+                    gamma = float(torch.dot(left_scaled, right_scaled).item())
                 if alpha == 0.0 or beta == 0.0 or gamma == 0.0:
                     continue
                 denominator = math.sqrt(alpha) * math.sqrt(beta)
@@ -252,7 +285,7 @@ def _singular_values_f64_pure_torch(matrix: np.ndarray) -> torch.Tensor:
         if rotations == 0:
             break
 
-    values = torch.sqrt(torch.sum(work ** 2, dim=0)) * scale
+    values = _column_norms_f64_pure_torch(work) * scale
     return torch.sort(values, descending=True).values[: min(rows, columns)]
 
 
