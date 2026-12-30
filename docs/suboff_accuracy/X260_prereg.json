@@ -1,0 +1,45 @@
+{
+  "lane": "X260",
+  "kind": "audit",
+  "target": "X231 force-observer consistency micro-probe at commit 6f812c74d",
+  "hypothesis": "X231 的固定 CV 包围盒未包围全部 soft band：x/y/z 三轴均至少有一个 band 格在外，且六向 margin 不全 >=4。按实际 band bbox 外扩 4 格构造修正 CV 后，同一轨迹的 band-momentum 力应逐位不变，而 CV 力与尾段相对差应改变；原 CV 的 714.8% 不能作为观测器物理系统偏差证据。",
+  "predicted_sign": "original_cv_band_outside_cells > 0 on each axis; corrected_cv_minus_original_CV_force != 0; band_force_delta = 0",
+  "predicted_magnitude": "original enclosure failures = 3/3 axes; corrected enclosure = 100% band cells and min margin >=4 cells; corrected tail relative difference remains >2% but is not directly comparable to the invalid original CV; independent scalar one-step residual <=1e-10",
+  "distinguishing_experiment": "在同一初始场、同一碰撞/流/边界/反弹轨迹上，仅将 CV 从 X231 固定盒替换为实际 band bbox+4 格盒；比较 band 力、原 CV 力、修正 CV 力与独立标量 CV 复算。若 band 力不变而 CV 力改变，且原盒确有 band 越界，则证明原比较的几何合同失效。",
+  "falsification_condition": "若 X231 原 CV 实际包围 100% band 且六向 margin>=4，或修正 CV 与 band 力逐位相同以致无法区分，则本假设证伪；不得把越界解释为物理瞬态。",
+  "planned_runs": [
+    {
+      "run_id": "x260_l40_100step_dual_cv",
+      "L": 40,
+      "Re": 1000.0,
+      "u_in": 0.06,
+      "eps": 0.5,
+      "steps": 100,
+      "warm": 20,
+      "remote": false
+    }
+  ],
+  "created_at": "2026-12-30T21:32:58.150672+00:00",
+  "updates": [
+    {
+      "lane": "X260",
+      "kind": "update",
+      "target_lane": "X260",
+      "update": "Preregistered predictions confirmed: original CV excludes 6416/17145 band cells with outside counts x=1768,y=2404,z=2404 and margins -4/-3; corrected bbox+4 CV encloses all band with min margin 4. Original X231 numbers reproduce exactly; corrected tail rel diff=12.248573134084015; scalar residual=0.0; 20 pytest passed; --check OK; 0 remote jobs.",
+      "observed": {
+        "original_outside_cells": 6416,
+        "original_coverage_fraction": 0.6257801108194809,
+        "corrected_outside_cells": 0,
+        "corrected_min_margin_cells": 4,
+        "original_tail_rel_diff": 7.148088280632171,
+        "corrected_tail_rel_diff": 12.248573134084015,
+        "scalar_max_abs_residual": 0.0,
+        "pytest_passed": 20,
+        "remote_jobs": 0,
+        "node_hours": 0.0
+      },
+      "created_at": "2026-12-30T21:44:15.041606+00:00",
+      "source": "prereg-update"
+    }
+  ]
+}

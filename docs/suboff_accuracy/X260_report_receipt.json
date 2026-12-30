@@ -1,0 +1,11 @@
+{
+  "report_id": 40652,
+  "http_status": 200,
+  "readback_ok": true,
+  "title": "DONE — X260 finds X231 CV excludes 6416/17145 band cells; corrected tail gap 12.2486",
+  "payload_bytes": 212166,
+  "payload_sha256": "4ac8209b124c433b6eb766f0f8b6a260b8dfd1685da598177539cd3df517c462",
+  "markdown_sha256": "87797fc252a1d6913529ec50591abc7b26c2003af33b42a9f6c84f601feed413",
+  "figure_sha256": "be810008c52ad86d94ee8340f289f2f782beb513e8b5ddd896bc2db7a477e24a",
+  "matched_title": true
+}

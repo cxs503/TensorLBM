@@ -1,0 +1,120 @@
+{
+  "schema": "suboff-acc/x260-verification/v1",
+  "created_at": "2026-12-30T21:45:52.596623+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py --arm original --partial docs/suboff_accuracy/X260_original_arm.json",
+      "exit_code": 0,
+      "result": "100 steps; campaign_wall_s=91.45030594989657"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py --arm corrected --partial docs/suboff_accuracy/X260_corrected_arm.json",
+      "exit_code": 0,
+      "result": "100 steps; campaign_wall_s=96.86345672979951; scalar_max_abs_residual=0.0"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py --merge docs/suboff_accuracy/X260_original_arm.json docs/suboff_accuracy/X260_corrected_arm.json",
+      "exit_code": 0,
+      "result": "validation_errors=[]"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tools/suboff_accuracy/x260_test_x231_cv_enclosure_audit.py",
+      "exit_code": 0,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 12.72
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pytest -q tests/test_control_volume_force.py tests/test_suboff_fast_cpu.py tests/test_gemm_step.py",
+      "exit_code": 0,
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 47.5
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py --check",
+      "exit_code": 0,
+      "result": "check OK; errors=[]"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -O tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py --check",
+      "exit_code": 0,
+      "result": "check OK; errors=[]"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py tools/suboff_accuracy/x260_test_x231_cv_enclosure_audit.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "site_gate": {
+    "files_scanned": 11,
+    "all_empty": true,
+    "results": [
+      {
+        "path": "docs/suboff_accuracy/X260_corrected_arm.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_original_arm.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_prereg.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_report_receipt.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_verification.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_x231_cv_enclosure_audit.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_x231_target_snapshot.json",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_progress_report.md",
+        "scan": []
+      },
+      {
+        "path": "docs/suboff_accuracy/X260_x231_cv_enclosure_audit.md",
+        "scan": []
+      },
+      {
+        "path": "tools/suboff_accuracy/x260_test_x231_cv_enclosure_audit.py",
+        "scan": []
+      },
+      {
+        "path": "tools/suboff_accuracy/x260_x231_cv_enclosure_audit.py",
+        "scan": []
+      }
+    ]
+  },
+  "resources": {
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "solver_steps": 244,
+    "campaign_wall_s": 188.31376267969608
+  },
+  "status": "implementation-complete-pending-independent-verification",
+  "limitations": [
+    "All solver runs are transient and not stationary.",
+    "No experimental C_T accuracy, grid convergence, or engineering acceptance is claimed.",
+    "Same-executor tests; different-model independent review not run."
+  ]
+}
