@@ -173,13 +173,31 @@ def main() -> int:
     if args.dump_fields:
         fields_path = f"/tmp/suboff_fields_{args.run_id}.pt"
 
+    # Per-anchor AFF-1 reference (zero hand-copy): the runner dataclass default
+    # ct_reference=0.003667 is the fully appended hull (AFF-8) anchor, so the
+    # bare-hull benchmark must pass the Table 14 configuration-1 value derived
+    # from the anchor registry with the same formula as run.py (path P1).
+    hull_type = case["hull_configuration"]["solver_hull_type"]
+    if hull_type.upper() != "BARE_HULL":
+        raise SystemExit(
+            f"anchor registry is Table 14 configuration 1 (bare hull) but the case "
+            f"requests hull_type={hull_type}"
+        )
+    ct_reference = rt_n / (0.5 * rho * v_ms * v_ms * wsa)
+    reference_source = (
+        f"{citation} [configuration 1, bare hull; "
+        f"C_T = RT_N / (0.5 * rho * V_mps^2 * WSA_m2), WSA = {wsa} m^2]"
+    )
+
     cfg = SuboffWallModelLesConfig(
         nx=int(grid["nx"]),
         ny=int(grid["ny"]),
         nz=int(grid["nz"]),
         hull_length=float(grid["hull_length_lu"]),
-        hull_type=case["hull_configuration"]["solver_hull_type"],
+        hull_type=hull_type,
         mesh_source=case["hull_configuration"]["solver_mesh_source"],
+        ct_reference=ct_reference,
+        reference_source=reference_source,
         reynolds=re_anchor,
         resolved_reynolds=resolved_re,
         lattice_speed=float(cfg_case["lattice_speed"]),
@@ -227,6 +245,10 @@ def main() -> int:
         "anchor_speed_mps": v_ms,
         "anchor_RT_N": rt_n,
         "anchor_source_citation": citation,
+        "ct_reference": ct_reference,
+        "ct_reference_source": reference_source,
+        "ct_reference_formula": "RT_N / (0.5 * rho * V_mps^2 * WSA_m2)",
+        "ct_reference_registry": "SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)",
         "re_anchor": re_anchor,
         "re_anchor_formula": "V_mps * L_max / nu, L_max and nu read from refs_lock.json",
         "L_max_m": l_max,

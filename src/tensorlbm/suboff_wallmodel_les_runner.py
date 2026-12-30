@@ -83,6 +83,20 @@ __all__ = [
 HULL_TYPES: tuple[str, ...] = ("BARE_HULL", "WITH_SAIL", "FULL")
 MESH_SOURCES: tuple[str, ...] = ("suboff", "gradient", "hybrid")
 
+# Locked experimental reference anchors.  The two anchor families are
+# configuration specific and must not be mixed: AFF-8 = fully appended hull
+# (high-Re reference lock anchor 1, C_T = 0.003667) and AFF-1 = bare hull
+# (Liu & Huang 1998 Table 14 configuration 1, C_T = 0.003142 at the primary
+# anchor).  The dataclass defaults below describe the appended-hull (FULL)
+# reference; a bare-hull configuration must supply its own per-anchor AFF-1
+# reference and ``validate`` rejects the inherited AFF-8 value fail-closed.
+# The tolerance is 1e-3 relative: the nearest Table 14 configuration-1 value
+# (all six rows) lies 14.3% below 0.003667, so no legitimate bare-hull anchor
+# is inside the band.
+FULL_HULL_REFERENCE_CT: float = 0.003667
+FULL_HULL_REFERENCE_SOURCE: str = "refs_lock EFD anchor 1 (CFD Letters 2024 Table 3)"
+FULL_HULL_REFERENCE_REL_TOL: float = 1e-3
+
 
 def analytic_bare_hull_area(length: float, samples: int = 200_001) -> float:
     """Wetted area of the axisymmetric bare hull by profile integration.
@@ -210,6 +224,21 @@ class SuboffWallModelLesConfig:
             raise ValueError("lattice_speed must lie in (0,0.15)")
         if self.reynolds <= 0.0 or self.resolved_reynolds <= 0.0:
             raise ValueError("Reynolds numbers must be positive")
+        if not math.isfinite(self.ct_reference) or self.ct_reference < 0.0:
+            raise ValueError("ct_reference must be finite and non-negative")
+        if (
+            self.hull_type.upper() == "BARE_HULL"
+            and self.ct_reference > 0.0
+            and math.isclose(
+                self.ct_reference, FULL_HULL_REFERENCE_CT,
+                rel_tol=FULL_HULL_REFERENCE_REL_TOL,
+            )
+        ):
+            raise ValueError(
+                "bare-hull (AFF-1) configuration must not inherit the fully appended "
+                "hull (AFF-8) reference ct_reference=0.003667; set the per-anchor "
+                "Table 14 configuration-1 ct_reference and reference_source explicitly"
+            )
         if self.hull_length <= 0.0:
             raise ValueError("hull_length must be positive")
         if self.y_plus_lower_bound <= 0.0 or (self.y_plus_upper_bound <= self.y_plus_lower_bound):
@@ -579,6 +608,7 @@ def run_suboff_wallmodel_les(
             "checkpoint_path": str(checkpoint) if checkpoint else None,
             "resumed_from_step": start_step,
             "reference_area_convention": "analytic bare hull (refs_lock)",
+            "reference_source": config.reference_source,
         },
         "result": {
             "reference_area": s_ref,

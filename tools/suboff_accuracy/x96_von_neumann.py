@@ -756,6 +756,10 @@ def production_smoke(
         wall_diagnostic_interval=10**9,
         checkpoint_interval=0,
         collision_kernel=kernel,
+        # von Neumann stability diagnostic: no drag reference is evaluated
+        # (explicitly disabled so the bare-hull AFF-8 default cannot leak in)
+        ct_reference=0.0,
+        reference_source="none (von Neumann stability diagnostic)",
         device="cpu",
     )
     started = time.time()
