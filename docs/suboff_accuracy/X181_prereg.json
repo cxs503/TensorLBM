@@ -1,0 +1,17 @@
+{
+  "lane": "X181",
+  "kind": "audit",
+  "target": "X168 stair-step evidence gate",
+  "hypothesis": "X168 证据门未绑定原始力史、几何归一化、求解器摘要、默认复现与 mutation 行等语义字段；26 类预声明变异会被 X168 --check 假接受，而字段级严格门可全部拒绝。",
+  "predicted_sign": "X168 false_accept；X181 strict_reject",
+  "predicted_magnitude": "26/26 X168 false accepts；26/26 X181 strict rejections；canonical 与 3/3 合法控件接受",
+  "distinguishing_experiment": "在 canonical X168 证据上逐项施加 26 类单字段或一致性变异，分别调用 X168 validate_evidence/--check 与 X181 严格门；对原始力史与 r_over_l 采用同步重算派生字段的一致性变异以排除仅内部不一致解释。",
+  "falsification_condition": "若任一预声明变异被 X168 拒绝，或 X181 严格门接受任一变异，或 canonical/合法控件被拒绝，则本预测证伪。",
+  "planned_runs": [
+    "no solver steps",
+    "no remote jobs",
+    "one local audit write/check cycle",
+    "targeted pytest"
+  ],
+  "created_at": "2026-12-30T11:30:27.829851+00:00"
+}

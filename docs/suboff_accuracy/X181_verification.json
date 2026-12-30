@@ -1,0 +1,65 @@
+{
+  "schema": "suboff-x181-verification/v1",
+  "lane": "X181",
+  "target": "X168 stair-step evidence gate",
+  "implementation_commit": "40d0a786a08d203c3d904c8b9bc0d8b39ce5ef68",
+  "verified_at": "2026-12-30T11:34:52.598796+00:00",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x168_x128_stairstep_audit.py --check",
+      "exit_code": 0,
+      "result": "PASS; 6 cases; 3000 force rows; 14/14 original mutations rejected"
+    },
+    {
+      "command": "PYTHONPATH=src python3 tools/suboff_accuracy/x181_x168_evidence_audit.py --check",
+      "exit_code": 0,
+      "result": "PASS; max_record_diff=0.0"
+    },
+    {
+      "command": "PYTHONPATH=src pytest -q tools/suboff_accuracy/x168_test_x128_stairstep_audit.py tools/suboff_accuracy/x181_test_x168_evidence_audit.py",
+      "exit_code": 0,
+      "result": "110 passed, 0 failed, 0 skipped; 1 third-party deprecation warning"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x181_x168_evidence_audit.py tools/suboff_accuracy/x181_test_x168_evidence_audit.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "site_gate.scan_strict on all five X181 repository files",
+      "exit_code": 0,
+      "result": "5/5 []"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "key_numbers": {
+    "mutations": 26,
+    "x168_false_accepts": 26,
+    "x181_strict_rejections": 26,
+    "legal_controls_accepted": 3,
+    "max_independent_rel_diff": 3.9076949394082075e-13,
+    "cases": 6,
+    "force_rows": 3000,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "reference_qualification": "No physical C_T accuracy or experimental comparison is claimed; this audit checks evidence integrity only.",
+  "independence_limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "The strict gate freezes one canonical X168 artifact by semantic SHA-256; it is not a general validator for future X168 schema versions.",
+    "The X168 default-reproduction rows contain no raw force history, so X181 can bind them to the frozen artifact but cannot independently reconstruct them."
+  ],
+  "checks_not_run": [
+    "full solver execution",
+    "remote or accelerated computation",
+    "primary experimental-document acquisition",
+    "independent human review"
+  ],
+  "status": "pending independent review"
+}
