@@ -1,0 +1,11 @@
+{
+  "report_id": 40537,
+  "status": "published",
+  "title": "DONE — X235 rejects 12/12 merged-artifact output mutations; 76 tests pass",
+  "markdown_sha256": "e446da94fb618755a53b103e4bdf76478a2c45a4e412b896e1601eea6d497c59",
+  "payload_bytes": 49751,
+  "figures": 1,
+  "read_back_exact_title": true,
+  "published_at_utc": "2026-12-30T19:15:36.616569+00:00",
+  "note": "Report receipt only; independent engineering verification remains pending."
+}
