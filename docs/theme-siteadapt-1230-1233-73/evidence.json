@@ -1,0 +1,143 @@
+{
+  "schema_version": "tensorlbm.siteadapt.wall_pressure_no_lapack.v1",
+  "thresholds": {
+    "case_max_rel": 1e-10,
+    "matrix_max_rel": 1e-12,
+    "chunked_max_abs": 1e-12
+  },
+  "legacy_no_lapack": {
+    "cases": 4,
+    "runtime_failures": 4,
+    "details": [
+      {
+        "name": "linear_fluid_fit",
+        "error": "LAPACK unavailable"
+      },
+      {
+        "name": "periodic_thin_axis",
+        "error": "LAPACK unavailable"
+      },
+      {
+        "name": "rank_deficient_neighbourhood",
+        "error": "LAPACK unavailable"
+      },
+      {
+        "name": "nonfinite_neighbour_fail_closed",
+        "error": "LAPACK unavailable"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "linear_fluid_fit",
+      "requested_nodes": 25,
+      "reference_valid_nodes": 25,
+      "fallback_valid_nodes": 25,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 8.881784197001252e-16,
+      "vector_max_rel": 2.220446049250313e-16,
+      "magnitude_max_abs": 1.7763568394002505e-15,
+      "magnitude_max_rel": 3.298611840155485e-16
+    },
+    {
+      "name": "periodic_thin_axis",
+      "requested_nodes": 15,
+      "reference_valid_nodes": 15,
+      "fallback_valid_nodes": 15,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 1.232595164407831e-32,
+      "vector_max_rel": 5.551115123125783e-17,
+      "magnitude_max_abs": 0.0,
+      "magnitude_max_rel": 0.0
+    },
+    {
+      "name": "rank_deficient_neighbourhood",
+      "requested_nodes": 1,
+      "reference_valid_nodes": 0,
+      "fallback_valid_nodes": 0,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 0.0,
+      "vector_max_rel": 0.0,
+      "magnitude_max_abs": 0.0,
+      "magnitude_max_rel": 0.0
+    },
+    {
+      "name": "empty_active_set",
+      "requested_nodes": 0,
+      "reference_valid_nodes": 0,
+      "fallback_valid_nodes": 0,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 0.0,
+      "vector_max_rel": 0.0,
+      "magnitude_max_abs": 0.0,
+      "magnitude_max_rel": 0.0
+    },
+    {
+      "name": "nonfinite_neighbour_fail_closed",
+      "requested_nodes": 25,
+      "reference_valid_nodes": 21,
+      "fallback_valid_nodes": 21,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 8.881784197001252e-16,
+      "vector_max_rel": 2.220446049250313e-16,
+      "magnitude_max_abs": 1.7763568394002505e-15,
+      "magnitude_max_rel": 3.298611840155485e-16
+    },
+    {
+      "name": "zero_normal_fail_closed",
+      "requested_nodes": 25,
+      "reference_valid_nodes": 0,
+      "fallback_valid_nodes": 0,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 0.0,
+      "vector_max_rel": 0.0,
+      "magnitude_max_abs": 0.0,
+      "magnitude_max_rel": 0.0
+    },
+    {
+      "name": "two_wall_planes",
+      "requested_nodes": 72,
+      "reference_valid_nodes": 72,
+      "fallback_valid_nodes": 72,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 1.1102230246251565e-16,
+      "vector_max_rel": 2.523234146875355e-16,
+      "magnitude_max_abs": 1.1102230246251565e-16,
+      "magnitude_max_rel": 2.5206315323128537e-16
+    },
+    {
+      "name": "polynomial_wall_fit",
+      "requested_nodes": 42,
+      "reference_valid_nodes": 42,
+      "fallback_valid_nodes": 42,
+      "valid_mask_equal": true,
+      "finite": true,
+      "vector_max_abs": 1.1102230246251565e-16,
+      "vector_max_rel": 2.028292064219036e-16,
+      "magnitude_max_abs": 1.1102230246251565e-16,
+      "magnitude_max_rel": 2.0413097415466866e-16
+    }
+  ],
+  "matrices": {
+    "count": 100,
+    "eig_max_abs": 7.105427357601002e-15,
+    "eig_max_rel": 1.617583293472417e-14,
+    "solve_max_abs": 9.237055564881302e-14,
+    "solve_max_rel": 4.282491733385169e-14,
+    "solve_residual_max_abs": 1.9984014443252818e-14,
+    "chunked_eig_max_abs": 7.105427357601002e-15,
+    "chunked_solve_max_abs": 9.237055564881302e-14
+  },
+  "summary": {
+    "case_count": 8,
+    "case_max_rel": 3.298611840155485e-16,
+    "all_passed": true
+  }
+}
