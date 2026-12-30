@@ -1,0 +1,537 @@
+{
+  "schema": "suboff-accuracy-x136-x132-adversarial-audit/v1",
+  "target": {
+    "name": "X132 strict evidence gate for the X21 archived Reynolds-number report",
+    "commit": "d32d919d1a6c33e06056922d23f9050ef90b148d",
+    "tool": "tools/suboff_accuracy/x132_x21_adversarial_audit.py",
+    "evidence": "docs/suboff_accuracy/X132_x21_adversarial_audit.json",
+    "tool_sha256": "4fb9d41270775d0e5c15ed7952884f58db2fbb54711c10467bdd7848acd2241a",
+    "evidence_json_sha256": "ce5e8cd8713f99e8f4fd3f4e3e456bf48e3f22df58ad426f217b0ef737299fce",
+    "evidence_markdown_sha256": "56f26b132619d824e78ea0a7e626d293aa53b0a479430c43686b9853ff0ee2fc"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "independence_limitation": "One executor implemented and ran the audit; no second model or external reviewer has repeated it. Baseline mutation replay uses independently written mutations but the same synthetic control contract."
+  },
+  "summary": {
+    "n_baseline_source_files": 89,
+    "n_baseline_hash_matches": 89,
+    "n_baseline_rows": 94,
+    "n_baseline_row_matches": 94,
+    "n_baseline_independent_row_matches": 94,
+    "max_baseline_relative_error": 0.0,
+    "max_baseline_independent_relative_error": 3.68660124718245e-15,
+    "n_baseline_mutations": 16,
+    "n_baseline_x21_accepts": 16,
+    "n_baseline_x132_rejections": 16,
+    "n_baseline_x136_rejections": 16,
+    "n_new_mutations": 16,
+    "n_x132_false_accepts": 15,
+    "n_x136_strict_rejections": 16,
+    "clean_control_pass": true,
+    "baseline_pass": true,
+    "target_gate_pass": false,
+    "strict_reference_pass": true
+  },
+  "baseline": {
+    "n_source_files": 89,
+    "n_hash_matches": 89,
+    "n_rows": 94,
+    "n_row_matches": 94,
+    "max_relative_error": 0.0,
+    "counts_equal": true,
+    "verdict_counts_equal": true,
+    "predictions_equal": true,
+    "predictions": {
+      "sign_prediction": {
+        "statement": "every simulation record declaring Re >= 1e6 sits above the line at its declared Re",
+        "records": 59,
+        "violations": [],
+        "confirmed": true
+      },
+      "ladder_prediction": {
+        "statement": "every record exposing both Reynolds numbers has collision/declared < 1e-2",
+        "records": 68,
+        "violations": [],
+        "confirmed": true
+      },
+      "low_re_control": {
+        "statement": "records declaring Re <= 1e4 stay within a factor 5 of their own line",
+        "records": 2,
+        "credible_records": 0,
+        "min_steps_required": 1000.0,
+        "min_ratio": 0.972070768854008,
+        "max_ratio": 0.972070768854008,
+        "violations": [],
+        "evaluable": false
+      }
+    },
+    "independent_rows": {
+      "n_rows": 94,
+      "n_row_matches": 94,
+      "max_relative_error": 3.68660124718245e-15,
+      "errors": []
+    },
+    "errors": []
+  },
+  "baseline_mutations": [
+    {
+      "name": "duplicate_ct_key",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "bool_ct",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "string_ct",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "nan_ct",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": false
+      },
+      "x132_rejected": true,
+      "x132_error_count": 2,
+      "x136_rejected": true,
+      "x136_error_count": 2
+    },
+    {
+      "name": "inf_ct",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": false
+      },
+      "x132_rejected": true,
+      "x132_error_count": 2,
+      "x136_rejected": true,
+      "x136_error_count": 2
+    },
+    {
+      "name": "bool_re",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "string_re",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "nan_collision_nu",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": false
+      },
+      "x132_rejected": true,
+      "x132_error_count": 2,
+      "x136_rejected": true,
+      "x136_error_count": 2
+    },
+    {
+      "name": "string_tau",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "bool_y_plus_bound",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "series_nan",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": false
+      },
+      "x132_rejected": true,
+      "x132_error_count": 2,
+      "x136_rejected": true,
+      "x136_error_count": 2
+    },
+    {
+      "name": "series_sum_overflow",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": false
+      },
+      "x132_rejected": true,
+      "x132_error_count": 2,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "duplicate_re_key",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "underflow_ct",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "inverted_y_plus_bounds",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": true
+      },
+      "x132_rejected": true,
+      "x132_error_count": 1,
+      "x136_rejected": true,
+      "x136_error_count": 1
+    },
+    {
+      "name": "nonfinite_y_plus_mean",
+      "x21_accepted": true,
+      "x21_behavior": {
+        "returned": true,
+        "finite": false
+      },
+      "x132_rejected": true,
+      "x132_error_count": 2,
+      "x136_rejected": true,
+      "x136_error_count": 2
+    }
+  ],
+  "clean_control": {
+    "rows": 2,
+    "x132_repo_errors": [],
+    "x136_repo_errors": [],
+    "x132_bundle_errors": [],
+    "x136_bundle_errors": []
+  },
+  "mutations": [
+    {
+      "name": "re_list",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/configuration/reynolds: re_declared must be a real JSON number"
+      ]
+    },
+    {
+      "name": "re_dict",
+      "class": "source_type_or_series_context",
+      "x132_accepted": false,
+      "x132_error_count": 1,
+      "x132_errors": [
+        "/configuration/reynolds: TypeError: re_declared must be a real JSON number"
+      ],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/configuration/reynolds: re_declared must be a real JSON number"
+      ]
+    },
+    {
+      "name": "ct_list",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/result/Ct_cv: C_T must be a real JSON number"
+      ]
+    },
+    {
+      "name": "ct_dict",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/result/Ct_cv: C_T must be a real JSON number"
+      ]
+    },
+    {
+      "name": "series_re_string",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/ct_time_series/0/reynolds: re_declared must be a real JSON number"
+      ]
+    },
+    {
+      "name": "series_tau_bool",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/ct_time_series/0/tau: tau must be a real JSON number"
+      ]
+    },
+    {
+      "name": "series_y_plus_inverted",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/ct_time_series/0/y_plus_bounds: y_plus_bounds must be ordered low to high"
+      ]
+    },
+    {
+      "name": "series_steps_list",
+      "class": "source_type_or_series_context",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "/ct_time_series/0/steps: steps must be a real JSON number"
+      ]
+    },
+    {
+      "name": "generated_utc_missing",
+      "class": "bundle_timestamp",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "saved evidence.generated_utc: TypeError: generated_utc must be a timezone-aware ISO string"
+      ]
+    },
+    {
+      "name": "generated_utc_bool",
+      "class": "bundle_timestamp",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "saved evidence.generated_utc: TypeError: generated_utc must be a timezone-aware ISO string"
+      ]
+    },
+    {
+      "name": "generated_utc_number",
+      "class": "bundle_timestamp",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "saved evidence.generated_utc: TypeError: generated_utc must be a timezone-aware ISO string"
+      ]
+    },
+    {
+      "name": "generated_utc_bad_string",
+      "class": "bundle_timestamp",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "saved evidence.generated_utc: ValueError: generated_utc must be an ISO timestamp"
+      ]
+    },
+    {
+      "name": "generated_utc_naive",
+      "class": "bundle_timestamp",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "saved evidence.generated_utc: ValueError: generated_utc must include a timezone offset"
+      ]
+    },
+    {
+      "name": "generated_utc_future",
+      "class": "bundle_timestamp",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "saved evidence.generated_utc: ValueError: generated_utc is more than one day in the future"
+      ]
+    },
+    {
+      "name": "symlink_results",
+      "class": "symlink_source",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/results.json: symbolic links are not evidence files"
+      ]
+    },
+    {
+      "name": "symlink_case",
+      "class": "symlink_source",
+      "x132_accepted": true,
+      "x132_error_count": 0,
+      "x132_errors": [],
+      "x136_rejected": true,
+      "x136_error_count": 1,
+      "x136_errors": [
+        "benchmarks/LBM-SUBOFF-BENCH/case.json: symbolic links are not evidence files"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "X136-F1",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Numeric C_T fields accept list/dict containers and Reynolds fields accept lists; malformed evidence can bypass scalar type checks while X21 still builds a report.",
+      "evidence": [
+        "re_list",
+        "ct_list",
+        "ct_dict",
+        "series_steps_list"
+      ],
+      "remediation": "Require real JSON scalars for every numeric alias and C_T key; recurse into all containers."
+    },
+    {
+      "id": "X136-F2",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Time-series elements are not recursively validated, so string/boolean Reynolds, boolean tau, and inverted y+ bounds inside a series are accepted.",
+      "evidence": [
+        "series_re_string",
+        "series_tau_bool",
+        "series_y_plus_inverted"
+      ],
+      "remediation": "Validate every series element with the same numeric contract as top-level records."
+    },
+    {
+      "id": "X136-F3",
+      "severity": "high",
+      "blocking": true,
+      "finding": "strict_validate_bundle removes generated_utc before comparison without validating it; missing, non-string, malformed, naive, and far-future timestamps are accepted.",
+      "evidence": [
+        "generated_utc_missing",
+        "generated_utc_bool",
+        "generated_utc_number",
+        "generated_utc_bad_string",
+        "generated_utc_naive",
+        "generated_utc_future"
+      ],
+      "remediation": "Require a timezone-aware ISO timestamp before excluding it from deterministic content comparison."
+    },
+    {
+      "id": "X136-F4",
+      "severity": "high",
+      "blocking": true,
+      "finding": "Source and anchor files may be symbolic links; the strict gate follows them and accepts evidence whose bytes are outside the repository tree.",
+      "evidence": [
+        "symlink_results",
+        "symlink_case"
+      ],
+      "remediation": "Reject symbolic links in every path component of required and scanned evidence files."
+    }
+  ],
+  "checks_not_run": [
+    "flow-solver run or physical C_T accuracy assessment",
+    "remote execution",
+    "concurrency, permissions, rollback, and large-allocation exhaustion testing",
+    "independent second-model reproduction"
+  ],
+  "disposition": "request_changes_to_X132_before_use_as_a_strict_evidence_gate"
+}

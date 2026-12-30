@@ -1,0 +1,20 @@
+{
+  "lane": "X136",
+  "kind": "audit",
+  "target": "X132",
+  "hypothesis": "X132 strict_validate_repo/bundle 对数值字段的 list/dict 容器、时间序列元素上下文、generated_utc 与符号链接来源仍 fail-open；预声明 16 类变异中 X132 至少接受 10 类，而 X136 严格参考门 16/16 拒绝。",
+  "predicted_sign": "X132 false-accept count positive; X136 strict rejection count equals mutation count.",
+  "predicted_magnitude": "16 predeclared mutations; predicted X132 accepts >=10/16 and X136 rejects 16/16; baseline X21 rows 94/94.",
+  "distinguishing_experiment": "在隔离临时仓库逐类注入畸形 JSON/时间戳/符号链接，分别调用 X132 strict_validate_repo/bundle 与 X136 独立严格门；合法干净对照必须两者均接受。",
+  "falsification_condition": "若 X132 拒绝 >=7/16（即假接受 <=9），或 X136 严格门接受任一预声明畸形变异，或合法对照被拒绝，则本假设证伪。",
+  "planned_runs": [
+    {
+      "run_id": "x136_local_audit_v1",
+      "solver_steps": 0,
+      "remote_jobs": 0,
+      "mutations": 16,
+      "scale": "container JSON/path probes only"
+    }
+  ],
+  "created_at": "2026-12-30T03:22:49.783422+00:00"
+}
