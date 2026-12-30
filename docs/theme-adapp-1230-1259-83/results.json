@@ -1,0 +1,185 @@
+{
+  "schema": "suboff-ckpt-first-order-ad-fd/v1",
+  "task_key": "theme-adapp-1230-1259-83",
+  "config": {
+    "L": 12.0,
+    "steps": 20,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "epsilon": 0.5,
+    "dtype": "float64",
+    "solvers": [
+      "gemm",
+      "eager"
+    ],
+    "checkpoints": [
+      true,
+      false
+    ],
+    "params": [
+      "r_over_l",
+      "l_over_d_mult",
+      "nose_len_mult",
+      "stern_len_mult"
+    ],
+    "fd_h": 0.0001,
+    "bitwise_rel_tol": 1e-12,
+    "ad_fd_rtol": 1e-05
+  },
+  "base_params": {
+    "r_over_l": 0.058343057176196034,
+    "l_over_d_mult": 1.0,
+    "nose_len_mult": 1.0,
+    "stern_len_mult": 1.0
+  },
+  "ad": {
+    "gemm_ckpt1": {
+      "loss": 12.311106450765642,
+      "gradients": {
+        "r_over_l": -145.7847801167127,
+        "l_over_d_mult": -5.380582327854212,
+        "nose_len_mult": -0.17555709589320775,
+        "stern_len_mult": -0.4498011209793161
+      },
+      "state_sha256": "ecdcaa7b4d62ff274a03724e9f9a0dc4a09ea6e702220185a119eb419b08f07a",
+      "probes_sha256": "f9032e48ed8c0c22d6466e985b5c2a85ffa8a226b624ca0c9b2ca47e8ad1218c",
+      "n_probes": 20
+    },
+    "gemm_ckpt0": {
+      "loss": 12.311106450765642,
+      "gradients": {
+        "r_over_l": -145.7847801167127,
+        "l_over_d_mult": -5.380582327854212,
+        "nose_len_mult": -0.17555709589320775,
+        "stern_len_mult": -0.4498011209793161
+      },
+      "state_sha256": "ecdcaa7b4d62ff274a03724e9f9a0dc4a09ea6e702220185a119eb419b08f07a",
+      "probes_sha256": "f9032e48ed8c0c22d6466e985b5c2a85ffa8a226b624ca0c9b2ca47e8ad1218c",
+      "n_probes": 20
+    },
+    "eager_ckpt1": {
+      "loss": 12.311106450765665,
+      "gradients": {
+        "r_over_l": -145.78478011671305,
+        "l_over_d_mult": -5.380582327854228,
+        "nose_len_mult": -0.17555709589320817,
+        "stern_len_mult": -0.4498011209793178
+      },
+      "state_sha256": "e89abeabcb2901d8458d164593b3daf1166ae8f4883c3e2a9c0579de15d28cf9",
+      "probes_sha256": "62b4be2d184fbda2fadccbe60166f5cb9a2dea3bc4f0f41118d1359d0e938ae6",
+      "n_probes": 20
+    },
+    "eager_ckpt0": {
+      "loss": 12.311106450765665,
+      "gradients": {
+        "r_over_l": -145.78478011671305,
+        "l_over_d_mult": -5.380582327854228,
+        "nose_len_mult": -0.17555709589320817,
+        "stern_len_mult": -0.4498011209793178
+      },
+      "state_sha256": "e89abeabcb2901d8458d164593b3daf1166ae8f4883c3e2a9c0579de15d28cf9",
+      "probes_sha256": "62b4be2d184fbda2fadccbe60166f5cb9a2dea3bc4f0f41118d1359d0e938ae6",
+      "n_probes": 20
+    }
+  },
+  "bitwise": {
+    "gemm": {
+      "loss_bitwise": true,
+      "loss_rel": 0.0,
+      "state_bitwise": true,
+      "probes_bitwise": true,
+      "grad_bitwise": true,
+      "grad_max_rel": 0.0,
+      "grad_rel": {
+        "r_over_l": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0
+      },
+      "pass": true
+    },
+    "eager": {
+      "loss_bitwise": true,
+      "loss_rel": 0.0,
+      "state_bitwise": true,
+      "probes_bitwise": true,
+      "grad_bitwise": true,
+      "grad_max_rel": 0.0,
+      "grad_rel": {
+        "r_over_l": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0
+      },
+      "pass": true
+    }
+  },
+  "ad_fd": {
+    "gemm": {
+      "params": {
+        "r_over_l": {
+          "ad": -145.7847801167127,
+          "fd": -145.7852211120958,
+          "rel_err": 3.024966314988799e-06,
+          "pass": true
+        },
+        "l_over_d_mult": {
+          "ad": -5.380582327854212,
+          "fd": -5.380583135963235,
+          "rel_err": 1.5018985913485192e-07,
+          "pass": true
+        },
+        "nose_len_mult": {
+          "ad": -0.17555709589320775,
+          "fd": -0.17555709435512767,
+          "rel_err": 8.761138851241671e-09,
+          "pass": true
+        },
+        "stern_len_mult": {
+          "ad": -0.4498011209793161,
+          "fd": -0.4498011470310814,
+          "rel_err": 5.7918405661095136e-08,
+          "pass": true
+        }
+      },
+      "worst_rel": 3.024966314988799e-06,
+      "pass": true
+    },
+    "eager": {
+      "params": {
+        "r_over_l": {
+          "ad": -145.78478011671305,
+          "fd": -145.78522111206027,
+          "rel_err": 3.0249660689550135e-06,
+          "pass": true
+        },
+        "l_over_d_mult": {
+          "ad": -5.380582327854228,
+          "fd": -5.380583135954353,
+          "rel_err": 1.5018820545348508e-07,
+          "pass": true
+        },
+        "nose_len_mult": {
+          "ad": -0.17555709589320817,
+          "fd": -0.1755570943462459,
+          "rel_err": 8.811733221361126e-09,
+          "pass": true
+        },
+        "stern_len_mult": {
+          "ad": -0.4498011209793178,
+          "fd": -0.4498011469866725,
+          "rel_err": 5.781967184495223e-08,
+          "pass": true
+        }
+      },
+      "worst_rel": 3.0249660689550135e-06,
+      "pass": true
+    }
+  },
+  "all_pass": true,
+  "wall_s": 74.23902797698975,
+  "probe_sha256": "35b488a982468655d324e40457e545350ec7add264ab38f819d28cf4bcc93393",
+  "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+  "torch": "2.7.1"
+}
