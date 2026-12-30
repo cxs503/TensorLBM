@@ -1,0 +1,21 @@
+{
+  "commit": "eff4d35b4",
+  "created_at": "2026-12-30T19:37:44.021934+00:00",
+  "figures": [
+    {
+      "caption": "Predeclared non-identity override campaign: X236 accepted 12/12, X241 accepted 0/12; black dots mark 9 persisted output mutations.",
+      "name": "X241_mutation_campaign"
+    }
+  ],
+  "markdown_chars": 4397,
+  "markdown_sha256": "8f8d07f29f2f7572b6cf00ad4c52eccdc7b9ea842402099ae0035d787f380185",
+  "mission_id": 36995,
+  "note": "Paper-level report published and read back; implementation remains pending independent verification.",
+  "payload_bytes": 82076,
+  "readback_ok": true,
+  "report_id": 40553,
+  "scenario_key": "suboff",
+  "schema": "tensorlbm.suboff_accuracy.x241-report-receipt/v1",
+  "status": "published",
+  "title": "DONE \u2014 implementation complete, pending independent verification \u2014 X241 rejects 12/12 resume override mutations"
+}

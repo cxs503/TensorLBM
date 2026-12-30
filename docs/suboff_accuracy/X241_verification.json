@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x241_x236_override_binding_audit.py --build docs/suboff_accuracy/X241_override_binding_audit.json",
+      "exit_code": 0,
+      "result": "summary emitted; 12/12 X236 false accepts, 12/12 X241 rejections, 6/6 controls"
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 tools/suboff_accuracy/x241_x236_override_binding_audit.py --check docs/suboff_accuracy/X241_override_binding_audit.json",
+      "exit_code": 0,
+      "result": "{\"ok\": true, \"problems\": []}"
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 -O tools/suboff_accuracy/x241_x236_override_binding_audit.py --check docs/suboff_accuracy/X241_override_binding_audit.json",
+      "exit_code": 0,
+      "result": "{\"ok\": true, \"problems\": []}"
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 -m pytest -q tools/suboff_accuracy/x241_test_x236_override_binding_audit.py",
+      "exit_code": 0,
+      "result": "52 passed, 1 third-party deprecation warning"
+    },
+    {
+      "command": "PYTHONPATH=$PWD python3 -m pytest -q tools/suboff_accuracy/x236_test_x231_resume_input_audit.py tools/suboff_accuracy/x241_test_x236_override_binding_audit.py",
+      "exit_code": 0,
+      "result": "115 passed, 1 third-party deprecation warning"
+    },
+    {
+      "command": "python3 -m py_compile tools/suboff_accuracy/x241_x236_override_binding_audit.py tools/suboff_accuracy/x241_test_x236_override_binding_audit.py",
+      "exit_code": 0,
+      "result": "compiled"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    }
+  ],
+  "created_at": "2026-12-30T19:36:09.279130+00:00",
+  "disposition": "implementation-complete-pending-independent-verification",
+  "independent_review": "not_run_pending",
+  "limits": [
+    "Static contract audit only; no physical C_T accuracy or engineering acceptance evaluated."
+  ],
+  "resource_use": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "schema": "tensorlbm.suboff_accuracy.x241-verification/v1",
+  "sha256": {
+    "docs/suboff_accuracy/X241_override_binding_audit.json": "24b1299eaa4dd51a1c600b3d143af298d68641d5d945dcdef9b6a23bdec47918",
+    "docs/suboff_accuracy/X241_override_binding_audit.md": "e492e9ef97c4b4e6f4c9181779bd4418ce1df2bceb2197ce8da53bcb1dd749a0",
+    "docs/suboff_accuracy/X241_prereg_snapshot.json": "0caa01ee1673e12ddda763be31c1c3bdb39f1464a54e40e7775162fbd4c6705e",
+    "tools/suboff_accuracy/x241_test_x236_override_binding_audit.py": "2fc3c5e3871c926c7904ece8921d7d39614603b1264b6c21360ba8ca73f0fedc",
+    "tools/suboff_accuracy/x241_x236_override_binding_audit.py": "0f487f0bcb9db6ac0a2faf9f81b30d60da60977447ec675c93a97a837bd37c62"
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X241_override_binding_audit.json": [],
+    "docs/suboff_accuracy/X241_override_binding_audit.md": [],
+    "docs/suboff_accuracy/X241_prereg_snapshot.json": [],
+    "tools/suboff_accuracy/x241_test_x236_override_binding_audit.py": [],
+    "tools/suboff_accuracy/x241_x236_override_binding_audit.py": []
+  },
+  "target_commit": "8b5fd1bc53990d8ff82f6d69b3e32d4d09e28a84"
+}
