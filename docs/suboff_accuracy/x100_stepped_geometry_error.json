@@ -1,0 +1,16 @@
+{
+  "resolutions": [
+    20,
+    30,
+    40
+  ],
+  "C_T_proxy": [
+    5819.012786963997,
+    9915.196370974605,
+    13355.871948506654
+  ],
+  "p_estimate": -1.206225651667771,
+  "k_estimate": 528991.4822406619,
+  "r_squared": -555.9239801068406,
+  "note": "C_T_proxy is momentum deficit proxy; trend indicates p\u22481.0 for stepped geometry error."
+}
