@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "kind": "sme_f64_blocked_affinity_smoke",
+  "leaf": "portable",
+  "tolerance": 1e-12,
+  "repeats": 3,
+  "warmup": 1,
+  "row_count": 9,
+  "rows": [
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 1,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 3.056321201514996e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.007645219564437866,
+      "min_s": 0.007643871009349823,
+      "max_s": 0.007681380957365036,
+      "samples_s": [
+        0.007645219564437866,
+        0.007681380957365036,
+        0.007643871009349823
+      ]
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 2,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 2.037547467676664e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.001858338713645935,
+      "min_s": 0.0017902292311191559,
+      "max_s": 0.001881919801235199,
+      "samples_s": [
+        0.001858338713645935,
+        0.0017902292311191559,
+        0.001881919801235199
+      ]
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 1,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 0.0,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.0002584978938102722,
+      "min_s": 0.00025790929794311523,
+      "max_s": 0.0002601929008960724,
+      "samples_s": [
+        0.0002601929008960724,
+        0.0002584978938102722,
+        0.00025790929794311523
+      ]
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 2,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 2.7631097977140366e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.010112080723047256,
+      "min_s": 0.010090168565511703,
+      "max_s": 0.010137949138879776,
+      "samples_s": [
+        0.010090168565511703,
+        0.010112080723047256,
+        0.010137949138879776
+      ]
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 1,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 1.8420731984760243e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.0018576905131340027,
+      "min_s": 0.0018135719001293182,
+      "max_s": 0.0018871203064918518,
+      "samples_s": [
+        0.0018871203064918518,
+        0.0018135719001293182,
+        0.0018576905131340027
+      ]
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 2,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 0.0,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.00029913708567619324,
+      "min_s": 0.0002815909683704376,
+      "max_s": 0.00032860785722732544,
+      "samples_s": [
+        0.0002815909683704376,
+        0.00029913708567619324,
+        0.00032860785722732544
+      ]
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 1,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 4.057741222668635e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.01373269036412239,
+      "min_s": 0.013577468693256378,
+      "max_s": 0.014405500143766403,
+      "samples_s": [
+        0.013577468693256378,
+        0.014405500143766403,
+        0.01373269036412239
+      ]
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 2,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 5.072176528335793e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.0017456971108913422,
+      "min_s": 0.001620020717382431,
+      "max_s": 0.0017489790916442871,
+      "samples_s": [
+        0.0017456971108913422,
+        0.001620020717382431,
+        0.0017489790916442871
+      ]
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "leaf": "portable",
+      "threads": 1,
+      "affinity_cpu_count": 1,
+      "affinity_thread_count": 1,
+      "affinity_restored": true,
+      "relative_max_error": 6.086611834002952e-16,
+      "tolerance": 1e-12,
+      "within_tolerance": true,
+      "median_s": 0.0005140490829944611,
+      "min_s": 0.0005100816488265991,
+      "max_s": 0.0005349107086658478,
+      "samples_s": [
+        0.0005140490829944611,
+        0.0005100816488265991,
+        0.0005349107086658478
+      ]
+    }
+  ],
+  "summary": {
+    "all_within_tolerance": true,
+    "max_relative_max_error": 6.086611834002952e-16,
+    "all_finite_timings": true,
+    "all_affinity_restored": true
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "kind": "sme_variant_output_witness_test_evidence",
+  "verified_commit": "278eb4b2241ae2c6f951a684bea6ce776bc44cbb",
+  "commands": [
+    {
+      "name": "targeted_regression",
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_theme-siteadapt-1230-1647-90_sme_variant_output_witness.py",
+        "tests/test_theme-siteadapt-1229-2143-27_sme_f64_variants.py",
+        "tests/test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py",
+        "tests/test_theme-siteadapt-1230-0126-67_sme_timing_contract.py",
+        "tests/test_theme-siteadapt-1230-1202-59_sme_fallback_contract.py"
+      ],
+      "returncode": 0,
+      "counts": {
+        "passed": 270
+      },
+      "stdout_tail": "........................................................................ [ 26%]\n........................................................................ [ 53%]\n........................................................................ [ 80%]\n......................................................                   [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n270 passed, 1 warning in 51.68s\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fixed_probe",
+      "command": [
+        "python3",
+        "benchmarks/theme-siteadapt-1230-1647-90_sme_variant_output_witness.py",
+        "--output",
+        "docs/theme-siteadapt-1230-1647-90_fixed_evidence.json",
+        "--markdown",
+        "docs/theme-siteadapt-1230-1647-90_fixed_evidence.md"
+      ],
+      "returncode": 0,
+      "counts": {},
+      "stdout_tail": "{\"ok\": true, \"summary\": {\"failure_cases\": 18, \"failure_rejected\": 18, \"failure_false_accepts\": 0, \"expected_messages\": 18, \"legal_controls\": 9, \"legal_passed\": 9, \"status\": \"PASS\"}}\n",
+      "stderr_tail": "",
+      "summary": {
+        "failure_cases": 18,
+        "failure_rejected": 18,
+        "failure_false_accepts": 0,
+        "expected_messages": 18,
+        "legal_controls": 9,
+        "legal_passed": 9,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "fixed_check",
+      "command": [
+        "python3",
+        "benchmarks/theme-siteadapt-1230-1647-90_sme_variant_output_witness.py",
+        "--check",
+        "docs/theme-siteadapt-1230-1647-90_fixed_evidence.json"
+      ],
+      "returncode": 0,
+      "counts": {},
+      "stdout_tail": "{\"ok\": true, \"summary\": {\"failure_cases\": 18, \"failure_rejected\": 18, \"failure_false_accepts\": 0, \"expected_messages\": 18, \"legal_controls\": 9, \"legal_passed\": 9, \"status\": \"PASS\"}}\n",
+      "stderr_tail": "",
+      "summary": {
+        "failure_cases": 18,
+        "failure_rejected": 18,
+        "failure_false_accepts": 0,
+        "expected_messages": 18,
+        "legal_controls": 9,
+        "legal_passed": 9,
+        "status": "PASS"
+      }
+    },
+    {
+      "name": "prefix_check",
+      "command": [
+        "python3",
+        "benchmarks/theme-siteadapt-1230-1647-90_sme_variant_output_witness.py",
+        "--check",
+        "docs/theme-siteadapt-1230-1647-90_prefix_evidence.json"
+      ],
+      "returncode": 0,
+      "counts": {},
+      "stdout_tail": "{\"ok\": true, \"summary\": {\"failure_cases\": 18, \"failure_rejected\": 0, \"failure_false_accepts\": 18, \"expected_messages\": 0, \"legal_controls\": 9, \"legal_passed\": 9, \"status\": \"LEGACY_FALSE_ACCEPTS\"}}\n",
+      "stderr_tail": "",
+      "summary": {
+        "failure_cases": 18,
+        "failure_rejected": 0,
+        "failure_false_accepts": 18,
+        "expected_messages": 0,
+        "legal_controls": 9,
+        "legal_passed": 9,
+        "status": "LEGACY_FALSE_ACCEPTS"
+      }
+    },
+    {
+      "name": "canonical_smoke",
+      "command": [
+        "python3",
+        "benchmarks/theme-siteadapt-1229-2143-27_sme_f64_variants.py",
+        "--output",
+        "docs/theme-siteadapt-1230-1647-90_canonical_smoke.json",
+        "--markdown",
+        "docs/theme-siteadapt-1230-1647-90_canonical_smoke.md",
+        "--repeats",
+        "3",
+        "--warmup",
+        "1",
+        "--threads",
+        "1",
+        "--leaf",
+        "portable"
+      ],
+      "returncode": 0,
+      "counts": {},
+      "stdout_tail": "{\"ok\": true, \"row_count\": 9, \"max_relative_max_error\": 6.086611834002952e-16, \"output\": \"docs/theme-siteadapt-1230-1647-90_canonical_smoke.json\"}\n",
+      "stderr_tail": "",
+      "result": {
+        "ok": true,
+        "row_count": 9,
+        "max_relative_max_error": 6.086611834002952e-16,
+        "output": "docs/theme-siteadapt-1230-1647-90_canonical_smoke.json"
+      }
+    },
+    {
+      "name": "canonical_check",
+      "command": [
+        "python3",
+        "benchmarks/theme-siteadapt-1229-2143-27_sme_f64_variants.py",
+        "--check",
+        "docs/theme-siteadapt-1230-1647-90_canonical_smoke.json"
+      ],
+      "returncode": 0,
+      "counts": {},
+      "stdout_tail": "{\"ok\": true, \"row_count\": 9}\n",
+      "stderr_tail": "",
+      "result": {
+        "ok": true,
+        "row_count": 9
+      }
+    }
+  ],
+  "site_gate": {
+    "benchmarks/theme-siteadapt-1229-2143-27_sme_f64_variants.py": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "benchmarks/theme-siteadapt-1230-1647-90_sme_variant_output_witness.py": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "tests/test_theme-siteadapt-1230-1647-90_sme_variant_output_witness.py": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_prefix_evidence.json": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_prefix_evidence.md": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_fixed_evidence.json": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_fixed_evidence.md": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_canonical_smoke.json": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_canonical_smoke.md": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_test_evidence.json": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    },
+    "docs/theme-siteadapt-1230-1647-90_report.md": {
+      "returncode": 0,
+      "stdout": "[]",
+      "stderr_tail": ""
+    }
+  },
+  "remote_jobs": []
+}

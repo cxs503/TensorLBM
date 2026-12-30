@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "kind": "sme_f64_variant_output_witness_probe",
+  "is_performance_measurement": false,
+  "source_sha256": "7857be0a9dd8e7d66b31ec77fc583fc07a36ca2f627f55d8a0d83c6629d78a09",
+  "witness_supported": false,
+  "failure_case_count": 18,
+  "failures": [
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 478.93531348676925,
+      "output_finite": true,
+      "output_relative_error": 3.056321201514996e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 165.47931097217275,
+      "output_finite": true,
+      "output_relative_error": 3.056321201514996e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 386.11839226840306,
+      "output_finite": true,
+      "output_relative_error": 2.037547467676664e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 348.3165916267413,
+      "output_finite": true,
+      "output_relative_error": 2.037547467676664e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 461.19696854281483,
+      "output_finite": true,
+      "output_relative_error": 0.0
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 255.4321671929436,
+      "output_finite": true,
+      "output_relative_error": 0.0
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 524.3081326592,
+      "output_finite": true,
+      "output_relative_error": 2.7631097977140366e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 431.5951092011707,
+      "output_finite": true,
+      "output_relative_error": 2.7631097977140366e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 329.2167344604279,
+      "output_finite": true,
+      "output_relative_error": 1.8420731984760243e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 626.385822203469,
+      "output_finite": true,
+      "output_relative_error": 1.8420731984760243e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 752.9957224360851,
+      "output_finite": true,
+      "output_relative_error": 0.0
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 674.1104562761143,
+      "output_finite": true,
+      "output_relative_error": 0.0
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 1827.7595890302339,
+      "output_finite": true,
+      "output_relative_error": 4.057741222668635e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 601.4422579287522,
+      "output_finite": true,
+      "output_relative_error": 4.057741222668635e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 1737.4998562386172,
+      "output_finite": true,
+      "output_relative_error": 5.072176528335793e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 1050.2797638457314,
+      "output_finite": true,
+      "output_relative_error": 5.072176528335793e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "warmup",
+      "allowed_calls": 0,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 1876.4998447377068,
+      "output_finite": true,
+      "output_relative_error": 6.086611834002952e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "phase": "timed",
+      "allowed_calls": 1,
+      "calls": 4,
+      "rejected": false,
+      "raised": false,
+      "error": null,
+      "sample_count": 3,
+      "finite_gflops": true,
+      "gflops": 1050.2797638457314,
+      "output_finite": true,
+      "output_relative_error": 6.086611834002952e-16
+    }
+  ],
+  "legal_control_count": 9,
+  "legal_controls": [
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 3.056321201514996e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 2.037547467676664e-16
+    },
+    {
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 0.0
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 2.7631097977140366e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 1.8420731984760243e-16
+    },
+    {
+      "shape": [
+        27,
+        19,
+        257
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 0.0
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        8,
+        8,
+        32
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 4.057741222668635e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        16,
+        16,
+        64
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 5.072176528335793e-16
+    },
+    {
+      "shape": [
+        64,
+        64,
+        64
+      ],
+      "block": [
+        32,
+        32,
+        128
+      ],
+      "passed": true,
+      "raised": false,
+      "error": null,
+      "calls": 4,
+      "sample_count": 3,
+      "relative_max_error": 6.086611834002952e-16
+    }
+  ],
+  "summary": {
+    "failure_cases": 18,
+    "failure_rejected": 0,
+    "failure_false_accepts": 18,
+    "expected_messages": 0,
+    "legal_controls": 9,
+    "legal_passed": 9,
+    "status": "LEGACY_FALSE_ACCEPTS"
+  }
+}
