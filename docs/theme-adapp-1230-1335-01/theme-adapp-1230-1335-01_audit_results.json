@@ -1,0 +1,253 @@
+{
+  "archived_metrics": {
+    "bf16_growth_ratio": {
+      "160_to_320": 1.4232723258662967,
+      "40_to_80": 1.701606709120013,
+      "80_to_160": 1.6382356244798466
+    },
+    "fp32_growth_ratio": {
+      "160_to_320": 1.5288081529472768,
+      "40_to_80": 2.307144863332932,
+      "80_to_160": 1.6897206170978485
+    },
+    "max_bf16_param_rel": 0.18461624612652602,
+    "max_forward_rel_diff": 0.0,
+    "max_rel_bf16": 0.021924991705952097,
+    "max_rel_fd": 3.8317291011822836e-07,
+    "max_rel_fp32": 1.6876263994203076e-07,
+    "repeat_max_abs_diff": 0.0
+  },
+  "audited_commit": "43b27454c",
+  "audited_task_key": "theme-adapp-1230-1024-11",
+  "canonical": {
+    "engineering_acceptance": false,
+    "gates": {
+      "all_finite": true,
+      "bf16_160": true,
+      "bf16_320": true,
+      "bf16_40": true,
+      "bf16_80": true,
+      "fd_160": true,
+      "fd_40": true,
+      "forward_identical": true,
+      "fp32_160": true,
+      "fp32_320": true,
+      "fp32_40": true,
+      "fp32_80": true,
+      "repeat_160_bfloat16": true,
+      "stability_bf16_160_320": true,
+      "stability_bf16_40_80": true,
+      "stability_bf16_80_160": true,
+      "stability_fp32_160_320": true,
+      "stability_fp32_40_80": true,
+      "stability_fp32_80_160": true
+    },
+    "independent_recompute_comparisons": 88,
+    "independent_recompute_max_abs_diff": 8.881784197001252e-16,
+    "metrics": {
+      "bf16_growth_ratio": {
+        "160_to_320": 1.4232723258662965,
+        "40_to_80": 1.7016067091200138,
+        "80_to_160": 1.6382356244798466
+      },
+      "fp32_growth_ratio": {
+        "160_to_320": 1.5288081529472763,
+        "40_to_80": 2.307144863332933,
+        "80_to_160": 1.6897206170978487
+      },
+      "max_bf16_param_rel": 0.18461624612652602,
+      "max_forward_rel_diff": 0.0,
+      "max_rel_bf16": 0.021924991705952097,
+      "max_rel_fd": 3.831729101182283e-07,
+      "max_rel_fp32": 1.6876263994203076e-07,
+      "repeat_max_abs_diff": 0.0
+    },
+    "original_environment_recorded": false,
+    "pass": true
+  },
+  "checks_not_run": [
+    "remote solver rerun",
+    "experimental SUBOFF C_T comparison",
+    "mesh-convergence or turbulence-model sensitivity",
+    "independent-model engineering verification",
+    "multi-thread full envelope"
+  ],
+  "disposition": "request_changes_for_provenance_use; strict_bundle_gate_accepts_the_archived_vector_envelope_with_notes",
+  "findings": [
+    {
+      "evidence": "all_threads_2 and all_threads_8 were accepted by the old payload-only checker",
+      "scope": "thread contract",
+      "severity": "high",
+      "statement": "The archived diagnostics require one intra-op thread; the old checker allowed every thread field to be changed together."
+    },
+    {
+      "evidence": "The old source hash covers only the checker; the strict bundle pins 13 checker/solver/test files.",
+      "scope": "solver provenance",
+      "severity": "high",
+      "statement": "A checker-only hash cannot detect numerical source drift in the SUBOFF AD chain."
+    },
+    {
+      "evidence": "Coordinated gradient, FD-loss, and forward-loss mutations were internally consistent and accepted by the old checker.",
+      "scope": "raw evidence binding",
+      "severity": "high",
+      "statement": "Internal consistency is not authenticity; the strict bundle pins both the exact payload file and canonical object hashes."
+    },
+    {
+      "evidence": {
+        "note": "The original run did not record Python, Torch, or NumPy versions; this audit does not retroactively attest them.",
+        "status": "not_recorded"
+      },
+      "scope": "original environment",
+      "severity": "medium",
+      "statement": "The original language and library versions were not recorded and cannot be retroactively attested."
+    },
+    {
+      "evidence": {
+        "parameter": "nose_len_mult",
+        "relative_error": 0.18461624612652602,
+        "steps": 320
+      },
+      "scope": "per-parameter BF16 optimization",
+      "severity": "medium",
+      "statement": "The vector-level BF16 error is below 3%, but the worst parameter error is above 15%; unconstrained per-parameter optimization is not cleared."
+    },
+    {
+      "evidence": "No towing-tank comparison, mesh-convergence study, or independent-model verification is part of this audit.",
+      "scope": "engineering applicability",
+      "severity": "limitation",
+      "statement": "Strict evidence acceptance is not engineering acceptance."
+    }
+  ],
+  "independence_limitation": "This audit was executed by the same executor and is not independent-model verification.",
+  "legal_controls": [
+    {
+      "detail": "accepted",
+      "name": "sorted_json_roundtrip",
+      "strict_accept": true
+    },
+    {
+      "detail": "accepted",
+      "name": "reversed_provenance_map_order",
+      "strict_accept": true
+    },
+    {
+      "detail": "accepted",
+      "name": "reversed_gradient_dict_order",
+      "strict_accept": true
+    },
+    {
+      "detail": "accepted",
+      "name": "deep_copy_roundtrip",
+      "strict_accept": true
+    }
+  ],
+  "mutations": [
+    {
+      "name": "all_threads_2",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "strict evidence contract requires exactly one intra-op thread"
+    },
+    {
+      "name": "all_threads_8",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "strict evidence contract requires exactly one intra-op thread"
+    },
+    {
+      "name": "tool_source_rollforward",
+      "old_accept": true,
+      "old_detail": "rc=0",
+      "strict_accept": false,
+      "strict_detail": "archived checker source hash mismatch"
+    },
+    {
+      "name": "solver_source_drift",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "source provenance map mismatch"
+    },
+    {
+      "name": "evidence_hash_drift",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "payload file hash is not pinned"
+    },
+    {
+      "name": "verification_hash_drift",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "sidecar provenance map mismatch"
+    },
+    {
+      "name": "repeat_gradient_coordinated",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "payload object hash mismatch"
+    },
+    {
+      "name": "fd_loss_coordinated",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "payload object hash mismatch"
+    },
+    {
+      "name": "forward_loss_coordinated",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "payload object hash mismatch"
+    },
+    {
+      "name": "duplicate_pass_key",
+      "old_accept": true,
+      "old_detail": "rc=0",
+      "strict_accept": false,
+      "strict_detail": "duplicate JSON key: pass"
+    },
+    {
+      "name": "audit_environment_drift",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "audit environment does not match its pinned sidecar"
+    },
+    {
+      "name": "overstated_acceptance",
+      "old_accept": true,
+      "old_detail": "accepted",
+      "strict_accept": false,
+      "strict_detail": "engineering acceptance must remain false"
+    }
+  ],
+  "overstated_claims": [
+    "The archived field name source_sha256 covers only the checker, not the numerical solver dependency chain.",
+    "The archived checker recomputes metrics but cannot establish authenticity of internally consistent raw records.",
+    "The original run environment is unknown; the audit environment must not be presented as the original environment."
+  ],
+  "schema": "theme-adapp-1230-1335-01/audit/v1",
+  "summary": {
+    "all_criteria_met": true,
+    "criteria": {
+      "canonical_accepted": true,
+      "four_legal_controls_accepted": true,
+      "independent_recompute_within_1e-12": true,
+      "old_false_accepts_at_least_6": true,
+      "strict_rejects_all_12": true
+    },
+    "legal_controls_accepted": 4,
+    "legal_controls_total": 4,
+    "mutation_total": 12,
+    "old_false_accepts": 12,
+    "strict_false_accepts": 0,
+    "strict_rejects": 12
+  },
+  "task_key": "theme-adapp-1230-1335-01"
+}

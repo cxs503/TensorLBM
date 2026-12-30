@@ -1,0 +1,10 @@
+{
+  "schema": "theme-adapp-1230-1335-01/audit-environment/v1",
+  "python": "3.11.6",
+  "torch": "2.7.1",
+  "numpy": "2.4.6",
+  "device": "cpu",
+  "dtype": "float64",
+  "intraop_threads": 1,
+  "note": "Environment of this evidence audit only; the original long-horizon run did not record language or library versions."
+}
