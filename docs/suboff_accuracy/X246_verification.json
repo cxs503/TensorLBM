@@ -1,0 +1,77 @@
+{
+  "schema": "tensorlbm.suboff_accuracy.x246-verification/v1",
+  "verified_at": "2026-12-30T20:16:30.246661+00:00",
+  "commands": [
+    {
+      "name": "focused_pytest",
+      "cmd": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x246_test_x241_coherent_resume_audit.py",
+      "rc": 0,
+      "wall_s": 1.64713,
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "name": "combined_pytest",
+      "cmd": "PYTHONPATH=. python3 -m pytest -q tools/suboff_accuracy/x231_test_resume_merge_guard.py tools/suboff_accuracy/x236_test_x231_resume_input_audit.py tools/suboff_accuracy/x241_test_x236_override_binding_audit.py tools/suboff_accuracy/x246_test_x241_coherent_resume_audit.py",
+      "rc": 0,
+      "wall_s": 2.63907,
+      "passed": 198,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1
+    },
+    {
+      "name": "check",
+      "cmd": "PYTHONPATH=. python3 tools/suboff_accuracy/x246_x241_coherent_resume_audit.py --check docs/suboff_accuracy/X246_x241_coherent_resume_audit.json",
+      "rc": 0,
+      "wall_s": 0.281048,
+      "result": {
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "name": "optimized_check",
+      "cmd": "PYTHONPATH=. python3 -O tools/suboff_accuracy/x246_x241_coherent_resume_audit.py --check docs/suboff_accuracy/X246_x241_coherent_resume_audit.json",
+      "rc": 0,
+      "wall_s": 0.281872,
+      "result": {
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "name": "py_compile",
+      "cmd": "python3 -m py_compile tools/suboff_accuracy/x246_x241_coherent_resume_audit.py tools/suboff_accuracy/x246_test_x241_coherent_resume_audit.py",
+      "rc": 0,
+      "wall_s": 0.056293
+    }
+  ],
+  "site_gate": {
+    "docs/suboff_accuracy/X246_prereg.json": [],
+    "docs/suboff_accuracy/X246_x241_coherent_resume_audit.json": [],
+    "docs/suboff_accuracy/X246_x241_coherent_resume_audit.md": [],
+    "docs/suboff_accuracy/X246_report_receipt.json": [],
+    "tools/suboff_accuracy/x246_x241_coherent_resume_audit.py": [],
+    "tools/suboff_accuracy/x246_test_x241_coherent_resume_audit.py": []
+  },
+  "sha256": {
+    "docs/suboff_accuracy/X246_prereg.json": "10aedf5a04e98d0c13f9758130ffed4e6bed92ac4bad4f03a57f308e1be69a21",
+    "docs/suboff_accuracy/X246_x241_coherent_resume_audit.json": "64ac1a55520d873f3e3dbe50187804c8a1338dec1558c049e74920cf16bf520b",
+    "docs/suboff_accuracy/X246_x241_coherent_resume_audit.md": "3fd85e1fa0fb2d017ff63e1c3981de76026ecb762bb06dd6b2b57480a169171a",
+    "docs/suboff_accuracy/X246_report_receipt.json": "e96b3762b2eaa8a8be476aa7ecb36f9b277fe3c025f60ab7535beaa89584e908",
+    "tools/suboff_accuracy/x246_x241_coherent_resume_audit.py": "ae6be6df16de8b3987055e71debdcbd0e7a4b9f0d0d2c34315b0d34b924a7ff3",
+    "tools/suboff_accuracy/x246_test_x241_coherent_resume_audit.py": "6e752770e4f845625d257fa086bcba484e754bce12a54dbd71dbd74e0549a1c1"
+  },
+  "resources": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  },
+  "status": "implementation-complete-pending-independent-verification",
+  "independent_review": "not_run",
+  "report_id": 40582
+}
