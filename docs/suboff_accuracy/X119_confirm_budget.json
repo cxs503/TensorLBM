@@ -1,0 +1,570 @@
+{
+  "cfd_validation": false,
+  "checks_not_run": [
+    "remote solver execution",
+    "independent run-length wall-clock validation",
+    "main-anchor C_T accuracy or stationarity",
+    "same-batch Ma/lattice/GEMM/checkpoint factorial sweep"
+  ],
+  "cost_only_rows": [
+    {
+      "L": 240.0,
+      "budget_grade": "B",
+      "comparability_group": "L=240/lattice_step",
+      "id": "l240_single_node_six_repeats",
+      "node_hours": 41.01460000000001,
+      "rank_hours": 656.2336000000001,
+      "selection_status": "WITHHELD",
+      "wall_h": 41.01460000000001
+    },
+    {
+      "L": 240.0,
+      "budget_grade": "B",
+      "comparability_group": "L=240/lattice_step",
+      "id": "l240_two_node_carried_over",
+      "node_hours": 51.31053333333334,
+      "rank_hours": 820.9685333333334,
+      "selection_status": "WITHHELD",
+      "wall_h": 25.65526666666667
+    },
+    {
+      "L": 240.0,
+      "budget_grade": "C",
+      "comparability_group": "L=240/lattice_step",
+      "id": "l240_fast_reference_failed_probe",
+      "node_hours": 16.323133333333335,
+      "rank_hours": null,
+      "selection_status": "WITHHELD",
+      "wall_h": 16.323133333333335
+    },
+    {
+      "L": 120.0,
+      "budget_grade": "C",
+      "comparability_group": "L=120/lattice_step",
+      "id": "l120_ad_timed_loop",
+      "node_hours": null,
+      "rank_hours": 233.16906666666668,
+      "selection_status": "WITHHELD",
+      "wall_h": 14.573066666666668
+    }
+  ],
+  "coverage_matrix": {
+    "GEMM": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 0,
+      "WITHHELD": 5
+    },
+    "L": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 4,
+      "WITHHELD": 1
+    },
+    "Ma": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 0,
+      "WITHHELD": 5
+    },
+    "Re": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 3,
+      "WITHHELD": 2
+    },
+    "checkpoint": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 0,
+      "WITHHELD": 5
+    },
+    "collision": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 0,
+      "WITHHELD": 5
+    },
+    "lattice": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 0,
+      "WITHHELD": 5
+    },
+    "wall_treatment": {
+      "NOT_SUPPORTED": 0,
+      "REAL": 0,
+      "WITHHELD": 5
+    }
+  },
+  "evidence_rows": [
+    {
+      "L": 240.0,
+      "Re": 1000.0,
+      "budget": {
+        "node_hours": 41.01460000000001,
+        "nodes": 1,
+        "procs": 16,
+        "rank_hours": 656.2336000000001,
+        "s_per_step": 0.6152190000000001,
+        "steps": 240000,
+        "wall_h": 41.01460000000001,
+        "wall_s": 147652.56000000003
+      },
+      "budget_envelope": {
+        "high_wall_h": 43.20433333333334,
+        "low_wall_h": 38.96853333333333
+      },
+      "budget_grade": "B",
+      "cells": 365783040,
+      "coverage": {
+        "GEMM": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "L": {
+          "status": "REAL",
+          "value": 240.0
+        },
+        "Ma": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "Re": {
+          "status": "REAL",
+          "value": 1000.0
+        },
+        "checkpoint": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "collision": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "lattice": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "wall_treatment": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "withheld_reasons": [
+          "GEMM_backend_not_recorded",
+          "Ma_not_recorded",
+          "checkpoint_not_recorded",
+          "collision_not_recorded",
+          "lattice_not_recorded",
+          "measured_source_hash_differs_from_current",
+          "wall_treatment_not_recorded"
+        ]
+      },
+      "current_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "hardware_class": "CPU",
+      "id": "l240_single_node_six_repeats",
+      "measured_source_sha256": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b",
+      "measured_steps": 2000,
+      "n_repeats": 6,
+      "nodes": 1,
+      "note": "Throughput is measured; the 240000-step wall time is an extrapolation.",
+      "procs": 16,
+      "repeat_range_pct": 10.327541899713752,
+      "s_per_step": 0.6152190000000001,
+      "s_per_step_max": 0.648065,
+      "s_per_step_min": 0.584528,
+      "selection_status": "WITHHELD",
+      "source_files": [
+        {
+          "path": "docs/evidence/bench_l2401/node-A.json",
+          "sha256": "d447889b159036fbb3511c8ad774a1c02e1c95b72e52433e45d259f54f615331"
+        },
+        {
+          "path": "docs/evidence/bench_l2401/node-B.json",
+          "sha256": "e7ed582adeccace031a54cc1deb37119c47517344bb7c5fe5ed942b85d414a54"
+        },
+        {
+          "path": "docs/evidence/bench_l2401/node-C.json",
+          "sha256": "ea6f9a1958710def515d6a223b0f822780e71c6627ede899c92550e42fcd2ad5"
+        }
+      ],
+      "source_hash_match": false,
+      "step_semantics": "lattice_step",
+      "throughput_grade": "A",
+      "u_in": 0.06
+    },
+    {
+      "L": 240.0,
+      "Re": null,
+      "budget": {
+        "node_hours": 51.31053333333334,
+        "nodes": 2,
+        "procs": 32,
+        "rank_hours": 820.9685333333334,
+        "s_per_step": 0.38482900000000003,
+        "steps": 240000,
+        "wall_h": 25.65526666666667,
+        "wall_s": 92358.96
+      },
+      "budget_grade": "B",
+      "coverage": {
+        "GEMM": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "L": {
+          "status": "REAL",
+          "value": 240.0
+        },
+        "Ma": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "Re": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "checkpoint": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "collision": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "lattice": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "wall_treatment": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "withheld_reasons": [
+          "GEMM_backend_not_recorded",
+          "Ma_not_recorded",
+          "Re_not_recorded",
+          "allocation_confounded",
+          "carried_over_point",
+          "checkpoint_not_recorded",
+          "collision_not_recorded",
+          "lattice_not_recorded",
+          "u_in_not_recorded_budget_conditional",
+          "wall_treatment_not_recorded"
+        ]
+      },
+      "hardware_class": "CPU",
+      "id": "l240_two_node_carried_over",
+      "measured_steps": 2000,
+      "nodes": 2,
+      "note": "Carried-over 2000-step point; long-run wall time remains extrapolated.",
+      "procs": 32,
+      "procs_per_node": 16,
+      "s_per_step": 0.38482900000000003,
+      "selection_status": "WITHHELD",
+      "source_files": [
+        {
+          "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+          "sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf"
+        },
+        {
+          "path": "docs/evidence/mn_r3/summary_mnr3a_17.json",
+          "sha256": "62919f1dfd6aa50cf01589c0ede04960dfd146000f398ed8e9b4092589cf6bad"
+        }
+      ],
+      "step_semantics": "lattice_step",
+      "throughput_grade": "B",
+      "u_in": 0.06,
+      "u_in_basis": "planner default; not recorded in the two-node raw evidence"
+    },
+    {
+      "L": 240.0,
+      "L_basis": "campaign context; L is not recorded in the fast-reference raw rung",
+      "Re": null,
+      "budget": {
+        "node_hours": 16.323133333333335,
+        "nodes": 1,
+        "procs": null,
+        "rank_hours": null,
+        "s_per_step": 0.244847,
+        "steps": 240000,
+        "wall_h": 16.323133333333335,
+        "wall_s": 58763.28
+      },
+      "budget_grade": "C",
+      "completed_runs": 0,
+      "coverage": {
+        "GEMM": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "L": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "Ma": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "Re": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "checkpoint": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "collision": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "lattice": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "wall_treatment": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "withheld_reasons": [
+          "GEMM_backend_not_recorded",
+          "L_not_recorded_in_raw_rung",
+          "Ma_not_recorded",
+          "Re_not_recorded",
+          "carried_over_reference",
+          "checkpoint_not_recorded",
+          "collision_not_recorded",
+          "failed_probe_reference",
+          "lattice_not_recorded",
+          "u_in_not_recorded_budget_conditional",
+          "wall_treatment_not_recorded"
+        ]
+      },
+      "hardware_class": "CPU",
+      "id": "l240_fast_reference_failed_probe",
+      "measured_steps": 0,
+      "nodes": 1,
+      "note": "Reference only; the source probe failed and completed zero runs.",
+      "procs": null,
+      "procs_basis": "campaign context suggests 16; not recorded in the fast-reference raw rung",
+      "procs_context": 16,
+      "rc": 255,
+      "s_per_step": 0.244847,
+      "selection_status": "WITHHELD",
+      "source_files": [
+        {
+          "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+          "sha256": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf"
+        },
+        {
+          "path": "docs/evidence/mn_r3/summary_mnr3a_4.json",
+          "sha256": "4ae746c28592bc42b7e7cda056b5ee40107e516fefb839703130b5019b5adadd"
+        }
+      ],
+      "step_semantics": "lattice_step",
+      "throughput_grade": "C",
+      "u_in": 0.06,
+      "u_in_basis": "planner default; not recorded in the fast-reference raw evidence"
+    },
+    {
+      "L": 120.0,
+      "Re": 1000.0,
+      "budget": {
+        "node_hours": null,
+        "nodes": null,
+        "procs": 16,
+        "rank_hours": 233.16906666666668,
+        "s_per_step": 0.437192,
+        "steps": 120000,
+        "wall_h": 14.573066666666668,
+        "wall_s": 52463.04
+      },
+      "budget_grade": "C",
+      "coverage": {
+        "GEMM": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "L": {
+          "status": "REAL",
+          "value": 120.0
+        },
+        "Ma": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "Re": {
+          "status": "REAL",
+          "value": 1000.0
+        },
+        "checkpoint": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "collision": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "lattice": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "wall_treatment": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "withheld_reasons": [
+          "GEMM_backend_not_recorded",
+          "Ma_not_recorded",
+          "checkpoint_not_recorded",
+          "collision_not_recorded",
+          "different_executor",
+          "lattice_not_recorded",
+          "node_count_not_recorded",
+          "short_timed_loop",
+          "wall_treatment_not_recorded"
+        ]
+      },
+      "hardware_class": "CPU",
+      "id": "l120_ad_timed_loop",
+      "measured_steps": 200,
+      "nodes": null,
+      "note": "Different executor and short timed loop; not accuracy-equivalent.",
+      "procs": 16,
+      "s_per_step": 0.437192,
+      "selection_status": "WITHHELD",
+      "source_files": [
+        {
+          "path": "docs/evidence/ad_opt120/timing.json",
+          "sha256": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382"
+        }
+      ],
+      "step_semantics": "lattice_step",
+      "throughput_grade": "B",
+      "u_in": 0.06
+    },
+    {
+      "L": 90.0,
+      "Re": 1000000.0,
+      "budget": null,
+      "budget_grade": null,
+      "coverage": {
+        "GEMM": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "L": {
+          "status": "REAL",
+          "value": 90.0
+        },
+        "Ma": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "Re": {
+          "status": "REAL",
+          "value": 1000000.0
+        },
+        "checkpoint": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "collision": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "lattice": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "wall_treatment": {
+          "status": "WITHHELD",
+          "value": null
+        },
+        "withheld_reasons": [
+          "GEMM_backend_not_recorded",
+          "Ma_not_recorded",
+          "checkpoint_not_recorded",
+          "collision_not_recorded",
+          "lattice_not_recorded",
+          "no_resistance_result",
+          "pilot_only",
+          "root_step_not_lattice_step",
+          "wall_treatment_not_recorded"
+        ]
+      },
+      "hardware_class": "accelerator",
+      "id": "l90_mixed_precision_pilot",
+      "measured_steps": 180,
+      "nodes": null,
+      "note": "Root-step timing cannot be converted to a uniform lattice-step budget.",
+      "procs": null,
+      "s_per_step": 4.438117716955539,
+      "selection_status": "NOT_SUPPORTED",
+      "source_files": [
+        {
+          "path": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+          "sha256": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4"
+        }
+      ],
+      "step_semantics": "root_step",
+      "throughput_grade": "C",
+      "u_in": null
+    }
+  ],
+  "independence_limitations": [
+    "same executor and working-tree context",
+    "no second model or independent reviewer",
+    "cost arithmetic only; no new physical validation"
+  ],
+  "physical_validation": false,
+  "protocol": {
+    "five_flow_through_plan_accepted": false,
+    "l240_minimum_plan": {
+      "L": 240.0,
+      "nx_over_l": 6.0,
+      "sample_flow_through_blocks": 8,
+      "sample_fraction": 0.8,
+      "sample_steps": 192000,
+      "steps_per_flow_through": 24000,
+      "total_flow_throughs": 10,
+      "total_steps": 240000,
+      "u_in": 0.06,
+      "warmup_flow_throughs": 2.0,
+      "warmup_steps": 48000
+    },
+    "minimum_sample_fraction": 0.8,
+    "minimum_total_flow_throughs": 10,
+    "sample_flow_through_blocks": 8,
+    "warmup_flow_throughs": 2.0
+  },
+  "schema": "suboff-confirmation-budget/v1",
+  "selection_gate": {
+    "cost_only_order_is_not_a_recommendation": true,
+    "eligible_rows": [],
+    "required_dimensions": [
+      "L",
+      "Ma",
+      "lattice",
+      "GEMM",
+      "checkpoint",
+      "Re",
+      "collision",
+      "wall_treatment"
+    ],
+    "rule": "A row is eligible only when every required dimension is REAL, budget grade is A/B, Re matches the main anchor, and a lattice-step budget exists."
+  },
+  "status": "NO_VALIDATED_CHEAPEST_PATH",
+  "summary": {
+    "n_evidence_rows": 5,
+    "n_rows_with_cost_only_budget": 4,
+    "n_selection_eligible": 0,
+    "validated_cheapest": null
+  },
+  "target_anchor": {
+    "C_T_case_wsa": 0.0031420662705313055,
+    "L_m": 4.356,
+    "Re": 11647265.09120281,
+    "WSA_m2": 5.998,
+    "nu_m2_s": 1.139e-06,
+    "resistance_n": 87.4,
+    "rho_kg_m3": 1000.0,
+    "source": "benchmarks/LBM-SUBOFF-BENCH/case.json + src/tensorlbm/suboff_reference_data.py",
+    "speed_kn": 5.92,
+    "speed_mps": 3.04550848
+  },
+  "tool": "X119"
+}
