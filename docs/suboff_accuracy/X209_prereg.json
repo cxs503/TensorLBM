@@ -1,0 +1,54 @@
+{
+  "lane": "X209",
+  "kind": "audit",
+  "target": "X206 H5-r2 strict evidence gate at commit 5f24d0f4d4ec7c7ca621c110d53a6822436d2e60",
+  "hypothesis": "X206 严格门信任 stationarity/force 摘要和精选参数，未从原始 samples 重算定常、未检查逐行力归一化、std、网格/域/流经/块账一致性；因此在仅修复已知 L60 backend 与 L120 source_commit 基线身份缺陷的控件上，至少 10/12 类预声明单概念变异仍会被接受。X209 附加严格门将全部拒绝，同时保持 canonical 数值控件和合法控件可接受。",
+  "predicted_sign": "defect live: X206 false-accepts raw-sample/configuration inconsistencies; X209 additional gate rejects them",
+  "predicted_magnitude": "X206 false accepts >=10/12; X209 false accepts 0/12; 6/6 archive stationarity recomputation max relative difference <=1e-10; >=6/6 legal controls accepted",
+  "distinguishing_experiment": "冻结 X206 gate 源码与六工件快照；构造身份归一化控件（仅在内存中把 L60 stair backend 对齐 BFL、把 L120 stair source_commit 对齐 BFL，不修改归档），对 12 个每次只改变一个证据概念的变异分别执行 X206 与 X209 门。合法控件区分过严与漏检。",
+  "falsification_condition": "若 X206 拒绝超过 2/12 变异，或 X209 接受任一变异，或 canonical/合法控件被 X209 拒绝，或 6/6 原始样本定常重算 maxrel>1e-10，则假设证伪并如实记录。",
+  "planned_runs": [
+    "x209_static_target_load",
+    "x209_12_mutation_campaign",
+    "x209_6_archive_recompute",
+    "x209_legal_controls",
+    "x209_pytest_and_check"
+  ],
+  "created_at": "2026-12-30T16:14:23.493750+00:00",
+  "thresholds": {
+    "mutation_count": 12,
+    "min_x206_false_accepts": 10,
+    "x209_false_accepts": 0,
+    "min_legal_controls": 6,
+    "archive_max_rel": 1e-10,
+    "min_pytest_passed": 24
+  },
+  "confounders": [
+    "X206 当前不在 main，结论只针对冻结提交",
+    "身份归一化控件只用于隔离门行为，不是物理证据修复",
+    "same executor/repository; different-model review remains required",
+    "no solver steps, no remote jobs, no experimental accuracy claim"
+  ],
+  "analysis": "deterministic artifact replay; independent raw-sample stationarity recomputation; mutation/control matrix; no physical C_T accuracy claim.",
+  "updates": [
+    {
+      "at": "2026-12-30T16:20:03.582185+00:00",
+      "status": "hypothesis_supported",
+      "observed": {
+        "x206_false_accepts": 11,
+        "mutation_total": 12,
+        "x209_false_accepts": 0,
+        "x209_legal_control_accepts": 7,
+        "legal_control_total": 7,
+        "archive_rows": 6,
+        "archive_max_relative_difference": 0.0,
+        "canonical_numeric_accepted": true,
+        "identity_normalized_full_accepted": true,
+        "pytest_passed": 45,
+        "solver_steps": 0,
+        "remote_jobs": 0
+      },
+      "interpretation": "X206 accepts 11/12 predeclared raw-sample/configuration inconsistencies on the identity-normalized control; X209 rejects 12/12 and accepts 7/7 controls. M12 is a true negative control rejected by both gates. No physical C_T or engineering-acceptance claim."
+    }
+  ]
+}
