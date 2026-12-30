@@ -1,0 +1,267 @@
+{
+  "config": {
+    "device": "cpu",
+    "invalid_modes": [
+      "",
+      " ",
+      "float32",
+      "bfloat16",
+      "float64,float64",
+      "float32,float32",
+      "float64,float32,float64",
+      "float32,float64",
+      "float64,magic",
+      "FLOAT64,float32",
+      "float64, float32",
+      "float64,,float32",
+      "float64,float32,",
+      ",float64"
+    ],
+    "micro_L": 4,
+    "micro_modes": [
+      "float64",
+      "float64,float32"
+    ],
+    "micro_re": 1000,
+    "micro_steps": 1,
+    "valid_modes": [
+      "float64",
+      "float64,float32",
+      "float64,bfloat16",
+      "float64,float32,bfloat16",
+      "float64,bfloat16,float32",
+      " float64,float32 "
+    ]
+  },
+  "invalid_cases": [
+    {
+      "error": "--modes must not be empty",
+      "modes": "",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not be empty",
+      "modes": " ",
+      "rejected": true
+    },
+    {
+      "error": "--modes must contain exactly one 'float64' baseline",
+      "modes": "float32",
+      "rejected": true
+    },
+    {
+      "error": "--modes must contain exactly one 'float64' baseline",
+      "modes": "bfloat16",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not contain duplicate entries",
+      "modes": "float64,float64",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not contain duplicate entries",
+      "modes": "float32,float32",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not contain duplicate entries",
+      "modes": "float64,float32,float64",
+      "rejected": true
+    },
+    {
+      "error": "--modes must start with the 'float64' baseline",
+      "modes": "float32,float64",
+      "rejected": true
+    },
+    {
+      "error": "--modes contains unsupported entries ['magic']; expected only ('float64', 'float32', 'bfloat16')",
+      "modes": "float64,magic",
+      "rejected": true
+    },
+    {
+      "error": "--modes contains unsupported entries ['FLOAT64']; expected only ('float64', 'float32', 'bfloat16')",
+      "modes": "FLOAT64,float32",
+      "rejected": true
+    },
+    {
+      "error": "--modes contains unsupported entries [' float32']; expected only ('float64', 'float32', 'bfloat16')",
+      "modes": "float64, float32",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not contain empty entries",
+      "modes": "float64,,float32",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not contain empty entries",
+      "modes": "float64,float32,",
+      "rejected": true
+    },
+    {
+      "error": "--modes must not contain empty entries",
+      "modes": ",float64",
+      "rejected": true
+    }
+  ],
+  "micro_cases": [
+    {
+      "accepted": true,
+      "explicit_reference": true,
+      "finite": true,
+      "modes": "float64",
+      "rows": [
+        {
+          "L": 4,
+          "backward_s": 0.033980440348386765,
+          "baseline_mode": "float64",
+          "cd": 116.70750854480009,
+          "cd_abs_error": 0.0,
+          "checkpoint": true,
+          "comparison_reference": "float64",
+          "device": "cpu",
+          "forward_s": 0.029863819479942322,
+          "gradient_relative_error": 0.0,
+          "is_baseline": true,
+          "mode": "float64",
+          "peak_bytes": null,
+          "re": 1000,
+          "requested_modes": [
+            "float64"
+          ],
+          "schema": "tensorlbm.suboff-mixed-ad-result/v2",
+          "shape_gradient": -57.003453250651305,
+          "steps": 1,
+          "tau": 0.50072,
+          "tf32": false,
+          "torch_version": "2.7.1"
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "explicit_reference": true,
+      "finite": true,
+      "modes": "float64,float32",
+      "rows": [
+        {
+          "L": 4,
+          "backward_s": 0.02532808855175972,
+          "baseline_mode": "float64",
+          "cd": 116.70750854480009,
+          "cd_abs_error": 0.0,
+          "checkpoint": true,
+          "comparison_reference": "float64",
+          "device": "cpu",
+          "forward_s": 0.025768548250198364,
+          "gradient_relative_error": 0.0,
+          "is_baseline": true,
+          "mode": "float64",
+          "peak_bytes": null,
+          "re": 1000,
+          "requested_modes": [
+            "float64",
+            "float32"
+          ],
+          "schema": "tensorlbm.suboff-mixed-ad-result/v2",
+          "shape_gradient": -57.003453250651305,
+          "steps": 1,
+          "tau": 0.50072,
+          "tf32": false,
+          "torch_version": "2.7.1"
+        },
+        {
+          "L": 4,
+          "backward_s": 0.025900833308696747,
+          "baseline_mode": "float64",
+          "cd": 116.70750854480009,
+          "cd_abs_error": 0.0,
+          "checkpoint": true,
+          "comparison_reference": "float64",
+          "device": "cpu",
+          "forward_s": 0.023488130420446396,
+          "gradient_relative_error": 6.449604325763746e-09,
+          "is_baseline": false,
+          "mode": "float32",
+          "peak_bytes": null,
+          "re": 1000,
+          "requested_modes": [
+            "float64",
+            "float32"
+          ],
+          "schema": "tensorlbm.suboff-mixed-ad-result/v2",
+          "shape_gradient": -57.003452883001586,
+          "steps": 1,
+          "tau": 0.50072,
+          "tf32": false,
+          "torch_version": "2.7.1"
+        }
+      ]
+    }
+  ],
+  "schema": "tensorlbm.adapp.mixed-ad-baseline-contract-check/v1",
+  "summary": {
+    "contract_pass": true,
+    "engineering_eligible": false,
+    "invalid_rejected": 14,
+    "invalid_total": 14,
+    "max_gradient_relative_error": 6.449604325763746e-09,
+    "micro_accepted": 2,
+    "micro_total": 2,
+    "review_status": "pending_independent_review",
+    "valid_accepted": 6,
+    "valid_total": 6
+  },
+  "valid_cases": [
+    {
+      "accepted": true,
+      "modes": "float64",
+      "parsed": [
+        "float64"
+      ]
+    },
+    {
+      "accepted": true,
+      "modes": "float64,float32",
+      "parsed": [
+        "float64",
+        "float32"
+      ]
+    },
+    {
+      "accepted": true,
+      "modes": "float64,bfloat16",
+      "parsed": [
+        "float64",
+        "bfloat16"
+      ]
+    },
+    {
+      "accepted": true,
+      "modes": "float64,float32,bfloat16",
+      "parsed": [
+        "float64",
+        "float32",
+        "bfloat16"
+      ]
+    },
+    {
+      "accepted": true,
+      "modes": "float64,bfloat16,float32",
+      "parsed": [
+        "float64",
+        "bfloat16",
+        "float32"
+      ]
+    },
+    {
+      "accepted": true,
+      "modes": " float64,float32 ",
+      "parsed": [
+        "float64",
+        "float32"
+      ]
+    }
+  ]
+}

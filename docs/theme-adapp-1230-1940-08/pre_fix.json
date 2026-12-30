@@ -1,0 +1,95 @@
+{
+  "schema": "tensorlbm.adapp.mixed-ad-baseline-precheck/v1",
+  "cases": [
+    {
+      "modes": "",
+      "rc": 1,
+      "json_lines": 0,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": " ",
+      "rc": 1,
+      "json_lines": 0,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": "float32",
+      "rc": 0,
+      "json_lines": 1,
+      "stderr_tail": null
+    },
+    {
+      "modes": "bfloat16",
+      "rc": 1,
+      "json_lines": 0,
+      "stderr_tail": "RuntimeError: BF16 mode requires supported CUDA hardware"
+    },
+    {
+      "modes": "float64,float64",
+      "rc": 0,
+      "json_lines": 2,
+      "stderr_tail": null
+    },
+    {
+      "modes": "float32,float32",
+      "rc": 0,
+      "json_lines": 2,
+      "stderr_tail": null
+    },
+    {
+      "modes": "float64,float32,float64",
+      "rc": 0,
+      "json_lines": 3,
+      "stderr_tail": null
+    },
+    {
+      "modes": "float32,float64",
+      "rc": 0,
+      "json_lines": 2,
+      "stderr_tail": null
+    },
+    {
+      "modes": "float64,magic",
+      "rc": 1,
+      "json_lines": 1,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": "FLOAT64,float32",
+      "rc": 1,
+      "json_lines": 0,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": "float64, float32",
+      "rc": 1,
+      "json_lines": 1,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": "float64,,float32",
+      "rc": 1,
+      "json_lines": 1,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": "float64,float32,",
+      "rc": 1,
+      "json_lines": 2,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    },
+    {
+      "modes": ",float64",
+      "rc": 1,
+      "json_lines": 0,
+      "stderr_tail": "ValueError: invalid backward_precision"
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "rc0": 5,
+    "rc0_without_exactly_one_baseline_first": 3,
+    "rc0_duplicate_baseline": 2
+  }
+}
