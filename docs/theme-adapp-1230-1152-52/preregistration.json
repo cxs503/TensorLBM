@@ -1,0 +1,96 @@
+{
+  "schema": "tensorlbm.adapp-x183-preregistration/v1",
+  "task_key": "theme-adapp-1230-1152-52",
+  "decision": "Whether the archived L=120 sharded-AD cheapest-path recommendation is admissible for a 20-step confirmation run.",
+  "alternatives": [
+    "H0: the audited selector enforces its declared >=20-step eligibility rule",
+    "H1: the audited selector chooses from any feasible micro-window and is inadmissible for confirmation"
+  ],
+  "hypothesis": "The archived 6/8/12 GiB recommendations select paths with W_max<20 while no group has W_max>=20; a strict gate must return null confirmation paths.",
+  "metrics": [
+    "false confirmation recommendations",
+    "independent recomputation maximum relative difference",
+    "old-checker false accepts",
+    "strict-checker mutation rejects",
+    "legal-control accepts",
+    "pytest pass count"
+  ],
+  "baseline_control": "Archived results JSON and its existing --check verdict; raw records and corrected saved-byte model are the numerical control.",
+  "predeclared_thresholds": {
+    "false_recommendations": 3,
+    "recompute_max_relative_difference": 1e-12,
+    "predeclared_mutations": 18,
+    "old_false_accepts_at_least": 12,
+    "strict_mutation_rejects": 18,
+    "legal_controls_at_least": 4,
+    "pytest_at_least": 30,
+    "defective_check_rc": 1,
+    "corrected_check_rc": 0
+  },
+  "stopping_rule": "Stop after the real defect is reproduced, the strict gate rejects all predeclared mutations, all legal controls pass, and the corrected artifact passes --check.",
+  "variables_and_confounders": {
+    "controlled": [
+      "raw source files",
+      "corrected saved-byte model",
+      "window grid",
+      "memory caps",
+      "20-step requirement"
+    ],
+    "changed": [
+      "selection eligibility semantics",
+      "evidence validation strictness"
+    ],
+    "confounders": [
+      "linear extrapolation from smaller SUBOFF grids",
+      "archived timing medians",
+      "same-executor review"
+    ]
+  },
+  "repetition_rationale": "Deterministic JSON recomputation; one canonical run plus 18 single-field semantic mutations and 4 legal controls.",
+  "environment": {
+    "python": "3.11.6",
+    "command": "PYTHONPATH=src pytest -q tests/test_theme-adapp-1230-1152-52_l120_confirmation_audit.py",
+    "remote_jobs": 0,
+    "gpu_jobs": 0
+  },
+  "analysis": "Recompute medians and RSS from raw records; compare with tolerance 1e-12; require exact null/path semantics; classify old vs strict checker outcomes.",
+  "safety_and_resource_limits": "No solver run, no remote compute, no production service changes; local pytest only.",
+  "interpretation_limits": "No physical C_T accuracy or engineering-availability claim; no cross-model independent review.",
+  "claim_row": {
+    "task_key": "theme-adapp-1230-1152-52",
+    "theme": "AD_APP",
+    "topic": "T02-audit (X183 independent adversarial audit of the L=120 confirmation-window path selector)",
+    "title": "新增 X183 审计 L=120 AD 最便宜路径选择器：复现 3/3 内存档把 W_max<20 的微窗口路径误推荐为确认算路径，交付严格证据门、修正建议与对抗回归",
+    "accept": "旧 --check 对 3/3 真实缺陷档假接受；严格门拒绝 3/3 且拒绝>=12 类预声明语义变异、接受 canonical 原始工件与>=4 合法控件；独立重算 15 组×14 窗 RSS 与 3 档推荐最大相对差<=1e-12；修正输出 3/3 档 cheapest_path=null 且 0 个 W>=20 可行组；pytest>=30 passed；一键 --check 对缺陷件 rc=1、对修正件 rc=0；全部新增文件 site_gate=[]",
+    "repo": "TensorLBM",
+    "scenario": "infra-for:suboff",
+    "serves": "pending-card + 工程指标: SUBOFF AD 确认算窗口可行性/内存预检——防止把 W_max<20 的微窗口路径误推荐为 20 步确认算路径，保护 C_T 梯度证据链",
+    "ts": "2026-12-30T11:54:09.479405+00:00"
+  },
+  "mutation_names": [
+    "selection_rule_any_window",
+    "false_confirmation_flag",
+    "false_group_count",
+    "false_candidate_count",
+    "wrong_form",
+    "wrong_step",
+    "wrong_rss",
+    "wrong_wmax",
+    "wrong_rss_at_wmax",
+    "infeasible_path",
+    "source_hash",
+    "model_slope",
+    "backward_ratio",
+    "group_record_count",
+    "below_flag",
+    "group_step",
+    "cross_validation_detail",
+    "config_window_grid"
+  ],
+  "legal_control_names": [
+    "reversed_caps",
+    "reversed_groups",
+    "extra_metadata",
+    "reversed_sources"
+  ]
+}
