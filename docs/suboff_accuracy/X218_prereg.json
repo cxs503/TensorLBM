@@ -1,0 +1,56 @@
+{
+  "lane": "X218",
+  "kind": "audit",
+  "target": "X212 H5-r2 strict gate at commit 9e97936922d40bd267a589d8e7669a90e3399f21",
+  "hypothesis": "X212 仅按 run_id 绑定 L、wall_treatment 与 source_commit，未绑定完整参数、解析几何、力摘要和原始样本；在身份归一化控件上，12/12 预声明双方同步单概念变异会被 X212 假接受。X218 全快照累积严格门将拒绝全部变异并接受 canonical 数值控件与 7/7 合法控件。",
+  "predicted_sign": "positive_false_accept",
+  "predicted_magnitude": {
+    "x212_false_accepts": "12/12",
+    "x218_mutation_rejections": "12/12",
+    "x218_legal_control_accepts": "7/7",
+    "x218_prior_mutation_rejections": ">=40/40"
+  },
+  "distinguishing_experiment": "在 X209 身份归一化快照上施加 12 类预声明变异：backend、threads、wall_budget、grid_parity、解析位移/Cb、湿面积/力/样本、bare-hull 面积别名、bow/stern/r_over_l、面积方法、warmup/样本步；分别执行 X212 与 X218，并严格绑定 run_id 的 parameters、geometry、force、stationarity、samples、conservation 与来源身份。",
+  "falsification_condition": "若 X212 拒绝任一预声明变异，或 X218 拒绝 canonical 数值控件/任一合法控件，或 X218 接受任一预声明变异，则本假设证伪并如实报告。",
+  "planned_runs": [
+    "local_static_audit",
+    "pytest_targeted"
+  ],
+  "created_at": "2026-12-30T17:17:19.828678+00:00",
+  "updates": [
+    {
+      "updated_at": "2026-12-30T17:17:51.682279+00:00",
+      "phase": "pilot_before_main_audit",
+      "observed": {
+        "bare_hull_area_alias_mutation_x212_accepted": false,
+        "reason": "X212 already checks analytic_bare_hull_area_alias"
+      },
+      "deviation": "Original candidate M07 was falsified in pilot and removed before the main audit; replacement M07 mutates force.reference_note to an unsupported accuracy claim, which X212 accepted in pilot.",
+      "revised_prediction": "12/12 revised-catalog false accepts by X212; 12/12 rejections by X218; thresholds unchanged."
+    },
+    {
+      "updated_at": "2026-12-30T17:20:37.877821+00:00",
+      "observed": {
+        "canonical_numeric_x218_accepted": true,
+        "identity_normalized_full_x218_accepted": true,
+        "independent_canonical_checks": {
+          "active_runs": 6,
+          "all_frozen_hashes_ok": true,
+          "bound_field_comparisons": 78,
+          "normalized_binding_field_mismatches": 0
+        },
+        "legal_control_total": 7,
+        "malformed_probe_total": 3,
+        "mutation_total": 12,
+        "prior_mutation_total": 56,
+        "x212_false_accepts": 12,
+        "x218_legal_control_accepts": 7,
+        "x218_malformed_rejections": 3,
+        "x218_mutation_rejections": 12,
+        "x218_prior_mutation_rejections": 56
+      },
+      "verification": "docs/suboff_accuracy/X218_x212_snapshot_binding_audit.json",
+      "note": "Revised-catalog blind prediction confirmed: X212 false accepts 12/12; X218 rejects 12/12, accepts 7/7 legal controls, and rejects 56/56 prior mutations. Pilot falsification of the bare-hull-area candidate remains recorded above. Independent review pending."
+    }
+  ]
+}
