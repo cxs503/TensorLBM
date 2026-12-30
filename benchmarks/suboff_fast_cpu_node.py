@@ -20,11 +20,15 @@ What is measured (all from the solver's own ``SRES`` record, nothing typed by ha
 Usage (generic; P and the thread count come from arguments or from the NUMA layout of the node)::
 
     python benchmarks/suboff_fast_cpu_node.py --L 240 --steps 2000 --warm 20 --init rest \
-        --repeats 2 --node-label node-A --out bench_node-a.json
+        --repeats 2 --max-wall 3600 --node-label node-A --out bench_node-a.json
 
 ``--P`` defaults to the number of NUMA domains that hold at least one core of the current
 affinity mask, and ``--threads`` defaults to *unset* (the solver then picks its own default, one
 NUMA domain's cores minus two); pass ``--threads N`` to pin it explicitly.
+``--max-wall`` bounds each repeat independently.  On expiry the whole solver process group is
+terminated, partial output is retained, and the repeat is recorded as a failure with return code
+124.  Omitting the option preserves the historical unbounded driver path.
+
 Node identity is deliberately not recorded: the JSON carries only an operator-supplied label and
 numeric node signatures (core count, domain count, load, free memory).
 """
@@ -38,6 +42,7 @@ import json
 import math
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -208,6 +213,115 @@ def solver_command(args, fx_file: str) -> list[str]:
     if fx_file:
         cmd += ["--fx-file", fx_file]
     return cmd
+
+
+def _positive_seconds(value: object) -> float:
+    """Return a finite positive wall-clock budget or reject it without coercion."""
+    if isinstance(value, bool):
+        raise ValueError("max-wall must be a finite positive number of seconds")
+    try:
+        seconds = float(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("max-wall must be a finite positive number of seconds") from exc
+    if not math.isfinite(seconds) or seconds <= 0.0:
+        raise ValueError("max-wall must be a finite positive number of seconds")
+    return seconds
+
+
+def _argparse_positive_seconds(value: str) -> float:
+    try:
+        return _positive_seconds(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+
+
+def _terminate_process_group(proc: subprocess.Popen) -> None:
+    """Terminate a timed-out solver and every worker in its process group."""
+    if os.name == "posix":
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            proc.wait(timeout=0.25)
+        except subprocess.TimeoutExpired:
+            pass
+        # The direct child may have exited while a worker ignored SIGTERM.
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        try:
+            proc.wait(timeout=0.5)
+        except subprocess.TimeoutExpired:
+            pass
+        return
+    proc.terminate()
+    try:
+        proc.wait(timeout=0.25)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait(timeout=0.5)
+
+
+def _partial_text(value: object) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return str(value)
+
+
+def _run_solver(
+    cmd: list[str], *, cwd: Path, env: dict[str, str], max_wall_s: float | None
+) -> tuple[str, str, int, bool]:
+    """Run one solver, returning stdout, stderr, return code, and timeout flag."""
+    if max_wall_s is None:
+        completed = subprocess.run(
+            cmd,
+            cwd=str(cwd),
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        return completed.stdout, completed.stderr, completed.returncode, False
+
+    proc = subprocess.Popen(
+        cmd,
+        cwd=str(cwd),
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=(os.name == "posix"),
+    )
+    try:
+        stdout, stderr = proc.communicate(timeout=max_wall_s)
+        return stdout, stderr, proc.returncode, False
+    except subprocess.TimeoutExpired:
+        _terminate_process_group(proc)
+        try:
+            stdout, stderr = proc.communicate(timeout=1.0)
+        except subprocess.TimeoutExpired as exc:
+            # Never turn a solver deadline into another unbounded driver wait.
+            try:
+                proc.kill()
+            except OSError:
+                pass
+            try:
+                proc.wait(timeout=1.0)
+            except subprocess.TimeoutExpired:
+                pass
+            for stream in (proc.stdout, proc.stderr):
+                if stream is not None:
+                    try:
+                        stream.close()
+                    except OSError:
+                        pass
+            stdout = _partial_text(exc.output)
+            stderr = _partial_text(exc.stderr)
+        return stdout, stderr, 124, True
 
 
 def _json_object_without_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
@@ -381,6 +495,9 @@ def _write_json(result: dict, path: Path) -> None:
 
 
 def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
+    max_wall_s = getattr(args, "max_wall_s", None)
+    if max_wall_s is not None:
+        max_wall_s = _positive_seconds(max_wall_s)
     fx_file = str(work_dir / ("fx_r%d.txt" % (repeat_idx + 1)))
     cmd = solver_command(args, fx_file)
     env = dict(os.environ)
@@ -398,20 +515,15 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     snap = node_snapshot()
     u0, s0 = _rusage_cpu()
     t0 = time.perf_counter()
-    proc = subprocess.run(
-        cmd,
-        cwd=str(repo_root),
-        env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
+    stdout, stderr, returncode, timed_out = _run_solver(
+        cmd, cwd=repo_root, env=env, max_wall_s=max_wall_s
     )
     wall_ext = time.perf_counter() - t0
     u1, s1 = _rusage_cpu()
     rec: dict = {
         "repeat": repeat_idx + 1,
         "node_snapshot": snap,
-        "returncode": proc.returncode,
+        "returncode": returncode,
         "wall_external_s": round(wall_ext, 3),
         "cpu_user_s": round(u1 - u0, 3),
         "cpu_sys_s": round(s1 - s0, 3),
@@ -424,6 +536,12 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     if os.path.exists(fx_file):
         with open(fx_file) as fh:
             rec["fx_file_rows"] = sum(1 for _ in fh)
+    if timed_out:
+        rec["timed_out"] = True
+        rec["error"] = "wall timeout after %.3f s" % max_wall_s
+        rec["stdout_tail"] = _sanitize("\n".join(stdout.splitlines()[-12:]), [str(repo_root)])
+        rec["stderr_tail"] = _sanitize("\n".join(stderr.splitlines()[-12:]), [str(repo_root)])
+        return rec
     expected_sres = {
         "L": args.L,
         "P": args.P,
@@ -438,17 +556,17 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
         "tag": "%s_r" % args.tag if args.tag else "",
     }
     try:
-        sres = parse_sres(proc.stdout, expected=expected_sres)
+        sres = parse_sres(stdout, expected=expected_sres)
     except ValueError as exc:
         rec["error"] = str(exc)
-        rec["stdout_tail"] = _sanitize("\n".join(proc.stdout.splitlines()[-12:]), [str(repo_root)])
-        rec["stderr_tail"] = _sanitize("\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)])
+        rec["stdout_tail"] = _sanitize("\n".join(stdout.splitlines()[-12:]), [str(repo_root)])
+        rec["stderr_tail"] = _sanitize("\n".join(stderr.splitlines()[-12:]), [str(repo_root)])
         return rec
     rec["sres"] = sres
     rec["sres_fields_present"] = all(k in sres for k in SRES_FIELDS)
-    if proc.returncode != 0 or "error" in sres:
-        rec["error"] = "solver rc=%d" % proc.returncode
-        rec["stderr_tail"] = _sanitize("\n".join(proc.stderr.splitlines()[-12:]), [str(repo_root)])
+    if returncode != 0 or "error" in sres:
+        rec["error"] = "solver rc=%d" % returncode
+        rec["stderr_tail"] = _sanitize("\n".join(stderr.splitlines()[-12:]), [str(repo_root)])
     return rec
 
 
@@ -512,6 +630,13 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--pin", default="numa")
     ap.add_argument("--stream", default="slice")
     ap.add_argument("--repeats", type=int, default=1, help="back-to-back repeats in this process")
+    ap.add_argument(
+        "--max-wall",
+        dest="max_wall_s",
+        type=_argparse_positive_seconds,
+        default=None,
+        help="per-repeat wall-clock limit in seconds; omit for the historical unbounded path",
+    )
     ap.add_argument("--tag", default="")
     ap.add_argument("--node-label", dest="node_label", default="node-X")
     ap.add_argument("--out", default="", help="write the result JSON here")
@@ -556,6 +681,7 @@ def main(argv: list[str] | None = None) -> int:
             "pin": args.pin,
             "stream": args.stream,
             "repeats": args.repeats,
+            "max_wall_s": args.max_wall_s,
             "tag": args.tag,
         },
         "solver": {

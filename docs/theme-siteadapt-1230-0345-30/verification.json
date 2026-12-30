@@ -1,0 +1,32 @@
+{
+  "schema": "theme-siteadapt-benchmark-deadline-verification/1",
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/theme-siteadapt-1230-0345-30_benchmark_deadline.py --output docs/theme-siteadapt-1230-0345-30/results.json",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src:$PWD OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -m pytest -q -p no:cacheprovider tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py tests/test_suboff_fast_cpu_node_smoke.py tests/test_theme_siteadapt_1230_0222_98_sres_contract.py",
+      "exit_code": 0,
+      "passed": 53,
+      "warnings": 1,
+      "elapsed_s": 32.7
+    }
+  ],
+  "source_sha256": {
+    "benchmarks/suboff_fast_cpu_node.py": "26a41f7aded6fdbb12dfd7077d22ca5e3cdec85d560e34d3179fdc8cb39f6131",
+    "tools/theme-siteadapt-1230-0345-30_benchmark_deadline.py": "703db14d6fbce45d301bf1d7336ad59c32564adc9322e2ab321dda82e9259271",
+    "tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py": "c2c38a2d42103e0cfb5fc0a6f9f6261ae94da3a05f695c568a6a0f9098561a61"
+  },
+  "site_gate": {
+    "benchmarks/suboff_fast_cpu_node.py": [],
+    "tools/theme-siteadapt-1230-0345-30_benchmark_deadline.py": [],
+    "tests/test_theme_siteadapt_1230_0345_30_benchmark_deadline.py": [],
+    "docs/theme-siteadapt-1230-0345-30/README.md": [],
+    "docs/theme-siteadapt-1230-0345-30/results.json": [],
+    "docs/theme-siteadapt-1230-0345-30/pytest.txt": [],
+    "docs/theme-siteadapt-1230-0345-30/pytest_exit_code.txt": []
+  },
+  "remote_jobs": [],
+  "independent_review": "pending"
+}
