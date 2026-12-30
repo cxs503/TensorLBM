@@ -1,0 +1,35 @@
+{
+  "schema": "theme-siteadapt-benchmark-escape-baseline/1",
+  "source_sha256": "26a41f7aded6fdbb12dfd7077d22ca5e3cdec85d560e34d3179fdc8cb39f6131",
+  "summary": {
+    "escaped_descendants": 3,
+    "total": 3
+  },
+  "timeout_s": 0.1,
+  "variants": [
+    {
+      "descendant_alive_after_return": true,
+      "descendant_pid": 1186711,
+      "elapsed_s": 1.10427,
+      "returncode": 124,
+      "timed_out": true,
+      "variant": "detached_hold"
+    },
+    {
+      "descendant_alive_after_return": true,
+      "descendant_pid": 1186717,
+      "elapsed_s": 1.103729,
+      "returncode": 124,
+      "timed_out": true,
+      "variant": "doublefork_hold"
+    },
+    {
+      "descendant_alive_after_return": true,
+      "descendant_pid": 1186775,
+      "elapsed_s": 0.10271,
+      "returncode": 124,
+      "timed_out": true,
+      "variant": "detached_close"
+    }
+  ]
+}

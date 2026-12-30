@@ -1,0 +1,166 @@
+{
+  "baseline": {
+    "schema": "theme-siteadapt-benchmark-escape-baseline/1",
+    "source_sha256": "26a41f7aded6fdbb12dfd7077d22ca5e3cdec85d560e34d3179fdc8cb39f6131",
+    "summary": {
+      "escaped_descendants": 3,
+      "total": 3
+    },
+    "timeout_s": 0.1,
+    "variants": [
+      {
+        "descendant_alive_after_return": true,
+        "descendant_pid": 1186711,
+        "elapsed_s": 1.10427,
+        "returncode": 124,
+        "timed_out": true,
+        "variant": "detached_hold"
+      },
+      {
+        "descendant_alive_after_return": true,
+        "descendant_pid": 1186717,
+        "elapsed_s": 1.103729,
+        "returncode": 124,
+        "timed_out": true,
+        "variant": "doublefork_hold"
+      },
+      {
+        "descendant_alive_after_return": true,
+        "descendant_pid": 1186775,
+        "elapsed_s": 0.10271,
+        "returncode": 124,
+        "timed_out": true,
+        "variant": "detached_close"
+      }
+    ]
+  },
+  "checks": {
+    "all_descendants_reaped": true,
+    "all_elapsed_under_budget": true,
+    "all_timeout_records": true,
+    "baseline_escaped_3_of_3": true,
+    "no_new_children_remain": true,
+    "normal_completion_unchanged": true,
+    "normal_exit_baseline_reproduced": true,
+    "normal_exit_descendant_reaped": true,
+    "subreaper_restored": true,
+    "three_variants_present": true,
+    "valid_micro_unchanged": true
+  },
+  "cleanup": {
+    "remaining_new_children": []
+  },
+  "design": {
+    "max_elapsed_s": 2.0,
+    "normal_exit_timeout_s": 1.0,
+    "timeout_s": 0.1,
+    "timing_sres_keys_excluded": [
+      "mlups",
+      "ms_min",
+      "ms_per_step",
+      "setup_s_max",
+      "wall_s"
+    ],
+    "valid_micro": {
+      "L": 4,
+      "P": 1,
+      "steps": 1,
+      "threads": 1
+    },
+    "variants": [
+      "detached_hold",
+      "doublefork_hold",
+      "detached_close"
+    ]
+  },
+  "normal": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "normal-ok",
+    "subreaper_after": 0,
+    "subreaper_before": 0,
+    "subreaper_restored": true,
+    "timed_out": false
+  },
+  "normal_exit": {
+    "descendant_alive_after_return": false,
+    "descendant_pid": 1195127,
+    "elapsed_s": 0.058466,
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "",
+    "subreaper_after": 0,
+    "subreaper_before": 0,
+    "subreaper_restored": true,
+    "timed_out": false
+  },
+  "normal_exit_baseline": {
+    "descendant_alive_after_return": true,
+    "returncode": 0,
+    "schema": "theme-siteadapt-benchmark-normal-exit-baseline/1",
+    "source_sha256": "74f11bd78533e75163b21081d15c02e92afe7bb457ee348d764d87b7524a2d14",
+    "summary": {
+      "escaped_descendants": 1,
+      "total": 1
+    },
+    "timed_out": false
+  },
+  "schema": "theme-siteadapt-benchmark-escape-cleanup/1",
+  "sources": {
+    "baseline_sha256": "105b880ce0db165d62f2418d59e41a417ad6f895d227d209e62a679eb9db4eb1",
+    "harness_sha256": "c4f582572a9434b5eebcc424701377b5b8bd1328d3b4fa57f03efdd20e815656",
+    "normal_exit_baseline_sha256": "749e53c5741ec3e0208feccd72060df6afc6213088d8c30d5dc972e4236fd10a"
+  },
+  "summary": {
+    "checks_passed": 11,
+    "checks_total": 11,
+    "passed": true
+  },
+  "valid": {
+    "all_finite_with": true,
+    "fx_equal": true,
+    "fx_rows": 2,
+    "max_wall_s": 10.0,
+    "returncode_with": 0,
+    "returncode_without": 0,
+    "stable_sres_equal": true
+  },
+  "variants": [
+    {
+      "descendant_alive_after_return": false,
+      "descendant_pid": 1195116,
+      "elapsed_s": 0.124778,
+      "error": "wall timeout after 0.100 s",
+      "returncode": 124,
+      "subreaper_after": 0,
+      "subreaper_before": 0,
+      "subreaper_restored": true,
+      "timed_out": true,
+      "variant": "detached_hold"
+    },
+    {
+      "descendant_alive_after_return": false,
+      "descendant_pid": 1195122,
+      "elapsed_s": 0.124488,
+      "error": "wall timeout after 0.100 s",
+      "returncode": 124,
+      "subreaper_after": 0,
+      "subreaper_before": 0,
+      "subreaper_restored": true,
+      "timed_out": true,
+      "variant": "doublefork_hold"
+    },
+    {
+      "descendant_alive_after_return": false,
+      "descendant_pid": 1195124,
+      "elapsed_s": 0.124225,
+      "error": "wall timeout after 0.100 s",
+      "returncode": 124,
+      "subreaper_after": 0,
+      "subreaper_before": 0,
+      "subreaper_restored": true,
+      "timed_out": true,
+      "variant": "detached_close"
+    }
+  ]
+}

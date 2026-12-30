@@ -1,0 +1,11 @@
+{
+  "descendant_alive_after_return": true,
+  "returncode": 0,
+  "schema": "theme-siteadapt-benchmark-normal-exit-baseline/1",
+  "source_sha256": "74f11bd78533e75163b21081d15c02e92afe7bb457ee348d764d87b7524a2d14",
+  "summary": {
+    "escaped_descendants": 1,
+    "total": 1
+  },
+  "timed_out": false
+}
