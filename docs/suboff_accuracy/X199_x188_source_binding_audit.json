@@ -1,0 +1,297 @@
+{
+  "schema": "suboff-x199-x188-source-binding-audit/v1",
+  "lane": "X199",
+  "target": {
+    "x188_tool": "tools/suboff_accuracy/x188_of12_band_gate.py",
+    "x188_tool_sha256": "3cbf7a70a51eacbda77147a1a6527f3e07b5841d502bdf93c6e8ec5dfca8fa68",
+    "x188_audit": "docs/suboff_accuracy/X188_of12_band_audit.json",
+    "x188_audit_sha256": "9bcc395066fa4e46ad76bb9b5df1cd25727f5e777e3e64fa19336649263238d4",
+    "x188_corrected": "docs/suboff_accuracy/X188_of12_band_corrected.json",
+    "x188_corrected_sha256": "10a6a92196eab0abeef39a3a2b87424b21ad7c97ef918ceca8842295f68394d9",
+    "original_artifact": "docs/suboff_accuracy/X181_of12_band.json",
+    "original_artifact_sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7",
+    "source_json": "docs/suboff_accuracy/X181_of12_band_source.json",
+    "source_json_sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384",
+    "source_repo": "TensorFVM",
+    "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+    "x181_target_commit": "67126b518cfec3f5dbdea63289b47dfdd0ed6466"
+  },
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "physical_validation_verdict": null,
+    "audit_kind": "static evidence-contract audit"
+  },
+  "independent_recompute": {
+    "max_abs_diff": 0.0,
+    "n_records": 8,
+    "n_bands": 2,
+    "source_repo": "TensorFVM",
+    "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63"
+  },
+  "findings": [
+    {
+      "id": "X199-F1",
+      "severity": "HIGH",
+      "title": "Current-source rebinding is accepted after corrected-artifact regeneration",
+      "evidence": "12/12 predeclared source-semantic mutations were accepted by X188 validate_corrected.",
+      "impact": "A replaced reference-band source can enter SP1 without changing the corrected artifact schema."
+    },
+    {
+      "id": "X199-F2",
+      "severity": "HIGH",
+      "title": "Record provenance and excerpt identities are not frozen",
+      "evidence": "Repository, commit, path, table, line, size, record id, raw labels, excerpts, and force-conversion declarations were independently rebound.",
+      "impact": "The corrected artifact can carry self-consistent but unauthenticated provenance."
+    },
+    {
+      "id": "X199-F3",
+      "severity": "MEDIUM",
+      "title": "H2 normalization declaration is not frozen",
+      "evidence": "The H2 ct_normalization string was rebound and accepted after regeneration.",
+      "impact": "A non-canonical normalization label can be propagated into the comparison table."
+    },
+    {
+      "id": "X199-F4",
+      "severity": "INFO",
+      "title": "Frozen-source strict wrapper rejects all mutations and accepts legal controls",
+      "evidence": "X199 strict gate rejected 12/12 mutations and accepted the canonical artifact plus 4/4 controls.",
+      "impact": "Provides a fail-closed companion gate without modifying X188."
+    }
+  ],
+  "mutation_matrix": {
+    "mutations": [
+      {
+        "id": "S1",
+        "mutation": "source repository rebound on top-level and all records",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_REPO_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 10,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "RECORD_SOURCE_REPO_REBOUND",
+          "SOURCE_REPO_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S2",
+        "mutation": "source commit rebound on top-level and all records",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_COMMIT_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 10,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "RECORD_SOURCE_COMMIT_REBOUND",
+          "SOURCE_COMMIT_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S3",
+        "mutation": "one record source path rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_PATH_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "SOURCE_PATH_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S4",
+        "mutation": "one record source table rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_TABLE_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "SOURCE_TABLE_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S5",
+        "mutation": "one record source line rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_LINE_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "SOURCE_LINE_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S6",
+        "mutation": "one record source size rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_SIZE_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "SOURCE_SIZE_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S7",
+        "mutation": "one record id rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "RECORD_ID_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "RECORD_ID_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S8",
+        "mutation": "one raw grid label rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "RAW_LABEL_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "RAW_LABEL_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S9",
+        "mutation": "one source excerpt rebound with refreshed digest",
+        "input_kind": "source",
+        "expected_semantic_code": "SOURCE_EXCERPT_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "SOURCE_EXCERPT_REBOUND"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S10",
+        "mutation": "one conditions excerpt rebound with refreshed digest",
+        "input_kind": "source",
+        "expected_semantic_code": "CONDITIONS_EXCERPT_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "CONDITIONS_EXCERPT_REBOUND",
+          "FROZEN_FILE_HASH_MISMATCH"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S11",
+        "mutation": "standalone force-conversion declaration rebound",
+        "input_kind": "source",
+        "expected_semantic_code": "FORCE_CONVERSION_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 5,
+        "x199_codes": [
+          "FORCE_CONVERSION_REBOUND",
+          "FROZEN_FILE_HASH_MISMATCH"
+        ],
+        "expected_code_present": true
+      },
+      {
+        "id": "S12",
+        "mutation": "H2 normalization declaration rebound",
+        "input_kind": "h2",
+        "expected_semantic_code": "H2_NORMALIZATION_REBOUND",
+        "x188_accepted": true,
+        "x188_n_violations": 0,
+        "x199_accepted": false,
+        "x199_n_violations": 2,
+        "x199_codes": [
+          "FROZEN_FILE_HASH_MISMATCH",
+          "H2_NORMALIZATION_REBOUND"
+        ],
+        "expected_code_present": true
+      }
+    ],
+    "n_mutations": 12,
+    "n_x188_accepted": 12,
+    "n_x199_rejected": 12,
+    "n_expected_codes_present": 12
+  },
+  "strict_gate": {
+    "canonical": {
+      "accepted": true,
+      "n_violations": 0,
+      "violations": []
+    },
+    "controls": [
+      {
+        "id": "C1",
+        "description": "key-sorted re-serialization of the canonical corrected artifact",
+        "accepted": true,
+        "n_violations": 0,
+        "codes": []
+      },
+      {
+        "id": "C2",
+        "description": "all non-zero floats perturbed by +1e-13 relative",
+        "accepted": true,
+        "n_violations": 0,
+        "codes": []
+      },
+      {
+        "id": "C3",
+        "description": "deterministic regeneration from canonical frozen inputs",
+        "accepted": true,
+        "n_violations": 0,
+        "codes": []
+      },
+      {
+        "id": "C4",
+        "description": "byte-identical source copy at a different path with matching regeneration",
+        "accepted": true,
+        "n_violations": 0,
+        "codes": []
+      }
+    ]
+  },
+  "limitations": [
+    "Same repository and same executor; no second model has reviewed this audit.",
+    "The external source tree is unavailable; source authenticity is enforced by frozen repository hashes, not by refetching the external source.",
+    "Source rebinding was exercised through X188 path constants and temporary source copies; no existing repository file was modified.",
+    "No solver was run; no physical C_T accuracy or engineering acceptance is claimed.",
+    "The strict wrapper is a companion gate; X188 and its artifacts are left unchanged."
+  ],
+  "status": "pending independent review"
+}
