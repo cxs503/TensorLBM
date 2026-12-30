@@ -205,6 +205,50 @@ def numa_cpus(k: int) -> list[int] | None:
     return sorted(cpus) or None
 
 
+def _resolve_thread_budget(cfg: SuboffFastConfig) -> dict[str, int | str]:
+    """Resolve and validate the per-rank CPU thread budget before any allocation.
+
+    A pinned rank may use the CPUs of its NUMA node when every rank has one.  If
+    NUMA information is incomplete, the ranks share the current affinity mask and
+    the budget is divided by the rank count.  Explicit thread counts above that
+    budget fail closed instead of silently oversubscribing the node.
+    """
+    ranks = _require_integer("P", cfg.P, 1)
+    requested = _require_integer("threads", cfg.threads, 0)
+    affinity_cpus = len(os.sched_getaffinity(0))
+    node_cpus = [numa_cpus(rank) for rank in range(ranks)] if cfg.pin == "numa" else []
+    if node_cpus and all(node_cpus):
+        allowed_per_rank = min(len(cpus) for cpus in node_cpus if cpus is not None)
+        total_allowed_cpus = sum(len(cpus) for cpus in node_cpus if cpus is not None)
+        placement = "numa"
+        automatic = max(1, allowed_per_rank - 2)
+    else:
+        allowed_per_rank = affinity_cpus // ranks
+        total_allowed_cpus = affinity_cpus
+        placement = "affinity"
+        automatic = max(1, allowed_per_rank)
+    if allowed_per_rank < 1:
+        raise ValueError(
+            "P=%d requires at least one CPU per rank but affinity exposes only %d CPUs"
+            % (ranks, affinity_cpus)
+        )
+    effective = requested or automatic
+    if effective > allowed_per_rank:
+        raise ValueError(
+            "threads=%d exceeds per-rank CPU budget=%d (P=%d, affinity=%d, placement=%s)"
+            % (effective, allowed_per_rank, ranks, affinity_cpus, placement)
+        )
+    return {
+        "requested": requested,
+        "allowed_per_rank": allowed_per_rank,
+        "effective": effective,
+        "affinity_cpus": affinity_cpus,
+        "ranks": ranks,
+        "placement": placement,
+        "total_allowed_cpus": total_allowed_cpus,
+    }
+
+
 def fluid_weight_slab(grid: SuboffGrid, mults: dict, eps: float) -> tuple[np.ndarray, float]:
     """Fluid weight ``w = sigmoid(phi / eps)`` (saturated beyond ``|phi/eps| = 30``) of the SUBOFF hull on ``grid``.
 
@@ -474,16 +518,11 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
         meta = os.path.splitext(cfg.wfile)[0] + ".json"
         if os.path.exists(meta):
             cfg.r_over_l = float(json.load(open(meta)).get("r_over_l", "nan"))
-    if cfg.threads:
-        nthreads = cfg.threads
-    elif cfg.pin == "numa" and numa_cpus(0):
-        nthreads = max(1, len(numa_cpus(0)) - 2)
-    else:
-        nthreads = max(1, len(os.sched_getaffinity(0)) // cfg.P)
-    cfg.threads = nthreads
-    os.environ["OMP_NUM_THREADS"] = str(nthreads)
-    os.environ["OPENBLAS_NUM_THREADS"] = str(nthreads)
-    os.environ["MKL_NUM_THREADS"] = str(nthreads)
+    thread_budget = _resolve_thread_budget(cfg)
+    cfg.threads = int(thread_budget["effective"])
+    os.environ["OMP_NUM_THREADS"] = str(cfg.threads)
+    os.environ["OPENBLAS_NUM_THREADS"] = str(cfg.threads)
+    os.environ["MKL_NUM_THREADS"] = str(cfg.threads)
     nz, ny, nx = cfg.shape
     P = cfg.P
     ncell = nz * ny * nx
@@ -574,6 +613,7 @@ def run_suboff_fast(cfg: SuboffFastConfig) -> dict:
         "gemm_backend": os.environ.get("TENSORLBM_GEMM_MM", "torch"),
         "threads": sorted({r[3] for r in res}),
         "cpus": sorted({r[4] for r in res}),
+        "thread_budget": thread_budget,
         "nzl": sorted({r[5] for r in res}),
         "tau": round(cfg.tau, 6),
         "u_in": cfg.u_in,
@@ -623,7 +663,7 @@ def main(argv: list[str] | None = None) -> int:
         "--threads",
         type=int,
         default=0,
-        help="torch threads per rank (0 = cpus of one NUMA node, or affinity//P)",
+        help="torch threads per rank (0 = automatic; values above the per-rank CPU budget are rejected)",
     )
     ap.add_argument("--pin", default="numa", choices=["numa", "none"])
     ap.add_argument("--steps", type=int, default=100)
