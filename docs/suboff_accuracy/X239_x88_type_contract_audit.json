@@ -1,0 +1,368 @@
+{
+  "schema": "suboff-accuracy/x239-x88-type-contract-audit/v1",
+  "lane": "X239",
+  "generated_at": "2026-12-30T19:22:36Z",
+  "target": {
+    "lane": "X88",
+    "tool": "tools/suboff_accuracy/x88_x82_contract_audit.py",
+    "tool_sha256": "a26ab4b7ae30a1a27b7cdabf394e099392ba36484aa733a72d6cd9a13fb98e8b",
+    "source": "docs/suboff_accuracy/X56_sensitivity_robustness.json",
+    "source_sha256": "a78783d27799a100951be1016e4417adf03080429513131b4a18461c4721ff26",
+    "x82_generator_sha256": "ff4b4beb2629ba0e2ac59679b4234244436a48a2857c477cc53fff22b27bf287"
+  },
+  "baseline": {
+    "x88": {
+      "ok": true,
+      "problems": [],
+      "check_count": 38
+    },
+    "x239": {
+      "ok": true,
+      "problems": [],
+      "check_count": 51
+    }
+  },
+  "independent_reconstruction": {
+    "elasticity_rows": 126,
+    "elasticity_reproduction_pass": true,
+    "max_elasticity_relative_difference": 0.0,
+    "raw_history_pass": true,
+    "max_raw_history_relative_difference": 4.621230340263279e-16,
+    "group_count": 36,
+    "unique_group_count": 36,
+    "group_key_set_match": true,
+    "crash": null
+  },
+  "mutations": [
+    {
+      "id": "M01_scope_solver_steps_bool",
+      "title": "scope.solver_steps: int 0 -> bool false",
+      "path": [
+        "scope",
+        "solver_steps"
+      ],
+      "mutated_value": false,
+      "mutated_value_type": "bool",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.scope.solver_steps: json_type (bool != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M02_scope_remote_jobs_float",
+      "title": "scope.remote_jobs: int 0 -> float 0.0",
+      "path": [
+        "scope",
+        "remote_jobs"
+      ],
+      "mutated_value": 0.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.scope.remote_jobs: json_type (float != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M03_scope_gpu_jobs_bool",
+      "title": "scope.gpu_jobs: int 0 -> bool false",
+      "path": [
+        "scope",
+        "gpu_jobs"
+      ],
+      "mutated_value": false,
+      "mutated_value_type": "bool",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.scope.gpu_jobs: json_type (bool != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M04_scope_valid_claim_int",
+      "title": "scope.valid_C_T_claim: bool false -> int 0",
+      "path": [
+        "scope",
+        "valid_C_T_claim"
+      ],
+      "mutated_value": 0,
+      "mutated_value_type": "int",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.scope.valid_C_T_claim: json_type (int != bool)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M05_method_replicates_float",
+      "title": "method.replicates: int 2000 -> float 2000.0",
+      "path": [
+        "method",
+        "replicates"
+      ],
+      "mutated_value": 2000.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.method.replicates: json_type (float != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M06_source_run_count_float",
+      "title": "source.run_count: int 100 -> float 100.0",
+      "path": [
+        "source",
+        "run_count"
+      ],
+      "mutated_value": 100.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.source.run_count: json_type (float != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M07_source_nonstationary_float",
+      "title": "source.nonstationary_run_count: int 100 -> float 100.0",
+      "path": [
+        "source",
+        "nonstationary_run_count"
+      ],
+      "mutated_value": 100.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.source.nonstationary_run_count: json_type (float != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M08_h1_check_int",
+      "title": "hypothesis_checks.H1_reproduction: bool true -> int 1",
+      "path": [
+        "hypothesis_checks",
+        "H1_reproduction"
+      ],
+      "mutated_value": 1,
+      "mutated_value_type": "int",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.hypothesis_checks.H1_reproduction: json_type (int != bool)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M09_h4_check_int",
+      "title": "hypothesis_checks.H4_zero_crossing: bool false -> int 0",
+      "path": [
+        "hypothesis_checks",
+        "H4_zero_crossing"
+      ],
+      "mutated_value": 0,
+      "mutated_value_type": "int",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.hypothesis_checks.H4_zero_crossing: json_type (int != bool)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M10_reproduction_row_count_float",
+      "title": "reproduction.row_count: int 126 -> float 126.0",
+      "path": [
+        "reproduction",
+        "row_count"
+      ],
+      "mutated_value": 126.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.reproduction.row_count: json_type (float != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M11_summary_group_count_float",
+      "title": "summary.primary_group_count: int 12 -> float 12.0",
+      "path": [
+        "summary",
+        "primary_group_count"
+      ],
+      "mutated_value": 12.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.summary.primary_group_count: json_type (float != int)"
+      ],
+      "x239_crash": null
+    },
+    {
+      "id": "M12_group_samples_float",
+      "title": "groups[1].n_samples: int 30 -> float 30.0",
+      "path": [
+        "groups",
+        1,
+        "n_samples"
+      ],
+      "mutated_value": 30.0,
+      "mutated_value_type": "float",
+      "typed_difference_count": 1,
+      "x88_ok": true,
+      "x88_problems": [],
+      "x88_crash": null,
+      "x239_ok": false,
+      "x239_problems": [
+        "$.groups[1].n_samples: json_type (float != int)"
+      ],
+      "x239_crash": null
+    }
+  ],
+  "legal_controls": [
+    {
+      "id": "indent_2",
+      "parse_crash": null,
+      "x239_ok": true,
+      "x239_problems": [],
+      "validation_crash": null
+    },
+    {
+      "id": "sorted_compact",
+      "parse_crash": null,
+      "x239_ok": true,
+      "x239_problems": [],
+      "validation_crash": null
+    },
+    {
+      "id": "ascii_escaped",
+      "parse_crash": null,
+      "x239_ok": true,
+      "x239_problems": [],
+      "validation_crash": null
+    },
+    {
+      "id": "extra_newlines",
+      "parse_crash": null,
+      "x239_ok": true,
+      "x239_problems": [],
+      "validation_crash": null
+    },
+    {
+      "id": "crlf",
+      "parse_crash": null,
+      "x239_ok": true,
+      "x239_problems": [],
+      "validation_crash": null
+    },
+    {
+      "id": "reversed_top_level_keys",
+      "parse_crash": null,
+      "x239_ok": true,
+      "x239_problems": [],
+      "validation_crash": null
+    }
+  ],
+  "summary": {
+    "mutation_classes": 12,
+    "x88_false_accepts": 12,
+    "x239_rejections": 12,
+    "crashes": 0,
+    "legal_controls": 6,
+    "legal_control_accepts": 6,
+    "baseline_x88_ok": true,
+    "baseline_x239_ok": true,
+    "independent_reproduction_ok": true,
+    "pass": true
+  },
+  "findings": [
+    {
+      "id": "X239-F1",
+      "severity": "HIGH",
+      "claim": "X88 stable-payload comparison accepts JSON bool/int/float type substitutions because it uses Python equality.",
+      "evidence": "M01-M07 and M10-M12 preserve X88 ok=true while changing one leaf type.",
+      "remediation": "Compare every stable leaf with exact JSON type and float-bit sensitivity before accepting X82 evidence."
+    },
+    {
+      "id": "X239-F2",
+      "severity": "HIGH",
+      "claim": "X88 hypothesis_checks comparison accepts integer 0/1 in place of boolean false/true.",
+      "evidence": "M08-M09 preserve X88 ok=true and the independent hypothesis truth values.",
+      "remediation": "Require JSON booleans for hypothesis_checks and include them in recursive typed comparison."
+    },
+    {
+      "id": "X239-F3",
+      "severity": "MEDIUM",
+      "claim": "The X88 regression suite does not distinguish Python equality from JSON type equality.",
+      "evidence": "All twelve predeclared type mutations pass the real X88 validator; the existing X88 tests remain unchanged.",
+      "remediation": "Add type-mutation tests plus legal serialization controls; preserve existing numeric and provenance checks."
+    }
+  ],
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "valid_C_T_claim": false,
+    "C_T": null,
+    "C_T_ref": null,
+    "note": "Static and archived-data evidence-contract audit; no physical resistance result is produced."
+  },
+  "checks_not_run": [
+    "No flow-solver step or force-history regeneration.",
+    "No stationarity, grid-convergence, or experimental-anchor comparison.",
+    "No remote or GPU job.",
+    "No full-repository test suite.",
+    "No different-model or human independent review."
+  ],
+  "independence_limitations": [
+    "Same executor and working-tree context; no second model or human review.",
+    "The real X88 validator is used as the target; the typed comparator is separately implemented but shares the archived inputs."
+  ],
+  "disposition": "REQUEST_CHANGES_TO_X88_TYPE_CONTRACT. Preserve the X82 numerical conclusions; add recursive type-sensitive comparison before production use. Pending independent review.",
+  "wall_s": 1.561351
+}
