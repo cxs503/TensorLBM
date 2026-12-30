@@ -66,6 +66,15 @@ class ManifestError(ArtifactHygieneError):
     """Raised when a manifest is malformed or missing."""
 
 
+class BaselineManifestError(ManifestError):
+    """Raised when a delta baseline violates the manifest contract."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(f"{code}: {message}")
+        self.code = code
+        self.message = message
+
+
 class StrictContractError(ArtifactHygieneError):
     """Raised when opt-in strict manifest/archive validation fails."""
 
@@ -917,12 +926,22 @@ def unpack(
 
 
 def _read_baseline(path: str) -> Dict[str, str]:
-    with open(path, "rb") as fh:
-        data = json.loads(fh.read().decode("utf-8"))
-    files = data.get("files") if isinstance(data, dict) else None
-    if not isinstance(files, list):
-        raise ManifestError("baseline manifest missing files list")
-    return {e["path"]: e["md5"] for e in files}
+    """Load a delta baseline only after full schema-1 contract validation.
+
+    A baseline controls which current files are omitted from a delta archive.
+    Ignoring its self-hash or path constraints can therefore silently drop a
+    changed artifact.  Reuse the independent strict auditor so baseline reads
+    and strict unpack share one fail-closed manifest contract.
+    """
+
+    auditor = _load_strict_auditor()
+    try:
+        raw = auditor._read_capped(path, auditor.DEFAULT_MAX_MANIFEST_BYTES)
+        manifest = auditor._parse_json(raw, source="baseline manifest")
+        summary = auditor.validate_manifest(manifest)
+    except auditor.ContractError as exc:
+        raise BaselineManifestError(exc.code, exc.message) from exc
+    return {name: entry["md5"] for name, entry in summary["files"].items()}
 
 
 def _cmd_pack(args: argparse.Namespace) -> Dict[str, Any]:

@@ -1,0 +1,20 @@
+{
+  "command": "PYTHONPATH=$PWD/src pytest -q tests/test_theme_siteadapt_1229_1538_54_artifact_pack.py tests/test_theme_siteadapt_1229_1640_93_artifact_unpack_symlink.py tests/test_theme_siteadapt_1229_1835_83_artifact_contract_audit.py tests/test_theme_siteadapt_1229_1912_19_strict_contract.py tests/test_theme_siteadapt_1229_2219_59_pack_source_guard.py tests/test_theme_siteadapt_1229_2353_26_archive_snapshot.py tests/test_theme_siteadapt_1230_0055_49_same_inode_guard.py tests/test_theme_siteadapt_1230_1141_50_baseline_guard.py",
+  "duration_seconds": 4.26,
+  "exit_code": 0,
+  "failed": 0,
+  "log": "pytest.txt",
+  "passed": 165,
+  "schema": 1,
+  "site_gate": {
+    "docs/theme-siteadapt-1230-1141-50/after.json": [],
+    "docs/theme-siteadapt-1230-1141-50/after.md": [],
+    "docs/theme-siteadapt-1230-1141-50/before.json": [],
+    "docs/theme-siteadapt-1230-1141-50/before.md": [],
+    "tests/test_theme_siteadapt_1230_1141_50_baseline_guard.py": [],
+    "tools/theme-siteadapt-1229-1538-54_artifact_pack.py": [],
+    "tools/theme-siteadapt-1230-1141-50_baseline_guard.py": []
+  },
+  "skipped": 0,
+  "warnings": 1
+}

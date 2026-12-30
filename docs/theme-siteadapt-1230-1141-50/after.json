@@ -1,0 +1,146 @@
+{
+  "clean_control": {
+    "baseline_accepted": true,
+    "changed_file_present": true,
+    "delta_files": [
+      "changed.txt",
+      "new.txt"
+    ],
+    "new_file_present": true,
+    "unchanged": 2
+  },
+  "label": "after",
+  "mutations": [
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "missing_manifest_hash",
+      "error_type": "BaselineManifestError",
+      "expected_code": "missing_manifest_hash",
+      "message": "missing_manifest_hash: manifest_sha256 is required",
+      "mutation": "missing_hash"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "manifest_hash_mismatch",
+      "error_type": "BaselineManifestError",
+      "expected_code": "manifest_hash_mismatch",
+      "message": "manifest_hash_mismatch: manifest_sha256 does not match its body",
+      "mutation": "stale_hash"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "file_count_mismatch",
+      "error_type": "BaselineManifestError",
+      "expected_code": "file_count_mismatch",
+      "message": "file_count_mismatch: file_count does not match files",
+      "mutation": "file_count_mismatch"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "total_bytes_mismatch",
+      "error_type": "BaselineManifestError",
+      "expected_code": "total_bytes_mismatch",
+      "message": "total_bytes_mismatch: total_bytes does not match file sizes",
+      "mutation": "total_bytes_mismatch"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "invalid_md5",
+      "error_type": "BaselineManifestError",
+      "expected_code": "invalid_md5",
+      "message": "invalid_md5: files[0].md5 must be a lowercase MD5 hex digest",
+      "mutation": "invalid_md5"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "duplicate_path",
+      "error_type": "BaselineManifestError",
+      "expected_code": "duplicate_path",
+      "message": "duplicate_path: files[3] duplicates another path on a case-insensitive filesystem",
+      "mutation": "duplicate_path"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "duplicate_path",
+      "error_type": "BaselineManifestError",
+      "expected_code": "duplicate_path",
+      "message": "duplicate_path: files[3] duplicates another path on a case-insensitive filesystem",
+      "mutation": "case_collision"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "noncanonical_path",
+      "error_type": "BaselineManifestError",
+      "expected_code": "noncanonical_path",
+      "message": "noncanonical_path: files[0].path is not canonical: './changed.txt'",
+      "mutation": "noncanonical_path"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "noncanonical_path",
+      "error_type": "BaselineManifestError",
+      "expected_code": "noncanonical_path",
+      "message": "noncanonical_path: files[0].path is not canonical: '../changed.txt'",
+      "mutation": "parent_traversal"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "reserved_path",
+      "error_type": "BaselineManifestError",
+      "expected_code": "reserved_path",
+      "message": "reserved_path: files[0].path uses the reserved manifest name",
+      "mutation": "reserved_path"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "path_prefix_conflict",
+      "error_type": "BaselineManifestError",
+      "expected_code": "path_prefix_conflict",
+      "message": "path_prefix_conflict: path 'same.txt/child.bin' has a file or skipped entry as its parent",
+      "mutation": "prefix_conflict"
+    },
+    {
+      "accepted": false,
+      "entry_count": null,
+      "error_code": "manifest_keys",
+      "error_type": "BaselineManifestError",
+      "expected_code": "manifest_keys",
+      "message": "manifest_keys: manifest must contain exactly the schema-1 top-level keys",
+      "mutation": "extra_top_key"
+    }
+  ],
+  "production_tool": "theme-siteadapt-1229-1538-54_artifact_pack.py",
+  "production_tool_sha256": "112ec257b6da6587a2222e9c96462a18ad62c9c5b2d74e7e27b5039a62362ef0",
+  "schema": 1,
+  "stale_hash_drop": {
+    "baseline_changed_md5": "0497bd9719fcbec97a67c0148cdcb122",
+    "baseline_path": "stale-hash-drop.json",
+    "changed_file_omitted": false,
+    "current_changed_md5": "0497bd9719fcbec97a67c0148cdcb122",
+    "delta_files": [],
+    "error_code": "manifest_hash_mismatch",
+    "error_type": "BaselineManifestError",
+    "pack_accepted": false
+  },
+  "summary": {
+    "accepted": 0,
+    "clean_control_accepted": true,
+    "clean_delta_complete": true,
+    "expected_codes_matched": 12,
+    "mutation_cases": 12,
+    "rejected": 12,
+    "stale_hash_drop_reproduced": false
+  },
+  "task_key": "theme-siteadapt-1230-1141-50"
+}
