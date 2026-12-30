@@ -1,0 +1,463 @@
+{
+  "schema": "suboff-accuracy/x208/archive-stationarity-audit/v1",
+  "target": {
+    "commit": "f0893e42ee4c171a49d190a01e780033621759ed",
+    "source_path": "tools/suboff_accuracy/x200_archive_stationarity.py",
+    "source_sha256": "13da7151df36d100c2b6e24800cbac099ee9faca1f3618e82d8b9a5a3ecf007a",
+    "output_path": "docs/suboff_accuracy/X200_archive_stationarity.json",
+    "output_sha256": "b4ccb83cf4cd090f9093ec3bbe7e396635ba177b048275102e4d22cd596ff165"
+  },
+  "scope": {
+    "archived_runs": 4,
+    "solver_steps": 0,
+    "constructed_controls": 2,
+    "strict_mutations": 16,
+    "legal_ordering_controls": 4
+  },
+  "summary": {
+    "archives_not_stationary": 4,
+    "x200_estimates_below_protocol_minimum": 4,
+    "derived_control_target_false_accept": 1,
+    "step_label_mutation_target_output_unchanged": 1,
+    "strict_mutations_rejected": 16,
+    "canonical_accepted": true,
+    "legal_controls_accepted": 4
+  },
+  "archives": [
+    {
+      "run_id": "S0-A1-G0",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "source_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "x200": {
+        "run_id": "S0-A1-G0",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1000.0,
+        "stationary": false,
+        "n_complete_ftt_blocks": 0,
+        "ci95_pct_ftt_blocks": null,
+        "half_mean_drift_pct": 18.5359875122834,
+        "trend_pct": 80.69394971060922,
+        "estimated_steps_to_stationary": 8000,
+        "can_save": false
+      },
+      "independent": {
+        "run_id": "S0-A1-G0",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "source_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1000.0,
+        "n_complete_ftt_blocks": 0,
+        "stationary": false,
+        "stationarity_reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "half_mean_drift_pct": 18.5359875122834,
+        "trend_pct": 80.69394971060922,
+        "ci95_pct_ftt_blocks": null,
+        "extension": {
+          "target_warmup_steps": 2000,
+          "target_post_warmup_steps": 8000,
+          "target_total_steps": 10000,
+          "min_additional_steps": 8800,
+          "statistical_success_guaranteed": false
+        },
+        "can_save": false
+      },
+      "shortfall_steps": 800
+    },
+    {
+      "run_id": "S0-A1",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "source_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "x200": {
+        "run_id": "S0-A1",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "stationary": false,
+        "n_complete_ftt_blocks": 0,
+        "ci95_pct_ftt_blocks": null,
+        "half_mean_drift_pct": 22.365572222092627,
+        "trend_pct": 15.392834359669902,
+        "estimated_steps_to_stationary": 10667,
+        "can_save": false
+      },
+      "independent": {
+        "run_id": "S0-A1",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "source_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "n_complete_ftt_blocks": 0,
+        "stationary": false,
+        "stationarity_reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "half_mean_drift_pct": 22.365572222092627,
+        "trend_pct": 15.392834359669902,
+        "ci95_pct_ftt_blocks": null,
+        "extension": {
+          "target_warmup_steps": 2667,
+          "target_post_warmup_steps": 10667,
+          "target_total_steps": 13334,
+          "min_additional_steps": 12134,
+          "statistical_success_guaranteed": false
+        },
+        "can_save": false
+      },
+      "shortfall_steps": 1467
+    },
+    {
+      "run_id": "S0-A3",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "source_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "x200": {
+        "run_id": "S0-A3",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "stationary": false,
+        "n_complete_ftt_blocks": 0,
+        "ci95_pct_ftt_blocks": null,
+        "half_mean_drift_pct": 25.00690389063893,
+        "trend_pct": 183.18300627338363,
+        "estimated_steps_to_stationary": 10667,
+        "can_save": false
+      },
+      "independent": {
+        "run_id": "S0-A3",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "source_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "n_complete_ftt_blocks": 0,
+        "stationary": false,
+        "stationarity_reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "half_mean_drift_pct": 25.00690389063893,
+        "trend_pct": 183.18300627338363,
+        "ci95_pct_ftt_blocks": null,
+        "extension": {
+          "target_warmup_steps": 2667,
+          "target_post_warmup_steps": 10667,
+          "target_total_steps": 13334,
+          "min_additional_steps": 12134,
+          "statistical_success_guaranteed": false
+        },
+        "can_save": false
+      },
+      "shortfall_steps": 1467
+    },
+    {
+      "run_id": "S0-A5",
+      "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "source_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "x200": {
+        "run_id": "S0-A5",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "stationary": false,
+        "n_complete_ftt_blocks": 0,
+        "ci95_pct_ftt_blocks": null,
+        "half_mean_drift_pct": 90.82258133524857,
+        "trend_pct": 261.4326310056628,
+        "estimated_steps_to_stationary": 10667,
+        "can_save": false
+      },
+      "independent": {
+        "run_id": "S0-A5",
+        "source_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "source_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+        "total_steps": 1200,
+        "warmup_steps": 600,
+        "flow_through_steps": 1333.3333333333335,
+        "n_complete_ftt_blocks": 0,
+        "stationary": false,
+        "stationarity_reasons": [
+          "warmup_lt_2_ftt",
+          "split_or_trend_exceeds_threshold",
+          "fewer_than_required_complete_ftt_blocks"
+        ],
+        "half_mean_drift_pct": 90.82258133524857,
+        "trend_pct": 261.4326310056628,
+        "ci95_pct_ftt_blocks": null,
+        "extension": {
+          "target_warmup_steps": 2667,
+          "target_post_warmup_steps": 10667,
+          "target_total_steps": 13334,
+          "min_additional_steps": 12134,
+          "statistical_success_guaranteed": false
+        },
+        "can_save": false
+      },
+      "shortfall_steps": 1467
+    }
+  ],
+  "derived_control": {
+    "label": "S0-A1-G0 real history repeated ten times; constructed control only",
+    "target": {
+      "run_id": "S0-A1-G0",
+      "total_steps": 12000,
+      "warmup_steps": 2000,
+      "flow_through_steps": 1000.0,
+      "stationary": false,
+      "n_complete_ftt_blocks": 10,
+      "ci95_pct_ftt_blocks": 6.575829618540754,
+      "half_mean_drift_pct": 4.12694860023463,
+      "trend_pct": 12.580495634020448,
+      "estimated_steps_to_stationary": 0,
+      "can_save": true
+    },
+    "strict": {
+      "run_id": "S0-A1-G0",
+      "source_path": "constructed:S0-A1-G0:repeat10",
+      "source_sha256": "0edc7d5ab5b46b9c543d44c98bc00adf39d879abc99efba94f3c61f4bc7ad6a3",
+      "total_steps": 12000,
+      "warmup_steps": 2000,
+      "flow_through_steps": 1000.0,
+      "n_complete_ftt_blocks": 10,
+      "stationary": false,
+      "stationarity_reasons": [
+        "split_or_trend_exceeds_threshold",
+        "ci95_exceeds_threshold"
+      ],
+      "half_mean_drift_pct": 4.12694860023463,
+      "trend_pct": 12.580495634020448,
+      "ci95_pct_ftt_blocks": 6.575829618540754,
+      "extension": {
+        "target_warmup_steps": 2000,
+        "target_post_warmup_steps": 10000,
+        "target_total_steps": 12000,
+        "min_additional_steps": 0,
+        "statistical_success_guaranteed": false
+      },
+      "can_save": false
+    },
+    "target_false_accept": true
+  },
+  "step_label_mutation": {
+    "mutation": "swap step labels 1 and 2 without changing force samples",
+    "target_output_unchanged": true,
+    "strict_rejected": true
+  },
+  "strict_gate": {
+    "canonical_errors": [],
+    "mutations": [
+      {
+        "mutation": "source_sha256_flip",
+        "rejected": true,
+        "errors": [
+          "source hash mismatch: tools/suboff_accuracy/x200_archive_stationarity.py"
+        ]
+      },
+      {
+        "mutation": "source_path_alias",
+        "rejected": true,
+        "errors": [
+          "unexpected source path: ./tools/suboff_accuracy/x200_archive_stationarity.py",
+          "source set does not match the frozen artifact set"
+        ]
+      },
+      {
+        "mutation": "target_commit_alias",
+        "rejected": true,
+        "errors": [
+          "target commit mismatch"
+        ]
+      },
+      {
+        "mutation": "run_id_alias",
+        "rejected": true,
+        "errors": [
+          "unexpected run_id: s0-a1-g0",
+          "run set does not match the four frozen archives"
+        ]
+      },
+      {
+        "mutation": "total_steps_bool",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: total_steps"
+        ]
+      },
+      {
+        "mutation": "warmup_steps_string",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: warmup_steps"
+        ]
+      },
+      {
+        "mutation": "flow_through_zero",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: flow_through_steps"
+        ]
+      },
+      {
+        "mutation": "n_blocks_inflated",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: n_complete_ftt_blocks"
+        ]
+      },
+      {
+        "mutation": "stationary_true",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: stationary"
+        ]
+      },
+      {
+        "mutation": "can_save_true",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: can_save"
+        ]
+      },
+      {
+        "mutation": "extension_understated",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: extension",
+          "S0-A1-G0: extension does not match the protocol minimum"
+        ]
+      },
+      {
+        "mutation": "statistical_guarantee_true",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: extension",
+          "S0-A1-G0: extension does not match the protocol minimum"
+        ]
+      },
+      {
+        "mutation": "extra_run_key",
+        "rejected": true,
+        "errors": [
+          "run keys do not match the frozen schema",
+          "run set does not match the four frozen archives"
+        ]
+      },
+      {
+        "mutation": "drop_run",
+        "rejected": true,
+        "errors": [
+          "run set does not match the four frozen archives"
+        ]
+      },
+      {
+        "mutation": "duplicate_run",
+        "rejected": true,
+        "errors": [
+          "duplicate run_id: S0-A1-G0"
+        ]
+      },
+      {
+        "mutation": "ci95_string",
+        "rejected": true,
+        "errors": [
+          "S0-A1-G0: field mismatch: ci95_pct_ftt_blocks"
+        ]
+      }
+    ],
+    "legal_controls_accepted": 4
+  },
+  "findings": [
+    {
+      "id": "X208-F1",
+      "severity": "high",
+      "title": "X200 extension estimates omit the two-flow-through warm-up requirement",
+      "evidence": {
+        "affected_runs": 4,
+        "S0-A1-G0": {
+          "x200": 8000,
+          "protocol_minimum": 8800,
+          "shortfall": 800
+        },
+        "S0-A1_A3_A5": {
+          "x200": 10667,
+          "protocol_minimum": 12134,
+          "shortfall": 1467
+        }
+      }
+    },
+    {
+      "id": "X208-F2",
+      "severity": "high",
+      "title": "X200 can_save is true for a non-stationary history with at least eight blocks",
+      "evidence": {
+        "label": "S0-A1-G0 real history repeated ten times; constructed control only",
+        "target": {
+          "run_id": "S0-A1-G0",
+          "total_steps": 12000,
+          "warmup_steps": 2000,
+          "flow_through_steps": 1000.0,
+          "stationary": false,
+          "n_complete_ftt_blocks": 10,
+          "ci95_pct_ftt_blocks": 6.575829618540754,
+          "half_mean_drift_pct": 4.12694860023463,
+          "trend_pct": 12.580495634020448,
+          "estimated_steps_to_stationary": 0,
+          "can_save": true
+        },
+        "strict": {
+          "run_id": "S0-A1-G0",
+          "source_path": "constructed:S0-A1-G0:repeat10",
+          "source_sha256": "0edc7d5ab5b46b9c543d44c98bc00adf39d879abc99efba94f3c61f4bc7ad6a3",
+          "total_steps": 12000,
+          "warmup_steps": 2000,
+          "flow_through_steps": 1000.0,
+          "n_complete_ftt_blocks": 10,
+          "stationary": false,
+          "stationarity_reasons": [
+            "split_or_trend_exceeds_threshold",
+            "ci95_exceeds_threshold"
+          ],
+          "half_mean_drift_pct": 4.12694860023463,
+          "trend_pct": 12.580495634020448,
+          "ci95_pct_ftt_blocks": 6.575829618540754,
+          "extension": {
+            "target_warmup_steps": 2000,
+            "target_post_warmup_steps": 10000,
+            "target_total_steps": 12000,
+            "min_additional_steps": 0,
+            "statistical_success_guaranteed": false
+          },
+          "can_save": false
+        },
+        "target_false_accept": true
+      }
+    },
+    {
+      "id": "X208-F3",
+      "severity": "medium",
+      "title": "X200 ignores step labels and does not bind output to source hashes",
+      "evidence": {
+        "mutation": "swap step labels 1 and 2 without changing force samples",
+        "target_output_unchanged": true,
+        "strict_rejected": true
+      }
+    }
+  ],
+  "disposition": "REQUEST_CHANGES",
+  "limitations": [
+    "The four archived classifications are reproduced; no physical C_T accuracy claim is made.",
+    "The repeated-history control is constructed from real samples and is not a solver run.",
+    "Future drift, trend, and confidence intervals after extension are not predicted.",
+    "Statistical metrics use the frozen X59 gate; structural quantities are independently recomputed.",
+    "Independent different-model review remains required."
+  ]
+}
