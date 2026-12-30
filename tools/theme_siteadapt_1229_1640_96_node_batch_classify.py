@@ -18,9 +18,9 @@ import sys
 from pathlib import Path
 
 try:  # Support both ``python tools/...`` and package imports.
-    from .siteadapt_node_class import parse_mem_total_strict
+    from .siteadapt_node_class import parse_mem_total_strict, read_meminfo_strict
 except ImportError:  # pragma: no cover - depends on the invocation style
-    from siteadapt_node_class import parse_mem_total_strict
+    from siteadapt_node_class import parse_mem_total_strict, read_meminfo_strict
 
 __all__ = [
     "node_batch_classify",
@@ -92,7 +92,7 @@ def classify_from_meminfo_text_strict(text: str) -> dict:
 
 def node_batch_classify_strict(meminfo_path: str = "/proc/meminfo") -> dict:
     """Read ``meminfo_path`` and apply the strict parser."""
-    text = Path(meminfo_path).read_text(encoding="utf-8", errors="replace")
+    text = read_meminfo_strict(meminfo_path)
     return classify_from_meminfo_text_strict(text)
 
 
