@@ -1,0 +1,542 @@
+{
+  "checks_not_run": [
+    "flow-solver execution",
+    "remote compute",
+    "AFF-1 experimental accuracy comparison",
+    "filesystem TOCTOU stress",
+    "independent human review"
+  ],
+  "disposition": "request_changes_to_X244_result_contract",
+  "expected_summary": {
+    "n_legal_controls": 4,
+    "n_legal_strict_accept": 4,
+    "n_legal_target_accept": 4,
+    "n_mutations": 14,
+    "n_strict_reject": 14,
+    "n_target_correct_reject": 3,
+    "n_target_crash": 4,
+    "n_target_false_accept": 7,
+    "n_target_false_reject": 0,
+    "n_target_prediction_mismatch": 0
+  },
+  "findings": [
+    {
+      "evidence": {
+        "mutations": [
+          "M01",
+          "M02",
+          "M03",
+          "M11",
+          "M12"
+        ]
+      },
+      "id": "X251-F1",
+      "remediation": "Require type(ok) is bool before evaluating the core gate result.",
+      "severity": "high_blocking",
+      "title": "X244 truth-values non-boolean ok results and false-accepts rejected semantics"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M05",
+          "M06",
+          "M07",
+          "M08"
+        ]
+      },
+      "id": "X251-F2",
+      "remediation": "Validate result types before int conversion or iteration and return a structured rejection.",
+      "severity": "high_blocking",
+      "title": "X244 crashes on malformed check-count and errors fields instead of returning fail-closed"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M13",
+          "M14"
+        ]
+      },
+      "id": "X251-F3",
+      "remediation": "Enforce the same result contract at both the X240 and X154 module boundaries.",
+      "severity": "medium",
+      "title": "X240 normalizes malformed X154 check counts to zero, allowing a second false-accept path"
+    },
+    {
+      "evidence": {
+        "mutations": [
+          "M04",
+          "M09",
+          "M10"
+        ]
+      },
+      "id": "X251-F4",
+      "remediation": "Validate errors as a list of strings and reject any non-empty error list even when ok is true.",
+      "severity": "medium",
+      "title": "X244 ignores a non-empty errors field when ok is true, adding a string-error false accept"
+    }
+  ],
+  "independence_limitations": [
+    "The same executor performed the audit; no second model or human repeated it.",
+    "The audit exercises the Python result contract, not filesystem races or solver physics.",
+    "The real archive snapshot is read in place; no production file is modified."
+  ],
+  "legal_controls": {
+    "cases": [
+      {
+        "description": "real X240 and X154 modules",
+        "id": "L01",
+        "layer": "real",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_accept": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 134,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_accept": true
+      },
+      {
+        "description": "valid X240 result with an extra key",
+        "id": "L02",
+        "layer": "x240",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 65,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_accept": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 65,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_accept": true
+      },
+      {
+        "description": "valid X154 result with seven checks",
+        "id": "L03",
+        "layer": "x154",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 83,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_accept": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 83,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_accept": true
+      },
+      {
+        "description": "minimal valid X240 result",
+        "id": "L04",
+        "layer": "x240",
+        "strict": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "strict_accept": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_accept": true
+      }
+    ],
+    "n_predeclared": 4
+  },
+  "mutation_audit": {
+    "cases": [
+      {
+        "classification": "false_accept",
+        "description": "ok is the string false",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M01",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: ok must be a bool"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "false_accept",
+        "description": "ok is a non-empty mapping",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M02",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: ok must be a bool"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "false_accept",
+        "description": "ok is integer one",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M03",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: ok must be a bool"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "correct_reject",
+        "description": "ok is integer zero",
+        "expectation_match": true,
+        "expected": "correct_reject",
+        "id": "M04",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: ok must be a bool"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_false_accept": false
+      },
+      {
+        "classification": "crash",
+        "description": "check count is a non-integer string",
+        "expectation_match": true,
+        "expected": "crash",
+        "id": "M05",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: n_independent_checks must be a non-negative int"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "exception": "ValueError",
+          "message": "invalid literal for int() with base 10: 'not-an-int'",
+          "status": "crash"
+        },
+        "target_false_accept": false
+      },
+      {
+        "classification": "crash",
+        "description": "check count is null",
+        "expectation_match": true,
+        "expected": "crash",
+        "id": "M06",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: n_independent_checks must be a non-negative int"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "exception": "TypeError",
+          "message": "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'",
+          "status": "crash"
+        },
+        "target_false_accept": false
+      },
+      {
+        "classification": "crash",
+        "description": "errors is null",
+        "expectation_match": true,
+        "expected": "crash",
+        "id": "M07",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: errors must be a list of strings"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "exception": "TypeError",
+          "message": "'NoneType' object is not iterable",
+          "status": "crash"
+        },
+        "target_false_accept": false
+      },
+      {
+        "classification": "crash",
+        "description": "errors is an integer",
+        "expectation_match": true,
+        "expected": "crash",
+        "id": "M08",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: errors must be a list of strings"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "exception": "TypeError",
+          "message": "'int' object is not iterable",
+          "status": "crash"
+        },
+        "target_false_accept": false
+      },
+      {
+        "classification": "false_accept",
+        "description": "errors is a string",
+        "expectation_match": false,
+        "expected": "correct_reject",
+        "id": "M09",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: errors must be a list of strings"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 58,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "correct_reject",
+        "description": "result is a list",
+        "expectation_match": true,
+        "expected": "correct_reject",
+        "id": "M10",
+        "layer": "x240",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: result must be an object"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [
+            "gate returned a non-object result"
+          ],
+          "n_independent_checks": 29,
+          "ok": false,
+          "status": "reject"
+        },
+        "target_false_accept": false
+      },
+      {
+        "classification": "false_accept",
+        "description": "X154 ok is the string false",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M11",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: ok must be a bool"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 76,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "false_accept",
+        "description": "X154 ok is a non-empty mapping",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M12",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: ok must be a bool"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 76,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "false_accept",
+        "description": "X154 check count is a non-integer string",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M13",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: n_independent_checks must be a non-negative int"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 76,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      },
+      {
+        "classification": "false_accept",
+        "description": "X154 check count is null",
+        "expectation_match": true,
+        "expected": "false_accept",
+        "id": "M14",
+        "layer": "x154",
+        "strict": {
+          "errors": [
+            "X251 invalid gate result: n_independent_checks must be a non-negative int"
+          ],
+          "n_independent_checks": 47,
+          "ok": false,
+          "status": "reject"
+        },
+        "strict_reject": true,
+        "target": {
+          "errors": [],
+          "n_independent_checks": 76,
+          "ok": true,
+          "status": "accept"
+        },
+        "target_false_accept": true
+      }
+    ],
+    "n_predeclared": 14
+  },
+  "overstated_claims_avoided": [
+    "No archived C_T is claimed accurate or stationary.",
+    "No mutation is claimed to prove that original archived data were fabricated.",
+    "No claim is made that the strict proxy detects transient mutate-and-restore races."
+  ],
+  "prediction_match": false,
+  "reviewed_target_commit": "41130ea7d075f4702e46883700ec7836c7ada88a",
+  "schema": "suboff-accuracy-x251-x244-result-contract-audit/v1",
+  "scope": {
+    "gpu_jobs": 0,
+    "physical_C_T_claim": false,
+    "remote_jobs": 0,
+    "solver_steps": 0,
+    "threat_model": "Malformed Python return values at the X240/X154 gate boundary; archive bytes remain fixed."
+  },
+  "source_files": {
+    "docs/suboff_accuracy/X251_prereg.json": "6506ee105c4428e4cd9785a07186852bb40b92ef79b3dc5eb5b311dd8a3b7132",
+    "tools/suboff_accuracy/x154_x127_adversarial_audit.py": "b64bacdad26efd48de4f4196d0001d657bd4856777a54522387781da62889e3e",
+    "tools/suboff_accuracy/x240_x154_filesystem_boundary_audit.py": "c3db95e5f05c68b54d23a7917d53e41ad861995218ba10031b4aa6dfb74e003d",
+    "tools/suboff_accuracy/x244_test_x240_toctou_audit.py": "5508cd678a3d2cf6096cc7b5a0350d5a9c49851783ccf9230561f08fb9f122e1",
+    "tools/suboff_accuracy/x244_x240_toctou_audit.py": "f50854565ccf43b92b27a4920931505b7377d07e81fc055e0980019d70f69be1",
+    "tools/suboff_accuracy/x251_test_x244_result_contract_audit.py": "d8a373bad79818f2ba4c6be62570937d479ddb3c6dbc7bb5c6dfe723ffd5f067",
+    "tools/suboff_accuracy/x251_x244_result_contract_audit.py": "5571f27fb0c92d09fa9affe8d3f8ab2fd0470bdba44260f905d0291adcfa8629"
+  },
+  "strict_gate_pass": true,
+  "summary": {
+    "n_legal_controls": 4,
+    "n_legal_strict_accept": 4,
+    "n_legal_target_accept": 4,
+    "n_mutations": 14,
+    "n_strict_reject": 14,
+    "n_target_correct_reject": 2,
+    "n_target_crash": 4,
+    "n_target_false_accept": 8,
+    "n_target_false_reject": 0,
+    "n_target_prediction_mismatch": 1
+  },
+  "target": "X244",
+  "target_gate_pass": false
+}
