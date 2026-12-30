@@ -1,0 +1,1407 @@
+{
+  "benchmark_stationarity": {
+    "S0-A1": {
+      "block_means": [],
+      "block_steps": 1333,
+      "ci95_pct": null,
+      "half_window_mean_diff_pct": 22.365572222092737,
+      "n_blocks": 0,
+      "post_warmup_mean": 0.08798992992151565,
+      "reasons": [
+        "warmup_lt_2_flow_throughs",
+        "insufficient_flow_through_blocks",
+        "half_window_diff_gt_threshold",
+        "trend_gt_threshold"
+      ],
+      "sample_fraction": 0.5,
+      "sample_steps": 600,
+      "stationary": false,
+      "status": "not_stationary",
+      "status_zh": "未定常",
+      "steps_per_flow_through": 1333.3333333333335,
+      "thresholds_pct": {
+        "ci95": 1.0,
+        "half_window_diff": 2.0,
+        "trend": 1.0
+      },
+      "total_steps": 1200,
+      "trend_pct": 15.392834359669694,
+      "warmup_flow_throughs": 0.44999999999999996,
+      "warmup_steps": 600
+    },
+    "S0-A1-G0": {
+      "block_means": [],
+      "block_steps": 1000,
+      "ci95_pct": null,
+      "half_window_mean_diff_pct": 18.535987512283345,
+      "n_blocks": 0,
+      "post_warmup_mean": 0.09302989085006456,
+      "reasons": [
+        "warmup_lt_2_flow_throughs",
+        "insufficient_flow_through_blocks",
+        "half_window_diff_gt_threshold",
+        "trend_gt_threshold"
+      ],
+      "sample_fraction": 0.5,
+      "sample_steps": 600,
+      "stationary": false,
+      "status": "not_stationary",
+      "status_zh": "未定常",
+      "steps_per_flow_through": 1000.0,
+      "thresholds_pct": {
+        "ci95": 1.0,
+        "half_window_diff": 2.0,
+        "trend": 1.0
+      },
+      "total_steps": 1200,
+      "trend_pct": 80.69394971060923,
+      "warmup_flow_throughs": 0.6,
+      "warmup_steps": 600
+    },
+    "S0-A3": {
+      "block_means": [],
+      "block_steps": 1333,
+      "ci95_pct": null,
+      "half_window_mean_diff_pct": 25.00690389063902,
+      "n_blocks": 0,
+      "post_warmup_mean": 0.08563190567904631,
+      "reasons": [
+        "warmup_lt_2_flow_throughs",
+        "insufficient_flow_through_blocks",
+        "half_window_diff_gt_threshold",
+        "trend_gt_threshold"
+      ],
+      "sample_fraction": 0.5,
+      "sample_steps": 600,
+      "stationary": false,
+      "status": "not_stationary",
+      "status_zh": "未定常",
+      "steps_per_flow_through": 1333.3333333333335,
+      "thresholds_pct": {
+        "ci95": 1.0,
+        "half_window_diff": 2.0,
+        "trend": 1.0
+      },
+      "total_steps": 1200,
+      "trend_pct": 183.18300627338354,
+      "warmup_flow_throughs": 0.44999999999999996,
+      "warmup_steps": 600
+    },
+    "S0-A5": {
+      "block_means": [],
+      "block_steps": 1333,
+      "ci95_pct": null,
+      "half_window_mean_diff_pct": 90.82258133524869,
+      "n_blocks": 0,
+      "post_warmup_mean": 0.06571920015332022,
+      "reasons": [
+        "warmup_lt_2_flow_throughs",
+        "insufficient_flow_through_blocks",
+        "half_window_diff_gt_threshold",
+        "trend_gt_threshold"
+      ],
+      "sample_fraction": 0.5,
+      "sample_steps": 600,
+      "stationary": false,
+      "status": "not_stationary",
+      "status_zh": "未定常",
+      "steps_per_flow_through": 1333.3333333333335,
+      "thresholds_pct": {
+        "ci95": 1.0,
+        "half_window_diff": 2.0,
+        "trend": 1.0
+      },
+      "total_steps": 1200,
+      "trend_pct": 261.4326310056627,
+      "warmup_flow_throughs": 0.44999999999999996,
+      "warmup_steps": 600
+    }
+  },
+  "checks_not_run": [
+    "remote solver execution",
+    "independent reconstruction of H7 raw C_T series",
+    "stationary operator/closure comparison",
+    "full repository test suite"
+  ],
+  "claims": [
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/*.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "No H7 run reaches the stationary gate.",
+      "id": "C01",
+      "method": "Count stationary flags in the checked-in H7 results and independently reassess all available benchmark raw series.",
+      "notes": "",
+      "original": {
+        "stationary_runs": 0
+      },
+      "recomputed": {
+        "measured_runs": 6,
+        "no_result_records": 2,
+        "stationary_runs": 0
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json",
+        "docs/suboff_accuracy/H7_collision_closure.md"
+      ],
+      "evidence_grade": "A",
+      "headline": "ALL operators diverge at Re 1e5/1e6.",
+      "id": "C02",
+      "method": "Group measured H7 records by collision operator; separate divergence from timeout/crash/no-result records.",
+      "notes": "BGK and MRT diverge; cumulant has no completed result, so divergence is not established. No Re=1e6 result is present.",
+      "original": {
+        "diverged_operators": [
+          "BGK",
+          "MRT",
+          "cumulant"
+        ]
+      },
+      "recomputed": {
+        "D3Q19 BGK": {
+          "diverged": 3,
+          "divergence_steps": [
+            715.0,
+            715.0,
+            599.0
+          ],
+          "measured": 3,
+          "stationary": 0
+        },
+        "D3Q19 MRT": {
+          "diverged": 2,
+          "divergence_steps": [
+            1248.0,
+            3712.0
+          ],
+          "measured": 3,
+          "stationary": 0
+        },
+        "D3Q27 cumulant": {
+          "diverged": 0,
+          "divergence_steps": [],
+          "measured": 0,
+          "stationary": 0
+        }
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The observed stability order is MRT > BGK.",
+      "id": "C03",
+      "method": "Compare recorded divergence steps at each tested grid; no claim is made about untested Re or cumulant.",
+      "notes": "This is an observed ordering at the tested points, not a general stability theorem.",
+      "original": {
+        "order": "MRT > BGK"
+      },
+      "recomputed": {
+        "L40_divergence_steps": {
+          "BGK": [
+            599.0
+          ],
+          "MRT": [
+            3712.0
+          ]
+        },
+        "L90_divergence_steps": {
+          "BGK": [
+            715.0,
+            715.0
+          ],
+          "MRT": [
+            1248.0
+          ]
+        }
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure.md",
+        "docs/suboff_accuracy/H7_collision_closure_results.json"
+      ],
+      "evidence_grade": "C",
+      "headline": "The divergence is a setup property, not a single-operator bug.",
+      "id": "C04",
+      "method": "Look for a same-setup A/B that independently varies geometry, boundary condition, run length, and operator.",
+      "notes": "The shared-setup inference is plausible but does not exclude operator-specific or operator/boundary interaction defects.",
+      "original": {
+        "attribution": "setup property"
+      },
+      "recomputed": {
+        "controlled_isolation_runs": 0,
+        "operators_with_completed_divergence": [
+          "BGK",
+          "MRT"
+        ]
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "tools/suboff_accuracy/h7_collision_closure.py",
+        "docs/suboff_accuracy/H7_collision_closure_results.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The non-diverged H7 run has a total-C_T half-window difference of 13.9%.",
+      "id": "C05",
+      "method": "Inspect the H7 stationarity source and check whether the raw total-C_T series is present.",
+      "notes": "The recorded number is reproducible only as a friction-only diagnostic; its total-C_T interpretation is unsupported.",
+      "original": {
+        "label": "C_T half-window difference",
+        "reported_half_diff_pct": 13.863232530406213
+      },
+      "recomputed": {
+        "raw_total_ct_series_present": false,
+        "source_half_difference_uses_friction_only": true
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json",
+        "benchmarks/LBM-SUBOFF-BENCH/case.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The non-diverged H7 C_T = 0.01675 is about 5 times the experimental reference.",
+      "id": "C06",
+      "method": "Divide the recorded C_T by the frozen transcribed reference and compute signed relative error.",
+      "notes": "Arithmetic is confirmed; the value is not an admissible accuracy result because the run is not stationary.",
+      "original": {
+        "ct": 0.01675,
+        "reference": 0.003142,
+        "reported_ratio": 5.0
+      },
+      "recomputed": {
+        "ct": 0.01675,
+        "error_pct": 433.0999363462763,
+        "ratio": 5.330999363462763,
+        "reference": 0.003142
+      },
+      "relative_difference": 0.06619987269255265,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json",
+        "docs/suboff_accuracy/H7_collision_closure.md"
+      ],
+      "evidence_grade": "A",
+      "headline": "Operator/closure dispersion is not computable and the H7 <3% hypothesis is not testable on this setup.",
+      "id": "C07",
+      "method": "Require at least two stationary same-configuration C_T values before computing a dispersion.",
+      "notes": "",
+      "original": {
+        "hypothesis": "max-min operator/closure spread <3%",
+        "status": "not testable"
+      },
+      "recomputed": {
+        "measured_runs": 6,
+        "stationary_runs": 0
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The Smagorinsky coefficient ladder was not run.",
+      "id": "C08",
+      "method": "Count H7 result records with nonzero Smagorinsky coefficient.",
+      "notes": "",
+      "original": {
+        "cs_ladder_run": false
+      },
+      "recomputed": {
+        "h7_records_with_nonzero_cs": 0
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/*.json",
+        "docs/suboff_accuracy/X46_bench_stationarity.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "All four existing benchmark runs are not stationary.",
+      "id": "C09",
+      "method": "Independently recompute the protocol triad from every raw ct_time_series.",
+      "notes": "",
+      "original": {
+        "not_stationary": 4,
+        "total": 4
+      },
+      "recomputed": {
+        "S0-A1": {
+          "ci95_pct": null,
+          "half_diff_pct": 22.365572222092737,
+          "n_blocks": 0,
+          "stationary": false
+        },
+        "S0-A1-G0": {
+          "ci95_pct": null,
+          "half_diff_pct": 18.535987512283345,
+          "n_blocks": 0,
+          "stationary": false
+        },
+        "S0-A3": {
+          "ci95_pct": null,
+          "half_diff_pct": 25.00690389063902,
+          "n_blocks": 0,
+          "stationary": false
+        },
+        "S0-A5": {
+          "ci95_pct": null,
+          "half_diff_pct": 90.82258133524869,
+          "n_blocks": 0,
+          "stationary": false
+        }
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "tools/suboff_accuracy/h7_collision_closure.py"
+      ],
+      "evidence_grade": "A",
+      "headline": "The H7 tool implements the frozen protocol section-4 stationary triad.",
+      "id": "C10",
+      "method": "Source inspection of the H7 stationarity block; no H7 module is imported.",
+      "notes": "The H7 tool uses friction-only half/CI statistics, omits warm-up and sample-window gates, and uses a normal approximation for larger block counts.",
+      "original": {
+        "expected": [
+          "total-C_T two-half difference",
+          "total-C_T block CI95",
+          ">=2 flow-through warm-up",
+          ">=20% sample window",
+          ">=8 complete blocks"
+        ]
+      },
+      "recomputed": {
+        "block_means_use_friction_only": true,
+        "half_difference_uses_friction_only": true,
+        "normal_approximation_196_present": true,
+        "sample_window_gate_present": false,
+        "warmup_gate_present": false
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json",
+        "docs/suboff_accuracy/H7_collision_closure.md"
+      ],
+      "evidence_grade": "C",
+      "headline": "Cumulant is theoretically best-conditioned and should be the first candidate after a stability fix.",
+      "id": "C11",
+      "method": "Check for a completed cumulant result or a same-configuration conditioning comparison.",
+      "notes": "No completed cumulant evidence exists; the recommendation remains a hypothesis for SP1.",
+      "original": {
+        "recommendation": "cumulant first"
+      },
+      "recomputed": {
+        "completed_cumulant_runs": 0
+      },
+      "relative_difference": null,
+      "verdict": "UNVERIFIABLE"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+        "src/tensorlbm/bfl_d3q19.py"
+      ],
+      "evidence_grade": "A",
+      "headline": "The conservative-force algebraic closure residual is 0.012%.",
+      "id": "C12",
+      "method": "Convert the recorded dimensionless residual to percent and bind it to the BFL bookkeeping definition.",
+      "notes": "This confirms arithmetic and provenance, not physical force closure.",
+      "original": {
+        "reported_pct": 0.012
+      },
+      "recomputed": {
+        "recomputed_pct": 0.011972471478647845
+      },
+      "relative_difference": -0.002294043446012898,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json",
+        "src/tensorlbm/bfl_d3q19.py"
+      ],
+      "evidence_grade": "A",
+      "headline": "The 0.012% algebraic residual certifies physical force closure.",
+      "id": "C13",
+      "method": "Recompute component cancellation and compare the algebraic residual with the evidence's physical-validation flag.",
+      "notes": "The small residual is relative to a small resultant of large cancelling terms; physical_validation is false.",
+      "original": {
+        "claimed_physical_closure_pct": 0.012
+      },
+      "recomputed": {
+        "physical_validation": false,
+        "recorded_relative_closure": 0.00011972471478647845,
+        "recorded_relative_closure_pct": 0.011972471478647845,
+        "source_corrected_observer_difference_pct": 0.01754090586926931,
+        "v35_component_cancellation_amplification": 92.37359595126284,
+        "v35_mean_normal_plus_tangential_residual_n": -0.006463652852037427,
+        "v35_mean_residual_pct_of_total": 0.02855692346820027,
+        "v36_component_cancellation_amplification": 26280.946367002936,
+        "v36_component_closure_pct": 3.282686024818598e-05,
+        "v36_interpolation_plus_correction_residual_n": -0.011490938415633423,
+        "v36_normal_tangential_closure_pct": 0.0076189828317786415,
+        "v36_residual_pct_of_link_impulse": 0.051079044876604855
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json",
+        "src/tensorlbm/cumulant.py"
+      ],
+      "evidence_grade": "A",
+      "headline": "The Cs=0.20 checkpoint has a mean SGS/molecular viscosity ratio of 3.06 on the first refined level.",
+      "id": "C14",
+      "method": "Recompute nu_mol=(tau-0.5)/3 and nu_eddy=(mean_tau-tau)/3, then form their ratio.",
+      "notes": "The ratio is a level-specific mean over cells at step 2400.",
+      "original": {
+        "level": 1,
+        "reported_ratio": 3.06
+      },
+      "recomputed": {
+        "maximum_ratio": 50.02746280623214,
+        "mean_eddy_viscosity": 0.0003306452874114833,
+        "molecular_viscosity": 0.00010799999999999699,
+        "recomputed_ratio": 3.0615304389953013
+      },
+      "relative_difference": 0.0005001434625167494,
+      "verdict": "CONFIRMED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The 3.06 ratio means SGS viscosity is 3.06 times molecular viscosity globally and everywhere.",
+      "id": "C15",
+      "method": "Compare all level means, the level maximum, and effective/molecular viscosity.",
+      "notes": "3.06 is neither global nor a pointwise bound; the level maximum is about 50.03.",
+      "original": {
+        "interpretation": "global/everywhere"
+      },
+      "recomputed": {
+        "level1_effective_to_molecular_mean_ratio": 4.061530438995302,
+        "level1_maximum_ratio": 50.02746280623214,
+        "level_ratios": [
+          0.270219961789962,
+          3.0615304389953013,
+          1.6209577653744447
+        ]
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json",
+        "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json"
+      ],
+      "evidence_grade": "A",
+      "headline": "The Cs=0.20 3.06 ratio is a physical resistance result.",
+      "id": "C16",
+      "method": "Bind the ratio to its checkpoint status and check for a stationary C_T result.",
+      "notes": "Numerical health and viscosity diagnostics are not physical resistance validation.",
+      "original": {
+        "claimed_use": "physical resistance"
+      },
+      "recomputed": {
+        "convective_times": 1.6,
+        "stationary_ct_available": false,
+        "status": "numerically_healthy_not_physically_admitted",
+        "steps": 2400
+      },
+      "relative_difference": null,
+      "verdict": "REFUTED"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-l90-smagorinsky-sensitivity-step2400-r1.json"
+      ],
+      "evidence_grade": "B",
+      "headline": "Cs=0.10 is the least-dissipative Smagorinsky continuation candidate among the tested coefficients.",
+      "id": "C17",
+      "method": "Sort the tested coefficients by independently recomputed level-1 mean eddy/molecular ratio.",
+      "notes": "Confirmed only among Cs=0.10, 0.15, and 0.20 at this checkpoint; not a general optimum.",
+      "original": {
+        "candidate": "Cs=0.10"
+      },
+      "recomputed": {
+        "level1_ratios_by_cs": {
+          "0.1": 2.024037350707279,
+          "0.15": 2.676494042526595,
+          "0.2": 3.0615304389953013
+        },
+        "level1_total_increase_pct": 51.25859401386445
+      },
+      "relative_difference": null,
+      "verdict": "CONFIRMED"
+    }
+  ],
+  "closure": {
+    "physical_validation": false,
+    "recorded_relative_closure": 0.00011972471478647845,
+    "recorded_relative_closure_pct": 0.011972471478647845,
+    "source_corrected_observer_difference_pct": 0.01754090586926931,
+    "v35_component_cancellation_amplification": 92.37359595126284,
+    "v35_mean_normal_plus_tangential_residual_n": -0.006463652852037427,
+    "v35_mean_residual_pct_of_total": 0.02855692346820027,
+    "v36_component_cancellation_amplification": 26280.946367002936,
+    "v36_component_closure_pct": 3.282686024818598e-05,
+    "v36_interpolation_plus_correction_residual_n": -0.011490938415633423,
+    "v36_normal_tangential_closure_pct": 0.0076189828317786415,
+    "v36_residual_pct_of_link_impulse": 0.051079044876604855
+  },
+  "distinguishing_experiments": [
+    "Run BGK, MRT, and cumulant on one stable same-grid setup with raw per-step total C_T, at least two warm-up flow-throughs and eight post-warm-up flow-through blocks.",
+    "Repeat the Smagorinsky coefficient ladder on that stationary setup with the area convention fixed and run order interleaved or randomized.",
+    "For force closure, retain raw link components and the control-volume plus wall-shear balance over a stationary window; report both residual/resultant and component cancellation.",
+    "For SGS, audit level-resolved mean and maximum eddy viscosity at a stationary checkpoint and measure the actual C_T sensitivity."
+  ],
+  "frozen_reference": {
+    "ct_exp": 0.003142,
+    "gate_pct": 5.0,
+    "re": 11647000.0
+  },
+  "generated_utc": "2026-12-30T02:56:25.100527+00:00",
+  "geometry": {
+    "L40": {
+      "analytic_area_lu2": 505.2201500042393,
+      "analytic_area_lu2_from_physical": 505.22015000423943,
+      "analytic_vs_h7_recorded_relative_difference": -0.8024693667682278,
+      "area_two_route_relative_difference": 2.2502435368158235e-16,
+      "cells": 72000,
+      "flow_through_steps": 1333,
+      "fluid_cells": 71371,
+      "h7_recorded_analytic_area_lu2": 2557.68,
+      "length_lu": 40.0,
+      "shape": [
+        80,
+        30,
+        30
+      ],
+      "solid_cells": 629,
+      "voxel_area_excess_pct": -71.92768446404554,
+      "voxel_area_lu2": 718.0,
+      "voxel_over_analytic": 1.4211626357222198,
+      "voxel_over_h7_recorded": 0.2807231553595446
+    },
+    "L90": {
+      "analytic_area_lu2": 2557.6770093964615,
+      "analytic_area_lu2_from_physical": 2557.6770093964615,
+      "analytic_vs_h7_recorded_relative_difference": -1.169264152812184e-06,
+      "area_two_route_relative_difference": 0.0,
+      "cells": 832320,
+      "flow_through_steps": 3000,
+      "fluid_cells": 826013,
+      "h7_recorded_analytic_area_lu2": 2557.68,
+      "length_lu": 90.0,
+      "shape": [
+        180,
+        68,
+        68
+      ],
+      "solid_cells": 6307,
+      "voxel_area_excess_pct": 37.233743079665956,
+      "voxel_area_lu2": 3510.0,
+      "voxel_over_analytic": 1.3723390354234992,
+      "voxel_over_h7_recorded": 1.3723374307966596
+    }
+  },
+  "h7_summary": {
+    "by_operator": {
+      "D3Q19 BGK": {
+        "diverged": 3,
+        "divergence_steps": [
+          715.0,
+          715.0,
+          599.0
+        ],
+        "measured": 3,
+        "stationary": 0
+      },
+      "D3Q19 MRT": {
+        "diverged": 2,
+        "divergence_steps": [
+          1248.0,
+          3712.0
+        ],
+        "measured": 3,
+        "stationary": 0
+      },
+      "D3Q27 cumulant": {
+        "diverged": 0,
+        "divergence_steps": [],
+        "measured": 0,
+        "stationary": 0
+      }
+    },
+    "diverged": 5,
+    "l40_mrt_ct": 0.01675,
+    "l40_mrt_ct_over_reference": 5.330999363462763,
+    "l40_mrt_error_pct": 433.0999363462763,
+    "measured": 6,
+    "no_result": 2,
+    "raw_series_present": false,
+    "records": 8,
+    "resolved_reynolds": [
+      100000.0
+    ],
+    "stationary": 0
+  },
+  "refutation_attempts": [
+    {
+      "conclusion": "The numeric C_T changes by 27.13%, but the run remains invalid and hundreds of percent from the reference; the no-accuracy-result conclusion is unchanged.",
+      "id": "R1",
+      "result": {
+        "analytic_area_lu2": 2557.6770093964615,
+        "area_difference_pct": 37.233743079665956,
+        "ct_analytic_area": 0.01675,
+        "ct_voxel_area": 0.012205452991452993,
+        "error_pct_analytic_area": 433.0999363462763,
+        "error_pct_voxel_area": 288.46126643707805,
+        "h7_recorded_analytic_area_lu2": 2557.68,
+        "voxel_area_lu2": 3510.0
+      },
+      "test": "normalization: analytic wetted area versus voxel exposed-face area"
+    },
+    {
+      "conclusion": "All benchmark runs still fail because they have zero complete post-warm-up flow-through blocks; the H7 non-diverged run also has no CI95.",
+      "id": "R2",
+      "result": {
+        "S0-A1": {
+          "ci95_pct": null,
+          "n_blocks": 0,
+          "stationary_at_1pct": false,
+          "stationary_at_5pct": false
+        },
+        "S0-A1-G0": {
+          "ci95_pct": null,
+          "n_blocks": 0,
+          "stationary_at_1pct": false,
+          "stationary_at_5pct": false
+        },
+        "S0-A3": {
+          "ci95_pct": null,
+          "n_blocks": 0,
+          "stationary_at_1pct": false,
+          "stationary_at_5pct": false
+        },
+        "S0-A5": {
+          "ci95_pct": null,
+          "n_blocks": 0,
+          "stationary_at_1pct": false,
+          "stationary_at_5pct": false
+        }
+      },
+      "test": "relax CI95 gate from 1% to 5%"
+    },
+    {
+      "conclusion": "The H7 friction diagnostic would pass a 15% gate, but warm-up and block-count gates still fail; every benchmark total-C_T half difference exceeds 15%.",
+      "id": "R3",
+      "result": {
+        "benchmark_half_diff_pct": {
+          "S0-A1": 22.365572222092737,
+          "S0-A1-G0": 18.535987512283345,
+          "S0-A3": 25.00690389063902,
+          "S0-A5": 90.82258133524869
+        },
+        "h7_recorded_friction_half_diff_pct": 13.863232530406213,
+        "passes_15pct": true,
+        "passes_5pct": false
+      },
+      "test": "half-window gate 2% -> 5% -> 15%"
+    },
+    {
+      "conclusion": "Warm-up choices 0, 25%, 50%, and 75% all remain non-stationary. H7 window sensitivity is not independently runnable because its raw series is absent.",
+      "id": "R4",
+      "result": {
+        "S0-A1": [
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 36.55002548574904,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.107665883929329,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 1.0,
+            "sample_steps": 1200,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 17.80441738487755,
+            "warmup_flow_throughs": 0.0,
+            "warmup_steps": 0
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 0.5534396962107327,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.08718952784844425,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.75,
+            "sample_steps": 900,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 30.377603491439142,
+            "warmup_flow_throughs": 0.22499999999999998,
+            "warmup_steps": 300
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 22.365572222092737,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.08798992992151565,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.5,
+            "sample_steps": 600,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 15.392834359669694,
+            "warmup_flow_throughs": 0.44999999999999996,
+            "warmup_steps": 600
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 29.40459577811313,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.07815020425913297,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.25,
+            "sample_steps": 300,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 170.01442902103364,
+            "warmup_flow_throughs": 0.6749999999999999,
+            "warmup_steps": 900
+          }
+        ],
+        "S0-A1-G0": [
+          {
+            "block_means": [
+              0.07961516529410056
+            ],
+            "block_steps": 1000,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 38.092527611691175,
+            "n_blocks": 1,
+            "post_warmup_mean": 0.07814599793050915,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 1.0,
+            "sample_steps": 1200,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1000.0,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 59.08256734657731,
+            "warmup_flow_throughs": 0.0,
+            "warmup_steps": 0
+          },
+          {
+            "block_means": [],
+            "block_steps": 1000,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 87.09411439455407,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.07572406007873936,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.75,
+            "sample_steps": 900,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1000.0,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 60.47676922356455,
+            "warmup_flow_throughs": 0.3,
+            "warmup_steps": 300
+          },
+          {
+            "block_means": [],
+            "block_steps": 1000,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 18.535987512283345,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.09302989085006456,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.5,
+            "sample_steps": 600,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1000.0,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 80.69394971060923,
+            "warmup_flow_throughs": 0.6,
+            "warmup_steps": 600
+          },
+          {
+            "block_means": [],
+            "block_steps": 1000,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 30.33361190834659,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.08440788637473517,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.25,
+            "sample_steps": 300,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1000.0,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 224.8400152551752,
+            "warmup_flow_throughs": 0.9,
+            "warmup_steps": 900
+          }
+        ],
+        "S0-A3": [
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 39.10600874492675,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.10644512577637508,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 1.0,
+            "sample_steps": 1200,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 62.35640371833402,
+            "warmup_flow_throughs": 0.0,
+            "warmup_steps": 0
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 4.061670609650028,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.08558189079943165,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.75,
+            "sample_steps": 900,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 122.2209957045854,
+            "warmup_flow_throughs": 0.22499999999999998,
+            "warmup_steps": 300
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 25.00690389063902,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.08563190567904631,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.5,
+            "sample_steps": 600,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 183.18300627338354,
+            "warmup_flow_throughs": 0.44999999999999996,
+            "warmup_steps": 600
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 128.5948543375288,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.07492496150260543,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.25,
+            "sample_steps": 300,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 53.0576756591819,
+            "warmup_flow_throughs": 0.6749999999999999,
+            "warmup_steps": 900
+          }
+        ],
+        "S0-A5": [
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 63.766245345931004,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.09648005418363084,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 1.0,
+            "sample_steps": 1200,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 132.8880817847987,
+            "warmup_flow_throughs": 0.0,
+            "warmup_steps": 0
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 41.827970953421485,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.07230278318957561,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.75,
+            "sample_steps": 900,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 222.58002112402352,
+            "warmup_flow_throughs": 0.22499999999999998,
+            "warmup_steps": 300
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 90.82258133524869,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.06571920015332022,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.5,
+            "sample_steps": 600,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 261.4326310056627,
+            "warmup_flow_throughs": 0.44999999999999996,
+            "warmup_steps": 600
+          },
+          {
+            "block_means": [],
+            "block_steps": 1333,
+            "ci95_pct": null,
+            "half_window_mean_diff_pct": 253.20946939428114,
+            "n_blocks": 0,
+            "post_warmup_mean": 0.035875263147258155,
+            "reasons": [
+              "warmup_lt_2_flow_throughs",
+              "insufficient_flow_through_blocks",
+              "half_window_diff_gt_threshold",
+              "trend_gt_threshold"
+            ],
+            "sample_fraction": 0.25,
+            "sample_steps": 300,
+            "stationary": false,
+            "status": "not_stationary",
+            "status_zh": "未定常",
+            "steps_per_flow_through": 1333.3333333333335,
+            "thresholds_pct": {
+              "ci95": 1.0,
+              "half_window_diff": 2.0,
+              "trend": 1.0
+            },
+            "total_steps": 1200,
+            "trend_pct": 169.67494789687595,
+            "warmup_flow_throughs": 0.6749999999999999,
+            "warmup_steps": 900
+          }
+        ]
+      },
+      "test": "sample-window sensitivity on raw benchmark series"
+    },
+    {
+      "conclusion": "The existing benchmark independently reproduces the stationarity failure; the healthy SGS checkpoint shows that numerical health alone does not establish physical accuracy.",
+      "id": "R5",
+      "result": {
+        "benchmark_not_stationary": 4,
+        "benchmark_total": 4,
+        "sgs_status": "numerically_healthy_not_physically_admitted",
+        "sgs_steps": 2400
+      },
+      "test": "repository counterexample configurations"
+    },
+    {
+      "conclusion": "The 0.012% bookkeeping residual coexists with 92.37x normal/tangential cancellation and 26280.95x interpolation/correction cancellation; physical closure remains refuted.",
+      "id": "R6",
+      "result": {
+        "physical_validation": false,
+        "recorded_relative_closure": 0.00011972471478647845,
+        "recorded_relative_closure_pct": 0.011972471478647845,
+        "source_corrected_observer_difference_pct": 0.01754090586926931,
+        "v35_component_cancellation_amplification": 92.37359595126284,
+        "v35_mean_normal_plus_tangential_residual_n": -0.006463652852037427,
+        "v35_mean_residual_pct_of_total": 0.02855692346820027,
+        "v36_component_cancellation_amplification": 26280.946367002936,
+        "v36_component_closure_pct": 3.282686024818598e-05,
+        "v36_interpolation_plus_correction_residual_n": -0.011490938415633423,
+        "v36_normal_tangential_closure_pct": 0.0076189828317786415,
+        "v36_residual_pct_of_link_impulse": 0.051079044876604855
+      },
+      "test": "closure normalization: residual relative to resultant versus component cancellation"
+    },
+    {
+      "conclusion": "The 3.06 arithmetic is confirmed, but the global/everywhere interpretation is refuted.",
+      "id": "R7",
+      "result": {
+        "level1_effective_to_molecular_mean_ratio": 4.061530438995302,
+        "level1_maximum_ratio": 50.02746280623214,
+        "level1_mean_ratio": 3.0615304389953013
+      },
+      "test": "SGS normalization: level mean versus level maximum and effective viscosity"
+    }
+  ],
+  "schema": "suboff-accuracy/chh7/claims/v1",
+  "scope": "container-only independent recomputation; no remote solver execution",
+  "sgs": {
+    "cs_smag": 0.2,
+    "levels": [
+      {
+        "cell_count": 3645000,
+        "effective_to_molecular_mean_ratio": 1.2702199617899619,
+        "level": 0,
+        "maximum_ratio_recorded": 183.62428340205955,
+        "mean_eddy_viscosity_recomputed": 1.4591877936657541e-05,
+        "mean_ratio_recomputed": 0.270219961789962,
+        "mean_ratio_recorded": 0.270219961789962,
+        "mean_ratio_relative_difference": 0.0,
+        "molecular_tau": 0.500162,
+        "molecular_viscosity_recomputed": 5.3999999999998494e-05
+      },
+      {
+        "cell_count": 824832,
+        "effective_to_molecular_mean_ratio": 4.061530438995302,
+        "level": 1,
+        "maximum_ratio_recorded": 50.02746280623214,
+        "mean_eddy_viscosity_recomputed": 0.0003306452874114833,
+        "mean_ratio_recomputed": 3.0615304389953013,
+        "mean_ratio_recorded": 3.0615304389953013,
+        "mean_ratio_relative_difference": 0.0,
+        "molecular_tau": 0.500324,
+        "molecular_viscosity_recomputed": 0.00010799999999999699
+      },
+      {
+        "cell_count": 2425920,
+        "effective_to_molecular_mean_ratio": 2.6209577653744445,
+        "level": 2,
+        "maximum_ratio_recorded": 15.390357488467826,
+        "mean_eddy_viscosity_recomputed": 0.0003501268773208703,
+        "mean_ratio_recomputed": 1.6209577653744447,
+        "mean_ratio_recorded": 1.6209577653744447,
+        "mean_ratio_relative_difference": 0.0,
+        "molecular_tau": 0.500648,
+        "molecular_viscosity_recomputed": 0.00021599999999999397
+      }
+    ],
+    "step": 2400
+  },
+  "sgs_sensitivity": {
+    "candidates": [
+      {
+        "cs": 0.1,
+        "level_ratios": [
+          0.13791983943869462,
+          2.024037350707279,
+          0.8914303109038245
+        ],
+        "maximum_speed": 0.09095793217420578,
+        "minimum_population": 0.014662375673651695
+      },
+      {
+        "cs": 0.15,
+        "level_ratios": [
+          0.20454789919948604,
+          2.676494042526595,
+          1.3878768323713084
+        ],
+        "maximum_speed": 0.08966030925512314,
+        "minimum_population": 0.015589737333357334
+      },
+      {
+        "cs": 0.2,
+        "level_ratios": [
+          0.270219961789962,
+          3.0615304389953013,
+          1.6209577653744447
+        ],
+        "maximum_speed": 0.08940444141626358,
+        "minimum_population": 0.015754777938127518
+      }
+    ],
+    "common_configuration": {
+      "collision_model": "cumulant_smagorinsky",
+      "convective_times": 1.6,
+      "finest_hull_length_cells": 360,
+      "hull_length_cells": 90,
+      "hull_type": "bare_hull",
+      "resolved_reynolds": 100000,
+      "steps": 2400
+    },
+    "level1_ratio_increase_pct": [
+      32.235407691035036,
+      14.385849187440524
+    ],
+    "level1_ratio_total_increase_pct": 51.25859401386445,
+    "status": "numerically_healthy_not_physically_admitted"
+  },
+  "source_commit": "a03eaca55701143ad819a25dc798968f24ab4bd0",
+  "sp1_inputs": [
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure_results.json"
+      ],
+      "grade": "A",
+      "item": "H7 operator/closure sensitivity",
+      "use": "error-budget status = unknown; no stationary same-configuration C_T pair exists"
+    },
+    {
+      "evidence": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/*.json"
+      ],
+      "grade": "A",
+      "item": "Existing benchmark stationarity",
+      "use": "4/4 raw series fail the frozen stationarity gate"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-v34-v36-link-force-decomposition-r1.json"
+      ],
+      "grade": "A",
+      "item": "0.011972% conservative-force residual",
+      "use": "bookkeeping diagnostic only; exclude from physical error budget"
+    },
+    {
+      "evidence": [
+        "docs/evidence/suboff-nested-v22-sgs-audit-step2400-r1.json"
+      ],
+      "grade": "A",
+      "item": "3.06153 level-1 mean SGS/molecular ratio",
+      "use": "checkpoint viscosity diagnostic only; not a resistance error"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/CHH7_claims.json"
+      ],
+      "grade": "B",
+      "item": "37.23% analytic/voxel area difference",
+      "use": "cross-configuration normalization risk; freeze one area convention before comparing C_T"
+    },
+    {
+      "evidence": [
+        "docs/suboff_accuracy/H7_collision_closure.md"
+      ],
+      "grade": "C",
+      "item": "cumulant first-candidate recommendation",
+      "use": "hypothesis only; requires a completed same-configuration run"
+    }
+  ]
+}
