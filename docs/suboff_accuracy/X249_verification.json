@@ -1,0 +1,81 @@
+{
+  "audit_summary": {
+    "n_crashes": 0,
+    "n_honest_controls": 4,
+    "n_invalid_cases": 6,
+    "n_invalid_syntax_reject": 4,
+    "n_valid_mutated_anchor_accept": 2,
+    "n_x127_default_false_accept": 6,
+    "n_x249_honest_accept": 4,
+    "n_x249_original_anchor_reject": 6,
+    "target_gate_pass": false,
+    "thresholds_passed": true
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x249_test_x127_timestamp_anchor_audit.py --junitxml=<temporary>",
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 33
+      },
+      "returncode": 0
+    },
+    {
+      "command": "PYTHONPATH=$PWD/src pytest -q tools/suboff_accuracy/x154_test_x127_adversarial_audit.py tools/suboff_accuracy/x249_test_x127_timestamp_anchor_audit.py",
+      "failed": 0,
+      "passed": 93,
+      "returncode": 0,
+      "skipped": 0
+    },
+    {
+      "command": "python3 tools/suboff_accuracy/x249_x127_timestamp_anchor_audit.py check --expected-generated-utc <explicit UTC anchor>",
+      "returncode": 0,
+      "summary": {
+        "n_crashes": 0,
+        "n_honest_controls": 4,
+        "n_invalid_cases": 6,
+        "n_invalid_syntax_reject": 4,
+        "n_valid_mutated_anchor_accept": 2,
+        "n_x127_default_false_accept": 6,
+        "n_x249_honest_accept": 4,
+        "n_x249_original_anchor_reject": 6,
+        "target_gate_pass": false,
+        "thresholds_passed": true
+      }
+    },
+    {
+      "command": "python3 -m py_compile <two X249 Python files>",
+      "returncodes": [
+        0,
+        0
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "returncode": 0
+    }
+  ],
+  "independent_review": "not_run",
+  "limitations": [
+    "No solver or physical C_T validation was performed.",
+    "The explicit anchor truth is supplied by the caller and is not established by this audit."
+  ],
+  "resource": {
+    "gpu_jobs": 0,
+    "remote_node_hours": 0.0,
+    "solver_steps": 0,
+    "wall_s": 9.642445269972086
+  },
+  "reviewed_commit": "28eff7742259017015b7e25f64b262992db3b835",
+  "schema": "suboff-accuracy-x249-verification/v1",
+  "site_gate": {
+    "docs/suboff_accuracy/X249_prereg.json": [],
+    "docs/suboff_accuracy/X249_x127_timestamp_anchor_audit.json": [],
+    "docs/suboff_accuracy/X249_x127_timestamp_anchor_audit.md": [],
+    "tools/suboff_accuracy/x249_test_x127_timestamp_anchor_audit.py": [],
+    "tools/suboff_accuracy/x249_x127_timestamp_anchor_audit.py": []
+  },
+  "status": "implementation-complete-pending-independent-verification"
+}

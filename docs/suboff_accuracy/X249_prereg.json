@@ -1,0 +1,18 @@
+{
+  "lane": "X249",
+  "kind": "audit",
+  "target": "X127 default run_audit/CLI timestamp trust anchor",
+  "hypothesis": "X127 默认 run_audit/CLI 从待审报告自身读取 generated_utc 作为期望锚；在只改 report.generated_utc 并同步刷新 X62 清单哈希的临时归档中，6 类预声明时间戳变体全部被 baseline 诚实控件接受。X249 强制外置 UTC 锚后，显式原始锚下 6/6 拒绝，并接受 canonical 与 4/4 合法控件。",
+  "predicted_sign": "X127 default baseline ok=true（相对原始外置锚为假接受）；X249 original-anchor ok=false；诚实控件 X249 ok=true。",
+  "predicted_magnitude": "6/6 X127 默认路径假接受；6/6 X249 原始锚拒绝；4/4 合法控件接受；0 崩溃。",
+  "distinguishing_experiment": "在临时归档中仅改 report.generated_utc 与匹配的 X62 清单哈希，保持源输入、工具、Markdown 与其余报告字段不变；分别执行 X127 默认 run_audit 与带显式原始 UTC 锚的 X249 validate。",
+  "falsification_condition": "任一 X127 默认 baseline 拒绝，或任一 X249 原始锚案例接受，或任一合法控件被拒绝，即证伪并如实记录。",
+  "planned_runs": [
+    "6 local static timestamp mutations",
+    "4 local honest controls",
+    "0 solver steps",
+    "0 remote jobs",
+    "0 GPU jobs"
+  ],
+  "created_at": "2026-12-30T20:24:10.719360+00:00"
+}
