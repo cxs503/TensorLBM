@@ -1,0 +1,374 @@
+{
+  "audited_task_key": "theme-adapp-1230-1002-82",
+  "canonical_artifacts": {
+    "diagnostic": {
+      "acceptance_pass": true,
+      "integrity_problems": [],
+      "overall_pass": true,
+      "path": "docs/theme-adapp-1230-1002-82/diagnostic_h1e-5.json",
+      "source_commit": "d7a7e18a101bf1773b01842abace26e4e6aef6cd"
+    },
+    "original": {
+      "acceptance_pass": false,
+      "integrity_problems": [],
+      "overall_pass": false,
+      "path": "docs/theme-adapp-1230-1002-82/results.json",
+      "source_commit": "fe5e0c3febd0e9810f765f188609ac9b41ad4a74"
+    }
+  },
+  "disposition": "request changes to the original evidence gate",
+  "generated_at_utc": "2026-12-30T12:31:56.180680Z",
+  "independent_recompute_max_relative_difference": 0.0,
+  "limitations": [
+    "No solver rerun was performed; coherent fabrication of every raw solver field is not detectable by this gate.",
+    "A syntactically valid but incorrect source commit is not detectable without a trusted commit manifest.",
+    "The executor is not an independent engineering verifier; the result is pending independent review."
+  ],
+  "mutations": [
+    {
+      "mutation": "config_L",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.L differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_steps",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.steps differs from the predeclared physical case",
+        "full_ad_gemm: force history length is not three components per step",
+        "full_ad_eager: force history length is not three components per step",
+        "bare_ad_negative_control: force history length is not three components per step",
+        "full_ad_gemm_repeat: force history length is not three components per step"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_re",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.re differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_u_in",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.u_in differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_epsilon",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.epsilon differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_dtype",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.dtype differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_init",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.init differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_form",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.form differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_threads",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.threads differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_solver",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "config.solver differs from the predeclared physical case"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "config_fd_step_unsupported",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "FD step set differs from the predeclared audit contract"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "baseline_sail_scale",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "geometry baseline differs from canonical DiffParams defaults"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "parameter_values",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "full_ad_gemm: parameter values differ from the canonical baseline"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "eager_parameter_values",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "full_ad_eager: parameter values differ from the canonical baseline"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "bare_parameter_values",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "bare_ad_negative_control: parameter values differ from the canonical baseline"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "repeat_parameter_values",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "full_ad_gemm_repeat: parameter values differ from the canonical baseline"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "fd_plus_loss",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "FD gradient is not bound to plus/minus losses at 1e-05/sail_scale"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "fd_minus_loss",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "FD gradient is not bound to plus/minus losses at 1e-05/sail_scale"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "fd_gradient_consistent",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "FD gradient is not bound to plus/minus losses at 1e-05/sail_scale"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "fd_per_parameter_error",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "FD derived metrics mismatch at 1e-05"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "fd_active_l2",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "FD derived metrics mismatch at 1e-05"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "controls_full_appendage",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "controls differ from raw AD runs"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "controls_bare_appendage",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "controls differ from raw AD runs"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "cross_gradient_max",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "cross-solver summaries differ from raw AD runs"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "source_commit_malformed",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "source commit is not a full lowercase commit id"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "source_adapter_path",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "adapter path mismatch"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "source_script_path",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "producer script path mismatch"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "eager_loss",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "GEMM/eager objective values differ beyond tolerance"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "eager_volume",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "full-geometry solid volumes differ across solver/repeat runs"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "repeat_volume",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "full-geometry solid volumes differ across solver/repeat runs"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "full_volume",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "full-geometry solid volumes differ across solver/repeat runs"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "generated_at_invalid",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "generated_at_utc is not a UTC ISO timestamp"
+      ],
+      "strict_rejected": true
+    },
+    {
+      "mutation": "wall_seconds_negative",
+      "old_accepted": true,
+      "old_problems": [],
+      "strict_problems": [
+        "wall_seconds is not finite and nonnegative"
+      ],
+      "strict_rejected": true
+    }
+  ],
+  "predeclared_mutations": [
+    "config_L",
+    "config_steps",
+    "config_re",
+    "config_u_in",
+    "config_epsilon",
+    "config_dtype",
+    "config_init",
+    "config_form",
+    "config_threads",
+    "config_solver",
+    "config_fd_step_unsupported",
+    "baseline_sail_scale",
+    "parameter_values",
+    "eager_parameter_values",
+    "bare_parameter_values",
+    "repeat_parameter_values",
+    "fd_plus_loss",
+    "fd_minus_loss",
+    "fd_gradient_consistent",
+    "fd_per_parameter_error",
+    "fd_active_l2",
+    "controls_full_appendage",
+    "controls_bare_appendage",
+    "cross_gradient_max",
+    "source_commit_malformed",
+    "source_adapter_path",
+    "source_script_path",
+    "eager_loss",
+    "eager_volume",
+    "repeat_volume",
+    "full_volume",
+    "generated_at_invalid",
+    "wall_seconds_negative"
+  ],
+  "schema": "suboff-full-geometry-ad-evidence-audit/v1",
+  "summary": {
+    "canonical_integrity_accepts": 2,
+    "expected_result": true,
+    "mutation_count": 33,
+    "old_false_accepts": 33,
+    "strict_rejects": 33
+  },
+  "task_key": "theme-adapp-1230-1212-61"
+}

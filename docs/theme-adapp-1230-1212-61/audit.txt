@@ -1,0 +1,1 @@
+{"canonical_integrity_accepts": 2, "expected_result": true, "mutation_count": 33, "old_false_accepts": 33, "strict_rejects": 33}

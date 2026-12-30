@@ -1,0 +1,30 @@
+{
+  "audit_summary": {
+    "canonical_integrity_accepts": 2,
+    "expected_result": true,
+    "mutation_count": 33,
+    "old_false_accepts": 33,
+    "strict_rejects": 33
+  },
+  "commands": {
+    "audit_rc": 0,
+    "check_diagnostic_rc": 0,
+    "check_original_allow_failed_rc": 0,
+    "pytest_new_rc": 0,
+    "pytest_related_rc": 0
+  },
+  "completion_level": "已实测（证据门与变异回归）；LBM 原始运行未重跑",
+  "disposition": "pending independent review",
+  "gpu_jobs": [],
+  "independent_recompute_max_relative_difference": 0.0,
+  "pytest": {
+    "new_failed": 0,
+    "new_passed": 53,
+    "new_warnings": 1,
+    "related_failed": 0,
+    "related_passed": 36,
+    "related_warnings": 1
+  },
+  "remote_jobs": [],
+  "task_key": "theme-adapp-1230-1212-61"
+}

@@ -1,0 +1,20 @@
+PYTHONPATH=src python3 tools/theme-adapp-1230-1212-61_full_geometry_ad_evidence_audit.py --check --output docs/theme-adapp-1230-1002-82/diagnostic_h1e-5.json
+rc=0
+
+PYTHONPATH=src python3 tools/theme-adapp-1230-1212-61_full_geometry_ad_evidence_audit.py --check --allow-failed --output docs/theme-adapp-1230-1002-82/results.json
+rc=0
+
+PYTHONPATH=src python3 tools/theme-adapp-1230-1212-61_full_geometry_ad_evidence_audit.py --audit --audit-output docs/theme-adapp-1230-1212-61/audit.json --markdown docs/theme-adapp-1230-1212-61/REPORT.md
+rc=0
+
+PYTHONPATH=src python3 -m pytest -q --disable-warnings tests/test_theme_adapp_1230_1212_61_full_geometry_ad_evidence_audit.py
+rc=0; 53 passed, 1 warning
+
+PYTHONPATH=src python3 -m pytest -q --disable-warnings tests/test_theme_adapp_1230_1002_82_full_geometry_ad.py
+rc=0; 36 passed, 1 warning
+
+python3 -m py_compile tools/theme-adapp-1230-1212-61_full_geometry_ad_evidence_audit.py tests/test_theme_adapp_1230_1212_61_full_geometry_ad_evidence_audit.py
+rc=0
+
+git diff --check
+rc=0
