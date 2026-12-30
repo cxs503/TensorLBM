@@ -1,5 +1,5 @@
 {
-  "scope": "AG-04 Re=100 nested shell AMR sphere drag. Original TensorBench case identity and TensorLBM replay commands are retained. The delivered coarse result and diverged full-grid probe have separate scopes.",
+  "scope": "AG-04 Re=100 nested shell AMR sphere drag. Original TensorBench case identity and TensorLBM replay commands are retained. The delivered coarse result and diverged full-grid probe have separate scopes. The TIS depth-8 closed-fluid longitudinal experiment is indexed with its own executable gates and proposed thresholds.",
   "criteria": {
     "external_case_id": "TP-AMR-SPHERE-RE100-CD",
     "recorded_delivery_verdict": "honest_fail",
@@ -9,7 +9,11 @@
     "full_grid_memory_ratio_ceiling": 0.01,
     "coarse_conservation_residuals_all_passed": false,
     "checkpoint_resume_scope": "recorded_coarse_case_only",
-    "current_acceptance": "not_evaluated"
+    "current_acceptance": "not_evaluated",
+    "depth8_longitudinal": {
+      "scope": "Five depth-8 periodic closed-fluid CPU trajectories, 64 root steps. See the linked protocol for thresholds.",
+      "current_acceptance": "not_evaluated"
+    }
   },
   "source": [
     "benchmarks/TP-AMR-SPHERE-RE100-CD/run.py",
@@ -17,14 +21,21 @@
     "src/tensorlbm/amr_shell_contract.py",
     "src/tensorlbm/amr_shell_workload.py",
     "src/tensorlbm/amr_checkpoint.py",
-    "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py"
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_reflux_precision.py",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py",
+    "src/tensorlbm/collision_precision.py",
+    "tests/test_tis_collision_precision.py"
   ],
   "config": [],
   "documentation": [
     "docs/amr-shell-contract-ag04.md",
-    "docs/research/REPORT_W1-AG-04.md"
+    "docs/research/REPORT_W1-AG-04.md",
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/TIS-depth8-longitudinal.md"
   ],
-  "reference_files": [],
+  "reference_files": [
+    ".github/workflows/tis-collision-precision.yml"
+  ],
   "results": [
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/metrics.json",
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/full_grid_stability.json",
@@ -36,6 +47,7 @@
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_conservation_gate_cpu.json",
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_amr_state_precision_cpu.json",
     "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_reflux_accuracy_candidate_cpu.json",
-    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_balanced_fp32_reflux_cpu.json"
+    "benchmarks/TP-AMR-SPHERE-RE100-CD/evidence/tis_balanced_fp32_reflux_cpu.json",
+    "docs/architecture/migrations/tis-depth8-case-discovery-2026-12-30.json"
   ]
 }

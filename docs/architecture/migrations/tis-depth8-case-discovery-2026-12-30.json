@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "batch": "Registry discovery of the TIS depth-8 longitudinal AMR gate",
+  "observed_main": "81ea3ed0c92a38539ff35cc18ebe32d3f506ad36",
+  "observed_main_tree": "4b610f5add537623d9a0bd44e5fc16954671afdb",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [],
+  "source_pr": [
+    {
+      "number": 4322,
+      "base": "main",
+      "merge_commit": "db48f81f414383af2f424fa7c5e704fe2916f43c"
+    },
+    {
+      "number": 4327,
+      "base": "tis/bgk-mixed-collision-20261230",
+      "merge_commit": "2d766e59dde69d456e5723d022e45cfac0b11a15"
+    },
+    {
+      "number": 4372,
+      "base": "main",
+      "merge_commit": "9cb2259876d64cc867da83621bb9693a36c97d4a"
+    }
+  ],
+  "original_case_manifest": {
+    "path": "benchmarks/TP-AMR-SPHERE-RE100-CD/benchmark_case.json",
+    "git_blob": "11db5813799a6064d1219e2c9bc38988ccf50476",
+    "git_mode": "100644",
+    "size_bytes": 1883,
+    "sha256": "dab4459b5d69249f3d4b794bb0f4084fc2072cb92b7a43406c6aacbe53e99be5"
+  },
+  "original_assets": [
+    {
+      "old_path": ".github/workflows/tis-collision-precision.yml",
+      "new_path": ".github/workflows/tis-collision-precision.yml",
+      "git_blob": "91258eccf04c4853066bb31d838f58ee1e236735",
+      "git_mode": "100644",
+      "size_bytes": 11581,
+      "sha256": "90fdbdf012cfce25addce5a26b4d1b61ee78983b44a004d840a1a2352f0b8383"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/TIS-depth8-longitudinal.md",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/TIS-depth8-longitudinal.md",
+      "git_blob": "c32cea8f3e8d6051e8c223812768284008d8d2cc",
+      "git_mode": "100644",
+      "size_bytes": 2984,
+      "sha256": "4f313ddf38d66dffc0f255e62bc69f20b2a4ed774a9990a55f01e3f2f4a0e27a"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py",
+      "git_blob": "ed78d6c5b445a8ab1f303827c5c7da5eb06d0bd1",
+      "git_mode": "100644",
+      "size_bytes": 9302,
+      "sha256": "0a43407c43418de94423f28cd778ee306fd78ec09ffc5845194f301cd6d5c588"
+    },
+    {
+      "old_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py",
+      "new_path": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py",
+      "git_blob": "cdab1c4321b2d9b4f719d3663d3006f8956419bf",
+      "git_mode": "100644",
+      "size_bytes": 6990,
+      "sha256": "6f32427d295ace43e12502c96079034dc5f5019083c97e7e5b61c37478462215"
+    },
+    {
+      "old_path": "src/tensorlbm/collision_precision.py",
+      "new_path": "src/tensorlbm/collision_precision.py",
+      "git_blob": "ab45af8ec5675d74391e724eb07223ddf5e740dc",
+      "git_mode": "100644",
+      "size_bytes": 5383,
+      "sha256": "0f094cbcd38aafc65441462f5c012c29c77ccc5baefbbfb4e50323acf94a5afd"
+    },
+    {
+      "old_path": "tests/test_tis_collision_precision.py",
+      "new_path": "tests/test_tis_collision_precision.py",
+      "git_blob": "ba3ded1bab73c35c21efd7618323d46735eb6be1",
+      "git_mode": "100644",
+      "size_bytes": 4832,
+      "sha256": "943bbb8dfffe1e85425e05735b452dbaca4882f55414717244b719e2986ee630"
+    }
+  ],
+  "verification": {
+    "protocol": "benchmarks/TP-AMR-SPHERE-RE100-CD/TIS-depth8-longitudinal.md",
+    "job_definition": ".github/workflows/tis-collision-precision.yml",
+    "runner": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_nested_inventory.py",
+    "gate": "benchmarks/TP-AMR-SPHERE-RE100-CD/verify_depth8_gate.py",
+    "scope": "Closed-fluid stress test. Sphere drag, cylinder force and SUBOFF resistance are separate acceptance tests.",
+    "execution": "not_verified_by_this_batch",
+    "current_scientific_acceptance": "not_evaluated"
+  }
+}
