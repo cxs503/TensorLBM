@@ -1,0 +1,5 @@
+command: PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py
+focused: 28 passed, 1 warning in 0.94s
+
+command: PYTHONPATH=$PWD/src pytest -q tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme-siteadapt-1230-1627-76_strict_json_evidence.py tests/test_theme-siteadapt-1230-1806-44_t14_residual_gate.py tests/test_theme-siteadapt-1230-1929-02_t14_snapshot_gate.py tests/test_theme-siteadapt-1230-2130-92_t14_receipt_gate.py
+regression: 150 passed, 1 warning in 6.50s
