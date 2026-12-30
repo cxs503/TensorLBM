@@ -1,0 +1,14 @@
+[
+  {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_siteadapt_1230_0640_93_waste_closure.py -q",
+    "exit_code": 2,
+    "log": "unrelated_pytest_1.txt",
+    "summary": "==================================== ERRORS ====================================; =============================== warnings summary ===============================; ============================== collection-ignore ===============================; =========================== short test summary info ============================; ERROR tests/test_theme_siteadapt_1230_0640_93_waste_closure.py - ValueError: ..."
+  },
+  {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py -q",
+    "exit_code": 1,
+    "log": "unrelated_pytest_2.txt",
+    "summary": "=================================== FAILURES ===================================; =============================== warnings summary ===============================; ============================== collection-ignore ===============================; =========================== short test summary info ============================; FAILED tests/test_theme_siteadapt_1230_0942_96_retest_escape_cleanup.py::test_cli_check_accepts_archived_source_commit_ancestor; 1 failed, 40 passed, 1 warning in 3.25s"
+  }
+]

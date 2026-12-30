@@ -1,0 +1,8 @@
+{
+  "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme-siteadapt-1229-1820-70_retest_gate.py tests/test_theme_siteadapt_1229_1846_92_retest_semantics.py -q",
+  "exit_code": 0,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "log": "related_pytest.txt"
+}
