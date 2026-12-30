@@ -1,0 +1,61 @@
+{
+  "schema": "tensorlbm.siteadapt.t12.budget_probe.v1",
+  "benchmark_schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+  "benchmark_sha256": "b52d0480de932545b6bd01ee3c6a4f4492fa46fd803cf83fa31b1a9a5ba878a9",
+  "budgets_s": [
+    0.0,
+    0.01,
+    0.1
+  ],
+  "wall_limit_s": 0.2,
+  "budget_cases": [
+    {
+      "budget_s": 0.0,
+      "wall_s": 5.162134766578674e-05,
+      "spawned_workers": 0,
+      "error_type": "RuntimeError",
+      "error_message": "benchmark wall-clock budget 0.000s is below minimum worker budget 0.250s",
+      "contract_ok": true
+    },
+    {
+      "budget_s": 0.01,
+      "wall_s": 1.5988945960998535e-05,
+      "spawned_workers": 0,
+      "error_type": "RuntimeError",
+      "error_message": "benchmark wall-clock budget 0.010s is below minimum worker budget 0.250s",
+      "contract_ok": true
+    },
+    {
+      "budget_s": 0.1,
+      "wall_s": 1.4320015907287598e-05,
+      "spawned_workers": 0,
+      "error_type": "RuntimeError",
+      "error_message": "benchmark wall-clock budget 0.100s is below minimum worker budget 0.250s",
+      "contract_ok": true
+    }
+  ],
+  "legal_case": {
+    "wall_s": 4.588737640529871,
+    "schema": "tensorlbm.siteadapt.t12.thread_scale.v1",
+    "threads": [
+      1
+    ],
+    "repeats": 1,
+    "warmup": 0,
+    "sample_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "expected_sample_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "workload_count": 4,
+    "contract_ok": true
+  },
+  "all_contracts_ok": true
+}
