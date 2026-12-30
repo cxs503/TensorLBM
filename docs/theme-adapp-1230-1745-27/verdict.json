@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "forward_all_within_limit": true,
+    "gradients_all_within_limit": true,
+    "legacy_defects_reproduced": true,
+    "legacy_extreme_error_exceeds_limit": true,
+    "one_iteration_fails_closed": true,
+    "ordinary_forward_bitwise_equal": true
+  },
+  "engineering_usability": "not_claimed",
+  "independent_verification": "pending",
+  "key_numbers": {
+    "forward_cases": 21,
+    "legacy_defects_reproduced": 8,
+    "legacy_extreme_cases": 8,
+    "legacy_worst_extreme_relative_error": 3.944304526105059e+109,
+    "max_comparable_gradient_relative_error": 1.0111857252917604e-10,
+    "max_forward_relative_error": 4.2395758619023834e-16
+  },
+  "not_run": [
+    "independent heterogeneous-model verification",
+    "full SUBOFF rollout or experimental C_T comparison",
+    "remote or accelerator benchmarking"
+  ],
+  "numerical_gate": "PASS",
+  "schema": "wall-field-low-speed-verdict-v1",
+  "solver_source_sha256": "70237a2fb5a9eae8d470ad849c6607a2cc7615ece649e2d488e482a868f3d455"
+}

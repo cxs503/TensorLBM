@@ -49,6 +49,49 @@ def _validate_iterations(iterations: int) -> int:
     return iterations
 
 
+def _spalding_small_target(target, kappa, a):
+    """Whether ``u_plus = y_plus`` is accurate to better than 1e-12 relative."""
+    ku = kappa * target
+    return (ku < 1.0e-3) & (a * ku.pow(4) < 1.0e-12)
+
+
+def _spalding_small_series(ku, root, kappa, a, small):
+    """Stable damping and inverse derivatives on the selected small branch."""
+    safe_ku = torch.where(small, ku, torch.zeros_like(ku))
+    safe_root = torch.where(small, root, torch.zeros_like(root))
+    safe_kappa = torch.where(small, kappa, torch.ones_like(kappa))
+    safe_a = torch.where(small, a, torch.zeros_like(a))
+    bracket = safe_ku.pow(4) * (
+        1.0 / 24.0
+        + safe_ku * (1.0 / 120.0 + safe_ku * (1.0 / 720.0 + safe_ku / 5040.0))
+    )
+    y_u = 1.0 + safe_a * (
+        safe_kappa.pow(4) * safe_root.pow(3) / 6.0
+        + safe_kappa.pow(5) * safe_root.pow(4) / 24.0
+        + safe_kappa.pow(6) * safe_root.pow(5) / 120.0
+    )
+    y_kappa_explicit = safe_a * (
+        safe_kappa.pow(3) * safe_root.pow(4) / 6.0
+        + safe_kappa.pow(4) * safe_root.pow(5) / 24.0
+        + safe_kappa.pow(5) * safe_root.pow(6) / 120.0
+    )
+    return bracket, y_u, y_kappa_explicit
+
+
+def _spalding_u_plus_forward(y_plus, *, kappa, a):
+    """Production inverse with a stable viscous-sublayer branch.
+
+    The historical inverse bisects on ``[0, 60]``.  Its absolute resolution is
+    therefore about ``60 / 2**60`` even when the target is many orders of
+    magnitude smaller.  In that regime the damping term is ``O(y_plus**4)``,
+    so ``u_plus = y_plus`` is accurate when the scaled damping is negligible.
+    Ordinary targets retain the production values.
+    """
+    target = y_plus.clamp_min(0.0)
+    root = spalding_u_plus(target, kappa=kappa, a=a)
+    return torch.where(_spalding_small_target(target, kappa, a), target, root)
+
+
 def _law_u_plus(y_plus, *, law: str, kappa, b):
     if law == "log":
         # Use the unclamped logarithm for positive y+ so the forward equation
@@ -57,9 +100,20 @@ def _law_u_plus(y_plus, *, law: str, kappa, b):
         value = torch.log(safe) / kappa + b
         return torch.where(y_plus > 0.0, value, torch.zeros_like(value))
     if law == "reichardt":
-        return reichardt_u_plus(y_plus, kappa=kappa)
+        direct = reichardt_u_plus(y_plus, kappa=kappa)
+        # ``1 - exp(-z/11)`` loses all significant digits as z -> 0.  expm1
+        # keeps the leading viscous term accurate without changing the
+        # ordinary-range production expression.  Evaluate the stable branch
+        # on a safe argument so an unselected huge-z branch cannot create NaNs.
+        small = y_plus < 1.0e-3
+        stable_z = torch.where(small, y_plus, torch.zeros_like(y_plus))
+        stable = torch.log1p(kappa * stable_z) / kappa + 7.8 * (
+            -torch.expm1(-stable_z / 11.0)
+            - (stable_z / 11.0) * torch.exp(-stable_z / 3.0)
+        )
+        return torch.where(small, stable, direct)
     a = torch.exp(-kappa * b)
-    return spalding_u_plus(y_plus, kappa=kappa, a=a)
+    return _spalding_u_plus_forward(y_plus, kappa=kappa, a=a)
 
 
 def _solve_forward(u, y, nu_eff, kappa, b, *, law: str, iterations: int) -> torch.Tensor:
@@ -86,7 +140,16 @@ def _solve_forward(u, y, nu_eff, kappa, b, *, law: str, iterations: int) -> torc
 
     positive = u > 0.0
     viscous = torch.sqrt(u * nu_eff / y)
-    high = torch.maximum(8.0 * viscous, torch.full_like(u, 1.0e-12))
+    viscous_high = 8.0 * viscous
+    # The composite laws have u_tau ~ sqrt(u * nu_eff / y) as u -> 0+.
+    # An absolute upper-bracket floor destroys that scale and, after a fixed
+    # number of bisections, can leave a plausible but grossly inaccurate root.
+    # The pure log law instead has a finite non-zero small-u root, so retain
+    # its historical floor and ordinary-range bracket exactly.
+    if law == "log":
+        high = torch.maximum(viscous_high, torch.full_like(u, 1.0e-12))
+    else:
+        high = viscous_high
     expanded = False
     for _ in range(80):
         need = positive & (residual(high) < 0.0)
@@ -114,6 +177,21 @@ def _solve_forward(u, y, nu_eff, kappa, b, *, law: str, iterations: int) -> torc
     root = torch.where(u == 0.0, torch.zeros_like(root), root)
     if not bool(torch.isfinite(root).all()):
         raise RuntimeError("wall-law inversion produced a non-finite root")
+
+    # A residual-only absolute gate accepts any root once u is below its
+    # atol.  Certify the root by the relative bisection bracket width as well;
+    # this is scale-free and remains meaningful for subnormal-scale speeds.
+    bracket_width = hi - lo
+    root_scale = torch.where(positive, root.abs(), torch.ones_like(root))
+    bracket_ratio = bracket_width / root_scale
+    bad_bracket = positive & (
+        ~torch.isfinite(bracket_ratio) | (bracket_ratio > _RTOL)
+    )
+    if bool(bad_bracket.any()):
+        worst = float(bracket_ratio.max().item())
+        raise RuntimeError(
+            f"wall-law inversion did not converge: max bracket-width/gate ratio {worst:.6e} exceeds 1"
+        )
 
     final_residual = residual(root)
     scale = torch.maximum(u.abs(), torch.full_like(u, _ATOL))
@@ -160,6 +238,10 @@ class _SpaldingUPlus(torch.autograd.Function):
             low = torch.where(below, mid, low)
             high = torch.where(below, high, mid)
         root = 0.5 * (low + high)
+        # Preserve the historical exact-zero value for direct callers while
+        # stabilising positive targets in the viscous sublayer.
+        small = _spalding_small_target(target, kappa, a)
+        root = torch.where((target > 0.0) & small, target, root)
         ctx.save_for_backward(y_plus, kappa, a, root)
         return root
 
@@ -168,15 +250,22 @@ class _SpaldingUPlus(torch.autograd.Function):
         y_plus, kappa, a, root = ctx.saved_tensors
         ku = kappa * root
         exp_ku = torch.exp(ku)
-        bracket = exp_ku - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
-        y_u = 1.0 + a * (
+        direct_bracket = exp_ku - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
+        direct_y_u = 1.0 + a * (
             kappa * exp_ku - kappa - kappa.square() * root
             - 0.5 * kappa.pow(3) * root.square()
         )
-        y_kappa = a * (
+        direct_y_kappa = a * (
             root * exp_ku - root - kappa * root.square()
             - 0.5 * kappa.square() * root.pow(3)
         )
+        small = _spalding_small_target(y_plus.clamp_min(0.0), kappa, a)
+        series_bracket, series_y_u, series_y_kappa = _spalding_small_series(
+            ku, root, kappa, a, small
+        )
+        bracket = torch.where(small, series_bracket, direct_bracket)
+        y_u = torch.where(small, series_y_u, direct_y_u)
+        y_kappa = torch.where(small, series_y_kappa, direct_y_kappa)
         if bool((~torch.isfinite(y_u) | (y_u == 0.0)).any()):
             raise RuntimeError("Spalding inverse derivative is singular or non-finite")
         grad = grad_output / y_u
@@ -220,10 +309,26 @@ class _FieldWallLawUTau(torch.autograd.Function):
         elif ctx.law == "reichardt":
             exp_11 = torch.exp(-z / 11.0)
             exp_3 = torch.exp(-z / 3.0)
-            f = torch.log1p(kappa * z) / kappa + 7.8 * (1.0 - exp_11 - (z / 11.0) * exp_3)
-            f_z = 1.0 / (1.0 + kappa * z) + 7.8 * (
+            direct_f = torch.log1p(kappa * z) / kappa + 7.8 * (
+                1.0 - exp_11 - (z / 11.0) * exp_3
+            )
+            small = z < 1.0e-3
+            stable_z = torch.where(small, z, torch.zeros_like(z))
+            stable_f = torch.log1p(kappa * stable_z) / kappa + 7.8 * (
+                -torch.expm1(-stable_z / 11.0)
+                - (stable_z / 11.0) * torch.exp(-stable_z / 3.0)
+            )
+            f = torch.where(small, stable_f, direct_f)
+            direct_f_z = 1.0 / (1.0 + kappa * z) + 7.8 * (
                 exp_11 / 11.0 - exp_3 / 11.0 + (z / 33.0) * exp_3
             )
+            stable_f_z = 1.0 / (1.0 + kappa * stable_z) + 7.8 * (
+                -torch.exp(-stable_z / 11.0)
+                * torch.expm1(-stable_z * (1.0 / 3.0 - 1.0 / 11.0))
+                / 11.0
+                + (stable_z / 33.0) * torch.exp(-stable_z / 3.0)
+            )
+            f_z = torch.where(small, stable_f_z, direct_f_z)
             f_kappa = (kappa * z / (1.0 + kappa * z) - torch.log1p(kappa * z)) / kappa.square()
             f_b = torch.zeros_like(z)
         else:
@@ -231,18 +336,27 @@ class _FieldWallLawUTau(torch.autograd.Function):
             u_plus = _SpaldingUPlus.apply(z, kappa, a)
             ku = kappa * u_plus
             exp_ku = torch.exp(ku)
-            bracket = exp_ku - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
-            y_u = 1.0 + a * (
+            direct_bracket = exp_ku - 1.0 - ku - 0.5 * ku.square() - ku.pow(3) / 6.0
+            direct_y_u = 1.0 + a * (
                 kappa * exp_ku
                 - kappa
                 - kappa.square() * u_plus
                 - 0.5 * kappa.pow(3) * u_plus.square()
             )
-            y_kappa_explicit = a * (
+            direct_y_kappa_explicit = a * (
                 u_plus * exp_ku
                 - u_plus
                 - kappa * u_plus.square()
                 - 0.5 * kappa.square() * u_plus.pow(3)
+            )
+            small = _spalding_small_target(z, kappa, a)
+            series_bracket, series_y_u, series_y_kappa_explicit = _spalding_small_series(
+                ku, u_plus, kappa, a, small
+            )
+            bracket = torch.where(small, series_bracket, direct_bracket)
+            y_u = torch.where(small, series_y_u, direct_y_u)
+            y_kappa_explicit = torch.where(
+                small, series_y_kappa_explicit, direct_y_kappa_explicit
             )
             y_kappa = y_kappa_explicit - b * a * bracket
             y_b = -kappa * a * bracket
