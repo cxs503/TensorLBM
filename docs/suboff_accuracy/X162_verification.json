@@ -1,0 +1,69 @@
+{
+  "schema": "suboff-accuracy/x162/verification/v1",
+  "generated_utc": "2026-12-30T08:21:52.374931+00:00",
+  "task_key": "theme-suboff-1230-0812-62",
+  "commands": [
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x162_test_audit_x149.py",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 1.02
+    },
+    {
+      "command": "PYTHONPATH=src:. pytest -q tools/suboff_accuracy/x149_test_audit_x148.py tools/suboff_accuracy/x162_test_audit_x149.py",
+      "exit_code": 0,
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "wall_s": 5.59
+    },
+    {
+      "command": "PYTHONPATH=src:. python3 tools/suboff_accuracy/x162_audit_x149.py --check-evidence",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "key_values": {
+    "n_mutations": 24,
+    "n_target_false_accepts": 24,
+    "n_target_crashes": 0,
+    "n_strict_rejections": 24,
+    "n_legal_controls": 6,
+    "n_legal_controls_accepted": 6,
+    "n_target_legal_false_rejections": 1,
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "node_hours": 0.0
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X162_claim.md": [],
+    "docs/suboff_accuracy/X162_prereg.json": [],
+    "docs/suboff_accuracy/X162_x149_self_verification_audit.json": [],
+    "docs/suboff_accuracy/X162_x149_self_verification_audit.md": [],
+    "tools/suboff_accuracy/x162_audit_x149.py": [],
+    "tools/suboff_accuracy/x162_test_audit_x149.py": [],
+    "docs/suboff_accuracy/X162_report_receipt.json": [],
+    "docs/suboff_accuracy/X162_verification.json": []
+  },
+  "completion_level": "已实测（静态对抗审计）",
+  "independent_review": "pending",
+  "notes": [
+    "No solver steps, remote jobs, accelerator jobs, or physical C_T claim.",
+    "The X149 target defect is reproduced; the X162 strict gate rejects all 24 predeclared mutations and accepts all 6 legal controls.",
+    "The X162 checker remains pending independent review.",
+    "Report 40152 published and read back with mission id, title, Markdown SHA256, and one embedded figure; no physical C_T claim.",
+    "Final strict site scan: 8/8 added files returned []; the verification file was scanned after its final update."
+  ],
+  "report": {
+    "report_id": 40152,
+    "http_status": 200,
+    "readback_status": 200,
+    "status": "published",
+    "figures": 1,
+    "physical_C_T_claim": false
+  }
+}
