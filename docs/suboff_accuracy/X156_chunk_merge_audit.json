@@ -1,0 +1,194 @@
+{
+  "input": {
+    "artifact": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+    "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+    "series_samples": 1200,
+    "first_step": 1,
+    "last_step": 1200,
+    "window_start_steps": 600,
+    "ct_reference": 0.003667
+  },
+  "stored": {
+    "Ct_cv": 0.035875263147258175,
+    "Ct_fric": 0.0025314065641701983,
+    "Ct_wall_total": 0.01172570502728306,
+    "reference_error_pct": 2506.030465213586,
+    "implied_reference_error_pct_from_Ct_cv": 878.3273288044226,
+    "reference_error_matches_Ct_cv": false,
+    "steps_completed": 900,
+    "stationarity_sample_count": 300,
+    "stationarity_mean": 0.09548458464931109
+  },
+  "provenance_matches": {
+    "Ct_cv": [
+      "block_4",
+      "trailing_300"
+    ],
+    "Ct_fric": [
+      "block_3"
+    ],
+    "Ct_wall_total": [
+      "block_3"
+    ],
+    "reference_error_pct": [
+      "block_3"
+    ],
+    "stationarity_mean": [
+      "block_3"
+    ]
+  },
+  "windows": {
+    "full_series": {
+      "start_step": 1,
+      "end_step": 1200,
+      "n_samples": 1200,
+      "ct_cv": 0.09648005418363108,
+      "ct_fric": 0.0023106159922755,
+      "ct_wall_total": -0.2116767851985428,
+      "stationarity_mean": 0.09648005418363086,
+      "reference_error_pct": 2531.0350200063012
+    },
+    "block_1": {
+      "start_step": 1,
+      "end_step": 300,
+      "n_samples": 300,
+      "ct_cv": 0.1690118671657968,
+      "ct_fric": 0.0012670901998802376,
+      "ct_wall_total": -0.869958969378084,
+      "stationarity_mean": 0.16983344501934233,
+      "reference_error_pct": 4508.99555947087
+    },
+    "block_2": {
+      "start_step": 301,
+      "end_step": 600,
+      "n_samples": 300,
+      "ct_cv": 0.0854699492620863,
+      "ct_fric": 0.0025003020458492548,
+      "ct_wall_total": 0.014987489954443243,
+      "stationarity_mean": 0.08548258922587035,
+      "reference_error_pct": 2230.7867265363047
+    },
+    "block_3": {
+      "start_step": 601,
+      "end_step": 900,
+      "n_samples": 300,
+      "ct_cv": 0.09556313715938221,
+      "ct_fric": 0.0025314065641701983,
+      "ct_wall_total": 0.01172570502728306,
+      "stationarity_mean": 0.09548458464931109,
+      "reference_error_pct": 2506.030465213586
+    },
+    "block_4": {
+      "start_step": 901,
+      "end_step": 1200,
+      "n_samples": 300,
+      "ct_cv": 0.035875263147258175,
+      "ct_fric": 0.0029436651592022883,
+      "ct_wall_total": -0.003461366397812172,
+      "stationarity_mean": 0.03742203889943094,
+      "reference_error_pct": 878.3273288044226
+    },
+    "trailing_300": {
+      "start_step": 901,
+      "end_step": 1200,
+      "n_samples": 300,
+      "ct_cv": 0.035875263147258175,
+      "ct_fric": 0.0029436651592022883,
+      "ct_wall_total": -0.003461366397812172,
+      "stationarity_mean": 0.03742203889943094,
+      "reference_error_pct": 878.3273288044226
+    },
+    "post_warmup": {
+      "start_step": 601,
+      "end_step": 1200,
+      "n_samples": 600,
+      "ct_cv": 0.0657192001533202,
+      "ct_fric": 0.0027375358616862416,
+      "ct_wall_total": 0.004132169314735436,
+      "stationarity_mean": 0.06571920015332022,
+      "reference_error_pct": 1692.1788970090045
+    }
+  },
+  "defect": {
+    "mixed_Ct_cv_and_error_provenance": true,
+    "stored_Ct_cv_is_trailing_300": true,
+    "stored_error_is_block_3": true,
+    "stored_Ct_fric_is_block_3": true,
+    "stored_Ct_wall_total_is_block_3": true,
+    "stored_stationarity_is_block_3": true,
+    "full_series_mean": 0.09648005418363108,
+    "post_warmup_mean": 0.0657192001533202
+  },
+  "repair_preview": {
+    "summary": {
+      "Ct_fric": 0.0023106159922755,
+      "Ct_cv": 0.09648005418363108,
+      "Ct_wall_total": -0.2116767851985428,
+      "reference_error_pct": 2531.0350200063012,
+      "observer_difference_pct": 319.39952976773526,
+      "drag_stationarity": {
+        "sample_count": 1200,
+        "block_size": 150,
+        "block_count": 8,
+        "mean": 0.09648005418363086,
+        "block_means": [
+          0.23878082929113698,
+          0.09924290504045624,
+          0.08972421654529726,
+          0.0812156819788754,
+          0.09133263177113056,
+          0.099793642547634,
+          0.08129504487674541,
+          -0.009544518582229072
+        ],
+        "relative_range_pct": 257.3851662652754,
+        "half_mean_drift_pct": 63.76624534593102,
+        "linear_trend_pct": 154.40942027339756,
+        "standard_error_pct": 24.79413548382072,
+        "confidence95_half_width_pct": 58.63813041923601,
+        "autocorrelation_zero_crossing_lag": 1,
+        "integrated_autocorrelation_time_steps": 1.0,
+        "effective_sample_count": 1200.0,
+        "autocorrelation_standard_error_pct": 19.308756752853956,
+        "dominant_period_steps": 2.0134228187919465,
+        "dominant_period_power_fraction": 0.15786249025922727,
+        "finite": true,
+        "sufficiently_sampled": true
+      },
+      "finite": true,
+      "steps_completed": 1200
+    },
+    "max_relative_diff_vs_independent_recompute": 0.0,
+    "not_recomputed_fields": [
+      "result.maximum_positivity_limited_fraction",
+      "result.wall_stress_applicability",
+      "y_plus_history"
+    ]
+  },
+  "source": {
+    "driver_sha256": "16f90cfc5cb2c7b535d3e1a3f7e99ec87d0330dcb08d5a093d346d7eb7684167",
+    "runner_sha256": "45fcb3e14c1df7e1b576fedadf7ee924a3b93d09538e3a85c11c33fabacfc7ad",
+    "driver_merges_series_after_solver_return": true,
+    "driver_recomputes_result_after_merge": false,
+    "runner_computes_summary_before_return": true,
+    "driver_merge_line": 258,
+    "runner_summary_line": 524
+  },
+  "minimal_patch": "--- a/src/tensorlbm/suboff_wallmodel_les_runner.py\n+++ b/src/tensorlbm/suboff_wallmodel_les_runner.py\n@@ -76,6 +76,7 @@\n     \"SuboffWallModelLesConfig\",\n     \"analytic_bare_hull_area\",\n     \"run_suboff_wallmodel_les\",\n+    \"recompute_merged_artifact_summary\",\n     \"write_artifact\",\n ]\n \n@@ -665,6 +666,57 @@\n     }\n \n \n+def recompute_merged_artifact_summary(artifact: dict[str, Any]) -> dict[str, Any]:\n+    \"\"\"Recompute result summaries after force series from resumed chunks are merged.\"\"\"\n+    series = artifact.get(\"ct_time_series\") or []\n+    if not series:\n+        raise ValueError(\"cannot recompute a merged summary without force samples\")\n+    steps = [row.get(\"step\") for row in series]\n+    if any(isinstance(step, bool) or not isinstance(step, int) for step in steps):\n+        raise ValueError(\"force-sample steps must be integers\")\n+    if steps != list(range(1, steps[-1] + 1)):\n+        raise ValueError(\"merged force-sample steps must be contiguous from 1\")\n+    result = artifact[\"result\"]\n+    if result.get(\"diverged_at_step\") is not None:\n+        raise ValueError(\"cannot recompute a merged summary for a diverged run\")\n+    for key in (\"ct_cv\", \"ct_fric\", \"ct_wall_total\"):\n+        values = [float(row[key]) for row in series]\n+        if not all(math.isfinite(value) for value in values):\n+            raise ValueError(f\"non-finite force sample in {key}\")\n+    ct_ref = float(result[\"ct_reference\"])\n+    if not math.isfinite(ct_ref) or ct_ref <= 0.0:\n+        raise ValueError(\"ct_reference must be positive and finite\")\n+    means = {\n+        key: sum(float(row[key]) for row in series) / len(series)\n+        for key in (\"ct_cv\", \"ct_fric\", \"ct_wall_total\")\n+    }\n+    stationarity = assess_force_stationarity(\n+        [float(row[\"ct_cv\"]) for row in series],\n+        block_size=max(1, len(series) // 8),\n+    )\n+    result.update(\n+        {\n+            \"Ct_fric\": means[\"ct_fric\"],\n+            \"Ct_cv\": means[\"ct_cv\"],\n+            \"Ct_wall_total\": means[\"ct_wall_total\"],\n+            \"reference_error_pct\": abs(means[\"ct_cv\"] - ct_ref) / ct_ref * 100.0,\n+            \"observer_difference_pct\": (\n+                abs(means[\"ct_cv\"] - means[\"ct_wall_total\"])\n+                / max(abs(means[\"ct_cv\"]), 1.0e-30)\n+                * 100.0\n+            ),\n+            \"drag_stationarity\": stationarity.to_dict(),\n+            \"finite\": True,\n+            \"steps_completed\": steps[-1],\n+        }\n+    )\n+    artifact.setdefault(\"configuration\", {})[\"steps\"] = steps[-1]\n+    meta = artifact.setdefault(\"benchmark_meta\", {})\n+    meta[\"steps\"] = steps[-1]\n+    meta[\"n_series_samples\"] = len(series)\n+    return artifact\n+\n+\n def write_artifact(artifact: dict[str, Any], path: str | Path) -> None:\n     \"\"\"Write the artifact as a JSON file.\"\"\"\n     p = Path(path)\n--- a/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n+++ b/benchmarks/LBM-SUBOFF-BENCH/solver_run.py\n@@ -165,6 +165,7 @@\n \n     from tensorlbm.suboff_wallmodel_les_runner import (\n         SuboffWallModelLesConfig,\n+        recompute_merged_artifact_summary,\n         run_suboff_wallmodel_les,\n         write_artifact,\n     )\n@@ -269,6 +270,7 @@\n     meta[\"chunks\"] = chunks\n     meta[\"n_series_samples\"] = len(artifact[\"ct_time_series\"])\n     artifact[\"benchmark_meta\"] = meta\n+    artifact = recompute_merged_artifact_summary(artifact)\n     if field_slice is not None:\n         artifact[\"field_slice\"] = field_slice\n \n",
+  "source_commit": "247954a4cf4217d68f9724ee556dd3d5d3223906",
+  "validation": {
+    "original_errors": [
+      "configuration.steps does not match final series step",
+      "result.Ct_cv is inconsistent with the merged series",
+      "result.Ct_fric is inconsistent with the merged series",
+      "result.Ct_wall_total is inconsistent with the merged series",
+      "result.reference_error_pct is inconsistent with the merged series",
+      "result.observer_difference_pct is inconsistent with the merged series",
+      "result.steps_completed is inconsistent with the merged series",
+      "result.drag_stationarity.sample_count does not match series length",
+      "result.drag_stationarity.mean is inconsistent with the merged series"
+    ],
+    "repaired_errors": []
+  },
+  "disposition": "request_changes_to_chunk_merge_summary"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "tensorlbm.x156-verification/v1",
+  "pytest": {
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "tools/suboff_accuracy/x156_test_chunk_merge_audit.py",
+      "tools/suboff_accuracy/x144_test_x52_reference_fix.py",
+      "tools/suboff_accuracy/x47_test_bench_consistency.py",
+      "tools/suboff_accuracy/x49_test_bench_update.py"
+    ],
+    "rc": 0,
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "output_tail": "........................................................................ [ 61%]\n..............................................                           [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n118 passed, 1 warning in 3.61s\n"
+  },
+  "defect_check": {
+    "command": [
+      "/usr/bin/python3",
+      "tools/suboff_accuracy/x156_chunk_merge_audit.py",
+      "--check"
+    ],
+    "rc": 1,
+    "stdout_tail": "{\"defect_reproduced\": true, \"stored\": {\"Ct_cv\": 0.035875263147258175, \"Ct_fric\": 0.0025314065641701983, \"Ct_wall_total\": 0.01172570502728306, \"reference_error_pct\": 2506.030465213586, \"implied_reference_error_pct_from_Ct_cv\": 878.3273288044226, \"reference_error_matches_Ct_cv\": false, \"steps_completed\": 900, \"stationarity_sample_count\": 300, \"stationarity_mean\": 0.09548458464931109}, \"defect\": {\"mixed_Ct_cv_and_error_provenance\": true, \"stored_Ct_cv_is_trailing_300\": true, \"stored_error_is_block_3\": true, \"stored_Ct_fric_is_block_3\": true, \"stored_Ct_wall_total_is_block_3\": true, \"stored_stationarity_is_block_3\": true, \"full_series_mean\": 0.09648005418363108, \"post_warmup_mean\": 0.0657192001533202}}\n",
+    "stderr_tail": ""
+  },
+  "evidence_check": {
+    "command": [
+      "/usr/bin/python3",
+      "tools/suboff_accuracy/x156_chunk_merge_audit.py",
+      "--check-evidence"
+    ],
+    "rc": 0,
+    "stdout_tail": "{\"evidence_reproduces\": true}\n",
+    "stderr_tail": ""
+  },
+  "site_gate": {
+    "docs/suboff_accuracy/X156_chunk_merge_audit.json": {
+      "rc": 0,
+      "output": "[]"
+    },
+    "docs/suboff_accuracy/X156_chunk_merge_audit.md": {
+      "rc": 0,
+      "output": "[]"
+    },
+    "docs/suboff_accuracy/X156_verification.json": {
+      "rc": 0,
+      "output": "[]"
+    },
+    "tools/suboff_accuracy/x156_chunk_merge_audit.py": {
+      "rc": 0,
+      "output": "[]"
+    },
+    "tools/suboff_accuracy/x156_test_chunk_merge_audit.py": {
+      "rc": 0,
+      "output": "[]"
+    }
+  },
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "status": "pending_independent_review"
+}
