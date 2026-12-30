@@ -1,0 +1,435 @@
+{
+  "checks_not_run": [
+    "New solver or remote computation.",
+    "Main-anchor experimental C_T comparison.",
+    "Independent solver or independent force-observer implementation.",
+    "Long-time stationarity or grid-convergence study.",
+    "Different-model independent review."
+  ],
+  "created_at": "2026-12-30T11:13:54.354255+00:00",
+  "disposition": "REQUEST_CHANGES_TO_X173_EVIDENCE_PARSER",
+  "findings": [
+    {
+      "affected_scope": "Any downstream consumer that treats X173 --check as a raw-file integrity boundary.",
+      "evidence": {
+        "classes": [
+          "duplicate_top_level_key",
+          "duplicate_nested_key",
+          "duplicate_same_value_key",
+          "nan_in_overwritten_duplicate",
+          "infinity_in_overwritten_duplicate",
+          "huge_exponent_in_overwritten_duplicate"
+        ],
+        "x173_accepted": 6
+      },
+      "remediation": "Parse with object_pairs_hook duplicate rejection, parse_constant rejection, and finite-float enforcement before semantic comparison.",
+      "severity": "BLOCKING",
+      "title": "X173 accepts duplicate keys and overwritten non-finite values"
+    },
+    {
+      "affected_scope": "Machine-readable evidence schemas where false and 0, or 12 and 12.0, are not interchangeable.",
+      "evidence": {
+        "classes": [
+          "int_to_float_coercion",
+          "bool_to_int_coercion",
+          "nested_int_to_float_coercion"
+        ],
+        "x173_accepted": 3
+      },
+      "remediation": "Use recursive type-sensitive comparison; reject type changes even when Python equality returns true.",
+      "severity": "HIGH",
+      "title": "X173 accepts bool/int and int/float type coercion"
+    },
+    {
+      "affected_scope": "Audit chronology and preregistration-before-run ordering.",
+      "evidence": {
+        "classes": [
+          "invalid_created_at_string",
+          "nonstring_created_at",
+          "naive_created_at_no_timezone"
+        ],
+        "x173_accepted": 3
+      },
+      "remediation": "Require a parseable ISO-8601 timestamp with explicit UTC offset before rebuilding evidence.",
+      "severity": "HIGH",
+      "title": "X173 does not validate created_at semantics"
+    },
+    {
+      "affected_scope": "Regression coverage for evidence parsing and schema typing.",
+      "evidence": {
+        "baseline_pytest": "73 passed, 0 failed, 0 skipped",
+        "false_accepts": 12
+      },
+      "remediation": "Add raw-text mutation tests for duplicate keys, non-finite constants, numeric types, and timestamp validation.",
+      "severity": "MEDIUM",
+      "title": "Existing X173 tests assert parsed equality, not the raw JSON contract"
+    },
+    {
+      "affected_scope": "Interpretation of X170/X173 as physical drag accuracy evidence.",
+      "evidence": {
+        "arms": 12,
+        "independent_max_relative_difference": 0.0
+      },
+      "remediation": "Keep all arms non-stationary and diagnostic; require independent force-observer validation before engineering use.",
+      "severity": "LOW",
+      "title": "Physical observer conclusion is unchanged by this audit"
+    }
+  ],
+  "independence_limitations": [
+    "Same executor and repository; no different-model or human review.",
+    "No solver step, remote job, GPU job, or new physical computation.",
+    "Code inspection preceded preregistration; no blind solver prediction is claimed.",
+    "The strict gate is a proposed evidence boundary, not a production solver modification.",
+    "For file-level mutations, the identical canonical X173 mutation campaign is cached after one full reproduction; the check_evidence parse/rebuild/compare path is unchanged."
+  ],
+  "independent_recompute": {
+    "arms": [
+      {
+        "ct_cv_mean": 0.5404165610856293,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.08088030681853861,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.11787287898019116,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L20_u0.03",
+        "same_window_observer_difference_pct": 78.18851466294828,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.5404165610856293,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.08088030681853861,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.11787287898019116,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L20_u0.03_repeat",
+        "same_window_observer_difference_pct": 78.18851466294828,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.2974843484151566,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.08067038945940738,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12198497339963392,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L20_u0.06",
+        "same_window_observer_difference_pct": 58.994490281755304,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.2974843484151566,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.08067038945940738,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12198497339963392,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L20_u0.06_repeat",
+        "same_window_observer_difference_pct": 58.994490281755304,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.2222818888094131,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.08053275039108077,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.1325206211055189,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L20_u0.09",
+        "same_window_observer_difference_pct": 40.38172798722998,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.2222818888094131,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.08053275039108077,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.1325206211055189,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L20_u0.09_repeat",
+        "same_window_observer_difference_pct": 40.38172798722998,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.10896551990662656,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.1233951200561862,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12646707473146818,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L30_u0.03",
+        "same_window_observer_difference_pct": 16.061553085635566,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.10896551990662656,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.1233951200561862,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12646707473146818,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L30_u0.03_repeat",
+        "same_window_observer_difference_pct": 16.061553085635566,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.056779023973084396,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.12316009106059198,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12502669841285896,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L30_u0.06",
+        "same_window_observer_difference_pct": 120.19874535378906,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.056779023973084396,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.12316009106059198,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12502669841285896,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L30_u0.06_repeat",
+        "same_window_observer_difference_pct": 120.19874535378906,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.03567259260811918,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.12298733894780219,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12774923560372237,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L30_u0.09",
+        "same_window_observer_difference_pct": 258.1159267202975,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      },
+      {
+        "ct_cv_mean": 0.03567259260811918,
+        "ct_cv_mean_rel_diff": 0.0,
+        "ct_friction_mean": 0.12298733894780219,
+        "ct_friction_mean_rel_diff": 0.0,
+        "ct_wall_total_mean": 0.12774923560372237,
+        "ct_wall_total_mean_rel_diff": 0.0,
+        "run_id": "x170_L30_u0.09_repeat",
+        "same_window_observer_difference_pct": 258.1159267202975,
+        "same_window_observer_difference_pct_rel_diff": 0.0
+      }
+    ],
+    "arms_recomputed": 12,
+    "max_relative_difference": 0.0,
+    "slope_relative_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "threshold": 1e-12,
+    "values_checked": 52
+  },
+  "legal_controls": [
+    {
+      "control": "canonical",
+      "expected_accept": true,
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_error": "",
+      "x178_strict_accepted": true
+    },
+    {
+      "control": "whitespace_only",
+      "expected_accept": true,
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_error": "",
+      "x178_strict_accepted": true
+    },
+    {
+      "control": "key_order_only",
+      "expected_accept": true,
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_error": "",
+      "x178_strict_accepted": true
+    },
+    {
+      "control": "unicode_escape_only",
+      "expected_accept": true,
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_error": "",
+      "x178_strict_accepted": true
+    }
+  ],
+  "mutation_campaign": [
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "duplicate_top_level_key",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: duplicate JSON key: schema",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "duplicate_nested_key",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: duplicate JSON key: run_id",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "duplicate_same_value_key",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: duplicate JSON key: schema",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "nan_in_overwritten_duplicate",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: non-finite JSON constant: NaN",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "infinity_in_overwritten_duplicate",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: non-finite JSON constant: Infinity",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "huge_exponent_in_overwritten_duplicate",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: non-finite JSON float: 1e400",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "int_to_float_coercion",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: evidence differs from the canonical typed value",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "bool_to_int_coercion",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: evidence differs from the canonical typed value",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "nested_int_to_float_coercion",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: evidence differs from the canonical typed value",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "invalid_created_at_string",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: created_at must be an ISO-8601 UTC timestamp with an explicit offset",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "nonstring_created_at",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: created_at must be an ISO-8601 UTC timestamp with an explicit offset",
+      "x178_strict_accepted": false
+    },
+    {
+      "expected_x173_accept": true,
+      "expected_x178_reject": true,
+      "mutation": "naive_created_at_no_timezone",
+      "x173_check_accepted": true,
+      "x173_check_rc": 0,
+      "x173_error": "",
+      "x178_rejection_reason": "AuditError: created_at must be an ISO-8601 UTC timestamp with an explicit offset",
+      "x178_strict_accepted": false
+    }
+  ],
+  "overstated_claims": [
+    "X173's physical observer recomputation is reproduced within 1e-12; this audit does not establish physical drag accuracy.",
+    "A green X173 pytest suite does not establish raw JSON parse/type integrity."
+  ],
+  "reference_qualification": "No experimental reference is used. This is an evidence-contract audit, not a physical accuracy validation.",
+  "schema": "tensorlbm.suboff-accuracy/x178-x173-evidence-gate-audit/v1",
+  "scope_checks": [
+    "Verified six canonical X170/X173 file hashes.",
+    "Reproduced the canonical X173 mutation campaign once, then ran twelve predeclared raw-text/type/time mutations through X173.check_evidence with that identical campaign cached.",
+    "Ran the same mutations through strict JSON parsing, typed comparison, and UTC validation.",
+    "Ran four semantics-preserving format controls through both gates.",
+    "Independently recomputed twelve arm means, observer differences, and four OLS slopes."
+  ],
+  "status": "待独立复核",
+  "summary": {
+    "campaign_passed": true,
+    "independent_arms_recomputed": 12,
+    "independent_max_relative_difference": 0.0,
+    "legal_controls": 4,
+    "mutation_classes": 12,
+    "x173_false_accepts": 12,
+    "x178_legal_accepts": 4,
+    "x178_strict_rejections": 12
+  },
+  "target": {
+    "artifact": "docs/suboff_accuracy/X173_x170_observable_audit.json",
+    "artifact_sha256": "e7e53a6c5407ebd8a2b25bfddfe2226a72f429316148c666219eec89f8ded30e",
+    "markdown": "docs/suboff_accuracy/X173_x170_observable_audit.md",
+    "markdown_sha256": "8d4744f6752f8b80f96824dc58f9b5ce693531dc086823205a4439b30333017e",
+    "prereg": "docs/suboff_accuracy/X173_prereg.json",
+    "prereg_sha256": "2ae75c3fa3896256878607e257c68a8f2aadbb5d2f53f72f9fbf8446fec501a5",
+    "reviewed_commit": "23988540075c24ecd9dc794f5bb289c68b707d68",
+    "tool": "tools/suboff_accuracy/x173_x170_observable_audit.py",
+    "tool_sha256": "137b139e93d4b6af4266747de6ae668590f29721eab53ac4719329d57d9959df",
+    "x170_artifact_sha256": "e58b964dac960bb09916ff9f88ef65679291ca8cf2a66fc23244ba69a726cc76",
+    "x170_tool_sha256": "d30d7f6bc8f086ebf80fc7e58c9858172e35e7bc137a82e970d61357f0b49718"
+  },
+  "thresholds": {
+    "expected_legal_control_accepts": 4,
+    "expected_x173_false_accepts": 12,
+    "expected_x178_strict_rejections": 12,
+    "max_recompute_rel_diff": 1e-12,
+    "minimum_x173_false_accepts": 10
+  }
+}
