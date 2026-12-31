@@ -1,0 +1,3532 @@
+{
+  "lane": "X298",
+  "kind": "audit",
+  "target": "X04 longitudinal lattice-phase audit",
+  "scope": "deterministic production-mask geometry audit; no solver steps, no force, no C_T",
+  "source_hashes": {
+    "x04_json": "3ccfef1be0af6a6687011cc30c0ff10077660a3f981274c313e4525422a0b738",
+    "x04_py": "dc966dd5adc5129a97d9473a86c083800e9e786525e9d1a312f9948049fe836b",
+    "x01_json": "3f12845372adc1555c990e5a8bf780155892558397d324806f9d94df17917112",
+    "x01_py": "dd508addd84cc7fba6526fb07a446f7cc1f6697dcf28063ec23ddb80c8e947cc",
+    "suboff_cad_py": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b"
+  },
+  "constants": {
+    "phases": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+    ],
+    "lengths": [
+      40.0,
+      60.0,
+      120.0,
+      180.0,
+      240.0
+    ],
+    "baseline_phase": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "metrics": [
+      "volume_ratio",
+      "area_proj_ratio",
+      "area_face_ratio"
+    ],
+    "repro_tolerance": 1e-12,
+    "material_spread": 0.005,
+    "decay_factor": 0.5,
+    "material_improvement": 0.005,
+    "chunk": 16
+  },
+  "rows": [
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 629,
+      "volume_ratio": 1.1605114710052908,
+      "area_proj_ratio": 1.0998992334885556,
+      "area_face_ratio": 1.4211524751734796,
+      "faces_lateral": 676,
+      "faces_axial": 42,
+      "first_solid_x": 8,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.0,
+      "stern_tip_x": 48.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 636,
+      "volume_ratio": 1.1734265430196582,
+      "area_proj_ratio": 1.0998448836797852,
+      "area_face_ratio": 1.429069759157733,
+      "faces_lateral": 680,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.125,
+      "stern_tip_x": 48.125
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 636,
+      "volume_ratio": 1.1734265430196582,
+      "area_proj_ratio": 1.1000427730362121,
+      "area_face_ratio": 1.429069759157733,
+      "faces_lateral": 680,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.25,
+      "stern_tip_x": 48.25
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 644,
+      "volume_ratio": 1.1881866253217923,
+      "area_proj_ratio": 1.0990832108313058,
+      "area_face_ratio": 1.429069759157733,
+      "faces_lateral": 680,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.375,
+      "stern_tip_x": 48.375
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 644,
+      "volume_ratio": 1.1881866253217923,
+      "area_proj_ratio": 1.102273845739634,
+      "area_face_ratio": 1.429069759157733,
+      "faces_lateral": 680,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.5,
+      "stern_tip_x": 48.5
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 640,
+      "volume_ratio": 1.1808065841707251,
+      "area_proj_ratio": 1.0897483881450138,
+      "area_face_ratio": 1.4132351911892262,
+      "faces_lateral": 672,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.625,
+      "stern_tip_x": 48.625
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 632,
+      "volume_ratio": 1.1660465018685913,
+      "area_proj_ratio": 1.0910766560139413,
+      "area_face_ratio": 1.4132351911892262,
+      "faces_lateral": 672,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.75,
+      "stern_tip_x": 48.75
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 628,
+      "volume_ratio": 1.158666460717524,
+      "area_proj_ratio": 1.0920614980917678,
+      "area_face_ratio": 1.4132351911892262,
+      "faces_lateral": 672,
+      "faces_axial": 42,
+      "first_solid_x": 9,
+      "last_solid_x": 48,
+      "bow_tip_x": 8.875,
+      "stern_tip_x": 48.875
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1785,
+      "volume_ratio": 0.9758054410855297,
+      "area_proj_ratio": 1.0150445870399254,
+      "area_face_ratio": 1.3283443129136205,
+      "faces_lateral": 1436,
+      "faces_axial": 74,
+      "first_solid_x": 12,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.0,
+      "stern_tip_x": 72.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1780,
+      "volume_ratio": 0.9730720925110604,
+      "area_proj_ratio": 1.0104776427023423,
+      "area_face_ratio": 1.3248255200317303,
+      "faces_lateral": 1432,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.125,
+      "stern_tip_x": 72.125
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1780,
+      "volume_ratio": 0.9730720925110604,
+      "area_proj_ratio": 1.010752300328534,
+      "area_face_ratio": 1.3248255200317303,
+      "faces_lateral": 1432,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.25,
+      "stern_tip_x": 72.25
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1796,
+      "volume_ratio": 0.981818807949362,
+      "area_proj_ratio": 1.0198451149795196,
+      "area_face_ratio": 1.3389006915592918,
+      "faces_lateral": 1448,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.375,
+      "stern_tip_x": 72.375
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1780,
+      "volume_ratio": 0.9730720925110604,
+      "area_proj_ratio": 1.0168370082870273,
+      "area_face_ratio": 1.331863105795511,
+      "faces_lateral": 1440,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.5,
+      "stern_tip_x": 72.5
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1784,
+      "volume_ratio": 0.9752587713706358,
+      "area_proj_ratio": 1.0214519139590539,
+      "area_face_ratio": 1.3389006915592918,
+      "faces_lateral": 1448,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.625,
+      "stern_tip_x": 72.625
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1784,
+      "volume_ratio": 0.9752587713706358,
+      "area_proj_ratio": 1.0159388408646584,
+      "area_face_ratio": 1.331863105795511,
+      "faces_lateral": 1440,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.75,
+      "stern_tip_x": 72.75
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 1780,
+      "volume_ratio": 0.9730720925110604,
+      "area_proj_ratio": 1.0105052830129566,
+      "area_face_ratio": 1.3248255200317303,
+      "faces_lateral": 1432,
+      "faces_axial": 74,
+      "first_solid_x": 13,
+      "last_solid_x": 72,
+      "bow_tip_x": 12.875,
+      "stern_tip_x": 72.875
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14269,
+      "volume_ratio": 0.9750537702275506,
+      "area_proj_ratio": 1.051553200993586,
+      "area_face_ratio": 1.370129978386069,
+      "faces_lateral": 5932,
+      "faces_axial": 298,
+      "first_solid_x": 24,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.0,
+      "stern_tip_x": 144.0
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.125,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14256,
+      "volume_ratio": 0.9741654319408481,
+      "area_proj_ratio": 1.0519638411050847,
+      "area_face_ratio": 1.3710096766065416,
+      "faces_lateral": 5936,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.125,
+      "stern_tip_x": 144.125
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.25,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14248,
+      "volume_ratio": 0.9736187622259542,
+      "area_proj_ratio": 1.050388704775645,
+      "area_face_ratio": 1.3692502801655964,
+      "faces_lateral": 5928,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.25,
+      "stern_tip_x": 144.25
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.375,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14240,
+      "volume_ratio": 0.9730720925110604,
+      "area_proj_ratio": 1.050490108243753,
+      "area_face_ratio": 1.3692502801655964,
+      "faces_lateral": 5928,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.375,
+      "stern_tip_x": 144.375
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.5,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14248,
+      "volume_ratio": 0.9736187622259542,
+      "area_proj_ratio": 1.04966029069389,
+      "area_face_ratio": 1.367490883724651,
+      "faces_lateral": 5920,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.5,
+      "stern_tip_x": 144.5
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.625,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14272,
+      "volume_ratio": 0.9752587713706358,
+      "area_proj_ratio": 1.0493757986557593,
+      "area_face_ratio": 1.367490883724651,
+      "faces_lateral": 5920,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.625,
+      "stern_tip_x": 144.625
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.75,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14264,
+      "volume_ratio": 0.974712101655742,
+      "area_proj_ratio": 1.0517268129446704,
+      "area_face_ratio": 1.3710096766065416,
+      "faces_lateral": 5936,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.75,
+      "stern_tip_x": 144.75
+    },
+    {
+      "length_lu": 120.0,
+      "offset_x": 0.875,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 14276,
+      "volume_ratio": 0.9755321062280827,
+      "area_proj_ratio": 1.0530791504070303,
+      "area_face_ratio": 1.3727690730474869,
+      "faces_lateral": 5944,
+      "faces_axial": 298,
+      "first_solid_x": 25,
+      "last_solid_x": 144,
+      "bow_tip_x": 24.875,
+      "stern_tip_x": 144.875
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49677,
+      "volume_ratio": 1.0058115343252592,
+      "area_proj_ratio": 1.0024258901991359,
+      "area_face_ratio": 1.3291262668873742,
+      "faces_lateral": 12900,
+      "faces_axial": 698,
+      "first_solid_x": 36,
+      "last_solid_x": 216,
+      "bow_tip_x": 35.999999999999986,
+      "stern_tip_x": 216.0
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.125,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49684,
+      "volume_ratio": 1.005953263510602,
+      "area_proj_ratio": 1.0037913477476776,
+      "area_face_ratio": 1.3310811518217578,
+      "faces_lateral": 12920,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.124999999999986,
+      "stern_tip_x": 216.125
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.25,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49688,
+      "volume_ratio": 1.0060342516165122,
+      "area_proj_ratio": 1.0025374273092138,
+      "area_face_ratio": 1.329517243874251,
+      "faces_lateral": 12904,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.249999999999986,
+      "stern_tip_x": 216.25
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.375,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49656,
+      "volume_ratio": 1.0053863467692306,
+      "area_proj_ratio": 1.0021392538469294,
+      "area_face_ratio": 1.3287352899004976,
+      "faces_lateral": 12896,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.374999999999986,
+      "stern_tip_x": 216.375
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.5,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49688,
+      "volume_ratio": 1.0060342516165122,
+      "area_proj_ratio": 1.001872413817199,
+      "area_face_ratio": 1.3279533359267441,
+      "faces_lateral": 12888,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.499999999999986,
+      "stern_tip_x": 216.5
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.625,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49692,
+      "volume_ratio": 1.0061152397224224,
+      "area_proj_ratio": 1.0008290653540672,
+      "area_face_ratio": 1.3271713819529907,
+      "faces_lateral": 12880,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.624999999999986,
+      "stern_tip_x": 216.625
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.75,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49676,
+      "volume_ratio": 1.0057912872987815,
+      "area_proj_ratio": 1.001332267324464,
+      "area_face_ratio": 1.3279533359267441,
+      "faces_lateral": 12888,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.749999999999986,
+      "stern_tip_x": 216.75
+    },
+    {
+      "length_lu": 180.0,
+      "offset_x": 0.875,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 49684,
+      "volume_ratio": 1.005953263510602,
+      "area_proj_ratio": 1.0020393361133444,
+      "area_face_ratio": 1.3287352899004976,
+      "faces_lateral": 12896,
+      "faces_axial": 698,
+      "first_solid_x": 37,
+      "last_solid_x": 216,
+      "bow_tip_x": 36.874999999999986,
+      "stern_tip_x": 216.875
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116629,
+      "volume_ratio": 0.9962115965368018,
+      "area_proj_ratio": 1.026219566035059,
+      "area_face_ratio": 1.3497869570376402,
+      "faces_lateral": 23324,
+      "faces_axial": 1226,
+      "first_solid_x": 48,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.0,
+      "stern_tip_x": 288.0
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.125,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116624,
+      "volume_ratio": 0.9961688879653258,
+      "area_proj_ratio": 1.026258284555773,
+      "area_face_ratio": 1.3500068815927584,
+      "faces_lateral": 23328,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.125,
+      "stern_tip_x": 288.125
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.25,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116676,
+      "volume_ratio": 0.996613057108677,
+      "area_proj_ratio": 1.0267100242224232,
+      "area_face_ratio": 1.3504467307029946,
+      "faces_lateral": 23336,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.25,
+      "stern_tip_x": 288.25
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.375,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116628,
+      "volume_ratio": 0.9962030548225066,
+      "area_proj_ratio": 1.027472389761561,
+      "area_face_ratio": 1.3513264289234672,
+      "faces_lateral": 23352,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.375,
+      "stern_tip_x": 288.375
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.5,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116608,
+      "volume_ratio": 0.9960322205366022,
+      "area_proj_ratio": 1.0271861494396133,
+      "area_face_ratio": 1.350886579813231,
+      "faces_lateral": 23344,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.5,
+      "stern_tip_x": 288.5
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.625,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116652,
+      "volume_ratio": 0.9964080559655918,
+      "area_proj_ratio": 1.0272745192667183,
+      "area_face_ratio": 1.3513264289234672,
+      "faces_lateral": 23352,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.625,
+      "stern_tip_x": 288.625
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.75,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116620,
+      "volume_ratio": 0.9961347211081448,
+      "area_proj_ratio": 1.026901863431047,
+      "area_face_ratio": 1.350886579813231,
+      "faces_lateral": 23344,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.75,
+      "stern_tip_x": 288.75
+    },
+    {
+      "length_lu": 240.0,
+      "offset_x": 0.875,
+      "offset_y": 0.0,
+      "offset_z": 0.0,
+      "cells": 116580,
+      "volume_ratio": 0.9957930525363362,
+      "area_proj_ratio": 1.025995938983159,
+      "area_face_ratio": 1.349567032482522,
+      "faces_lateral": 23320,
+      "faces_axial": 1226,
+      "first_solid_x": 49,
+      "last_solid_x": 288,
+      "bow_tip_x": 48.875,
+      "stern_tip_x": 288.875
+    }
+  ],
+  "reproduction_differences": [
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "cells",
+      "archived": 629.0,
+      "measured": 629.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "volume_ratio",
+      "archived": 1.1605114710052908,
+      "measured": 1.1605114710052908,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0998992334885567,
+      "measured": 1.0998992334885556,
+      "relative_difference": 1.009386124494201e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "area_face_ratio",
+      "archived": 1.4211524751734796,
+      "measured": 1.4211524751734796,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "faces_lateral",
+      "archived": 676.0,
+      "measured": 676.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "first_solid_x",
+      "archived": 8.0,
+      "measured": 8.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "bow_tip_x",
+      "archived": 8.0,
+      "measured": 8.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.0,
+      "field": "stern_tip_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "cells",
+      "archived": 636.0,
+      "measured": 636.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "volume_ratio",
+      "archived": 1.1734265430196582,
+      "measured": 1.1734265430196582,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "area_proj_ratio",
+      "archived": 1.0998448836797865,
+      "measured": 1.0998448836797852,
+      "relative_difference": 1.2113232050439486e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "area_face_ratio",
+      "archived": 1.429069759157733,
+      "measured": 1.429069759157733,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "faces_lateral",
+      "archived": 680.0,
+      "measured": 680.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "bow_tip_x",
+      "archived": 8.125,
+      "measured": 8.125,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.125,
+      "field": "stern_tip_x",
+      "archived": 48.125,
+      "measured": 48.125,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "cells",
+      "archived": 636.0,
+      "measured": 636.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "volume_ratio",
+      "archived": 1.1734265430196582,
+      "measured": 1.1734265430196582,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "area_proj_ratio",
+      "archived": 1.100042773036213,
+      "measured": 1.1000427730362121,
+      "relative_difference": 8.074035314542144e-16
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "area_face_ratio",
+      "archived": 1.429069759157733,
+      "measured": 1.429069759157733,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "faces_lateral",
+      "archived": 680.0,
+      "measured": 680.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "bow_tip_x",
+      "archived": 8.25,
+      "measured": 8.25,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.25,
+      "field": "stern_tip_x",
+      "archived": 48.25,
+      "measured": 48.25,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "cells",
+      "archived": 644.0,
+      "measured": 644.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "volume_ratio",
+      "archived": 1.1881866253217923,
+      "measured": 1.1881866253217923,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "area_proj_ratio",
+      "archived": 1.099083210831307,
+      "measured": 1.0990832108313058,
+      "relative_difference": 1.0101355508700965e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "area_face_ratio",
+      "archived": 1.429069759157733,
+      "measured": 1.429069759157733,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "faces_lateral",
+      "archived": 680.0,
+      "measured": 680.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "bow_tip_x",
+      "archived": 8.375,
+      "measured": 8.375,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.375,
+      "field": "stern_tip_x",
+      "archived": 48.375,
+      "measured": 48.375,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "cells",
+      "archived": 644.0,
+      "measured": 644.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "volume_ratio",
+      "archived": 1.1881866253217923,
+      "measured": 1.1881866253217923,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "area_proj_ratio",
+      "archived": 1.1022738457396353,
+      "measured": 1.102273845739634,
+      "relative_difference": 1.2086539426654225e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "area_face_ratio",
+      "archived": 1.429069759157733,
+      "measured": 1.429069759157733,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "faces_lateral",
+      "archived": 680.0,
+      "measured": 680.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "bow_tip_x",
+      "archived": 8.5,
+      "measured": 8.5,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.5,
+      "field": "stern_tip_x",
+      "archived": 48.5,
+      "measured": 48.5,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "cells",
+      "archived": 640.0,
+      "measured": 640.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "volume_ratio",
+      "archived": 1.1808065841707251,
+      "measured": 1.1808065841707251,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "area_proj_ratio",
+      "archived": 1.0897483881450152,
+      "measured": 1.0897483881450138,
+      "relative_difference": 1.2225460886599634e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "area_face_ratio",
+      "archived": 1.4132351911892262,
+      "measured": 1.4132351911892262,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "faces_lateral",
+      "archived": 672.0,
+      "measured": 672.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "bow_tip_x",
+      "archived": 8.625,
+      "measured": 8.625,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.625,
+      "field": "stern_tip_x",
+      "archived": 48.625,
+      "measured": 48.625,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "cells",
+      "archived": 632.0,
+      "measured": 632.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "volume_ratio",
+      "archived": 1.1660465018685913,
+      "measured": 1.1660465018685913,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "area_proj_ratio",
+      "archived": 1.0910766560139424,
+      "measured": 1.0910766560139413,
+      "relative_difference": 1.017548142475307e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "area_face_ratio",
+      "archived": 1.4132351911892262,
+      "measured": 1.4132351911892262,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "faces_lateral",
+      "archived": 672.0,
+      "measured": 672.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "bow_tip_x",
+      "archived": 8.75,
+      "measured": 8.75,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.75,
+      "field": "stern_tip_x",
+      "archived": 48.75,
+      "measured": 48.75,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "cells",
+      "archived": 628.0,
+      "measured": 628.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "volume_ratio",
+      "archived": 1.158666460717524,
+      "measured": 1.158666460717524,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "area_proj_ratio",
+      "archived": 1.0920614980917691,
+      "measured": 1.0920614980917678,
+      "relative_difference": 1.2199565975708756e-15
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "area_face_ratio",
+      "archived": 1.4132351911892262,
+      "measured": 1.4132351911892262,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "faces_lateral",
+      "archived": 672.0,
+      "measured": 672.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "first_solid_x",
+      "archived": 9.0,
+      "measured": 9.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "bow_tip_x",
+      "archived": 8.875,
+      "measured": 8.875,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "offset_x": 0.875,
+      "field": "stern_tip_x",
+      "archived": 48.875,
+      "measured": 48.875,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "cells",
+      "archived": 1785.0,
+      "measured": 1785.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "volume_ratio",
+      "archived": 0.9758054410855297,
+      "measured": 0.9758054410855297,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0150445870399258,
+      "measured": 1.0150445870399254,
+      "relative_difference": 4.375070962597969e-16
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "area_face_ratio",
+      "archived": 1.3283443129136205,
+      "measured": 1.3283443129136205,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "faces_lateral",
+      "archived": 1436.0,
+      "measured": 1436.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "first_solid_x",
+      "archived": 12.0,
+      "measured": 12.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "bow_tip_x",
+      "archived": 12.0,
+      "measured": 12.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.0,
+      "field": "stern_tip_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "cells",
+      "archived": 1780.0,
+      "measured": 1780.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "volume_ratio",
+      "archived": 0.9730720925110604,
+      "measured": 0.9730720925110604,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "area_proj_ratio",
+      "archived": 1.0104776427023439,
+      "measured": 1.0104776427023423,
+      "relative_difference": 1.5381955708772396e-15
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "area_face_ratio",
+      "archived": 1.3248255200317303,
+      "measured": 1.3248255200317303,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "faces_lateral",
+      "archived": 1432.0,
+      "measured": 1432.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "bow_tip_x",
+      "archived": 12.125,
+      "measured": 12.125,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.125,
+      "field": "stern_tip_x",
+      "archived": 72.125,
+      "measured": 72.125,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "cells",
+      "archived": 1780.0,
+      "measured": 1780.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "volume_ratio",
+      "archived": 0.9730720925110604,
+      "measured": 0.9730720925110604,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "area_proj_ratio",
+      "archived": 1.0107523003285346,
+      "measured": 1.010752300328534,
+      "relative_difference": 6.590475377187606e-16
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "area_face_ratio",
+      "archived": 1.3248255200317303,
+      "measured": 1.3248255200317303,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "faces_lateral",
+      "archived": 1432.0,
+      "measured": 1432.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "bow_tip_x",
+      "archived": 12.25,
+      "measured": 12.25,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.25,
+      "field": "stern_tip_x",
+      "archived": 72.25,
+      "measured": 72.25,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "cells",
+      "archived": 1796.0,
+      "measured": 1796.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "volume_ratio",
+      "archived": 0.981818807949362,
+      "measured": 0.981818807949362,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "area_proj_ratio",
+      "archived": 1.019845114979521,
+      "measured": 1.0198451149795196,
+      "relative_difference": 1.30634310051771e-15
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "area_face_ratio",
+      "archived": 1.3389006915592918,
+      "measured": 1.3389006915592918,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "faces_lateral",
+      "archived": 1448.0,
+      "measured": 1448.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "bow_tip_x",
+      "archived": 12.375,
+      "measured": 12.375,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.375,
+      "field": "stern_tip_x",
+      "archived": 72.375,
+      "measured": 72.375,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "cells",
+      "archived": 1780.0,
+      "measured": 1780.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "volume_ratio",
+      "archived": 0.9730720925110604,
+      "measured": 0.9730720925110604,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "area_proj_ratio",
+      "archived": 1.0168370082870284,
+      "measured": 1.0168370082870273,
+      "relative_difference": 1.0918397103734914e-15
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "area_face_ratio",
+      "archived": 1.331863105795511,
+      "measured": 1.331863105795511,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "faces_lateral",
+      "archived": 1440.0,
+      "measured": 1440.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "bow_tip_x",
+      "archived": 12.5,
+      "measured": 12.5,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.5,
+      "field": "stern_tip_x",
+      "archived": 72.5,
+      "measured": 72.5,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "cells",
+      "archived": 1784.0,
+      "measured": 1784.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "volume_ratio",
+      "archived": 0.9752587713706358,
+      "measured": 0.9752587713706358,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "area_proj_ratio",
+      "archived": 1.0214519139590543,
+      "measured": 1.0214519139590539,
+      "relative_difference": 4.3476271744287345e-16
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "area_face_ratio",
+      "archived": 1.3389006915592918,
+      "measured": 1.3389006915592918,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "faces_lateral",
+      "archived": 1448.0,
+      "measured": 1448.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "bow_tip_x",
+      "archived": 12.625,
+      "measured": 12.625,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.625,
+      "field": "stern_tip_x",
+      "archived": 72.625,
+      "measured": 72.625,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "cells",
+      "archived": 1784.0,
+      "measured": 1784.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "volume_ratio",
+      "archived": 0.9752587713706358,
+      "measured": 0.9752587713706358,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "area_proj_ratio",
+      "archived": 1.0159388408646595,
+      "measured": 1.0159388408646584,
+      "relative_difference": 1.0928049799535692e-15
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "area_face_ratio",
+      "archived": 1.331863105795511,
+      "measured": 1.331863105795511,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "faces_lateral",
+      "archived": 1440.0,
+      "measured": 1440.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "bow_tip_x",
+      "archived": 12.75,
+      "measured": 12.75,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.75,
+      "field": "stern_tip_x",
+      "archived": 72.75,
+      "measured": 72.75,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "cells",
+      "archived": 1780.0,
+      "measured": 1780.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "volume_ratio",
+      "archived": 0.9730720925110604,
+      "measured": 0.9730720925110604,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "area_proj_ratio",
+      "archived": 1.010505283012958,
+      "measured": 1.0105052830129566,
+      "relative_difference": 1.3184172828645211e-15
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "area_face_ratio",
+      "archived": 1.3248255200317303,
+      "measured": 1.3248255200317303,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "faces_lateral",
+      "archived": 1432.0,
+      "measured": 1432.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "first_solid_x",
+      "archived": 13.0,
+      "measured": 13.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "bow_tip_x",
+      "archived": 12.875,
+      "measured": 12.875,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "offset_x": 0.875,
+      "field": "stern_tip_x",
+      "archived": 72.875,
+      "measured": 72.875,
+      "relative_difference": 0.0
+    }
+  ],
+  "max_reproduction_relative_difference": 1.5381955708772396e-15,
+  "x01_ladder_differences": [
+    {
+      "length_lu": 30.0,
+      "field": "cells",
+      "archived": 227.0,
+      "measured": 227.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "volume_ratio",
+      "archived": 0.9927522022472391,
+      "measured": 0.9927522022472391,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "area_proj_ratio",
+      "archived": 0.9686285921750252,
+      "measured": 0.968628592175026,
+      "relative_difference": 8.02326220303418e-16
+    },
+    {
+      "length_lu": 30.0,
+      "field": "area_face_ratio",
+      "archived": 1.231577508661635,
+      "measured": 1.231577508661635,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "faces_lateral",
+      "archived": 332.0,
+      "measured": 332.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "faces_axial",
+      "archived": 18.0,
+      "measured": 18.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "first_solid_x",
+      "archived": 6.0,
+      "measured": 6.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "last_solid_x",
+      "archived": 36.0,
+      "measured": 36.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "bow_tip_x",
+      "archived": 6.0,
+      "measured": 6.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 30.0,
+      "field": "stern_tip_x",
+      "archived": 36.0,
+      "measured": 36.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "cells",
+      "archived": 629.0,
+      "measured": 629.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "volume_ratio",
+      "archived": 1.1605114710052908,
+      "measured": 1.1605114710052908,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0998992334885567,
+      "measured": 1.0998992334885556,
+      "relative_difference": 1.009386124494201e-15
+    },
+    {
+      "length_lu": 40.0,
+      "field": "area_face_ratio",
+      "archived": 1.4211524751734796,
+      "measured": 1.4211524751734796,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "faces_lateral",
+      "archived": 676.0,
+      "measured": 676.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "faces_axial",
+      "archived": 42.0,
+      "measured": 42.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "first_solid_x",
+      "archived": 8.0,
+      "measured": 8.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "last_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "bow_tip_x",
+      "archived": 8.0,
+      "measured": 8.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 40.0,
+      "field": "stern_tip_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "cells",
+      "archived": 1785.0,
+      "measured": 1785.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "volume_ratio",
+      "archived": 0.9758054410855297,
+      "measured": 0.9758054410855297,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0150445870399258,
+      "measured": 1.0150445870399254,
+      "relative_difference": 4.375070962597969e-16
+    },
+    {
+      "length_lu": 60.0,
+      "field": "area_face_ratio",
+      "archived": 1.3283443129136205,
+      "measured": 1.3283443129136205,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "faces_lateral",
+      "archived": 1436.0,
+      "measured": 1436.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "faces_axial",
+      "archived": 74.0,
+      "measured": 74.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "first_solid_x",
+      "archived": 12.0,
+      "measured": 12.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "last_solid_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "bow_tip_x",
+      "archived": 12.0,
+      "measured": 12.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 60.0,
+      "field": "stern_tip_x",
+      "archived": 72.0,
+      "measured": 72.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "cells",
+      "archived": 6307.0,
+      "measured": 6307.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "volume_ratio",
+      "archived": 1.0215839679512708,
+      "measured": 1.0215839679512708,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0462587418228066,
+      "measured": 1.0462587418228049,
+      "relative_difference": 1.6978179186397589e-15
+    },
+    {
+      "length_lu": 90.0,
+      "field": "area_face_ratio",
+      "archived": 1.3723292239372507,
+      "measured": 1.3723292239372507,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "faces_lateral",
+      "archived": 3332.0,
+      "measured": 3332.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "faces_axial",
+      "archived": 178.0,
+      "measured": 178.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "first_solid_x",
+      "archived": 18.0,
+      "measured": 18.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "last_solid_x",
+      "archived": 108.0,
+      "measured": 108.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "bow_tip_x",
+      "archived": 17.999999999999993,
+      "measured": 17.999999999999993,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 90.0,
+      "field": "stern_tip_x",
+      "archived": 108.0,
+      "measured": 108.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "cells",
+      "archived": 14269.0,
+      "measured": 14269.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "volume_ratio",
+      "archived": 0.9750537702275506,
+      "measured": 0.9750537702275506,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0515532009935826,
+      "measured": 1.051553200993586,
+      "relative_difference": 3.167380471790115e-15
+    },
+    {
+      "length_lu": 120.0,
+      "field": "area_face_ratio",
+      "archived": 1.370129978386069,
+      "measured": 1.370129978386069,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "faces_lateral",
+      "archived": 5932.0,
+      "measured": 5932.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "faces_axial",
+      "archived": 298.0,
+      "measured": 298.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "first_solid_x",
+      "archived": 24.0,
+      "measured": 24.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "last_solid_x",
+      "archived": 144.0,
+      "measured": 144.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "bow_tip_x",
+      "archived": 24.0,
+      "measured": 24.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 120.0,
+      "field": "stern_tip_x",
+      "archived": 144.0,
+      "measured": 144.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "cells",
+      "archived": 49677.0,
+      "measured": 49677.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "volume_ratio",
+      "archived": 1.0058115343252592,
+      "measured": 1.0058115343252592,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0024258901991356,
+      "measured": 1.0024258901991359,
+      "relative_difference": 2.2150725265178584e-16
+    },
+    {
+      "length_lu": 180.0,
+      "field": "area_face_ratio",
+      "archived": 1.3291262668873742,
+      "measured": 1.3291262668873742,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "faces_lateral",
+      "archived": 12900.0,
+      "measured": 12900.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "faces_axial",
+      "archived": 698.0,
+      "measured": 698.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "first_solid_x",
+      "archived": 36.0,
+      "measured": 36.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "last_solid_x",
+      "archived": 216.0,
+      "measured": 216.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "bow_tip_x",
+      "archived": 35.999999999999986,
+      "measured": 35.999999999999986,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 180.0,
+      "field": "stern_tip_x",
+      "archived": 216.0,
+      "measured": 216.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "cells",
+      "archived": 116629.0,
+      "measured": 116629.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "volume_ratio",
+      "archived": 0.9962115965368018,
+      "measured": 0.9962115965368018,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "area_proj_ratio",
+      "archived": 1.0262195660350681,
+      "measured": 1.026219566035059,
+      "relative_difference": 8.871229026649825e-15
+    },
+    {
+      "length_lu": 240.0,
+      "field": "area_face_ratio",
+      "archived": 1.3497869570376402,
+      "measured": 1.3497869570376402,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "faces_lateral",
+      "archived": 23324.0,
+      "measured": 23324.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "faces_axial",
+      "archived": 1226.0,
+      "measured": 1226.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "first_solid_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "last_solid_x",
+      "archived": 288.0,
+      "measured": 288.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "bow_tip_x",
+      "archived": 48.0,
+      "measured": 48.0,
+      "relative_difference": 0.0
+    },
+    {
+      "length_lu": 240.0,
+      "field": "stern_tip_x",
+      "archived": 288.0,
+      "measured": 288.0,
+      "relative_difference": 0.0
+    }
+  ],
+  "max_x01_ladder_relative_difference": 8.871229026649825e-15,
+  "transverse_context_L240": {
+    "source": "X94 committed L=240 8x8 y/z grid; only the two extreme rows are replayed here",
+    "rows": 64,
+    "area_proj_ratio_min": 0.9853085943449973,
+    "area_proj_ratio_max": 1.0262195660350681,
+    "area_proj_spread": 0.04091097169007085,
+    "volume_ratio_min": 0.9926411599614013,
+    "volume_ratio_max": 1.0067264468342132,
+    "volume_spread": 0.014085286872811853,
+    "archived_baseline_area_proj_ratio": 1.0262195660350681,
+    "measured_baseline_area_proj_ratio": 1.026219566035059,
+    "baseline_is_area_maximum": true,
+    "verified_extremes": [
+      {
+        "label": "area_proj_min",
+        "offset_y": 0.0,
+        "offset_z": 0.375,
+        "archived_area_proj_ratio": 0.9853085943449973,
+        "measured_area_proj_ratio": 0.9853085943449973,
+        "max_relative_difference": 0.0
+      },
+      {
+        "label": "area_proj_max",
+        "offset_y": 0.0,
+        "offset_z": 0.0,
+        "archived_area_proj_ratio": 1.0262195660350681,
+        "measured_area_proj_ratio": 1.026219566035059,
+        "max_relative_difference": 8.871229026649825e-15
+      }
+    ],
+    "max_verified_relative_difference": 8.871229026649825e-15
+  },
+  "exploratory_robustness": {
+    "fine_x_sweep": {
+      "120": {
+        "rows": [
+          {
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9750537702275506,
+            "area_proj_ratio": 1.051553200993586,
+            "area_face_ratio": 1.370129978386069
+          },
+          {
+            "offset_x": 0.03125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974438766798295,
+            "area_proj_ratio": 1.0504577613037336,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.0625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9738920970834012,
+            "area_proj_ratio": 1.0505756897822618,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.09375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9738920970834012,
+            "area_proj_ratio": 1.0505862295480801,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9741654319408481,
+            "area_proj_ratio": 1.0519638411050847,
+            "area_face_ratio": 1.3710096766065416
+          },
+          {
+            "offset_x": 0.15625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9741654319408481,
+            "area_proj_ratio": 1.0519910562172827,
+            "area_face_ratio": 1.3710096766065416
+          },
+          {
+            "offset_x": 0.1875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9741654319408481,
+            "area_proj_ratio": 1.0520239937826559,
+            "area_face_ratio": 1.3710096766065416
+          },
+          {
+            "offset_x": 0.21875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9733454273685074,
+            "area_proj_ratio": 1.0504329670903492,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.25,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9736187622259542,
+            "area_proj_ratio": 1.050388704775645,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.28125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9733454273685074,
+            "area_proj_ratio": 1.0502838664116132,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.3125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9733454273685074,
+            "area_proj_ratio": 1.050323410585287,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.34375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9736187622259542,
+            "area_proj_ratio": 1.0503681962844431,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9730720925110604,
+            "area_proj_ratio": 1.050490108243753,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.40625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9730720925110604,
+            "area_proj_ratio": 1.0505569966425927,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.4375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9725254227961665,
+            "area_proj_ratio": 1.0493436197833896,
+            "area_face_ratio": 1.367490883724651
+          },
+          {
+            "offset_x": 0.46875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9736187622259542,
+            "area_proj_ratio": 1.0492846212108502,
+            "area_face_ratio": 1.367490883724651
+          },
+          {
+            "offset_x": 0.5,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9736187622259542,
+            "area_proj_ratio": 1.04966029069389,
+            "area_face_ratio": 1.367490883724651
+          },
+          {
+            "offset_x": 0.53125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9741654319408481,
+            "area_proj_ratio": 1.049279035470343,
+            "area_face_ratio": 1.367490883724651
+          },
+          {
+            "offset_x": 0.5625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9741654319408481,
+            "area_proj_ratio": 1.0492814911620632,
+            "area_face_ratio": 1.367490883724651
+          },
+          {
+            "offset_x": 0.59375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974438766798295,
+            "area_proj_ratio": 1.048073189510887,
+            "area_face_ratio": 1.365731487283706
+          },
+          {
+            "offset_x": 0.625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9752587713706358,
+            "area_proj_ratio": 1.0493757986557593,
+            "area_face_ratio": 1.367490883724651
+          },
+          {
+            "offset_x": 0.65625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9758054410855297,
+            "area_proj_ratio": 1.0506317350358227,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.6875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9760787759429767,
+            "area_proj_ratio": 1.0518633212596615,
+            "area_face_ratio": 1.3710096766065416
+          },
+          {
+            "offset_x": 0.71875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9752587713706358,
+            "area_proj_ratio": 1.0505383627466105,
+            "area_face_ratio": 1.3692502801655964
+          },
+          {
+            "offset_x": 0.75,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974712101655742,
+            "area_proj_ratio": 1.0517268129446704,
+            "area_face_ratio": 1.3710096766065416
+          },
+          {
+            "offset_x": 0.78125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974712101655742,
+            "area_proj_ratio": 1.0529711934787438,
+            "area_face_ratio": 1.3727690730474869
+          },
+          {
+            "offset_x": 0.8125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974712101655742,
+            "area_proj_ratio": 1.0546828826268144,
+            "area_face_ratio": 1.3745284694884319
+          },
+          {
+            "offset_x": 0.84375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974712101655742,
+            "area_proj_ratio": 1.0547178540459945,
+            "area_face_ratio": 1.3745284694884319
+          },
+          {
+            "offset_x": 0.875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9755321062280827,
+            "area_proj_ratio": 1.0530791504070303,
+            "area_face_ratio": 1.3727690730474869
+          },
+          {
+            "offset_x": 0.90625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9755321062280827,
+            "area_proj_ratio": 1.0530971114106358,
+            "area_face_ratio": 1.3727690730474869
+          },
+          {
+            "offset_x": 0.9375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974712101655742,
+            "area_proj_ratio": 1.051726706972553,
+            "area_face_ratio": 1.3710096766065416
+          },
+          {
+            "offset_x": 0.96875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.974712101655742,
+            "area_proj_ratio": 1.0518110270528462,
+            "area_face_ratio": 1.3710096766065416
+          }
+        ],
+        "spreads": {
+          "volume_ratio": 0.0035533531468101565,
+          "area_proj_ratio": 0.006644664535107481,
+          "area_face_ratio": 0.0087969822047258
+        },
+        "abs_errors": {
+          "volume_ratio": {
+            "baseline": 0.024946229772449424,
+            "best": 0.02392122405702335
+          },
+          "area_proj_ratio": {
+            "baseline": 0.05155320099358596,
+            "best": 0.048073189510887016
+          },
+          "area_face_ratio": {
+            "baseline": 0.370129978386069,
+            "best": 0.3657314872837061
+          }
+        }
+      },
+      "240": {
+        "rows": [
+          {
+            "offset_x": 0.0,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9962115965368018,
+            "area_proj_ratio": 1.026219566035059,
+            "area_face_ratio": 1.3497869570376402
+          },
+          {
+            "offset_x": 0.03125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9962030548225066,
+            "area_proj_ratio": 1.0259711145765344,
+            "area_face_ratio": 1.349567032482522
+          },
+          {
+            "offset_x": 0.0625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9961347211081448,
+            "area_proj_ratio": 1.0259987271444568,
+            "area_face_ratio": 1.349567032482522
+          },
+          {
+            "offset_x": 0.09375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9960322205366022,
+            "area_proj_ratio": 1.0263028888080221,
+            "area_face_ratio": 1.3500068815927584
+          },
+          {
+            "offset_x": 0.125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9961688879653258,
+            "area_proj_ratio": 1.026258284555773,
+            "area_face_ratio": 1.3500068815927584
+          },
+          {
+            "offset_x": 0.15625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9961688879653258,
+            "area_proj_ratio": 1.0256695386070427,
+            "area_face_ratio": 1.3491271833722858
+          },
+          {
+            "offset_x": 0.1875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9962372216796874,
+            "area_proj_ratio": 1.026009698093384,
+            "area_face_ratio": 1.349567032482522
+          },
+          {
+            "offset_x": 0.21875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9965447233943152,
+            "area_proj_ratio": 1.0263301909041804,
+            "area_face_ratio": 1.3500068815927584
+          },
+          {
+            "offset_x": 0.25,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.996613057108677,
+            "area_proj_ratio": 1.0267100242224232,
+            "area_face_ratio": 1.3504467307029946
+          },
+          {
+            "offset_x": 0.28125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9965447233943152,
+            "area_proj_ratio": 1.027088197862304,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.3125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9964422228227726,
+            "area_proj_ratio": 1.0271458747112612,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.34375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9963055553940492,
+            "area_proj_ratio": 1.0271159359338653,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9962030548225066,
+            "area_proj_ratio": 1.027472389761561,
+            "area_face_ratio": 1.3513264289234672
+          },
+          {
+            "offset_x": 0.40625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9961347211081448,
+            "area_proj_ratio": 1.0266826268049707,
+            "area_face_ratio": 1.3504467307029946
+          },
+          {
+            "offset_x": 0.4375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9961347211081448,
+            "area_proj_ratio": 1.0267172072570412,
+            "area_face_ratio": 1.3504467307029946
+          },
+          {
+            "offset_x": 0.46875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.996100554250964,
+            "area_proj_ratio": 1.0267112829872864,
+            "area_face_ratio": 1.3504467307029946
+          },
+          {
+            "offset_x": 0.5,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9960322205366022,
+            "area_proj_ratio": 1.0271861494396133,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.53125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9960322205366022,
+            "area_proj_ratio": 1.026990893761919,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.5625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9959638868222406,
+            "area_proj_ratio": 1.0265572294015255,
+            "area_face_ratio": 1.3504467307029946
+          },
+          {
+            "offset_x": 0.59375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9962713885368684,
+            "area_proj_ratio": 1.0268476618614601,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9964080559655918,
+            "area_proj_ratio": 1.0272745192667183,
+            "area_face_ratio": 1.3513264289234672
+          },
+          {
+            "offset_x": 0.65625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9964422228227726,
+            "area_proj_ratio": 1.0272680022268394,
+            "area_face_ratio": 1.3513264289234672
+          },
+          {
+            "offset_x": 0.6875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9962713885368684,
+            "area_proj_ratio": 1.0272621009351177,
+            "area_face_ratio": 1.3513264289234672
+          },
+          {
+            "offset_x": 0.71875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.996373889108411,
+            "area_proj_ratio": 1.0272726944644404,
+            "area_face_ratio": 1.3513264289234672
+          },
+          {
+            "offset_x": 0.75,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9961347211081448,
+            "area_proj_ratio": 1.026901863431047,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.78125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.995861386250698,
+            "area_proj_ratio": 1.0269401476049558,
+            "area_face_ratio": 1.350886579813231
+          },
+          {
+            "offset_x": 0.8125,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9958955531078788,
+            "area_proj_ratio": 1.026632067257699,
+            "area_face_ratio": 1.3504467307029946
+          },
+          {
+            "offset_x": 0.84375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.995861386250698,
+            "area_proj_ratio": 1.0262999182181465,
+            "area_face_ratio": 1.3500068815927584
+          },
+          {
+            "offset_x": 0.875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9957930525363362,
+            "area_proj_ratio": 1.025995938983159,
+            "area_face_ratio": 1.349567032482522
+          },
+          {
+            "offset_x": 0.90625,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.995861386250698,
+            "area_proj_ratio": 1.025981345549547,
+            "area_face_ratio": 1.349567032482522
+          },
+          {
+            "offset_x": 0.9375,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9960663873937832,
+            "area_proj_ratio": 1.0259966329389045,
+            "area_face_ratio": 1.349567032482522
+          },
+          {
+            "offset_x": 0.96875,
+            "offset_y": 0.0,
+            "offset_z": 0.0,
+            "volume_ratio": 0.9959980536794214,
+            "area_proj_ratio": 1.0259178162799383,
+            "area_face_ratio": 1.349567032482522
+          }
+        ],
+        "spreads": {
+          "volume_ratio": 0.0008200045723407712,
+          "area_proj_ratio": 0.0018028511545182813,
+          "area_face_ratio": 0.00219924555118145
+        },
+        "abs_errors": {
+          "volume_ratio": {
+            "baseline": 0.0037884034631981978,
+            "best": 0.0033869428913230193
+          },
+          "area_proj_ratio": {
+            "baseline": 0.02621956603505904,
+            "best": 0.025669538607042686
+          },
+          "area_face_ratio": {
+            "baseline": 0.3497869570376402,
+            "best": 0.34912718337228577
+          }
+        }
+      }
+    },
+    "robust_transverse_x_sweep_L240": {
+      "offset_y": 0.125,
+      "offset_z": 0.625,
+      "rows": [
+        {
+          "offset_x": 0.0,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.00344642854485,
+          "area_proj_ratio": 0.9994944851118508,
+          "area_face_ratio": 1.3262550296399982
+        },
+        {
+          "offset_x": 0.125,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.0033866365447837,
+          "area_proj_ratio": 0.9996256092627667,
+          "area_face_ratio": 1.3263649919175573
+        },
+        {
+          "offset_x": 0.25,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.0035062205449168,
+          "area_proj_ratio": 0.9996529094472111,
+          "area_face_ratio": 1.3263649919175573
+        },
+        {
+          "offset_x": 0.375,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.0033268445447172,
+          "area_proj_ratio": 0.9992364705693415,
+          "area_face_ratio": 1.325815180529762
+        },
+        {
+          "offset_x": 0.5,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.003284135973241,
+          "area_proj_ratio": 0.9999777567350762,
+          "area_face_ratio": 1.3264749541951164
+        },
+        {
+          "offset_x": 0.625,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.0033951782590789,
+          "area_proj_ratio": 0.9999362550455425,
+          "area_face_ratio": 1.3268048410277935
+        },
+        {
+          "offset_x": 0.75,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.0033268445447172,
+          "area_proj_ratio": 0.9995871303711377,
+          "area_face_ratio": 1.3263649919175573
+        },
+        {
+          "offset_x": 0.875,
+          "offset_y": 0.125,
+          "offset_z": 0.625,
+          "volume_ratio": 1.0034976788306216,
+          "area_proj_ratio": 0.9999773820846047,
+          "area_face_ratio": 1.3268048410277935
+        }
+      ],
+      "spreads": {
+        "volume_ratio": 0.00022208457167582907,
+        "area_proj_ratio": 0.0007412861657346559,
+        "area_face_ratio": 0.0009896604980315082
+      },
+      "abs_errors": {
+        "volume_ratio": {
+          "baseline": 0.003446428544850111,
+          "best": 0.0032841359732409536
+        },
+        "area_proj_ratio": {
+          "baseline": 0.0005055148881492055,
+          "best": 2.224326492383799e-05
+        },
+        "area_face_ratio": {
+          "baseline": 0.3262550296399982,
+          "best": 0.325815180529762
+        }
+      }
+    }
+  },
+  "summaries": [
+    {
+      "length_lu": 40.0,
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.1605114710052908,
+      "baseline_abs_error": 0.16051147100529084,
+      "best_phase": [
+        0.875,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.158666460717524,
+      "best_abs_error": 0.1586664607175241,
+      "improvement": 0.0018450102877667351,
+      "min": 1.158666460717524,
+      "max": 1.1881866253217923,
+      "spread": 0.029520164604268206,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 40.0,
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.0998992334885556,
+      "baseline_abs_error": 0.09989923348855556,
+      "best_phase": [
+        0.625,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.0897483881450138,
+      "best_abs_error": 0.08974838814501385,
+      "improvement": 0.010150845343541715,
+      "min": 1.0897483881450138,
+      "max": 1.102273845739634,
+      "spread": 0.012525457594620093,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 40.0,
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.4211524751734796,
+      "baseline_abs_error": 0.42115247517347965,
+      "best_phase": [
+        0.625,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.4132351911892262,
+      "best_abs_error": 0.41323519118922625,
+      "improvement": 0.007917283984253398,
+      "min": 1.4132351911892262,
+      "max": 1.429069759157733,
+      "spread": 0.015834567968506796,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 60.0,
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 0.9758054410855297,
+      "baseline_abs_error": 0.02419455891447031,
+      "best_phase": [
+        0.375,
+        0.0,
+        0.0
+      ],
+      "best_value": 0.981818807949362,
+      "best_abs_error": 0.01818119205063795,
+      "improvement": 0.006013366863832359,
+      "min": 0.9730720925110604,
+      "max": 0.981818807949362,
+      "spread": 0.008746715438301633,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 60.0,
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.0150445870399254,
+      "baseline_abs_error": 0.015044587039925394,
+      "best_phase": [
+        0.125,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.0104776427023423,
+      "best_abs_error": 0.010477642702342305,
+      "improvement": 0.00456694433758309,
+      "min": 1.0104776427023423,
+      "max": 1.0214519139590539,
+      "spread": 0.010974271256711576,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 60.0,
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.3283443129136205,
+      "baseline_abs_error": 0.32834431291362054,
+      "best_phase": [
+        0.125,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.3248255200317303,
+      "best_abs_error": 0.32482552003173026,
+      "improvement": 0.003518792881890276,
+      "min": 1.3248255200317303,
+      "max": 1.3389006915592918,
+      "spread": 0.014075171527561547,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 120.0,
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 0.9750537702275506,
+      "baseline_abs_error": 0.024946229772449424,
+      "best_phase": [
+        0.875,
+        0.0,
+        0.0
+      ],
+      "best_value": 0.9755321062280827,
+      "best_abs_error": 0.02446789377191727,
+      "improvement": 0.0004783360005321535,
+      "min": 0.9730720925110604,
+      "max": 0.9755321062280827,
+      "spread": 0.0024600137170223135,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 120.0,
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.051553200993586,
+      "baseline_abs_error": 0.05155320099358596,
+      "best_phase": [
+        0.625,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.0493757986557593,
+      "best_abs_error": 0.04937579865575925,
+      "improvement": 0.002177402337826706,
+      "min": 1.0493757986557593,
+      "max": 1.0530791504070303,
+      "spread": 0.0037033517512710112,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 120.0,
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.370129978386069,
+      "baseline_abs_error": 0.370129978386069,
+      "best_phase": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.367490883724651,
+      "best_abs_error": 0.3674908837246511,
+      "improvement": 0.0026390946614178734,
+      "min": 1.367490883724651,
+      "max": 1.3727690730474869,
+      "spread": 0.005278189322835747,
+      "counterexample": true,
+      "material_spread": true
+    },
+    {
+      "length_lu": 180.0,
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.0058115343252592,
+      "baseline_abs_error": 0.00581153432525916,
+      "best_phase": [
+        0.375,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.0053863467692306,
+      "best_abs_error": 0.0053863467692305544,
+      "improvement": 0.0004251875560286056,
+      "min": 1.0053863467692306,
+      "max": 1.0061152397224224,
+      "spread": 0.0007288929531918953,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 180.0,
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.0024258901991359,
+      "baseline_abs_error": 0.0024258901991358606,
+      "best_phase": [
+        0.625,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.0008290653540672,
+      "best_abs_error": 0.0008290653540672377,
+      "improvement": 0.0015968248450686229,
+      "min": 1.0008290653540672,
+      "max": 1.0037913477476776,
+      "spread": 0.002962282393610405,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 180.0,
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.3291262668873742,
+      "baseline_abs_error": 0.32912626688737423,
+      "best_phase": [
+        0.625,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.3271713819529907,
+      "best_abs_error": 0.32717138195299067,
+      "improvement": 0.0019548849343835606,
+      "min": 1.3271713819529907,
+      "max": 1.3310811518217578,
+      "spread": 0.003909769868767121,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 240.0,
+      "metric": "volume_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 0.9962115965368018,
+      "baseline_abs_error": 0.0037884034631981978,
+      "best_phase": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "best_value": 0.996613057108677,
+      "best_abs_error": 0.0033869428913230193,
+      "improvement": 0.0004014605718751785,
+      "min": 0.9957930525363362,
+      "max": 0.996613057108677,
+      "spread": 0.0008200045723407712,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 240.0,
+      "metric": "area_proj_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.026219566035059,
+      "baseline_abs_error": 0.02621956603505904,
+      "best_phase": [
+        0.875,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.025995938983159,
+      "best_abs_error": 0.025995938983158995,
+      "improvement": 0.00022362705190004384,
+      "min": 1.025995938983159,
+      "max": 1.027472389761561,
+      "spread": 0.001476450778401972,
+      "counterexample": true,
+      "material_spread": false
+    },
+    {
+      "length_lu": 240.0,
+      "metric": "area_face_ratio",
+      "baseline_phase": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline_value": 1.3497869570376402,
+      "baseline_abs_error": 0.3497869570376402,
+      "best_phase": [
+        0.875,
+        0.0,
+        0.0
+      ],
+      "best_value": 1.349567032482522,
+      "best_abs_error": 0.34956703248252197,
+      "improvement": 0.00021992455511821163,
+      "min": 1.349567032482522,
+      "max": 1.3513264289234672,
+      "spread": 0.001759396440945249,
+      "counterexample": true,
+      "material_spread": false
+    }
+  ],
+  "verdicts": {
+    "reproduction": true,
+    "max_reproduction_relative_difference": 1.5381955708772396e-15,
+    "x01_ladder_reproduction": true,
+    "max_x01_ladder_relative_difference": 8.871229026649825e-15,
+    "x94_extreme_reproduction": true,
+    "max_x94_extreme_relative_difference": 8.871229026649825e-15,
+    "M1_spread_L240_below_material": true,
+    "M2_spread_decays_from_L60": true,
+    "M3_improvement_L240_below_material": true,
+    "M4_decay_exponent_at_least_one": {
+      "volume_ratio": true,
+      "area_proj_ratio": true,
+      "area_face_ratio": true
+    },
+    "decay_exponents": {
+      "volume_ratio": 2.0859422674200436,
+      "area_proj_ratio": 1.1888775753935896,
+      "area_face_ratio": 1.1965216630693878
+    },
+    "disposition": "supported: the X04 material magnitude does not generalise to the L=240 grid"
+  }
+}
