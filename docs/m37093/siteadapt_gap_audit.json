@@ -1,0 +1,331 @@
+{
+  "generated_utc": "2026-12-31T04:52:44.674602+00:00",
+  "worktree_root": "/root/tp-agent/work/m37093",
+  "counts": {
+    "COVERED": 16,
+    "PARTIAL": 0,
+    "VERIFICATION_DEBT": 0,
+    "GAP": 0
+  },
+  "rows": [
+    {
+      "topic": "T01",
+      "title": "3D 核无 LAPACK 可导入",
+      "status": "COVERED",
+      "src_hits": [
+        "src/tensorlbm/solver3d.py",
+        "src/tensorlbm/linalg_safe.py"
+      ],
+      "test_hits": [
+        "test_no_lapack_import.py",
+        "test_solver3d.py",
+        "test_theme-siteadapt-1230-1815-50_no_lapack"
+      ],
+      "commit_evidence": 3,
+      "sample_commits": [
+        "bd6194558 m36911: DONE — T01-residual: eliminated 2× torch.linalg.vector_norm from pure-to",
+        "cb7d7397f m36874: DONE — T06 linalg_safe pure-torch fallback consistency: 411 pytest passe",
+        "903ef088a m36810: DONE — T06 linalg_safe 19x19 D3Q19 MRT 纯 torch 回退验证：16/16 测试通过，inverse r"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T02",
+      "title": "SME FP64 GEMM 基准打捞",
+      "status": "COVERED",
+      "src_hits": [
+        "benchmarks/sme_f64_gemm_benchmark.py"
+      ],
+      "test_hits": [
+        "test_sme_f64_gemm.py",
+        "test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit",
+        "test_theme-siteadapt-1230-0126-67_sme_timing_contract"
+      ],
+      "commit_evidence": 3,
+      "sample_commits": [
+        "23b188b67 m37026: DONE — 修复 SME FP64/BF16 GEMM 输出契约：旧门 8/8 存储别名放行、FP64 3/3 非张量异常；新门 8/8 别名",
+        "fb708c449 m37003: DONE — implementation complete, pending independent verification — SME a",
+        "5dafa0c82 m36807: DONE — SME benchmarks reject 18/18 timed no-write faults; 175 tests pass"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 1
+    },
+    {
+      "topic": "T03",
+      "title": "BF16 GEMM 算子等价性",
+      "status": "COVERED",
+      "src_hits": [
+        "benchmarks/sme_bf16_gemm_benchmark.py",
+        "benchmarks/portable_bf16_fp64_gemm_history"
+      ],
+      "test_hits": [
+        "test_sme_bf16_gemm.py",
+        "test_theme-adapp-1230-0019-40_bf16_bound",
+        "test_theme-adapp-1230-1024-11_bf16_long_horizon",
+        "test_theme-siteadapt-1230-2104-76_bf16_collision_bound"
+      ],
+      "commit_evidence": 4,
+      "sample_commits": [
+        "11c2bda5e m37072: DONE — T03 BF16 碰撞算子对 FP64 参考的科学误差界 + 200 步稳定性（15 测试全绿）",
+        "23b188b67 m37026: DONE — 修复 SME FP64/BF16 GEMM 输出契约：旧门 8/8 存储别名放行、FP64 3/3 非张量异常；新门 8/8 别名",
+        "5583ee94a m37008: DONE — exact FP64-to-BF16 RNE fixes 50000/50000 double-rounding probes;"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T04",
+      "title": "多节点快速路径诊断",
+      "status": "COVERED",
+      "src_hits": [
+        "tools/theme-siteadapt-1229-1651-07_multinode_request_audit.py",
+        "tools/theme-siteadapt-1230-1136-47_multinode_diag.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1229-1651-07_multinode_request_audit",
+        "test_theme-siteadapt-1229-1651-07_multinode_smoke"
+      ],
+      "commit_evidence": 0,
+      "sample_commits": [],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T05",
+      "title": "节点批次自判工具",
+      "status": "COVERED",
+      "src_hits": [
+        "tools/t05_node_batch_detect.py",
+        "tools/siteadapt_node_class.py"
+      ],
+      "test_hits": [
+        "test_t05_node_batch_detect.py",
+        "test_siteadapt_node_class.py",
+        "test_theme-siteadapt-1229-1931-28-node-class-contract"
+      ],
+      "commit_evidence": 0,
+      "sample_commits": [],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T06",
+      "title": "linalg_safe 纯 torch 回退",
+      "status": "COVERED",
+      "src_hits": [
+        "src/tensorlbm/linalg_safe.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1230-1642-87-t06-linalg-fallback-consistency",
+        "test_linalg_jacobi_finalize_seam"
+      ],
+      "commit_evidence": 2,
+      "sample_commits": [
+        "cb7d7397f m36874: DONE — T06 linalg_safe pure-torch fallback consistency: 411 pytest passe",
+        "903ef088a m36810: DONE — T06 linalg_safe 19x19 D3Q19 MRT 纯 torch 回退验证：16/16 测试通过，inverse r"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T07",
+      "title": "混合精度稳定性",
+      "status": "COVERED",
+      "src_hits": [
+        "benchmarks/portable_bf16_fp64_gemm_history"
+      ],
+      "test_hits": [
+        "test_theme-adapp-1230-1024-11_bf16_long_horizon",
+        "test_theme-adapp-1230-1335-01_bf16_evidence_audit"
+      ],
+      "commit_evidence": 4,
+      "sample_commits": [
+        "11c2bda5e m37072: DONE — T03 BF16 碰撞算子对 FP64 参考的科学误差界 + 200 步稳定性（15 测试全绿）",
+        "23b188b67 m37026: DONE — 修复 SME FP64/BF16 GEMM 输出契约：旧门 8/8 存储别名放行、FP64 3/3 非张量异常；新门 8/8 别名",
+        "5583ee94a m37008: DONE — exact FP64-to-BF16 RNE fixes 50000/50000 double-rounding probes;"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T08",
+      "title": "FP64/混合精度吞吐回归表",
+      "status": "COVERED",
+      "src_hits": [
+        "benchmarks/lbm_micro_gemm_bench.py"
+      ],
+      "test_hits": [
+        "test_lbm_micro_gemm_bench.py"
+      ],
+      "commit_evidence": 14,
+      "sample_commits": [
+        "d684376f5 Merge pull request #4551 from cxs503/governance/t08-witness-evidence-20261231",
+        "97b0c100e m36852: DONE — T12 BLAS thread-binding guide + micro benchmark + 25 tests (25/25",
+        "8d632716e Governance: index the T08 witnessed GEMM evidence"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T09",
+      "title": "作业产物卫生",
+      "status": "COVERED",
+      "src_hits": [
+        "tools/theme-siteadapt-1229-1538-54_artifact_pack.py",
+        "tools/theme-siteadapt-1229-2219-59_pack_source_guard.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1229-1538-54_artifact_pack",
+        "test_theme-siteadapt-1229-2219-59_pack_source_guard"
+      ],
+      "commit_evidence": 3,
+      "sample_commits": [
+        "0270cccb6 m37079: TensorLBM 轮子冒烟套件新增 D3Q27 BGK 生产单步与无 LAPACK 双进程复跑：两模式各 6/6，208 测试通过，canon",
+        "55cc496b5 m36974: DONE — X235 rejects 12/12 merged-artifact output mutations; 76 tests pas",
+        "422ab42b6 Add full-package wall topology, force ledger and scope rejection tests"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T10",
+      "title": "GEMM 路径与 eager/向量化一致性",
+      "status": "COVERED",
+      "src_hits": [
+        "src/tensorlbm/gemm_collision.py",
+        "src/tensorlbm/gemm_step.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1230-1842-71_gemm_path_consistency",
+        "test_gemm_step.py"
+      ],
+      "commit_evidence": 2,
+      "sample_commits": [
+        "3508e4e46 m36962: DONE — GEMM path consistency: gemm_collision vs gemm_step agree to 6.6e-",
+        "cb7d7397f m36874: DONE — T06 linalg_safe pure-torch fallback consistency: 411 pytest passe"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T11",
+      "title": "壁面模型基础对照",
+      "status": "COVERED",
+      "src_hits": [
+        "benchmarks/suboff_fast_cpu_node.py"
+      ],
+      "test_hits": [
+        "test_suboff_fast_cpu_node_smoke.py"
+      ],
+      "commit_evidence": 9,
+      "sample_commits": [
+        "7345f3e22 m37058: DONE — implementation complete, pending independent verification — wall-",
+        "b9bb0cade Merge pull request #4448 from cxs503/academy/ac-csf-stationary-wall-20261231",
+        "3523cb296 m36987: DONE — implementation complete, pending independent verification — wall-"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 3
+    },
+    {
+      "topic": "T12",
+      "title": "线程/NUMA 指南泛化",
+      "status": "COVERED",
+      "src_hits": [
+        "benchmarks/theme_siteadapt_1230_1640_96_blas_bind_micro.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1230-1640-96_blas_bind_micro"
+      ],
+      "commit_evidence": 5,
+      "sample_commits": [
+        "97b0c100e m36852: DONE — T12 BLAS thread-binding guide + micro benchmark + 25 tests (25/25",
+        "09ab501ae m36899: DONE — X218 audits X212 snapshot binding: 12/12 false accepts, 12/12 str",
+        "d85c66d26 m36802: DONE — X199 finds 12/12 X188 source-binding false accepts; strict gate r"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T13",
+      "title": "轮子冒烟套件",
+      "status": "COVERED",
+      "src_hits": [
+        "tools/theme-siteadapt-1230-1249-77_d3q19_wheel_smoke.py",
+        "tools/theme-siteadapt-1230-2114-83_d3q27_wheel_smoke.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1230-1249-77_d3q19_wheel_smoke",
+        "test_theme-siteadapt-1230-2114-83_d3q27_wheel_smoke"
+      ],
+      "commit_evidence": 1,
+      "sample_commits": [
+        "f6fc623ee m36761: DONE — Production D3Q19 wheel smoke passes 5/5 checks; 65 tests pass. Ad"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T14",
+      "title": "整机混合算力示范设计",
+      "status": "COVERED",
+      "src_hits": [
+        "tools/theme-siteadapt-1230-1929-02_t14_snapshot_gate.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1230-1929-02_t14_snapshot_gate"
+      ],
+      "commit_evidence": 7,
+      "sample_commits": [
+        "36a58eb09 m37088: DONE — implementation complete, pending independent verification — T14 s",
+        "56270f4e9 m37080: DONE — X259 finds 8/8 mixed-key crashes in X253; strict gate rejects 8/8",
+        "de2e0ac40 m36994: DONE — implementation complete, pending independent verification — T14 s"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 2
+    },
+    {
+      "topic": "T15",
+      "title": "大文件与快照卫生",
+      "status": "COVERED",
+      "src_hits": [
+        "tools/theme-siteadapt-1230-1632-81_snapshot_ratchet.py",
+        "tools/theme-siteadapt-1230-0947-98_repo_hygiene_ratchet.py"
+      ],
+      "test_hits": [
+        "test_theme-siteadapt-1230-1632-81_snapshot_ratchet",
+        "test_theme-siteadapt-1230-0947-98_repo_hygiene_ratchet",
+        "test_theme-siteadapt-1230-1309-86_index_ratchet"
+      ],
+      "commit_evidence": 2,
+      "sample_commits": [
+        "09ab501ae m36899: DONE — X218 audits X212 snapshot binding: 12/12 false accepts, 12/12 str",
+        "93bef8d44 Retire reintroduced claims and themes roots and archive source snapshot"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    },
+    {
+      "topic": "T16",
+      "title": "GEMM 接进 SUBOFF 生产快速路径",
+      "status": "COVERED",
+      "src_hits": [
+        "src/tensorlbm/gemm_step.py",
+        "benchmarks/suboff_common_gemm_dispatch_history"
+      ],
+      "test_hits": [
+        "test_suboff_common_gemm_matrices.py",
+        "test_suboff_fast_cpu_node_smoke.py"
+      ],
+      "commit_evidence": 14,
+      "sample_commits": [
+        "b867df73c m37046: DONE — 加固可微 SUBOFF Cd 归一化入口：旧码 35/42 类非法输入静默返回、7/42 类非契约异常；新码 42/42 Valu",
+        "edf1939e3 m36992: DONE — AD fast-path minimal example + guide, pending independent verific",
+        "f74712ef5 m36999: DONE — SUBOFF fast-path multiplier gate rejects 50/50 invalid cases; 200"
+      ],
+      "pending_independent_verification": false,
+      "pending_verification_commits": 0
+    }
+  ],
+  "verification_debt_total": 6
+}
