@@ -1,0 +1,77 @@
+{
+  "task_key": "theme-siteadapt-1231-0441-14",
+  "gate_rel_max_error": 0.0025,
+  "gate_fp64_vs_fsum": 1e-12,
+  "results": [
+    {
+      "shape": [
+        19,
+        19,
+        19
+      ],
+      "sme_vs_portable": 0.002186821074569108,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.002186821074569108
+    },
+    {
+      "shape": [
+        19,
+        19,
+        64
+      ],
+      "sme_vs_portable": 0.002244276388807899,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.002244276388807899
+    },
+    {
+      "shape": [
+        64,
+        19,
+        19
+      ],
+      "sme_vs_portable": 0.002157600072146671,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.002157600072146671
+    },
+    {
+      "shape": [
+        37,
+        518,
+        4096
+      ],
+      "sme_vs_portable": 0.002311333350956956,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.002311333350956956
+    },
+    {
+      "shape": [
+        8,
+        13,
+        17
+      ],
+      "sme_vs_portable": 0.001477544504583825,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.001477544504583825
+    },
+    {
+      "shape": [
+        100,
+        256,
+        128
+      ],
+      "sme_vs_portable": 0.0019722056542501075,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.0019722056542501075
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "sme_vs_portable": 0.0021141649048625794,
+      "portable_vs_fsum": 0.0,
+      "sme_vs_fsum": 0.0021141649048625794
+    }
+  ]
+}
