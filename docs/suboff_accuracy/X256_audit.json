@@ -1,0 +1,33 @@
+{
+  "total_steps": 500,
+  "gate_pct": 5.0,
+  "ct_ref": 0.003142,
+  "windows": [
+    {
+      "window_size": 100,
+      "mean_ct": 0.0032172319327229376,
+      "std_ct": 3.324022170720897e-05,
+      "trend_slope": -2.82962925991317e-09,
+      "err_pct": 2.3943963310928638,
+      "pass_gate": true
+    },
+    {
+      "window_size": 200,
+      "mean_ct": 0.0032182160729542163,
+      "std_ct": 3.058716575928619e-05,
+      "trend_slope": -1.225942795389946e-08,
+      "err_pct": 2.4257184262958784,
+      "pass_gate": true
+    },
+    {
+      "window_size": 500,
+      "mean_ct": 0.0032129098497899753,
+      "std_ct": 3.123141440178086e-05,
+      "trend_slope": 3.613598288077587e-08,
+      "err_pct": 2.256837994588652,
+      "pass_gate": true
+    }
+  ],
+  "final_verdict": "PASS",
+  "max_shift_from_full": 5.306223164241054e-06
+}
