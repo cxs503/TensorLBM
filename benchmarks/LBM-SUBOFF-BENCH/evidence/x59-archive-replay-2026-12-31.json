@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:LBM-SUBOFF-BENCH",
+  "archive_lane": "X59",
+  "observed_main": "248091dc1a7d32fae373751309c5ee4ccf98f3be",
+  "observed_main_tree": "2711c37fade63c6f2bc0fa542ee821bf580347a7",
+  "original_inputs": {
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": {
+      "git_blob": "524dd2c8cbbb30c6f9052454548ae535c48c2faa",
+      "sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+      "bytes": 43801
+    },
+    "docs/suboff_accuracy/X48_fast_force_ct.json": {
+      "git_blob": "143a6b719cf6811f529edfab22a690246017642a",
+      "sha256": "d1abd08bd616269d08509ba9f1de2fbbe39c9f8867ff19d7468fa352f5f05a19",
+      "bytes": 71286
+    },
+    "docs/suboff_accuracy/X49_stationarity_aware_results.json": {
+      "git_blob": "c671005b04c3d9e7ef17b9bb1d41cd879bbb827a",
+      "sha256": "d086493e3136a0c1e103c08486503cef03cff68f9484f07bd886ac76d29ecbc0",
+      "bytes": 19973
+    },
+    "tools/suboff_accuracy/x59_archive_audit.py": {
+      "git_blob": "0367b6e2d13513496c62e9d68df1529fa8e95cfb",
+      "sha256": "4b3ba9b23ef8608358541eca256bb3878adb1380ed395face6a1ce4b955c3e15",
+      "bytes": 10768
+    },
+    "docs/suboff_accuracy/X59_archive_audit.json": {
+      "git_blob": "a0ae4f9b772b34148bdc6a1b31c6766bcc8656dd",
+      "sha256": "52e6149756429343776bdb671c48886071cd0b76f03c6c707a989ecbbb578d81",
+      "bytes": 2936
+    },
+    "docs/suboff_accuracy/X59_archive_audit.md": {
+      "git_blob": "18aed71ef9a57c25d7a916abe62534114739bdab",
+      "sha256": "309b58f9ac74414197e8df4f283b30210b582107cb4c2dfebb0d6b6cc2fe00ea",
+      "bytes": 1294
+    }
+  },
+  "candidate_audit_git_blob": "05b22e2018f35fdfc0d793bd2abc12ea4fe7f145",
+  "command": "python3 tools/suboff_accuracy/x59_archive_audit.py --check",
+  "full_original": {
+    "exit_code": 1,
+    "stdout": "\"FAIL\"\n",
+    "stderr": ""
+  },
+  "full_candidate": {
+    "exit_code": 1,
+    "stdout": "\"FAIL\"\n",
+    "stderr": ""
+  },
+  "empty_original": {
+    "exit_code": 0,
+    "stdout": "\"PASS\"\n",
+    "stderr": ""
+  },
+  "empty_candidate": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "X59 archive audit missing evidence rows for: benchmarks/LBM-SUBOFF-BENCH/results.json, docs/suboff_accuracy/X48_fast_force_ct.json, docs/suboff_accuracy/X49_stationarity_aware_results.json\n"
+  },
+  "partial_candidate": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "X59 archive audit missing evidence rows for: docs/suboff_accuracy/X49_stationarity_aware_results.json\n"
+  },
+  "targeted_test": {
+    "command": "python3 -m pytest -q -p no:cacheprovider tests/test_suboff_x59_archive_audit.py",
+    "exit_code": 0,
+    "stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.07s\n"
+  },
+  "regenerated_original_json_and_markdown_byte_identical": true,
+  "archived_rows": 12,
+  "unique_run_ids": 8,
+  "rows_by_source": {
+    "bench/results.json": 4,
+    "X48_fast_force_ct": 4,
+    "X49_stationarity_aware": 4
+  },
+  "stationary_rows": 0,
+  "scope": "Replay of the archived audit using three tracked summary sources. Four S0 identities appear in two sources. No raw-flow histories were recomputed by this CLI and no solver was run. The published S0 resistance verdict is unchanged."
+}
