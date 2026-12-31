@@ -1,0 +1,53 @@
+{
+  "task_key": "theme-siteadapt-1231-0441-13",
+  "schema": "tensorlbm.siteadapt.t08-flop-fix.v1",
+  "generated_utc": "2026-12-31T09:40:00Z",
+  "matrix_shapes": {
+    "P_shape": [4, 19],
+    "M_shape": [19, 29],
+    "flop_P_per_cell": 152,
+    "flop_M_per_cell": 1102,
+    "flop_K_per_cell": 7,
+    "actual_total_per_cell": 1261,
+    "t08_claimed_per_cell": 1834,
+    "t08_claimed_M_per_cell": 1682,
+    "overestimate_ratio": 1.4544012688342585
+  },
+  "container_measurements": {
+    "grid": 8,
+    "steps": 20,
+    "fp64": {
+      "elapsed_s_mean": 0.0718,
+      "measured_steps_per_sec_mean": 278.7,
+      "theoretical_throughput_gflops": 0.188,
+      "t08_claimed_throughput_gflops": 0.513
+    },
+    "bf16": {
+      "elapsed_s_mean": 0.0721,
+      "measured_steps_per_sec_mean": 277.4,
+      "theoretical_throughput_gflops": 0.180,
+      "t08_claimed_throughput_gflops": 0.505
+    }
+  },
+  "defect": {
+    "id": "t08-flop-accounting-1834",
+    "impact": "throughput_gflops in the merged T08 regression micro-benchmark overstates the packed-form D3Q19 BGK collision work by 45.4% (M is 19x29, not 29x29); the regression gate becomes insensitive to slow paths by the same factor",
+    "status": "fixed-pending-verification"
+  },
+  "fix": {
+    "files": [
+      "benchmarks/theme-siteadapt-1231-0441-13_t08_flop_verify.py",
+      "benchmarks/theme-siteadapt-1231-0441-13_t08_corrected_micro.py",
+      "tests/test_theme_siteadapt_1231_0441_13_t08_flop_fix.py"
+    ],
+    "corrected_flop_per_cell": 1261,
+    "primary_metric": "measured_steps_per_sec",
+    "theoretical_flag": true
+  },
+  "tests": {
+    "command": "python3 -m pytest tests/test_theme_siteadapt_1231_0441_13_t08_flop_fix.py -v",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  }
+}
