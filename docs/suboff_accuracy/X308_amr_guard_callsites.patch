@@ -1,0 +1,28 @@
+--- a/tests/test_suboff_amr_observer_bracket.py
++++ b/tests/test_suboff_amr_observer_bracket.py
+@@ -192,6 +192,7 @@
+         nz=48,
+         hull_length=48.0,
+         hull_type="BARE_HULL",
++        ct_reference=0.0,  # no experimental reference declared for this synthetic micro-run
+         l1_wall_margin=3,
+         l1_wake_cells=8,
+         cv_margin=2,
+@@ -382,6 +383,7 @@
+ 
+ config = SuboffAMRWallModelConfig(
+     nx=96, ny=48, nz=48, hull_length=48.0, hull_type="BARE_HULL",
++    ct_reference=0.0,  # no experimental reference declared for this synthetic micro-run
+     l1_wall_margin=3, l1_wake_cells=8, cv_margin=2, steps=3, warmup_steps=0,
+     ramp_steps=4, wall_diagnostic_interval=1, device="cpu",
+     fine_wall_chains=False, seal_solid_mode="eroded_core",
+--- a/tests/test_suboff_amr_wallmodel_runner_f5.py
++++ b/tests/test_suboff_amr_wallmodel_runner_f5.py
+@@ -45,6 +45,7 @@
+         nz=48,
+         hull_length=48.0,
+         hull_type="BARE_HULL",
++        ct_reference=0.0,  # no experimental reference declared for this synthetic micro-run
+         l1_wall_margin=3,
+         l1_wake_cells=8,
+         cv_margin=2,

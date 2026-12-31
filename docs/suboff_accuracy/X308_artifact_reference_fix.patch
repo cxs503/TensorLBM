@@ -1,0 +1,80 @@
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json
+@@ -13425,7 +13425,7 @@
+     "Ct_cv": 0.11180782894106057,
+     "Ct_fric": 0.004667553150790324,
+     "Ct_wall_total": -0.11682817696486363,
+-    "ct_reference": 0.003667,
++    "ct_reference": 0.0031420662705313055,
+     "diverged_at_step": null,
+     "drag_stationarity": {
+       "autocorrelation_standard_error_pct": 222.68116772721115,
+@@ -13460,7 +13460,7 @@
+     "maximum_positivity_limited_fraction": 0.022314814814814815,
+     "observer_difference_pct": 337.8412544713993,
+     "reference_area": 284.1883657964337,
+-    "reference_error_pct": 2949.0272413706184,
++    "reference_error_pct": 3458.417274316576,
+     "steps_completed": 1200,
+     "wall_stress_applicability": {
+       "maximum_rejected_fraction": 0.0,
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json
+@@ -16270,7 +16270,7 @@
+     "Ct_cv": 0.07815020425913304,
+     "Ct_fric": 0.0031879555594616182,
+     "Ct_wall_total": 0.06685161858052562,
+-    "ct_reference": 0.003667,
++    "ct_reference": 0.0031420662705313055,
+     "diverged_at_step": null,
+     "drag_stationarity": {
+       "autocorrelation_standard_error_pct": 311.40764298483305,
+@@ -16305,7 +16305,7 @@
+     "maximum_positivity_limited_fraction": 0.0069375,
+     "observer_difference_pct": 279.26426914068145,
+     "reference_area": 505.2237614158821,
+-    "reference_error_pct": 2031.1754638432787,
++    "reference_error_pct": 2387.223296086568,
+     "steps_completed": 1200,
+     "wall_stress_applicability": {
+       "maximum_rejected_fraction": 0.0,
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json
+@@ -16270,7 +16270,7 @@
+     "Ct_cv": 0.07492496150260548,
+     "Ct_fric": 0.002865612373242941,
+     "Ct_wall_total": 0.031176293070720326,
+-    "ct_reference": 0.003667,
++    "ct_reference": 0.002991973287928694,
+     "diverged_at_step": null,
+     "drag_stationarity": {
+       "autocorrelation_standard_error_pct": 50.40730558173681,
+@@ -16305,7 +16305,7 @@
+     "maximum_positivity_limited_fraction": 0.0054609375,
+     "observer_difference_pct": 290.96864099040744,
+     "reference_area": 505.2237614158821,
+-    "reference_error_pct": 1943.2222934989222,
++    "reference_error_pct": 2404.1988778741775,
+     "steps_completed": 1200,
+     "wall_stress_applicability": {
+       "maximum_rejected_fraction": 0.0,
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json
+@@ -16274,7 +16274,7 @@
+     "Ct_cv": 0.035875263147258175,
+     "Ct_fric": 0.0025314065641701983,
+     "Ct_wall_total": 0.01172570502728306,
+-    "ct_reference": 0.003667,
++    "ct_reference": 0.002839277854784622,
+     "diverged_at_step": null,
+     "drag_stationarity": {
+       "autocorrelation_standard_error_pct": 1.177836040742706,
+@@ -16309,7 +16309,7 @@
+     "maximum_positivity_limited_fraction": 7.8125e-06,
+     "observer_difference_pct": 340.8964236606653,
+     "reference_area": 505.2237614158821,
+-    "reference_error_pct": 2506.030465213586,
++    "reference_error_pct": 1163.5347782818374,
+     "steps_completed": 900,
+     "wall_stress_applicability": {
+       "maximum_rejected_fraction": 0.0,
