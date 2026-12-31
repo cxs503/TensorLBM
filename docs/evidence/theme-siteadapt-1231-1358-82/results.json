@@ -1,0 +1,71 @@
+{
+  "case": {
+    "lattice": "D3Q19",
+    "grid": [
+      8,
+      10,
+      20
+    ],
+    "sphere": {
+      "center": [
+        6.0,
+        5.0,
+        4.0
+      ],
+      "radius": 2.3,
+      "epsilon": 0.25
+    },
+    "u_in": 0.08,
+    "tau": 0.5036,
+    "rho0": 1.0,
+    "steps": 50,
+    "seed": 23,
+    "closures": "equilibrium inlet / copy outlet / free-slip walls"
+  },
+  "gate": {
+    "cd_rel_tol": 1e-10,
+    "e_rel_tol": 1e-10
+  },
+  "eager": {
+    "cd": 18.457280648718122,
+    "energy": 1596.8915486877609,
+    "drag_x": 0.9815744354264136,
+    "wall_s": 0.6301095485687256
+  },
+  "arms": [
+    {
+      "form": "split",
+      "cd": 18.457280648718122,
+      "cd_ref": 18.457280648718122,
+      "cd_rel_diff": 0.0,
+      "energy": 1596.8915486877609,
+      "energy_ref": 1596.8915486877609,
+      "energy_rel_diff": 0.0,
+      "cd_pass": true,
+      "energy_pass": true,
+      "wall_s": 0.6040763854980469
+    },
+    {
+      "form": "packed",
+      "cd": 18.45728064871813,
+      "cd_ref": 18.457280648718122,
+      "cd_rel_diff": 3.849661005232903e-16,
+      "energy": 1596.8915486877606,
+      "energy_ref": 1596.8915486877609,
+      "energy_rel_diff": 1.423851705083388e-16,
+      "cd_pass": true,
+      "energy_pass": true,
+      "wall_s": 0.89133620262146
+    }
+  ],
+  "non_trivial": {
+    "max_state_diff": 2.4980018054066022e-15,
+    "paths_differ": true
+  },
+  "all_pass": true,
+  "env": {
+    "python": "3.11.6",
+    "torch": "2.7.1",
+    "device": "cpu"
+  }
+}
