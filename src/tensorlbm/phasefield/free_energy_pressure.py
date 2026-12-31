@@ -115,8 +115,8 @@ class FreeEnergyBinaryParams:
 
     @property
     def mobility(self) -> float:
-        """Cahn-Hilliard mobility ``M = Gamma (tau_phi - 1/2) cs^2``."""
-        return self.Gamma * (self.tau_phi - 0.5) * CS2
+        """Long-wave CH mobility: moving weights have second moment I, not cs^2 I."""
+        return self.Gamma * (self.tau_phi - 0.5)
 
 
 # --------------------------------------------------------------------------- #
