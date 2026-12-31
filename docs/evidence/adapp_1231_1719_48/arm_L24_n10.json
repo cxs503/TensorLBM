@@ -1,0 +1,102 @@
+{
+  "schema": "tensorlbm.suboff.t09-ranking-audit.v1",
+  "L": 24.0,
+  "n_steps": 10,
+  "dtype": "float64",
+  "world_size": 1,
+  "grid": [
+    50,
+    50,
+    144
+  ],
+  "theta": {
+    "r_over_l": 0.15,
+    "sail_scale": 1.0,
+    "fin_scale": 1.0,
+    "l_over_d_mult": 1.0,
+    "nose_len_mult": 1.0,
+    "stern_len_mult": 1.0,
+    "sail_x_mult": 1.0
+  },
+  "J": 3745.4556246638413,
+  "cs": 3745.4556246638413,
+  "dv": 793.4294283832713,
+  "volume": 794.4294283832713,
+  "wetted_area": 487.63577603221904,
+  "grad_volume": {
+    "r_over_l": 10132.318402972474,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": -1318.5350722639241,
+    "nose_len_mult": -61.589338696873476,
+    "stern_len_mult": -139.60957803948324,
+    "sail_x_mult": 0.0
+  },
+  "grads": {
+    "r_over_l": 32654.17881661108,
+    "sail_scale": 0.0,
+    "fin_scale": 0.0,
+    "l_over_d_mult": -4118.7258369927295,
+    "nose_len_mult": -304.36795071326287,
+    "stern_len_mult": -496.21509455113534,
+    "sail_x_mult": 0.0
+  },
+  "fd": {
+    "r_over_l": {
+      "rel_step": 0.0001,
+      "J_plus": 3745.945437755845,
+      "J_minus": 3744.965812457392,
+      "g_fd": 32654.17661509673,
+      "g_ad": 32654.17881661108,
+      "rel_err": 6.741906939547115e-08
+    },
+    "l_over_d_mult": {
+      "rel_step": 0.0001,
+      "J_plus": 3745.0437784059923,
+      "J_minus": 3745.8675235123687,
+      "g_fd": -4118.725531882319,
+      "g_ad": -4118.7258369927295,
+      "rel_err": 7.407883468922284e-08
+    },
+    "nose_len_mult": {
+      "rel_step": 0.0001,
+      "J_plus": 3745.4251887244814,
+      "J_minus": 3745.4860623145278,
+      "g_fd": -304.36795023206287,
+      "g_ad": -304.36795071326287,
+      "rel_err": 1.5809811879334685e-09
+    },
+    "stern_len_mult": {
+      "rel_step": 0.0001,
+      "J_plus": 3745.4060033365195,
+      "J_minus": 3745.5052463611837,
+      "g_fd": -496.2151233212353,
+      "g_ad": -496.21509455113534,
+      "rel_err": 5.7979090670950145e-08
+    }
+  },
+  "ad_fwd_s": 2.3415335826575756,
+  "ad_bwd_s": 3.4602895714342594,
+  "wall_s": 18.97886022180319,
+  "threads": 8,
+  "cfg": {
+    "L": 24.0,
+    "n_steps": 10,
+    "re": 100.0,
+    "u_in": 0.05,
+    "rho0": 1.0,
+    "epsilon": 0.3,
+    "probe_start": 0,
+    "init": "rest",
+    "solver": "gemm",
+    "form": "split",
+    "weight_mode": "sdf",
+    "checkpoint": false,
+    "wall_method": "free-slip",
+    "device": "cpu",
+    "dtype": "float64",
+    "mults": {},
+    "backward_precision": "float64"
+  },
+  "rel_step": 0.0001
+}
