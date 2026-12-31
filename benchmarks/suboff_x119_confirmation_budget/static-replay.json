@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:suboff_x119_confirmation_budget",
+  "observed_main": "41ccd917d7e4282a8d0ad011f0a45fef7a59d1ba",
+  "main_git_tree": "ee55122156651fbca66e633c13ddcda142a90d68",
+  "top_level_directories_added": [],
+  "top_level_directories_removed": [],
+  "checked_assets": [
+    {
+      "path": "tools/suboff_accuracy/x119_confirm_budget.py",
+      "git_blob": "fed8eed93249f91fa6b0c1499d4d600717e7369d",
+      "sha256": "1dfbac0ca7c50071fd6ab02fe86e81118f7dae8960ae9b8ff6c1359711379fbe",
+      "size_bytes": 31516
+    },
+    {
+      "path": "src/tensorlbm/suboff_fast_cpu.py",
+      "git_blob": "1f482a62c84e3a1833445173b91d6c6bcd3917f5",
+      "sha256": "c31f41977cff8a7e3fee5e432f2323816bbb1185506fc1ac75ef9ec0fb7ce15c",
+      "size_bytes": 37486
+    },
+    {
+      "path": "docs/suboff_accuracy/X119_confirm_budget.json",
+      "git_blob": "97ff5282c2b2307d5cb7d8f89661fcba418ecca3",
+      "sha256": "7ac2f45dd460a1d030ccc2d82f1424a953f2457f6ffc877e3a5040b996dd8041",
+      "size_bytes": 15713
+    },
+    {
+      "path": "docs/suboff_accuracy/X119_confirm_budget.md",
+      "git_blob": "3b40d85e498f4778068587b3c593158ea91431b0",
+      "sha256": "e88a2f0118e0ebc3cbce5a6a0695f9c18721f63ecd85f9ea0c57da5d6c0d5cb7",
+      "size_bytes": 3193
+    },
+    {
+      "path": "docs/suboff_accuracy/X296_x119_regen.json",
+      "git_blob": "f958dcda71216d677d66fd76bfa9a4f474f0c7b4",
+      "sha256": "c9d770a5fefcb42fb8a364a0b0bcc55d8f0e08191c3af1f51db0b3f91d6142bd",
+      "size_bytes": 15713
+    },
+    {
+      "path": "docs/suboff_accuracy/X296_x119_regen.md",
+      "git_blob": "3b40d85e498f4778068587b3c593158ea91431b0",
+      "sha256": "e88a2f0118e0ebc3cbce5a6a0695f9c18721f63ecd85f9ea0c57da5d6c0d5cb7",
+      "size_bytes": 3193
+    },
+    {
+      "path": "docs/suboff_accuracy/X296_x119_evidence_regen.json",
+      "git_blob": "832486a2ae3c84fc9ec32a0d8a2e64653cf4dd13",
+      "sha256": "b0acecd331cedbb499f8d8b22aced298851efa5cad1edebf264df6f0fca0cde9",
+      "size_bytes": 1493
+    },
+    {
+      "path": "docs/suboff_accuracy/X296_x119_evidence_regen.md",
+      "git_blob": "7537209587226c539e52ed8003a7f318ea99c864",
+      "sha256": "36943f85c4cbdcd7f2feb98710998c4303671be2e69ed4161069627b533fa946",
+      "size_bytes": 5416
+    },
+    {
+      "path": "docs/suboff_accuracy/X296_x119_regen.patch",
+      "git_blob": "192e23433c2a4361804734f40966d7f3a0830ecf",
+      "sha256": "eea6b0c4ba14a0d19d3bfa87a67b578065c52da03157450e032e62a8ad42a7a1",
+      "size_bytes": 564
+    },
+    {
+      "path": "docs/evidence/bench_l2401/node-A.json",
+      "git_blob": "e74693c2e61d935ec65c7f23908e7d085b60c833",
+      "sha256": "d447889b159036fbb3511c8ad774a1c02e1c95b72e52433e45d259f54f615331",
+      "size_bytes": 10254
+    },
+    {
+      "path": "docs/evidence/bench_l2401/node-B.json",
+      "git_blob": "94beeafabcc81006696764b5698cefbd7c8c1960",
+      "sha256": "e7ed582adeccace031a54cc1deb37119c47517344bb7c5fe5ed942b85d414a54",
+      "size_bytes": 10244
+    },
+    {
+      "path": "docs/evidence/bench_l2401/node-C.json",
+      "git_blob": "7da483c08f6f8e37e92d414c76cf0e5d8c230a0c",
+      "sha256": "ea6f9a1958710def515d6a223b0f822780e71c6627ede899c92550e42fcd2ad5",
+      "size_bytes": 10248
+    },
+    {
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+      "git_blob": "8b18c6836562eed2f2b7fdfac1a54fb2a380a494",
+      "sha256": "ae8dd9df7c0397cd45467caa449770ee86ace04d17184e1498127534229a4adf",
+      "size_bytes": 928
+    },
+    {
+      "path": "docs/evidence/mn_r3/summary_mnr3a_17.json",
+      "git_blob": "cee3d7249a8e75e60ddc676c5f8dfbaddea5eff2",
+      "sha256": "62919f1dfd6aa50cf01589c0ede04960dfd146000f398ed8e9b4092589cf6bad",
+      "size_bytes": 4852
+    },
+    {
+      "path": "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+      "git_blob": "2c96f84fa3db42ffab01692be7b6411a24f8226d",
+      "sha256": "491075f69cd102e49e6130b2a53c53a91c8826555c1f161b600adf1a4707b3cf",
+      "size_bytes": 583
+    },
+    {
+      "path": "docs/evidence/mn_r3/summary_mnr3a_4.json",
+      "git_blob": "5a38569493942519a64f8fca768caa577dbb7bc7",
+      "sha256": "4ae746c28592bc42b7e7cda056b5ee40107e516fefb839703130b5019b5adadd",
+      "size_bytes": 229
+    },
+    {
+      "path": "docs/evidence/ad_opt120/timing.json",
+      "git_blob": "0d95455fc711dd0ac4cf88b5c419040aa898da83",
+      "sha256": "2f97c21118505ac54300ce06103f0907f51f2967d47b00152a064663a4ae5382",
+      "size_bytes": 1677
+    },
+    {
+      "path": "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json",
+      "git_blob": "aca0971d8b1cffdee129f0ac2480ae4e3f6b1d45",
+      "sha256": "8119c61dfe33b10573b6574f464c8184b69c0469987ec920a5debf000b1567d4",
+      "size_bytes": 2337
+    }
+  ],
+  "checks": {
+    "historical_default": {
+      "argv": [
+        "tools/suboff_accuracy/x119_confirm_budget.py",
+        "--check"
+      ],
+      "returncode": 1,
+      "receipt": "X119 --check FAIL: committed JSON/Markdown differs from a fresh build",
+      "stderr": ""
+    },
+    "explicit_tracked_regeneration": {
+      "argv": [
+        "tools/suboff_accuracy/x119_confirm_budget.py",
+        "--check",
+        "--output",
+        "docs/suboff_accuracy/X296_x119_regen.json",
+        "--markdown",
+        "docs/suboff_accuracy/X296_x119_regen.md"
+      ],
+      "returncode": 0,
+      "receipt": "X119 --check PASS",
+      "stderr": ""
+    },
+    "sole_json_change": "/evidence_rows/0/current_source_sha256",
+    "historical_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+    "source_sha256": "c31f41977cff8a7e3fee5e432f2323816bbb1185506fc1ac75ef9ec0fb7ce15c",
+    "markdown_equal": true,
+    "planner_and_regeneration_tests_passed": 58
+  },
+  "disposition": {
+    "type": "static_budget_only",
+    "solver_steps": 0,
+    "scientific_acceptance": "not_evaluated",
+    "selection_eligible_rows": 0,
+    "selected_path": null,
+    "scientific_blocker": "No current-source row binds the full confirmation protocol and main-anchor Reynolds number.",
+    "compatibility": "The default paths identify the exact X125, X134 and X289 audit snapshot. Validate current-source evidence via the explicit X296 paths."
+  }
+}

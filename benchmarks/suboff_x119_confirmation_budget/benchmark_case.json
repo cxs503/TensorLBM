@@ -1,0 +1,43 @@
+{
+  "scope": "X119 protocol and cost-only SUBOFF confirmation budget, with X296 current-source regeneration and original audit inputs.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "current_source_static_check": "passed",
+    "historical_default_expected_stale": true,
+    "selection_eligible_rows": 0
+  },
+  "source": [
+    "tools/suboff_accuracy/x119_confirm_budget.py",
+    "tools/suboff_accuracy/x119_test_confirm_budget.py",
+    "tools/suboff_accuracy/x296_x119_evidence_regen.py",
+    "tools/suboff_accuracy/x296_test_x119_evidence_regen.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/suboff_x119_confirmation_budget/README.md",
+    "docs/suboff_accuracy/X119_confirm_budget.md",
+    "docs/suboff_accuracy/X296_x119_regen.md",
+    "docs/suboff_accuracy/X296_x119_evidence_regen.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-SUBOFF-BENCH/case.json"
+  ],
+  "results": [
+    "docs/suboff_accuracy/X296_x119_regen.json",
+    "benchmarks/suboff_x119_confirmation_budget/static-replay.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/X119_confirm_budget.json",
+    "docs/suboff_accuracy/X296_x119_evidence_regen.json",
+    "docs/suboff_accuracy/X296_x119_regen.patch",
+    "docs/evidence/bench_l2401/node-A.json",
+    "docs/evidence/bench_l2401/node-B.json",
+    "docs/evidence/bench_l2401/node-C.json",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_2n_slow_mnr3a17.json",
+    "docs/evidence/mn_r3/summary_mnr3a_17.json",
+    "docs/evidence/suboff_multinode_scaling_2026-12/rung_1n_fast_mnr3a4.json",
+    "docs/evidence/mn_r3/summary_mnr3a_4.json",
+    "docs/evidence/ad_opt120/timing.json",
+    "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+  ]
+}
