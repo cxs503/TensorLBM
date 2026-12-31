@@ -1,0 +1,12 @@
+{
+  "lane": "X277",
+  "kind": "hypothesis",
+  "target": null,
+  "hypothesis": "生产快路径 soft NoDynamics mix (gemm_step.soft_mix_into: fpost = w*fpost + s*f, band-only, streaming 前) 是 H1-H8 未覆盖、未登记的新 C_T 误差源：在 L=40/Re=1000 容器微算例上，关闭 mix（identity）相对生产基线（mix 开）会改变时均探针力，且该改变在采样窗后半段仍持续（非纯启动瞬态），即 mix 引入稳态偏差。",
+  "predicted_sign": "positive",
+  "predicted_magnitude": "1-3% relative difference in time-averaged fx after warmup",
+  "distinguishing_experiment": "Arm A (mix on) vs Arm B (mix off) on identical L=40 Re=1000 grid, steps=500, warm=100. Compare first-half vs second-half time-averaged fx relative difference.",
+  "falsification_condition": "if second-half fx relative difference < 1e-3 AND second-half diff < first-half diff (monotonic decay to numerical noise), then soft mix is NOT a steady-state C_T error source.",
+  "planned_runs": "L=20/30/40, Re=1000, steps=100/200/500, warm=20/40/100, P=1",
+  "created_at": "2026-12-31T05:18:12.378630+00:00"
+}
