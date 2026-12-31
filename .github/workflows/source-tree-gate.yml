@@ -1,0 +1,42 @@
+name: Source tree architecture gate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-tree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: target
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Reuse immutable TensorPlatform policy
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: cxs503/TensorPlatform
+          ref: 7fec56c71b15b0314a8c2d93605ac1f0f542c4e4
+          path: tac-policy
+          sparse-checkout: tools/audit/source_tree_gate.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ratchet against PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python tac-policy/tools/audit/source_tree_gate.py --repo target --canonical-root src --json source-tree-evidence.json check --base "$BASE_SHA" --head HEAD
+      - name: Manual census (not a gate)
+        if: github.event_name == 'workflow_dispatch'
+        run: python tac-policy/tools/audit/source_tree_gate.py --repo target --canonical-root src --json source-tree-evidence.json scan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-tree-evidence
+          path: source-tree-evidence.json
+          if-no-files-found: warn
