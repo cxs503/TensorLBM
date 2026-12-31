@@ -1,0 +1,403 @@
+{
+  "matrix": {
+    "M0": {
+      "description": "unmutated control",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 8,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        }
+      }
+    },
+    "M1": {
+      "description": "import chain calls np.linalg.inv directly",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 5,
+            "passed": 0,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py::test_collide_mrt3d_callable",
+            "FAILED tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py::test_import_without_lapack",
+            "FAILED tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py::test_inverse_identity_residual",
+            "FAILED tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py::test_m_d3q19_data_finite",
+            "FAILED tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py::test_m_d3q19_inv_data_finite"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 5,
+            "passed": 3,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a1_numpy_blocked_still_imports",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a2_torch_blocked_forces_pure_torch_rank_fallback",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a3_double_block_reaches_both_pure_torch_fallbacks",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a5_pure_torch_inverse_is_load_bearing",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_arms_run_in_subprocesses_and_leave_no_module_trace"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        }
+      }
+    },
+    "M2": {
+      "description": "import chain calls torch.linalg.inv directly",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 1,
+            "passed": 4,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1230-1815-50_no_lapack.py::test_solver3d_import_no_lapack"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 5,
+            "passed": 3,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a1_numpy_blocked_still_imports",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a2_torch_blocked_forces_pure_torch_rank_fallback",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a3_double_block_reaches_both_pure_torch_fallbacks",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a5_pure_torch_inverse_is_load_bearing",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_arms_run_in_subprocesses_and_leave_no_module_trace"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        }
+      }
+    },
+    "M3": {
+      "description": "rank check calls torch.linalg.matrix_rank directly",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 1,
+            "passed": 4,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1230-1815-50_no_lapack.py::test_solver3d_import_no_lapack"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 5,
+            "passed": 3,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a2_torch_blocked_forces_pure_torch_rank_fallback",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a3_double_block_reaches_both_pure_torch_fallbacks",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a4_rank_contract_is_enforced_at_import",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a5_pure_torch_inverse_is_load_bearing",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_arms_run_in_subprocesses_and_leave_no_module_trace"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        }
+      }
+    },
+    "M4": {
+      "description": "import-time rank contract weakened to a vacuous bound",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 1,
+            "passed": 7,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a4_rank_contract_is_enforced_at_import"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        }
+      }
+    },
+    "M5": {
+      "description": "linalg_safe gains a module-level torch.linalg call",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 1,
+            "passed": 4,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1230-1815-50_no_lapack.py::test_solver3d_import_no_lapack"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 4,
+            "passed": 4,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a2_torch_blocked_forces_pure_torch_rank_fallback",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a3_double_block_reaches_both_pure_torch_fallbacks",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a5_pure_torch_inverse_is_load_bearing",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_arms_run_in_subprocesses_and_leave_no_module_trace"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        }
+      }
+    },
+    "M6": {
+      "description": "production MRT inverse silently scaled by (1 + 1e-7)",
+      "gates": {
+        "merged": {
+          "counts": {
+            "error": 0,
+            "failed": 1,
+            "passed": 4,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py::test_inverse_identity_residual"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        },
+        "preexisting": {
+          "counts": {
+            "error": 0,
+            "failed": 0,
+            "passed": 5,
+            "skipped": 0
+          },
+          "expect": "pass",
+          "failures": [],
+          "matches_expectation": true,
+          "observed": "pass"
+        },
+        "strong": {
+          "counts": {
+            "error": 0,
+            "failed": 4,
+            "passed": 4,
+            "skipped": 0
+          },
+          "expect": "caught",
+          "failures": [
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a0_baseline_import_contract",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a1_numpy_blocked_still_imports",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a2_torch_blocked_forces_pure_torch_rank_fallback",
+            "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a3_double_block_reaches_both_pure_torch_fallbacks"
+          ],
+          "matches_expectation": true,
+          "observed": "caught"
+        }
+      }
+    }
+  },
+  "pollution": {
+    "merged_then_registry": {
+      "counts": {
+        "error": 0,
+        "failed": 1,
+        "passed": 14,
+        "skipped": 0
+      },
+      "failures": [
+        "FAILED tests/test_capability_registry.py::test_import_mode_matches_static_mode"
+      ],
+      "observed": "caught"
+    },
+    "registry_then_merged": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 15,
+        "skipped": 0
+      },
+      "failures": [],
+      "observed": "pass"
+    },
+    "registry_then_strong": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 18,
+        "skipped": 0
+      },
+      "failures": [],
+      "observed": "pass"
+    },
+    "strong_then_registry": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 18,
+        "skipped": 0
+      },
+      "failures": [],
+      "observed": "pass"
+    }
+  },
+  "task_key": "theme-siteadapt-1231-1827-74",
+  "verdict": {
+    "mutants_total": 7,
+    "sessions_clean": [
+      "registry_then_merged",
+      "registry_then_strong",
+      "strong_then_registry"
+    ],
+    "sessions_dirty": [
+      "merged_then_registry"
+    ],
+    "strong_expectation_mismatches": [],
+    "strong_killed": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6"
+    ],
+    "strong_missed": [
+      "M0"
+    ]
+  }
+}

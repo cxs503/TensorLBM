@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "error": 0,
+    "failed": 0,
+    "passed": 15,
+    "skipped": 0
+  },
+  "failures": [],
+  "observed": "pass",
+  "returncode": 0,
+  "session": "registry_then_merged",
+  "tail": [
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "============================== collection-ignore ===============================",
+    "none (every test file under tests/ is collectable here)",
+    "15 passed, 57 warnings in 53.21s"
+  ],
+  "targets": [
+    "tests/test_capability_registry.py",
+    "tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py"
+  ]
+}

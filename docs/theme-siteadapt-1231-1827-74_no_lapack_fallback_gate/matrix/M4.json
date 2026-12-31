@@ -1,0 +1,85 @@
+{
+  "audit_expect": {
+    "merged": "pass",
+    "preexisting": "pass"
+  },
+  "description": "import-time rank contract weakened to a vacuous bound",
+  "file": "src/tensorlbm/solver3d.py",
+  "gates": {
+    "merged": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      "expect": "pass",
+      "failures": [],
+      "matches_expectation": true,
+      "observed": "pass",
+      "returncode": 0,
+      "tail": [
+        "    from _pytest.python import CallSpec2",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "5 passed, 1 warning in 4.51s"
+      ],
+      "targets": [
+        "tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py"
+      ]
+    },
+    "preexisting": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      "expect": "pass",
+      "failures": [],
+      "matches_expectation": true,
+      "observed": "pass",
+      "returncode": 0,
+      "tail": [
+        "    from _pytest.python import CallSpec2",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "5 passed, 1 warning in 5.53s"
+      ],
+      "targets": [
+        "tests/test_theme-siteadapt-1230-1815-50_no_lapack.py"
+      ]
+    },
+    "strong": {
+      "counts": {
+        "error": 0,
+        "failed": 1,
+        "passed": 7,
+        "skipped": 0
+      },
+      "expect": "caught",
+      "failures": [
+        "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a4_rank_contract_is_enforced_at_import"
+      ],
+      "matches_expectation": true,
+      "observed": "caught",
+      "returncode": 1,
+      "tail": [
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "=========================== short test summary info ============================",
+        "FAILED tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py::test_a4_rank_contract_is_enforced_at_import",
+        "1 failed, 7 passed, 1 warning in 32.20s"
+      ],
+      "targets": [
+        "tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py"
+      ]
+    }
+  },
+  "id": "M4",
+  "kind": "vacuous-contract",
+  "mutation_applied": {
+    "applied": true,
+    "occurrences": 1
+  },
+  "strong_expect": "caught"
+}
