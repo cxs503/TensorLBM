@@ -18,7 +18,9 @@ from .chunked_collision import (
     collide_in_z_chunks,
 )
 from .cylinder_contract import BFL_MOVING_WALL_CORRECTION
-from .control_volume_force import box_control_volume, observe_control_volume_force
+from .control_volume_force import (
+    PreparedControlVolumeObserver, box_control_volume, observe_control_volume_force,
+)
 from .cuda_memory_budget import require_cuda_memory_budget
 from .cumulant import collide_cumulant_d3q19
 from .d3q19 import equilibrium3d, macroscopic3d
@@ -71,6 +73,7 @@ class CylinderBFLControlVolumeConfig:
     compile_natural_kbc: bool = False
     device: str = "cpu"
     bfl_backend: str = "dense"
+    cv_observer_backend: str = "dense"
 
     @property
     def nu(self) -> float:
@@ -123,6 +126,8 @@ class CylinderBFLControlVolumeConfig:
             raise ValueError("unknown collision_model")
         if self.bfl_backend not in {"dense", "sparse_stationary"}:
             raise ValueError("unknown bfl_backend")
+        if self.cv_observer_backend not in {"dense", "prepared_sparse"}:
+            raise ValueError("unknown cv_observer_backend")
         if self.collision_chunk_cells < 0:
             raise ValueError("collision_chunk_cells must be non-negative")
         if self.compile_natural_kbc and self.collision_model != "natural_kbc_d3q19":
@@ -342,6 +347,9 @@ def run_cylinder_bfl_control_volume(
         "periodic_axes": ["z"],
         "link_force_frame": "laboratory_after_wall_activation",
     }
+    # Preserve existing checkpoint signatures for the unchanged dense observer.
+    if config.cv_observer_backend != "dense":
+        checkpoint_signature["cv_observer_backend"] = config.cv_observer_backend
     if initial_state_path is not None:
         from .cylinder_regrid import load_planar_cylinder_regrid
         f, checkpoint_signature["initial_state"] = load_planar_cylinder_regrid(
@@ -418,6 +426,10 @@ def run_cylinder_bfl_control_volume(
             },
         )
 
+    prepared_cv = (
+        PreparedControlVolumeObserver(f, cv, solid=solid, periodic_axes=("z",))
+        if config.cv_observer_backend == "prepared_sparse" else None
+    )
     natural_kbc_executor = NaturalKBCCollisionExecutor(
         compile_enabled=config.compile_natural_kbc,
     )
@@ -469,13 +481,11 @@ def run_cylinder_bfl_control_volume(
             velocity_target=(config.lattice_speed, 0.0, 0.0),
         )
         f = apply_outer(f)
-        cv_vector = observe_control_volume_force(
-            old,
-            f,
-            post,
-            cv,
-            solid=solid,
-            periodic_axes=("z",),
+        cv_vector = (
+            prepared_cv(old, f, post)
+            if prepared_cv is not None else observe_control_volume_force(
+                old, f, post, cv, solid=solid, periodic_axes=("z",),
+            )
         ).force_on_body
         cv_force = float(cv_vector[0].item())
         if step > config.warmup_steps:

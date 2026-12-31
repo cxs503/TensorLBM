@@ -188,6 +188,69 @@ class ControlVolumeForceResult:
         return tuple(float(value) for value in self.force_on_body.tolist())
 
 
+class PreparedControlVolumeObserver:
+    """Static-geometry sparse kinetic observer for finite populations.
+
+    Precomputes fluid inventory and incoming/outgoing source indices once.
+    The original dense observer remains the independent reference. Geometry
+    is snapshotted at construction; rebuild after any mask or lattice change.
+    FP32 population differences are evaluated before FP64 accumulation, as
+    in the dense observer. Finite populations are a caller precondition.
+    """
+
+    def __init__(
+        self,
+        example: torch.Tensor,
+        control_volume: torch.Tensor,
+        *,
+        solid: torch.Tensor | None = None,
+        periodic_axes: tuple[str, ...] = (),
+    ) -> None:
+        _validate(example, control_volume, periodic_axes)
+        if example.dtype not in (torch.float32, torch.float64):
+            raise ValueError("prepared observer requires FP32 or FP64 populations")
+        if solid is not None and (
+            solid.shape != control_volume.shape or solid.dtype != torch.bool
+            or solid.device != example.device
+        ):
+            raise ValueError("solid must be bool with the spatial grid shape and device")
+        self.shape = tuple(example.shape)
+        self.dtype = example.dtype
+        self.device = example.device
+        self.c = _lattice_velocities(example.shape[0], example.device, torch.float64)
+        cv = control_volume
+        owned = cv if solid is None else cv & ~solid
+        self.owned = owned.flatten().nonzero().flatten()
+        self.incoming, self.outgoing = [], []
+        for cx, cy, cz in self.c.to(torch.int64).tolist():
+            # For nonperiodic axes the strictly interior CV guarantees that
+            # any rolled neighbour at the domain edge is false.
+            destination = torch.roll(cv, shifts=(-cz, -cy, -cx), dims=(0, 1, 2))
+            self.incoming.append((~cv & destination).flatten().nonzero().flatten())
+            self.outgoing.append((cv & ~destination).flatten().nonzero().flatten())
+
+    def __call__(
+        self, old: torch.Tensor, new: torch.Tensor, post: torch.Tensor
+    ) -> ControlVolumeForceResult:
+        for x in (old, new, post):
+            if tuple(x.shape) != self.shape or x.dtype != self.dtype or x.device != self.device:
+                raise ValueError("prepared observer population layout changed")
+        old, new, post = (x.flatten(1) for x in (old, new, post))
+        change = (
+            new.index_select(1, self.owned) - old.index_select(1, self.owned)
+        ).sum(dim=1, dtype=torch.float64)
+        flux = torch.stack([
+            post[q].index_select(0, inc).sum(dtype=torch.float64)
+            - post[q].index_select(0, out).sum(dtype=torch.float64)
+            for q, (inc, out) in enumerate(zip(self.incoming, self.outgoing))
+        ])
+        change_vector = (change[:, None] * self.c).sum(dim=0)
+        import_vector = (flux[:, None] * self.c).sum(dim=0)
+        return ControlVolumeForceResult(
+            import_vector - change_vector, import_vector, change_vector
+        )
+
+
 @dataclass(frozen=True)
 class NestedControlVolumeAssessment:
     """Invariance evidence for one primary and multiple enclosing CVs."""
@@ -284,6 +347,7 @@ def box_control_volume(
 
 __all__ = [
     "ControlVolumeForceResult",
+    "PreparedControlVolumeObserver",
     "NestedControlVolumeAssessment",
     "assess_nested_control_volume_invariance",
     "box_control_volume",

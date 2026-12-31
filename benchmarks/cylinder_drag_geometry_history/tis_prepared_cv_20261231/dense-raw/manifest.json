@@ -1,0 +1,68 @@
+{
+  "source_checkpoint_sha256": "a701733cfd87410d921a67e464e39ec4a3b5578ea136d8976c5285d317af051e",
+  "step": 80,
+  "sample_count": 76,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      400,
+      400
+    ],
+    "radius": 10,
+    "center_x_fraction": 0.3,
+    "reynolds": 100,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 4,
+    "ramp_steps": 0,
+    "sponge_width": 40,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 16,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation",
+    "initial_state": {
+      "schema": "tensorlbm-cylinder-planar-regrid-v1",
+      "sha256": "ba35da6256a48bafa1db522a17012f1cf5becf84ea0f7e5c28a7e35146f60b14",
+      "source_checkpoint_sha256": "3468adfa7427eaff531ee5f6974bea48b3010b0044b44bee7ff0d9ce782c5d03",
+      "source_step": 20000,
+      "diagnostics": {
+        "tau_source": 0.524,
+        "tau_target": 0.548,
+        "max_local_density_momentum_error": [
+          3.5390257835388184e-08,
+          1.4901161193847656e-08,
+          1.30385160446167e-08
+        ],
+        "minimum_fluid_population": 0.017407260835170746,
+        "minimum_fluid_donor_weight": 0.4999999999999929,
+        "source_fluid_cells": 39919,
+        "target_fluid_cells": 159683
+      }
+    }
+  },
+  "tensor_sha256": {
+    "drag_force_history": "ee4f804c920d0afda7c4d63345348d61c023e01b47ee11ff0aee3e58baf89c5b",
+    "bfl_drag_history": "869ffe27b8d80920ee005463a9c0834b044f6310aa0c71083798e787780514c7",
+    "lift_force_history": "21dd803910d579f27ada577d5b8298001977dd92dfc05987330618bb01b57101"
+  },
+  "chunks": [
+    {
+      "path": "force-00000-00076.json.gz.b64",
+      "start": 0,
+      "stop": 76,
+      "json_sha256": "6d25f32235d75decf71d9ec8ad059a3510fc9c165393be2417ede9fbf1c09d38",
+      "base64_sha256": "3b451f0930e3c1e364d8c893e083ff0f9db146e8a4d8d259d135840e3665376f"
+    }
+  ]
+}
