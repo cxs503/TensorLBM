@@ -259,6 +259,7 @@ class SuboffFastConfig:
     mults: dict = field(default_factory=dict)
     P: int = 1
     threads: int = 0  # torch threads per rank; 0 = cpus of one NUMA node (pin) or affinity // P
+    disable_mix: bool = False  # X277 experimental flag: skip soft NoDynamics mix
     pin: str = "numa"  # "numa": rank k runs on NUMA node k
     stream: str = "slice"  # "slice" (copy pieces) or "roll" (torch.roll per direction)
     init: str = "uniform"  # production field; "rest": solid interior starts at rest
@@ -465,7 +466,7 @@ def _worker(rank, cfg: SuboffFastConfig, barrier, q, names: dict) -> None:
                 torch.mul(J[a], J[b], out=K[i])
                 K[i].div_(rho)
             fp = gs._mm_out(ker.M, F, fpost.view(19, -1)).view(19, nzl, ny, nx)
-            if not plan.empty:  # soft NoDynamics mix, band only
+            if not plan.empty and not cfg.disable_mix:  # soft NoDynamics mix, band only
                 gs.soft_mix_into(fp, f2.view(19, nzl, ny, nx), plan)
             for d in gs.IN_Z_POS:  # halo send: the periodic wrap pieces
                 lo_np[nxt][d] = fp[d, nzl - 1].numpy()
