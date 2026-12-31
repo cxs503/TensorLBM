@@ -1,0 +1,86 @@
+{
+  "all_key_numbers_reproduce": true,
+  "eligible_rows": [],
+  "field_diffs_fresh_vs_committed": [
+    {
+      "committed": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "fresh": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
+      "kind": "val_diff",
+      "path": "/evidence_rows[0]/current_source_sha256"
+    }
+  ],
+  "key_number_checks": {
+    "high_wall_h": {
+      "abs_diff": 3.3333333334439885e-05,
+      "expected": 43.2043,
+      "fresh": 43.20433333333334,
+      "pass": true
+    },
+    "low_wall_h": {
+      "abs_diff": 3.3333333334439885e-05,
+      "expected": 38.9685,
+      "fresh": 38.96853333333333,
+      "pass": true
+    },
+    "n_eligible": {
+      "expected": 0,
+      "fresh": 0,
+      "pass": true
+    },
+    "n_rows": {
+      "expected": 5,
+      "fresh": 5,
+      "pass": true
+    },
+    "s_per_step": {
+      "expected": 0.615219,
+      "fresh": 0.6152190000000001,
+      "pass": true,
+      "rel_diff": 1.8045980774734792e-16
+    },
+    "validated_cheapest_is_null": {
+      "expected": true,
+      "fresh": true,
+      "pass": true
+    },
+    "wall_h": {
+      "expected": 41.0146,
+      "fresh": 41.01460000000001,
+      "pass": true,
+      "rel_diff": 1.7324141543745399e-16
+    }
+  },
+  "kind": "verification_debt_rerun",
+  "lane": "X289",
+  "n_field_diffs": 1,
+  "resource": {
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "remote_jobs": 0,
+    "solver_steps": 0
+  },
+  "scope": "static re-run of the X119 confirmation-budget planner on the current checkout",
+  "source_hash_drift": {
+    "committed_current_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+    "current_source_sha256": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
+    "drifted_since_commit": true,
+    "measured_source_sha256": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b",
+    "solver_source": "src/tensorlbm/suboff_fast_cpu.py",
+    "source_hash_match": false
+  },
+  "status": "PASS",
+  "target": "X119",
+  "validated_cheapest": null,
+  "x119_tests": {
+    "failed": null,
+    "passed": 50,
+    "ran": true,
+    "rc": 0,
+    "tail": ":14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n50 passed, 1 warning"
+  },
+  "x37_provenance": {
+    "claimed_source_path": "tools/suboff_accuracy/x37_confirm_budget.py",
+    "exists_in_repo": false,
+    "reproducible_from_repo": false
+  }
+}
