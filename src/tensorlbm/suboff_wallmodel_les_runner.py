@@ -183,6 +183,17 @@ class SuboffWallModelLesConfig:
     sponge_width: int = 24
     sponge_strength: float = 0.2
     cv_margin: int = 10
+    # --- optional boundary treatment (SP1-D1 candidate fix; opt-in) --------
+    # Both flags default to the historical behaviour, so a run that does not
+    # set them is bit-identical to the code before they existed.
+    #   inlet_sponge   -- add the inlet face ``x-`` to the sponge layer
+    #     (as-is: sponge on x+/y-/y+/z-/z+ only).
+    #   far_field_once -- apply the non-equilibrium far-field BC once per
+    #     step (after streaming, before the sponge) instead of twice (after
+    #     streaming and again after the sponge, which re-injects the
+    #     grid-scale components the sponge has just damped).
+    inlet_sponge: bool = False
+    far_field_once: bool = False
     # run control
     steps: int = 12000
     warmup_steps: int = 6000
@@ -343,12 +354,15 @@ def run_suboff_wallmodel_les(
         device=device,
     )
 
+    sponge_faces = ("x+", "y-", "y+", "z-", "z+")
+    if config.inlet_sponge:
+        sponge_faces = ("x-",) + sponge_faces
     sigma = build_sponge_sigma_3d(
         shape,
         width=config.sponge_width,
         max_strength=config.sponge_strength,
         device=device,
-        faces=("x+", "y-", "y+", "z-", "z+"),
+        faces=sponge_faces,
     )
 
     # --- initial populations: uniform stream, zero inside solid ---
@@ -485,7 +499,8 @@ def run_suboff_wallmodel_les(
         f = apply_equilibrium_difference_sponge(
             f, sigma, velocity_target=(config.lattice_speed, 0.0, 0.0)
         )
-        f = outer(f)
+        if not config.far_field_once:
+            f = outer(f)
         cv_result = observe_control_volume_force(old, f, post, cv, solid=solid, periodic_axes=())
         cv_force = float(cv_result.force_on_body[0].item())
         cv_import = float(cv_result.momentum_import[0].item())
@@ -684,6 +699,8 @@ def _checkpoint_configuration(
         "ramp_steps": config.ramp_steps,
         "sponge_width": config.sponge_width,
         "sponge_strength": config.sponge_strength,
+        "inlet_sponge": bool(config.inlet_sponge),
+        "far_field_once": bool(config.far_field_once),
         "cv_margin": config.cv_margin,
         "smagorinsky_cs": config.smagorinsky_cs,
         "positivity_limiter": config.positivity_limiter,
