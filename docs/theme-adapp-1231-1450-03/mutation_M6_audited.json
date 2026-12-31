@@ -1,0 +1,25 @@
+{
+  "part": "mutation",
+  "id": "M6",
+  "kind": "fd-reference",
+  "description": "non-default multiplier set; the subject FD path drops the multiplier",
+  "mults": {
+    "nose_len_mult": 1.1
+  },
+  "runner": "audited",
+  "result": {
+    "mode": "subject arithmetic on a non-default config",
+    "cd": 17.377060551245382,
+    "ad_grad": -7.968965580814026,
+    "fd_grad_subject_path": -8.01816676634104,
+    "fd_grad_corrected": -7.968976633112135,
+    "rel_err_subject_path": 0.006174099389445158,
+    "rel_err_corrected": 1.3869175361134873e-06,
+    "verdict_subject_rule": "FAIL",
+    "verdict_corrected_rule": "PASS",
+    "error": null
+  },
+  "wall_s": 3.1408085711300373,
+  "process_peak_rss_kb": 2041968.0,
+  "threads": 8
+}

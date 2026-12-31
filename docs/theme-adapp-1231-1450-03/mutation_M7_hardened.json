@@ -1,0 +1,58 @@
+{
+  "part": "mutation",
+  "id": "M7",
+  "kind": "zero-gradient",
+  "description": "weight field decoupled from the shape parameters",
+  "mults": null,
+  "runner": "hardened",
+  "result": {
+    "mode": "hardened_run()",
+    "record": {
+      "case": "ad_micro_bench",
+      "L": 12.0,
+      "n_steps": 10,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "rho0": 1.0,
+      "dtype": "float64",
+      "device": "cpu",
+      "fd_h": 0.001,
+      "rel_err_max": 0.0001,
+      "forward_s": 0.3162854090332985,
+      "backward_s": 0.0010163076221942902,
+      "total_s": 0.3173017166554928,
+      "cd": 17.405211672980137,
+      "ad_grad": 0.0,
+      "fd_grad": 0.0,
+      "rel_err": 0.0,
+      "verdict": "PASS",
+      "grad_is_none": true,
+      "mults_used_fd": [],
+      "wall_full_s": 0.8152778297662735,
+      "peak_rss_kb": 976800.0
+    },
+    "error": null
+  },
+  "wall_s": 0.8152778297662735,
+  "process_peak_rss_kb": 976800.0,
+  "threads": 8,
+  "gate": {
+    "verdict": "FAIL",
+    "checks": {
+      "rel_err_below_threshold": true,
+      "gradient_present_and_nonzero": false,
+      "pinned_cd": true,
+      "pinned_ad_grad": false,
+      "pinned_fd_grad": false,
+      "strict_schema": true,
+      "wall_le_limit": true,
+      "peak_rss_recorded": true
+    },
+    "failed": [
+      "gradient_present_and_nonzero",
+      "pinned_ad_grad",
+      "pinned_fd_grad"
+    ],
+    "pinned_skipped": false
+  }
+}

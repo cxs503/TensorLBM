@@ -1,0 +1,27 @@
+{
+  "part": "mutation",
+  "id": "M3",
+  "kind": "common-mode",
+  "description": "force functional uses the squared solid weight",
+  "mults": null,
+  "runner": "audited",
+  "result": {
+    "mode": "subject run_micro_bench()",
+    "verdict": "PASS",
+    "values": {
+      "cd": 2.3558985251373863,
+      "ad_grad": -1.631863537366373,
+      "fd_grad": -1.6318647628292826,
+      "rel_err": 7.509591834932962e-07
+    },
+    "timing": {
+      "forward_s": 0.42649542912840843,
+      "backward_s": 0.6984805800020695,
+      "total_s": 1.124976009130478
+    },
+    "error": null
+  },
+  "wall_s": 2.0118770115077496,
+  "process_peak_rss_kb": 2058736.0,
+  "threads": 8
+}

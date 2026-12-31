@@ -1,0 +1,121 @@
+{
+  "part": "schema",
+  "static": {
+    "schema_file": "docs/schemas/ad_micro_bench_result.json",
+    "additionalProperties": "absent",
+    "numeric_properties": [
+      "L",
+      "ad_grad",
+      "backward_s",
+      "cd",
+      "fd_grad",
+      "fd_h",
+      "forward_s",
+      "n_steps",
+      "re",
+      "rel_err",
+      "rel_err_max",
+      "rho0",
+      "total_s",
+      "u_in"
+    ],
+    "numeric_properties_without_bounds": [
+      "L",
+      "ad_grad",
+      "backward_s",
+      "cd",
+      "fd_grad",
+      "fd_h",
+      "forward_s",
+      "n_steps",
+      "re",
+      "rel_err",
+      "rel_err_max",
+      "rho0",
+      "total_s",
+      "u_in"
+    ],
+    "schema_referenced_by_subject_script": false,
+    "schema_referenced_by_subject_test": false,
+    "validator_import_in_subject_script": false,
+    "validator_import_in_subject_test": false,
+    "repo_files_referencing_schema": [
+      "tools/theme-adapp-1231-1450-03_micro_bench_audit.py"
+    ],
+    "committed_result_errors": []
+  },
+  "probes": {
+    "extra_property_peak_rss_mb": {
+      "schema_errors": [],
+      "schema_accepts": true,
+      "subject_test_key_presence_accepts": true,
+      "subject_script_validates_output": false
+    },
+    "wrong_type_n_steps_string": {
+      "schema_errors": [
+        "n_steps: expected integer, got str"
+      ],
+      "schema_accepts": false,
+      "subject_test_key_presence_accepts": true,
+      "subject_script_validates_output": false
+    },
+    "negative_total_s": {
+      "schema_errors": [],
+      "schema_accepts": true,
+      "subject_test_key_presence_accepts": true,
+      "subject_script_validates_output": false
+    },
+    "illegal_verdict_OK": {
+      "schema_errors": [
+        "verdict: value 'OK' not in enum ['PASS', 'FAIL']"
+      ],
+      "schema_accepts": false,
+      "subject_test_key_presence_accepts": true,
+      "subject_script_validates_output": false
+    }
+  },
+  "strict_probes": {
+    "extra_property_peak_rss_mb": {
+      "strict_schema_errors": [
+        "missing required property 'grad_is_none'",
+        "missing required property 'mults_used_fd'",
+        "missing required property 'wall_full_s'",
+        "missing required property 'peak_rss_kb'",
+        "additional property 'peak_rss_mb' is not allowed"
+      ],
+      "strict_schema_accepts": false
+    },
+    "wrong_type_n_steps_string": {
+      "strict_schema_errors": [
+        "missing required property 'grad_is_none'",
+        "missing required property 'mults_used_fd'",
+        "missing required property 'wall_full_s'",
+        "missing required property 'peak_rss_kb'",
+        "n_steps: expected integer, got str"
+      ],
+      "strict_schema_accepts": false
+    },
+    "negative_total_s": {
+      "strict_schema_errors": [
+        "missing required property 'grad_is_none'",
+        "missing required property 'mults_used_fd'",
+        "missing required property 'wall_full_s'",
+        "missing required property 'peak_rss_kb'",
+        "total_s: value -1.0 not above exclusiveMinimum 0"
+      ],
+      "strict_schema_accepts": false
+    },
+    "illegal_verdict_OK": {
+      "strict_schema_errors": [
+        "missing required property 'grad_is_none'",
+        "missing required property 'mults_used_fd'",
+        "missing required property 'wall_full_s'",
+        "missing required property 'peak_rss_kb'",
+        "verdict: value 'OK' not in enum ['PASS', 'FAIL']"
+      ],
+      "strict_schema_accepts": false
+    }
+  },
+  "strict_schema_accepts_control": true,
+  "strict_schema_control_errors": []
+}
