@@ -1,0 +1,137 @@
+{
+  "schema": "tensorlbm.fastpath-ledger-audit/1",
+  "task_key": "theme-siteadapt-1231-1240-61",
+  "ok": true,
+  "blocking": [],
+  "repeats": [
+    {
+      "index": 0,
+      "ok": true,
+      "blocking": [],
+      "advisory": [
+        {
+          "code": "ADV_DENOMINATOR_MISMATCH",
+          "detail": "utilization divides by the solver-internal wall while effective_efficiency divides by the external wall of the subprocess",
+          "wall_external_s": 6.104,
+          "sres_wall_s": 5.8,
+          "wall_gap_s": 0.304,
+          "wall_gap_fraction": 0.0498
+        },
+        {
+          "code": "ADV_NUMERATOR_SCOPE",
+          "detail": "cpu_total_s covers the whole external wall (interpreter start, imports, setup, teardown, barrier busy-wait) while utilization's numerator excludes setup",
+          "useful_s": 0.9,
+          "cpu_total_s": 13.817,
+          "cpu_outside_useful_window_upper_bound_s": 0.0
+        },
+        {
+          "code": "ADV_AFFINITY_DENOMINATOR",
+          "detail": "the core denominator is the affinity mask of the harness process, not a requested core count; the same computation reports a different column when the harness is launched with a narrower mask",
+          "n_cpus_allowed": 128,
+          "requested_cores_recorded": false
+        },
+        {
+          "code": "ADV_MISSING_WAITED_S",
+          "detail": "no queue wait is recorded, so the canonical waited_s/wall_s pair is unavailable",
+          "waited_s_recorded": false
+        },
+        {
+          "code": "ADV_ROUNDING_GRANULARITY",
+          "detail": "sres.wall_s and sres.setup_s_max are reported at 0.1 s granularity",
+          "utilization_abs_error_bound": 0.009958
+        },
+        {
+          "code": "ADV_CANONICAL_UNAVAILABLE",
+          "detail": "canonical ledger cannot be computed from the stored raw fields",
+          "reasons": [
+            "MISSING_PAIR: waited_s and wall_s must both be recorded from the same job (got waited_s=None, wall_s=set)"
+          ]
+        }
+      ],
+      "measurements": {
+        "recomputed": {
+          "utilization": 0.155172,
+          "effective_efficiency": 0.017684,
+          "waste": 0.982316,
+          "useful_s": 0.9,
+          "core_budget_s": 781.312
+        },
+        "stored": {
+          "utilization": 0.1552,
+          "effective_efficiency": 0.0177,
+          "waste": 0.9823
+        },
+        "delta": {
+          "utilization": 2.759e-05,
+          "effective_efficiency": 1.564e-05,
+          "waste": -1.564e-05
+        }
+      }
+    },
+    {
+      "index": 1,
+      "ok": true,
+      "blocking": [],
+      "advisory": [
+        {
+          "code": "ADV_DENOMINATOR_MISMATCH",
+          "detail": "utilization divides by the solver-internal wall while effective_efficiency divides by the external wall of the subprocess",
+          "wall_external_s": 5.882,
+          "sres_wall_s": 5.6,
+          "wall_gap_s": 0.282,
+          "wall_gap_fraction": 0.0479
+        },
+        {
+          "code": "ADV_NUMERATOR_SCOPE",
+          "detail": "cpu_total_s covers the whole external wall (interpreter start, imports, setup, teardown, barrier busy-wait) while utilization's numerator excludes setup",
+          "useful_s": 0.9,
+          "cpu_total_s": 13.667,
+          "cpu_outside_useful_window_upper_bound_s": 0.0
+        },
+        {
+          "code": "ADV_AFFINITY_DENOMINATOR",
+          "detail": "the core denominator is the affinity mask of the harness process, not a requested core count; the same computation reports a different column when the harness is launched with a narrower mask",
+          "n_cpus_allowed": 128,
+          "requested_cores_recorded": false
+        },
+        {
+          "code": "ADV_MISSING_WAITED_S",
+          "detail": "no queue wait is recorded, so the canonical waited_s/wall_s pair is unavailable",
+          "waited_s_recorded": false
+        },
+        {
+          "code": "ADV_ROUNDING_GRANULARITY",
+          "detail": "sres.wall_s and sres.setup_s_max are reported at 0.1 s granularity",
+          "utilization_abs_error_bound": 0.010364
+        },
+        {
+          "code": "ADV_CANONICAL_UNAVAILABLE",
+          "detail": "canonical ledger cannot be computed from the stored raw fields",
+          "reasons": [
+            "MISSING_PAIR: waited_s and wall_s must both be recorded from the same job (got waited_s=None, wall_s=set)"
+          ]
+        }
+      ],
+      "measurements": {
+        "recomputed": {
+          "utilization": 0.160714,
+          "effective_efficiency": 0.018153,
+          "waste": 0.981847,
+          "useful_s": 0.9,
+          "core_budget_s": 752.896
+        },
+        "stored": {
+          "utilization": 0.1607,
+          "effective_efficiency": 0.0182,
+          "waste": 0.9818
+        },
+        "delta": {
+          "utilization": -1.429e-05,
+          "effective_efficiency": 4.743e-05,
+          "waste": -4.743e-05
+        }
+      }
+    }
+  ],
+  "n_repeats_audited": 2
+}

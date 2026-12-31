@@ -1,0 +1,495 @@
+{
+  "schema": "tensorlbm-suboff-fast-cpu-node-bench/1",
+  "started_utc": "2026-12-31T12:55:34Z",
+  "node_label": "run-b",
+  "config": {
+    "L": 20.0,
+    "P": 2,
+    "threads_arg": 3,
+    "steps": 20,
+    "warm": 5,
+    "init": "rest",
+    "re": 1000.0,
+    "u_in": 0.06,
+    "eps": 0.5,
+    "log_every": 10,
+    "pin": "numa",
+    "stream": "slice",
+    "repeats": 2,
+    "max_wall_s": null,
+    "tag": "auditB"
+  },
+  "solver": {
+    "module": "tensorlbm.suboff_fast_cpu",
+    "source_sha256": "c31f41977cff8a7e3fee5e432f2323816bbb1185506fc1ac75ef9ec0fb7ce15c"
+  },
+  "node_start": {
+    "utc": "2026-12-31T12:55:34Z",
+    "n_cpus_allowed": 8,
+    "n_cpus_node": 128,
+    "n_numa_domains": 1,
+    "n_numa_domains_node": 4,
+    "numa_source": "sysfs",
+    "cpus_allowed_per_domain": [
+      8,
+      0,
+      0,
+      0
+    ],
+    "cpus_total_per_domain": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "load1": 53.401,
+    "load5": 50.575,
+    "load15": 51.343,
+    "mem": {
+      "MemTotal_kb": 1062022400,
+      "MemFree_kb": 68531968,
+      "MemAvailable_kb": 954698800
+    },
+    "domain_free_kb": {
+      "node0_free_kb": 15126656,
+      "node1_free_kb": 10424656,
+      "node2_free_kb": 18631552,
+      "node3_free_kb": 24349104
+    }
+  },
+  "command_template": [
+    "python",
+    "-u",
+    "-m",
+    "tensorlbm.suboff_fast_cpu",
+    "--L",
+    "20.0",
+    "--P",
+    "2",
+    "--steps",
+    "20",
+    "--warm",
+    "5",
+    "--init",
+    "rest",
+    "--re",
+    "1000.0",
+    "--u-in",
+    "0.06",
+    "--eps",
+    "0.5",
+    "--log-every",
+    "10",
+    "--pin",
+    "numa",
+    "--stream",
+    "slice",
+    "--tag",
+    "auditB_r",
+    "--threads",
+    "3",
+    "--fx-file",
+    "<fx-file>"
+  ],
+  "repeats": [
+    {
+      "repeat": 1,
+      "node_snapshot": {
+        "utc": "2026-12-31T12:55:34Z",
+        "n_cpus_allowed": 8,
+        "n_cpus_node": 128,
+        "n_numa_domains": 1,
+        "n_numa_domains_node": 4,
+        "numa_source": "sysfs",
+        "cpus_allowed_per_domain": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "cpus_total_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "load1": 53.401,
+        "load5": 50.575,
+        "load15": 51.343,
+        "mem": {
+          "MemTotal_kb": 1062022400,
+          "MemFree_kb": 68531968,
+          "MemAvailable_kb": 954698800
+        },
+        "domain_free_kb": {
+          "node0_free_kb": 15126656,
+          "node1_free_kb": 10424656,
+          "node2_free_kb": 18631552,
+          "node3_free_kb": 24349104
+        }
+      },
+      "returncode": 0,
+      "wall_external_s": 6.114,
+      "cpu_user_s": 13.818,
+      "cpu_sys_s": 1.158,
+      "cpu_total_s": 14.977,
+      "cpu_util": 0.3062,
+      "mean_cores": 2.45,
+      "fx_file_rows": 4,
+      "sres": {
+        "tag": "auditB_r",
+        "L": 20.0,
+        "grid": [
+          42,
+          42,
+          120
+        ],
+        "n_cells": 211680,
+        "P": 2,
+        "pin": "numa",
+        "stream": "slice",
+        "init": "rest",
+        "gemm_backend": "torch",
+        "threads": [
+          3
+        ],
+        "cpus": [
+          8
+        ],
+        "thread_budget": {
+          "requested": 3,
+          "allowed_per_rank": 4,
+          "effective": 3,
+          "affinity_cpus": 8,
+          "ranks": 2,
+          "placement": "affinity",
+          "total_allowed_cpus": 8
+        },
+        "nzl": [
+          21
+        ],
+        "tau": 0.5036,
+        "u_in": 0.06,
+        "re": 1000.0,
+        "eps": 0.5,
+        "warm": 5,
+        "steps": 20,
+        "ms_per_step": 30.453,
+        "ms_min": 30.082,
+        "mlups": 6.951,
+        "setup_s_max": 4.9,
+        "bbox_cells": 7030,
+        "finite": true,
+        "torch": "2.7.1",
+        "r_over_l": 0.058343056589365005,
+        "r_over_l_source": "none",
+        "drag_normalization_ready": false,
+        "fx_last": 0.7436885833740234,
+        "fx_mean_tail": 0.7436885833740234,
+        "fx_min_tail": 0.7436885833740234,
+        "fx_max_tail": 0.7436885833740234,
+        "wall_s": 5.9
+      },
+      "sres_fields_present": true,
+      "utilization": 0.1695,
+      "effective_efficiency": 0.3062,
+      "waste": 0.6938,
+      "ledger_provenance": {
+        "utilization_numerator": "sres.wall_s - sres.setup_s_max",
+        "utilization_denominator": "sres.wall_s",
+        "effective_efficiency_numerator": "cpu_total_s (user+sys of the child tree over the whole external wall, including interpreter start, imports, setup, teardown and barrier busy-wait)",
+        "effective_efficiency_denominator": "wall_external_s * n_cpus_allowed",
+        "core_denominator": "affinity mask of the harness process (not a requested core count)",
+        "core_denominator_value": 8,
+        "waited_s": null,
+        "canonical_ledger_computable": false
+      },
+      "ledger_violations": []
+    },
+    {
+      "repeat": 2,
+      "node_snapshot": {
+        "utc": "2026-12-31T12:55:40Z",
+        "n_cpus_allowed": 8,
+        "n_cpus_node": 128,
+        "n_numa_domains": 1,
+        "n_numa_domains_node": 4,
+        "numa_source": "sysfs",
+        "cpus_allowed_per_domain": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "cpus_total_per_domain": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "load1": 57.773,
+        "load5": 51.529,
+        "load15": 51.648,
+        "mem": {
+          "MemTotal_kb": 1062022400,
+          "MemFree_kb": 68055200,
+          "MemAvailable_kb": 954222832
+        },
+        "domain_free_kb": {
+          "node0_free_kb": 15037952,
+          "node1_free_kb": 10146864,
+          "node2_free_kb": 18489392,
+          "node3_free_kb": 24380992
+        }
+      },
+      "returncode": 0,
+      "wall_external_s": 5.432,
+      "cpu_user_s": 12.615,
+      "cpu_sys_s": 1.056,
+      "cpu_total_s": 13.67,
+      "cpu_util": 0.3146,
+      "mean_cores": 2.52,
+      "fx_file_rows": 4,
+      "sres": {
+        "tag": "auditB_r",
+        "L": 20.0,
+        "grid": [
+          42,
+          42,
+          120
+        ],
+        "n_cells": 211680,
+        "P": 2,
+        "pin": "numa",
+        "stream": "slice",
+        "init": "rest",
+        "gemm_backend": "torch",
+        "threads": [
+          3
+        ],
+        "cpus": [
+          8
+        ],
+        "thread_budget": {
+          "requested": 3,
+          "allowed_per_rank": 4,
+          "effective": 3,
+          "affinity_cpus": 8,
+          "ranks": 2,
+          "placement": "affinity",
+          "total_allowed_cpus": 8
+        },
+        "nzl": [
+          21
+        ],
+        "tau": 0.5036,
+        "u_in": 0.06,
+        "re": 1000.0,
+        "eps": 0.5,
+        "warm": 5,
+        "steps": 20,
+        "ms_per_step": 29.696,
+        "ms_min": 29.099,
+        "mlups": 7.128,
+        "setup_s_max": 4.2,
+        "bbox_cells": 7030,
+        "finite": true,
+        "torch": "2.7.1",
+        "r_over_l": 0.058343056589365005,
+        "r_over_l_source": "none",
+        "drag_normalization_ready": false,
+        "fx_last": 0.7436885833740234,
+        "fx_mean_tail": 0.7436885833740234,
+        "fx_min_tail": 0.7436885833740234,
+        "fx_max_tail": 0.7436885833740234,
+        "wall_s": 5.2
+      },
+      "sres_fields_present": true,
+      "utilization": 0.1923,
+      "effective_efficiency": 0.3146,
+      "waste": 0.6854,
+      "ledger_provenance": {
+        "utilization_numerator": "sres.wall_s - sres.setup_s_max",
+        "utilization_denominator": "sres.wall_s",
+        "effective_efficiency_numerator": "cpu_total_s (user+sys of the child tree over the whole external wall, including interpreter start, imports, setup, teardown and barrier busy-wait)",
+        "effective_efficiency_denominator": "wall_external_s * n_cpus_allowed",
+        "core_denominator": "affinity mask of the harness process (not a requested core count)",
+        "core_denominator_value": 8,
+        "waited_s": null,
+        "canonical_ledger_computable": false
+      },
+      "ledger_violations": []
+    }
+  ],
+  "summary": {
+    "n_repeats": 2,
+    "n_ok": 2,
+    "ms_per_step": {
+      "mean": 30.0745,
+      "min": 29.696,
+      "max": 30.453,
+      "range": 0.757,
+      "range_pct": 2.517,
+      "values": [
+        30.453,
+        29.696
+      ],
+      "missing": false
+    },
+    "ms_min": {
+      "mean": 29.5905,
+      "min": 29.099,
+      "max": 30.082,
+      "range": 0.983,
+      "range_pct": 3.322,
+      "values": [
+        30.082,
+        29.099
+      ],
+      "missing": false
+    },
+    "mlups": {
+      "mean": 7.0395,
+      "min": 6.951,
+      "max": 7.128,
+      "range": 0.177,
+      "range_pct": 2.514,
+      "values": [
+        6.951,
+        7.128
+      ],
+      "missing": false
+    },
+    "setup_s": {
+      "mean": 4.55,
+      "min": 4.2,
+      "max": 4.9,
+      "range": 0.7,
+      "range_pct": 15.385,
+      "values": [
+        4.9,
+        4.2
+      ],
+      "missing": false
+    },
+    "wall_s": {
+      "mean": 5.55,
+      "min": 5.2,
+      "max": 5.9,
+      "range": 0.7,
+      "range_pct": 12.613,
+      "values": [
+        5.9,
+        5.2
+      ],
+      "missing": false
+    },
+    "wall_external_s": {
+      "mean": 5.773,
+      "min": 5.432,
+      "max": 6.114,
+      "range": 0.682,
+      "range_pct": 11.814,
+      "values": [
+        6.114,
+        5.432
+      ],
+      "missing": false
+    },
+    "cpu_total_s": {
+      "mean": 14.3235,
+      "min": 13.67,
+      "max": 14.977,
+      "range": 1.307,
+      "range_pct": 9.125,
+      "values": [
+        14.977,
+        13.67
+      ],
+      "missing": false
+    },
+    "cpu_util": {
+      "mean": 0.3104,
+      "min": 0.3062,
+      "max": 0.3146,
+      "range": 0.0084,
+      "range_pct": 2.706,
+      "values": [
+        0.3062,
+        0.3146
+      ],
+      "missing": false
+    },
+    "mean_cores": {
+      "mean": 2.485,
+      "min": 2.45,
+      "max": 2.52,
+      "range": 0.07,
+      "range_pct": 2.817,
+      "values": [
+        2.45,
+        2.52
+      ],
+      "missing": false
+    },
+    "utilization": {
+      "mean": 0.1809,
+      "min": 0.1695,
+      "max": 0.1923,
+      "range": 0.0228,
+      "range_pct": 12.604,
+      "values": [
+        0.1695,
+        0.1923
+      ],
+      "missing": false
+    },
+    "effective_efficiency": {
+      "mean": 0.3104,
+      "min": 0.3062,
+      "max": 0.3146,
+      "range": 0.0084,
+      "range_pct": 2.706,
+      "values": [
+        0.3062,
+        0.3146
+      ],
+      "missing": false
+    },
+    "waste": {
+      "mean": 0.6896,
+      "min": 0.6854,
+      "max": 0.6938,
+      "range": 0.0084,
+      "range_pct": 1.218,
+      "values": [
+        0.6938,
+        0.6854
+      ],
+      "missing": false
+    },
+    "ledger_violations": [],
+    "ledger_columns_complete": true,
+    "ledger_clean": true,
+    "all_finite": true,
+    "threads": [
+      3
+    ],
+    "n_cells": 211680,
+    "grid": [
+      42,
+      42,
+      120
+    ],
+    "fx_last": [
+      0.7436885833740234,
+      0.7436885833740234
+    ],
+    "fx_mean_tail": [
+      0.7436885833740234,
+      0.7436885833740234
+    ]
+  },
+  "complete": true,
+  "finished_utc": "2026-12-31T12:55:45Z"
+}
