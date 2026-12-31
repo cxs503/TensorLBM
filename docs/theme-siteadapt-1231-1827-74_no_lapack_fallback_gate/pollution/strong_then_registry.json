@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "error": 0,
+    "failed": 0,
+    "passed": 18,
+    "skipped": 0
+  },
+  "failures": [],
+  "observed": "pass",
+  "returncode": 0,
+  "session": "strong_then_registry",
+  "tail": [
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "============================== collection-ignore ===============================",
+    "none (every test file under tests/ is collectable here)",
+    "18 passed, 58 warnings in 90.41s (0:01:30)"
+  ],
+  "targets": [
+    "tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py",
+    "tests/test_capability_registry.py"
+  ]
+}

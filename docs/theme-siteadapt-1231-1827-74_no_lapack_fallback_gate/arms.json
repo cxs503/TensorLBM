@@ -1,0 +1,258 @@
+{
+  "arms": {
+    "A0": {
+      "arm": "A0",
+      "contract": {
+        "collide_mrt3d_callable": true,
+        "finite": true,
+        "inverse_shape": [
+          19,
+          19
+        ],
+        "min_pivot_ratio": 0.05,
+        "rank_pivoted": 19,
+        "residual_left_max_abs": 3.191891195797325e-16,
+        "residual_right_max_abs": 3.552713678800501e-15,
+        "shape": [
+          19,
+          19
+        ]
+      },
+      "counters": {
+        "attempts": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        }
+      },
+      "error_message": null,
+      "error_type": null,
+      "fallback_witnesses": [
+        "tensorlbm.linalg_safe._inverse_f64_pure_torch",
+        "tensorlbm.linalg_safe._rank_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._column_norms_f64_pure_torch"
+      ],
+      "import_ok": true,
+      "mask": {
+        "block_np": false,
+        "block_torch": false,
+        "inverse_stub": false,
+        "rank_stub": null
+      },
+      "masked_entry_points": 29
+    },
+    "A1": {
+      "arm": "A1",
+      "contract": {
+        "collide_mrt3d_callable": true,
+        "finite": true,
+        "inverse_shape": [
+          19,
+          19
+        ],
+        "min_pivot_ratio": 0.05,
+        "rank_pivoted": 19,
+        "residual_left_max_abs": 3.191891195797325e-16,
+        "residual_right_max_abs": 3.552713678800501e-15,
+        "shape": [
+          19,
+          19
+        ]
+      },
+      "counters": {
+        "attempts": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "blocked": {
+          "np.linalg.inv": 1
+        }
+      },
+      "error_message": null,
+      "error_type": null,
+      "fallback_witnesses": [
+        "tensorlbm.linalg_safe._inverse_f64_pure_torch",
+        "tensorlbm.linalg_safe._rank_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._column_norms_f64_pure_torch"
+      ],
+      "import_ok": true,
+      "mask": {
+        "block_np": true,
+        "block_torch": false,
+        "inverse_stub": false,
+        "rank_stub": null
+      },
+      "masked_entry_points": 29
+    },
+    "A2": {
+      "arm": "A2",
+      "contract": {
+        "collide_mrt3d_callable": true,
+        "finite": true,
+        "inverse_shape": [
+          19,
+          19
+        ],
+        "min_pivot_ratio": 0.05,
+        "rank_pivoted": 19,
+        "residual_left_max_abs": 4.579669976578771e-16,
+        "residual_right_max_abs": 8.881784197001252e-16,
+        "shape": [
+          19,
+          19
+        ]
+      },
+      "counters": {
+        "attempts": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "blocked": {
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "fallback": {
+          "fallback.rank_column_norms": 2,
+          "fallback.rank_svd": 1
+        }
+      },
+      "error_message": null,
+      "error_type": null,
+      "fallback_witnesses": [
+        "tensorlbm.linalg_safe._inverse_f64_pure_torch",
+        "tensorlbm.linalg_safe._rank_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._column_norms_f64_pure_torch"
+      ],
+      "import_ok": true,
+      "mask": {
+        "block_np": false,
+        "block_torch": true,
+        "inverse_stub": false,
+        "rank_stub": null
+      },
+      "masked_entry_points": 29
+    },
+    "A3": {
+      "arm": "A3",
+      "contract": {
+        "collide_mrt3d_callable": true,
+        "finite": true,
+        "inverse_shape": [
+          19,
+          19
+        ],
+        "min_pivot_ratio": 0.05,
+        "rank_pivoted": 19,
+        "residual_left_max_abs": 9.71445146547012e-16,
+        "residual_right_max_abs": 2.1316282072803006e-14,
+        "shape": [
+          19,
+          19
+        ]
+      },
+      "counters": {
+        "attempts": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "blocked": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "fallback": {
+          "fallback.inverse": 1,
+          "fallback.rank_column_norms": 2,
+          "fallback.rank_svd": 1
+        }
+      },
+      "error_message": null,
+      "error_type": null,
+      "fallback_witnesses": [
+        "tensorlbm.linalg_safe._inverse_f64_pure_torch",
+        "tensorlbm.linalg_safe._rank_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._column_norms_f64_pure_torch"
+      ],
+      "import_ok": true,
+      "mask": {
+        "block_np": true,
+        "block_torch": true,
+        "inverse_stub": false,
+        "rank_stub": null
+      },
+      "masked_entry_points": 29
+    },
+    "A4": {
+      "arm": "A4",
+      "contract": null,
+      "counters": {
+        "stub": {
+          "rank_stub->18": 1
+        }
+      },
+      "error_message": "D3Q19 MRT matrix is rank-deficient",
+      "error_type": "AssertionError",
+      "fallback_witnesses": [
+        "tensorlbm.linalg_safe._inverse_f64_pure_torch",
+        "tensorlbm.linalg_safe._rank_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._column_norms_f64_pure_torch"
+      ],
+      "import_ok": false,
+      "mask": {
+        "block_np": false,
+        "block_torch": false,
+        "inverse_stub": false,
+        "rank_stub": 18
+      },
+      "masked_entry_points": 29,
+      "rank_stub_target": "tensorlbm.theme_siteadapt_1230_0753_29_rank.rank_f64_robust",
+      "traceback_tail": "AssertionError: D3Q19 MRT matrix is rank-deficient\n"
+    },
+    "A5": {
+      "arm": "A5",
+      "contract": null,
+      "counters": {
+        "attempts": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "blocked": {
+          "np.linalg.inv": 1,
+          "torch.linalg.inv": 1,
+          "torch.linalg.svdvals": 1
+        },
+        "fallback": {
+          "fallback.inverse": 1,
+          "fallback.rank_column_norms": 2,
+          "fallback.rank_svd": 1
+        }
+      },
+      "error_message": "no finite inverse could be computed; two-sided identity residual check failed",
+      "error_type": "RuntimeError",
+      "fallback_witnesses": [
+        "tensorlbm.linalg_safe._inverse_f64_pure_torch",
+        "tensorlbm.linalg_safe._rank_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+        "tensorlbm.theme_siteadapt_1230_0753_29_rank._column_norms_f64_pure_torch"
+      ],
+      "import_ok": false,
+      "mask": {
+        "block_np": true,
+        "block_torch": true,
+        "inverse_stub": true,
+        "rank_stub": null
+      },
+      "masked_entry_points": 29,
+      "traceback_tail": "RuntimeError: no finite inverse could be computed; two-sided identity residual check failed\n"
+    }
+  }
+}

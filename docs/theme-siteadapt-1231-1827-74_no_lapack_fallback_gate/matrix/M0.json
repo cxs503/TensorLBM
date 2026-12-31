@@ -1,0 +1,83 @@
+{
+  "audit_expect": {
+    "merged": "pass",
+    "preexisting": "pass"
+  },
+  "description": "unmutated control",
+  "file": null,
+  "gates": {
+    "merged": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      "expect": "pass",
+      "failures": [],
+      "matches_expectation": true,
+      "observed": "pass",
+      "returncode": 0,
+      "tail": [
+        "    from _pytest.python import CallSpec2",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "5 passed, 1 warning in 3.42s"
+      ],
+      "targets": [
+        "tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py"
+      ]
+    },
+    "preexisting": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      "expect": "pass",
+      "failures": [],
+      "matches_expectation": true,
+      "observed": "pass",
+      "returncode": 0,
+      "tail": [
+        "    from _pytest.python import CallSpec2",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "5 passed, 1 warning in 4.36s"
+      ],
+      "targets": [
+        "tests/test_theme-siteadapt-1230-1815-50_no_lapack.py"
+      ]
+    },
+    "strong": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0
+      },
+      "expect": "pass",
+      "failures": [],
+      "matches_expectation": true,
+      "observed": "pass",
+      "returncode": 0,
+      "tail": [
+        "    from _pytest.python import CallSpec2",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "8 passed, 1 warning in 29.23s"
+      ],
+      "targets": [
+        "tests/test_theme-siteadapt-1231-1827-74_no_lapack_fallback_gate.py"
+      ]
+    }
+  },
+  "id": "M0",
+  "kind": "control",
+  "mutation_applied": {
+    "applied": false,
+    "occurrences": 0
+  },
+  "strong_expect": "pass"
+}

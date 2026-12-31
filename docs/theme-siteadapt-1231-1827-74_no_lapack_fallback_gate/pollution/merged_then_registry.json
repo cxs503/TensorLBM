@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "error": 0,
+    "failed": 1,
+    "passed": 14,
+    "skipped": 0
+  },
+  "failures": [
+    "FAILED tests/test_capability_registry.py::test_import_mode_matches_static_mode"
+  ],
+  "observed": "caught",
+  "returncode": 1,
+  "session": "merged_then_registry",
+  "tail": [
+    "none (every test file under tests/ is collectable here)",
+    "=========================== short test summary info ============================",
+    "FAILED tests/test_capability_registry.py::test_import_mode_matches_static_mode",
+    "1 failed, 14 passed, 57 warnings in 53.64s"
+  ],
+  "targets": [
+    "tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py",
+    "tests/test_capability_registry.py"
+  ]
+}
