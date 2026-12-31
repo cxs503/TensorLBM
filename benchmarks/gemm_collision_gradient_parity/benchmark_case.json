@@ -1,0 +1,34 @@
+{
+  "scope": "Differentiable D3Q19 GEMM and eager CPU gradient equivalence for BGK, MRT and cumulant. Checks cover one-step relaxation-time sensitivity and 20-step relaxation-time and initial-population sensitivities.",
+  "criteria": {
+    "relative_error": {
+      "operator": "<=",
+      "threshold": 1e-06
+    },
+    "coverage": "one-step dL/dtau; 20-step dL/dtau and relative-L2 dL/df0",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "source": [
+    "tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py",
+    "tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py",
+    "src/tensorlbm/gemm_step.py",
+    "src/tensorlbm/autograd_path.py",
+    "src/tensorlbm/cumulant.py",
+    "src/tensorlbm/solver3d.py"
+  ],
+  "config": [
+    "tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py",
+    "tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py"
+  ],
+  "documentation": [
+    "docs/evidence/adapp_1231_1021_17/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/adapp_1231_1401_12/gemm_eager_grad_evidence.json",
+    "docs/evidence/adapp_1231_1021_17/gemm_eager_multistep_grad_evidence.json",
+    "benchmarks/gemm_collision_gradient_parity/replays/2026-12-31-native-cpu.json"
+  ],
+  "evidence": []
+}
