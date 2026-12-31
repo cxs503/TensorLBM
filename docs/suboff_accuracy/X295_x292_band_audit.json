@@ -1,0 +1,894 @@
+{
+  "schema": "suboff-x295-x292-band-audit/v1",
+  "lane": "X295",
+  "target": "docs/suboff_accuracy/X292_sp1_reference_band.json",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "statement": "Independent recomputation and adversarial audit of a checked-in reference-qualification artifact. No flow solver was run and no acceptance verdict is inferred for any solver."
+  },
+  "input_binding": {
+    "n_inputs": 6,
+    "n_match": 6,
+    "rows": [
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+        "recorded_sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+        "actual_sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+        "match": true,
+        "recorded_bytes": 17702,
+        "actual_bytes": 17702
+      },
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "recorded_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+        "actual_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+        "match": true,
+        "recorded_bytes": 43801,
+        "actual_bytes": 43801
+      },
+      {
+        "path": "docs/suboff_accuracy/SP0_analysis.json",
+        "recorded_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "actual_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "match": true,
+        "recorded_bytes": 12112,
+        "actual_bytes": 12112
+      },
+      {
+        "path": "docs/suboff_accuracy/X181_of12_band.json",
+        "recorded_sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7",
+        "actual_sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7",
+        "match": true,
+        "recorded_bytes": 50801,
+        "actual_bytes": 50801
+      },
+      {
+        "path": "docs/suboff_accuracy/X181_of12_band_source.json",
+        "recorded_sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384",
+        "actual_sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384",
+        "match": true,
+        "recorded_bytes": 26476,
+        "actual_bytes": 26476
+      },
+      {
+        "path": "docs/suboff_accuracy/X258_sp1_budget.md",
+        "recorded_sha256": "99ed0bfa396f9fd6a5899aa79592c19d5760c787f2c167f0124e5a6c02322f2d",
+        "actual_sha256": "99ed0bfa396f9fd6a5899aa79592c19d5760c787f2c167f0124e5a6c02322f2d",
+        "match": true,
+        "recorded_bytes": 7203,
+        "actual_bytes": 7203
+      }
+    ]
+  },
+  "recomputation": {
+    "n_compared": 432,
+    "n_numeric": 354,
+    "n_noise_floor_fields": 28,
+    "n_over_tolerance": 0,
+    "max_rel_diff": 2.1091411999367964e-13,
+    "max_rel_diff_path": "re_transfer.records[5].model_spread_pct",
+    "n_epsilon_level_differences": 14,
+    "epsilon_level_differences": [
+      {
+        "path": "rans_records[4].F_N_roundtrip_rel",
+        "mine": 3.085324191150186e-06,
+        "target": 3.085324190827366e-06,
+        "rel_diff": 1.0463079608752337e-10,
+        "abs_diff": 3.2281992630813806e-16,
+        "kind": "num",
+        "noise_floor": false
+      },
+      {
+        "path": "rans_records[5].F_N_roundtrip_rel",
+        "mine": 3.540505142926917e-06,
+        "target": 3.540505142763226e-06,
+        "rel_diff": 4.6233864386915986e-11,
+        "abs_diff": 1.6369123463926168e-16,
+        "kind": "num",
+        "noise_floor": false
+      },
+      {
+        "path": "rans_records[6].F_N_roundtrip_rel",
+        "mine": 4.6290772668095405e-06,
+        "target": 4.629077267137812e-06,
+        "rel_diff": 7.091518134803416e-11,
+        "abs_diff": 3.2827185387314037e-16,
+        "kind": "num",
+        "noise_floor": false
+      },
+      {
+        "path": "rans_records[7].F_N_roundtrip_rel",
+        "mine": 5.381254482439275e-06,
+        "target": 5.3812544821097936e-06,
+        "rel_diff": 6.122762229458223e-11,
+        "abs_diff": 3.294814169218195e-16,
+        "kind": "num",
+        "noise_floor": false
+      },
+      {
+        "path": "x181_crosscheck.max_rel_diff_C_T",
+        "mine": 2.79270728331721e-16,
+        "target": 1.396353641658605e-16,
+        "rel_diff": 0.5,
+        "abs_diff": 1.396353641658605e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.max_rel_diff_deviation_pct",
+        "mine": 3.6233826179174046e-14,
+        "target": 8.766265664220996e-15,
+        "rel_diff": 0.7580640360509445,
+        "abs_diff": 2.746756051495305e-14,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.of12:1379617",
+        "mine": 1.4056152258813566e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 1.4056152258813566e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.of12:382279",
+        "mine": 2.79270728331721e-16,
+        "target": 1.396353641658605e-16,
+        "rel_diff": 0.5,
+        "abs_diff": 1.396353641658605e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.of12:404467",
+        "mine": 1.397531378680026e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 1.397531378680026e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.of12:835814",
+        "mine": 1.403857052001698e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 1.403857052001698e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.standalone:153600",
+        "mine": 2.779550635579614e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 2.779550635579614e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.standalone:192000",
+        "mine": 2.7897650701102155e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 2.7897650701102155e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.standalone:64512",
+        "mine": 2.7333626505286956e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 2.7333626505286956e-16,
+        "kind": "num",
+        "noise_floor": true
+      },
+      {
+        "path": "x181_crosscheck.per_record_rel_diff_C_T.standalone:94208",
+        "mine": 2.771994637768213e-16,
+        "target": 0.0,
+        "rel_diff": 1.0,
+        "abs_diff": 2.771994637768213e-16,
+        "kind": "num",
+        "noise_floor": true
+      }
+    ],
+    "paths_missing_in_target": [
+      "rans_band.all.spread_pct_over_mean",
+      "rans_band.all.spread_pct_over_min",
+      "rans_band.openfoam12.spread_pct_over_mean",
+      "rans_band.openfoam12.spread_pct_over_min",
+      "rans_band.standalone.spread_pct_over_mean",
+      "rans_band.standalone.spread_pct_over_min"
+    ],
+    "over_tolerance": []
+  },
+  "definitions": {
+    "spread_definition": {
+      "documented_in_json": false,
+      "documented_in_md": false,
+      "json_paths_defining_spread": [],
+      "n_strings_mentioning_spread": 10,
+      "candidate_values_pct": {
+        "over_min": 2.8487914407902215,
+        "over_mean": 2.822191046556857,
+        "over_anchor_analytic": 2.7943589499080024,
+        "over_anchor_case": 2.7973649355761827
+      },
+      "target_reported_pct": 2.8487914407901993,
+      "matching_definition": "over_min"
+    },
+    "reason3_threshold": {
+      "decision_threshold_pct": 1.5,
+      "documented": false,
+      "target_reports_ratio_to_full_gate": 0.7269265215319379
+    },
+    "alternative_class_documented": false,
+    "sp1_components": {
+      "n_components": 4,
+      "n_with_basis_field": 0,
+      "names": [
+        "rans_band_spread_all_records",
+        "rans_band_spread_openfoam12",
+        "re_transfer_total_scaling",
+        "re_transfer_model_spread"
+      ]
+    },
+    "g2_threshold": {
+      "value_pct": 1.0,
+      "case_definition": "the four independent recomputation paths for C_T_ref_S0 must agree pairwise within 1% (they are transcriptions of the same primary table, so the spread must be at the transcription level, not at the physics level).",
+      "definition_subject": "spread of four recomputation paths of C_T_ref_S0",
+      "applied_to": "spread of eight RANS solver records (two solvers, eight meshes)",
+      "source_cited_in_artifact": false
+    },
+    "upstream_re_statement_recorded": false,
+    "re_self_verification": {
+      "n_records": 8,
+      "n_unverified": 4,
+      "unverified_record_ids": [
+        "standalone:64512",
+        "standalone:94208",
+        "standalone:153600",
+        "standalone:192000"
+      ],
+      "flagged_in_artifact": false
+    }
+  },
+  "sensitivity": {
+    "variants": [
+      {
+        "variant": "V0_as_published",
+        "n_records": 8,
+        "spread_pct_over_min": 2.8487914407902215,
+        "transfer_pct": 2.180779564595814,
+        "transfer_pct_min": null,
+        "class": "diagnostic_only",
+        "acceptance_use": "prohibited",
+        "reasons": [
+          "re_mismatch_with_main_anchor",
+          "spread_above_transcription_level_threshold",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "class_at_transfer_pct_min": null,
+        "reasons_at_transfer_pct_min": null,
+        "note": "all eight records, model-B transfer"
+      },
+      {
+        "variant": "V1_model_A_transfer",
+        "n_records": 8,
+        "spread_pct_over_min": 2.8487914407902215,
+        "transfer_pct": 1.9842443524411557,
+        "transfer_pct_min": 1.8508648215380674,
+        "class": "diagnostic_only",
+        "acceptance_use": "prohibited",
+        "reasons": [
+          "re_mismatch_with_main_anchor",
+          "spread_above_transcription_level_threshold",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "class_at_transfer_pct_min": "diagnostic_only",
+        "reasons_at_transfer_pct_min": [
+          "re_mismatch_with_main_anchor",
+          "spread_above_transcription_level_threshold",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "note": "reason 3 evaluated with the viscous-only transfer (largest record)"
+      },
+      {
+        "variant": "V2_openfoam12_only",
+        "n_records": 4,
+        "spread_pct_over_min": 0.6632692425788678,
+        "transfer_pct": 2.180779564595814,
+        "transfer_pct_min": null,
+        "class": "diagnostic_only",
+        "acceptance_use": "prohibited",
+        "reasons": [
+          "re_mismatch_with_main_anchor",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "class_at_transfer_pct_min": null,
+        "reasons_at_transfer_pct_min": null,
+        "note": "standalone ladder removed"
+      },
+      {
+        "variant": "V3_drop_coarsest_standalone",
+        "n_records": 7,
+        "spread_pct_over_min": 1.4154361433429852,
+        "transfer_pct": 2.180779564595814,
+        "transfer_pct_min": null,
+        "class": "diagnostic_only",
+        "acceptance_use": "prohibited",
+        "reasons": [
+          "re_mismatch_with_main_anchor",
+          "spread_above_transcription_level_threshold",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "class_at_transfer_pct_min": null,
+        "reasons_at_transfer_pct_min": null,
+        "note": "coarsest standalone mesh removed"
+      },
+      {
+        "variant": "V4_finest_mesh_per_solver",
+        "n_records": 2,
+        "spread_pct_over_min": 0.7694333075741744,
+        "transfer_pct": 2.180779564595814,
+        "transfer_pct_min": null,
+        "class": "diagnostic_only",
+        "acceptance_use": "prohibited",
+        "reasons": [
+          "re_mismatch_with_main_anchor",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "class_at_transfer_pct_min": null,
+        "reasons_at_transfer_pct_min": null,
+        "note": "finest mesh of each solver only"
+      },
+      {
+        "variant": "V5_anchor_Re_1p2e7",
+        "n_records": 8,
+        "spread_pct_over_min": 2.8487914407902215,
+        "transfer_pct": 1.6601063566350271,
+        "transfer_pct_min": null,
+        "class": "diagnostic_only",
+        "acceptance_use": "prohibited",
+        "reasons": [
+          "re_mismatch_with_main_anchor",
+          "spread_above_transcription_level_threshold",
+          "re_transfer_comparable_to_strict_gate"
+        ],
+        "class_at_transfer_pct_min": null,
+        "reasons_at_transfer_pct_min": null,
+        "note": "anchor Re replaced by the rounded 1.2e7 quoted in the upstream source excerpt"
+      }
+    ],
+    "class_flips": [],
+    "case_basis_window_counts": {
+      "n_model_A_inside": 8,
+      "n_model_B_inside": 7,
+      "n_records": 8,
+      "strict_window": [
+        0.003047804282415366,
+        0.003236328258647245
+      ]
+    },
+    "transfer_factor_sensitivity": {
+      "dlnCF_dlnRe": -0.17144701273498333,
+      "re_error_pct_for_1pct_ct_error": 5.832705884154215
+    }
+  },
+  "excerpt_faithfulness": {
+    "n_records": 8,
+    "n_rows_found": 8,
+    "rows": [
+      {
+        "record_id": "of12:382279",
+        "n_cells_checked": 5,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "of12:404467",
+        "n_cells_checked": 5,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "of12:835814",
+        "n_cells_checked": 5,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "of12:1379617",
+        "n_cells_checked": 5,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "standalone:64512",
+        "n_cells_checked": 6,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "standalone:94208",
+        "n_cells_checked": 6,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "standalone:153600",
+        "n_cells_checked": 6,
+        "n_table_rows": 6,
+        "row_found": true
+      },
+      {
+        "record_id": "standalone:192000",
+        "n_cells_checked": 6,
+        "n_table_rows": 6,
+        "row_found": true
+      }
+    ]
+  },
+  "reproducibility": {
+    "check_mode": {
+      "cmd": [
+        "x292_sp1_reference_band.py",
+        "--root",
+        "<repo>",
+        "--check"
+      ],
+      "rc": 0,
+      "stdout": "{\"mode\": \"check\", \"max_rel_diff\": 0.0, \"n_problems\": 0, \"problems\": []}\n",
+      "stderr": ""
+    },
+    "isolated_write": {
+      "rc": 0,
+      "stdout": "{\"mode\": \"write\", \"out\": \"docs/suboff_accuracy/X292_sp1_reference_band.json\", \"n_records\": 8, \"transfer_pct\": 2.180779564595814, \"spread_all_pct\": 2.8487914407901993, \"classification\": \"diagnostic_only\", \"prereg_holds\": [true, true, true, false, false, true, true]}\n"
+    },
+    "json_byte_identical": true,
+    "render_rc": 0,
+    "md_byte_identical": true,
+    "n_json_bytes": 31870,
+    "n_md_bytes": 13318
+  },
+  "mutations": {
+    "n_predeclared": 6,
+    "n_predeclared_caught": 6,
+    "n_silent": 1,
+    "rows": [
+      {
+        "mutation": "M1_cd_last_digit",
+        "predeclared": true,
+        "description": "source record 0 Cd last digit 0.091811496 -> 0.091811497 (raw and typed)",
+        "rc": 1,
+        "caught_fail_closed": true,
+        "output_changed_vs_committed": false,
+        "max_rel_drift_vs_committed": null,
+        "max_rel_drift_path": null,
+        "record0_C_T_rel_drift": null,
+        "output_probe": null,
+        "error_tail": "ContractError: independent recomputation disagrees with the audited band"
+      },
+      {
+        "mutation": "M2_rho_998_to_1000",
+        "predeclared": true,
+        "description": "source record 0 rho 998.2 -> 1000.0 (mu unchanged)",
+        "rc": 1,
+        "caught_fail_closed": true,
+        "output_changed_vs_committed": false,
+        "max_rel_drift_vs_committed": null,
+        "max_rel_drift_path": null,
+        "record0_C_T_rel_drift": null,
+        "output_probe": null,
+        "error_tail": "ContractError: of12:382279: stated Re_L is inconsistent with its own U/L/mu/rho"
+      },
+      {
+        "mutation": "M3_re_to_anchor",
+        "predeclared": true,
+        "description": "source record 0 Re_L 1.3218e7 -> anchor Re 1.1647e7",
+        "rc": 1,
+        "caught_fail_closed": true,
+        "output_changed_vs_committed": false,
+        "max_rel_drift_vs_committed": null,
+        "max_rel_drift_path": null,
+        "record0_C_T_rel_drift": null,
+        "output_probe": null,
+        "error_tail": "ContractError: of12:382279: stated Re_L is inconsistent with its own U/L/mu/rho"
+      },
+      {
+        "mutation": "M4_closure_break",
+        "predeclared": true,
+        "description": "source record 0 viscous_Cd +1e-6 (pressure + viscous no longer closes)",
+        "rc": 1,
+        "caught_fail_closed": true,
+        "output_changed_vs_committed": false,
+        "max_rel_drift_vs_committed": null,
+        "max_rel_drift_path": null,
+        "record0_C_T_rel_drift": null,
+        "output_probe": null,
+        "error_tail": "ContractError: of12:382279: pressure+viscous does not close on the total Cd"
+      },
+      {
+        "mutation": "M5_drop_record",
+        "predeclared": true,
+        "description": "source record 7 deleted (8 -> 7 records)",
+        "rc": 1,
+        "caught_fail_closed": true,
+        "output_changed_vs_committed": false,
+        "max_rel_drift_vs_committed": null,
+        "max_rel_drift_path": null,
+        "record0_C_T_rel_drift": null,
+        "output_probe": null,
+        "error_tail": "ContractError: expected 4 OpenFOAM-12 and 4 standalone records"
+      },
+      {
+        "mutation": "M6_case_wsa",
+        "predeclared": true,
+        "description": "case.json conventions WSA_m2 5.998 -> 5.990",
+        "rc": 1,
+        "caught_fail_closed": true,
+        "output_changed_vs_committed": false,
+        "max_rel_drift_vs_committed": null,
+        "max_rel_drift_path": null,
+        "record0_C_T_rel_drift": null,
+        "output_probe": null,
+        "error_tail": "ContractError: anchor cross-check ct_case_vs_sp0 failed (1.334e-03)"
+      },
+      {
+        "mutation": "M7_consistent_retranscription",
+        "predeclared": false,
+        "description": "exploratory: source (raw+typed+excerpt+excerpt hash) and audited band edited consistently, simulating a re-transcription error of one last digit",
+        "rc": 0,
+        "caught_fail_closed": false,
+        "output_changed_vs_committed": true,
+        "max_rel_drift_vs_committed": 0.9999999861222124,
+        "max_rel_drift_path": "rans_records[0].decomposition_residual_abs",
+        "record0_C_T_rel_drift": 1.0891882100713524e-08,
+        "output_probe": {
+          "rans_records[0].C_T_wetted_SP0": {
+            "mutated": 0.0031058097374435283,
+            "committed": 0.003105809703615415
+          },
+          "rans_records[0].decomposition_residual_abs": {
+            "mutated": 1.000000013351432e-09,
+            "committed": 1.3877787807814457e-17
+          },
+          "rans_band.all.spread_pct": {
+            "mutated": 2.8487914407901993,
+            "committed": 2.8487914407901993
+          },
+          "re_transfer.transfer_pct": {
+            "mutated": 2.180779564595814,
+            "committed": 2.180779564595814
+          },
+          "sp1_classification.class": {
+            "mutated": "diagnostic_only",
+            "committed": "diagnostic_only"
+          }
+        },
+        "error_tail": ""
+      }
+    ]
+  },
+  "headline_numbers": {
+    "transfer_factor_model_B": 1.0218077956459581,
+    "transfer_pct_model_B": 2.180779564595814,
+    "transfer_pct_model_A_max": 1.9842443524411557,
+    "spread_all_over_min_pct": 2.8487914407902215,
+    "spread_finest_per_solver_pct": 0.7694333075741744,
+    "n_raw_inside_strict_3pct": 8,
+    "n_model_A_inside_strict_3pct": 8,
+    "n_model_B_inside_strict_3pct": 7
+  },
+  "closure_residuals": [
+    {
+      "record_id": "of12:382279",
+      "residual_abs": 1.3877787807814457e-17
+    },
+    {
+      "record_id": "of12:404467",
+      "residual_abs": 0.0
+    },
+    {
+      "record_id": "of12:835814",
+      "residual_abs": 9.999999994736442e-10
+    },
+    {
+      "record_id": "of12:1379617",
+      "residual_abs": 0.0
+    },
+    {
+      "record_id": "standalone:64512",
+      "residual_abs": 0.0
+    },
+    {
+      "record_id": "standalone:94208",
+      "residual_abs": 0.0
+    },
+    {
+      "record_id": "standalone:153600",
+      "residual_abs": 0.0
+    },
+    {
+      "record_id": "standalone:192000",
+      "residual_abs": 0.0
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "title": "spread metric is not defined in the artifact",
+      "statement": "The published spread is (max-min)/min of the raw C_T values; the artifact neither states this nor offers the alternative conventions.",
+      "evidence": {
+        "documented_in_json": false,
+        "documented_in_md": false,
+        "matching_definition": "over_min",
+        "candidate_values_pct": {
+          "over_min": 2.8487914407902215,
+          "over_mean": 2.822191046556857,
+          "over_anchor_analytic": 2.7943589499080024,
+          "over_anchor_case": 2.7973649355761827
+        },
+        "spread_between_conventions_pp": 0.05443249088221913
+      },
+      "impact": "the SP1-facing figure is only reproducible under an undocumented convention; the candidate conventions differ by up to 0.0544 percentage points"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "the classification rule is not documented in the artifact",
+      "statement": "The decision threshold of the third reason (1.5 percent, half of the strict gate) and the alternative outcome class exist only in the tool source.",
+      "evidence": {
+        "decision_threshold_pct": 1.5,
+        "threshold_documented": false,
+        "alternative_class_documented": false,
+        "published_ratio_to_full_gate": 0.7269265215319379
+      },
+      "impact": "an SP1 reader cannot reproduce or contest the classification from the artifact alone"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "title": "SP1 proposal components carry no basis annotation",
+      "statement": "The proposal row mixes raw-band spreads with transfer-model quantities; none of the components declares its basis.",
+      "evidence": {
+        "n_components": 4,
+        "n_with_basis_field": 0,
+        "names": [
+          "rans_band_spread_all_records",
+          "rans_band_spread_openfoam12",
+          "re_transfer_total_scaling",
+          "re_transfer_model_spread"
+        ]
+      },
+      "impact": "a budget owner can quote a raw-basis spread next to a transferred quantity"
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "title": "transcription threshold applied across semantics without citation",
+      "statement": "The 1 percent threshold comes from the reference gate of the benchmark case, whose definition concerns the spread of four recomputation paths of the experimental reference, not the spread of solver records; the artifact does not cite the source.",
+      "evidence": {
+        "value_pct": 1.0,
+        "case_definition": "the four independent recomputation paths for C_T_ref_S0 must agree pairwise within 1% (they are transcriptions of the same primary table, so the spread must be at the transcription level, not at the physics level).",
+        "definition_subject": "spread of four recomputation paths of C_T_ref_S0",
+        "applied_to": "spread of eight RANS solver records (two solvers, eight meshes)",
+        "source_cited_in_artifact": false
+      },
+      "impact": "the reason reads as a quality statement about the band although the gate was designed for transcription consistency"
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "title": "upstream disclaimer about the experimental table is not recorded",
+      "statement": "The quoted upstream source states that its 19-point experimental table belongs to Re_L = 12e6, is pending audit, and is not mixed with its Re_L = 13.218e6 results; the artifact performs that mixed comparison without recording the disclaimer.",
+      "evidence": {
+        "upstream_statement_recorded": false
+      },
+      "impact": "the qualification of the second reference is incomplete"
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "title": "Reynolds number of half of the band is not self-verifiable",
+      "statement": "Four of the eight records carry no viscosity in their operating conditions, so the Reynolds number that drives the whole Re transfer cannot be recomputed from the record itself.",
+      "evidence": {
+        "n_unverified": 4,
+        "unverified_record_ids": [
+          "standalone:64512",
+          "standalone:94208",
+          "standalone:153600",
+          "standalone:192000"
+        ],
+        "flagged_in_artifact": false,
+        "transfer_factor_sensitivity": {
+          "dlnCF_dlnRe": -0.17144701273498333,
+          "re_error_pct_for_1pct_ct_error": 5.832705884154215
+        }
+      },
+      "impact": "a Reynolds error of 5.83 percent would move the transferred C_T by one percent"
+    },
+    {
+      "id": "F7",
+      "severity": "high",
+      "title": "provenance chain has no external anchor inside the repository",
+      "statement": "A consistent edit of the source cells, the quoted excerpt, its hash and the audited band passes every contract check and rewrites the artifact silently; the recorded hash of the upstream file cannot be verified here.",
+      "evidence": {
+        "mutation": "M7_consistent_retranscription",
+        "rc": 0,
+        "record0_C_T_rel_drift": 1.0891882100713524e-08,
+        "output_probe": {
+          "rans_records[0].C_T_wetted_SP0": {
+            "mutated": 0.0031058097374435283,
+            "committed": 0.003105809703615415
+          },
+          "rans_records[0].decomposition_residual_abs": {
+            "mutated": 1.000000013351432e-09,
+            "committed": 1.3877787807814457e-17
+          },
+          "rans_band.all.spread_pct": {
+            "mutated": 2.8487914407901993,
+            "committed": 2.8487914407901993
+          },
+          "re_transfer.transfer_pct": {
+            "mutated": 2.180779564595814,
+            "committed": 2.180779564595814
+          },
+          "sp1_classification.class": {
+            "mutated": "diagnostic_only",
+            "committed": "diagnostic_only"
+          }
+        },
+        "excerpt_faithfulness": {
+          "n_records": 8,
+          "n_rows_found": 8,
+          "rows": [
+            {
+              "record_id": "of12:382279",
+              "n_cells_checked": 5,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "of12:404467",
+              "n_cells_checked": 5,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "of12:835814",
+              "n_cells_checked": 5,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "of12:1379617",
+              "n_cells_checked": 5,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "standalone:64512",
+              "n_cells_checked": 6,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "standalone:94208",
+              "n_cells_checked": 6,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "standalone:153600",
+              "n_cells_checked": 6,
+              "n_table_rows": 6,
+              "row_found": true
+            },
+            {
+              "record_id": "standalone:192000",
+              "n_cells_checked": 6,
+              "n_table_rows": 6,
+              "row_found": true
+            }
+          ]
+        },
+        "committed_closure_residuals_abs": [
+          {
+            "record_id": "of12:382279",
+            "residual_abs": 1.3877787807814457e-17
+          },
+          {
+            "record_id": "of12:835814",
+            "residual_abs": 9.999999994736442e-10
+          }
+        ]
+      },
+      "impact": "the source-binding claim overstates the guarantee; no actual transcription error was found, and the injected one-digit error does not change the classification or the transfer"
+    },
+    {
+      "id": "F8",
+      "severity": "info",
+      "title": "independent recomputation confirms the published numbers",
+      "statement": "Every recomputed field agrees with the committed artifact within the declared tolerance and the artifact regenerates byte-identically.",
+      "evidence": {
+        "n_compared": 432,
+        "n_over_tolerance": 0,
+        "max_rel_diff": 2.1091411999367964e-13,
+        "max_rel_diff_path": "re_transfer.records[5].model_spread_pct",
+        "n_epsilon_level_differences": 14,
+        "json_byte_identical": true,
+        "md_byte_identical": true,
+        "n_inputs_bound": 6,
+        "n_predeclared_mutations_caught": 6
+      },
+      "impact": "the numeric content of the entry is reproducible"
+    },
+    {
+      "id": "F9",
+      "severity": "medium",
+      "title": "the headline spread is dominated by unconverged meshes",
+      "statement": "The all-record spread is 3.70 times the spread of the finest mesh of each solver; the artifact states the limitation but the proposal row still lists the all-record value first and offers no converged subset.",
+      "evidence": {
+        "spread_all_records_pct": 2.8487914407902215,
+        "spread_finest_per_solver_pct": 0.7694333075741744,
+        "ratio": 3.7024540174530904,
+        "variant": {
+          "variant": "V4_finest_mesh_per_solver",
+          "n_records": 2,
+          "spread_pct_over_min": 0.7694333075741744,
+          "transfer_pct": 2.180779564595814,
+          "transfer_pct_min": null,
+          "class": "diagnostic_only",
+          "acceptance_use": "prohibited",
+          "reasons": [
+            "re_mismatch_with_main_anchor",
+            "re_transfer_comparable_to_strict_gate"
+          ],
+          "class_at_transfer_pct_min": null,
+          "reasons_at_transfer_pct_min": null,
+          "note": "finest mesh of each solver only"
+        }
+      },
+      "impact": "quoting the all-record spread as reference disagreement overstates it"
+    },
+    {
+      "id": "F10",
+      "severity": "low",
+      "title": "margin of the third reason depends on the anchor Reynolds number",
+      "statement": "With the anchor Reynolds number taken from the rounded value quoted upstream, the transfer falls to 1.6601 percent, leaving 0.1601 percentage points of margin above the decision threshold.",
+      "evidence": {
+        "as_published_transfer_pct": 2.180779564595814,
+        "variant_transfer_pct": 1.6601063566350271,
+        "decision_threshold_pct": 1.5
+      },
+      "impact": "the reason is robust but its margin is not reported"
+    },
+    {
+      "id": "F11",
+      "severity": "info",
+      "title": "classification is robust to the predeclared variants",
+      "statement": "No variant flips the diagnostic-only classification.",
+      "evidence": {
+        "class_flips": [],
+        "variants": [
+          "V0_as_published",
+          "V1_model_A_transfer",
+          "V2_openfoam12_only",
+          "V3_drop_coarsest_standalone",
+          "V4_finest_mesh_per_solver",
+          "V5_anchor_Re_1p2e7"
+        ]
+      },
+      "impact": "the conservative conclusion does not depend on the audited choices"
+    }
+  ]
+}
