@@ -1,0 +1,21 @@
+{
+  "schema": "suboff-x292-test-evidence/v1",
+  "lane": "X292",
+  "command": "python3 -m pytest -q tools/suboff_accuracy/x292_test_sp1_reference_band.py -p no:cacheprovider",
+  "exit_code": 0,
+  "passed": 32,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "wall_s": 0.41,
+  "summary_line": "32 passed, 1 warning in 0.41s",
+  "runner": "shared CPU runner through the compute gate; no GPU, no solver step",
+  "output_tail_sha256": "44527a6da8b1e8cbf260f9d4a3c28ac6c62569314401d7c429e9fbee0a1264e6",
+  "note": "the single warning is a third-party pytest plugin deprecation notice unrelated to this suite; the full log tail is bound by its sha256 and kept outside the repository because it embeds runner-local paths",
+  "scope": {
+    "solver_steps": 0,
+    "remote_solver_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0
+  }
+}
