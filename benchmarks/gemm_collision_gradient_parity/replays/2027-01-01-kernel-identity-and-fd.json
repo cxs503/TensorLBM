@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:gemm_collision_gradient_parity",
+  "observed_main": "3a047b469e9f3284aa55426981f961757f5130f4",
+  "main_git_tree": "a399b239a8cbf674809a594e19c6bb557c7570b0",
+  "audit_pr": 4684,
+  "inputs": [
+    {
+      "path": "tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py",
+      "git_blob": "7e01be37d7636d2d5d0d7adbb86cbeb71652a9fd",
+      "sha256": "8703f64d6be8560d9f99f3125920a94ba8a61d1a09f2bf9bafd4766734db46e8",
+      "size_bytes": 6800
+    },
+    {
+      "path": "tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py",
+      "git_blob": "766b65fed3039b622dae0c7779818f48fcb5782b",
+      "sha256": "47bb2d5c7e6e8d57cb8dde6855ce485558736accbab51d635c822c546b3bc634",
+      "size_bytes": 8583
+    },
+    {
+      "path": "src/tensorlbm/gemm_step.py",
+      "git_blob": "e9e0aca5a5406eddde8dbd30dfc1aaceb18eede4",
+      "sha256": "da570b7fb5349708fc739caf28c040ed0485fe0c8552a01391903332bb691842",
+      "size_bytes": 65127
+    },
+    {
+      "path": "src/tensorlbm/autograd_path.py",
+      "git_blob": "e0750f1f544a2456579da547a603c6ae79ff98bc",
+      "sha256": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+      "size_bytes": 60649
+    },
+    {
+      "path": "src/tensorlbm/cumulant.py",
+      "git_blob": "5598ee6fe893ccfe74a8742affc042a1d524de2b",
+      "sha256": "5bc0fbd259ff0ba09665e63081a6732c6c56c94cd27bd5ce519d7ea977d8809e",
+      "size_bytes": 61018
+    },
+    {
+      "path": "src/tensorlbm/solver3d.py",
+      "git_blob": "c6410e026c5d75e4ad0c1d811784e941d615c5cf",
+      "sha256": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "size_bytes": 26409
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1021_17/README.md",
+      "git_blob": "524148ffdbc46c044c3fa333d417d08e44c36367",
+      "sha256": "e0dd881acbf919f617f7e74523b56ddc879e19cc0cae3bbc682151f9abedbddd",
+      "size_bytes": 2307
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1401_12/gemm_eager_grad_evidence.json",
+      "git_blob": "a81023b503d06962db3348e48624873feeb9b4c7",
+      "sha256": "dbf9360d46f36756ce7bd78c8339c7708f8c5f504803dafb62b900561ec307d6",
+      "size_bytes": 469
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1021_17/gemm_eager_multistep_grad_evidence.json",
+      "git_blob": "45bf71cb73008addf32df46c0c68034943a475ce",
+      "sha256": "d47c4e44a406dd0a2fcf78baf2f216daf6f129f8a77aa28737bd755a5045fdd3",
+      "size_bytes": 1599
+    },
+    {
+      "path": "benchmarks/gemm_collision_gradient_parity/replays/2026-12-31-native-cpu.json",
+      "git_blob": "64932b38585db8be5328b4a655650c7e5c98d428",
+      "sha256": "f138ec15521cbe1dc7747bd25d1d13cca06e5851267959713f1261526c297df6",
+      "size_bytes": 26157
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1521_12/AUDIT_REPORT.md",
+      "git_blob": "096909cd744a0acabefc94712e93897451ad72c1",
+      "sha256": "b2bbd027d40b2c4a5c00e408c9f0b909a58455c97c435b919d3ab64c0e0ccafb",
+      "size_bytes": 17804
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1521_12/audit_evidence.json",
+      "git_blob": "1307d5ff0676b32768bf5c137239bbc271c37294",
+      "sha256": "e61720dbacc933a5dc743a9c8584978b1d5f5b623ca94089bce69932458b7b0a",
+      "size_bytes": 54103
+    },
+    {
+      "path": "tools/theme_adapp_1231_1521_12_gemm_grad_audit.py",
+      "git_blob": "6cd9ce68266600fa9a3a969b4119a054129ff041",
+      "sha256": "a8f9b2ddab18bd47431ffb31c6aa2f39c3b0528c2e0f3efc754c4dd6d161b4f5",
+      "size_bytes": 59007
+    },
+    {
+      "path": "src/tensorlbm/d3q19.py",
+      "git_blob": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+      "sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "size_bytes": 5772
+    },
+    {
+      "path": "benchmarks/gemm_collision_gradient_parity/benchmark_case.json",
+      "git_blob": "f3b780eb97f88f1e26b600167cd9f40aa2b9c15b",
+      "sha256": "513774ffdd38ace1305884c5e4dc3415f3e1d80b02f7fd79b3c7516dc5d0e884",
+      "size_bytes": 1257
+    }
+  ],
+  "environment": {
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "device": "cpu",
+    "omp_num_threads": 1,
+    "mkl_num_threads": 1,
+    "openblas_num_threads": 1
+  },
+  "commands": [
+    "python tools/theme_adapp_1231_1521_12_gemm_grad_audit.py --phase repro --state-dir <replay-dir>",
+    "python tools/theme_adapp_1231_1521_12_gemm_grad_audit.py --phase chain_fd --state-dir <replay-dir>",
+    "python -m pytest -q tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py"
+  ],
+  "tests_passed": 21,
+  "observations": {
+    "bgk": {
+      "collision_kernel_shared_between_paths": false,
+      "comparison_rel_err_tau": 7.694011092973699e-10,
+      "comparison_rel_err_f0": 2.215170125019601e-15,
+      "tiny_archived_error_reproduced_within_audit_gate": false,
+      "rollout_vjp_fd4_max_directional_relative_error": 4.345523569870257e-11,
+      "rollout_vjp_fd4_tau_relative_error": 4.445824949755299e-08,
+      "rollout_vjp_fd_gate": "passed"
+    },
+    "mrt": {
+      "collision_kernel_shared_between_paths": false,
+      "comparison_rel_err_tau": 1.7647682168759402e-13,
+      "comparison_rel_err_f0": 1.6265042476272933e-15,
+      "tiny_archived_error_reproduced_within_audit_gate": false,
+      "rollout_vjp_fd4_max_directional_relative_error": 5.142325093719385e-11,
+      "rollout_vjp_fd4_tau_relative_error": 2.8765156833770903e-09,
+      "rollout_vjp_fd_gate": "passed"
+    },
+    "cumulant": {
+      "collision_kernel_shared_between_paths": true,
+      "comparison_rel_err_tau": 0.0,
+      "comparison_rel_err_f0": 0.0,
+      "tiny_archived_error_reproduced_within_audit_gate": true,
+      "rollout_vjp_fd4_max_directional_relative_error": 2.6214524439092188e-11,
+      "rollout_vjp_fd4_tau_relative_error": 1.960209230893581e-09,
+      "rollout_vjp_fd_gate": "passed"
+    }
+  },
+  "solver_phases": {
+    "repro": {
+      "raw_output_utf8": "{\n  \"phase\": \"repro\",\n  \"archived_path\": \"docs/evidence/adapp_1231_1021_17/gemm_eager_multistep_grad_evidence.json\",\n  \"archived_config\": {\n    \"grid\": [\n      8,\n      8,\n      8\n    ],\n    \"steps\": 20,\n    \"tau\": 0.9,\n    \"dtype\": \"float64\",\n    \"seed\": 42,\n    \"tol\": 1e-06\n  },\n  \"repro_gate\": 1e-09,\n  \"rows\": [\n    {\n      \"collision\": \"bgk\",\n      \"run\": {\n        \"collision\": \"bgk\",\n        \"steps\": 20,\n        \"mode\": \"none\",\n        \"eps\": 0.0,\n        \"grid\": [\n          8,\n          8,\n          8\n        ],\n        \"dtype\": \"float64\",\n        \"g_tau_gemm\": 0.0011072500894613313,\n        \"g_tau_eager\": 0.0011072500886094119,\n        \"rel_err_tau\": 7.694011092973699e-10,\n        \"rel_err_f0\": 2.215170125019601e-15,\n        \"f0_grad_norm_eager\": 27.514265689685054,\n        \"forward_rel_l2\": 1.005551104182362e-15,\n        \"pass_tau\": true,\n        \"pass_f0\": true,\n        \"gemm_kernel\": {\n          \"module\": \"tensorlbm.gemm_step\",\n          \"qualname\": \"collide_gemm\",\n          \"calls\": 20\n        },\n        \"eager_kernel\": {\n          \"module\": \"tensorlbm.solver3d\",\n          \"qualname\": \"collide_bgk3d\",\n          \"calls\": 20\n        },\n        \"kernels_shared_object\": false,\n        \"gemm_stream\": {\n          \"module\": \"tensorlbm.gemm_step\",\n          \"qualname\": \"stream_\",\n          \"calls\": 20\n        },\n        \"eager_stream\": {\n          \"module\": \"tensorlbm.solver3d\",\n          \"qualname\": \"stream3d\",\n          \"calls\": 20\n        },\n        \"streams_shared_object\": false,\n        \"instrumentation_ok\": true,\n        \"forward_bitwise_identical_steps\": 0,\n        \"forward_digests_identical_all_steps\": false,\n        \"kernel_output_digests_identical_all_steps\": false,\n        \"stream_output_digests_identical_all_steps\": false\n      },\n      \"archived_arithmetic\": {\n        \"rel_err_tau_stored\": 6.410574328200049e-10,\n        \"rel_err_tau_recomputed\": 6.410574328200049e-10,\n        \"rel_err_tau_consistent\": true,\n        \"g_tau_gemm_bitwise_equal_g_tau_eager\": false\n      },\n      \"reproduction\": {\n        \"rel_err_tau\": {\n          \"archived\": 6.410574328200049e-10,\n          \"rerun\": 7.694011092973699e-10,\n          \"rel_diff\": 0.20020620603801828\n        },\n        \"rel_err_f0\": {\n          \"archived\": 2.2464892311397073e-15,\n          \"rerun\": 2.215170125019601e-15,\n          \"rel_diff\": 0.01394135599938636\n        },\n        \"g_tau_gemm\": {\n          \"archived\": 0.0011072500893192228,\n          \"rerun\": 0.0011072500894613313,\n          \"rel_diff\": 1.283436763950893e-10\n        },\n        \"f0_grad_norm_eager\": {\n          \"archived\": 27.514265689685057,\n          \"rerun\": 27.514265689685054,\n          \"rel_diff\": 1.2912260566460958e-16\n        }\n      },\n      \"reproduced_within_gate\": false\n    },\n    {\n      \"collision\": \"mrt\",\n      \"run\": {\n        \"collision\": \"mrt\",\n        \"steps\": 20,\n        \"mode\": \"none\",\n        \"eps\": 0.0,\n        \"grid\": [\n          8,\n          8,\n          8\n        ],\n        \"dtype\": \"float64\",\n        \"g_tau_gemm\": 0.0011549959166199542,\n        \"g_tau_eager\": 0.001154995916620158,\n        \"rel_err_tau\": 1.7647682168759402e-13,\n        \"rel_err_f0\": 1.6265042476272933e-15,\n        \"f0_grad_norm_eager\": 27.51426442271358,\n        \"forward_rel_l2\": 9.222670039604226e-16,\n        \"pass_tau\": true,\n        \"pass_f0\": true,\n        \"gemm_kernel\": {\n          \"module\": \"tensorlbm.solver3d\",\n          \"qualname\": \"collide_mrt3d_fused\",\n          \"calls\": 20\n        },\n        \"eager_kernel\": {\n          \"module\": \"tensorlbm.solver3d\",\n          \"qualname\": \"collide_mrt3d\",\n          \"calls\": 20\n        },\n        \"kernels_shared_object\": false,\n        \"gemm_stream\": {\n          \"module\": \"tensorlbm.gemm_step\",\n          \"qualname\": \"stream_\",\n          \"calls\": 20\n        },\n        \"eager_stream\": {\n          \"module\": \"tensorlbm.solver3d\",\n          \"qualname\": \"stream3d\",\n          \"calls\": 20\n        },\n        \"streams_shared_object\": false,\n        \"instrumentation_ok\": true,\n        \"forward_bitwise_identical_steps\": 0,\n        \"forward_digests_identical_all_steps\": false,\n        \"kernel_output_digests_identical_all_steps\": false,\n        \"stream_output_digests_identical_all_steps\": false\n      },\n      \"archived_arithmetic\": {\n        \"rel_err_tau_stored\": 9.387064983382007e-15,\n        \"rel_err_tau_recomputed\": 9.387064983382007e-15,\n        \"rel_err_tau_consistent\": true,\n        \"g_tau_gemm_bitwise_equal_g_tau_eager\": false\n      },\n      \"reproduction\": {\n        \"rel_err_tau\": {\n          \"archived\": 9.387064983382007e-15,\n          \"rerun\": 1.7647682168759402e-13,\n          \"rel_diff\": 17.800000000001308\n        },\n        \"rel_err_f0\": {\n          \"archived\": 5.590309415616559e-15,\n          \"rerun\": 1.6265042476272933e-15,\n          \"rel_diff\": 0.7090493339986432\n        },\n        \"g_tau_gemm\": {\n          \"archived\": 0.0011549959166202274,\n          \"rerun\": 0.0011549959166199542,\n          \"rel_diff\": 2.3655403758122884e-13\n        },\n        \"f0_grad_norm_eager\": {\n          \"archived\": 27.514264422713712,\n          \"rerun\": 27.51426442271358,\n          \"rel_diff\": 4.777536629585596e-15\n        }\n      },\n      \"reproduced_within_gate\": false\n    },\n    {\n      \"collision\": \"cumulant\",\n      \"run\": {\n        \"collision\": \"cumulant\",\n        \"steps\": 20,\n        \"mode\": \"none\",\n        \"eps\": 0.0,\n        \"grid\": [\n          8,\n          8,\n          8\n        ],\n        \"dtype\": \"float64\",\n        \"g_tau_gemm\": 0.0012095904698627821,\n        \"g_tau_eager\": 0.0012095904698627821,\n        \"rel_err_tau\": 0.0,\n        \"rel_err_f0\": 0.0,\n        \"f0_grad_norm_eager\": 27.514264623859873,\n        \"forward_rel_l2\": 0.0,\n        \"pass_tau\": true,\n        \"pass_f0\": true,\n        \"gemm_kernel\": {\n          \"module\": \"tensorlbm.cumulant\",\n          \"qualname\": \"collide_cumulant_d3q19\",\n          \"calls\": 20\n        },\n        \"eager_kernel\": {\n          \"module\": \"tensorlbm.cumulant\",\n          \"qualname\": \"collide_cumulant_d3q19\",\n          \"calls\": 20\n        },\n        \"kernels_shared_object\": true,\n        \"gemm_stream\": {\n          \"module\": \"tensorlbm.gemm_step\",\n          \"qualname\": \"stream_\",\n          \"calls\": 20\n        },\n        \"eager_stream\": {\n          \"module\": \"tensorlbm.solver3d\",\n          \"qualname\": \"stream3d\",\n          \"calls\": 20\n        },\n        \"streams_shared_object\": false,\n        \"instrumentation_ok\": true,\n        \"forward_bitwise_identical_steps\": 20,\n        \"forward_digests_identical_all_steps\": true,\n        \"kernel_output_digests_identical_all_steps\": true,\n        \"stream_output_digests_identical_all_steps\": true\n      },\n      \"archived_arithmetic\": {\n        \"rel_err_tau_stored\": 0.0,\n        \"rel_err_tau_recomputed\": 0.0,\n        \"rel_err_tau_consistent\": true,\n        \"g_tau_gemm_bitwise_equal_g_tau_eager\": true\n      },\n      \"reproduction\": {\n        \"rel_err_tau\": {\n          \"archived\": 0.0,\n          \"rerun\": 0.0,\n          \"rel_diff\": 0.0\n        },\n        \"rel_err_f0\": {\n          \"archived\": 0.0,\n          \"rerun\": 0.0,\n          \"rel_diff\": 0.0\n        },\n        \"g_tau_gemm\": {\n          \"archived\": 0.0012095904698627821,\n          \"rerun\": 0.0012095904698627821,\n          \"rel_diff\": 0.0\n        },\n        \"f0_grad_norm_eager\": {\n          \"archived\": 27.514264623859862,\n          \"rerun\": 27.514264623859873,\n          \"rel_diff\": 3.8736783199936803e-16\n        }\n      },\n      \"reproduced_within_gate\": true\n    }\n  ],\n  \"audited_harness_identity\": {\n    \"multistep_harness\": \"tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py\",\n    \"single_step_harness\": \"tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py\",\n    \"single_step_archived\": \"docs/evidence/adapp_1231_1401_12/gemm_eager_grad_evidence.json\",\n    \"rows\": [\n      {\n        \"collision\": \"bgk\",\n        \"gemm_chain_kernel\": \"tensorlbm.gemm_step.collide_gemm\",\n        \"multistep_harness_eager_kernel\": \"tensorlbm.solver3d.collide_bgk3d\",\n        \"multistep_harness_shares_kernel_object\": false,\n        \"single_step_harness_eager_kernel\": \"tensorlbm.solver3d.collide_bgk3d\",\n        \"single_step_harness_shares_kernel_object\": false,\n        \"single_step_archived_g_bitwise_equal\": false,\n        \"single_step_archived_rel_err\": 3.8710466656206654e-13\n      },\n      {\n        \"collision\": \"mrt\",\n        \"gemm_chain_kernel\": \"tensorlbm.solver3d.collide_mrt3d_fused\",\n        \"multistep_harness_eager_kernel\": \"tensorlbm.solver3d.collide_mrt3d\",\n        \"multistep_harness_shares_kernel_object\": false,\n        \"single_step_harness_eager_kernel\": \"tensorlbm.solver3d.collide_mrt3d\",\n        \"single_step_harness_shares_kernel_object\": false,\n        \"single_step_archived_g_bitwise_equal\": false,\n        \"single_step_archived_rel_err\": 1.7853488294685852e-16\n      },\n      {\n        \"collision\": \"cumulant\",\n        \"gemm_chain_kernel\": \"tensorlbm.cumulant.collide_cumulant_d3q19\",\n        \"multistep_harness_eager_kernel\": \"tensorlbm.cumulant.collide_cumulant_d3q19\",\n        \"multistep_harness_shares_kernel_object\": true,\n        \"single_step_harness_eager_kernel\": \"tensorlbm.cumulant.collide_cumulant_d3q19\",\n        \"single_step_harness_shares_kernel_object\": true,\n        \"single_step_archived_g_bitwise_equal\": true,\n        \"single_step_archived_rel_err\": 0.0\n      }\n    ]\n  },\n  \"wall_seconds\": 0.63\n}\n",
+      "raw_output_sha256": "08d5bf753b53aae1e0301a6b6beb69b8a49b6eeec1fde77a12ab5c07f65d1676"
+    },
+    "chain_fd": {
+      "raw_output_utf8": "{\n  \"phase\": \"chain_fd\",\n  \"n_dirs\": 8,\n  \"h_fd4\": 0.001,\n  \"h_fd2\": 1e-05,\n  \"predeclared_gate\": 1e-06,\n  \"chain\": \"differentiable_step_gemm rollout, loss sum(f_T^2)\",\n  \"rows\": [\n    {\n      \"collision\": \"bgk\",\n      \"steps\": 20,\n      \"loss\": 70.14115011822393,\n      \"g_tau_ad\": 0.0011072500894613313,\n      \"g_tau_fd4\": 0.001107250138687732,\n      \"g_tau_fd2\": 0.0011072700090153376,\n      \"rel_err_tau_fd4\": 4.445824949755299e-08,\n      \"rel_err_tau_fd2\": 1.79901127991377e-05,\n      \"g_f0_norm\": 27.514265689684994,\n      \"max_rel_err_directional_fd4\": 4.345523569870257e-11,\n      \"max_rel_err_directional_fd2\": 2.486795236547308e-09,\n      \"directions\": [\n        {\n          \"dir\": 0,\n          \"ad\": -0.34060170751195573,\n          \"fd4\": -0.3406017075135992,\n          \"fd2\": -0.3406017071938549,\n          \"rel_err_fd4\": 4.825175878764291e-12,\n          \"rel_err_fd2\": 9.339378413089071e-10\n        },\n        {\n          \"dir\": 1,\n          \"ad\": 0.5257567145766767,\n          \"fd4\": 0.5257567145709648,\n          \"fd2\": 0.5257567146088604,\n          \"rel_err_fd4\": 1.0864103602919334e-11,\n          \"rel_err_fd2\": 6.121405444200496e-11\n        },\n        {\n          \"dir\": 2,\n          \"ad\": 0.28501445931247993,\n          \"fd4\": 0.2850144593248653,\n          \"fd2\": 0.28501445896722544,\n          \"rel_err_fd4\": 4.345523569870257e-11,\n          \"rel_err_fd2\": 1.21135781144404e-09\n        },\n        {\n          \"dir\": 3,\n          \"ad\": -0.26974760365948947,\n          \"fd4\": -0.2697476036672697,\n          \"fd2\": -0.26974760345410687,\n          \"rel_err_fd4\": 2.8842595101565313e-11,\n          \"rel_err_fd2\": 7.613880421170397e-10\n        },\n        {\n          \"dir\": 4,\n          \"ad\": 0.2960557895316341,\n          \"fd4\": 0.29605578954416956,\n          \"fd2\": 0.29605578930613774,\n          \"rel_err_fd4\": 4.234158933261453e-11,\n          \"rel_err_fd2\": 7.616684145122839e-10\n        },\n        {\n          \"dir\": 5,\n          \"ad\": -0.2700420793534227,\n          \"fd4\": -0.27004207934903474,\n          \"fd2\": -0.2700420793644298,\n          \"rel_err_fd4\": 1.6249282266984664e-11,\n          \"rel_err_fd2\": 4.0760625749128e-11\n        },\n        {\n          \"dir\": 6,\n          \"ad\": 0.3377134545829481,\n          \"fd4\": 0.3377134545890688,\n          \"fd2\": 0.3377134554227723,\n          \"rel_err_fd4\": 1.812398932541306e-11,\n          \"rel_err_fd2\": 2.486795236547308e-09\n        },\n        {\n          \"dir\": 7,\n          \"ad\": -0.27432095054580413,\n          \"fd4\": -0.27432095055246464,\n          \"fd2\": -0.2743209506661515,\n          \"rel_err_fd4\": 2.4279973757856848e-11,\n          \"rel_err_fd2\": 4.3870999631143293e-10\n        }\n      ],\n      \"consistent_with_fd_gate\": true\n    },\n    {\n      \"collision\": \"mrt\",\n      \"steps\": 20,\n      \"loss\": 70.14115219688367,\n      \"g_tau_ad\": 0.0011549959166199542,\n      \"g_tau_fd4\": 0.001154995919942318,\n      \"g_tau_fd2\": 0.0011549964540336077,\n      \"rel_err_tau_fd4\": 2.8765156833770903e-09,\n      \"rel_err_tau_fd2\": 4.6529485150202105e-07,\n      \"g_f0_norm\": 27.514264422713623,\n      \"max_rel_err_directional_fd4\": 5.142325093719385e-11,\n      \"max_rel_err_directional_fd2\": 2.9173808121198416e-09,\n      \"directions\": [\n        {\n          \"dir\": 0,\n          \"ad\": -0.34060451821819726,\n          \"fd4\": -0.34060451821460447,\n          \"fd2\": -0.3406045181009176,\n          \"rel_err_fd4\": 1.0548282649873313e-11,\n          \"rel_err_fd2\": 3.443280393821003e-10\n        },\n        {\n          \"dir\": 1,\n          \"ad\": 0.525771098757628,\n          \"fd4\": 0.5257710987578434,\n          \"fd2\": 0.5257710981254604,\n          \"rel_err_fd4\": 4.0986332186943257e-13,\n          \"rel_err_fd2\": 1.2023626670069755e-09\n        },\n        {\n          \"dir\": 2,\n          \"ad\": 0.2850234943496327,\n          \"fd4\": 0.28502349435418256,\n          \"fd2\": 0.2850234935181106,\n          \"rel_err_fd4\": 1.5963106826507296e-11,\n          \"rel_err_fd2\": 2.9173808121198416e-09\n        },\n        {\n          \"dir\": 3,\n          \"ad\": -0.2697427285299514,\n          \"fd4\": -0.26974272853645215,\n          \"fd2\": -0.2697427284203968,\n          \"rel_err_fd4\": 2.409979472909902e-11,\n          \"rel_err_fd2\": 4.0614472990991707e-10\n        },\n        {\n          \"dir\": 4,\n          \"ad\": 0.29604070141005756,\n          \"fd4\": 0.2960407014060233,\n          \"fd2\": 0.2960407009311439,\n          \"rel_err_fd4\": 1.3627426554916965e-11,\n          \"rel_err_fd2\": 1.6177291980619255e-09\n        },\n        {\n          \"dir\": 5,\n          \"ad\": -0.2700221089118304,\n          \"fd4\": -0.2700221089166159,\n          \"fd2\": -0.27002210885029854,\n          \"rel_err_fd4\": 1.772243700146651e-11,\n          \"rel_err_fd2\": 2.2787723176361047e-10\n        },\n        {\n          \"dir\": 6,\n          \"ad\": 0.33769847536251507,\n          \"fd4\": 0.3376984753451495,\n          \"fd2\": 0.3376984750502743,\n          \"rel_err_fd4\": 5.142325093719385e-11,\n          \"rel_err_fd2\": 9.246141500784965e-10\n        },\n        {\n          \"dir\": 7,\n          \"ad\": -0.2743241931550525,\n          \"fd4\": -0.27432419315687184,\n          \"fd2\": -0.27432419287265475,\n          \"rel_err_fd4\": 6.632016117604812e-12,\n          \"rel_err_fd2\": 1.029430793491739e-09\n        }\n      ],\n      \"consistent_with_fd_gate\": true\n    },\n    {\n      \"collision\": \"cumulant\",\n      \"steps\": 20,\n      \"loss\": 70.14114225839928,\n      \"g_tau_ad\": 0.0012095904698627821,\n      \"g_tau_fd4\": 0.0012095904674917317,\n      \"g_tau_fd2\": 0.001209591005135735,\n      \"rel_err_tau_fd4\": 1.960209230893581e-09,\n      \"rel_err_tau_fd2\": 4.425241156005679e-07,\n      \"g_f0_norm\": 27.514264623859873,\n      \"max_rel_err_directional_fd4\": 2.6214524439092188e-11,\n      \"max_rel_err_directional_fd2\": 2.4682606171107253e-09,\n      \"directions\": [\n        {\n          \"dir\": 0,\n          \"ad\": -0.3406020768553026,\n          \"fd4\": -0.34060207686318716,\n          \"fd2\": -0.34060207738662024,\n          \"rel_err_fd4\": 2.3148954196284983e-11,\n          \"rel_err_fd2\": 1.5599366317538357e-09\n        },\n        {\n          \"dir\": 1,\n          \"ad\": 0.525748281361607,\n          \"fd4\": 0.5257482813630551,\n          \"fd2\": 0.525748280466587,\n          \"rel_err_fd4\": 2.7542912499273025e-12,\n          \"rel_err_fd2\": 1.7023737210307398e-09\n        },\n        {\n          \"dir\": 2,\n          \"ad\": 0.2850019404480369,\n          \"fd4\": 0.2850019404405657,\n          \"fd2\": 0.2850019406253068,\n          \"rel_err_fd4\": 2.6214524439092188e-11,\n          \"rel_err_fd2\": 6.219954877706635e-10\n        },\n        {\n          \"dir\": 3,\n          \"ad\": -0.2697579508586142,\n          \"fd4\": -0.2697579508523044,\n          \"fd2\": -0.269757950377425,\n          \"rel_err_fd4\": 2.3390546995630443e-11,\n          \"rel_err_fd2\": 1.7837813419974242e-09\n        },\n        {\n          \"dir\": 4,\n          \"ad\": 0.29606696721132797,\n          \"fd4\": 0.29606696721036957,\n          \"fd2\": 0.2960669675644567,\n          \"rel_err_fd4\": 3.2371055610657686e-12,\n          \"rel_err_fd2\": 1.192732684064576e-09\n        },\n        {\n          \"dir\": 5,\n          \"ad\": -0.27006117888288445,\n          \"fd4\": -0.27006117888698594,\n          \"fd2\": -0.27006117875316704,\n          \"rel_err_fd4\": 1.518728806872084e-11,\n          \"rel_err_fd2\": 4.803259913990953e-10\n        },\n        {\n          \"dir\": 6,\n          \"ad\": 0.33773642028707085,\n          \"fd4\": 0.33773642028478434,\n          \"fd2\": 0.33773641945344934,\n          \"rel_err_fd4\": 6.7700851370190275e-12,\n          \"rel_err_fd2\": 2.4682606171107253e-09\n        },\n        {\n          \"dir\": 7,\n          \"ad\": -0.27432296276009294,\n          \"fd4\": -0.27432296276093854,\n          \"fd2\": -0.27432296292317915,\n          \"rel_err_fd4\": 3.082503040203983e-12,\n          \"rel_err_fd2\": 5.945044102813157e-10\n        }\n      ],\n      \"consistent_with_fd_gate\": true\n    }\n  ],\n  \"wall_seconds\": 4.26\n}\n",
+      "raw_output_sha256": "f25e5207434b8c4a534fb40b342124b8c30667454d580ca5122aee393228a656"
+    }
+  },
+  "disposition": {
+    "physical_acceptance": "not_evaluated",
+    "cumulant_separate_kernel_equivalence": "withheld_shared_kernel",
+    "cumulant_rollout_derivative_consistency": "passed_on_pinned_cpu_case",
+    "archived_small_error_reproduction": "The relative errors remain below the original 1e-6 gate on both independent paths. Their near-zero values did not reproduce within the separate audit relative-difference tolerance on this host for BGK and MRT."
+  }
+}

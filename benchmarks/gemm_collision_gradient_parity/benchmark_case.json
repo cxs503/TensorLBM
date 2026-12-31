@@ -1,5 +1,5 @@
 {
-  "scope": "Differentiable D3Q19 GEMM and eager CPU gradient equivalence for BGK, MRT and cumulant. Checks cover one-step relaxation-time sensitivity and 20-step relaxation-time and initial-population sensitivities.",
+  "scope": "D3Q19 FP64 CPU derivative diagnostics. BGK and MRT exercise separate collision paths. The cumulant parity arm shares a collision kernel, and its 20-step rollout has a separate AD-versus-finite-difference check. The production Hermite cumulant also has a separate dense reference comparison. The similarly named legacy twin operators have distinct results.",
   "criteria": {
     "relative_error": {
       "operator": "<=",
@@ -7,7 +7,25 @@
     },
     "coverage": "one-step dL/dtau; 20-step dL/dtau and relative-L2 dL/df0",
     "device": "cpu",
-    "dtype": "float64"
+    "dtype": "float64",
+    "current_acceptance": "not_evaluated",
+    "cumulant_independent_kernel_equivalence": "withheld_shared_kernel",
+    "rollout_fd4": {
+      "steps": 20,
+      "directions": 8,
+      "relative_threshold": 1e-06,
+      "native_replay": "passed"
+    },
+    "cumulant_production_hermite_reference": {
+      "native_replay": "passed",
+      "device": "cpu",
+      "dtype": "float64",
+      "seeds": 3,
+      "arms": 3,
+      "forward_relative_threshold": 1e-12,
+      "gradient_relative_threshold": 1e-06
+    },
+    "legacy_cumulant_twins": "withheld_stress_relaxation_and_stability_deviations"
   },
   "source": [
     "tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py",
@@ -15,20 +33,30 @@
     "src/tensorlbm/gemm_step.py",
     "src/tensorlbm/autograd_path.py",
     "src/tensorlbm/cumulant.py",
-    "src/tensorlbm/solver3d.py"
+    "src/tensorlbm/solver3d.py",
+    "tools/theme_adapp_1231_1521_12_gemm_grad_audit.py",
+    "tools/theme_adapp_1231_1750_57_cumulant_reference.py",
+    "tests/test_theme_adapp_1231_1750_57_cumulant_reference.py"
   ],
   "config": [
     "tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py",
     "tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py"
   ],
   "documentation": [
-    "docs/evidence/adapp_1231_1021_17/README.md"
+    "docs/evidence/adapp_1231_1021_17/README.md",
+    "docs/evidence/adapp_1231_1521_12/AUDIT_REPORT.md",
+    "docs/evidence/adapp_1231_1750_57/README.md"
   ],
   "reference_files": [],
   "results": [
     "docs/evidence/adapp_1231_1401_12/gemm_eager_grad_evidence.json",
     "docs/evidence/adapp_1231_1021_17/gemm_eager_multistep_grad_evidence.json",
-    "benchmarks/gemm_collision_gradient_parity/replays/2026-12-31-native-cpu.json"
+    "benchmarks/gemm_collision_gradient_parity/replays/2026-12-31-native-cpu.json",
+    "benchmarks/gemm_collision_gradient_parity/replays/2027-01-01-kernel-identity-and-fd.json",
+    "benchmarks/gemm_collision_gradient_parity/replays/2027-01-01-independent-hermite-reference.json"
   ],
-  "evidence": []
+  "evidence": [
+    "docs/evidence/adapp_1231_1521_12/audit_evidence.json",
+    "docs/evidence/adapp_1231_1750_57/reference_adjudication.json"
+  ]
 }
