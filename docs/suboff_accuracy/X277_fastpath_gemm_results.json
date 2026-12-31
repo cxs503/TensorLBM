@@ -1,0 +1,16 @@
+{
+  "lane": "X277",
+  "run_id": "x277_container_micro",
+  "L": 12.0,
+  "Re": 1000.0,
+  "steps": 50,
+  "force_orig": 0.3138871,
+  "force_wrap": 0.3138871,
+  "force_rel_err": 0.0,
+  "equiv_passed": true,
+  "time_orig_s": 4.376915030181408,
+  "time_wrap_s": 4.33418470993638,
+  "batch": "container",
+  "hardware": "loong64 CPU",
+  "note": "Q2 fast path GEMM equivalence: wrapped via gemm_step._mm vs original fast path"
+}
