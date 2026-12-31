@@ -655,6 +655,17 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
         return rec
     rec["sres"] = sres
     rec["sres_fields_present"] = all(k in sres for k in SRES_FIELDS)
+    # Three-column ledger (utilization / effective_efficiency / waste): the
+    # board's performance-claim accounting.  utilization = fraction of the
+    # solver's own wall time spent on stepping (not setup); effective_efficiency
+    # = the already-reported cpu_util (requested core-time actually used);
+    # waste = 1 - effective_efficiency.
+    _sres_wall = float(sres.get("wall_s", 0.0) or 0.0)
+    _sres_setup = float(sres.get("setup_s_max", 0.0) or 0.0)
+    _useful_s = max(0.0, _sres_wall - _sres_setup)
+    rec["utilization"] = round(_useful_s / _sres_wall if _sres_wall > 0 else 0.0, 4)
+    rec["effective_efficiency"] = rec["cpu_util"]
+    rec["waste"] = round(1.0 - rec["cpu_util"], 4)
     if returncode != 0 or "error" in sres:
         rec["error"] = "solver rc=%d" % returncode
         rec["stderr_tail"] = _sanitize("\n".join(stderr.splitlines()[-12:]), [str(repo_root)])
@@ -690,6 +701,9 @@ def summarize(repeats: list[dict]) -> dict:
     stat("cpu_total_s", lambda r: r["cpu_total_s"])
     stat("cpu_util", lambda r: r["cpu_util"])
     stat("mean_cores", lambda r: r["mean_cores"])
+    stat("utilization", lambda r: r["utilization"])
+    stat("effective_efficiency", lambda r: r["effective_efficiency"])
+    stat("waste", lambda r: r["waste"])
     out["all_finite"] = all(bool(r["sres"].get("finite")) for r in ok)
     out["threads"] = sorted({int(r["sres"].get("threads", [0])[0]) for r in ok})
     out["n_cells"] = ok[0]["sres"].get("n_cells")
