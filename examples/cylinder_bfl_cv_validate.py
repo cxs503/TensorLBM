@@ -46,6 +46,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--checkpoint-interval", type=int, default=5000)
     p.add_argument("--checkpoint", default=None)
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--initial-state", default=None, help="explicit planar regrid initial state; no inherited time or force history")
     p.add_argument("--statistics-window-steps", type=int, default=0)
     p.add_argument("--minimum-shedding-cycles", type=float, default=8.0)
     p.add_argument(
@@ -87,7 +88,7 @@ def main() -> None:
         collision_chunk_cells=args.collision_chunk_cells,
         compile_natural_kbc=args.compile_natural_kbc,
     )
-    result = run_cylinder_bfl_control_volume(config)
+    result = run_cylinder_bfl_control_volume(config, initial_state_path=args.initial_state)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2), encoding="utf-8")

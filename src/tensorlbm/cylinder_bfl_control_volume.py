@@ -249,6 +249,7 @@ def assess_cylinder_wake_stationarity(
 
 def run_cylinder_bfl_control_volume(
     config: CylinderBFLControlVolumeConfig,
+    *, initial_state_path: str | Path | None = None,
 ) -> dict[str, object]:
     invocation_started = time.perf_counter()
     config.validate()
@@ -341,6 +342,11 @@ def run_cylinder_bfl_control_volume(
         "periodic_axes": ["z"],
         "link_force_frame": "laboratory_after_wall_activation",
     }
+    if initial_state_path is not None:
+        from .cylinder_regrid import load_planar_cylinder_regrid
+        f, checkpoint_signature["initial_state"] = load_planar_cylinder_regrid(
+            initial_state_path, config
+        )
     if config.resume:
         assert checkpoint is not None
         state = torch.load(checkpoint, map_location=device, weights_only=True)

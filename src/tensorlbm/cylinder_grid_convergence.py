@@ -87,6 +87,7 @@ def assess_cylinder_grid_convergence(
         source_quality &= (
             acceptance.get("numerical_quality_admitted") is True
             and acceptance.get("wake_stationarity_target_met") is True
+            and "initial_state" not in configuration
         )
     parsed.sort(key=lambda item: item[0])
     radii = [item[0] for item in parsed]

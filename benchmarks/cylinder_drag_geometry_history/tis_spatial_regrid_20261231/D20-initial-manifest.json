@@ -1,0 +1,35 @@
+{
+  "schema": "tensorlbm-cylinder-planar-regrid-v1",
+  "source_checkpoint_sha256": "3468adfa7427eaff531ee5f6974bea48b3010b0044b44bee7ff0d9ce782c5d03",
+  "source_step": 20000,
+  "target": {
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "shape_zyx": [
+      1,
+      400,
+      400
+    ],
+    "radius": 10.0,
+    "sponge_width": 40,
+    "cv_margin": 16
+  },
+  "diagnostics": {
+    "tau_source": 0.524,
+    "tau_target": 0.548,
+    "max_local_density_momentum_error": [
+      3.5390257835388184e-08,
+      1.4901161193847656e-08,
+      1.30385160446167e-08
+    ],
+    "minimum_fluid_population": 0.017407260835170746,
+    "minimum_fluid_donor_weight": 0.4999999999999929,
+    "source_fluid_cells": 39919,
+    "target_fluid_cells": 159683
+  }
+}
