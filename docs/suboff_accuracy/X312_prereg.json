@@ -1,0 +1,25 @@
+{
+ "schema": "suboff-accuracy/prereg/v1",
+ "lane": "X312",
+ "kind": "audit",
+ "target": "SP1-D1 stability gate implementation (tools/suboff_accuracy/sp1_d1_analysis.py) w.r.t. prereg criterion 3 'both criteria hold continuously for >= 2 flow-through times', and the X310 audit findings F2/F3/F4/F10",
+ "audited_artifacts": {
+  "results_json": "docs/suboff_accuracy/SP1_D1_results.json",
+  "raw_jobs": "docs/suboff_accuracy/SP1_data/D1_{B0,A1,B2}_j*.json (35 files, 14+15+6)",
+  "analysis_tool": "tools/suboff_accuracy/sp1_d1_analysis.py (in-tree)"
+ },
+ "hypothesis": "A fail-closed reformulation of prereg stability-gate criterion 3 - continuous evaluation of criterion 1 (dKE odd/even < 1e-3) and criterion 2 (Nyquist amp < 1e-3 of series scale and Nyquist/next bin < 3) over every contiguous sub-window of widths 1000/250/100/20 steps across the whole stitched series, made drift-robust by taking the worst of the raw and linear-detrended readings, and arm-level aggregation in which any constituent job trip fails the arm - flips arm B0 from gate=yes to gate=no while A1 and B2 stay gate=no, leaving the SP1-D1 lane decision FAIL unchanged. Deliverable is a Q6-style fix proposal (new files only: proposed gate module, pytest counterexample suite, unified diff patch) not an in-place edit.",
+ "predicted_sign": "b0_gate_pass flips True -> False; a1/b2 stay False; lane decision stays FAIL",
+ "predicted_magnitude": "B0 continuity trips >= 1 sub-window after step 1000 at the 250-step width (X310 measured 20 of 30 windows above the 1e-3 threshold, max 2.51e-4 late-half drift bias); detrended B0 late-half odd/even reading >= 1.5 x the raw reading",
+ "distinguishing_experiment": "Replay the 3 stitched archived series under (i) the implemented two-window rule and (ii) the proposed per-sub-window rule; a hypothesis that the difference is only cosmetic would give identical pass flags. Additionally, a synthetic burst-alternation series whose long-window signed mean cancels (old rule passes, proposed rule rejects) separates 'rule difference' from 'data difference'.",
+ "falsification_condition": "The proposed gate passes B0 (no continuity trip and no per-job criterion trip in any of the 14 B0 job series), or the implemented rule does not reproduce the published B0 gate=yes on the archived series.",
+ "planned_runs": {
+  "remote_jobs": 0,
+  "container_replays": [
+   "x312-replay-gate",
+   "x312-pytest"
+  ],
+  "note": "container-only, read-only replay of archived series; no solver steps"
+ },
+ "created_at": "2026-12-31T19:26:01Z"
+}
