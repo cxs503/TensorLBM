@@ -1,0 +1,185 @@
+{
+  "schema": "tis-cylinder-checkpoint-wake-audit-v1",
+  "checkpoint_sha256": "c3a354ff90ffe66cbd18e38942d02438c2b45a704650361dd14beb498325e2cc",
+  "expected_steps": 25000,
+  "actual_steps": 25000,
+  "history_samples": 20000,
+  "requested_window": 10000,
+  "complete": true,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      240,
+      240
+    ],
+    "radius": 6.0,
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 5000,
+    "ramp_steps": 2000,
+    "sponge_width": 20,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 8,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation"
+  },
+  "migration": {
+    "source_checkpoint_sha256": "00e413b9bb737bcf46c32feee0a9e0cce503ed83d17e556f482136e033491672",
+    "source_step": 8000,
+    "source_commit": "ccffe199cf396990273720e42467b08d5123ee84",
+    "source_bfl_blob": "fa96caa8f9efea2d1cc8f788608f8e88e536a76c",
+    "continuation_commit": "b8a73e4f6cd4a3dba10a8d5db81c60516a56e8ab",
+    "source_configuration": {
+      "schema_version": 4,
+      "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+      "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+      "shape_zyx": [
+        1,
+        240,
+        240
+      ],
+      "radius": 6.0,
+      "center_x_fraction": 0.3,
+      "reynolds": 100.0,
+      "lattice_speed": 0.08,
+      "collision_model": "planar_cumulant_d2q9",
+      "collision_chunk_cells": 0,
+      "compile_natural_kbc": false,
+      "warmup_steps": 5000,
+      "ramp_steps": 2000,
+      "sponge_width": 20,
+      "sponge_strength": 0.2,
+      "sponge_inlet": false,
+      "cv_margin": 8,
+      "far_field_mode": "non_equilibrium_extrapolation",
+      "periodic_axes": [
+        "z"
+      ],
+      "link_force_frame": "laboratory_after_wall_activation"
+    },
+    "continuation_configuration": {
+      "schema_version": 4,
+      "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+      "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+      "shape_zyx": [
+        1,
+        240,
+        240
+      ],
+      "radius": 6.0,
+      "center_x_fraction": 0.3,
+      "reynolds": 100.0,
+      "lattice_speed": 0.08,
+      "collision_model": "planar_cumulant_d2q9",
+      "collision_chunk_cells": 0,
+      "compile_natural_kbc": false,
+      "warmup_steps": 5000,
+      "ramp_steps": 2000,
+      "sponge_width": 20,
+      "sponge_strength": 0.2,
+      "sponge_inlet": false,
+      "cv_margin": 8,
+      "far_field_mode": "non_equilibrium_extrapolation",
+      "periodic_axes": [
+        "z"
+      ],
+      "link_force_frame": "laboratory_after_wall_activation",
+      "bfl_moving_wall_correction": "far_branch_scaled_v1",
+      "bfl_backend": "sparse_stationary"
+    },
+    "copied_checkpoint_sha256": "d73fe16e389992d154fdfd4aac0e91dc7e6552b9781d8ed0761868ef312fc6be",
+    "tensor_hashes": {
+      "populations": "74f8b46f9a0e4887e01c063a62dae326867026f4392634cedda8381bab50bf21",
+      "drag_force_history": "b72748c37b56697ebd138b1a42df4871dfa1283f001f69d9e9c22f4c6809e8d5",
+      "bfl_drag_history": "467e5ba3b3cb746fa380508c5c78d8da4fe8b5b62083b7fde6e1fbfffa2dff3d",
+      "lift_force_history": "d9761fc06b1d076ad6158e31016e96863312b23abe8d850c79f3cd9b9caccc13"
+    },
+    "scope": "explicit corrected-source local continuation, dense prefix and sparse stationary suffix; not homogeneous backend or generic legacy checkpoint upgrade"
+  },
+  "admitted": false,
+  "cd": 1.4722186319801644,
+  "cd_link": 1.4722188045270739,
+  "strouhal": 0.17133919758157723,
+  "cycles": 11.42261317210515,
+  "observer_difference_pct": 1.17201960143013e-05,
+  "drag_stationarity": {
+    "sample_count": 10000,
+    "block_size": 1250,
+    "block_count": 8,
+    "mean": 1.4722186319801644,
+    "block_means": [
+      1.46327948772038,
+      1.470763102173805,
+      1.4730403199791906,
+      1.473584328816893,
+      1.4737410995488365,
+      1.4740529352178176,
+      1.4744687835530688,
+      1.474818998831324
+    ],
+    "relative_range_pct": 0.7838177605063384,
+    "half_mean_drift_pct": 0.27873880455345545,
+    "linear_trend_pct": 0.5801878363161702,
+    "standard_error_pct": 0.0917049996117808,
+    "confidence95_half_width_pct": 0.21688232408186162,
+    "autocorrelation_zero_crossing_lag": 124,
+    "integrated_autocorrelation_time_steps": 152.82162854270604,
+    "effective_sample_count": 65.43576387294877,
+    "autocorrelation_standard_error_pct": 0.0734192181341565,
+    "dominant_period_steps": 434.7826086956522,
+    "dominant_period_power_fraction": 0.8561823307448274,
+    "finite": true,
+    "sufficiently_sampled": true
+  },
+  "wake_stationarity": {
+    "sample_count": 10000,
+    "half_windows": [
+      {
+        "samples": 5000,
+        "lift_rms": 0.26298022367473506,
+        "strouhal": 0.17517242853518109,
+        "cycles": 5.839080951172702
+      },
+      {
+        "samples": 5000,
+        "lift_rms": 0.2623138350174918,
+        "strouhal": 0.17532623072986145,
+        "cycles": 5.844207690995382
+      }
+    ],
+    "amplitude_drift_target_pct": 10.0,
+    "frequency_drift_target_pct": 5.0,
+    "minimum_half_cycles": 3.5,
+    "amplitude_drift_pct": 0.25372023392090903,
+    "frequency_drift_pct": 0.08776193038961691,
+    "finite": true,
+    "sufficiently_sampled": true,
+    "admitted": true
+  },
+  "maximum_plane_spread": 0.0,
+  "gates": {
+    "completion": true,
+    "reynolds_100": true,
+    "drag_5pct": false,
+    "st_5pct": true,
+    "drag_stationarity_1pct": true,
+    "force_observer_1pct": true,
+    "eight_cycles": true,
+    "wake_stationarity": true,
+    "domain_clearance": true,
+    "planar_extrusion": true
+  }
+}
