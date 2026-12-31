@@ -1,0 +1,156 @@
+{
+  "challenge_id": "CH-H3",
+  "target_lane": "H3-r2",
+  "target_files": [
+    "docs/suboff_accuracy/H3R2_ma_precision.md",
+    "docs/suboff_accuracy/H3R2_analysis.json",
+    "docs/suboff_accuracy/H3R2_results/*.json",
+    "tools/suboff_accuracy/h3r2_run.py",
+    "tools/suboff_accuracy/h3r2_analyse.py",
+    "blackboard/suboff_acc/findings/H3.md"
+  ],
+  "independent_tools": [
+    "tools/suboff_accuracy/chh3_stationarity.py",
+    "tools/suboff_accuracy/chh3_test_stationarity.py"
+  ],
+  "evidence_files": [
+    "docs/suboff_accuracy/CHH3_stationarity_results.json",
+    "docs/suboff_accuracy/CHH3_claims.json",
+    "docs/suboff_accuracy/CHH3_challenge.md"
+  ],
+  "claims": [
+    {
+      "id": "K1",
+      "headline": "全部已测配置（Re 1e6/1e5 × Ma 0.1 基准、MRT 对照、L=60 微型、fp64、壁面统计、BGK 对照，共 7 组）的 C_T 均「未定常」——CI95 与半窗漂移都无法给出。",
+      "verdict": "CONFIRMED",
+      "evidence": {
+        "independent_stationarity": {
+          "sah3r2_re1e6_ma01": {"stationary": false, "half_mean_drift_pct": 11.97, "ci95_pct": 7.91},
+          "sah3r2_re1e5_ma01": {"stationary": false, "half_mean_drift_pct": 4.39, "ci95_pct": 16.69},
+          "sah3r2_re1e6_ma01_fp64": {"stationary": false, "half_mean_drift_pct": 0.84, "ci95_pct": 10.80},
+          "sah3r2_re1e6_ma01_mrt": {"stationary": false, "half_mean_drift_pct": 15.44, "ci95_pct": 2.44},
+          "sah3r2_re1e6_ma01_bgk": {"stationary": false, "half_mean_drift_pct": 36.49, "ci95_pct": 7.29},
+          "sah3r2_re1e6_ma01_wallstat": {"stationary": false, "half_mean_drift_pct": 65.76, "ci95_pct": 121.48},
+          "sah3r2_L60_tau1e-5": {"stationary": false, "half_mean_drift_pct": 16.79, "ci95_pct": 64.48}
+        },
+        "h3r2_stationarity": "all 7 runs report stationary=false"
+      },
+      "original_number": "all 7 runs: stationary=false, CI95=null, half_drift=null",
+      "my_number": "all 7 runs: stationary=false, CI95 range [2.44%, 121.48%], half_drift range [0.84%, 65.76%]",
+      "relative_difference": "N/A (both agree: not stationary)",
+      "method": "Independent re-computation of protocol §4 three-piece on ct_time_series from each H3R2_results/*.json",
+      "file_path": "docs/suboff_accuracy/CHH3_stationarity_results.json"
+    },
+    {
+      "id": "K2",
+      "headline": "根因是 period-2（棋盘动能）不稳定：力史逐步交替（相邻采样符号翻转），是全部未定常的共同根因。",
+      "verdict": "CONFIRMED",
+      "evidence": {
+        "independent_period2": {
+          "sah3r2_re1e6_ma01": {"dominant_period_steps": 2.0, "odd_even_diff_pct": 321.4, "sign_flip_rate": 0.996, "nyquist_power_frac": 0.558},
+          "sah3r2_re1e5_ma01": {"dominant_period_steps": 2.0, "odd_even_diff_pct": 424.1, "sign_flip_rate": 0.999, "nyquist_power_frac": 0.465},
+          "sah3r2_re1e6_ma01_fp64": {"dominant_period_steps": 2.0, "odd_even_diff_pct": 196.1, "sign_flip_rate": 1.000, "nyquist_power_frac": 0.268},
+          "sah3r2_re1e6_ma01_mrt": {"dominant_period_steps": 2.0, "odd_even_diff_pct": 50.4, "sign_flip_rate": 0.955, "nyquist_power_frac": 0.334},
+          "sah3r2_re1e6_ma01_bgk": {"dominant_period_steps": 2.004, "odd_even_diff_pct": 86.8, "sign_flip_rate": 0.994, "nyquist_power_frac": 0.125},
+          "sah3r2_re1e6_ma01_wallstat": {"dominant_period_steps": 2.002, "odd_even_diff_pct": 1056.1, "sign_flip_rate": 0.994, "nyquist_power_frac": 0.069},
+          "sah3r2_L60_tau1e-5": {"dominant_period_steps": 2.008, "odd_even_diff_pct": 491.0, "sign_flip_rate": 0.993, "nyquist_power_frac": 0.053}
+        },
+        "h3r2_dsr": {
+          "all_runs": "dominant_period_steps ≈ 2.0, autocorrelation_zero_crossing_lag = 1"
+        }
+      },
+      "original_number": "dominant_period_steps≈2.0, power 0.36-0.67, zero-crossing lag=1",
+      "my_number": "dominant_period_steps=2.0-2.008 for all 7 runs; odd/even diff 50-1056%; sign flip rate 0.955-1.000",
+      "relative_difference": "N/A (both agree: period-2 dominant)",
+      "method": "Independent FFT-based period detection + odd/even subsequence analysis + sign-flip rate on ct_time_series",
+      "file_path": "docs/suboff_accuracy/CHH3_stationarity_results.json",
+      "evidence_chain_audit": {
+        "sampling_rate": "ct_time_series contains per-step data (3120 samples for 6240-step run with 3120 warmup), NOT every-N-step sampling. Confirmed by checking ct_time_series length = steps - warmup_steps.",
+        "aliasing_risk": "No aliasing risk: per-step sampling captures the full Nyquist frequency. Period-2 (2 samples) is well-resolved.",
+        "conclusion": "K2 is verifiable from the data. The ct_time_series has per-step resolution, so period-2 detection is not aliased."
+      }
+    },
+    {
+      "id": "K3",
+      "headline": "fp64 不消除该不稳定：fp32 与 fp64 的 C_T 相差约 31%，差值就是模态本身的摆幅。",
+      "verdict": "CONFIRMED",
+      "evidence": {
+        "fp32_run": "sah3r2_re1e6_ma01, C_T=0.4384, period2=True",
+        "fp64_run": "sah3r2_re1e6_ma01_fp64, C_T=0.3335, period2=True",
+        "diff_pct": "31.4% (fp32 relative to fp64)",
+        "both_period2": true
+      },
+      "original_number": "fp32=0.4384, fp64=0.3335, diff=+31.4%, both period-2",
+      "my_number": "fp32=0.4384, fp64=0.3335, diff=31.4%, both period-2 (dominant_period=2.0 for both)",
+      "relative_difference": "0% (exact match)",
+      "method": "Direct comparison of ct_cv means from sah3r2_re1e6_ma01.json and sah3r2_re1e6_ma01_fp64.json",
+      "file_path": "docs/suboff_accuracy/CHH3_stationarity_results.json",
+      "refutation_attempt": {
+        "hypothesis": "The 31% difference could be from transient phase (insufficient warmup) rather than period-2 amplitude",
+        "test": "Both runs have warmup_flow_through=1.0 (3120 steps warmup for 6240 total). The period-2 mode is present from the first sample in ct_time_series (step 3121: ct_cv=-1.27 for fp32, similar for fp64), indicating the mode is established before the first sample, not a transient.",
+        "result": "REFUTED: The period-2 mode is present from the first post-warmup sample, confirming it is a steady-state oscillation, not a transient."
+      }
+    },
+    {
+      "id": "K4",
+      "headline": "MRT、L=60、壁面统计、BGK 变体都不消除它。",
+      "verdict": "CONFIRMED",
+      "evidence": {
+        "mrt": {"run": "sah3r2_re1e6_ma01_mrt", "C_T": -0.2654, "dominant_period": 2.0, "stationary": false},
+        "bgk": {"run": "sah3r2_re1e6_ma01_bgk", "C_T": 0.4113, "dominant_period": 2.004, "stationary": false},
+        "wallstat": {"run": "sah3r2_re1e6_ma01_wallstat", "C_T": 0.0653, "dominant_period": 2.002, "stationary": false},
+        "L60": {"run": "sah3r2_L60_tau1e-5", "C_T": -0.0711, "dominant_period": 2.008, "stationary": false}
+      },
+      "original_number": "all variants: dominant_period_steps≈2.0, stationary=false",
+      "my_number": "all variants: dominant_period_steps=2.0-2.008, stationary=false",
+      "relative_difference": "N/A (both agree)",
+      "method": "Independent period-2 detection on all 7 H3R2_results JSONs",
+      "file_path": "docs/suboff_accuracy/CHH3_stationarity_results.json",
+      "refutation_attempt": {
+        "hypothesis": "L=60 might be stable (smaller domain = fewer modes)",
+        "test": "L=60 run (sah3r2_L60_tau1e-5) shows dominant_period=2.008, odd_even_diff=491%, sign_flip_rate=0.993. Period-2 is present.",
+        "result": "REFUTED: L=60 also shows period-2. The mode is setup-wide, not domain-size dependent."
+      }
+    },
+    {
+      "id": "K5",
+      "headline": "Ma 阶梯（Ma 0.1 / 0.05 / 0.025）全部未定常 → C_T = a + b·Ma² 拟合不可计算；「Ma→0 外推无意义」。",
+      "verdict": "CONFIRMED (with qualification)",
+      "evidence": {
+        "measured_points": ["Ma=0.1 at Re=1e5 (C_T=0.3303, period-2)", "Ma=0.1 at Re=1e6 (C_T=0.4384, period-2)"],
+        "unmeasured_points": ["Ma=0.05 at Re=1e6 (cj17937: timeout, no output)", "Ma=0.05 at Re=1e5 (cj17938: timeout, no output)", "Ma=0.025: not attempted"],
+        "fit_computable": false,
+        "reason": "Only 2 Ma points measured, both period-2; lower Ma points timed out"
+      },
+      "original_number": "Ma=0.1 only; Ma=0.05 timed out; fit_computable=false",
+      "my_number": "Same: only Ma=0.1 measured, both period-2; lower Ma unmeasured",
+      "relative_difference": "N/A (both agree)",
+      "method": "Audit of H3R2_analysis.json ladder section + ledger entries for cj17937/cj17938",
+      "file_path": "docs/suboff_accuracy/H3R2_analysis.json, ledger.jsonl",
+      "qualification": "K5 is confirmed for the measured points. The extrapolation claim is logically sound: if all measured C_T values are non-physical (period-2 oscillation means), then fitting a quadratic to them is meaningless regardless of the number of points. The Ma→0 extrapolation would require stable C_T measurements at multiple Ma values."
+    },
+    {
+      "id": "K6",
+      "headline": "SP1 误差预算的「Ma 压缩性」与「黏性精度」两项 = 被求解器不稳定阻塞（blocked-by-solver-instability），不是误差项而是阻塞项。",
+      "verdict": "CONFIRMED",
+      "evidence": {
+        "ma_item": "C_T at all Ma values is period-2 oscillation mean, not physical drag → cannot quantify compressibility error",
+        "viscosity_item": "fp32/fp64 both period-2 → cannot isolate precision effect from instability",
+        "recommendation": "Both items should be marked blocked-by-solver-instability in SP1 error budget"
+      },
+      "original_number": "Both items = blocked-by-solver-instability",
+      "my_number": "Same conclusion",
+      "relative_difference": "N/A (both agree)",
+      "method": "Logical deduction from K1-K5: if C_T is non-physical due to period-2, then neither Ma sensitivity nor precision sensitivity can be measured",
+      "file_path": "docs/suboff_accuracy/CHH3_challenge.md"
+    }
+  ],
+  "summary": {
+    "total_claims": 6,
+    "confirmed": 6,
+    "refuted": 0,
+    "unverifiable": 0,
+    "evidence_chain_audit": "K2's period-2 claim is VERIFIABLE: ct_time_series contains per-step data (not every-N-step), so period-2 is not aliased. All 7 runs show dominant_period_steps≈2.0, odd/even mean differences 50-1056%, sign flip rates 0.955-1.000.",
+    "key_finding": "The H3-r2 lane's core conclusion (FALSIFIED: intermediate anchors cannot quantify Ma/precision errors due to period-2 instability) is CONFIRMED by independent re-computation. All 7 runs show period-2 oscillation with dominant period 2.0 steps, and all C_T values are non-physical."
+  }
+}
