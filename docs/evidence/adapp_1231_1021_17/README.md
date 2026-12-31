@@ -36,3 +36,7 @@ the shape/parameter gradient).
 ## Status
 Implementation complete, pending independent verification. Conclusion is a deviation
 statement (max rel_err 6.4e-10 vs 1e-6 contract), not an engineering-acceptance claim.
+
+The [Benchmark manifest](../../../benchmarks/gemm_collision_gradient_parity/benchmark_case.json)
+links the original one-step and 20-step evidence with the
+[native CPU replay](../../../benchmarks/gemm_collision_gradient_parity/replays/2026-12-31-native-cpu.json).
