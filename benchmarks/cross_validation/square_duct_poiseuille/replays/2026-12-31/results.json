@@ -1,0 +1,27 @@
+{
+  "case": "CASE-POISEUILLE-3D",
+  "reference": {
+    "fRe": 56.908,
+    "source": "Shah & London (1978), Laminar Flow Forced Convection in Ducts, Table 49, p. 103"
+  },
+  "simulation": {
+    "resolution": 32,
+    "tau": 1.0,
+    "force": 1e-05,
+    "steps": 20000,
+    "nu": 0.16666666666666666,
+    "D_h": 30.0,
+    "u_mean": 0.0008975326895562418,
+    "u_max": 0.0019829728000281184,
+    "u_max_u_mean_ratio": 2.209359974407773,
+    "fRe_computed": 30.082469768704858,
+    "error_pct": 47.13841679780548,
+    "passed": false,
+    "elapsed_s": 79.50955986976624,
+    "steps_per_sec": 251.58449253453438
+  },
+  "dimensionless_numbers": {
+    "Re": 0.16155588412012353,
+    "Ma": 0.0015545722197653552
+  }
+}
