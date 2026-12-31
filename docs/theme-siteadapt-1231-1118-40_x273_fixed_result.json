@@ -1,0 +1,69 @@
+{
+  "task_key": "theme-siteadapt-1231-1118-40",
+  "description": "X273 soft-wall force-observer (1-w) correction: corrected soft/hard C_D ratio",
+  "fix": {
+    "defect": "pre-operator momentum exchange misses the (1-w) transmission factor; soft-arm wall impulse overstated by 1/(1-w) = 2x at w=0.5",
+    "correction": "soft-arm force multiplied by (1 - soft_w); hard arm (w=0) bitwise unchanged",
+    "audit_reference": "X270 adversarial audit (docs/suboff_accuracy/X270_*, audit branch)"
+  },
+  "hard": {
+    "arm": "hard_noslip",
+    "soft_w": 0.0,
+    "nx": 40,
+    "ny": 28,
+    "nz": 28,
+    "radius": 4.0,
+    "u_in": 0.05,
+    "re": 100.0,
+    "nu": 0.004,
+    "tau": 0.512,
+    "warm": 100,
+    "steps": 200,
+    "seed": 20261231,
+    "fx_mean": 0.06535346335731447,
+    "fx_std": 0.05822849842248721,
+    "fx_ci95": 0.008070058154198773,
+    "a_proj": 50.26548245743669,
+    "cd": 1.0401326741491652,
+    "wall_s": 11.399946581572294,
+    "s_per_step": 0.05699973290786147
+  },
+  "soft": {
+    "arm": "soft_bounceback",
+    "soft_w": 0.5,
+    "nx": 40,
+    "ny": 28,
+    "nz": 28,
+    "radius": 4.0,
+    "u_in": 0.05,
+    "re": 100.0,
+    "nu": 0.004,
+    "tau": 0.512,
+    "warm": 100,
+    "steps": 200,
+    "seed": 20261231,
+    "fx_mean": 0.0781958959531039,
+    "fx_std": 0.05513202739406489,
+    "fx_ci95": 0.007640909164457534,
+    "a_proj": 50.26548245743669,
+    "cd": 1.244526337043602,
+    "wall_s": 12.27974434942007,
+    "s_per_step": 0.06139872174710035
+  },
+  "ratio_soft_over_hard": 1.1965072994766095,
+  "direction": "soft>hard",
+  "pre_fix_ratio_soft_over_hard": 2.393014598953219,
+  "pre_fix_soft_fx_mean": 0.1563917919062078,
+  "identity": {
+    "soft_fx_mean_equals_one_minus_w_times_pre_fix": true,
+    "hard_fx_mean_bitwise_unchanged": true,
+    "corrected_ratio_equals_one_minus_w_times_pre_fix_ratio": true
+  },
+  "reference": {
+    "source": "SUBOFF accuracy campaign known fact (L=60, Re=1000)",
+    "cd_soft": 0.1442,
+    "cd_hard": 0.0741,
+    "ratio": 1.94,
+    "note": "full-scale reproduction requires the production wall-model runner at L=60"
+  }
+}
