@@ -1,0 +1,115 @@
+--- a/tools/suboff_accuracy/sp1_d1_analysis.py
++++ b/tools/suboff_accuracy/sp1_d1_analysis.py
+@@ -97,6 +97,87 @@
+     }
+ 
+ 
++#: sub-window widths (steps) of the continuity clause of prereg criterion 3
++CONTINUITY_WIDTHS = (1000, 250, 100, 20)
++#: a constituent job series shorter than this is not gated on its own
++JOB_MIN_SAMPLES = 40
++
++
++def detrend_window(series: Sequence[float]) -> list[float]:
++    """Remove the least-squares linear trend of one window, keeping its mean."""
++    x = np.asarray([float(v) for v in series], dtype=float)
++    n = x.size
++    if n < 2:
++        return x.tolist()
++    t = np.arange(n, dtype=float)
++    t -= t.mean()
++    denom = float(np.dot(t, t))
++    slope = float(np.dot(t, x - x.mean()) / denom) if denom > 0.0 else 0.0
++    return (x - slope * t).tolist()
++
++
++def continuity_gate(series: Sequence[float], widths: Sequence[int] = CONTINUITY_WIDTHS) -> dict[str, Any]:
++    """Fail-closed reading of "both criteria hold continuously for >= 2 flow-through times".
++
++    Every contiguous sub-window of each predeclared width is evaluated with
++    ``window_reading``; criterion 1 takes the worse of the raw and the
++    mean-preserving detrended odd/even reading (a linear drift of the mean
++    enters the signed odd/even mean and can cancel the alternation).
++    """
++    x = [float(v) for v in series]
++    n = len(x)
++    out: dict[str, Any] = {"n_samples": n, "widths": {}}
++    for w in widths:
++        w = int(w)
++        if w > n:
++            out["widths"][str(w)] = {"n_windows": 0, "n_trip": 0, "first_trip_step": None}
++            continue
++        n_trip = 0
++        first = None
++        for s in range(0, n - w + 1):
++            raw = window_reading(x[s : s + w])
++            det = window_reading(detrend_window(x[s : s + w]))
++            c1 = bool(
++                max(float(raw["dke_odd_even_rel"]), float(det["dke_odd_even_rel"]))
++                < p2.GATE_ODD_EVEN_REL
++            )
++            c2 = bool(raw["prereg_criterion_2_nyquist"])
++            if not (c1 and c2):
++                n_trip += 1
++                if first is None:
++                    first = s
++        out["widths"][str(w)] = {
++            "n_windows": n - w + 1,
++            "n_trip": n_trip,
++            "first_trip_step": first,
++        }
++    out["pass"] = bool(out["widths"] and all(d["n_trip"] == 0 for d in out["widths"].values()))
++    return out
++
++
++def job_criterion_trips(jobs: Sequence[dict[str, Any]], min_samples: int = JOB_MIN_SAMPLES) -> dict[str, Any]:
++    """Constituent jobs whose own ke_roi series trips criterion 1 or 2."""
++    tripped: list[str] = []
++    gated = 0
++    for job in jobs:
++        s = job.get("series", {}).get("ke_roi") or []
++        if len(s) < int(min_samples):
++            continue
++        gated += 1
++        raw = window_reading(s)
++        det = window_reading(detrend_window(s))
++        c1 = max(float(raw["dke_odd_even_rel"]), float(det["dke_odd_even_rel"])) < p2.GATE_ODD_EVEN_REL
++        if not (c1 and raw["prereg_criterion_2_nyquist"]):
++            tripped.append(str(job.get("name")))
++    return {
++        "min_samples": int(min_samples),
++        "n_jobs": len(jobs),
++        "n_gated": gated,
++        "n_trip": len(tripped),
++        "tripped_jobs": tripped,
++    }
++
++
+ def detrended_nyquist_envelope(series: Sequence[float], block: int = GROWTH_BLOCK) -> list[float]:
+     """Per-block amplitude of the ``(-1)^t`` component, linear drift removed.
+ 
+@@ -377,11 +458,15 @@
+     dtypes = sorted({str(_driver_of(j).get("dtype_observed")) for j in jobs})
+     flags = sorted({(bool(_driver_of(j).get("inlet_sponge")), bool(_driver_of(j).get("far_field_once"))) for j in jobs})
+     sustained = bool(n >= 2.0 * ft - 1e-9)
++    continuity = continuity_gate(ke)
++    job_trips = job_criterion_trips(jobs)
+     prereg_pass = bool(
+         full["prereg_criterion_1_odd_even"]
+         and full["prereg_criterion_2_nyquist"]
+         and late["prereg_criterion_1_odd_even"]
+         and late["prereg_criterion_2_nyquist"]
++        and continuity["pass"]
++        and job_trips["n_trip"] == 0
+     )
+     tool_pass = bool(full["tool_gate_pass"] and late["tool_gate_pass"] and sustained)
+     out: dict[str, Any] = {
+@@ -401,6 +486,8 @@
+             "full_window": full,
+             "late_half": late,
+             "sustained_two_flow_throughs": sustained,
++            "continuity": continuity,
++            "constituent_job_trips": job_trips,
+             "prereg_criteria_pass": prereg_pass,
+             "tool_gate_pass": tool_pass,
+             "pass": bool(prereg_pass and tool_pass),

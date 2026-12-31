@@ -1,0 +1,37 @@
+{
+ "schema": "suboff-accuracy/x312-patch-verification/v1",
+ "lane": "X312",
+ "patch": "docs/suboff_accuracy/X312_sp1_d1_analysis_failclosed.patch",
+ "patch_sha256": "2b41e23fa8af584c222f10962cf08d658b793f3cc52a292ce58989245997a7b5",
+ "applies": true,
+ "touched": [
+  "patching file tools/suboff_accuracy/sp1_d1_analysis.py"
+ ],
+ "existing_test_file": "tools/suboff_accuracy/sp1_d1_test_analysis.py",
+ "existing_tests": {
+  "rc": 0,
+  "summary": "8 passed, 1 warning in 19.03s"
+ },
+ "patched_B0": {
+  "patched_gate_pass": false,
+  "full_window_odd_even_rel": 0.0001517256351710194,
+  "late_half_odd_even_rel": 0.00015636599068774348,
+  "sustained_two_flow_throughs": true,
+  "continuity_pass": false,
+  "continuity_widths": {
+   "1000": 1705,
+   "250": 1768,
+   "100": 2446,
+   "20": 2646
+  },
+  "constituent_job_trips": 7,
+  "constituent_jobs": 14
+ },
+ "published_B0": {
+  "gate_pass": true,
+  "full_window_odd_even_rel": 0.0001517256351710194,
+  "late_half_odd_even_rel": 0.00015636599068774348
+ },
+ "gate_flag_flip": true,
+ "readings_unchanged": true
+}
