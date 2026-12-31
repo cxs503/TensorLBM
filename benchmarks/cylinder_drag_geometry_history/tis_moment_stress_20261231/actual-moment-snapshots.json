@@ -1,0 +1,755 @@
+{
+  "schema": "tis-moment-stress-snapshot-audit-v1",
+  "snapshots": [
+    {
+      "checkpoint_sha256": "3468adfa7427eaff531ee5f6974bea48b3010b0044b44bee7ff0d9ce782c5d03",
+      "diameter": 10.0,
+      "step": 20000,
+      "kinetic_cd_last_step": 1.476660429034382,
+      "probes": [
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0432028696931475,
+            0.29194996450649713
+          ],
+          "shear_coefficient_xy": [
+            0.2354324190709067,
+            0.01668174083059066
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.038190846967924554,
+            0.003896166728542202
+          ],
+          "total_coefficient_xy": [
+            1.3168261357319788,
+            0.31252787206563
+          ],
+          "wall_density_range": [
+            0.9847353063523769,
+            1.012354196049273
+          ],
+          "maximum_normal_velocity_gradient": 0.0181120853712079,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.17357883875913738,
+              0.004019117053397428
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.04261094163086594,
+              0.0003494234092203887
+            ],
+            "total_coefficient_xy": [
+              1.259392650083151,
+              0.29631850496911494
+            ]
+          },
+          "gradient_closure_pct": 10.824038496577181,
+          "moment_closure_pct": 14.713455759988566
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0597875591031825,
+            0.27774298232850775
+          ],
+          "shear_coefficient_xy": [
+            0.2267079741983322,
+            0.01421419784467868
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.04700559604593762,
+            0.004447878475315065
+          ],
+          "total_coefficient_xy": [
+            1.3335011293474524,
+            0.29640505864850153
+          ],
+          "wall_density_range": [
+            0.9848639595131983,
+            1.0119289960712194
+          ],
+          "maximum_normal_velocity_gradient": 0.018730335875079305,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.09517069486607778,
+              -0.0055694326660635255
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.11814375893871074,
+              0.00831724623279012
+            ],
+            "total_coefficient_xy": [
+              1.2731020129079709,
+              0.28049079589523435
+            ]
+          },
+          "gradient_closure_pct": 9.69480165325108,
+          "moment_closure_pct": 13.78505254992999
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.1358019324347384,
+            0.26717816201961164
+          ],
+          "shear_coefficient_xy": [
+            0.20516180367545683,
+            0.01103629053797301
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.05401002880353689,
+            0.0047794045112363424
+          ],
+          "total_coefficient_xy": [
+            1.3949737649137322,
+            0.28299385706882096
+          ],
+          "wall_density_range": [
+            0.985849141493774,
+            1.0114423241466284
+          ],
+          "maximum_normal_velocity_gradient": 0.01811413689542993,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.036254233806336904,
+              -0.009397904556534968
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.12481616453041339,
+              0.010114333199364682
+            ],
+            "total_coefficient_xy": [
+              1.2968723307714887,
+              0.26789459066244137
+            ]
+          },
+          "gradient_closure_pct": 5.531851637283089,
+          "moment_closure_pct": 12.175317678178759
+        }
+      ],
+      "physical_admission": false
+    },
+    {
+      "checkpoint_sha256": "c3a354ff90ffe66cbd18e38942d02438c2b45a704650361dd14beb498325e2cc",
+      "diameter": 12.0,
+      "step": 25000,
+      "kinetic_cd_last_step": 1.4630808921841283,
+      "probes": [
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0338293145569124,
+            -0.1766690927803185
+          ],
+          "shear_coefficient_xy": [
+            0.2638667481222007,
+            0.005758624686106567
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.03615649357663126,
+            0.00011440054279966626
+          ],
+          "total_coefficient_xy": [
+            1.3338525562557444,
+            -0.17079606755141227
+          ],
+          "wall_density_range": [
+            0.9856513179838657,
+            1.011946825740989
+          ],
+          "maximum_normal_velocity_gradient": 0.014932592396808882,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.19711172952413758,
+              0.009755462503289847
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.05467075296626309,
+              0.0003499510694883473
+            ],
+            "total_coefficient_xy": [
+              1.285611797047313,
+              -0.1665636792075403
+            ]
+          },
+          "gradient_closure_pct": 8.832617295375119,
+          "moment_closure_pct": 12.129821125056479
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0735683251408163,
+            -0.1770873945811979
+          ],
+          "shear_coefficient_xy": [
+            0.25329244012150826,
+            0.006834873874996276
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.044078215957940266,
+            0.00028540234869194194
+          ],
+          "total_coefficient_xy": [
+            1.3709389812202648,
+            -0.16996711835750966
+          ],
+          "wall_density_range": [
+            0.9853196740150452,
+            1.0119525864720345
+          ],
+          "maximum_normal_velocity_gradient": 0.015397874435230106,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.12566640126003692,
+              0.011172363871115731
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.11967422511153808,
+              -0.002000348694971035
+            ],
+            "total_coefficient_xy": [
+              1.3189089515123915,
+              -0.16791537940505322
+            ]
+          },
+          "gradient_closure_pct": 6.297800173325443,
+          "moment_closure_pct": 9.853996552201078
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.134060696603678,
+            -0.18051189741113424
+          ],
+          "shear_coefficient_xy": [
+            0.23190339865922754,
+            0.007586207708924815
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.051180695078873156,
+            0.0005123559129368429
+          ],
+          "total_coefficient_xy": [
+            1.4171447903417786,
+            -0.1724133337892726
+          ],
+          "wall_density_range": [
+            0.9861063857429446,
+            1.0116663118824363
+          ],
+          "maximum_normal_velocity_gradient": 0.015231893307952729,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.06275944503240798,
+              0.010586615822150558
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.11555470234374465,
+              -0.001516161069077498
+            ],
+            "total_coefficient_xy": [
+              1.3123748439798306,
+              -0.1714414426580612
+            ]
+          },
+          "gradient_closure_pct": 3.139682985933535,
+          "moment_closure_pct": 10.300595750336091
+        }
+      ],
+      "physical_admission": false
+    },
+    {
+      "checkpoint_sha256": "f7e270c23407bb88d9f41f288107a6e1017f4955ecb2a695c02af5928fe5a000",
+      "diameter": 20.0,
+      "step": 5500,
+      "kinetic_cd_last_step": 1.4266931975726038,
+      "probes": [
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            0.994905335452785,
+            0.15349312178250082
+          ],
+          "shear_coefficient_xy": [
+            0.30534368746876384,
+            -0.005872997558694769
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.021248405863519792,
+            2.2255777131523168e-05
+          ],
+          "total_coefficient_xy": [
+            1.3214974287850687,
+            0.14764238000093757
+          ],
+          "wall_density_range": [
+            0.9861838275028965,
+            1.0113591575226362
+          ],
+          "maximum_normal_velocity_gradient": 0.007049841042221372,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.2958603397679985,
+              -0.008727020636927239
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.015088314044050654,
+              -0.0003697721939394016
+            ],
+            "total_coefficient_xy": [
+              1.3058539892648344,
+              0.14439632895163418
+            ]
+          },
+          "gradient_closure_pct": 7.373398076511243,
+          "moment_closure_pct": 8.46988045596397
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            0.9945671539187364,
+            0.15321427928650885
+          ],
+          "shear_coefficient_xy": [
+            0.304572688349067,
+            -0.006716889889620398
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.02642095660796701,
+            2.1674396686159215e-05
+          ],
+          "total_coefficient_xy": [
+            1.3255607988757703,
+            0.1465190637935746
+          ],
+          "wall_density_range": [
+            0.9861506874493218,
+            1.0115662552416325
+          ],
+          "maximum_normal_velocity_gradient": 0.00715725334661607,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.2494349081729316,
+              -0.011199813210796643
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.06629009114847925,
+              0.0005292592524480653
+            ],
+            "total_coefficient_xy": [
+              1.3102921532401473,
+              0.1425437253281603
+            ]
+          },
+          "gradient_closure_pct": 7.088587712403876,
+          "moment_closure_pct": 8.158799980998225
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.019220489028316,
+            0.15364147322349703
+          ],
+          "shear_coefficient_xy": [
+            0.29516077378024247,
+            -0.007558065068884377
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.03236101918231699,
+            -0.0001041529585131182
+          ],
+          "total_coefficient_xy": [
+            1.3467422819908754,
+            0.14597925519609953
+          ],
+          "wall_density_range": [
+            0.9863382150095439,
+            1.0115850120782852
+          ],
+          "maximum_normal_velocity_gradient": 0.007631192477863771,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.19087654358082043,
+              -0.012206004568884486
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.08866024973311862,
+              0.0005665117131524727
+            ],
+            "total_coefficient_xy": [
+              1.298757282342255,
+              0.142001980367765
+            ]
+          },
+          "gradient_closure_pct": 5.6039319257818025,
+          "moment_closure_pct": 8.967303933881562
+        }
+      ],
+      "physical_admission": false
+    },
+    {
+      "checkpoint_sha256": "cc6a609d2f9dbf4675da769fe30f0cadc9d23d565507efddcde09772a862c273",
+      "diameter": 20.0,
+      "step": 6000,
+      "kinetic_cd_last_step": 1.4413736062124372,
+      "probes": [
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.008023197677817,
+            0.1474114072233607
+          ],
+          "shear_coefficient_xy": [
+            0.3067024037832131,
+            0.03200177063572925
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.021312405724735303,
+            0.0023926210347785786
+          ],
+          "total_coefficient_xy": [
+            1.3360380071857654,
+            0.18180579889386855
+          ],
+          "wall_density_range": [
+            0.9858611127673302,
+            1.0114538785633629
+          ],
+          "maximum_normal_velocity_gradient": 0.007043003799559935,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.2968431965703091,
+              0.02804960676489115
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.015209349588599862,
+              0.0029497421096910817
+            ],
+            "total_coefficient_xy": [
+              1.3200757438367259,
+              0.17841075609794296
+            ]
+          },
+          "gradient_closure_pct": 7.308001102050628,
+          "moment_closure_pct": 8.415435238504969
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.007276929377142,
+            0.1466496486490085
+          ],
+          "shear_coefficient_xy": [
+            0.30583815039105816,
+            0.03137420866977215
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.02654717122173685,
+            0.003061931955283503
+          ],
+          "total_coefficient_xy": [
+            1.339662250989937,
+            0.18108578927406416
+          ],
+          "wall_density_range": [
+            0.9858342724428453,
+            1.011551596224308
+          ],
+          "maximum_normal_velocity_gradient": 0.007191581788304665,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.24995371222533533,
+              0.021155885721488285
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.06663310099268611,
+              0.004875817348938754
+            ],
+            "total_coefficient_xy": [
+              1.3238637425951634,
+              0.17268135171943552
+            ]
+          },
+          "gradient_closure_pct": 7.056557355019962,
+          "moment_closure_pct": 8.152630456863976
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0315312978671876,
+            0.14403562599737263
+          ],
+          "shear_coefficient_xy": [
+            0.2962925053370431,
+            0.029559909876510398
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.03249820185818223,
+            0.0037086058804753456
+          ],
+          "total_coefficient_xy": [
+            1.360322005062413,
+            0.17730414175435835
+          ],
+          "wall_density_range": [
+            0.9860401627169142,
+            1.0115708047524095
+          ],
+          "maximum_normal_velocity_gradient": 0.00765592658092191,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.1909520999997232,
+              0.014404307164927469
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.08906641776752823,
+              0.006454396779227853
+            ],
+            "total_coefficient_xy": [
+              1.311549815634439,
+              0.16489432994152795
+            ]
+          },
+          "gradient_closure_pct": 5.623219462371534,
+          "moment_closure_pct": 9.006949344600674
+        }
+      ],
+      "physical_admission": false
+    },
+    {
+      "checkpoint_sha256": "fa74d40fad448fa3ef031dd5097c38b29d23081ace6aa4c0d9499b097be1a56c",
+      "diameter": 20.0,
+      "step": 10000,
+      "kinetic_cd_last_step": 1.440039515728131,
+      "probes": [
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0068403315007146,
+            0.3182704560588224
+          ],
+          "shear_coefficient_xy": [
+            0.3057242827080238,
+            0.021806364446573558
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.021301850274573122,
+            0.0021869348976305695
+          ],
+          "total_coefficient_xy": [
+            1.3338664644833116,
+            0.34226375540302656
+          ],
+          "wall_density_range": [
+            0.9850760479096565,
+            1.0114833703827726
+          ],
+          "maximum_normal_velocity_gradient": 0.007049348536975875,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.2960632111813913,
+              0.014749850081688746
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.015178320919495975,
+              0.002215581929555648
+            ],
+            "total_coefficient_xy": [
+              1.3180818636016018,
+              0.33523588807006677
+            ]
+          },
+          "gradient_closure_pct": 7.372926234675913,
+          "moment_closure_pct": 8.46904899445508
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0060322079627113,
+            0.3172083577308438
+          ],
+          "shear_coefficient_xy": [
+            0.30490894417945985,
+            0.0202119146679563
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.026479961530902173,
+            0.0027898756619369365
+          ],
+          "total_coefficient_xy": [
+            1.3374211136730734,
+            0.34021014806073707
+          ],
+          "wall_density_range": [
+            0.9850425312485638,
+            1.0115835200995207
+          ],
+          "maximum_normal_velocity_gradient": 0.007181693911114972,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.24937361159487398,
+              0.005502102506422757
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.06654539414625728,
+              0.00500867135592886
+            ],
+            "total_coefficient_xy": [
+              1.3219512137038425,
+              0.32771913159319543
+            ]
+          },
+          "gradient_closure_pct": 7.126082370258454,
+          "moment_closure_pct": 8.20035149970028
+        },
+        {
+          "schema": "tensorlbm-cylinder-surface-traction-diagnostic-v1",
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "angular_samples": 720,
+          "pressure_coefficient_xy": [
+            1.0302433168529448,
+            0.31528597329732255
+          ],
+          "shear_coefficient_xy": [
+            0.2954213386977967,
+            0.01754537357305996
+          ],
+          "normal_viscous_coefficient_xy": [
+            0.03243274407726224,
+            0.003224102028671446
+          ],
+          "total_coefficient_xy": [
+            1.3580973996280037,
+            0.336055448899054
+          ],
+          "wall_density_range": [
+            0.9852419744033143,
+            1.011603175662458
+          ],
+          "maximum_normal_velocity_gradient": 0.007647403363001942,
+          "physical_admission": false,
+          "moment_stress": {
+            "schema": "planar-cumulant-ce-stress-v1",
+            "shear_coefficient_xy": [
+              0.19066134281064406,
+              -0.0018371805458838233
+            ],
+            "normal_viscous_coefficient_xy": [
+              0.08894107513413654,
+              0.006471801436695946
+            ],
+            "total_coefficient_xy": [
+              1.3098457347977255,
+              0.3199205941881347
+            ]
+          },
+          "gradient_closure_pct": 5.6902685797962045,
+          "moment_closure_pct": 9.040986688797581
+        }
+      ],
+      "physical_admission": false
+    }
+  ]
+}
