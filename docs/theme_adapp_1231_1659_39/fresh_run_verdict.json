@@ -1,0 +1,42 @@
+{
+  "gate": "theme_adapp_1231_1659_39_ad_bench_gate",
+  "schema_version": 1,
+  "checks": {
+    "schema": {
+      "ok": true,
+      "errors": []
+    },
+    "pinned_cd": {
+      "ok": true,
+      "value": 17.40521167298014,
+      "ref": 17.40521167298014,
+      "rel_dev": 0.0,
+      "tol": 0.001
+    },
+    "pinned_ad_grad": {
+      "ok": true,
+      "value": -8.018154459817154,
+      "ref": -8.018154459817154,
+      "rel_dev": 0.0,
+      "tol": 0.001
+    },
+    "pinned_fd_grad": {
+      "ok": true,
+      "value": -8.018166766342816,
+      "ref": -8.018166766342816,
+      "rel_dev": 0.0,
+      "tol": 0.001
+    },
+    "ad_vs_fd": {
+      "ok": true,
+      "rel_err": 1.5348327003822083e-06,
+      "threshold": 0.0001
+    },
+    "wall_budget": {
+      "ok": true,
+      "total_s": 4.715480700135231,
+      "budget_s": 10.0
+    }
+  },
+  "verdict": "PASS"
+}
