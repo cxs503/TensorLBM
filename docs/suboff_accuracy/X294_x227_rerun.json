@@ -1,0 +1,59 @@
+{
+  "lane": "X294",
+  "target": "X227",
+  "config": {
+    "lengths": [
+      20,
+      30,
+      40
+    ],
+    "steps": 50,
+    "warmup": 10,
+    "collision": "D3Q19 BGK",
+    "tau": 0.58,
+    "u_in": 0.06,
+    "dtype": "float32",
+    "ct_method": "momentum-exchange (force on fluid)"
+  },
+  "per_arm": [
+    {
+      "length_lu": 20,
+      "rerun_C_T": -249.3529804786046,
+      "committed_C_T": -249.3529804786046,
+      "rel_diff": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "length_lu": 30,
+      "rerun_C_T": -187.28578402201333,
+      "committed_C_T": -187.28578402201333,
+      "rel_diff": 0.0,
+      "bitwise_equal": true
+    },
+    {
+      "length_lu": 40,
+      "rerun_C_T": -156.46201706727345,
+      "committed_C_T": -156.46201706727345,
+      "rel_diff": 0.0,
+      "bitwise_equal": true
+    }
+  ],
+  "max_rel_diff": 0.0,
+  "all_bitwise_equal": true,
+  "reproducible": true,
+  "fit_on_abs_CT": {
+    "a": 1874.318952956976,
+    "p": 0.6745798376902479
+  },
+  "fit_on_stored_CT_committed_fitter": {
+    "a": 1.0,
+    "p": -0.0
+  },
+  "committed_fit": {
+    "a": 1874.318952956976,
+    "p": 0.6745798376902479
+  },
+  "abs_fit_matches_committed": true,
+  "committed_fitter_degenerate_on_negative_CT": true,
+  "note": "C_T values reproduce; the committed fit is reproducible only on |C_T| because stored C_T are negative (momentum-exchange sign convention). No H5 accuracy claim: C_T magnitudes are far outside the physical band."
+}
