@@ -1,0 +1,67 @@
+{
+  "scope": "SP1-D1 archive replay of the two-flow-through SUBOFF ROI kinetic-energy stability gate. The corrected verdict is an analysis regression result.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "archive_replay_completed": true,
+    "roi_stability_gate_passed": false,
+    "full_domain_stability": "not_evaluated",
+    "checkpoint_reproducibility": "unresolved",
+    "d3_dispatch": "withheld"
+  },
+  "source": [
+    "tools/suboff_accuracy/sp1_d1_analysis.py",
+    "tools/suboff_accuracy/sp1_d1_run.py"
+  ],
+  "config": [
+    "docs/suboff_accuracy/SP1_prereg.json"
+  ],
+  "documentation": [
+    "docs/suboff_accuracy/X310_sp1_d1_gate_audit.md",
+    "docs/suboff_accuracy/SP1_D1_results.md"
+  ],
+  "reference_files": [
+    "docs/suboff_accuracy/SP1_D1_results.json"
+  ],
+  "results": [
+    "benchmarks/suboff_sp1_d1_stability/archive_replay.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/X310_sp1_d1_gate_audit_series.json",
+    "docs/suboff_accuracy/X310_sp1_d1_gate_audit.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j01.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j02.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j03.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j04.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j05.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j06.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j07.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j08.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j09.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j10.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j11.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j12.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j13.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j14.json",
+    "docs/suboff_accuracy/SP1_data/D1_A1_j15.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j01.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j02.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j03.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j04.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j05.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j06.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j07.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j08.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j09.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j10.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j11.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j12.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j13.json",
+    "docs/suboff_accuracy/SP1_data/D1_B0_j14.json",
+    "docs/suboff_accuracy/SP1_data/D1_B2_j01.json",
+    "docs/suboff_accuracy/SP1_data/D1_B2_j02.json",
+    "docs/suboff_accuracy/SP1_data/D1_B2_j03.json",
+    "docs/suboff_accuracy/SP1_data/D1_B2_j04.json",
+    "docs/suboff_accuracy/SP1_data/D1_B2_j05.json",
+    "docs/suboff_accuracy/SP1_data/D1_B2_j06.json"
+  ]
+}

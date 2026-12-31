@@ -1,0 +1,76 @@
+{
+  "schema": "tensorlbm/sp1-d1-archive-replay/v1",
+  "source_main": "479024f5852183744d048166b399138d1cc49800",
+  "validation_kind": "postprocessing_replay_of_archived_cpu_runs",
+  "solver_rerun": false,
+  "source_jobs": 35,
+  "job_checksum_index": "docs/suboff_accuracy/X310_sp1_d1_gate_audit_series.json",
+  "job_checksum_index_sha256": "aca1142abcde02883103b344322c2517b4a252b833f1c0b4206f814fbfc85bdd",
+  "published_result_sha256": "b119410d5b14007cdb5f75131180b352d936bac05cb6e1142b359856517c789c",
+  "replay_test": "python -m pytest -q tests/test_suboff_sp1_d1_gate_replay.py",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "openblas_threads": 1
+  },
+  "arms": {
+    "B0": {
+      "steps": 4000,
+      "baseline_gate_pass": true,
+      "corrected_gate_pass": false,
+      "continuity": {
+        "window_steps": 100,
+        "n_windows": 40,
+        "odd_even_failures": 20,
+        "nyquist_failures": 22,
+        "first_failed_window_start_step": 1401,
+        "pass": false
+      },
+      "max_post_1000_odd_even_rel": {
+        "value": 0.010649226367292113,
+        "start_step": 3501
+      }
+    },
+    "A1": {
+      "steps": 4000,
+      "baseline_gate_pass": false,
+      "corrected_gate_pass": false,
+      "continuity": {
+        "window_steps": 100,
+        "n_windows": 40,
+        "odd_even_failures": 18,
+        "nyquist_failures": 14,
+        "first_failed_window_start_step": 2001,
+        "pass": false
+      },
+      "max_post_1000_odd_even_rel": {
+        "value": 0.0071323494608831195,
+        "start_step": 2501
+      }
+    },
+    "B2": {
+      "steps": 4000,
+      "baseline_gate_pass": false,
+      "corrected_gate_pass": false,
+      "continuity": {
+        "window_steps": 100,
+        "n_windows": 40,
+        "odd_even_failures": 23,
+        "nyquist_failures": 24,
+        "first_failed_window_start_step": 901,
+        "pass": false
+      },
+      "max_post_1000_odd_even_rel": {
+        "value": 0.013131052079688166,
+        "start_step": 2201
+      }
+    }
+  },
+  "decision": "INCOMPLETE",
+  "d3_may_be_dispatched": false,
+  "open_scientific_limits": [
+    "Full-domain stability requires field histories.",
+    "A1 checkpoint overlap near step 1870 diverges in the archived replay.",
+    "Resistance accuracy remains outside this stability replay."
+  ]
+}
