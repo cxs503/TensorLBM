@@ -1,0 +1,17 @@
+{
+  "tool": "X299",
+  "schema": "x299-x180-budget-rerun/v1",
+  "check_rc": 0,
+  "check_output": "X180 --check PASS",
+  "test_rc": 0,
+  "test_output": ".....s.....                                                              [100%]\n=============================== warnings summary ===============================\n../../../../usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14\n  /usr/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 1 skipped, 1 warning in 0.21s",
+  "x180_committed_rows": 0,
+  "x180_eligible_rows": 0,
+  "x180_validated_cheapest": null,
+  "summary": {
+    "check_passed": true,
+    "test_passed": true,
+    "x180_eligible": 0,
+    "x180_cheapest": null
+  }
+}

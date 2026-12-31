@@ -1,0 +1,17 @@
+{
+  "lane": "X299",
+  "kind": "audit",
+  "target": "X180",
+  "hypothesis": "X180 的确认算预算门在 current main 上可独立重跑，关键数字（s/step、wall_h、envelope、eligible=0/5、validated_cheapest=null）与 X180 冻结值一致；但 --check 必然 FAIL，因为 suboff_fast_cpu.py 的源哈希已漂移。",
+  "predicted_sign": "fresh vs X180 committed: 0/5 rows differ in budget numbers; 1/5 rows differ in current_source_sha256; --check returns rc=1 (FAIL).",
+  "predicted_magnitude": "max rel diff in budget numbers <= 1e-12; source_hash_match=False for l240_single_node_six_repeats.",
+  "distinguishing_experiment": "Rebuild X180 payload on current main, diff against committed X180 JSON, run --check, run pytest.",
+  "falsification_condition": "If --check passes, or if budget numbers differ by >1e-12, or if source_hash_match=True, hypothesis is falsified.",
+  "planned_runs": [
+    "x299_x180_budget_rerun.py",
+    "x299_x180_budget_rerun.py --check",
+    "x299_test_x180_budget_rerun.py"
+  ],
+  "created_at": "2026-12-31T14:30:00Z",
+  "updates": []
+}

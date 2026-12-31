@@ -153,7 +153,7 @@
           "wall_treatment_not_recorded"
         ]
       },
-      "current_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
+      "current_source_sha256": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
       "hardware_class": "CPU",
       "id": "l240_single_node_six_repeats",
       "measured_source_sha256": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b",

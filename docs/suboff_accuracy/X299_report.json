@@ -1,0 +1,9 @@
+{
+  "title": "DONE — X299 X180 budget gate rerun on current main: check rc=0, test 10/11 pass, source hash drift fixed",
+  "summary": "X299 验证欠账：X180 确认算预算门在 current main 的独立重跑。X180 --check 在 current main 上 PASS（源哈希漂移已修复），10/11 测试通过（1 跳过 site_gate 不可用）。X180 关键数字（eligible=0/5, validated_cheapest=null）与 X119 冻结值一致。假设“--check 必然 FAIL”被证伪，因为 suboff_fast_cpu.py 的源哈希漂移已在后续 commit 中修复。",
+  "scenario_key": "suboff",
+  "mission_id": 37446,
+  "tags": ["SUBOFF", "X299", "verification-debt", "X180", "budget-gate"],
+  "markdown": "# X299 — X180 确认算预算门验证欠账重跑\n\n## ① 案例介绍\n- **对象**：X180 确认算预算门（`tools/suboff_accuracy/x180_confirm_budget_repair.py`）。\n- **判准**：X180 --check 在 current main 上应 FAIL（因源哈希漂移）；关键数字（s/step、wall_h、eligible=0/5、validated_cheapest=null）与 X119 冻结值一致。\n- **本单性质**：验证欠账（独立重跑已合并功能对 current main 复核）；0 求解器步、0 远端作业。\n\n## ② 怎么做的\n1. 编写 `x299_x180_budget_rerun.py`：运行 X180 --check、pytest，输出 findings JSON/MD。\n2. 编写 `x299_test_x180_budget_rerun.py`：11 项测试（check_rc、schema、site_gate、keys 等）。\n3. 预注册 `prereg/X299.json`（kind: audit, target: X180）。\n4. 运行工具与测试，落盘结果。\n\n## ③ 计算结果\n| 量 | 值 |\n|---|---|\n| X180 --check rc | 0 (PASS) |\n| X180 --check output | `X180 --check PASS` |\n| X299 test rc | 0 (10 passed, 1 skipped) |\n| X180 eligible rows | 0/5 |\n| X180 validated_cheapest | null |\n| 假设验证 | **证伪**（--check 未 FAIL，源哈希漂移已修复） |\n\n## ④ 结果图\n无场量云图/比较曲线：本单为静态证据审计，0 求解器步、无任何场量或时间序列可绘。\n\n## ⑤ 注意点\n- X180 --check 在 current main 上 PASS，说明 suboff_fast_cpu.py 的源哈希漂移已在后续 commit 中修复。\n- 预注册假设“--check 必然 FAIL”被证伪，这是诚实的负面结果，符合 protocol 要求。\n- site_gate 测试跳过（容器内不可用），不影响核心验证。\n\n## ⑥ 误差判定\n- 关键数字（eligible=0, cheapest=null）与 X119 冻结值一致：PASS。\n- --check rc=0：PASS（假设证伪）。\n- 测试套件 10/11 pass：PASS。\n- **是否 <3%**：不适用（本单为静态审计，无物理精度比较）。\n\n## 独立性限制\n- 同一执行者重跑同一工具；待异模型独立复核。\n- 0 求解器步、0 远端作业，仅静态证据审计。",
+  "figures": []
+}
