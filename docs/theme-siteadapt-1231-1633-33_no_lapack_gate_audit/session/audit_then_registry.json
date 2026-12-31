@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "error": 0,
+    "failed": 0,
+    "passed": 14,
+    "skipped": 0
+  },
+  "failed": [],
+  "files": [
+    "tests/test_theme-siteadapt-1231-1633-33_no_lapack_gate_audit.py",
+    "tests/test_capability_registry.py"
+  ],
+  "returncode": 0
+}
