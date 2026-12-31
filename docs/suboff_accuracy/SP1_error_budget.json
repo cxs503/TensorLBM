@@ -1,0 +1,981 @@
+{
+ "schema": "suboff-accuracy/SP1_error_budget/v1",
+ "lane": "SP1",
+ "title": "SUBOFF AFF-1 error budget (source x contribution x evidence grade x CH verdict)",
+ "generated_utc": "2026-12-31T13:45:01Z",
+ "status": "complete - pending independent review",
+ "target": {
+  "case": "DARPA SUBOFF bare hull AFF-1 (configuration 1)",
+  "Re": 11647265.09120281,
+  "Ct_exp": 0.0031420662705313055,
+  "gate_pct": 5.0,
+  "hard_gate_pct": 15.0,
+  "ct_source": "benchmarks/LBM-SUBOFF-BENCH/results.json reference_recomputation.paths.P1.points['5.92'].CT"
+ },
+ "evidence_grades": {
+  "A": "same-configuration control",
+  "B": "cross-configuration inference",
+  "C": "literature or single source"
+ },
+ "status_vocabulary": {
+  "quantified": "numeric value exists for this configuration",
+  "partially_quantified": "numeric value exists only for a surrogate configuration",
+  "blocked": "cannot be measured until the period-2 instability is removed",
+  "untested": "not run"
+ },
+ "n_rows": 16,
+ "n_blocked": 4,
+ "rows": [
+  {
+   "id": "R01",
+   "source": "solver instability: period-2 (Nyquist) mode - BLOCKING",
+   "lanes": [
+    "SP0",
+    "H3-r2",
+    "CH-H3 r2b",
+    "CH-SP0 r2",
+    "SP1 micro-runs"
+   ],
+   "files": [
+    "benchmarks/LBM-SUBOFF-BENCH/results.json",
+    "docs/suboff_accuracy/H3R2_ma_precision.md §3.1",
+    "docs/suboff_accuracy/CHH3_analysis.json",
+    "docs/suboff_accuracy/SP1_data/*.json"
+   ],
+   "evidence_grade": "A",
+   "ch_verdict": "CONFIRMED (CH-H3 K1/K2/K4/K5/K6; CH-SP0 S0-A1)",
+   "status": "blocked",
+   "quantified": "every measured configuration is non-stationary with a dominant period of 2 steps; the alternating C_T samples are 2 to 3 orders of magnitude above the target",
+   "direction": "undefined (the mean of an alternating signal)",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the C_T mean is not a physical quantity while the mode is present, so no bias relative to the reference can be defined",
+   "metrics": [
+    {
+     "name": "SP0 S0-A1 C_T (post-warmup CV observer)",
+     "value": 0.08798992992151564,
+     "unit": "1",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+     "source_path": "primary_runs[0].Ct_sim_cv_post_warmup"
+    },
+    {
+     "name": "SP0 S0-A1 relative error",
+     "value": 2700.3842804574915,
+     "unit": "%",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+     "source_path": "primary_runs[0].Ct_sim_cv_post_warmup"
+    },
+    {
+     "name": "H3-r2 runs with period-2",
+     "value": 7,
+     "unit": "runs",
+     "source_file": "docs/suboff_accuracy/CHH3_analysis.json",
+     "source_path": "n_runs (all_period2)"
+    },
+    {
+     "name": "CH-H3 confirmed claims",
+     "value": 6,
+     "unit": "claims",
+     "source_file": "docs/suboff_accuracy/CHH3_claims.json",
+     "source_path": "summary.confirmed"
+    },
+    {
+     "name": "SP1 E0b late force-alternation growth rate",
+     "value": 0.04411792377869114,
+     "unit": "1/step",
+     "source_file": "docs/suboff_accuracy/SP1_data/E0b_L30_base.json",
+     "source_path": "series.ct_cv (20-step odd/even envelope, last 4 blocks)"
+    },
+    {
+     "name": "SP1 E1 (channel) Nyquist mode growth rate",
+     "value": 0.011245715357700954,
+     "unit": "1/step",
+     "source_file": "docs/suboff_accuracy/SP1_data/E1_L30_channel.json",
+     "source_path": "analysis.roi_field.ux.blocks.late_growth_rate_per_step"
+    },
+    {
+     "name": "SP1 E1 growth fit R2",
+     "value": 0.9985007247848784,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/SP1_data/E1_L30_channel.json",
+     "source_path": "analysis.roi_field.ux.blocks.late_growth_r2"
+    },
+    {
+     "name": "SP1 E7 (absorbing inlet) Nyquist mode growth rate",
+     "value": -0.0022537285850498323,
+     "unit": "1/step",
+     "source_file": "docs/suboff_accuracy/SP1_data/E7_L30_inlet_sponge.json",
+     "source_path": "analysis.roi_field.ux.blocks.late_growth_rate_per_step"
+    },
+    {
+     "name": "SP1 E0 (L=60, 30 steps only) dKE odd/even relative",
+     "value": 4.333068876113806e-05,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/SP1_data/E0_L60_base.json",
+     "source_path": "analysis.series.ke_roi.full_window.odd_even.odd_even_rel"
+    },
+    {
+     "name": "SP1 E2a (nu x3, invalid: fp32 stall) last-block force alternation",
+     "value": -0.00362,
+     "unit": "C_T units",
+     "source_file": "docs/suboff_accuracy/SP1_data/E2a_L30_nu3.json",
+     "source_path": "fine_envelopes.ct_cv[-1]"
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "source": "statistical estimator: CI95 by flow-through blocks",
+   "lanes": [
+    "X100",
+    "X107",
+    "X112"
+   ],
+   "files": [
+    "docs/suboff_accuracy/X100_stationarity_calibration.json",
+    "docs/suboff_accuracy/X107_x100_ci95_audit.json",
+    "docs/suboff_accuracy/X112_split_sample_ci95.json"
+   ],
+   "evidence_grade": "B",
+   "ch_verdict": "NO_CH (X-lane audits: X107 request_changes, X112 request_changes); the H6 lane is void (CH-H6-r2) and is not used",
+   "status": "partially_quantified",
+   "quantified": "coverage of the CI95 estimator on synthetic series is below nominal in part of the design space",
+   "direction": "none on the mean; the reported CI95 can be too narrow",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the audits are synthetic AR(1) coverage experiments, not SUBOFF force histories; the under-coverage factor on real runs is not measured",
+   "metrics": [
+    {
+     "name": "X107 minimum corrected coverage (n_eff >= 9 cells)",
+     "value": 0.9185,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/X107_x100_ci95_audit.json",
+     "source_path": "summary.oracle_min_corrected_coverage"
+    },
+    {
+     "name": "X112 minimum split-sample coverage",
+     "value": 0.8604876299749014,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/X112_split_sample_ci95.json",
+     "source_path": "summary.oracle_min_split_coverage"
+    },
+    {
+     "name": "X112 oracle cells failing the 0.9 coverage gate",
+     "value": 3,
+     "unit": "cells",
+     "source_file": "docs/suboff_accuracy/X112_split_sample_ci95.json",
+     "source_path": "summary.oracle_coverage_failure_cells"
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "source": "stationarity gate implementation (fail-open history)",
+   "lanes": [
+    "X192",
+    "X191"
+   ],
+   "files": [
+    "docs/suboff_accuracy/X192_old_gate_cli_replay.json",
+    "docs/suboff_accuracy/X191_free_slip_contract.json"
+   ],
+   "evidence_grade": "A",
+   "ch_verdict": "NO_CH (mutation replay on the tool itself)",
+   "status": "quantified",
+   "quantified": "the old gate CLI accepted every mutated (invalid) input; the fixed gate must be the only one used",
+   "direction": "indirect: a non-stationary run can be labelled stationary",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "a gate defect does not bias C_T; it lets biased runs through",
+   "metrics": [
+    {
+     "name": "X192 mutations replayed",
+     "value": 12,
+     "unit": "mutations",
+     "source_file": "docs/suboff_accuracy/X192_old_gate_cli_replay.json",
+     "source_path": "summary.n_mutations"
+    },
+    {
+     "name": "X192 mutations accepted by the old gate",
+     "value": 12,
+     "unit": "mutations",
+     "source_file": "docs/suboff_accuracy/X192_old_gate_cli_replay.json",
+     "source_path": "summary.accepted"
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "source": "resolution L / grid convergence",
+   "lanes": [
+    "H1",
+    "CH-H1",
+    "H5-r2",
+    "CH-H5-r3",
+    "H8",
+    "CH-H8"
+   ],
+   "files": [
+    "docs/suboff_accuracy/CHH1_claims.json",
+    "docs/suboff_accuracy/H5R2_fit.json",
+    "docs/suboff_accuracy/CHH8_claims.json"
+   ],
+   "evidence_grade": "A (cell counts) / B (mesh-source deltas at Re=1000)",
+   "ch_verdict": "CONFIRMED (CH-H1 5/5; CH-H5-r3 K2/K4; CH-H8 C9/C11)",
+   "status": "blocked",
+   "quantified": "cell counts are exact; the C_T sensitivity to L at the main anchor is not measured",
+   "direction": "unknown",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "no stationary same-physics L pair exists (period-2), and the only L-dependent numbers (H5-r2) are mesh-source differences at Re=1000, not a grid-convergence study",
+   "metrics": [
+    {
+     "name": "L=120, refinement depth 8, allocated cells",
+     "value": 454719741504,
+     "unit": "cells",
+     "source_file": "docs/suboff_accuracy/CHH1_claims.json",
+     "source_path": "claims[C2] (number parsed from the claim text)"
+    },
+    {
+     "name": "H5-r2 |stair - BFL| / BFL at L=60, Re=1000",
+     "value": 0.1923502099753071,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/H5R2_fit.json",
+     "source_path": "re1e3_fit.points[L=60]"
+    },
+    {
+     "name": "H5-r2 |stair - BFL| / BFL at L=90, Re=1000",
+     "value": 1.952520388226234,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/H5R2_fit.json",
+     "source_path": "re1e3_fit.points[L=90]"
+    },
+    {
+     "name": "H5-r2 |stair - BFL| / BFL at L=120, Re=1000",
+     "value": 0.7322994216092522,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/H5R2_fit.json",
+     "source_path": "re1e3_fit.points[L=120]"
+    },
+    {
+     "name": "L=240 fast-path cells (CH-H8 C9: s/step x MLUPS)",
+     "value": 366044000.0,
+     "unit": "cells",
+     "source_file": "docs/suboff_accuracy/CHH8_claims.json",
+     "source_path": "claims[C9] (parsed)"
+    }
+   ]
+  },
+  {
+   "id": "R05",
+   "source": "wall model / viscosity floor",
+   "lanes": [
+    "H2",
+    "CH-H2"
+   ],
+   "files": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "docs/suboff_accuracy/H2_wall_nu_floor.md"
+   ],
+   "evidence_grade": "B (archived records, one configuration each, raw histories absent)",
+   "ch_verdict": "CONFIRMED for the C_T values (CH-H2 A1/A3/A7); UNVERIFIABLE for stationarity (A2/A4/A8); REFUTED for the 19x comparison (A5)",
+   "status": "quantified",
+   "quantified": "the only stationary archived arm (L=60, nu_floor=1e-3) over-predicts by 244%; the next lower floor is non-stationary",
+   "direction": "over-prediction at nu_floor=1e-3 (wall-law viscosity far above the physical value)",
+   "magnitude_pct": 244.4883124280221,
+   "metrics": [
+    {
+     "name": "L=60 nu_floor=1e-3 C_T",
+     "value": 0.010824051070723387,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6].C_T"
+    },
+    {
+     "name": "L=60 nu_floor=1e-3 relative error",
+     "value": 244.4883124280221,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6].C_T"
+    },
+    {
+     "name": "L=60 nu_floor=1e-3 CI95",
+     "value": 0.024128759759338644,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6].ci95_pct"
+    },
+    {
+     "name": "L=60 nu_floor=5e-4 C_T",
+     "value": 0.2013655896740099,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6_nf5].C_T"
+    },
+    {
+     "name": "L=60 nu_floor=5e-4 CI95",
+     "value": 5.197138810692097,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6_nf5].ci95_pct"
+    },
+    {
+     "name": "nu_floor / physical wall viscosity at Re=1.2e7 (u_in from case.json)",
+     "value": 3333.3333333333335,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6].nu_floor / (u_in*L/Re)"
+    }
+   ]
+  },
+  {
+   "id": "R06",
+   "source": "Mach-number compressibility",
+   "lanes": [
+    "H3-r2",
+    "CH-H3 r2b"
+   ],
+   "files": [
+    "docs/suboff_accuracy/H3R2_ma_precision.md §3.2",
+    "docs/suboff_accuracy/CHH3_analysis.json"
+   ],
+   "evidence_grade": "A",
+   "ch_verdict": "CONFIRMED with qualification (CH-H3 K5: only Ma=0.1 measured; K6: blocked-by-solver-instability)",
+   "status": "blocked",
+   "quantified": "only Ma=0.1 exists; Ma=0.05 jobs timed out; Ma=0.025 was never submitted",
+   "direction": "unknown (theory: O(Ma^2), about 1% at Ma=0.1 - grade C, unmeasured)",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the C_T(Ma) fit needs at least two stationary Ma points; all measured points are period-2",
+   "metrics": [
+    {
+     "name": "Ma=0.05 result files found",
+     "value": 0,
+     "unit": "files",
+     "source_file": "docs/suboff_accuracy/CHH3_analysis.json",
+     "source_path": "ma005_files_found"
+    },
+    {
+     "name": "Ma=0.05 jobs timed out",
+     "value": true,
+     "unit": "bool",
+     "source_file": "docs/suboff_accuracy/CHH3_analysis.json",
+     "source_path": "ma005_timeout"
+    }
+   ]
+  },
+  {
+   "id": "R07",
+   "source": "viscosity precision (fp32 vs fp64)",
+   "lanes": [
+    "H3-r2",
+    "CH-H3 r2b",
+    "X17",
+    "X291"
+   ],
+   "files": [
+    "docs/suboff_accuracy/X17_fp32_viscosity_recovery.json",
+    "docs/suboff_accuracy/X291_fp_precision.json",
+    "docs/suboff_accuracy/CHH3_analysis.json"
+   ],
+   "evidence_grade": "B (collision-operator precision test at the anchor tau; not a C_T run)",
+   "ch_verdict": "CH-H3 K3 PARTIALLY REFUTED (fp64 delays the onset; the 31.4% is not only mode amplitude); X17/X291: NO_CH",
+   "status": "quantified",
+   "quantified": "fp32 cannot recover the collision viscosity for tau-0.5 <= 3e-3 (stall at <= 1e-3); the main anchor needs tau-0.5 ~ 9e-7 at L=60",
+   "direction": "fp32: viscosity error up to +17.9% at eps=3e-3 and a stalled (viscosity-free) collision below 1e-3; all fp32 evidence at eps ~ 1e-5 was taken in the stalled regime",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the stalled collision removes the physical viscosity instead of adding a bounded bias, so no single percentage applies; the consequence is that the fp32 runs are not the nominal Reynolds number",
+   "metrics": [
+    {
+     "name": "main-anchor tau-0.5 at L=60 (X17 delta)",
+     "value": 9.272774105228976e-07,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/X17_fp32_viscosity_recovery.json",
+     "source_path": "amplitude_ladder.anchor_L60.delta"
+    },
+    {
+     "name": "fp32 viscosity error at eps=0.01",
+     "value": -4.749316991499208,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/X17_fp32_viscosity_recovery.json",
+     "source_path": "amplitude_ladder.anchor_L60.ladder[eps=0.01].e_fp32"
+    },
+    {
+     "name": "fp32 viscosity error at eps=0.003",
+     "value": 17.92798547621839,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/X17_fp32_viscosity_recovery.json",
+     "source_path": "amplitude_ladder.anchor_L60.ladder[eps=0.003].e_fp32"
+    },
+    {
+     "name": "fp32 decision at eps=0.001",
+     "value": "FAIL_STALL",
+     "unit": "label",
+     "source_file": "docs/suboff_accuracy/X17_fp32_viscosity_recovery.json",
+     "source_path": "amplitude_ladder.anchor_L60.ladder[eps=0.001].decision_fp32"
+    },
+    {
+     "name": "H3-r2 fp32 vs fp64 C_T difference (both period-2)",
+     "value": 31.428030096777682,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/CHH3_analysis.json",
+     "source_path": "precision_comparison[re1e6,ma0.1,L90]"
+    }
+   ]
+  },
+  {
+   "id": "R08",
+   "source": "geometry fidelity (voxel staircase vs analytic surface)",
+   "lanes": [
+    "H5-r2",
+    "CH-H5-r3",
+    "CH-H7",
+    "X01",
+    "X08",
+    "X100"
+   ],
+   "files": [
+    "docs/suboff_accuracy/H5R2_fit.json",
+    "docs/suboff_accuracy/CHH5_challenge.md",
+    "docs/suboff_accuracy/CHH7_challenge.md"
+   ],
+   "evidence_grade": "A (geometry checks) / B (C_T deltas at Re=1000)",
+   "ch_verdict": "CONFIRMED (CH-H5-r3 K2/K4; CH-H7 geometry rows); REFUTED: 'no finite critical L' (CH-H5-r3 K3)",
+   "status": "partially_quantified",
+   "quantified": "mesh-source C_T differences of 0.19 to 1.95% at Re=1000; block coefficient 2.2 to 2.5% off; voxel wetted area 37% above the analytic area",
+   "direction": "unknown at the main anchor (the staircase adds area but the normalisation uses the analytic area)",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the Re=1000 mesh-source deltas cannot be transferred to Re=1.16e7, and the 37% area excess does not translate into a C_T bias without a same-geometry control at the anchor",
+   "metrics": [
+    {
+     "name": "block coefficient error, L=60/90/120 (CH-H5 K4)",
+     "value": [
+      2.41437,
+      2.16373,
+      2.48954
+     ],
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/CHH5_challenge.md",
+     "source_path": "K4 row"
+    },
+    {
+     "name": "voxel wetted area at L=90",
+     "value": 3510.0,
+     "unit": "lu^2",
+     "source_file": "docs/suboff_accuracy/CHH7_challenge.md",
+     "source_path": "geometry table"
+    },
+    {
+     "name": "analytic wetted area at L=90",
+     "value": 2557.68,
+     "unit": "lu^2",
+     "source_file": "docs/suboff_accuracy/CHH7_challenge.md",
+     "source_path": "geometry table"
+    },
+    {
+     "name": "voxel / analytic area",
+     "value": 1.3723374307966596,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/CHH7_challenge.md",
+     "source_path": "geometry table (derived)"
+    }
+   ]
+  },
+  {
+   "id": "R09",
+   "source": "force closure: near-cancellation of the momentum-exchange components",
+   "lanes": [
+    "H2",
+    "CH-H2"
+   ],
+   "files": [
+    "docs/suboff_accuracy/H2_archived_reanalysis.json",
+    "docs/suboff_accuracy/H2_force_closure_audit.json"
+   ],
+   "evidence_grade": "B (archived records)",
+   "ch_verdict": "CONFIRMED for the archived totals (CH-H2 A1/A3); the 19x ratio itself is REFUTED as a statistic (A5)",
+   "status": "quantified",
+   "quantified": "the total force is the small difference of two large link-force components on the staircase",
+   "direction": "amplifies any tangential-force error into C_T",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the amplification factor is a sensitivity, not a bias; it converts a 1% tangential-force error into a much larger C_T error only in configurations where the cancellation is large",
+   "metrics": [
+    {
+     "name": "cancellation amplification (|F_t|+|F_n|)/|F_total|, nu_floor=1e-3",
+     "value": 39.49224941678589,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6].force_means"
+    },
+    {
+     "name": "cancellation amplification, nu_floor=5e-4",
+     "value": 3.0822925436560427,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[wm60_re12e6_nf5].force_means"
+    },
+    {
+     "name": "total-force ratio nf1 -> nf5 (H2 interpretation 18.6x)",
+     "value": 18.603532850898894,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[*].C_T"
+    },
+    {
+     "name": "tangential-force ratio nf1 -> nf5",
+     "value": 1.8755789947398,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+     "source_path": "records[*].force_means.momentum_exchange_tangential_x"
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "source": "domain size, blockage and far-field boundary",
+   "lanes": [
+    "H4 (BLOCKED)",
+    "X195",
+    "SP1 E1/E7"
+   ],
+   "files": [
+    "docs/suboff_accuracy/H4_domain_bc.md",
+    "benchmarks/LBM-SUBOFF-BENCH/case.json",
+    "docs/suboff_accuracy/SP1_data/E1_L30_channel.json",
+    "docs/suboff_accuracy/SP1_data/E7_L30_inlet_sponge.json"
+   ],
+   "evidence_grade": "C (repo convention for the correction; no measurement)",
+   "ch_verdict": "NO_CH (H4 has no challenge; it produced no result)",
+   "status": "blocked",
+   "quantified": "blockage beta = 11.67% in the benchmark domain; the repo's simple correction is a factor 1.2817 that is not applied to the gate; the H4 domain ladder was never run",
+   "direction": "raw C_T is expected to be low if the simple blockage model holds (about -22%)",
+   "magnitude_pct": -21.975657942212457,
+   "metrics": [
+    {
+     "name": "blockage beta (grid G1)",
+     "value": 0.11668611435239207,
+     "unit": "1",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+     "source_path": "grids.G1.blockage_beta"
+    },
+    {
+     "name": "1/(1-beta)^2 correction factor",
+     "value": 1.2816513073053089,
+     "unit": "1",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+     "source_path": "grids.G1.blockage_beta (derived)"
+    },
+    {
+     "name": "implied raw-vs-corrected difference",
+     "value": -21.975657942212457,
+     "unit": "%",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/case.json",
+     "source_path": "grids.G1.blockage_beta (derived)"
+    },
+    {
+     "name": "SP1 E0b: x index of the full-domain Nyquist velocity maximum (inlet plane is 0)",
+     "value": 1,
+     "unit": "index",
+     "source_file": "docs/suboff_accuracy/SP1_data/E0b_L30_base.json",
+     "source_path": "analysis.full_domain_nyquist.ux.argmax_zyx[2]"
+    },
+    {
+     "name": "SP1 E1 channel: x index of the full-domain Nyquist velocity maximum",
+     "value": 1,
+     "unit": "index",
+     "source_file": "docs/suboff_accuracy/SP1_data/E1_L30_channel.json",
+     "source_path": "analysis.full_domain_nyquist.ux.argmax_zyx[2]"
+    },
+    {
+     "name": "SP1 E7 absorbing inlet: x index of the full-domain Nyquist velocity maximum",
+     "value": 40,
+     "unit": "index",
+     "source_file": "docs/suboff_accuracy/SP1_data/E7_L30_inlet_sponge.json",
+     "source_path": "analysis.full_domain_nyquist.ux.argmax_zyx[2]"
+    }
+   ]
+  },
+  {
+   "id": "R11",
+   "source": "initial field and warm-up",
+   "lanes": [
+    "H3-r2",
+    "CH-H3 r2b",
+    "X50",
+    "SP1 (E4 not run)"
+   ],
+   "files": [
+    "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+    "docs/suboff_accuracy/X50_initial_field.json"
+   ],
+   "evidence_grade": "A",
+   "ch_verdict": "CONFIRMED (CH-H3 K2: the alternation is present from the first post-warm-up sample); X50: the 'rest removes the transient' claim falsified at its preregistered magnitude",
+   "status": "partially_quantified",
+   "quantified": "'not warmed up enough' is excluded; the effect of the wall-model ramp on the growth rate was not measured (E4 not run)",
+   "direction": "not a bias",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the start-up transient does not bias a stationary average; it only matters through the instability it seeds",
+   "metrics": [
+    {
+     "name": "first post-warm-up C_T sample (L=60)",
+     "value": 1.813626635193884,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+     "source_path": "ct_time_series[0].ct_cv"
+    },
+    {
+     "name": "second post-warm-up C_T sample (L=60)",
+     "value": -1.963420218077273,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+     "source_path": "ct_time_series[1].ct_cv"
+    },
+    {
+     "name": "warm-up steps before the first sample",
+     "value": 1500,
+     "unit": "steps",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+     "source_path": "configuration.warmup_steps"
+    }
+   ]
+  },
+  {
+   "id": "R12",
+   "source": "collision kernel: damping of grid-scale modes and ghost-moment rates",
+   "lanes": [
+    "H3-r2",
+    "CH-H3 r2b",
+    "H7",
+    "CH-H7",
+    "SP1 E1"
+   ],
+   "files": [
+    "src/tensorlbm/solver3d.py (collide_mrt3d)",
+    "docs/suboff_accuracy/CHH7_challenge.md",
+    "docs/suboff_accuracy/SP1_data/E1_L30_channel.json"
+   ],
+   "evidence_grade": "A (MRT control) / B (damping estimate)",
+   "ch_verdict": "CONFIRMED (CH-H3 K4: MRT does not remove it; CH-H7 C03: stability order MRT > BGK; C02 REFUTED 'all operators diverge')",
+   "status": "quantified",
+   "quantified": "the kernel's viscous damping of a Nyquist mode at the H3-r2 viscosity is 3e-5 to 1e-4 per step, 2 to 3 orders of magnitude below the measured growth",
+   "direction": "the kernel cannot damp the mode; the ghost-moment rates are not the pump",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "a damping deficit is not a C_T bias; it is the reason the mode is undamped",
+   "metrics": [
+    {
+     "name": "MRT non-hydrodynamic rates s_e / s_eps / s_q",
+     "value": {
+      "s_e": 1.19,
+      "s_eps": 1.4,
+      "s_q": 1.2
+     },
+     "unit": "1",
+     "source_file": "src/tensorlbm/solver3d.py",
+     "source_path": "collide_mrt3d defaults"
+    },
+    {
+     "name": "viscous damping nu*k^2, k=pi (1-D Nyquist), L=60 tau",
+     "value": 3.4189312546584344e-05,
+     "unit": "1/step",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+     "source_path": "configuration.collision_nu (derived)"
+    },
+    {
+     "name": "viscous damping 3*nu*k^2 (3-D checkerboard)",
+     "value": 0.00010256793763975303,
+     "unit": "1/step",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+     "source_path": "configuration.collision_nu (derived)"
+    },
+    {
+     "name": "measured growth rate, channel (SP1 E1)",
+     "value": 0.011245715357700954,
+     "unit": "1/step",
+     "source_file": "docs/suboff_accuracy/SP1_data/E1_L30_channel.json",
+     "source_path": "analysis.roi_field.ux.blocks.late_growth_rate_per_step"
+    },
+    {
+     "name": "H7 non-diverged C_T (CH-H7 C06, not usable as evidence of accuracy)",
+     "value": 0.01675,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/CHH7_challenge.md",
+     "source_path": "C06 row"
+    }
+   ]
+  },
+  {
+   "id": "R13",
+   "source": "force observer / sampling method",
+   "lanes": [
+    "SP1 E3 (E0b)",
+    "H2"
+   ],
+   "files": [
+    "docs/suboff_accuracy/SP1_data/E0b_L30_base.json"
+   ],
+   "evidence_grade": "A (two estimators on the same run)",
+   "ch_verdict": "NO_CH (SP1 micro-run)",
+   "status": "quantified",
+   "quantified": "the control-volume observer and the bounce-back momentum-exchange estimator show the same growing alternation",
+   "direction": "the period-2 is in the field, not in the observer",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "the observer does not create the alternation; its sensitivity to grid-scale waves is a separate, unquantified effect",
+   "metrics": [
+    {
+     "name": "E0b last-block odd/even amplitude, CV observer",
+     "value": -0.012243855757215254,
+     "unit": "C_T units",
+     "source_file": "docs/suboff_accuracy/SP1_data/E0b_L30_base.json",
+     "source_path": "series.ct_cv (20-step odd/even envelope, last block)"
+    },
+    {
+     "name": "E0b last-block odd/even amplitude, momentum exchange",
+     "value": -0.009399152199760508,
+     "unit": "C_T units",
+     "source_file": "docs/suboff_accuracy/SP1_data/E0b_L30_base.json",
+     "source_path": "series.ct_me (20-step odd/even envelope, last block)"
+    },
+    {
+     "name": "E0 hook vs runner C_T cross-check (L=60, completed run)",
+     "value": 0.0,
+     "unit": "C_T units",
+     "source_file": "docs/suboff_accuracy/SP1_data/E0_L60_base.json",
+     "source_path": "cross_check.max_abs_ct_cv_difference_hook_vs_runner"
+    }
+   ]
+  },
+  {
+   "id": "R14",
+   "source": "external solution band (RANS: TensorFVM SST, OpenFOAM)",
+   "lanes": [
+    "TensorFVM PR #1648 / #1655 (cross-repo, cited from the task brief)",
+    "X292"
+   ],
+   "files": [
+    "docs/suboff_accuracy/X292_sp1_reference_band.json"
+   ],
+   "evidence_grade": "C (single source, not this solver)",
+   "ch_verdict": "NO_CH",
+   "status": "quantified",
+   "quantified": "the main-anchor reference is reproducible by RANS within about 2%; the in-repo 8-record RANS band (Re_L not equal to the anchor Re) spans -1.8% to +1.0%",
+   "direction": "band around the reference",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "an external band is not an error source of this solver; it bounds what a correct solver should produce. The cross-repo figures in the task brief were not re-verified here.",
+   "metrics": [
+    {
+     "name": "in-repo RANS band lower edge vs reference",
+     "value": -1.8052042869015517,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/X292_sp1_reference_band.json",
+     "source_path": "rans_band.all.C_T_min (derived)"
+    },
+    {
+     "name": "in-repo RANS band upper edge vs reference",
+     "value": 0.9921606486746226,
+     "unit": "%",
+     "source_file": "docs/suboff_accuracy/X292_sp1_reference_band.json",
+     "source_path": "rans_band.all.C_T_max (derived)"
+    },
+    {
+     "name": "in-repo RANS records",
+     "value": 8,
+     "unit": "records",
+     "source_file": "docs/suboff_accuracy/X292_sp1_reference_band.json",
+     "source_path": "rans_band.all.n_records"
+    }
+   ]
+  },
+  {
+   "id": "R15",
+   "source": "reference data transcription and configuration label",
+   "lanes": [
+    "SP0",
+    "CH-SP0 r2",
+    "LBM-SUBOFF-BENCH"
+   ],
+   "files": [
+    "benchmarks/LBM-SUBOFF-BENCH/results.json",
+    "benchmarks/LBM-SUBOFF-BENCH/case.json"
+   ],
+   "evidence_grade": "A (in-repo transcription, four recomputation paths)",
+   "ch_verdict": "CONFIRMED (CH-SP0 reference-area row)",
+   "status": "quantified",
+   "quantified": "the anchor value is fixed by the in-repo transcription; the two transcription families differ by about 17% unless the configuration label is applied",
+   "direction": "none when the AFF-1 label is applied; +16.7% if the AFF-8 value is used by mistake (metric below)",
+   "magnitude_pct": 0.0,
+   "metrics": [
+    {
+     "name": "main-anchor C_T reference (5.92 kn)",
+     "value": 0.0031420662705313055,
+     "unit": "1",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+     "source_path": "reference_recomputation.paths.P1.points['5.92'].CT"
+    },
+    {
+     "name": "main-anchor Reynolds number",
+     "value": 11647265.09120281,
+     "unit": "1",
+     "source_file": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+     "source_path": "reference_recomputation.paths.P1.points['5.92'].Re"
+    },
+    {
+     "name": "AFF-8 value relative to the AFF-1 anchor (mislabel guard)",
+     "value": 16.706640925811268,
+     "unit": "%",
+     "source_file": "src/tensorlbm/suboff_wallmodel_les_runner.py",
+     "source_path": "FULL_HULL_REFERENCE_CT (derived)"
+    },
+    {
+     "name": "analytic wetted area / L^2 (SP0 normalisation)",
+     "value": 0.31576485090490847,
+     "unit": "1",
+     "source_file": "docs/suboff_accuracy/CHSP0_claims.json",
+     "source_path": "S=5.991554684 m2 (0.315764851 L2)"
+    }
+   ]
+  },
+  {
+   "id": "R16",
+   "source": "compute budget feasibility (not an error source)",
+   "lanes": [
+    "H8",
+    "CH-H8",
+    "H3-r2 (throughput record)"
+   ],
+   "files": [
+    "docs/suboff_accuracy/CHH8_claims.json",
+    "docs/suboff_accuracy/H3R2_ma_precision.md §5"
+   ],
+   "evidence_grade": "A (measured throughput) / B (extrapolation to 7 flow-throughs)",
+   "ch_verdict": "CONFIRMED (CH-H8 C9/C11/C22); REFUTED: 'five flow-throughs are sufficient' (C13) and the fast-batch 0.245 s/step reference (C14)",
+   "status": "quantified",
+   "quantified": "7 flow-throughs of the wall-model runner cost about 0.8 h at L=60 (measured s/step), 0.9 h at L=90 (measured), 2.7 h at L=120 and 43 h at L=240 (16 cores, scaled from the measured L=90 point)",
+   "direction": "not an error source",
+   "magnitude_pct": null,
+   "reason_no_magnitude": "budget, not bias",
+   "metrics": [
+    {
+     "name": "measured s/step, wall-model runner L=90 (16 cores)",
+     "value": 0.1463184089232714,
+     "unit": "s/step",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_re1e6_ma01.json",
+     "source_path": "result.s_per_step"
+    },
+    {
+     "name": "measured s/step, wall-model runner L=60 (16 cores)",
+     "value": 0.21371813249588012,
+     "unit": "s/step",
+     "source_file": "docs/suboff_accuracy/H3R2_results/sah3r2_L60_tau1e-5.json",
+     "source_path": "result.s_per_step"
+    },
+    {
+     "name": "L=120: 7 flow-throughs wall clock",
+     "value": 9711.206992240826,
+     "unit": "s",
+     "source_file": "docs/suboff_accuracy/H3R2_ma_precision.md",
+     "source_path": "§5 (scaled)"
+    },
+    {
+     "name": "L=120: 900 s jobs",
+     "value": 11,
+     "unit": "jobs",
+     "source_file": "docs/suboff_accuracy/H3R2_ma_precision.md",
+     "source_path": "§5 (scaled)"
+    },
+    {
+     "name": "L=240: 7 flow-throughs wall clock",
+     "value": 155379.31187585322,
+     "unit": "s",
+     "source_file": "docs/suboff_accuracy/H3R2_ma_precision.md",
+     "source_path": "§5 (scaled)"
+    },
+    {
+     "name": "L=240: 900 s jobs",
+     "value": 173,
+     "unit": "jobs",
+     "source_file": "docs/suboff_accuracy/H3R2_ma_precision.md",
+     "source_path": "§5 (scaled)"
+    },
+    {
+     "name": "fast-path L=240 flow-through steps (6 Lf domain)",
+     "value": 24000.0,
+     "unit": "steps",
+     "source_file": "docs/suboff_accuracy/CHH8_claims.json",
+     "source_path": "claims[C9] (derived from the 6 Lf domain)"
+    },
+    {
+     "name": "CH-H8 C22 GPU depth-2 wall clock for 5 flow-throughs",
+     "value": 3.57,
+     "unit": "h",
+     "source_file": "docs/suboff_accuracy/CHH8_claims.json",
+     "source_path": "claims[C22] (parsed)"
+    }
+   ]
+  }
+ ],
+ "excluded_appendix": [
+  {
+   "lane": "H6",
+   "reason": "lane conclusion void: CH-H6-r2 returned 3 REFUTED / 2 UNVERIFIABLE / 0 CONFIRMED; its stationarity implementation did not follow protocol section 4",
+   "ch_verdict": "REFUTED"
+  },
+  {
+   "lane": "H7 (6 refuted claims)",
+   "reason": "CH-H7 refuted C02, C05, C10, C13, C15, C16; only the CONFIRMED claims (C01, C03, C06, C07, C08, C09, C12, C14, C17) are quoted above and none is used as accuracy evidence",
+   "ch_verdict": "REFUTED (6 of 17)"
+  },
+  {
+   "lane": "X155 / X169",
+   "reason": "X169 requested changes to the X155 absolute C_T (normalisation bias -28%, 11 of 12 mutations false-accepted); the soft-band epsilon sensitivity is not used",
+   "ch_verdict": "NO_CH (X-lane audit: request_changes)"
+  },
+  {
+   "lane": "X198 / X205",
+   "reason": "X205 requested changes to the X198 production three-arm result; not used",
+   "ch_verdict": "NO_CH (X-lane audit: REQUEST_CHANGES)"
+  },
+  {
+   "lane": "X59",
+   "reason": "archive audit verdict FAIL; not used",
+   "ch_verdict": "NO_CH"
+  },
+  {
+   "lane": "SP1 E2a (nu x3 micro-run)",
+   "reason": "invalid as a viscosity test: fp32 stalls the collision below tau-0.5 = 3e-3 (X17), so the run did not carry 3x the nominal viscosity",
+   "ch_verdict": "n/a (own run)"
+  }
+ ],
+ "wall_model_runner_budget": {
+  "60": {
+   "L": 60,
+   "cells": 432000,
+   "s_per_step": 0.21371813249588012,
+   "flow_through_steps": 2000.0,
+   "steps_7_flow_throughs": 14000.0,
+   "wall_s": 2992.053854942322,
+   "jobs_900s": 4
+  },
+  "90": {
+   "L": 90,
+   "cells": 1458000,
+   "s_per_step": 0.1463184089232714,
+   "flow_through_steps": 3000.0,
+   "steps_7_flow_throughs": 21000.0,
+   "wall_s": 3072.686587388699,
+   "jobs_900s": 4
+  },
+  "120": {
+   "L": 120,
+   "cells": 3456000,
+   "s_per_step": 0.3468288211514581,
+   "flow_through_steps": 4000.0,
+   "steps_7_flow_throughs": 28000.0,
+   "wall_s": 9711.206992240826,
+   "jobs_900s": 11
+  },
+  "240": {
+   "L": 240,
+   "cells": 27648000,
+   "s_per_step": 2.7746305692116646,
+   "flow_through_steps": 8000.0,
+   "steps_7_flow_throughs": 56000.0,
+   "wall_s": 155379.31187585322,
+   "jobs_900s": 173
+  }
+ }
+}

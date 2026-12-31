@@ -1,0 +1,127 @@
+{
+ "schema": "suboff-accuracy/SP1_prereg/v1",
+ "lane": "SP1",
+ "created_at": "2026-12-31T13:41:31Z",
+ "written_before": "any stability-fix run and any confirmation run",
+ "hypothesis": "The period-2 (Nyquist) instability of the SUBOFF wall-model LES runner is a boundary-driven grid-scale mode: it is pumped by the far-field boundary treatment (non-equilibrium extrapolation on all six faces, applied twice per step, no sponge on the inlet face), it is seeded by the start-up discontinuity and by fp32 collision round-off, and it is not damped by the kernel because the viscous damping of a Nyquist mode at tau-0.5 ~ 1e-5 is 3e-5 to 1e-4 per step. The hull staircase, the collision kernel's ghost-moment rates and the force observer are not the cause. Therefore, in fp64 with an absorbing inlet (sponge on x-) and a single far-field application per step, the field's Nyquist amplitude stops growing and the stability gate is met at L=60 for at least two flow-through times.",
+ "predicted_sign": "late-window growth rate of the Nyquist mode amplitude: <= 0 per step in the fix arm (A1), > 0 in the as-is fp64 control (B0); the fp32 as-is control (B2) grows fastest",
+ "predicted_magnitude": {
+  "fix_arm_A1": {
+   "dke_odd_even_rel": "< 1e-3 (stability gate)",
+   "late_growth_rate_per_step": "<= 0"
+  },
+  "control_B0_fp64": {
+   "late_growth_rate_per_step": "0.005 to 0.05 (measured range at L=30 fp32: 0.011 in the channel, 0.044 for the force alternation)"
+  },
+  "control_B2_fp32": {
+   "late_growth_rate_per_step": ">= the fp64 control rate (larger round-off seed)"
+  },
+  "steps": 4000,
+  "flow_throughs": 2.0
+ },
+ "distinguishing_experiment": "Three arms at L=60, resolved Re = 1e5, wall viscosity at the main anchor, fp64 unless stated, 4000 steps (2 flow-throughs): B0 as-is; A1 fix (sponge on all six faces incl. x-, far-field BC applied once per step before the sponge); B2 as-is in fp32. The field-level diagnostics of tools/suboff_accuracy/sp1_micro.py (block-wise Nyquist amplitude maps, dKE odd/even, sign-flip rate) separate the boundary pump from the fp32 seed and from the hull geometry: A1 vs B0 tests the boundary pump, B0 vs B2 tests the fp32 seed. Without the hull (channel geometry) the mode must still grow in the as-is arms (already observed at L=30 in fp32).",
+ "falsification_condition": "The hypothesis is falsified if, in arm A1, the late-window Nyquist mode growth rate is >= 0.002 per step or the dKE odd/even relative value is >= 1e-3 at any time after step 1000; or if arm B0 shows no growth (< 0.002 per step) while A1 does; in that case the pump is neither the boundary treatment nor the fp32 seed and the kernel/limiter/solid-interior path must be examined.",
+ "planned_runs": [
+  {
+   "prefix": "sasp1_b0_fp64",
+   "arm": "B0 control, fp64, as-is",
+   "L": 60,
+   "steps": 4000,
+   "jobs": "2 x 2000 steps with checkpoint/resume, <= 900 s each",
+   "cores": 16,
+   "expected_wall_clock_s": "2 x (2000 x 0.21) = 2 x 420 plus setup",
+   "returns": "SP1 micro JSON: per-step series, block-wise Nyquist maps, gate readings"
+  },
+  {
+   "prefix": "sasp1_a1_fix_fp64",
+   "arm": "A1 fix (inlet sponge + single far-field application), fp64",
+   "L": 60,
+   "steps": 4000,
+   "jobs": "2 x 2000 steps with checkpoint/resume",
+   "cores": 16,
+   "expected_wall_clock_s": "as B0",
+   "returns": "same"
+  },
+  {
+   "prefix": "sasp1_b2_fp32",
+   "arm": "B2 control, fp32, as-is",
+   "L": 60,
+   "steps": 4000,
+   "jobs": "2 x 2000 steps with checkpoint/resume",
+   "cores": 16,
+   "expected_wall_clock_s": "as B0",
+   "returns": "same"
+  }
+ ],
+ "stability_gate": {
+  "where": "L=60 (or the smallest reproducing scale), full window and late half",
+  "criteria": [
+   "dKE odd/even relative value < 1e-3 (|mean(KE_odd) - mean(KE_even)| / mean KE)",
+   "Nyquist component not significant: RMS amplitude < 1e-3 of the series scale and Nyquist bin power < 3 x the strongest other bin",
+   "both criteria hold continuously for >= 2 flow-through times"
+  ],
+  "supporting": "amplitude-weighted per-cell sign-flip rate over Nyquist-active cells < 0.25",
+  "thresholds_source": "tools/suboff_accuracy/sp1_period2.py GATE_* constants (predeclared)"
+ },
+ "stationarity_criteria": "protocol section 4: warm-up >= 2 flow-throughs, sampling window >= 20% of the steps; two-half mean difference <= 2%, linear trend <= 1%, CI95 by flow-through blocks (>= 8 blocks) <= 1%; plus the stability gate above",
+ "confirmation_run": {
+  "status": "gated: may only start after the stability gate is met at L=60",
+  "configuration": {
+   "precision": "fp64 (fp32 cannot represent tau-0.5 below 3e-3; X17)",
+   "L": 90,
+   "grid": "180 x 90 x 90 (benchmark domain, blockage beta = 11.67%)",
+   "resolved_reynolds": 100000.0,
+   "wall_viscosity": "physical value at the main anchor (u_in * L / Re)",
+   "lattice_speed": 0.06,
+   "collision_kernel": "bgk_smag",
+   "wall": "reichardt + wall_model_slip, marine_bounce",
+   "ct_normalization": "analytic bare-hull wetted area; raw C_T, no blockage correction"
+  },
+  "blind_prediction": {
+   "metric": "raw post-warm-up mean C_T (control-volume observer), main anchor",
+   "interval": [
+    0.0023407302617336266,
+    0.0032
+   ],
+   "interval_rel_pct": [
+    -25.503472549679152,
+    1.8438099161701693
+   ],
+   "basis": "unbounded-domain C_T in the literature band 0.0030 to 0.0032 (protocol section 1) divided by the repo blockage factor 1/(1-beta)^2 = 1.2817 for the lower edge, and no blockage effect for the upper edge; the simple blockage model is unvalidated (H4 never ran)",
+   "enlarged_domain_interval": [
+    0.0028812,
+    0.0032960000000000003
+   ],
+   "enlarged_domain_basis": "lateral domain wide enough for beta = 2% (correction factor 1.0412), upper edge +3% for the remaining discretisation and wall-model errors",
+   "gate_pct": 5.0,
+   "prediction": "the 5% gate is expected to FAIL on the raw value at the benchmark domain"
+  },
+  "falsification_condition": "a stationary run whose C_T falls outside the predicted interval falsifies the budget: at least one error source of >= 5% is missing or mis-sized. Candidates in order of the size of their known effects: R05 wall-model viscosity floor (known +244% at nu_floor=1e-3), R10 blockage model, R08 staircase geometry (voxel area +37%), R04 under-resolution (hull diameter 10.5 cells at L=90), R09 near-cancellation amplification, R02 CI95 under-coverage."
+ },
+ "reference_values": {
+  "source_1": "src/tensorlbm/suboff_reference_data.py (used by examples/suboff_experimental_resistance.py)",
+  "source_1_point": {
+   "speed_knots": 5.92,
+   "speed_mps": 3.04550848,
+   "resistance_n": 87.4,
+   "configuration": 1,
+   "citation": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+  },
+  "ct_from_source_1_wsa_5p998": 0.0031420662705313055,
+  "ct_from_source_1_analytic_area": 0.0031454462964301926,
+  "source_2": "benchmarks/LBM-SUBOFF-BENCH/results.json reference_recomputation.paths.P1.points['5.92']",
+  "ct_source_2": 0.0031420662705313055,
+  "re_source_2": 11647265.09120281,
+  "source_1_vs_source_2_rel_pct": 0.0,
+  "area_convention_shift_pct": 0.10757334848687794,
+  "blockage_beta": 0.11668611435239207,
+  "blockage_factor": 1.2816513073053089
+ },
+ "dedup_check": {
+  "file": "blackboard HYPOTHESES.jsonl (grep -i period-2|period2|checkerboard|nyquist)",
+  "matches": "X50 (hypothesis: rest initialisation removes the solid-interior period-2 force transient; falsified at its preregistered magnitude), X168 (update), CH-H3 (audit)",
+  "non_audit_registrations_in_cluster": 1,
+  "rule": "protocol section 0: a new hypothesis needs fewer than 3 non-audit registrations in the same cluster",
+  "outcome": "allowed (1 < 3); the SP1 hypothesis differs from X50 (initialisation) and from the eight formal lanes (which do not cover the boundary treatment as the pump)"
+ }
+}
