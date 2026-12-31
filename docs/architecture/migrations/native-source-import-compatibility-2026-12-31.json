@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "batch": "Native canonical-source import compatibility replay",
+  "observed_main": "39ef1702e8324d9763e8893ed79f5a51ca7f81b5",
+  "observed_main_tree": "4831f6d8cf4e5b4c14820c67f5ed541200ae85a5",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "canonical_source": "src/tensorlbm",
+  "historical_checkout": {
+    "path": "development/legacy/TensorLBM",
+    "git_tree": "f482f80c56e861d7a5c038d1b6647394edaa1ba2"
+  },
+  "existing_compatibility_shims": {
+    "src/lbm/__init__.py": "3d9c6f6fd540c9c510a0ddf00361c6d9ac40ba2706a25c623c0788b2600bd0c8",
+    "src/lbm/boundary/__init__.py": "498f2fef764b767766545c4b285dcff7fdb7d421b3f8d72cd34e9a9a2a4a28bb",
+    "src/lbm/boundary/spherical_force.py": "1daa8c2837c7c7d0b1ec40178a7056d28e47b057637656df12a7fb466889153a",
+    "src/lbm/collision/__init__.py": "b5bcd1aabeb3b9a8aa1e8e3bf0b006bcad1805e077f15ccd56bb5b73eaa86c01",
+    "src/lbm/collision/d3q27.py": "f00637e9501bba46b90b3c43352ea1624392adb8e9f1220e24c216699d0f92d2"
+  },
+  "packaging_project": {
+    "git_blob": "53cb278c6e39ac875884924d749a5af57b9d8de2",
+    "sha256": "b7704e74c44ac74e2b023f4eb935e7535c868aaec0ba28b12831a6f2058f1795",
+    "size_bytes": 5747
+  },
+  "checkout_projection": {
+    "docs/architecture/source_authority_policy.json": {
+      "git_blob": "fcdba40c58b4e6bace6da637ab31c589e6693e02",
+      "sha256": "afbd929ca5447078f5e38956a397d0c7f7f9897106754f135fe9c34ba576e5d4",
+      "size_bytes": 902
+    },
+    "src/lbm/__init__.py": {
+      "git_blob": "bcca27732dc8276b58400d4d7f65fce9e674ddb5",
+      "sha256": "3d9c6f6fd540c9c510a0ddf00361c6d9ac40ba2706a25c623c0788b2600bd0c8",
+      "size_bytes": 70
+    },
+    "src/lbm/boundary/__init__.py": {
+      "git_blob": "c0815d63ea241dde8fb805bbd3b7aa191e25e188",
+      "sha256": "498f2fef764b767766545c4b285dcff7fdb7d421b3f8d72cd34e9a9a2a4a28bb",
+      "size_bytes": 379
+    },
+    "src/lbm/boundary/spherical_force.py": {
+      "git_blob": "37264ba1f81fe44a0df9d82e742f3a60fc57c55f",
+      "sha256": "1daa8c2837c7c7d0b1ec40178a7056d28e47b057637656df12a7fb466889153a",
+      "size_bytes": 206
+    },
+    "src/lbm/collision/__init__.py": {
+      "git_blob": "15787e7736649da97f0131c09854d70e5be7fb16",
+      "sha256": "b5bcd1aabeb3b9a8aa1e8e3bf0b006bcad1805e077f15ccd56bb5b73eaa86c01",
+      "size_bytes": 446
+    },
+    "src/lbm/collision/d3q27.py": {
+      "git_blob": "e332dbce3ad8e995f8c50e06c521f85f39da3a8e",
+      "sha256": "f00637e9501bba46b90b3c43352ea1624392adb8e9f1220e24c216699d0f92d2",
+      "size_bytes": 181
+    },
+    "src/tensorlbm/__init__.py": {
+      "git_blob": "ae94877189e3c6af56ac686e2096fa99467a4f83",
+      "sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+      "size_bytes": 135002
+    },
+    "src/tensorlbm/_collision_primitives.py": {
+      "git_blob": "02341bf8d9511e3bbb0c7fad9e8a966250839463",
+      "sha256": "defea1dda88935137406274cc63e298096a4201ccef4af22c04b5a6f44bb57a4",
+      "size_bytes": 3060
+    },
+    "src/tensorlbm/_lattice3d_primitives.py": {
+      "git_blob": "bbfb019693083f56054f9c37e53a21c7e7b4a706",
+      "sha256": "8670980e36261e48e87d6887aa49e2f6a37742d1fc0e6899c42e84041bee8a08",
+      "size_bytes": 6444
+    },
+    "src/tensorlbm/_version.py": {
+      "git_blob": "493f7415d73d5d2a0875222a1c7296000935cccc",
+      "sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+      "size_bytes": 22
+    },
+    "src/tensorlbm/advanced_collision_contract.py": {
+      "git_blob": "63ae87148a40ff044a54aa7b550a81b0d6124f3e",
+      "sha256": "fa7b87ced57f31fdf95fe9fdf578c22f5648b68d94d5972fa8774480eddbf63a",
+      "size_bytes": 10628
+    },
+    "src/tensorlbm/boundaries.py": {
+      "git_blob": "fd6a746f79c5de79e207ea5ad48d16c41f8b8cb5",
+      "sha256": "0b4ce9a248ac32648b8d898e02ef4c54b06e4bb6ef5b861edef552e38f3a3ad0",
+      "size_bytes": 406
+    },
+    "src/tensorlbm/boundaries3d.py": {
+      "git_blob": "7fb7bf829d2b363c51e6f24d775b9ced509eaee7",
+      "sha256": "0f77dbd46e7c41a66bd16e8081ce5960dbfc1bd3c38d70f485d326cf8ab58f94",
+      "size_bytes": 305
+    },
+    "src/tensorlbm/boundaries_d3q27.py": {
+      "git_blob": "845d6799d8f2ecb447759721466e1d1c8f8e9495",
+      "sha256": "05a4e9ef192db53eb132304e4e1e6791e0ef376288d9dc0096f9aa1b1803a893",
+      "size_bytes": 313
+    },
+    "src/tensorlbm/boundary/__init__.py": {
+      "git_blob": "85c7158fc062f776a07b6899e1a21a9f5b43d7eb",
+      "sha256": "9a1b8270f0db9412610242c26814f6492990c0d9a206947adc779af85fbaa958",
+      "size_bytes": 2208
+    },
+    "src/tensorlbm/boundary/antibb_channel_benchmark.py": {
+      "git_blob": "ce6a2150b0ffd4a17d1a7e0f709a5a7c9d6080a8",
+      "sha256": "0c28d65c71b69db7062bd3261bbbd39fa38451f789fcbc768920f976db4765b5",
+      "size_bytes": 12280
+    },
+    "src/tensorlbm/boundary/antibb_channel_driver.py": {
+      "git_blob": "fb6334b4fd3c8fedf522bec307cc9e05e513d47a",
+      "sha256": "78dcbfb89fbc38fa7198f86f93b29a30dfca621c33c6d81d5f5e61395e52ad72",
+      "size_bytes": 7843
+    },
+    "src/tensorlbm/boundary/antibb_wetnode.py": {
+      "git_blob": "331ecb78d808a9e717879774687643cdb1a782e6",
+      "sha256": "5986c04118e0e65fdee0f4738bf3ec64325bd777435a258bf87a20b6bc96a45a",
+      "size_bytes": 14167
+    },
+    "src/tensorlbm/boundary/bfl_linearization.py": {
+      "git_blob": "3aa1d55a937c9cedaacadc7b6b6be034ce8680c2",
+      "sha256": "c392f7af77b29f6cd858bf555632805680cc949b05ad8a2d710b1e0e42d5bf7d",
+      "size_bytes": 9218
+    },
+    "src/tensorlbm/boundary/boundaries.py": {
+      "git_blob": "0ce0ba3eca6bf2ccf7f39496b0f240df9f58ad51",
+      "sha256": "58ee9e12a358863828494f27e8914c3c8fc497da28da58ef9148272f81919327",
+      "size_bytes": 40263
+    },
+    "src/tensorlbm/boundary/boundaries3d.py": {
+      "git_blob": "51bd12644e8e9142f0d0b3f53caebff713d6243d",
+      "sha256": "9e391f4c5570f5ce89f7fabb8fd1952bff62ff92c96812a27a2659e798d2ea1b",
+      "size_bytes": 30493
+    },
+    "src/tensorlbm/boundary/boundaries_d3q27.py": {
+      "git_blob": "548a5cd491dc785b9807e6105e4c99541a7248d1",
+      "sha256": "f6176008c06684a20be79635ccc5a3367e700e5c12de94b35a3101924c8308fe",
+      "size_bytes": 6450
+    },
+    "src/tensorlbm/boundary/boundary_capability_contract.py": {
+      "git_blob": "603766992f48b08b4e5b12a8715ada7f96dd3c32",
+      "sha256": "12c491954e74fb88709721c23d369678c06dd0a67673a4dcdcc06d117f44e5e3",
+      "size_bytes": 23016
+    },
+    "src/tensorlbm/boundary/boundary_registry.py": {
+      "git_blob": "2795a978e25481b430252a70c3f8680a2aa5cc70",
+      "sha256": "054d0b9b7c3a68eddbd899bf67129c41e282742016763af29286b33ef086ffa9",
+      "size_bytes": 30334
+    },
+    "src/tensorlbm/boundary/d2q9.py": {
+      "git_blob": "5bacd49a56a7d05089a098e82ce9fb4f352487df",
+      "sha256": "ddbf9eac56df2bb2c8650b5761921bd641a779a6cb5fa2f7bcc2834af18f0d0c",
+      "size_bytes": 931
+    },
+    "src/tensorlbm/boundary/equilibrium_extrapolation.py": {
+      "git_blob": "461cc6695e71c30ae3353243289e04d2daa7522e",
+      "sha256": "01410ae700a76f667d4bd6e0f15af9b1404ea153180af14cd84649a209b6c8c9",
+      "size_bytes": 11137
+    },
+    "src/tensorlbm/boundary/inamuro_wetnode.py": {
+      "git_blob": "3411eecd2a58b68444aa21656f60775e1b6d385d",
+      "sha256": "ddba9c727c5f25598b83397ff2d3d5641ba8e3ed1c32920e53eac8c73785187b",
+      "size_bytes": 21130
+    },
+    "src/tensorlbm/boundary/interpolated_bounce_back.py": {
+      "git_blob": "46f15c4b3bb341494e55f9c4c139fbe3c3f47504",
+      "sha256": "d4803abd5ecd9c67a9df5e63e752e01b5e9f2d1179dc5f5800a32a7a7cd8b1e5",
+      "size_bytes": 20091
+    },
+    "src/tensorlbm/boundary/mask_indexed_bounceback.py": {
+      "git_blob": "0e8bb7c942566b5190710174df53041148bf9a5e",
+      "sha256": "bc52dc0f88ae1bee8837f9668d5831bfc6c432cefbfe3f78e22705e2cee60dfa",
+      "size_bytes": 7620
+    },
+    "src/tensorlbm/boundary/navier_slip_bc.py": {
+      "git_blob": "3b9e3150244742fb7eb5ce7ca6fd26aec02ad351",
+      "sha256": "8ae623348d1f66ba9fd1e31c924b12301ecc84e00c369b4ce6a7ed005f87ec2c",
+      "size_bytes": 4851
+    },
+    "src/tensorlbm/boundary/nebb.py": {
+      "git_blob": "c6b0d6f47b303f6837a31487c75b55794efbd3dc",
+      "sha256": "9134c9dfbdb82d4867ff542ad707d73802768a11ca5e1017c94c00271b57e781",
+      "size_bytes": 18425
+    },
+    "src/tensorlbm/boundary/nonperiodic_links.py": {
+      "git_blob": "05fa03b6bd7d0e28cc1ff427a65b45cba73c0dc1",
+      "sha256": "a13ca986a865a359304e881b8163a1ada31d69e74c4830331e8f00d0deca6763",
+      "size_bytes": 1215
+    },
+    "src/tensorlbm/boundary/partial_slip_second_order.py": {
+      "git_blob": "7b8c8e3eb1ae682f9645379c1d10f0d974ab7820",
+      "sha256": "e6bf329b06091f06286885ed04494827b6754242517e1bbee893380826380418",
+      "size_bytes": 17424
+    },
+    "src/tensorlbm/boundary/partial_slip_wall.py": {
+      "git_blob": "e8bd0766a7c8a9726f26d02d30d0f2442377421e",
+      "sha256": "b6c62721c9b8fcc5d95f26e43ecb7d4de649410f63bd465bea371c17450268e9",
+      "size_bytes": 33027
+    },
+    "src/tensorlbm/boundary/partial_slip_wall3d.py": {
+      "git_blob": "2ea89b1078c3bf357c61f45b999d19c2fbdddec3",
+      "sha256": "99241452cb93c9eed0d2d2baa3495adbc61c94b9b3fae9beee4a9f07aacb5769",
+      "size_bytes": 23200
+    },
+    "src/tensorlbm/boundary/slip_wall_calibration.py": {
+      "git_blob": "dc068cca563b7cc33a2c5907bd8cb1cdf7c265f9",
+      "sha256": "395af25ef4a3db71bcea247c5de6bb0be85317971f0d5188f083425501aaa528",
+      "size_bytes": 40573
+    },
+    "src/tensorlbm/boundary/solver2d.py": {
+      "git_blob": "2afbf5758db9f9fce1495a7bdac7ebd7e73d60c0",
+      "sha256": "9ae9176a9b6842dfcbf836cad32448f14b3b518111746d0d301cf979ee4b8ee1",
+      "size_bytes": 4072
+    },
+    "src/tensorlbm/boundary/sponge_bc.py": {
+      "git_blob": "c3ff806ffea246ea8e831fabd008e843c42a7f79",
+      "sha256": "52e51a64c67dd157e36e0368aa3e1cd45bc7c4cf0fe3892f8b1c7d14f885bb0b",
+      "size_bytes": 8486
+    },
+    "src/tensorlbm/boundary/sponge_layer.py": {
+      "git_blob": "1eec7f9379b14e0a9a75195f4ce03cb11a283aee",
+      "sha256": "30d9df76eeb5db3402d993cd462869f2ba60d745ba361d9a24a319ec41b22b3f",
+      "size_bytes": 4437
+    },
+    "src/tensorlbm/boundary/suction.py": {
+      "git_blob": "2e4cfa98643ccbae8a1cb98c4a7af53100cd6f48",
+      "sha256": "c77e23dc61b90923a57b429655efcd40edb8e38c329870103976cc6be8943a39",
+      "size_bytes": 11835
+    },
+    "src/tensorlbm/boundary/tank.py": {
+      "git_blob": "b6d47bd34184ec42c67c539e254e077fa494cf5f",
+      "sha256": "2b1ba5aa38b55e749afb91e6974ff53fa1d1c818ffe7182f3999e09cdec1c44d",
+      "size_bytes": 4697
+    },
+    "src/tensorlbm/boundary/wall_chain.py": {
+      "git_blob": "fc1aa4e4c842201db449b961d3b9d51d81ac8893",
+      "sha256": "80d70eb4a3880d79f53b9c20f37543de3480e24b30b7dc5e822c75ddd87e56e1",
+      "size_bytes": 6598
+    },
+    "src/tensorlbm/boundary/wall_checkpoint_diagnostics.py": {
+      "git_blob": "b2dc820c480b504fb342e39b95397a83aa701d0f",
+      "sha256": "c67e332bf39238e2d9c6b09a5cdbc307b1fb79135ec9d4e900a19ff9c644ee1b",
+      "size_bytes": 3766
+    },
+    "src/tensorlbm/boundary/wall_exchange_yplus.py": {
+      "git_blob": "3a81656ff7d4a378847833b870553d3453e26c1b",
+      "sha256": "cb59889cde22bba7e941a72c5dbc3f836035714b36d413938bbf379bab056042",
+      "size_bytes": 10094
+    },
+    "src/tensorlbm/boundary/wall_function_admission.py": {
+      "git_blob": "4422d17ea817b961e24ae8cff9a424879fc67975",
+      "sha256": "be901d15d17ff019291822b9c08284c2da9ad0e1005afc3d9c344c9ce563c729",
+      "size_bytes": 2193
+    },
+    "src/tensorlbm/boundary/wall_function_common.py": {
+      "git_blob": "7f74cd0fa347c6846d538b648e5d0d00e4f59f80",
+      "sha256": "4bf825dc3603c696dc1965f323f09e37a549dc51da2b7b67217cf46f012889ca",
+      "size_bytes": 22476
+    },
+    "src/tensorlbm/boundary/wall_function_contract.py": {
+      "git_blob": "7cfb36f7d45a5fae5cd307bd416cd8b6c3a3279a",
+      "sha256": "f2f8e082e9c43fe8306a23782d71db5624b3af5a647646169f7699d46841f158",
+      "size_bytes": 8240
+    },
+    "src/tensorlbm/boundary/wall_model.py": {
+      "git_blob": "9d2e43d238c565740933c608c0458b353b44b0e7",
+      "sha256": "b06e7a7f910dd1d4cde20a531b550344301fcf520158e48ff10db5cbba995fcd",
+      "size_bytes": 74366
+    },
+    "src/tensorlbm/boundary/wall_normal_iso8.py": {
+      "git_blob": "2e1bc18a6700a1e6d4892db42f6d5293ad31ddf7",
+      "sha256": "90d81fde0fed387f0cfa4a6c364d184d0075c8359ee13b5b2758fbdd4692d87c",
+      "size_bytes": 25042
+    },
+    "src/tensorlbm/boundary/wall_normal_preprocess.py": {
+      "git_blob": "850d27b83264bad56b3c45dd467b3cae28cbaf93",
+      "sha256": "8b7164b0391e582ef501bd4f14deab9b040662372992a0ca251dc5cccde7a939",
+      "size_bytes": 5400
+    },
+    "src/tensorlbm/boundary/wall_pressure_gradient.py": {
+      "git_blob": "b2a98a50fcf2254aa8fd0358457e6b2fa34a19f4",
+      "sha256": "7cab3f7151f2473e89eed16f845ae93358bdb699564fb75aa966bc4ab64876da",
+      "size_bytes": 17424
+    },
+    "src/tensorlbm/boundary/wall_pressure_gradient_filter.py": {
+      "git_blob": "29928c08daa0ff12f9685de5d712f146e68ad905",
+      "sha256": "d0f3ee0130cadfa5891dcc75c115ec0870260e67aed1b515d6bcf4f77bdd8f33",
+      "size_bytes": 7502
+    },
+    "src/tensorlbm/boundary/wall_refinement_combination_gate.py": {
+      "git_blob": "8bf98e1ec34f7925dd73a6bbce29a834e1f97bb0",
+      "sha256": "54f2db4449338dff515afbe18a5321b7096354cde71d9f0cd32359dfd9809e90",
+      "size_bytes": 10583
+    },
+    "src/tensorlbm/boundary/wall_resolved_channel3d.py": {
+      "git_blob": "c6a47334c1d382d9e0e8865399fed31e5e963f01",
+      "sha256": "9fa10c502d18068b1ae073d10c17dfaaa16f8fb6a3989beeadfa0e2b5ea2a051",
+      "size_bytes": 42480
+    },
+    "src/tensorlbm/boundary/wall_shear.py": {
+      "git_blob": "b7b18b4f8273f145ecee2acfa8546e64885162c7",
+      "sha256": "384f15dd5f97a91d45322df764fb92da821af47cdc0d4de808c10bc23481757a",
+      "size_bytes": 8262
+    },
+    "src/tensorlbm/boundary/wall_shear_profile.py": {
+      "git_blob": "cb5dcee4186a84bdb3c085ba37aceb02eed1d0b7",
+      "sha256": "ff6e043974e997498e75693f69610437f4b0906436590f417af52bca3572db7a",
+      "size_bytes": 4660
+    },
+    "src/tensorlbm/boundary/wall_surface_bfl.py": {
+      "git_blob": "da9ceb5b5d8279763da2bd51af1203dc924ac921",
+      "sha256": "983e785dd3934e28baf240e63515b62db0bae9077673525ce8224e82511b9fbf",
+      "size_bytes": 7492
+    },
+    "src/tensorlbm/boundary/zou_he_27.py": {
+      "git_blob": "5e0e604dbe8ce16bdb5e134a576bab02581c254a",
+      "sha256": "ca3927cdb5e2a7a71b95ce2b531074935f21b123ac92de67b48e28d82a0dd05c",
+      "size_bytes": 2979
+    },
+    "src/tensorlbm/boundary/zou_he_3d.py": {
+      "git_blob": "0682d32ccbfa384d35de65933693c1c19832912e",
+      "sha256": "313395b3634c9f40f5e74bcbdeffe4dcbaca8a1ae50ff3dff0f70911acc86d38",
+      "size_bytes": 18809
+    },
+    "src/tensorlbm/boundary_capability_contract.py": {
+      "git_blob": "aa335823ffa7431cb7984391b3155b67153b2b84",
+      "sha256": "1861e9b1f65d5f039833b9f10002974fb3055c816a539a26fc999fafb2678c07",
+      "size_bytes": 337
+    },
+    "src/tensorlbm/boundary_registry.py": {
+      "git_blob": "030eec4c02ea6606575d92eb83bcd2b0667c8f27",
+      "sha256": "f493e139bc56cb4dfb6f3178ff43cf7c6c1180f11872a446b169d229ebcdb072",
+      "size_bytes": 315
+    },
+    "src/tensorlbm/chunked_collision.py": {
+      "git_blob": "6396d9a3b44329e22608f222e198d944bac872bd",
+      "sha256": "0d06cc40afa8d1e6f146f1a538ff5c817af32ccf784d48886cf0c50bdfcb9ff4",
+      "size_bytes": 5862
+    },
+    "src/tensorlbm/cumulant.py": {
+      "git_blob": "5598ee6fe893ccfe74a8742affc042a1d524de2b",
+      "sha256": "5bc0fbd259ff0ba09665e63081a6732c6c56c94cd27bd5ce519d7ea977d8809e",
+      "size_bytes": 61018
+    },
+    "src/tensorlbm/d2q9.py": {
+      "git_blob": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+      "sha256": "2af96b358cff30d4880dfea9abe4ee6d93fbcd78336274122dfe1f24534b1db9",
+      "size_bytes": 3589
+    },
+    "src/tensorlbm/d3q19.py": {
+      "git_blob": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+      "sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "size_bytes": 5772
+    },
+    "src/tensorlbm/d3q27.py": {
+      "git_blob": "f3fb02548a30a5c60e2b41615569d60b087d3d39",
+      "sha256": "2c764a22b39f196c62468d9e4a3bab955da7b23e89f3e053adf43b0a088e2569",
+      "size_bytes": 31241
+    },
+    "src/tensorlbm/data/mkm1999/chan180.means": {
+      "git_blob": "ba1920fb3e8585283249e777114603a1ca75b12a",
+      "sha256": "f54c86e30a869798f140aa004c1e167cd13a6280e988d2794d72ca2be8b5fc82",
+      "size_bytes": 7044
+    },
+    "src/tensorlbm/data/mkm1999/chan180.reystress": {
+      "git_blob": "a724f7a3d78449f58aee2771cab0a5e0bcaa2dd7",
+      "sha256": "61f282379b80192ac8eba087aabdc41e891e854926161db866ca23fbf9111608",
+      "size_bytes": 7891
+    },
+    "src/tensorlbm/data/mkm1999/chan395.means": {
+      "git_blob": "fae179be5116dc19f1b6ede8a67ca36579072c2a",
+      "sha256": "211c6b8149cc7ef5cd20323716b47a45dd98cca55486a9554acfd4a7975d737a",
+      "size_bytes": 12932
+    },
+    "src/tensorlbm/data/mkm1999/chan395.reystress": {
+      "git_blob": "0c70fbfb8a8702f7ec2f406dbd60c660c9eebbd0",
+      "sha256": "2344d3862b269a35450d2efe7139f3c7ed0a94362c19395dd79937718c0e2c15",
+      "size_bytes": 14611
+    },
+    "src/tensorlbm/data/mkm1999/chan590.means": {
+      "git_blob": "717f927fd70302557c0c67d4daec4669f4219d35",
+      "sha256": "878bc951794516b6136912f8f098cd6f2f96c4bbe7f21a8cea657ffb270d419d",
+      "size_bytes": 12932
+    },
+    "src/tensorlbm/data/mkm1999/chan590.reystress": {
+      "git_blob": "3a96657a1015bdfbb14cec28a67f9f4c682779b5",
+      "sha256": "ce7d21d2003137d43bb1530a7eb766180b1e4ef517d4d09bf4372c57f2d96229",
+      "size_bytes": 14611
+    },
+    "src/tensorlbm/data/mkm1999/provenance.json": {
+      "git_blob": "f69274ed6c030205c575c77f1fdb18b56ae01a54",
+      "sha256": "ec9757a05d3a1a23d0ef90c91a97c4a4414e97987ab397e425955e9b1f366b9d",
+      "size_bytes": 1777
+    },
+    "src/tensorlbm/des_turbulence.py": {
+      "git_blob": "99ffbb79ba8314f1b11553c8e85fd86583a24309",
+      "sha256": "d1d939e7e100aaa276f7db7a6333cb426824e0a7f41a7ccf567ad74ae9721c6e",
+      "size_bytes": 313
+    },
+    "src/tensorlbm/drag_pressure.py": {
+      "git_blob": "f0cbf45ef7175485a195729a7b7814405a8d27c8",
+      "sha256": "e83a7e9635389b8d020216c9d8e6d2125a8160133cb6c0aecc228ab50209d9e1",
+      "size_bytes": 50254
+    },
+    "src/tensorlbm/entropic_kbc.py": {
+      "git_blob": "1e006344ee0dc94c7616b81c29a2062c8d2cfa96",
+      "sha256": "d53f73ebf465edabdbac1741fbcfec6366723d008becfeb81b5feb4623b97707",
+      "size_bytes": 24222
+    },
+    "src/tensorlbm/inlet_profiles.py": {
+      "git_blob": "8cc4dbbe63dab96fc5ce8c0d57acfa62713cd2f8",
+      "sha256": "63213c5e82e94cf76e5256e7d2e0e5816498badf34bf38b5bc533e05069c63cf",
+      "size_bytes": 313
+    },
+    "src/tensorlbm/input_contract.py": {
+      "git_blob": "29d5885b6b735068691304e61b8ed978d384fdff",
+      "sha256": "9e4e5ad07834447272d43a0f998bbd95e136bcbcd868eda82b9dad0db3ba9550",
+      "size_bytes": 4553
+    },
+    "src/tensorlbm/linalg_safe.py": {
+      "git_blob": "da49c529d27294fad3f4c6836bd97913b0942941",
+      "sha256": "4581b4b6742145bf23ca76a9341aea65a1766506f8c9773804d9e2708fee35fb",
+      "size_bytes": 16265
+    },
+    "src/tensorlbm/navier_slip_bc.py": {
+      "git_blob": "b7fdba2a55d4ea0e1e036e6d2d21d6a08d901097",
+      "sha256": "ce1f81d6a02e7cc235aa2e2c03a3fef71a6f565874b1cc65f36381058f2cbf6d",
+      "size_bytes": 309
+    },
+    "src/tensorlbm/obstacles.py": {
+      "git_blob": "7ba672b53a847b8bc6687af01ee9074a4c1709d2",
+      "sha256": "d8c0002cba279a60e0aa7fc09e87c5022eca254c1f647a4acaaf2d8a4408283f",
+      "size_bytes": 8531
+    },
+    "src/tensorlbm/propeller_benchmark.py": {
+      "git_blob": "5b65641c5bcfc9f271f3b5ef2dd2068d443c12f1",
+      "sha256": "59d686b1e2f7fd47eb9d8b439dfed0f3a833b26045aa6befffc0791a1d2c78ad",
+      "size_bytes": 67942
+    },
+    "src/tensorlbm/propeller_cad.py": {
+      "git_blob": "5e1ec3b29519d269e29dc0d20bd655ba0ccaeb0d",
+      "sha256": "535d953931a5b0b18676fcd7cc6d06136222e078a41074da6e5fc90bc24e0d15",
+      "size_bytes": 10966
+    },
+    "src/tensorlbm/rans_common.py": {
+      "git_blob": "9e20eddaa4c40c4b071c46e8b79f99e37f1529bc",
+      "sha256": "3e6fa3e0036c26853165da6187390e474a0989affb81cb2a82e96cc137425d70",
+      "size_bytes": 307
+    },
+    "src/tensorlbm/rans_ke.py": {
+      "git_blob": "8c5dd3a30183cd3dbc6f9354eac8d825ccf72d9e",
+      "sha256": "acded7a71103eff4d8e3ea0c2644a564562d1425cc44b6ad253184209b98204c",
+      "size_bytes": 299
+    },
+    "src/tensorlbm/rans_wall_bc.py": {
+      "git_blob": "e0925ed0c1bec1552bb083e72936485c9d7e351c",
+      "sha256": "f0b7239fe2d4b1f1de6d9ec2a7cc4fda5c56bea80dd1373ecca016c500be212a",
+      "size_bytes": 309
+    },
+    "src/tensorlbm/registry.py": {
+      "git_blob": "b38c359f3e1d43cc30bf802079f92e08b09a6699",
+      "sha256": "eacfb47d2c0433d532e4eb815fc1dcabe937ba83cc0f4f1e1efe36c43a38a58f",
+      "size_bytes": 36335
+    },
+    "src/tensorlbm/solver.py": {
+      "git_blob": "0f61f57abd3d5f61d08a7d4f2f55920f7dc74f7d",
+      "sha256": "23620eedc3c633b52c83b6901cc35a5d1d39885d6db9c95daa7619ede4cb3369",
+      "size_bytes": 25932
+    },
+    "src/tensorlbm/solver3d.py": {
+      "git_blob": "c6410e026c5d75e4ad0c1d811784e941d615c5cf",
+      "sha256": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "size_bytes": 26409
+    },
+    "src/tensorlbm/spalding_wall_model.py": {
+      "git_blob": "0cf4c15e31fb39dde625d6acc3e36c196da7d9ab",
+      "sha256": "b5be690c70d570c2b06f4d28ead9d18f1c52b9acef3a6b993798721a51b59951",
+      "size_bytes": 24475
+    },
+    "src/tensorlbm/sponge_bc.py": {
+      "git_blob": "c693fb28f7ff12560d09aa3ecc0a78cae036f278",
+      "sha256": "e97a45539a26c7d64923afdd896a7331b5e732c2a2f8f8c80c608b78fceef289",
+      "size_bytes": 299
+    },
+    "src/tensorlbm/sponge_layer.py": {
+      "git_blob": "5b054307d7ab35070331bf2cf1e4ee122806753a",
+      "sha256": "12b7768e3e89a1cfb803a98433474fd1d923a9f755577c12302bbbba542112ec",
+      "size_bytes": 305
+    },
+    "src/tensorlbm/synthetic_inflow.py": {
+      "git_blob": "bf851d3d83e86ac4fb98a7f87ca31b038dedc5cd",
+      "sha256": "6c7a7a6608c0679dfaba9bd2bd4cf08f191623e457aa93606190e5328747bf07",
+      "size_bytes": 317
+    },
+    "src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py": {
+      "git_blob": "a8a9dc4dfd357b07598f07c395d9649cb54b0a12",
+      "sha256": "ae3cafd473fda3d75a435c0904b3b1656f788fe91f3058f107290def855ae3a4",
+      "size_bytes": 7466
+    },
+    "src/tensorlbm/turbulence/__init__.py": {
+      "git_blob": "f06402970dfaa952c89b526c489b9a63f5865fe2",
+      "sha256": "590c11529248cc701ceafccd192b3b553357ece6bc95fac298f3cc1f7f92a15f",
+      "size_bytes": 1545
+    },
+    "src/tensorlbm/turbulence/channel_dns.py": {
+      "git_blob": "eddf5b7a7352cb1f5fddb904910dd61c0a0576ff",
+      "sha256": "9622586f48252d31cf93523cacc9e3eae35e72ded6a4f4bb571d0231d937a5cf",
+      "size_bytes": 33194
+    },
+    "src/tensorlbm/turbulence/channel_spectra.py": {
+      "git_blob": "9124722c03d2fb8a92346ef67e56c4652e6ac354",
+      "sha256": "b6d3dd5c1ea9abf61e02884905c2a82a7a63657471447cb84d086f46c9ae0741",
+      "size_bytes": 9301
+    },
+    "src/tensorlbm/turbulence/data/cbc1971_dit_spectra.json": {
+      "git_blob": "d2f87e356cd776ff02d8a54a706fac0c5f9831d6",
+      "sha256": "d8d9f50a411f60cb8fb79b735c825cf2cdd7e775176d6dd5315814203b9abd3b",
+      "size_bytes": 2244
+    },
+    "src/tensorlbm/turbulence/des_turbulence.py": {
+      "git_blob": "55e0ddc3ead88195ab4a83292b491aec30a153fc",
+      "sha256": "4ddcd4441c399081aa29f42dd4b3a413cf8732c66d7321c7bad26010daed8d03",
+      "size_bytes": 6666
+    },
+    "src/tensorlbm/turbulence/dfsem_inflow.py": {
+      "git_blob": "447c909c8a7c4596c6ea29893f15397f2437820c",
+      "sha256": "5f291e6e95f9741c5cd98dfdbd5b399e76dd69de0c0e47a7e17950f6b2af7a98",
+      "size_bytes": 28792
+    },
+    "src/tensorlbm/turbulence/free_decay_isotropic.py": {
+      "git_blob": "951e6ee1f4365605e66a85445199446eaef384a5",
+      "sha256": "5b7aa2ac448200180229d57f44f64d730deb0a2a2cd4f0223c5611a9bff1b263",
+      "size_bytes": 17667
+    },
+    "src/tensorlbm/turbulence/inlet_development.py": {
+      "git_blob": "b64b0a8024083cbf5610d15766d38c5b96cdfd9c",
+      "sha256": "d2c18f8b0f470c9ee65e0c6a1c9ecc9e4cb6ce1da8bcc023933724c53e15199e",
+      "size_bytes": 29348
+    },
+    "src/tensorlbm/turbulence/inlet_downstream.py": {
+      "git_blob": "dff6a47ca4de4d1ebeee3b2bd38751df9802929b",
+      "sha256": "9027ac55f277ec120d620e53aba15913261b0f152913f36eac1edd4a86c9fc4d",
+      "size_bytes": 21301
+    },
+    "src/tensorlbm/turbulence/inlet_profiles.py": {
+      "git_blob": "7961fd0db9da7ebf5408b59b2636a02c7eff782f",
+      "sha256": "2da7a21a12624b6786aaffc42a04bbe2d98db491614e94425e409ea0370e33e1",
+      "size_bytes": 15379
+    },
+    "src/tensorlbm/turbulence/inlet_spectral_synthesis.py": {
+      "git_blob": "d92ecbdb0ddef73a5f33fb0b435d916237d536a1",
+      "sha256": "abec80f6374257907c40c33d2da5a054d802a83e3cfb2f02da6a3010cf040288",
+      "size_bytes": 41599
+    },
+    "src/tensorlbm/turbulence/les_channel.py": {
+      "git_blob": "ebf05faa00e51cfde186fdef57f75701f25b4fc6",
+      "sha256": "39ae89fbe172aa4cc270567ff992bfbdaedf5dceeae38dc1418bffd600d44be2",
+      "size_bytes": 29394
+    },
+    "src/tensorlbm/turbulence/les_channel3d.py": {
+      "git_blob": "44e8f38829c7c35bbd20d083533c91f8efdb5938",
+      "sha256": "64ce158584c409ff52b8c85eaa3587ad6f3cbb2275afbc1b7caa8ab9c372f9d0",
+      "size_bytes": 53919
+    },
+    "src/tensorlbm/turbulence/les_channel_verification.py": {
+      "git_blob": "ed87ed40c749669c3a8b18c60a96148a40f02e22",
+      "sha256": "826baa7f280a8739792a7f262d5cefbfe056e300f0627f937738ff67a076ab81",
+      "size_bytes": 20403
+    },
+    "src/tensorlbm/turbulence/rans_common.py": {
+      "git_blob": "2702b486e9781a65d86d7e4e8ddb5c8f6f80967e",
+      "sha256": "4ac05586bb5849c5598b4183cba4ed2b6b5da5dffdb57668483b2a4072beb6e0",
+      "size_bytes": 10420
+    },
+    "src/tensorlbm/turbulence/rans_ke.py": {
+      "git_blob": "549ad262e50753fc8651d79f2513bbaea3edf179",
+      "sha256": "67d9351aefc8eea7c43a1ddb95e99911bb632978b01cbf42e211452ba2f745fc",
+      "size_bytes": 36465
+    },
+    "src/tensorlbm/turbulence/rans_wall_bc.py": {
+      "git_blob": "e929581e984ebf07bd8e35a53af7ff7d2cfc549b",
+      "sha256": "2a072114fc3cb0952053de09681753a6d5b18ca9bbf22a5a5725025f8b10af1c",
+      "size_bytes": 2709
+    },
+    "src/tensorlbm/turbulence/sgs_lbm_kernel.py": {
+      "git_blob": "d8be341052047ac059e65ed57f64d82fa5681ca5",
+      "sha256": "a0e2b19ee3de817e6ad274823707f768acdee9fca2946ff4ecc926aa8ebd92e6",
+      "size_bytes": 10810
+    },
+    "src/tensorlbm/turbulence/sgs_verification.py": {
+      "git_blob": "2c3c8dcac0cd10a4d9f2a998da85b445c6d2e12a",
+      "sha256": "62c35964f6757a292f410962b81e99c04785e806f3d76c32a10809c0257f2b99",
+      "size_bytes": 44936
+    },
+    "src/tensorlbm/turbulence/spectral_channel.py": {
+      "git_blob": "9b51b4261a7470cea519c5398e77e7521e39d31c",
+      "sha256": "13b22e12f38cd9c98f52fae02600597ade6ca326802c4959f89c736b1f132cb7",
+      "size_bytes": 27740
+    },
+    "src/tensorlbm/turbulence/spectral_dit.py": {
+      "git_blob": "23dc8bea35e328c3e011ac574e58b6c274fac607",
+      "sha256": "76a5915af38fb24901d5397bc0ba07dcbf8bb6ea2d715ea0fe06b3ba9a6855d1",
+      "size_bytes": 22300
+    },
+    "src/tensorlbm/turbulence/synthetic_inflow.py": {
+      "git_blob": "1375f99452083e052c56e6b5a4b4ff98eb8eb6b2",
+      "sha256": "9cc72cbbcbf610c2d270dc82223816fc70aa16d0a5966697cca05fa38b4ffda7",
+      "size_bytes": 18012
+    },
+    "src/tensorlbm/turbulence/turbulence.py": {
+      "git_blob": "107993e1ab0650eef835c7e1b63a4e9b64972048",
+      "sha256": "e10286d637f2c7f261b6e88888e2a50181ba0628c66f09232028b1ccebe097c1",
+      "size_bytes": 67514
+    },
+    "src/tensorlbm/turbulence/turbulence_capability_contract.py": {
+      "git_blob": "5aa82502853f93d291b1cd554a0aaff8063f3af8",
+      "sha256": "e1cfd99fe519b28a02bc27568312773656e2306c37735bc9a3d3dc4e9b4522d0",
+      "size_bytes": 30449
+    },
+    "src/tensorlbm/turbulence/turbulence_stats.py": {
+      "git_blob": "f72507c3bbd9e730db27d235bec3fc50c2f4d0de",
+      "sha256": "db61c4f48daecb84572a1b7222b4348efdadf5654b506b3347a02e0e4a59bcc5",
+      "size_bytes": 16731
+    },
+    "src/tensorlbm/turbulence/turbulent_channel3d.py": {
+      "git_blob": "1b7d2218eaa8edc682ff20cc2e7917f28b585778",
+      "sha256": "2c8bea39c3d9f720c411ddbc17f233c3752a5c19923f79c9fee055cc51a0bb4a",
+      "size_bytes": 41017
+    },
+    "src/tensorlbm/turbulence/wall_model_usability.py": {
+      "git_blob": "d7f6e4c33bb864e7951f743c2b51d8e79bbda587",
+      "sha256": "632cfd10bc4686b290a36af3d690da747668518cccf064d89556fe25200f4603",
+      "size_bytes": 39368
+    },
+    "src/tensorlbm/turbulence/womersley_exact.py": {
+      "git_blob": "a946ce395351575ed26c75fa44a38774ef93d181",
+      "sha256": "a16c280187c49035a87170e81a452149f77d8e937d97ef37b89b705265c83889",
+      "size_bytes": 15650
+    },
+    "src/tensorlbm/turbulence_capability_contract.py": {
+      "git_blob": "e779d82f378dabc23f2b9166c604d29f3c9b5e8f",
+      "sha256": "086aaa7e78d350c87d0cd9c509a8a460e0b45e88c327e34e4696fcc8eb00b263",
+      "size_bytes": 345
+    },
+    "src/tensorlbm/turbulence_stats.py": {
+      "git_blob": "7a3b35bbc7d8dd2a40dca480a0292c86a60f13f9",
+      "sha256": "adc9762dd6663210206fe369ce83d1d953f978f77cd302fda46424f280ad9b45",
+      "size_bytes": 317
+    },
+    "src/tensorlbm/utils.py": {
+      "git_blob": "940809ce862907dc8c8baf1090e75e197ab0d96f",
+      "sha256": "8c69f10fbe420de859185fdf45d925a6b9a53f5270fa7c4b6a91c1f659c91da7",
+      "size_bytes": 8297
+    },
+    "src/tensorlbm/validation/__init__.py": {
+      "git_blob": "7c2d55039b9690c2c0a3133d1ff318b0e008f622",
+      "sha256": "8d73378ced1e6e0cb853b6222754ffa63a9b57f04e7a69ca5fb01b4892ade4e0",
+      "size_bytes": 3554
+    },
+    "src/tensorlbm/validation/cf_scaling.py": {
+      "git_blob": "df2e269c8524a7bf96d47667ffe0a3c484e4cf31",
+      "sha256": "bce8e05494f09dfb63c0b7cea126a15cd7ae8230e6e8a109a6659d684684e36b",
+      "size_bytes": 7059
+    },
+    "src/tensorlbm/validation/dns_reference_data.py": {
+      "git_blob": "43ff2bf337a530d3cd39a0c7787693046620c6e0",
+      "sha256": "ecdc4fe283fbe5c36b01e2e30ac81a03a679063bc95491b02dd7b7042fe30c4b",
+      "size_bytes": 8255
+    },
+    "src/tensorlbm/validation/gci.py": {
+      "git_blob": "bd081cbdfa27c8125eec32f7902549053f0f43e3",
+      "sha256": "f8d3d7ef5d46ac77a8be28bcd6a01085bcf5226160ea2a18d7b462a2f6f8757a",
+      "size_bytes": 10751
+    },
+    "src/tensorlbm/validation/ladder.py": {
+      "git_blob": "218060c94b37e6ebc8a90847d903466b3f83e3bb",
+      "sha256": "3f3439a85fdfb7ab74b46bd09268322278e7a3fd2c6d22a8b2f359c830a65a4b",
+      "size_bytes": 6728
+    },
+    "src/tensorlbm/validation/mkm1999.py": {
+      "git_blob": "f638b15792ae0ccba17decdc9926ed388cbe2c68",
+      "sha256": "77e713f9d0073226893e5530f0b80141d6dc61cbc886a713f4d556867f4b2a4c",
+      "size_bytes": 8172
+    },
+    "src/tensorlbm/validation/turbulent_channel_analysis.py": {
+      "git_blob": "36916246692452dbe61ca5c9155a8e0b1ad9cb77",
+      "sha256": "bda86db8f73036830a385de184795f45c803b14eb6bf905a599a618ad48c49eb",
+      "size_bytes": 15581
+    },
+    "src/tensorlbm/validation/wall_budget.py": {
+      "git_blob": "cd31f8136652830a39f17f0d6b9ea4ba3a08a48e",
+      "sha256": "2a72697461e6857f22e54fb1dc112dc730058b4fd1528934e37689b1c0b5f38d",
+      "size_bytes": 7576
+    },
+    "src/tensorlbm/validation/wall_law.py": {
+      "git_blob": "d158d9195a050f0c4ea3a88ecf92bbc7ae55d266",
+      "sha256": "7c3ded30592b5b97c9fbb9ae8611735fb07d649ae552c9b510fdbc4de32254be",
+      "size_bytes": 13847
+    },
+    "src/tensorlbm/verification/__init__.py": {
+      "git_blob": "136ff2a9fe30363953d4f4f2c4d026794f1bf340",
+      "sha256": "ca45e19ca71fe945fb0e7f1d5216720b9bec81dffcfa4d4a1318e0f191f8a345",
+      "size_bytes": 359
+    },
+    "src/tensorlbm/verification/d3q27_spherical/__init__.py": {
+      "git_blob": "097841f01020c7526f855cb91bcfd6769387c878",
+      "sha256": "f2f895144f7eb1596e7fc05a8afa4df181c5a328d521eecf501679e12d1dff3a",
+      "size_bytes": 69
+    },
+    "src/tensorlbm/verification/d3q27_spherical/boundary/__init__.py": {
+      "git_blob": "4312976b009cb105d72e50ddf3894ea5fee10bc4",
+      "sha256": "7b6cfeb03e31f8306de82abc2718f1d7d43f0b0431ec1f0133bc9a9f2582ef99",
+      "size_bytes": 60
+    },
+    "src/tensorlbm/verification/d3q27_spherical/boundary/spherical_force.py": {
+      "git_blob": "e49bcaaeb3c66ba9ab88397dc40ec52cf7649a24",
+      "sha256": "d352ae59a133965ae028751d28ce31172e6f155beb2141dd8b0ede3874ca3779",
+      "size_bytes": 14232
+    },
+    "src/tensorlbm/verification/d3q27_spherical/collision/__init__.py": {
+      "git_blob": "fa26e9d571e9853fe883b280320ae03f31f8ec20",
+      "sha256": "0e3e500e88a19803f3ea826f70f0c80445ccd2fc44955fc84ec995d8257d71b0",
+      "size_bytes": 66
+    },
+    "src/tensorlbm/verification/d3q27_spherical/collision/d3q27.py": {
+      "git_blob": "ab40767c9af064d95d77be051226531580ada6a0",
+      "sha256": "08f2d0d843be82ff20c93ac922bfe7876f2089961fa162ad918e281dce94d895",
+      "size_bytes": 14019
+    },
+    "src/tensorlbm/wall_chain.py": {
+      "git_blob": "f8c4e782c3a7ecc901a4bef99c076d3f3bfe9a17",
+      "sha256": "18febe073f07130b4c16dfde8969ff433fe1dde821c2f6838e52abea01033d0d",
+      "size_bytes": 301
+    },
+    "src/tensorlbm/wall_checkpoint_diagnostics.py": {
+      "git_blob": "db2e297dbacce6aefbe65ab18564ffe4efbd1a65",
+      "sha256": "3fb289ad4208ba6f99f448835c04efd0fc9cb939fd6719ff6c5ad39bfadef00e",
+      "size_bytes": 335
+    },
+    "src/tensorlbm/wall_exchange_yplus.py": {
+      "git_blob": "d14f69f874483b0b3f1b2b4cbfda0b9a8b2212a0",
+      "sha256": "50105f356e9d87993e1bbd79116443f5022921c780574ba1b94a28fcd042c1de",
+      "size_bytes": 319
+    },
+    "src/tensorlbm/wall_function_admission.py": {
+      "git_blob": "e01dbfb40b89867bbef5b4f6949163d01095595a",
+      "sha256": "55a5ac047ad32aa9c07b7f68396de75d95f1e171bc9fd27c685a2e4192201395",
+      "size_bytes": 327
+    },
+    "src/tensorlbm/wall_function_common.py": {
+      "git_blob": "4c698988fcbcac16ba9ca9958caaf41f56a36e7c",
+      "sha256": "dada053642742fb27d485b8711e403db256dd769896455c68246d7eec17d95b0",
+      "size_bytes": 321
+    },
+    "src/tensorlbm/wall_function_contract.py": {
+      "git_blob": "9d00b59fa61eb73f252b95f7dd54e4828f8ad1f9",
+      "sha256": "bf2b9146b61133a1ecfc28f65efdc39aa04e0d523db50c484aa3a3a4f043ff4f",
+      "size_bytes": 325
+    },
+    "src/tensorlbm/wall_model.py": {
+      "git_blob": "216fd6c76a1d57d9435a65f4d397d17155219d96",
+      "sha256": "102d5ecb66adcccc97b6302b10cf9b2ca1065620f66a247530c33c8ca959ab7b",
+      "size_bytes": 301
+    },
+    "src/tensorlbm/wall_pressure_gradient.py": {
+      "git_blob": "6887234cb492fb54cb963382eff54dad6446d9f6",
+      "sha256": "f02132862739bc0ba3b4f0ad2460b294b4062f034589e180c46b6f403ba4d6d9",
+      "size_bytes": 325
+    },
+    "src/tensorlbm/wall_pressure_gradient_filter.py": {
+      "git_blob": "7f77e5d2643baa9fa0e7ccaba180d10c72dbefb4",
+      "sha256": "ea98bd04bfd236e68471fd39220a990e994c6d2a95a1ed732ddc2e9bc07fdf1a",
+      "size_bytes": 339
+    },
+    "src/tensorlbm/wall_refinement_combination_gate.py": {
+      "git_blob": "a848153d878aa98e23838da66314a1f3bd00aff5",
+      "sha256": "a723580846b51b5b19e7b858cbff07299dce8fa427c995fabad455f15a5df052",
+      "size_bytes": 345
+    },
+    "src/tensorlbm/wall_resolved_channel3d.py": {
+      "git_blob": "cf4fa68ba75c9f7b877c1bac811c06f66ff26ac9",
+      "sha256": "3b3b7fee3f3717497ffec04ae963a154526d430fdd882e5a9c1d864f8219439a",
+      "size_bytes": 327
+    },
+    "src/tensorlbm/wall_shear.py": {
+      "git_blob": "69955633e470fb23b482c0afab3af87a1176b334",
+      "sha256": "309e36ae7cd4f8f88a82e00cc56eedfa3e4c61566cee83ab2593050762a9eb11",
+      "size_bytes": 301
+    },
+    "src/tensorlbm/wall_shear_profile.py": {
+      "git_blob": "a6eb77a270f1c0e1c76e71f7ec728e7e1b47b5e7",
+      "sha256": "8b5bdc6b7511b7a9221ae66e12155c6f09c71d02b3a7297bd8458be49bbe076e",
+      "size_bytes": 317
+    },
+    "src/tensorlbm/wall_surface_bfl.py": {
+      "git_blob": "f4e4a9765d5fa47030e81e5be77b30b37999d714",
+      "sha256": "3b2f855d67d936b1c6387e9f66141fdb29dc40477a93eef58139c8ace5a40743",
+      "size_bytes": 313
+    },
+    "tests/test_d3q27_spherical.py": {
+      "git_blob": "7948f3aa816cce59249265fa7c95378f83f654b0",
+      "sha256": "60cf4d678d66d39dffa1f125750720ecea561b8210d14278828b1c107d0a96e4",
+      "size_bytes": 26497
+    },
+    "tests/test_legacy_import_paths.py": {
+      "git_blob": "901b83706b43a559e08bcbcc9eb2c05bbed64b11",
+      "sha256": "72f2051d0d0d354466999aa51b7e4683fda7f1e53e32b0f9939549cee6f2e3eb",
+      "size_bytes": 5867
+    }
+  },
+  "execution": {
+    "command": "PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider tests/test_legacy_import_paths.py tests/test_d3q27_spherical.py::test_legacy_module_paths_resolve_to_canonical_implementations",
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.16.0+cpu",
+      "architecture": "x86_64",
+      "device": "cpu",
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "exit_code": 0,
+    "passed": 74,
+    "warnings": 2,
+    "duration_seconds": 174.14,
+    "scope": "Exact tracked source, test and package-data blobs sufficient for the selected tests. Fresh interpreter checks use the original test code."
+  },
+  "validation": {
+    "flat_module_pairs": 30,
+    "covered_import_orders": 2,
+    "d3q27_legacy_module_identity": "passed",
+    "scientific_validation": "not_evaluated",
+    "full_checkout_ci": "pending"
+  }
+}
