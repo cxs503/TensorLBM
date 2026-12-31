@@ -1,0 +1,3843 @@
+{
+  "case": "vjp_bench_audit",
+  "task_key": "theme-adapp-1231-1434-94",
+  "audited_artifacts": {
+    "bench": "examples/theme-adapp-1230-1509-39_vjp_bench.py",
+    "bench_sha256": "f407fea5db840ef6e54b433f7d48d35ac5c06b2a6c539e2f6b6e28c127c482b1",
+    "test": "tests/test_theme-adapp-1230-1509-39_vjp_bench.py",
+    "test_sha256": "41002dcf4bff382976c02c1621a0037851ff208047e712a4f38374d6cb0d6c8d",
+    "library_module": "src/tensorlbm/mixed_ad.py",
+    "library_module_sha256": "7b3e0f599ad6e3eb7b09ee943bd2df4dea9fee6c7fa6d259d234c90244fad04a",
+    "git_head": "15ab9d1622888976dc061470c8216c372141d64f"
+  },
+  "env": {
+    "torch_version": "2.7.1",
+    "torch_num_threads": 1,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "design": {
+    "grid": [
+      4,
+      4,
+      4
+    ],
+    "blocks": 40,
+    "inner_iterations": 50,
+    "warmup_calls_per_scope": 300,
+    "order": "random permutation per block, fixed seed",
+    "seed_tensors": 0,
+    "seed_order": 20261231,
+    "seed_bootstrap": 7,
+    "bootstrap_resamples": 10000,
+    "equivalence_tolerance": 1e-12,
+    "autocast_tolerance": 1e-06,
+    "claim_ratio": 1.1,
+    "decision_rule": "supported if the 95% bootstrap CI lower bound of the median ratio >= claim_ratio; refuted if the upper bound < claim_ratio; otherwise inconclusive"
+  },
+  "static_checks": {
+    "bench_imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "os",
+      "pathlib",
+      "statistics",
+      "time",
+      "torch",
+      "torch.nn.functional",
+      "typing"
+    ],
+    "bench_imports_library": false,
+    "bench_docstring_claims_rotating_order": true,
+    "run_benchmark_uses_random_order": false,
+    "run_benchmark_has_warmup": false,
+    "run_benchmark_has_repetitions": false,
+    "bench_imports_statistics_but_unused": true,
+    "bench_scope2_is_local_reimplementation": true,
+    "library_forward_precomputes_transpose": true,
+    "bench_scopes_recast_left_matrix_in_backward": 6,
+    "gate_asserted_threshold": 0.95,
+    "gate_docstring_ratios": [
+      "0.95",
+      "1.02",
+      "1.03",
+      "1.06",
+      "1.07",
+      "1.1"
+    ],
+    "bench_docstring_ratios": [],
+    "gate_threshold_matches_docstring": false,
+    "gate_states_relaxed_from_claim": true,
+    "gate_accepts_no_speedup": true,
+    "gate_accepts_regression_up_to_pct": 5.263157894736836
+  },
+  "shape_sweep": [
+    {
+      "name": "audited_19x29",
+      "a_shape": [
+        19,
+        29
+      ],
+      "n": 64,
+      "dispatch_branch": {
+        "legacy": "mm",
+        "optimized": "mm",
+        "minimal": "mm",
+        "library": "mm",
+        "library_apply": "mm",
+        "library_mm": "mm"
+      },
+      "functional": {
+        "scopes": {
+          "legacy": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "optimized": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "minimal": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_apply": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_mm": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          }
+        },
+        "reference_scope": "legacy"
+      },
+      "backward_median_us": {
+        "library": {
+          "median_us": 121.44679203629494,
+          "min_us": 120.63998728990555,
+          "max_us": 159.4334840774536
+        },
+        "library_apply": {
+          "median_us": 121.33251875638962,
+          "min_us": 120.62899768352509,
+          "max_us": 150.76063573360443
+        },
+        "optimized": {
+          "median_us": 138.16533610224724,
+          "min_us": 136.38455420732498,
+          "max_us": 179.80188131332397
+        },
+        "legacy": {
+          "median_us": 151.88343822956085,
+          "min_us": 150.70773661136627,
+          "max_us": 195.92177122831345
+        },
+        "library_mm": {
+          "median_us": 114.49754238128662,
+          "min_us": 112.59038001298904,
+          "max_us": 152.99580991268158
+        },
+        "minimal": {
+          "median_us": 131.67932629585266,
+          "min_us": 129.22082096338272,
+          "max_us": 175.38722604513168
+        }
+      },
+      "blocks": 10,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": [
+            "library",
+            "library_apply",
+            "optimized",
+            "legacy",
+            "library_mm",
+            "minimal"
+          ],
+          "library": {
+            "forward_us": 87.72928267717361,
+            "backward_us": 123.81114065647127,
+            "total_us": 211.54042333364487
+          },
+          "library_apply": {
+            "forward_us": 79.78063076734543,
+            "backward_us": 123.58538806438445,
+            "total_us": 203.3660188317299
+          },
+          "optimized": {
+            "forward_us": 56.09281361103058,
+            "backward_us": 139.34317976236343,
+            "total_us": 195.435993373394
+          },
+          "legacy": {
+            "forward_us": 70.14647126197815,
+            "backward_us": 153.82450073957443,
+            "total_us": 223.97097200155258
+          },
+          "library_mm": {
+            "forward_us": 74.01071488857269,
+            "backward_us": 116.31939560174942,
+            "total_us": 190.3301104903221
+          },
+          "minimal": {
+            "forward_us": 51.13799124956131,
+            "backward_us": 130.54069131612778,
+            "total_us": 181.6786825656891
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "optimized",
+            "library",
+            "library_apply",
+            "minimal",
+            "legacy",
+            "library_mm"
+          ],
+          "optimized": {
+            "forward_us": 57.493895292282104,
+            "backward_us": 138.3461058139801,
+            "total_us": 195.8400011062622
+          },
+          "library": {
+            "forward_us": 85.10556071996689,
+            "backward_us": 121.50835245847702,
+            "total_us": 206.6139131784439
+          },
+          "library_apply": {
+            "forward_us": 80.16414940357208,
+            "backward_us": 121.38914316892624,
+            "total_us": 201.55329257249832
+          },
+          "minimal": {
+            "forward_us": 50.787441432476044,
+            "backward_us": 131.4779743552208,
+            "total_us": 182.26541578769684
+          },
+          "legacy": {
+            "forward_us": 69.25556808710098,
+            "backward_us": 152.75944024324417,
+            "total_us": 222.01500833034515
+          },
+          "library_mm": {
+            "forward_us": 71.4549794793129,
+            "backward_us": 115.949846804142,
+            "total_us": 187.4048262834549
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "library",
+            "library_apply",
+            "optimized",
+            "minimal",
+            "library_mm",
+            "legacy"
+          ],
+          "library": {
+            "forward_us": 85.49913763999939,
+            "backward_us": 120.63998728990555,
+            "total_us": 206.13912492990494
+          },
+          "library_apply": {
+            "forward_us": 77.96827703714371,
+            "backward_us": 122.19566851854324,
+            "total_us": 200.16394555568695
+          },
+          "optimized": {
+            "forward_us": 55.44126033782959,
+            "backward_us": 137.92049139738083,
+            "total_us": 193.36175173521042
+          },
+          "minimal": {
+            "forward_us": 51.327794790267944,
+            "backward_us": 132.75109231472015,
+            "total_us": 184.0788871049881
+          },
+          "library_mm": {
+            "forward_us": 71.68259471654892,
+            "backward_us": 114.14382606744766,
+            "total_us": 185.82642078399658
+          },
+          "legacy": {
+            "forward_us": 70.65534591674805,
+            "backward_us": 151.7580822110176,
+            "total_us": 222.41342812776566
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "optimized",
+            "library",
+            "library_mm",
+            "legacy",
+            "library_apply",
+            "minimal"
+          ],
+          "optimized": {
+            "forward_us": 55.363401770591736,
+            "backward_us": 138.81400227546692,
+            "total_us": 194.17740404605865
+          },
+          "library": {
+            "forward_us": 84.7330316901207,
+            "backward_us": 121.9671219587326,
+            "total_us": 206.7001536488533
+          },
+          "library_mm": {
+            "forward_us": 71.30522280931473,
+            "backward_us": 114.85125869512558,
+            "total_us": 186.1564815044403
+          },
+          "legacy": {
+            "forward_us": 69.22073662281036,
+            "backward_us": 152.0087942481041,
+            "total_us": 221.22953087091446
+          },
+          "library_apply": {
+            "forward_us": 79.77951318025589,
+            "backward_us": 122.6477324962616,
+            "total_us": 202.4272456765175
+          },
+          "minimal": {
+            "forward_us": 50.54716020822525,
+            "backward_us": 132.57712125778198,
+            "total_us": 183.12428146600723
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "library_apply",
+            "minimal",
+            "library_mm",
+            "optimized",
+            "library",
+            "legacy"
+          ],
+          "library_apply": {
+            "forward_us": 78.12287658452988,
+            "backward_us": 121.275894343853,
+            "total_us": 199.39877092838287
+          },
+          "minimal": {
+            "forward_us": 50.64867436885834,
+            "backward_us": 130.58669865131378,
+            "total_us": 181.23537302017212
+          },
+          "library_mm": {
+            "forward_us": 74.68964904546738,
+            "backward_us": 118.50427836179733,
+            "total_us": 193.1939274072647
+          },
+          "optimized": {
+            "forward_us": 56.75368010997772,
+            "backward_us": 139.26569372415543,
+            "total_us": 196.01937383413315
+          },
+          "library": {
+            "forward_us": 84.84628051519394,
+            "backward_us": 121.38523161411285,
+            "total_us": 206.2315121293068
+          },
+          "legacy": {
+            "forward_us": 71.2389126420021,
+            "backward_us": 150.70773661136627,
+            "total_us": 221.94664925336838
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "legacy",
+            "minimal",
+            "library_mm",
+            "library_apply",
+            "optimized",
+            "library"
+          ],
+          "legacy": {
+            "forward_us": 69.58916783332825,
+            "backward_us": 151.25218778848648,
+            "total_us": 220.84135562181473
+          },
+          "minimal": {
+            "forward_us": 50.540827214717865,
+            "backward_us": 131.3643530011177,
+            "total_us": 181.90518021583557
+          },
+          "library_mm": {
+            "forward_us": 71.78913801908493,
+            "backward_us": 113.23932558298111,
+            "total_us": 185.02846360206604
+          },
+          "library_apply": {
+            "forward_us": 78.37489247322083,
+            "backward_us": 120.95551937818527,
+            "total_us": 199.3304118514061
+          },
+          "optimized": {
+            "forward_us": 56.15707486867905,
+            "backward_us": 136.84481382369995,
+            "total_us": 193.001888692379
+          },
+          "library": {
+            "forward_us": 88.30856531858444,
+            "backward_us": 121.20809406042099,
+            "total_us": 209.51665937900543
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "optimized",
+            "library",
+            "library_apply",
+            "library_mm",
+            "legacy",
+            "minimal"
+          ],
+          "optimized": {
+            "forward_us": 55.56587129831314,
+            "backward_us": 137.46339827775955,
+            "total_us": 193.0292695760727
+          },
+          "library": {
+            "forward_us": 84.65107530355453,
+            "backward_us": 121.11067771911621,
+            "total_us": 205.76175302267075
+          },
+          "library_apply": {
+            "forward_us": 78.99999618530273,
+            "backward_us": 120.62899768352509,
+            "total_us": 199.62899386882782
+          },
+          "library_mm": {
+            "forward_us": 71.36091589927673,
+            "backward_us": 113.28402906656265,
+            "total_us": 184.6449449658394
+          },
+          "legacy": {
+            "forward_us": 69.01435554027557,
+            "backward_us": 151.23113989830017,
+            "total_us": 220.24549543857574
+          },
+          "minimal": {
+            "forward_us": 57.8317791223526,
+            "backward_us": 148.52583408355713,
+            "total_us": 206.35761320590973
+          }
+        },
+        {
+          "block": 7,
+          "order": [
+            "library_apply",
+            "library",
+            "optimized",
+            "minimal",
+            "library_mm",
+            "legacy"
+          ],
+          "library_apply": {
+            "forward_us": 94.20793503522873,
+            "backward_us": 150.76063573360443,
+            "total_us": 244.96857076883316
+          },
+          "library": {
+            "forward_us": 109.80125516653061,
+            "backward_us": 159.4334840774536,
+            "total_us": 269.2347392439842
+          },
+          "optimized": {
+            "forward_us": 70.79150527715683,
+            "backward_us": 179.80188131332397,
+            "total_us": 250.5933865904808
+          },
+          "minimal": {
+            "forward_us": 66.52213633060455,
+            "backward_us": 175.38722604513168,
+            "total_us": 241.90936237573624
+          },
+          "library_mm": {
+            "forward_us": 91.63077920675278,
+            "backward_us": 152.99580991268158,
+            "total_us": 244.62658911943436
+          },
+          "legacy": {
+            "forward_us": 87.29398250579834,
+            "backward_us": 195.92177122831345,
+            "total_us": 283.2157537341118
+          }
+        },
+        {
+          "block": 8,
+          "order": [
+            "library",
+            "minimal",
+            "library_mm",
+            "legacy",
+            "library_apply",
+            "optimized"
+          ],
+          "library": {
+            "forward_us": 85.69043129682541,
+            "backward_us": 121.65307998657227,
+            "total_us": 207.34351128339767
+          },
+          "minimal": {
+            "forward_us": 50.86623132228851,
+            "backward_us": 131.88067823648453,
+            "total_us": 182.74690955877304
+          },
+          "library_mm": {
+            "forward_us": 71.44827395677567,
+            "backward_us": 112.59038001298904,
+            "total_us": 184.0386539697647
+          },
+          "legacy": {
+            "forward_us": 70.95597684383392,
+            "backward_us": 152.27682888507843,
+            "total_us": 223.23280572891235
+          },
+          "library_apply": {
+            "forward_us": 79.89462465047836,
+            "backward_us": 121.04194611310959,
+            "total_us": 200.93657076358795
+          },
+          "optimized": {
+            "forward_us": 55.32894283533096,
+            "backward_us": 137.98456639051437,
+            "total_us": 193.31350922584534
+          }
+        },
+        {
+          "block": 9,
+          "order": [
+            "minimal",
+            "library",
+            "library_apply",
+            "optimized",
+            "library_mm",
+            "legacy"
+          ],
+          "minimal": {
+            "forward_us": 50.94259977340698,
+            "backward_us": 129.22082096338272,
+            "total_us": 180.1634207367897
+          },
+          "library": {
+            "forward_us": 85.2363184094429,
+            "backward_us": 121.34518474340439,
+            "total_us": 206.5815031528473
+          },
+          "library_apply": {
+            "forward_us": 77.99193263053894,
+            "backward_us": 121.0605725646019,
+            "total_us": 199.05250519514084
+          },
+          "optimized": {
+            "forward_us": 55.50868809223175,
+            "backward_us": 136.38455420732498,
+            "total_us": 191.89324229955673
+          },
+          "library_mm": {
+            "forward_us": 71.06903940439224,
+            "backward_us": 113.12644928693771,
+            "total_us": 184.19548869132996
+          },
+          "legacy": {
+            "forward_us": 70.50763815641403,
+            "backward_us": 151.67854726314545,
+            "total_us": 222.18618541955948
+          }
+        }
+      ],
+      "inner_iterations": 20,
+      "backward_ratio_vs_library": {
+        "legacy": {
+          "definition": "legacy/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.248286981196421,
+          "mean": 1.2472564489858031,
+          "min": 1.2288621324560256,
+          "max": 1.257941795420894,
+          "median_ci95": [
+            1.241989053285908,
+            1.2517512562179796
+          ],
+          "frac_ge_claim": 1.0,
+          "frac_ge_one": 1.0,
+          "frac_lt_one": 0.0
+        },
+        "optimized": {
+          "definition": "optimized/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.1346346665392404,
+          "mean": 1.1342662493099436,
+          "min": 1.1239387413330222,
+          "max": 1.1473034394075639,
+          "median_ci95": [
+            1.1272283355031858,
+            1.1409065369976246
+          ],
+          "frac_ge_claim": 1.0,
+          "frac_ge_one": 1.0,
+          "frac_lt_one": 0.0
+        },
+        "minimal": {
+          "definition": "minimal/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.0839318799740254,
+          "mean": 1.095878336487018,
+          "min": 1.0543533532117957,
+          "max": 1.226364486441262,
+          "median_ci95": [
+            1.0703532966165281,
+            1.1000651905714338
+          ],
+          "frac_ge_claim": 0.3,
+          "frac_ge_one": 1.0,
+          "frac_lt_one": 0.0
+        },
+        "library_apply": {
+          "definition": "library_apply/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.9980464135649485,
+          "mean": 0.9946942364032694,
+          "min": 0.9456020898368133,
+          "max": 1.012895237007107,
+          "median_ci95": [
+            0.9960228111619667,
+            1.0018784581149534
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.2,
+          "frac_lt_one": 0.8
+        },
+        "library_mm": {
+          "definition": "library_mm/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.940574035391656,
+          "mean": 0.9444847361990044,
+          "min": 0.9255037359137678,
+          "max": 0.9762660315920956,
+          "median_ci95": [
+            0.9342554757649474,
+            0.954254127046661
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.0,
+          "frac_lt_one": 1.0
+        }
+      },
+      "claim_ratio_optimized_over_minimal": {
+        "definition": "optimized/minimal on backward_us (>1 means minimal faster)",
+        "n_blocks": 10,
+        "median": 1.0466634167934488,
+        "mean": 1.0366244613488294,
+        "min": 0.9255184401147741,
+        "max": 1.0674309930297432,
+        "median_ci95": [
+          1.0320557221616578,
+          1.0609497364437033
+        ],
+        "frac_ge_claim": 0.0,
+        "frac_ge_one": 0.9,
+        "frac_lt_one": 0.1
+      }
+    },
+    {
+      "name": "moment_like_4x29",
+      "a_shape": [
+        4,
+        29
+      ],
+      "n": 64,
+      "dispatch_branch": {
+        "legacy": "mm",
+        "optimized": "mm",
+        "minimal": "mm",
+        "library": "linear",
+        "library_apply": "linear",
+        "library_mm": "mm"
+      },
+      "functional": {
+        "scopes": {
+          "legacy": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "optimized": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "minimal": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_apply": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_mm": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          }
+        },
+        "reference_scope": "legacy"
+      },
+      "backward_median_us": {
+        "library": {
+          "median_us": 133.50807130336761,
+          "min_us": 132.71309435367584,
+          "max_us": 179.72104251384735
+        },
+        "library_apply": {
+          "median_us": 133.48376378417015,
+          "min_us": 132.32864439487457,
+          "max_us": 185.92141568660736
+        },
+        "optimized": {
+          "median_us": 128.80852445960045,
+          "min_us": 127.39058583974838,
+          "max_us": 174.36109483242035
+        },
+        "legacy": {
+          "median_us": 144.11946758627892,
+          "min_us": 142.53482222557068,
+          "max_us": 148.3159139752388
+        },
+        "library_mm": {
+          "median_us": 104.46980595588684,
+          "min_us": 103.42281311750412,
+          "max_us": 177.2947609424591
+        },
+        "minimal": {
+          "median_us": 122.48167768120766,
+          "min_us": 120.5243170261383,
+          "max_us": 166.3845032453537
+        }
+      },
+      "blocks": 10,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": [
+            "library",
+            "library_apply",
+            "optimized",
+            "legacy",
+            "library_mm",
+            "minimal"
+          ],
+          "library": {
+            "forward_us": 76.67802274227142,
+            "backward_us": 136.2137496471405,
+            "total_us": 212.89177238941193
+          },
+          "library_apply": {
+            "forward_us": 70.09860128164291,
+            "backward_us": 133.68744403123856,
+            "total_us": 203.78604531288147
+          },
+          "optimized": {
+            "forward_us": 47.01931029558182,
+            "backward_us": 129.57658618688583,
+            "total_us": 176.59589648246765
+          },
+          "legacy": {
+            "forward_us": 62.990561127662666,
+            "backward_us": 148.3159139752388,
+            "total_us": 211.30647510290146
+          },
+          "library_mm": {
+            "forward_us": 78.16534489393234,
+            "backward_us": 136.22194528579712,
+            "total_us": 214.38729017972946
+          },
+          "minimal": {
+            "forward_us": 55.039674043655396,
+            "backward_us": 166.3845032453537,
+            "total_us": 221.4241772890091
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "optimized",
+            "library",
+            "library_apply",
+            "minimal",
+            "legacy",
+            "library_mm"
+          ],
+          "optimized": {
+            "forward_us": 61.60959601402283,
+            "backward_us": 174.36109483242035,
+            "total_us": 235.97069084644318
+          },
+          "library": {
+            "forward_us": 98.24149310588837,
+            "backward_us": 179.72104251384735,
+            "total_us": 277.9625356197357
+          },
+          "library_apply": {
+            "forward_us": 92.70384907722473,
+            "backward_us": 185.92141568660736,
+            "total_us": 278.6252647638321
+          },
+          "minimal": {
+            "forward_us": 52.66070365905762,
+            "backward_us": 153.86957675218582,
+            "total_us": 206.53028041124344
+          },
+          "legacy": {
+            "forward_us": 62.512047588825226,
+            "backward_us": 147.97542244195938,
+            "total_us": 210.4874700307846
+          },
+          "library_mm": {
+            "forward_us": 63.94032388925552,
+            "backward_us": 106.89198970794678,
+            "total_us": 170.8323135972023
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "library",
+            "library_apply",
+            "optimized",
+            "minimal",
+            "library_mm",
+            "legacy"
+          ],
+          "library": {
+            "forward_us": 75.9398564696312,
+            "backward_us": 133.62020254135132,
+            "total_us": 209.5600590109825
+          },
+          "library_apply": {
+            "forward_us": 69.0637156367302,
+            "backward_us": 132.43649154901505,
+            "total_us": 201.50020718574524
+          },
+          "optimized": {
+            "forward_us": 46.587176620960236,
+            "backward_us": 128.67171317338943,
+            "total_us": 175.25888979434967
+          },
+          "minimal": {
+            "forward_us": 41.020289063453674,
+            "backward_us": 120.94564735889435,
+            "total_us": 161.96593642234802
+          },
+          "library_mm": {
+            "forward_us": 61.98994815349579,
+            "backward_us": 104.69593107700348,
+            "total_us": 166.68587923049927
+          },
+          "legacy": {
+            "forward_us": 61.43227219581603,
+            "backward_us": 144.52748000621796,
+            "total_us": 205.959752202034
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "optimized",
+            "library",
+            "library_mm",
+            "legacy",
+            "library_apply",
+            "minimal"
+          ],
+          "optimized": {
+            "forward_us": 46.02856934070587,
+            "backward_us": 128.95595282316208,
+            "total_us": 174.98452216386795
+          },
+          "library": {
+            "forward_us": 77.07122713327408,
+            "backward_us": 135.91665774583817,
+            "total_us": 212.98788487911224
+          },
+          "library_mm": {
+            "forward_us": 61.18174642324447,
+            "backward_us": 104.10118848085403,
+            "total_us": 165.2829349040985
+          },
+          "legacy": {
+            "forward_us": 60.71086972951889,
+            "backward_us": 143.71145516633987,
+            "total_us": 204.42232489585876
+          },
+          "library_apply": {
+            "forward_us": 69.89035755395889,
+            "backward_us": 134.49843972921371,
+            "total_us": 204.3887972831726
+          },
+          "minimal": {
+            "forward_us": 41.804276406764984,
+            "backward_us": 122.86920100450514,
+            "total_us": 164.67347741127014
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "library_apply",
+            "minimal",
+            "library_mm",
+            "optimized",
+            "library",
+            "legacy"
+          ],
+          "library_apply": {
+            "forward_us": 69.95480507612228,
+            "backward_us": 133.28008353710175,
+            "total_us": 203.23488861322403
+          },
+          "minimal": {
+            "forward_us": 41.078776121139526,
+            "backward_us": 122.09415435791016,
+            "total_us": 163.17293047904968
+          },
+          "library_mm": {
+            "forward_us": 61.66864186525345,
+            "backward_us": 105.01071810722351,
+            "total_us": 166.67935997247696
+          },
+          "optimized": {
+            "forward_us": 46.2828204035759,
+            "backward_us": 128.94533574581146,
+            "total_us": 175.22815614938736
+          },
+          "library": {
+            "forward_us": 76.23955607414246,
+            "backward_us": 132.80119746923447,
+            "total_us": 209.04075354337692
+          },
+          "legacy": {
+            "forward_us": 60.6706365942955,
+            "backward_us": 143.1342214345932,
+            "total_us": 203.8048580288887
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "legacy",
+            "minimal",
+            "library_mm",
+            "library_apply",
+            "optimized",
+            "library"
+          ],
+          "legacy": {
+            "forward_us": 60.732290148735046,
+            "backward_us": 142.53482222557068,
+            "total_us": 203.26711237430573
+          },
+          "minimal": {
+            "forward_us": 41.121989488601685,
+            "backward_us": 121.05479836463928,
+            "total_us": 162.17678785324097
+          },
+          "library_mm": {
+            "forward_us": 61.108358204364784,
+            "backward_us": 103.47757488489151,
+            "total_us": 164.5859330892563
+          },
+          "library_apply": {
+            "forward_us": 69.16206330060959,
+            "backward_us": 132.57339596748352,
+            "total_us": 201.7354592680931
+          },
+          "optimized": {
+            "forward_us": 46.41059786081314,
+            "backward_us": 127.4833455681801,
+            "total_us": 173.89394342899323
+          },
+          "library": {
+            "forward_us": 76.52919739484787,
+            "backward_us": 132.71309435367584,
+            "total_us": 209.2422917485237
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "optimized",
+            "library",
+            "library_apply",
+            "library_mm",
+            "legacy",
+            "minimal"
+          ],
+          "optimized": {
+            "forward_us": 46.09059542417526,
+            "backward_us": 128.63501906394958,
+            "total_us": 174.72561448812485
+          },
+          "library": {
+            "forward_us": 75.514055788517,
+            "backward_us": 133.03738087415695,
+            "total_us": 208.55143666267395
+          },
+          "library_apply": {
+            "forward_us": 68.36540997028351,
+            "backward_us": 132.89432972669601,
+            "total_us": 201.25973969697952
+          },
+          "library_mm": {
+            "forward_us": 60.86025387048721,
+            "backward_us": 103.95068675279617,
+            "total_us": 164.8109406232834
+          },
+          "legacy": {
+            "forward_us": 60.68777292966843,
+            "backward_us": 143.1092619895935,
+            "total_us": 203.79703491926193
+          },
+          "minimal": {
+            "forward_us": 43.72410476207733,
+            "backward_us": 127.21978127956392,
+            "total_us": 170.94388604164124
+          }
+        },
+        {
+          "block": 7,
+          "order": [
+            "library_apply",
+            "library",
+            "optimized",
+            "minimal",
+            "library_mm",
+            "legacy"
+          ],
+          "library_apply": {
+            "forward_us": 72.01824337244034,
+            "backward_us": 138.29953968524933,
+            "total_us": 210.31778305768967
+          },
+          "library": {
+            "forward_us": 75.71615278720856,
+            "backward_us": 133.2651823759079,
+            "total_us": 208.98133516311646
+          },
+          "optimized": {
+            "forward_us": 46.788714826107025,
+            "backward_us": 128.02667915821075,
+            "total_us": 174.81539398431778
+          },
+          "minimal": {
+            "forward_us": 41.00389778614044,
+            "backward_us": 120.5243170261383,
+            "total_us": 161.52821481227875
+          },
+          "library_mm": {
+            "forward_us": 61.875954270362854,
+            "backward_us": 104.2436808347702,
+            "total_us": 166.11963510513306
+          },
+          "legacy": {
+            "forward_us": 60.43054163455963,
+            "backward_us": 142.91778206825256,
+            "total_us": 203.3483237028122
+          }
+        },
+        {
+          "block": 8,
+          "order": [
+            "library",
+            "minimal",
+            "library_mm",
+            "legacy",
+            "library_apply",
+            "optimized"
+          ],
+          "library": {
+            "forward_us": 75.59414952993393,
+            "backward_us": 133.3959400653839,
+            "total_us": 208.99008959531784
+          },
+          "minimal": {
+            "forward_us": 41.15048795938492,
+            "backward_us": 121.23622000217438,
+            "total_us": 162.3867079615593
+          },
+          "library_mm": {
+            "forward_us": 61.34156137704849,
+            "backward_us": 177.2947609424591,
+            "total_us": 238.6363223195076
+          },
+          "legacy": {
+            "forward_us": 60.61382591724396,
+            "backward_us": 145.39919793605804,
+            "total_us": 206.013023853302
+          },
+          "library_apply": {
+            "forward_us": 69.39098238945007,
+            "backward_us": 132.32864439487457,
+            "total_us": 201.71962678432465
+          },
+          "optimized": {
+            "forward_us": 46.31616175174713,
+            "backward_us": 127.39058583974838,
+            "total_us": 173.7067475914955
+          }
+        },
+        {
+          "block": 9,
+          "order": [
+            "minimal",
+            "library",
+            "library_apply",
+            "optimized",
+            "library_mm",
+            "legacy"
+          ],
+          "minimal": {
+            "forward_us": 42.431242763996124,
+            "backward_us": 123.54310601949692,
+            "total_us": 165.97434878349304
+          },
+          "library": {
+            "forward_us": 76.21031254529953,
+            "backward_us": 134.61802154779434,
+            "total_us": 210.82833409309387
+          },
+          "library_apply": {
+            "forward_us": 69.8501244187355,
+            "backward_us": 134.8564401268959,
+            "total_us": 204.7065645456314
+          },
+          "optimized": {
+            "forward_us": 47.181546688079834,
+            "backward_us": 130.68150728940964,
+            "total_us": 177.86305397748947
+          },
+          "library_mm": {
+            "forward_us": 61.90445274114608,
+            "backward_us": 103.42281311750412,
+            "total_us": 165.3272658586502
+          },
+          "legacy": {
+            "forward_us": 60.684047639369965,
+            "backward_us": 145.38932591676712,
+            "total_us": 206.07337355613708
+          }
+        }
+      ],
+      "inner_iterations": 20,
+      "backward_ratio_vs_library": {
+        "legacy": {
+          "definition": "legacy/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.0767576825230045,
+          "mean": 1.052113747492309,
+          "min": 0.8233616963943329,
+          "max": 1.0899821828519725,
+          "median_ci95": [
+            1.0656785283944226,
+            1.0844303496670822
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.9,
+          "frac_lt_one": 0.1
+        },
+        "optimized": {
+          "definition": "optimized/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.9618285714592096,
+          "mean": 0.9618100753474652,
+          "min": 0.9487869622596776,
+          "max": 0.9709651584706811,
+          "median_ci95": [
+            0.9547390480502342,
+            0.970176293179392
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.0,
+          "frac_lt_one": 1.0
+        },
+        "minimal": {
+          "definition": "minimal/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.9104995204135975,
+          "mean": 0.9405573224669969,
+          "min": 0.8561578243701224,
+          "max": 1.221495654266695,
+          "median_ci95": [
+            0.9043946429020688,
+            0.9562709401194839
+          ],
+          "frac_ge_claim": 0.1,
+          "frac_ge_one": 0.1,
+          "frac_lt_one": 0.9
+        },
+        "library_apply": {
+          "definition": "library_apply/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.998936047571805,
+          "mean": 1.002968535210732,
+          "min": 0.9814533729344777,
+          "max": 1.037776988854754,
+          "median_ci95": [
+            0.9903533796852078,
+            1.0181355296028358
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.4,
+          "frac_lt_one": 0.6
+        },
+        "library_mm": {
+          "definition": "library_mm/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.7817959645550809,
+          "mean": 0.8375671628575697,
+          "min": 0.5947661342978847,
+          "max": 1.3290866337877916,
+          "median_ci95": [
+            0.7682687052475008,
+            0.8953981982938425
+          ],
+          "frac_ge_claim": 0.1,
+          "frac_ge_one": 0.2,
+          "frac_lt_one": 0.8
+        }
+      },
+      "claim_ratio_optimized_over_minimal": {
+        "definition": "optimized/minimal on backward_us (>1 means minimal faster)",
+        "n_blocks": 10,
+        "median": 1.0546091787888097,
+        "mean": 1.0316506003853472,
+        "min": 0.7787779730652546,
+        "max": 1.1331745918378464,
+        "median_ci95": [
+          1.0303314099480803,
+          1.0622477050041728
+        ],
+        "frac_ge_claim": 0.1,
+        "frac_ge_one": 0.9,
+        "frac_lt_one": 0.1
+      }
+    },
+    {
+      "name": "narrow_19x4",
+      "a_shape": [
+        19,
+        4
+      ],
+      "n": 64,
+      "dispatch_branch": {
+        "legacy": "linear",
+        "optimized": "linear",
+        "minimal": "mm",
+        "library": "mm",
+        "library_apply": "mm",
+        "library_mm": "mm"
+      },
+      "functional": {
+        "scopes": {
+          "legacy": {
+            "ok": false,
+            "error_type": "RuntimeError",
+            "error": "mat1 and mat2 shapes cannot be multiplied (64x19 and 4x19)"
+          },
+          "optimized": {
+            "ok": false,
+            "error_type": "RuntimeError",
+            "error": "mat1 and mat2 shapes cannot be multiplied (64x19 and 4x19)"
+          },
+          "minimal": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_apply": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_mm": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          }
+        },
+        "reference_scope": "minimal"
+      },
+      "backward_median_us": {
+        "library_mm": {
+          "median_us": 105.66748678684235,
+          "min_us": 102.79398411512375,
+          "max_us": 108.7559387087822
+        },
+        "minimal": {
+          "median_us": 123.95726516842842,
+          "min_us": 122.65797704458237,
+          "max_us": 128.164142370224
+        },
+        "library": {
+          "median_us": 115.37233367562294,
+          "min_us": 111.87195777893066,
+          "max_us": 118.20364743471146
+        },
+        "library_apply": {
+          "median_us": 113.83052915334702,
+          "min_us": 111.02017015218735,
+          "max_us": 117.87489056587219
+        }
+      },
+      "blocks": 10,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": [
+            "library_mm",
+            "minimal",
+            "library",
+            "library_apply"
+          ],
+          "library_mm": {
+            "forward_us": 61.65448576211929,
+            "backward_us": 104.98818010091782,
+            "total_us": 166.6426658630371
+          },
+          "minimal": {
+            "forward_us": 42.569637298583984,
+            "backward_us": 125.93921273946764,
+            "total_us": 168.5088500380516
+          },
+          "library": {
+            "forward_us": 76.70875638723373,
+            "backward_us": 115.7885417342186,
+            "total_us": 192.49729812145233
+          },
+          "library_apply": {
+            "forward_us": 71.05227559804916,
+            "backward_us": 117.87489056587219,
+            "total_us": 188.92716616392136
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "library_apply",
+            "minimal",
+            "library",
+            "library_mm"
+          ],
+          "library_apply": {
+            "forward_us": 70.41636854410172,
+            "backward_us": 117.03707277774811,
+            "total_us": 187.45344132184982
+          },
+          "minimal": {
+            "forward_us": 43.818727135658264,
+            "backward_us": 126.05618685483931,
+            "total_us": 169.8749139904976
+          },
+          "library": {
+            "forward_us": 75.35088807344437,
+            "backward_us": 113.43155056238174,
+            "total_us": 188.7824386358261
+          },
+          "library_mm": {
+            "forward_us": 62.55675107240677,
+            "backward_us": 108.02987962961197,
+            "total_us": 170.58663070201874
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "library",
+            "library_mm",
+            "minimal",
+            "library_apply"
+          ],
+          "library": {
+            "forward_us": 74.8978927731514,
+            "backward_us": 111.87195777893066,
+            "total_us": 186.76985055208206
+          },
+          "library_mm": {
+            "forward_us": 63.63410502672196,
+            "backward_us": 107.0413738489151,
+            "total_us": 170.67547887563705
+          },
+          "minimal": {
+            "forward_us": 41.36171191930771,
+            "backward_us": 123.21006506681441,
+            "total_us": 164.57177698612213
+          },
+          "library_apply": {
+            "forward_us": 70.07401436567307,
+            "backward_us": 113.97097259759903,
+            "total_us": 184.0449869632721
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "library_apply",
+            "library",
+            "library_mm",
+            "minimal"
+          ],
+          "library_apply": {
+            "forward_us": 68.51553916931152,
+            "backward_us": 112.29310184717178,
+            "total_us": 180.8086410164833
+          },
+          "library": {
+            "forward_us": 78.0327245593071,
+            "backward_us": 118.20364743471146,
+            "total_us": 196.23637199401855
+          },
+          "library_mm": {
+            "forward_us": 61.751529574394226,
+            "backward_us": 105.81761598587036,
+            "total_us": 167.5691455602646
+          },
+          "minimal": {
+            "forward_us": 42.862072587013245,
+            "backward_us": 124.0098848938942,
+            "total_us": 166.87195748090744
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "library",
+            "minimal",
+            "library_mm",
+            "library_apply"
+          ],
+          "library": {
+            "forward_us": 74.79097694158554,
+            "backward_us": 113.45222592353821,
+            "total_us": 188.24320286512375
+          },
+          "minimal": {
+            "forward_us": 41.188858449459076,
+            "backward_us": 122.65797704458237,
+            "total_us": 163.84683549404144
+          },
+          "library_mm": {
+            "forward_us": 61.97299808263779,
+            "backward_us": 106.33580386638641,
+            "total_us": 168.3088019490242
+          },
+          "library_apply": {
+            "forward_us": 68.92140954732895,
+            "backward_us": 114.05386030673981,
+            "total_us": 182.97526985406876
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "library",
+            "minimal",
+            "library_mm",
+            "library_apply"
+          ],
+          "library": {
+            "forward_us": 77.2358849644661,
+            "backward_us": 114.95612561702728,
+            "total_us": 192.19201058149338
+          },
+          "minimal": {
+            "forward_us": 41.60236567258835,
+            "backward_us": 123.90464544296265,
+            "total_us": 165.507011115551
+          },
+          "library_mm": {
+            "forward_us": 61.2625852227211,
+            "backward_us": 102.79398411512375,
+            "total_us": 164.05656933784485
+          },
+          "library_apply": {
+            "forward_us": 68.63139569759369,
+            "backward_us": 113.690085709095,
+            "total_us": 182.3214814066887
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "library_apply",
+            "library_mm",
+            "minimal",
+            "library"
+          ],
+          "library_apply": {
+            "forward_us": 69.27847862243652,
+            "backward_us": 112.96123266220093,
+            "total_us": 182.23971128463745
+          },
+          "library_mm": {
+            "forward_us": 61.97355687618256,
+            "backward_us": 104.44261133670807,
+            "total_us": 166.41616821289062
+          },
+          "minimal": {
+            "forward_us": 41.183456778526306,
+            "backward_us": 123.38124215602875,
+            "total_us": 164.56469893455505
+          },
+          "library": {
+            "forward_us": 76.0544091463089,
+            "backward_us": 115.99715799093246,
+            "total_us": 192.05156713724136
+          }
+        },
+        {
+          "block": 7,
+          "order": [
+            "library_mm",
+            "library_apply",
+            "minimal",
+            "library"
+          ],
+          "library_mm": {
+            "forward_us": 62.69030272960663,
+            "backward_us": 108.7559387087822,
+            "total_us": 171.44624143838882
+          },
+          "library_apply": {
+            "forward_us": 70.68552076816559,
+            "backward_us": 117.22072958946228,
+            "total_us": 187.90625035762787
+          },
+          "minimal": {
+            "forward_us": 41.317008435726166,
+            "backward_us": 122.95581400394438,
+            "total_us": 164.27282243967056
+          },
+          "library": {
+            "forward_us": 78.97503674030304,
+            "backward_us": 117.2160729765892,
+            "total_us": 196.19110971689224
+          }
+        },
+        {
+          "block": 8,
+          "order": [
+            "library",
+            "library_apply",
+            "minimal",
+            "library_mm"
+          ],
+          "library": {
+            "forward_us": 77.25879549980164,
+            "backward_us": 117.91978031396866,
+            "total_us": 195.1785758137703
+          },
+          "library_apply": {
+            "forward_us": 68.17970424890518,
+            "backward_us": 111.98986321687698,
+            "total_us": 180.16956746578217
+          },
+          "minimal": {
+            "forward_us": 43.93048584461212,
+            "backward_us": 124.63796883821487,
+            "total_us": 168.568454682827
+          },
+          "library_mm": {
+            "forward_us": 62.97379732131959,
+            "backward_us": 105.44881224632263,
+            "total_us": 168.4226095676422
+          }
+        },
+        {
+          "block": 9,
+          "order": [
+            "minimal",
+            "library_mm",
+            "library",
+            "library_apply"
+          ],
+          "minimal": {
+            "forward_us": 42.436085641384125,
+            "backward_us": 128.164142370224,
+            "total_us": 170.60022801160812
+          },
+          "library_mm": {
+            "forward_us": 62.47423589229584,
+            "backward_us": 105.51735758781433,
+            "total_us": 167.99159348011017
+          },
+          "library": {
+            "forward_us": 76.33529603481293,
+            "backward_us": 114.68455195426941,
+            "total_us": 191.01984798908234
+          },
+          "library_apply": {
+            "forward_us": 67.99288094043732,
+            "backward_us": 111.02017015218735,
+            "total_us": 179.01305109262466
+          }
+        }
+      ],
+      "inner_iterations": 20,
+      "backward_ratio_vs_library": {
+        "minimal": {
+          "definition": "minimal/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.0794925038504486,
+          "mean": 1.079555099996204,
+          "min": 1.0489671841207437,
+          "max": 1.1175362347086606,
+          "median_ci95": [
+            1.0530465805597786,
+            1.101348966380734
+          ],
+          "frac_ge_claim": 0.3,
+          "frac_ge_one": 1.0,
+          "frac_lt_one": 0.0
+        },
+        "library_apply": {
+          "definition": "library_apply/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.9945132411664125,
+          "mean": 0.9904481568783202,
+          "min": 0.9497122782852638,
+          "max": 1.0317858849455073,
+          "median_ci95": [
+            0.9680481656889305,
+            1.0180186122081285
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.5,
+          "frac_lt_one": 0.5
+        },
+        "library_mm": {
+          "definition": "library_mm/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.9133947020466169,
+          "mean": 0.9185135277542888,
+          "min": 0.8942018840960131,
+          "max": 0.9568204219724012,
+          "median_ci95": [
+            0.8947282030010728,
+            0.9448266551857534
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.0,
+          "frac_lt_one": 1.0
+        }
+      }
+    },
+    {
+      "name": "audited_19x29_n4096",
+      "a_shape": [
+        19,
+        29
+      ],
+      "n": 4096,
+      "dispatch_branch": {
+        "legacy": "mm",
+        "optimized": "mm",
+        "minimal": "mm",
+        "library": "mm",
+        "library_apply": "mm",
+        "library_mm": "mm"
+      },
+      "functional": {
+        "scopes": {
+          "legacy": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "optimized": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "minimal": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_apply": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          },
+          "library_mm": {
+            "ok": true,
+            "grad_dtype": "torch.float64",
+            "max_rel_diff_vs_reference": 0.0,
+            "bitwise_equal_to_reference": true
+          }
+        },
+        "reference_scope": "legacy"
+      },
+      "backward_median_us": {
+        "library": {
+          "median_us": 971.9844907522202,
+          "min_us": 949.0588679909706,
+          "max_us": 1038.873940706253
+        },
+        "library_apply": {
+          "median_us": 969.7785601019859,
+          "min_us": 955.4935619235039,
+          "max_us": 990.1631623506547
+        },
+        "optimized": {
+          "median_us": 988.7600317597389,
+          "min_us": 968.7213227152824,
+          "max_us": 1079.3833062052727
+        },
+        "legacy": {
+          "median_us": 1004.0727443993092,
+          "min_us": 992.3828765749931,
+          "max_us": 1026.1308401823044
+        },
+        "library_mm": {
+          "median_us": 965.8125229179859,
+          "min_us": 943.9069777727127,
+          "max_us": 1100.689359009266
+        },
+        "minimal": {
+          "median_us": 983.6440905928612,
+          "min_us": 962.669774889946,
+          "max_us": 1039.842888712883
+        }
+      },
+      "blocks": 10,
+      "raw_blocks": [
+        {
+          "block": 0,
+          "order": [
+            "library",
+            "library_apply",
+            "optimized",
+            "legacy",
+            "library_mm",
+            "minimal"
+          ],
+          "library": {
+            "forward_us": 900.8761495351791,
+            "backward_us": 990.7567873597145,
+            "total_us": 1891.6329368948936
+          },
+          "library_apply": {
+            "forward_us": 890.9689262509346,
+            "backward_us": 973.3106940984726,
+            "total_us": 1864.2796203494072
+          },
+          "optimized": {
+            "forward_us": 885.5432271957397,
+            "backward_us": 984.1127321124077,
+            "total_us": 1869.6559593081474
+          },
+          "legacy": {
+            "forward_us": 882.1109309792519,
+            "backward_us": 1003.6552324891092,
+            "total_us": 1885.766163468361
+          },
+          "library_mm": {
+            "forward_us": 894.751213490963,
+            "backward_us": 954.7922760248184,
+            "total_us": 1849.5434895157814
+          },
+          "minimal": {
+            "forward_us": 856.492668390274,
+            "backward_us": 1009.7064077854156,
+            "total_us": 1866.1990761756897
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "optimized",
+            "library",
+            "library_apply",
+            "minimal",
+            "legacy",
+            "library_mm"
+          ],
+          "optimized": {
+            "forward_us": 872.2290396690369,
+            "backward_us": 977.8376668691635,
+            "total_us": 1850.0667065382004
+          },
+          "library": {
+            "forward_us": 897.7547287940979,
+            "backward_us": 970.5638512969017,
+            "total_us": 1868.3185800909996
+          },
+          "library_apply": {
+            "forward_us": 889.3124759197235,
+            "backward_us": 955.4935619235039,
+            "total_us": 1844.8060378432274
+          },
+          "minimal": {
+            "forward_us": 857.5348183512688,
+            "backward_us": 978.9291769266129,
+            "total_us": 1836.4639952778816
+          },
+          "legacy": {
+            "forward_us": 921.4270859956741,
+            "backward_us": 1000.6366297602652,
+            "total_us": 1922.0637157559395
+          },
+          "library_mm": {
+            "forward_us": 978.2331064343452,
+            "backward_us": 1070.176437497139,
+            "total_us": 2048.409543931484
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "library",
+            "library_apply",
+            "optimized",
+            "minimal",
+            "library_mm",
+            "legacy"
+          ],
+          "library": {
+            "forward_us": 909.5670655369759,
+            "backward_us": 963.3101522922516,
+            "total_us": 1872.8772178292274
+          },
+          "library_apply": {
+            "forward_us": 932.8862652182579,
+            "backward_us": 985.2381423115729,
+            "total_us": 1918.124407529831
+          },
+          "optimized": {
+            "forward_us": 855.4359897971153,
+            "backward_us": 971.2167084217072,
+            "total_us": 1826.6526982188225
+          },
+          "minimal": {
+            "forward_us": 913.911871612072,
+            "backward_us": 1022.4144905805588,
+            "total_us": 1936.3263621926308
+          },
+          "library_mm": {
+            "forward_us": 924.0686893463135,
+            "backward_us": 990.0102391839026,
+            "total_us": 1914.0789285302162
+          },
+          "legacy": {
+            "forward_us": 905.761681497097,
+            "backward_us": 1002.7760639786721,
+            "total_us": 1908.537745475769
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "optimized",
+            "library",
+            "library_mm",
+            "legacy",
+            "library_apply",
+            "minimal"
+          ],
+          "optimized": {
+            "forward_us": 872.1580728888512,
+            "backward_us": 968.7213227152824,
+            "total_us": 1840.8793956041336
+          },
+          "library": {
+            "forward_us": 897.2330018877983,
+            "backward_us": 973.4051302075386,
+            "total_us": 1870.638132095337
+          },
+          "library_mm": {
+            "forward_us": 903.7528187036514,
+            "backward_us": 958.3646431565285,
+            "total_us": 1862.11746186018
+          },
+          "legacy": {
+            "forward_us": 872.2377941012383,
+            "backward_us": 1003.3149272203445,
+            "total_us": 1875.5527213215828
+          },
+          "library_apply": {
+            "forward_us": 884.8425000905991,
+            "backward_us": 978.8481518626213,
+            "total_us": 1863.6906519532204
+          },
+          "minimal": {
+            "forward_us": 875.67288428545,
+            "backward_us": 974.3114933371544,
+            "total_us": 1849.9843776226044
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "library_apply",
+            "minimal",
+            "library_mm",
+            "optimized",
+            "library",
+            "legacy"
+          ],
+          "library_apply": {
+            "forward_us": 903.9271622896194,
+            "backward_us": 990.1631623506547,
+            "total_us": 1894.090324640274
+          },
+          "minimal": {
+            "forward_us": 874.2256090044975,
+            "backward_us": 987.0212525129318,
+            "total_us": 1861.2468615174294
+          },
+          "library_mm": {
+            "forward_us": 947.4983438849449,
+            "backward_us": 1100.689359009266,
+            "total_us": 2048.187702894211
+          },
+          "optimized": {
+            "forward_us": 885.7786655426025,
+            "backward_us": 1079.3833062052727,
+            "total_us": 1965.1619717478752
+          },
+          "library": {
+            "forward_us": 942.0633316040039,
+            "backward_us": 1038.873940706253,
+            "total_us": 1980.937272310257
+          },
+          "legacy": {
+            "forward_us": 888.0417793989182,
+            "backward_us": 1014.9773210287095,
+            "total_us": 1903.0191004276276
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "legacy",
+            "minimal",
+            "library_mm",
+            "library_apply",
+            "optimized",
+            "library"
+          ],
+          "legacy": {
+            "forward_us": 891.9773623347282,
+            "backward_us": 1023.1832042336465,
+            "total_us": 1915.1605665683746
+          },
+          "minimal": {
+            "forward_us": 854.8477664589882,
+            "backward_us": 1000.383496284485,
+            "total_us": 1855.231262743473
+          },
+          "library_mm": {
+            "forward_us": 879.1131898760796,
+            "backward_us": 956.5046057105064,
+            "total_us": 1835.617795586586
+          },
+          "library_apply": {
+            "forward_us": 899.0377187728882,
+            "backward_us": 969.3393483757973,
+            "total_us": 1868.3770671486855
+          },
+          "optimized": {
+            "forward_us": 859.5949038863182,
+            "backward_us": 993.4073314070702,
+            "total_us": 1853.0022352933884
+          },
+          "library": {
+            "forward_us": 918.9443662762642,
+            "backward_us": 979.1968390345575,
+            "total_us": 1898.1412053108215
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "optimized",
+            "library",
+            "library_apply",
+            "library_mm",
+            "legacy",
+            "minimal"
+          ],
+          "optimized": {
+            "forward_us": 892.4560621380806,
+            "backward_us": 1005.1839053630829,
+            "total_us": 1897.6399675011635
+          },
+          "library": {
+            "forward_us": 897.4988013505936,
+            "backward_us": 956.8922221660614,
+            "total_us": 1854.391023516655
+          },
+          "library_apply": {
+            "forward_us": 891.0762146115303,
+            "backward_us": 961.2314403057098,
+            "total_us": 1852.3076549172401
+          },
+          "library_mm": {
+            "forward_us": 896.1660787463188,
+            "backward_us": 974.7417643666267,
+            "total_us": 1870.9078431129456
+          },
+          "legacy": {
+            "forward_us": 897.6899087429047,
+            "backward_us": 1022.0499709248543,
+            "total_us": 1919.739879667759
+          },
+          "minimal": {
+            "forward_us": 875.9824559092522,
+            "backward_us": 975.9914129972458,
+            "total_us": 1851.973868906498
+          }
+        },
+        {
+          "block": 7,
+          "order": [
+            "library_apply",
+            "library",
+            "optimized",
+            "minimal",
+            "library_mm",
+            "legacy"
+          ],
+          "library_apply": {
+            "forward_us": 896.4547887444496,
+            "backward_us": 963.9127179980278,
+            "total_us": 1860.3675067424774
+          },
+          "library": {
+            "forward_us": 910.3035554289818,
+            "backward_us": 965.5848145484924,
+            "total_us": 1875.8883699774742
+          },
+          "optimized": {
+            "forward_us": 865.5088022351265,
+            "backward_us": 999.5391592383385,
+            "total_us": 1865.047961473465
+          },
+          "minimal": {
+            "forward_us": 928.9553388953209,
+            "backward_us": 1039.842888712883,
+            "total_us": 1968.798227608204
+          },
+          "library_mm": {
+            "forward_us": 873.5176175832748,
+            "backward_us": 943.9069777727127,
+            "total_us": 1817.4245953559875
+          },
+          "legacy": {
+            "forward_us": 897.2560986876488,
+            "backward_us": 1026.1308401823044,
+            "total_us": 1923.3869388699532
+          }
+        },
+        {
+          "block": 8,
+          "order": [
+            "library",
+            "minimal",
+            "library_mm",
+            "legacy",
+            "library_apply",
+            "optimized"
+          ],
+          "library": {
+            "forward_us": 901.2583643198013,
+            "backward_us": 981.9146245718002,
+            "total_us": 1883.1729888916016
+          },
+          "minimal": {
+            "forward_us": 878.3280849456787,
+            "backward_us": 980.2669286727906,
+            "total_us": 1858.5950136184692
+          },
+          "library_mm": {
+            "forward_us": 898.7249806523323,
+            "backward_us": 972.3108261823654,
+            "total_us": 1871.0358068346977
+          },
+          "legacy": {
+            "forward_us": 880.4328739643097,
+            "backward_us": 1004.4902563095093,
+            "total_us": 1884.923130273819
+          },
+          "library_apply": {
+            "forward_us": 899.9401703476906,
+            "backward_us": 970.2177718281746,
+            "total_us": 1870.1579421758652
+          },
+          "optimized": {
+            "forward_us": 858.7885648012161,
+            "backward_us": 973.622128367424,
+            "total_us": 1832.4106931686401
+          }
+        },
+        {
+          "block": 9,
+          "order": [
+            "minimal",
+            "library",
+            "library_apply",
+            "optimized",
+            "library_mm",
+            "legacy"
+          ],
+          "minimal": {
+            "forward_us": 845.9027856588364,
+            "backward_us": 962.669774889946,
+            "total_us": 1808.5725605487823
+          },
+          "library": {
+            "forward_us": 905.2632376551628,
+            "backward_us": 949.0588679909706,
+            "total_us": 1854.3221056461334
+          },
+          "library_apply": {
+            "forward_us": 882.3174983263016,
+            "backward_us": 959.8422795534134,
+            "total_us": 1842.159777879715
+          },
+          "optimized": {
+            "forward_us": 868.196040391922,
+            "backward_us": 994.9017316102983,
+            "total_us": 1863.0977720022202
+          },
+          "library_mm": {
+            "forward_us": 880.9687569737434,
+            "backward_us": 959.3142196536064,
+            "total_us": 1840.2829766273499
+          },
+          "legacy": {
+            "forward_us": 889.9727836251259,
+            "backward_us": 992.3828765749931,
+            "total_us": 1882.355660200119
+          }
+        }
+      ],
+      "inner_iterations": 20,
+      "backward_ratio_vs_library": {
+        "legacy": {
+          "definition": "legacy/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.0359769567391972,
+          "mean": 1.0337056076541953,
+          "min": 0.9769975752194746,
+          "max": 1.0680930905795212,
+          "median_ci95": [
+            1.0218728787250142,
+            1.0518365277638029
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.9,
+          "frac_lt_one": 0.1
+        },
+        "optimized": {
+          "definition": "optimized/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.011360045650623,
+          "mean": 1.018318024888249,
+          "min": 0.9915547686154563,
+          "max": 1.0504672125850354,
+          "median_ci95": [
+            0.9942410916718107,
+            1.041734018664035
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.7,
+          "frac_lt_one": 0.3
+        },
+        "minimal": {
+          "definition": "minimal/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.016733943961829,
+          "mean": 1.0171284212785665,
+          "min": 0.9500876033543874,
+          "max": 1.0769047659465458,
+          "median_ci95": [
+            1.0009311263126615,
+            1.0414961156349505
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.8,
+          "frac_lt_one": 0.2
+        },
+        "library_apply": {
+          "definition": "library_apply/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 0.9941006963067052,
+          "mean": 0.9940516651014508,
+          "min": 0.9531119451100261,
+          "max": 1.0227631671556066,
+          "median_ci95": [
+            0.9834318947201592,
+            1.0079484573128759
+          ],
+          "frac_ge_claim": 0.0,
+          "frac_ge_one": 0.4,
+          "frac_lt_one": 0.6
+        },
+        "library_mm": {
+          "definition": "library_mm/library on backward_us (>1 means library faster)",
+          "n_blocks": 10,
+          "median": 1.0005125630962686,
+          "mean": 1.0112155600102555,
+          "min": 0.9636999596735153,
+          "max": 1.102633727875947,
+          "median_ci95": [
+            0.9775495259979661,
+            1.0595023283200165
+          ],
+          "frac_ge_claim": 0.1,
+          "frac_ge_one": 0.5,
+          "frac_lt_one": 0.5
+        }
+      },
+      "claim_ratio_optimized_over_minimal": {
+        "definition": "optimized/minimal on backward_us (>1 means minimal faster)",
+        "n_blocks": 10,
+        "median": 0.993741938937371,
+        "mean": 1.0022181937739947,
+        "min": 0.9499246317119587,
+        "max": 1.0935765602383833,
+        "median_ci95": [
+          0.9679464587512878,
+          1.0299106036970014
+        ],
+        "frac_ge_claim": 0.0,
+        "frac_ge_one": 0.3,
+        "frac_lt_one": 0.7
+      }
+    }
+  ],
+  "gradient_equivalence": {
+    "reference_scope": "legacy",
+    "tolerance": 1e-12,
+    "scopes": {
+      "legacy": {
+        "max_rel_diff": 0.0,
+        "bitwise_equal": true,
+        "dtype": "torch.float64",
+        "grad_absmax": 17.735506057739258,
+        "within_tolerance": true
+      },
+      "optimized": {
+        "max_rel_diff": 0.0,
+        "bitwise_equal": true,
+        "dtype": "torch.float64",
+        "grad_absmax": 17.735506057739258,
+        "within_tolerance": true
+      },
+      "minimal": {
+        "max_rel_diff": 0.0,
+        "bitwise_equal": true,
+        "dtype": "torch.float64",
+        "grad_absmax": 17.735506057739258,
+        "within_tolerance": true
+      },
+      "library": {
+        "max_rel_diff": 0.0,
+        "bitwise_equal": true,
+        "dtype": "torch.float64",
+        "grad_absmax": 17.735506057739258,
+        "within_tolerance": true
+      }
+    },
+    "all_within_tolerance": true
+  },
+  "autocast_probe": {
+    "device_type": "cpu",
+    "autocast_dtype": "bfloat16",
+    "tolerance": 1e-06,
+    "scopes": {
+      "legacy": {
+        "forward_dtype": "torch.float64",
+        "grad_dtype": "torch.float64",
+        "max_rel_diff_vs_no_autocast": 0.0,
+        "within_tolerance": true
+      },
+      "optimized": {
+        "forward_dtype": "torch.float64",
+        "grad_dtype": "torch.float64",
+        "max_rel_diff_vs_no_autocast": 0.0,
+        "within_tolerance": true
+      },
+      "minimal": {
+        "forward_dtype": "torch.float64",
+        "grad_dtype": "torch.float64",
+        "max_rel_diff_vs_no_autocast": 0.003441141610491914,
+        "within_tolerance": false
+      },
+      "library": {
+        "forward_dtype": "torch.float64",
+        "grad_dtype": "torch.float64",
+        "max_rel_diff_vs_no_autocast": 0.0,
+        "within_tolerance": true
+      }
+    },
+    "autocast_enabled_inside_region": true,
+    "divergent_scopes": [
+      "minimal"
+    ]
+  },
+  "timing": {
+    "per_scope_median_backward_us": {
+      "library": {
+        "median_us": 128.50571423768997,
+        "min_us": 122.64370918273926,
+        "max_us": 150.85913240909576
+      },
+      "legacy": {
+        "median_us": 160.78446060419083,
+        "min_us": 153.5322517156601,
+        "max_us": 165.1393622159958
+      },
+      "optimized": {
+        "median_us": 144.60425823926926,
+        "min_us": 138.53095471858978,
+        "max_us": 148.2170820236206
+      },
+      "minimal": {
+        "median_us": 136.9679719209671,
+        "min_us": 131.23080134391785,
+        "max_us": 140.98182320594788
+      }
+    },
+    "per_scope_median_forward_us": {
+      "library": {
+        "median_us": 89.15558457374573,
+        "min_us": 85.21802723407745,
+        "max_us": 104.34038937091827
+      },
+      "legacy": {
+        "median_us": 74.46140050888062,
+        "min_us": 70.3708827495575,
+        "max_us": 77.45981216430664
+      },
+      "optimized": {
+        "median_us": 58.311522006988525,
+        "min_us": 56.421682238578796,
+        "max_us": 59.837326407432556
+      },
+      "minimal": {
+        "median_us": 53.24956029653549,
+        "min_us": 51.176995038986206,
+        "max_us": 54.90735173225403
+      }
+    },
+    "minimal_vs_optimized_backward": {
+      "definition": "optimized/minimal on backward_us (>1 means minimal faster)",
+      "n_blocks": 40,
+      "median": 1.0541967244294344,
+      "mean": 1.0549701961601248,
+      "min": 1.0254108124505212,
+      "max": 1.0957419795485028,
+      "median_ci95": [
+        1.0491025187533882,
+        1.059309102519959
+      ],
+      "frac_ge_claim": 0.0,
+      "frac_ge_one": 1.0,
+      "frac_lt_one": 0.0,
+      "raw": [
+        1.0506745495988392,
+        1.0905353428646805,
+        1.0789257364466711,
+        1.0582054280823168,
+        1.0684736870251998,
+        1.0560265205847517,
+        1.0721872207516907,
+        1.0351796468582921,
+        1.060713331778055,
+        1.0746007200666674,
+        1.0644593335334802,
+        1.029647051651416,
+        1.0703563902079356,
+        1.046563102111464,
+        1.0670235898600506,
+        1.0475304879079375,
+        1.05204728631828,
+        1.0514247632364546,
+        1.0416006787629504,
+        1.051231916663258,
+        1.0567713557147336,
+        1.0698679829448414,
+        1.05389461080666,
+        1.0661156213494065,
+        1.0562922493578506,
+        1.0957419795485028,
+        1.0254108124505212,
+        1.04210717260882,
+        1.0686915885327963,
+        1.0526180968639907,
+        1.0576189972795074,
+        1.0470862920757975,
+        1.044773822183379,
+        1.054498838052209,
+        1.0435025456699467,
+        1.0604127769576013,
+        1.0262843907357877,
+        1.0388550430949475,
+        1.042664867878702,
+        1.0281920179885993
+      ]
+    },
+    "minimal_vs_optimized_total": {
+      "definition": "optimized/minimal on total_us (>1 means minimal faster)",
+      "n_blocks": 40,
+      "median": 1.0664332758797597,
+      "mean": 1.066619563140998,
+      "min": 1.03491567126042,
+      "max": 1.1066130978083193,
+      "median_ci95": [
+        1.0608366829602203,
+        1.0705231107598072
+      ],
+      "frac_ge_claim": 0.05,
+      "frac_ge_one": 1.0,
+      "frac_lt_one": 0.0,
+      "raw": [
+        1.0617097364895403,
+        1.100045344717544,
+        1.092350014891853,
+        1.0663194528361166,
+        1.0761711862890326,
+        1.0700880616158077,
+        1.0853011281215985,
+        1.0456276589596398,
+        1.0736103527622316,
+        1.0815774195923402,
+        1.0755295200387995,
+        1.0402179358127366,
+        1.086185361177505,
+        1.0606514514300143,
+        1.075793089356454,
+        1.0601760875818953,
+        1.0663413048274046,
+        1.0612784985732675,
+        1.0556716713108727,
+        1.063586453003544,
+        1.0704661496812045,
+        1.0800675000206224,
+        1.0688891181882159,
+        1.0803418514689385,
+        1.069240993721644,
+        1.1066130978083193,
+        1.03491567126042,
+        1.0514062977682666,
+        1.079711462760852,
+        1.0610219144904263,
+        1.0705800718384102,
+        1.0603016724742982,
+        1.0590257683922575,
+        1.0665252469321147,
+        1.0546833408707268,
+        1.0666294640258482,
+        1.0384770972945594,
+        1.052229652090586,
+        1.052133378406787,
+        1.0432910467572252
+      ]
+    },
+    "library_vs_optimized_backward": {
+      "definition": "optimized/library on backward_us (>1 means library faster)",
+      "n_blocks": 40,
+      "median": 1.1266080978013902,
+      "mean": 1.1189550750208244,
+      "min": 0.9182802029042911,
+      "max": 1.1622580062605345,
+      "median_ci95": [
+        1.116675989002448,
+        1.1326420639360302
+      ],
+      "frac_ge_claim": 0.875,
+      "frac_ge_one": 0.975,
+      "frac_lt_one": 0.025,
+      "raw": [
+        1.1231969996634699,
+        1.159124811431054,
+        1.1622580062605345,
+        1.1029850851084002,
+        1.1388188226145934,
+        1.1139541316258734,
+        1.137563950647118,
+        1.135077620478135,
+        1.1430938052237494,
+        1.1495989730644973,
+        1.111712481050448,
+        1.1491723447478155,
+        1.133367320185277,
+        1.101608732118727,
+        1.099203701050132,
+        0.9182802029042911,
+        1.0756257745211537,
+        1.1298519028510356,
+        1.116361867549864,
+        1.1104005936085686,
+        1.138265585265905,
+        1.1317150459742913,
+        1.1464950528501816,
+        1.1273902100870383,
+        1.1176410700635184,
+        1.1611773481998078,
+        1.116990110455032,
+        1.1272146534377727,
+        1.1433022328585487,
+        1.126419392391623,
+        1.070964493176302,
+        1.100051367895516,
+        1.1263758546965157,
+        1.1231373682462056,
+        1.1267968032111575,
+        1.1387933431168606,
+        1.1021193341483888,
+        1.1113956230514461,
+        1.0787841773153404,
+        1.1319168076867834
+      ]
+    },
+    "library_vs_minimal_backward": {
+      "definition": "minimal/library on backward_us (>1 means library faster)",
+      "n_blocks": 40,
+      "median": 1.0674308439944837,
+      "mean": 1.0607305231826314,
+      "min": 0.8766142976308242,
+      "max": 1.116083752101943,
+      "median_ci95": [
+        1.0584742561910985,
+        1.0728340032078263
+      ],
+      "frac_ge_claim": 0.05,
+      "frac_ge_one": 0.975,
+      "frac_lt_one": 0.025,
+      "raw": [
+        1.0690246566763426,
+        1.0628952275734584,
+        1.0772363351793883,
+        1.0423166011416454,
+        1.0658370313126249,
+        1.0548543146521032,
+        1.0609751064273951,
+        1.0965030310661799,
+        1.077665162657663,
+        1.0697917390127722,
+        1.044391688839921,
+        1.116083752101943,
+        1.0588691117779008,
+        1.0525965705232747,
+        1.0301587626514446,
+        0.8766142976308242,
+        1.0224120042031462,
+        1.0745912996885956,
+        1.0717752880842046,
+        1.056285084202085,
+        1.0771162362704787,
+        1.0578081258766285,
+        1.0878649924707788,
+        1.0574746186160138,
+        1.0580794006042964,
+        1.059717862300272,
+        1.089309861854933,
+        1.0816686450932815,
+        1.06981494485999,
+        1.070112128745938,
+        1.0126184343616396,
+        1.0505832959714503,
+        1.0781049742829543,
+        1.0650911387638706,
+        1.0798218057893998,
+        1.0739151468771801,
+        1.0738927183314477,
+        1.0698274320740517,
+        1.0346413411915596,
+        1.100880757566175
+      ]
+    },
+    "blocks": [
+      {
+        "block": 0,
+        "order": [
+          "library",
+          "legacy",
+          "optimized",
+          "minimal"
+        ],
+        "library": {
+          "forward_us": 86.890310049057,
+          "backward_us": 124.20214712619783,
+          "total_us": 211.09245717525482
+        },
+        "legacy": {
+          "forward_us": 72.01135158538818,
+          "backward_us": 155.00172972679138,
+          "total_us": 227.01308131217957
+        },
+        "optimized": {
+          "forward_us": 56.875646114349365,
+          "backward_us": 139.50347900390625,
+          "total_us": 196.37912511825562
+        },
+        "minimal": {
+          "forward_us": 52.18982696533203,
+          "backward_us": 132.77515769004822,
+          "total_us": 184.96498465538025
+        }
+      },
+      {
+        "block": 1,
+        "order": [
+          "minimal",
+          "legacy",
+          "optimized",
+          "library"
+        ],
+        "minimal": {
+          "forward_us": 51.435381174087524,
+          "backward_us": 131.60571455955505,
+          "total_us": 183.04109573364258
+        },
+        "legacy": {
+          "forward_us": 72.91406393051147,
+          "backward_us": 156.92740678787231,
+          "total_us": 229.8414707183838
+        },
+        "optimized": {
+          "forward_us": 57.83282220363617,
+          "backward_us": 143.52068305015564,
+          "total_us": 201.3535052537918
+        },
+        "library": {
+          "forward_us": 87.39881217479706,
+          "backward_us": 123.81814420223236,
+          "total_us": 211.21695637702942
+        }
+      },
+      {
+        "block": 2,
+        "order": [
+          "optimized",
+          "library",
+          "legacy",
+          "minimal"
+        ],
+        "optimized": {
+          "forward_us": 58.359503746032715,
+          "backward_us": 143.85156333446503,
+          "total_us": 202.21106708049774
+        },
+        "library": {
+          "forward_us": 86.65047585964203,
+          "backward_us": 123.76904487609863,
+          "total_us": 210.41952073574066
+        },
+        "legacy": {
+          "forward_us": 71.76555693149567,
+          "backward_us": 155.63532710075378,
+          "total_us": 227.40088403224945
+        },
+        "minimal": {
+          "forward_us": 51.7871230840683,
+          "backward_us": 133.32851231098175,
+          "total_us": 185.11563539505005
+        }
+      },
+      {
+        "block": 3,
+        "order": [
+          "minimal",
+          "optimized",
+          "library",
+          "legacy"
+        ],
+        "minimal": {
+          "forward_us": 52.26947367191315,
+          "backward_us": 132.7001303434372,
+          "total_us": 184.96960401535034
+        },
+        "optimized": {
+          "forward_us": 56.81268870830536,
+          "backward_us": 140.4239982366562,
+          "total_us": 197.23668694496155
+        },
+        "library": {
+          "forward_us": 88.14983069896698,
+          "backward_us": 127.31269001960753,
+          "total_us": 215.46252071857452
+        },
+        "legacy": {
+          "forward_us": 70.86195051670074,
+          "backward_us": 153.9265364408493,
+          "total_us": 224.78848695755005
+        }
+      },
+      {
+        "block": 4,
+        "order": [
+          "optimized",
+          "legacy",
+          "library",
+          "minimal"
+        ],
+        "optimized": {
+          "forward_us": 56.63841962814331,
+          "backward_us": 141.41514897346497,
+          "total_us": 198.05356860160828
+        },
+        "legacy": {
+          "forward_us": 71.84498012065887,
+          "backward_us": 156.6130667924881,
+          "total_us": 228.45804691314697
+        },
+        "library": {
+          "forward_us": 86.0729068517685,
+          "backward_us": 124.17703866958617,
+          "total_us": 210.24994552135468
+        },
+        "minimal": {
+          "forward_us": 51.682889461517334,
+          "backward_us": 132.35248625278473,
+          "total_us": 184.03537571430206
+        }
+      },
+      {
+        "block": 5,
+        "order": [
+          "optimized",
+          "legacy",
+          "library",
+          "minimal"
+        ],
+        "optimized": {
+          "forward_us": 57.39174783229828,
+          "backward_us": 141.02771878242493,
+          "total_us": 198.4194666147232
+        },
+        "legacy": {
+          "forward_us": 71.87299430370331,
+          "backward_us": 159.8723977804184,
+          "total_us": 231.7453920841217
+        },
+        "library": {
+          "forward_us": 88.50492537021637,
+          "backward_us": 126.60101056098937,
+          "total_us": 215.10593593120575
+        },
+        "minimal": {
+          "forward_us": 51.87787115573883,
+          "backward_us": 133.5456222295761,
+          "total_us": 185.42349338531494
+        }
+      },
+      {
+        "block": 6,
+        "order": [
+          "minimal",
+          "library",
+          "legacy",
+          "optimized"
+        ],
+        "minimal": {
+          "forward_us": 51.3632595539093,
+          "backward_us": 132.15355575084686,
+          "total_us": 183.51681530475616
+        },
+        "library": {
+          "forward_us": 87.14944124221802,
+          "backward_us": 124.55858290195467,
+          "total_us": 211.70802414417267
+        },
+        "legacy": {
+          "forward_us": 71.49651646614075,
+          "backward_us": 157.32653439044952,
+          "total_us": 228.82305085659027
+        },
+        "optimized": {
+          "forward_us": 57.47765302658081,
+          "backward_us": 141.6933536529541,
+          "total_us": 199.1710066795349
+        }
+      },
+      {
+        "block": 7,
+        "order": [
+          "library",
+          "minimal",
+          "legacy",
+          "optimized"
+        ],
+        "library": {
+          "forward_us": 86.60465478897095,
+          "backward_us": 124.25556778907776,
+          "total_us": 210.8602225780487
+        },
+        "minimal": {
+          "forward_us": 53.260624408721924,
+          "backward_us": 136.24660670757294,
+          "total_us": 189.50723111629486
+        },
+        "legacy": {
+          "forward_us": 71.7039406299591,
+          "backward_us": 156.07982873916626,
+          "total_us": 227.78376936912537
+        },
+        "optimized": {
+          "forward_us": 57.114288210868835,
+          "backward_us": 141.03971421718597,
+          "total_us": 198.1540024280548
+        }
+      },
+      {
+        "block": 8,
+        "order": [
+          "optimized",
+          "minimal",
+          "legacy",
+          "library"
+        ],
+        "optimized": {
+          "forward_us": 56.64937198162079,
+          "backward_us": 140.24555683135986,
+          "total_us": 196.89492881298065
+        },
+        "minimal": {
+          "forward_us": 51.176995038986206,
+          "backward_us": 132.2181522846222,
+          "total_us": 183.3951473236084
+        },
+        "legacy": {
+          "forward_us": 71.39913737773895,
+          "backward_us": 154.63121235370636,
+          "total_us": 226.0303497314453
+        },
+        "library": {
+          "forward_us": 85.21802723407745,
+          "backward_us": 122.68945574760436,
+          "total_us": 207.90748298168182
+        }
+      },
+      {
+        "block": 9,
+        "order": [
+          "legacy",
+          "library",
+          "optimized",
+          "minimal"
+        ],
+        "legacy": {
+          "forward_us": 70.3708827495575,
+          "backward_us": 154.4196903705597,
+          "total_us": 224.7905731201172
+        },
+        "library": {
+          "forward_us": 86.25902235507965,
+          "backward_us": 124.4404911994934,
+          "total_us": 210.69951355457306
+        },
+        "optimized": {
+          "forward_us": 57.238638401031494,
+          "backward_us": 143.05666089057922,
+          "total_us": 200.29529929161072
+        },
+        "minimal": {
+          "forward_us": 52.06272006034851,
+          "backward_us": 133.1254094839096,
+          "total_us": 185.18812954425812
+        }
+      },
+      {
+        "block": 10,
+        "order": [
+          "library",
+          "optimized",
+          "minimal",
+          "legacy"
+        ],
+        "library": {
+          "forward_us": 88.35010230541229,
+          "backward_us": 128.07831168174744,
+          "total_us": 216.42841398715973
+        },
+        "optimized": {
+          "forward_us": 57.70079791545868,
+          "backward_us": 142.38625764846802,
+          "total_us": 200.0870555639267
+        },
+        "minimal": {
+          "forward_us": 52.27193236351013,
+          "backward_us": 133.76392424106598,
+          "total_us": 186.0358566045761
+        },
+        "legacy": {
+          "forward_us": 71.69060409069061,
+          "backward_us": 156.58676624298096,
+          "total_us": 228.27737033367157
+        }
+      },
+      {
+        "block": 11,
+        "order": [
+          "library",
+          "minimal",
+          "legacy",
+          "optimized"
+        ],
+        "library": {
+          "forward_us": 85.25289595127106,
+          "backward_us": 122.64370918273926,
+          "total_us": 207.89660513401031
+        },
+        "minimal": {
+          "forward_us": 52.89845168590546,
+          "backward_us": 136.88065111637115,
+          "total_us": 189.7791028022766
+        },
+        "legacy": {
+          "forward_us": 75.63404738903046,
+          "backward_us": 164.4808053970337,
+          "total_us": 240.11485278606415
+        },
+        "optimized": {
+          "forward_us": 56.47286772727966,
+          "backward_us": 140.93875885009766,
+          "total_us": 197.41162657737732
+        }
+      },
+      {
+        "block": 12,
+        "order": [
+          "library",
+          "optimized",
+          "minimal",
+          "legacy"
+        ],
+        "library": {
+          "forward_us": 89.016854763031,
+          "backward_us": 127.87804007530212,
+          "total_us": 216.89489483833313
+        },
+        "optimized": {
+          "forward_us": 59.02878940105438,
+          "backward_us": 144.9327915906906,
+          "total_us": 203.961580991745
+        },
+        "minimal": {
+          "forward_us": 52.37177014350891,
+          "backward_us": 135.40610671043396,
+          "total_us": 187.77787685394287
+        },
+        "legacy": {
+          "forward_us": 70.65407931804657,
+          "backward_us": 154.24810349941254,
+          "total_us": 224.9021828174591
+        }
+      },
+      {
+        "block": 13,
+        "order": [
+          "library",
+          "legacy",
+          "optimized",
+          "minimal"
+        ],
+        "library": {
+          "forward_us": 86.95259690284729,
+          "backward_us": 127.91752815246582,
+          "total_us": 214.8701250553131
+        },
+        "legacy": {
+          "forward_us": 71.6603547334671,
+          "backward_us": 155.0508290529251,
+          "total_us": 226.7111837863922
+        },
+        "optimized": {
+          "forward_us": 56.87125027179718,
+          "backward_us": 140.91506600379944,
+          "total_us": 197.78631627559662
+        },
+        "minimal": {
+          "forward_us": 51.8307089805603,
+          "backward_us": 134.64555144309998,
+          "total_us": 186.47626042366028
+        }
+      },
+      {
+        "block": 14,
+        "order": [
+          "library",
+          "minimal",
+          "optimized",
+          "legacy"
+        ],
+        "library": {
+          "forward_us": 87.12507784366608,
+          "backward_us": 127.38890945911406,
+          "total_us": 214.51398730278015
+        },
+        "minimal": {
+          "forward_us": 51.449909806251526,
+          "backward_us": 131.23080134391785,
+          "total_us": 182.68071115016937
+        },
+        "optimized": {
+          "forward_us": 56.50028586387634,
+          "backward_us": 140.02636075019836,
+          "total_us": 196.5266466140747
+        },
+        "legacy": {
+          "forward_us": 70.9359347820282,
+          "backward_us": 153.5322517156601,
+          "total_us": 224.4681864976883
+        }
+      },
+      {
+        "block": 15,
+        "order": [
+          "optimized",
+          "minimal",
+          "library",
+          "legacy"
+        ],
+        "optimized": {
+          "forward_us": 56.421682238578796,
+          "backward_us": 138.53095471858978,
+          "total_us": 194.95263695716858
+        },
+        "minimal": {
+          "forward_us": 51.641762256622314,
+          "backward_us": 132.245272397995,
+          "total_us": 183.8870346546173
+        },
+        "library": {
+          "forward_us": 104.34038937091827,
+          "backward_us": 150.85913240909576,
+          "total_us": 255.19952178001404
+        },
+        "legacy": {
+          "forward_us": 77.45981216430664,
+          "backward_us": 163.52564096450806,
+          "total_us": 240.9854531288147
+        }
+      },
+      {
+        "block": 16,
+        "order": [
+          "minimal",
+          "legacy",
+          "library",
+          "optimized"
+        ],
+        "minimal": {
+          "forward_us": 54.2614609003067,
+          "backward_us": 138.24589550495148,
+          "total_us": 192.50735640525818
+        },
+        "legacy": {
+          "forward_us": 74.86782968044281,
+          "backward_us": 162.0868593454361,
+          "total_us": 236.9546890258789
+        },
+        "library": {
+          "forward_us": 91.47517383098602,
+          "backward_us": 135.21544635295868,
+          "total_us": 226.6906201839447
+        },
+        "optimized": {
+          "forward_us": 59.837326407432556,
+          "backward_us": 145.4412192106247,
+          "total_us": 205.27854561805725
+        }
+      },
+      {
+        "block": 17,
+        "order": [
+          "minimal",
+          "optimized",
+          "library",
+          "legacy"
+        ],
+        "minimal": {
+          "forward_us": 54.64576184749603,
+          "backward_us": 138.96465301513672,
+          "total_us": 193.61041486263275
+        },
+        "optimized": {
+          "forward_us": 59.36369299888611,
+          "backward_us": 146.1108773946762,
+          "total_us": 205.47457039356232
+        },
+        "library": {
+          "forward_us": 89.86398577690125,
+          "backward_us": 129.31860983371735,
+          "total_us": 219.1825956106186
+        },
+        "legacy": {
+          "forward_us": 75.25146007537842,
+          "backward_us": 160.32926738262177,
+          "total_us": 235.58072745800018
+        }
+      },
+      {
+        "block": 18,
+        "order": [
+          "optimized",
+          "library",
+          "minimal",
+          "legacy"
+        ],
+        "optimized": {
+          "forward_us": 59.28397178649902,
+          "backward_us": 146.71266078948975,
+          "total_us": 205.99663257598877
+        },
+        "library": {
+          "forward_us": 90.81825613975525,
+          "backward_us": 131.4203441143036,
+          "total_us": 222.23860025405884
+        },
+        "minimal": {
+          "forward_us": 54.28016185760498,
+          "backward_us": 140.85307717323303,
+          "total_us": 195.133239030838
+        },
+        "legacy": {
+          "forward_us": 76.19507610797882,
+          "backward_us": 165.1393622159958,
+          "total_us": 241.3344383239746
+        }
+      },
+      {
+        "block": 19,
+        "order": [
+          "minimal",
+          "legacy",
+          "optimized",
+          "library"
+        ],
+        "minimal": {
+          "forward_us": 53.26032638549805,
+          "backward_us": 136.60825788974762,
+          "total_us": 189.86858427524567
+        },
+        "legacy": {
+          "forward_us": 75.4159688949585,
+          "backward_us": 161.71641647815704,
+          "total_us": 237.13238537311554
+        },
+        "optimized": {
+          "forward_us": 58.33469331264496,
+          "backward_us": 143.60696077346802,
+          "total_us": 201.94165408611298
+        },
+        "library": {
+          "forward_us": 90.32048285007477,
+          "backward_us": 129.32896614074707,
+          "total_us": 219.64944899082184
+        }
+      },
+      {
+        "block": 20,
+        "order": [
+          "optimized",
+          "legacy",
+          "library",
+          "minimal"
+        ],
+        "optimized": {
+          "forward_us": 59.0505450963974,
+          "backward_us": 146.1712270975113,
+          "total_us": 205.2217721939087
+        },
+        "legacy": {
+          "forward_us": 74.00974631309509,
+          "backward_us": 163.68359327316284,
+          "total_us": 237.69333958625793
+        },
+        "library": {
+          "forward_us": 89.14023637771606,
+          "backward_us": 128.41574847698212,
+          "total_us": 217.55598485469818
+        },
+        "minimal": {
+          "forward_us": 53.39384078979492,
+          "backward_us": 138.31868767738342,
+          "total_us": 191.71252846717834
+        }
+      },
+      {
+        "block": 21,
+        "order": [
+          "legacy",
+          "library",
+          "optimized",
+          "minimal"
+        ],
+        "legacy": {
+          "forward_us": 74.23169910907745,
+          "backward_us": 161.16812825202942,
+          "total_us": 235.39982736110687
+        },
+        "library": {
+          "forward_us": 89.35272693634033,
+          "backward_us": 129.08056378364563,
+          "total_us": 218.43329071998596
+        },
+        "optimized": {
+          "forward_us": 58.77956748008728,
+          "backward_us": 146.08241617679596,
+          "total_us": 204.86198365688324
+        },
+        "minimal": {
+          "forward_us": 53.13269793987274,
+          "backward_us": 136.54246926307678,
+          "total_us": 189.67516720294952
+        }
+      },
+      {
+        "block": 22,
+        "order": [
+          "legacy",
+          "library",
+          "minimal",
+          "optimized"
+        ],
+        "legacy": {
+          "forward_us": 76.29536092281342,
+          "backward_us": 163.7236773967743,
+          "total_us": 240.0190383195877
+        },
+        "library": {
+          "forward_us": 88.97840976715088,
+          "backward_us": 127.90001928806305,
+          "total_us": 216.87842905521393
+        },
+        "minimal": {
+          "forward_us": 53.652748465538025,
+          "backward_us": 139.13795351982117,
+          "total_us": 192.7907019853592
+        },
+        "optimized": {
+          "forward_us": 59.43514406681061,
+          "backward_us": 146.6367393732071,
+          "total_us": 206.0718834400177
+        }
+      },
+      {
+        "block": 23,
+        "order": [
+          "minimal",
+          "library",
+          "optimized",
+          "legacy"
+        ],
+        "minimal": {
+          "forward_us": 53.06139588356018,
+          "backward_us": 136.61429286003113,
+          "total_us": 189.6756887435913
+        },
+        "library": {
+          "forward_us": 89.60448205471039,
+          "backward_us": 129.18919324874878,
+          "total_us": 218.79367530345917
+        },
+        "optimized": {
+          "forward_us": 59.26795303821564,
+          "backward_us": 145.64663171768188,
+          "total_us": 204.91458475589752
+        },
+        "legacy": {
+          "forward_us": 74.47049021720886,
+          "backward_us": 160.3807508945465,
+          "total_us": 234.85124111175537
+        }
+      },
+      {
+        "block": 24,
+        "order": [
+          "optimized",
+          "legacy",
+          "minimal",
+          "library"
+        ],
+        "optimized": {
+          "forward_us": 58.52915346622467,
+          "backward_us": 144.77044343948364,
+          "total_us": 203.2995969057083
+        },
+        "legacy": {
+          "forward_us": 75.36172866821289,
+          "backward_us": 162.45052218437195,
+          "total_us": 237.81225085258484
+        },
+        "minimal": {
+          "forward_us": 53.07920277118683,
+          "backward_us": 137.05529272556305,
+          "total_us": 190.13449549674988
+        },
+        "library": {
+          "forward_us": 89.61856365203857,
+          "backward_us": 129.53214347362518,
+          "total_us": 219.15070712566376
+        }
+      },
+      {
+        "block": 25,
+        "order": [
+          "library",
+          "minimal",
+          "legacy",
+          "optimized"
+        ],
+        "library": {
+          "forward_us": 89.17093276977539,
+          "backward_us": 127.64379382133485,
+          "total_us": 216.81472659111023
+        },
+        "minimal": {
+          "forward_us": 52.293241024017334,
+          "backward_us": 135.26640832424164,
+          "total_us": 187.55964934825897
+        },
+        "legacy": {
+          "forward_us": 73.97428154945374,
+          "backward_us": 160.1618528366089,
+          "total_us": 234.13613438606262
+        },
+        "optimized": {
+          "forward_us": 59.33888256549835,
+          "backward_us": 148.2170820236206,
+          "total_us": 207.55596458911896
+        }
+      },
+      {
+        "block": 26,
+        "order": [
+          "legacy",
+          "library",
+          "optimized",
+          "minimal"
+        ],
+        "legacy": {
+          "forward_us": 74.6261328458786,
+          "backward_us": 161.87965869903564,
+          "total_us": 236.50579154491425
+        },
+        "library": {
+          "forward_us": 89.32523429393768,
+          "backward_us": 129.42306697368622,
+          "total_us": 218.7483012676239
+        },
+        "optimized": {
+          "forward_us": 58.07265639305115,
+          "backward_us": 144.56428587436676,
+          "total_us": 202.6369422674179
+        },
+        "minimal": {
+          "forward_us": 54.818615317344666,
+          "backward_us": 140.98182320594788,
+          "total_us": 195.80043852329254
+        }
+      },
+      {
+        "block": 27,
+        "order": [
+          "minimal",
+          "optimized",
+          "legacy",
+          "library"
+        ],
+        "minimal": {
+          "forward_us": 54.90735173225403,
+          "backward_us": 140.0594413280487,
+          "total_us": 194.96679306030273
+        },
+        "optimized": {
+          "forward_us": 59.032365679740906,
+          "backward_us": 145.95694839954376,
+          "total_us": 204.98931407928467
+        },
+        "legacy": {
+          "forward_us": 74.88571107387543,
+          "backward_us": 160.91011464595795,
+          "total_us": 235.79582571983337
+        },
+        "library": {
+          "forward_us": 89.41538631916046,
+          "backward_us": 129.4846087694168,
+          "total_us": 218.89999508857727
+        }
+      },
+      {
+        "block": 28,
+        "order": [
+          "minimal",
+          "library",
+          "optimized",
+          "legacy"
+        ],
+        "minimal": {
+          "forward_us": 53.71205508708954,
+          "backward_us": 138.02073895931244,
+          "total_us": 191.73279404640198
+        },
+        "library": {
+          "forward_us": 88.30808103084564,
+          "backward_us": 129.01365756988525,
+          "total_us": 217.3217386007309
+        },
+        "optimized": {
+          "forward_us": 59.51449275016785,
+          "backward_us": 147.501602768898,
+          "total_us": 207.01609551906586
+        },
+        "legacy": {
+          "forward_us": 74.67851042747498,
+          "backward_us": 162.17589378356934,
+          "total_us": 236.8544042110443
+        }
+      },
+      {
+        "block": 29,
+        "order": [
+          "minimal",
+          "optimized",
+          "library",
+          "legacy"
+        ],
+        "minimal": {
+          "forward_us": 53.84407937526703,
+          "backward_us": 137.86621391773224,
+          "total_us": 191.71029329299927
+        },
+        "optimized": {
+          "forward_us": 58.28835070133209,
+          "backward_us": 145.12047171592712,
+          "total_us": 203.40882241725922
+        },
+        "library": {
+          "forward_us": 89.75796401500702,
+          "backward_us": 128.83342802524567,
+          "total_us": 218.59139204025269
+        },
+        "legacy": {
+          "forward_us": 74.45231080055237,
+          "backward_us": 162.11755573749542,
+          "total_us": 236.5698665380478
+        }
+      },
+      {
+        "block": 30,
+        "order": [
+          "optimized",
+          "legacy",
+          "minimal",
+          "library"
+        ],
+        "optimized": {
+          "forward_us": 59.09033119678497,
+          "backward_us": 146.09888195991516,
+          "total_us": 205.18921315670013
+        },
+        "legacy": {
+          "forward_us": 74.99739527702332,
+          "backward_us": 161.39313578605652,
+          "total_us": 236.39053106307983
+        },
+        "minimal": {
+          "forward_us": 53.52228879928589,
+          "backward_us": 138.13942670822144,
+          "total_us": 191.66171550750732
+        },
+        "library": {
+          "forward_us": 94.20402348041534,
+          "backward_us": 136.41804456710815,
+          "total_us": 230.6220680475235
+        }
+      },
+      {
+        "block": 31,
+        "order": [
+          "library",
+          "legacy",
+          "minimal",
+          "optimized"
+        ],
+        "library": {
+          "forward_us": 91.56957268714905,
+          "backward_us": 132.27969408035278,
+          "total_us": 223.84926676750183
+        },
+        "legacy": {
+          "forward_us": 74.54365491867065,
+          "backward_us": 162.0103418827057,
+          "total_us": 236.55399680137634
+        },
+        "minimal": {
+          "forward_us": 53.976550698280334,
+          "backward_us": 138.97083699703217,
+          "total_us": 192.9473876953125
+        },
+        "optimized": {
+          "forward_us": 59.0679794549942,
+          "backward_us": 145.51445841789246,
+          "total_us": 204.58243787288666
+        }
+      },
+      {
+        "block": 32,
+        "order": [
+          "library",
+          "optimized",
+          "minimal",
+          "legacy"
+        ],
+        "library": {
+          "forward_us": 89.73672986030579,
+          "backward_us": 128.41559946537018,
+          "total_us": 218.15232932567596
+        },
+        "optimized": {
+          "forward_us": 58.646947145462036,
+          "backward_us": 144.64423060417175,
+          "total_us": 203.2911777496338
+        },
+        "minimal": {
+          "forward_us": 53.51506173610687,
+          "backward_us": 138.44549655914307,
+          "total_us": 191.96055829524994
+        },
+        "legacy": {
+          "forward_us": 73.0276107788086,
+          "backward_us": 159.9891483783722,
+          "total_us": 233.0167591571808
+        }
+      },
+      {
+        "block": 33,
+        "order": [
+          "legacy",
+          "minimal",
+          "library",
+          "optimized"
+        ],
+        "legacy": {
+          "forward_us": 74.68953728675842,
+          "backward_us": 162.7357304096222,
+          "total_us": 237.42526769638062
+        },
+        "minimal": {
+          "forward_us": 53.23879420757294,
+          "backward_us": 137.82911002635956,
+          "total_us": 191.0679042339325
+        },
+        "library": {
+          "forward_us": 90.04563093185425,
+          "backward_us": 129.4059306383133,
+          "total_us": 219.45156157016754
+        },
+        "optimized": {
+          "forward_us": 58.43810737133026,
+          "backward_us": 145.34063637256622,
+          "total_us": 203.77874374389648
+        }
+      },
+      {
+        "block": 34,
+        "order": [
+          "minimal",
+          "library",
+          "legacy",
+          "optimized"
+        ],
+        "minimal": {
+          "forward_us": 54.552629590034485,
+          "backward_us": 138.86041939258575,
+          "total_us": 193.41304898262024
+        },
+        "library": {
+          "forward_us": 88.95143866539001,
+          "backward_us": 128.59567999839783,
+          "total_us": 217.54711866378784
+        },
+        "legacy": {
+          "forward_us": 75.6845623254776,
+          "backward_us": 163.2889360189438,
+          "total_us": 238.9734983444214
+        },
+        "optimized": {
+          "forward_us": 59.088319540023804,
+          "backward_us": 144.90120112895966,
+          "total_us": 203.98952066898346
+        }
+      },
+      {
+        "block": 35,
+        "order": [
+          "minimal",
+          "legacy",
+          "optimized",
+          "library"
+        ],
+        "minimal": {
+          "forward_us": 53.56051027774811,
+          "backward_us": 138.4318619966507,
+          "total_us": 191.9923722743988
+        },
+        "legacy": {
+          "forward_us": 76.0611891746521,
+          "backward_us": 163.9256626367569,
+          "total_us": 239.986851811409
+        },
+        "optimized": {
+          "forward_us": 57.989805936813354,
+          "backward_us": 146.79491519927979,
+          "total_us": 204.78472113609314
+        },
+        "library": {
+          "forward_us": 90.1486724615097,
+          "backward_us": 128.90391051769257,
+          "total_us": 219.05258297920227
+        }
+      },
+      {
+        "block": 36,
+        "order": [
+          "library",
+          "optimized",
+          "minimal",
+          "legacy"
+        ],
+        "library": {
+          "forward_us": 90.62133729457855,
+          "backward_us": 130.65814971923828,
+          "total_us": 221.27948701381683
+        },
+        "optimized": {
+          "forward_us": 57.784244418144226,
+          "backward_us": 144.00087296962738,
+          "total_us": 201.7851173877716
+        },
+        "minimal": {
+          "forward_us": 53.99584770202637,
+          "backward_us": 140.31283557415009,
+          "total_us": 194.30868327617645
+        },
+        "legacy": {
+          "forward_us": 74.8029351234436,
+          "backward_us": 162.0330661535263,
+          "total_us": 236.8360012769699
+        }
+      },
+      {
+        "block": 37,
+        "order": [
+          "optimized",
+          "minimal",
+          "legacy",
+          "library"
+        ],
+        "optimized": {
+          "forward_us": 58.12317132949829,
+          "backward_us": 144.03432607650757,
+          "total_us": 202.15749740600586
+        },
+        "minimal": {
+          "forward_us": 53.475797176361084,
+          "backward_us": 138.6471837759018,
+          "total_us": 192.12298095226288
+        },
+        "legacy": {
+          "forward_us": 74.4820386171341,
+          "backward_us": 161.82862222194672,
+          "total_us": 236.3106608390808
+        },
+        "library": {
+          "forward_us": 91.44052863121033,
+          "backward_us": 129.5977085828781,
+          "total_us": 221.03823721408844
+        }
+      },
+      {
+        "block": 38,
+        "order": [
+          "minimal",
+          "library",
+          "legacy",
+          "optimized"
+        ],
+        "minimal": {
+          "forward_us": 54.66975271701813,
+          "backward_us": 138.83985579013824,
+          "total_us": 193.50960850715637
+        },
+        "library": {
+          "forward_us": 90.46599268913269,
+          "backward_us": 134.19128954410553,
+          "total_us": 224.65728223323822
+        },
+        "legacy": {
+          "forward_us": 74.21307265758514,
+          "backward_us": 160.6588065624237,
+          "total_us": 234.87187922000885
+        },
+        "optimized": {
+          "forward_us": 58.83447825908661,
+          "backward_us": 144.76343989372253,
+          "total_us": 203.59791815280914
+        }
+      },
+      {
+        "block": 39,
+        "order": [
+          "legacy",
+          "library",
+          "minimal",
+          "optimized"
+        ],
+        "legacy": {
+          "forward_us": 76.61230862140656,
+          "backward_us": 160.45279800891876,
+          "total_us": 237.06510663032532
+        },
+        "library": {
+          "forward_us": 88.3590430021286,
+          "backward_us": 126.05182826519012,
+          "total_us": 214.41087126731873
+        },
+        "minimal": {
+          "forward_us": 53.76346409320831,
+          "backward_us": 138.7680321931839,
+          "total_us": 192.5314962863922
+        },
+        "optimized": {
+          "forward_us": 58.18620324134827,
+          "backward_us": 142.68018305301666,
+          "total_us": 200.86638629436493
+        }
+      }
+    ]
+  },
+  "merged_protocol_repeat": {
+    "repeat": 20,
+    "iterations": 50,
+    "median": 1.0554242031611496,
+    "min": 1.0235198840357145,
+    "max": 1.0948938221050066,
+    "frac_ge_claim": 0.0,
+    "frac_ge_one": 1.0,
+    "raw": [
+      1.0565184284152982,
+      1.077546593803973,
+      1.047730402288624,
+      1.041301022119122,
+      1.0523285017411286,
+      1.0284248804465064,
+      1.0948938221050066,
+      1.0678073742429095,
+      1.0543299779070008,
+      1.0744851197532161,
+      1.057953995462981,
+      1.0467947028413882,
+      1.0570318613720089,
+      1.062907901980634,
+      1.0235198840357145,
+      1.0441383285178178,
+      1.0445301712883392,
+      1.0620213661914513,
+      1.042828169453551,
+      1.080197366418355
+    ]
+  },
+  "gate_audit": {
+    "asserted_threshold": 0.95,
+    "docstring_ratios": [
+      "0.95",
+      "1.02",
+      "1.03",
+      "1.06",
+      "1.07",
+      "1.1"
+    ],
+    "accepts_no_speedup": true,
+    "accepts_regression_up_to_pct": 5.263157894736836,
+    "pass_rate_on_paired_blocks": 1.0,
+    "pass_rate_on_merged_repeats": 1.0,
+    "pass_rate_if_docstring_threshold_used": 1.0,
+    "pass_rate_if_preregistered_threshold_used": 0.0
+  },
+  "claim_verdict": {
+    "claim": "minimal backward is at least 1.1x faster than optimized backward",
+    "verdict": "refuted",
+    "median_ratio": 1.0541967244294344,
+    "median_ci95": [
+      1.0491025187533882,
+      1.059309102519959
+    ]
+  }
+}
