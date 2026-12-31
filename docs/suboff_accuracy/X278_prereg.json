@@ -1,0 +1,18 @@
+{
+  "lane": "X278",
+  "kind": "audit",
+  "target": "X255 archive stationarity review (X255_archive_stationarity_review.json, X255_mutation_audit.json, X255_archive_stationarity_review.md)",
+  "hypothesis": "X255 的归档定常复审结论可独立复现：4/4 非定常判定、协议结构下限修正（8800/12134/12134/12134 vs X200 8000/10667/10667/10667）、22/22 变异拒绝、4/4 合法控件接受。X255 的 findings 文件（X255.md）缺失归档定常复审内容，仅覆盖晶格敏感性实验。",
+  "predicted_sign": "positive_reproduction: all 4 archives non-stationary, all corrections match X255, all 22 mutations rejected, all 4 controls accepted",
+  "predicted_magnitude": {"n_archives": 4, "n_stationary": 0, "protocol_minima": {"S0-A1-G0": 8800, "S0-A1": 12134, "S0-A3": 12134, "S0-A5": 12134}, "legacy_total": 40001, "protocol_minimum_total": 45202, "correction": 5201, "mutations_rejected": 22, "mutations_total": 22, "controls_accepted": 4, "controls_total": 4},
+  "distinguishing_experiment": "独立使用 X59+X124 重放四个归档力史，字段级比对 X255 结果；重跑 X255 的 22 类变异与 4 类合法控件；检查 X255 findings 文件是否包含归档定常复审内容",
+  "falsification_condition": "任何归档定常判定或结构下限修正与 X255 不匹配；任何变异被假接受或合法控件被拒绝；X255 findings 文件包含归档定常复审内容",
+  "planned_runs": [
+    "local static archive replay: 4 archives with X59+X124",
+    "local mutation/control campaign: 22 mutations + 4 controls",
+    "findings file content audit"
+  ],
+  "created_at": "2026-12-31T08:40:00+00:00",
+  "scenario": "suboff",
+  "serves": "pending-card: SUBOFF 主锚 C_T 相对实验偏差——归档定常复审是 SP1 误差预算的前提，X255 的结论未经独立验证"
+}
