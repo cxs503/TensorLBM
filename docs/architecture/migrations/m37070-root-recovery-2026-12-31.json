@@ -88,5 +88,25 @@
     "full_tree_metadata_findings_after": [],
     "github_ci": "pending",
     "scientific_acceptance": "not_evaluated"
+  },
+  "benchmark_root_json_governance": {
+    "known_failure": "The historical report migration test assumed STATUS_LEDGER.json was the only JSON at benchmarks/ depth one. An observed Repository governance job failed on the shipped GEMM baseline.",
+    "historical_failed_run": "https://github.com/cxs503/TensorLBM/actions/runs/52682688187/job/163040320365",
+    "gate": "Each tracked JSON directly under benchmarks/ is required to be the repository status ledger or declared by a standalone benchmark case.",
+    "new_registry_links": {
+      "benchmarks/theme-siteadapt-1230-1811-50_t08_repro_evidence.json": "benchmarks/lbm_micro_gemm_bench_history/benchmark_case.json",
+      "benchmarks/theme_siteadapt_1230_1432_24_t06_results.json": "benchmarks/t06_linalg_19x19_history/benchmark_case.json"
+    },
+    "tracked_root_json_count": 7,
+    "asset_git_blobs": {
+      "benchmarks/STATUS_LEDGER.json": "609fbefa210b3151c9721ffe4458d44adc3fad29",
+      "benchmarks/baseline.json": "7cbe62c610be99296828e92d0213d99150f953b2",
+      "benchmarks/theme-siteadapt-1230-1745-01_baseline_provenance.json": "c4da9e38458734044338919e3a67e2b3059fdee9",
+      "benchmarks/theme-siteadapt-1230-1811-50_t08_repro_evidence.json": "b430a5f0e53b1cc8e99144d84614ec7f17215139",
+      "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json": "31591f9c64deff7f0b7ff2efe486f1e17442f5b2",
+      "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_provenance.json": "998d4e2be1f070e3d4d5cef2a9463e38aa623fbc",
+      "benchmarks/theme_siteadapt_1230_1432_24_t06_results.json": "f2982e50ab38dcd57e115a2cb76628818b2ee71f"
+    },
+    "validation": "Reproduced the original assertion on the exact-file staging projection. The new test passes on that projection and fails when the real T06 result's case declaration is removed. Full GitHub CI remains pending."
   }
 }

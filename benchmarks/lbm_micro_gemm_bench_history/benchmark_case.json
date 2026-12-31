@@ -6,7 +6,8 @@
   "source": [
     "benchmarks/lbm_micro_gemm_bench.py",
     "tests/test_lbm_micro_gemm_bench.py",
-    "tests/test_theme-siteadapt-1230-1745-01_t08_baseline_gate.py"
+    "tests/test_theme-siteadapt-1230-1745-01_t08_baseline_gate.py",
+    "tests/test_theme-siteadapt-1230-1811-50_t08_repro_gate.py"
   ],
   "config": [
     "benchmarks/baseline.json"
@@ -20,6 +21,7 @@
     "benchmarks/lbm_micro_gemm_bench_history/regression_report.md"
   ],
   "evidence": [
-    "benchmarks/theme-siteadapt-1230-1745-01_baseline_provenance.json"
+    "benchmarks/theme-siteadapt-1230-1745-01_baseline_provenance.json",
+    "benchmarks/theme-siteadapt-1230-1811-50_t08_repro_evidence.json"
   ]
 }
