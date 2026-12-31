@@ -1,0 +1,35 @@
+{
+  "scope": "Native D3Q19 body-force-driven square duct at the published CASE-POISEUILLE-3D default settings. The recorded CPU run missed the original friction-number criterion.",
+  "criteria": {
+    "metric": "relative fRe error against Shah and London 56.908",
+    "operator": "<",
+    "threshold": 0.05
+  },
+  "source": [
+    "development/experiments/square_duct/bench_square_duct_poiseuille.py",
+    "src/tensorlbm/verification/square_duct_poiseuille/__init__.py",
+    "src/tensorlbm/verification/square_duct_poiseuille/analytical.py",
+    "src/tensorlbm/verification/square_duct_poiseuille/solver.py"
+  ],
+  "config": [
+    "development/experiments/square_duct/bench_square_duct_poiseuille.py"
+  ],
+  "documentation": [
+    "benchmarks/cross_validation/square_duct_poiseuille/README.md",
+    "docs/architecture/migrations/canonical-cavity-and-duct-2026-11-21.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/cross_validation/square_duct_poiseuille/replays/2026-12-31/results.json"
+  ],
+  "evidence": [
+    "benchmarks/cross_validation/square_duct_poiseuille/replays/2026-12-31/execution.json"
+  ],
+  "references": [
+    {
+      "source": "development/experiments/square_duct/bench_square_duct_poiseuille.py",
+      "field": "reference",
+      "value": "Shah & London (1978), Laminar Flow Forced Convection in Ducts, Table 49, p. 103"
+    }
+  ]
+}
