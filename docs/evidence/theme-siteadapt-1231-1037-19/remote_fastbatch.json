@@ -1,0 +1,103 @@
+{
+  "container_smoke": {
+    "arch": "loongarch64",
+    "item_summaries": [
+      {
+        "cls": "suboff",
+        "cpu_s": 29.317,
+        "finite": true,
+        "id": "suboff_L24_P1_s100",
+        "mlups": 5.937,
+        "ms_per_step": 60.641,
+        "type": "suboff",
+        "wall_s": 10.587
+      },
+      {
+        "cls": "gemm",
+        "cpu_s": 16.048,
+        "gflops": 6.661,
+        "id": "gemm_fp64_1024",
+        "iters": 50,
+        "n": 1024,
+        "type": "gemm",
+        "wall_s": 16.121
+      }
+    ],
+    "ledger": {
+      "allocated_domain_s": 121.4885,
+      "busy_domain_s": 45.3643,
+      "cores": 4,
+      "domains": 1,
+      "effective_efficiency": 0.8793,
+      "t_serial_s": 26.7073,
+      "utilisation": 0.3734,
+      "waste_domain_s": 3.6648,
+      "window_s": 30.3721
+    },
+    "node_class": "slow",
+    "node_class_caveat": "container is a loongarch64 edit/smoke host (1062 GB); the memory-only heuristic labels it 'slow' but it is NOT the supercomputer slow batch; do not compare as fast/slow batch"
+  },
+  "remote_job": {
+    "job_id": "ts37423_t14_1",
+    "node_pinned": false,
+    "note": "scheduler-assigned; node class self-determined from total memory; instruction-set family aarch64",
+    "rc": 0,
+    "request_cpus": 16,
+    "request_mem": "100GB",
+    "timeout_s": 900,
+    "waited_s": 91.1,
+    "wall_s": 127.7
+  },
+  "result": {
+    "affinity_cpus": 592,
+    "arch": "aarch64",
+    "cores": 8,
+    "domains": 1,
+    "item_summaries": [
+      {
+        "cls": "suboff",
+        "cpu_s": 20.002050999999998,
+        "finite": true,
+        "id": "suboff_L24_P1_s100",
+        "mlups": 16.457,
+        "ms_per_step": 21.876,
+        "type": "suboff",
+        "wall_s": 14.862144244019873
+      },
+      {
+        "cls": "gemm",
+        "cpu_s": 3.05488787,
+        "gflops": 34.82585957415855,
+        "id": "gemm_fp64_1024",
+        "iters": 50,
+        "n": 1024,
+        "type": "gemm",
+        "wall_s": 3.083173932041973
+      }
+    ],
+    "ledger": {
+      "allocated_domain_s": 241.03805010393262,
+      "busy_domain_s": 23.056938869999996,
+      "cores": 8,
+      "domains": 1,
+      "effective_efficiency": 0.5956011731201459,
+      "t_serial_s": 17.945318176061846,
+      "utilisation": 0.09565684280991374,
+      "waste_domain_s": 12.184438086929731,
+      "window_s": 30.129756262991577
+    },
+    "node_class": "fast",
+    "node_class_record": {
+      "affinity_cpus": 592,
+      "mem_total_gb_decimal": 525.337144,
+      "mem_total_kb": 525337144,
+      "node_class": "fast",
+      "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+      "threshold_kb": 560000000
+    },
+    "resumed_from_checkpoint": false,
+    "schema": "tensorlbm.siteadapt.t14-hyb-retest/1"
+  },
+  "schema": "tensorlbm.siteadapt.t14-hyb-retest.evidence/1",
+  "task_key": "theme-siteadapt-1231-1037-19"
+}
