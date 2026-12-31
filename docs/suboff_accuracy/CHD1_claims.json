@@ -1,0 +1,163 @@
+{
+ "schema": "chd1-claims-v1",
+ "lane": "CH-D1",
+ "target": "SP1-D1 deliverables: docs/suboff_accuracy/SP1_D1_results.{md,json}, SP1_D2_results.json, SP1_data/D1_*, D2_*",
+ "method": "independent recomputation from per-job micro JSON + branch tests; reviewer tries to refute each claim",
+ "claims": [
+  {
+   "id": "K1",
+   "claim": "B0 (as-is fp64) passes the stability gate: dKE odd/even 1.517e-4 full / 1.564e-4 late (<1e-3), Nyquist bin ratio 3.9e-6 / 9.4e-6, label transient",
+   "verdict": "CONFIRMED",
+   "my_number": "full oe 1.5173e-4, late 1.5637e-4; Nyquist bin/next full 3.903e-6, late 9.364e-6; Nyquist amp rel late 2.030e-4; label late transient; 4000/2000=2.000 flow-throughs; gate pass true",
+   "d1_number": "1.564e-4",
+   "tolerance": "2x (max rel difference observed <0.5%)",
+   "my_method": "stitched ke_roi (independent contiguity/stitch rule) -> own odd_even_stats (|mean(odd)-mean(even)| / mean|x|) and own linear-detrended FFT Nyquist statistics; own classify() with prereg GATE_* literals",
+   "notes": "All numbers reproduce; gate verdict identical (pass). Caveat: B0 gate pass is the window-mean odd/even criterion; the 20-step detrended Nyquist amplitude of B0 in the last 1000 steps has median 4.69e-3 / max 1.32e-2 (>1e-3 gate scale) and the late odd/even coherence is only 0.029, so the pass does not mean the Nyquist mode is absent in B0."
+  },
+  {
+   "id": "K2",
+   "claim": "A1 (fix fp64) fails the gate and triggers the prereg falsification clause (odd/even reaches 1e-3 after step 1000): full 9.171e-4, late 0.002, first 100-step window >=1e-3 at 2001",
+   "verdict": "CONFIRMED",
+   "my_number": "full oe 9.1711e-4; late half (2000..4000) oe 1.8083e-3; 1000..2000 window oe 6.151e-5; first 100-step window >=1e-3 starts at 2001 (worst 7.132e-3); first 250-step window >=1e-3 starts at 2001 (worst 5.574e-3)",
+   "d1_number": "0.002",
+   "tolerance": "2x (late rel diff 9.6%, explained by 3-dp rounding of 1.808e-3 to 0.002)",
+   "my_method": "same independent stitch + estimators on A1; independent non-overlapping sub-window scan after step 1000 (widths 250 and 100, windows starting at step 1001); independent window 1001..2000 check; read prereg falsification text",
+   "notes": "Numbers reproduce and the clause triggers. Prereg text says \"dKE odd/even relative value is >= 1e-3 at any time after step 1000\": (i) the late-half window alone already satisfies it (1.808e-3); (ii) the 100-step tiling is a reasonable operationalisation of \"at any time\" (250-step likewise); (iii) the 1001..2000 window is 6.15e-5 < 1e-3, so the first crossing is the 2001..2100 window. IMPORTANT CONFOUND: boundary 1870 is a restart artefact (K4); A1 before 1870 was at 4.6e-8 relative block amplitude (~1.5e4x below B0 at the same step) and the divergence from the original continuation begins at step 1872, so the late-window failure is seeded by the restart, not established as a property of the fix."
+  },
+  {
+   "id": "K3",
+   "claim": "The fix excites the mode: A1 vs B0 odd/even ~13x, Nyquist bin ratio ~3e3x; D2 farfield_once 0.005 = 770x base",
+   "verdict": "CONFIRMED",
+   "my_number": "A1/B0 late odd/even 1.8083e-3 / 1.5637e-4 = 11.56x; A1/B0 late Nyquist bin/next 3.045e-2 / 9.364e-6 = 3252x; D2 farfield_once late oe 4.6123e-3 vs base 5.9923e-6 = 769.7x",
+   "d1_number": "0.005",
+   "tolerance": "2x (ratios agree within 12% / 8% / 0.04%)",
+   "my_method": "ratio of independent late-half odd/even and Nyquist bin/next readings A1/B0; independent D2 stitched late-half odd/even for farfield_once and base; inspect D2 configuration flags for an inlet-sponge-only arm",
+   "notes": "The quoted ratios and the farfield_once/base ratio reproduce. Attribution sub-item UNVERIFIABLE: the fp64 L=30 D2 set has no inlet_sponge-only arm (all D2 cases have inlet_sponge=False; only far_field_once=True is isolated), so far_field_once vs inlet_sponge cannot be decomposed from these data. Additional confound at L=60: A1 vs B0 late comparison is dominated by the 1870 restart artefact (K4); pre-1870 A1 was ~1.5e4x quieter than B0, so \"the fix excites the mode\" is NOT supported as a causal statement. The D2 farfield_once excitation is not a boundary artefact: its envelope is already 1e-3..2.6e-3 by steps 340..440, before its only splice at 450.",
+   "subverdict_attribution": "UNVERIFIABLE"
+  },
+  {
+   "id": "K4",
+   "claim": "Stitched per-job series are contiguous (no duplicate step, no mixed realisation) and block boundaries carry no restart artefact (boundary/interior <=2x)",
+   "verdict": "REFUTED",
+   "my_number": "contiguity ok: 4000 steps, 0 duplicates, ranges partition 0..3999 for all three arms (B0 13 splices, A1 14, B2 5); jump ratio max 1.80 (B0) / 1.17 (A1) / 1.02 (B2); overlap max abs diff: A1 splice 8->9 (step 1870) = 1.774e-2 ke_roi (rel 9.24e-4), first divergence at step 1872, all other overlaps <=1.25e-9 or exact; boundary pre/post amplitude ratio: A1 step 1870 = 5005x (pre 4.824e-8 -> post 2.415e-4), step 1950 = 4.1x, step 2320 = 9.4x; B0 max 1.32x (0 flagged); B2 max 2.20x at step 3160 (1 flagged, borderline vs natural adjacent-block p90 2.10x)",
+   "d1_number": "n/a",
+   "tolerance": "boundary/interior <=2x for CONFIRMED; systematic elevation -> REFUTED",
+   "my_method": "independent stitch with contiguity check; overlap comparison of every resumed job head against the previous job tail (same global steps, two realisations); boundary detector: local jump ratio (|ke[b]-ke[b-1]| / local median |dKE|) and pre/post 20-step detrended Nyquist relative amplitude at every splice; synthetic injection test in chd1_test_verify.py",
+   "notes": "REFUTED: the A1 splice at step 1870 carries a gross restart artefact. The job resumed from the 1870 checkpoint re-simulates steps 1870..1878 differently from the previous job continuation: step 1870 identical, step 1871 differs by 1.8e-11, step 1872 differs by 1.774e-2 in ke_roi, and the 20-step amplitude jumps 5005x. All other overlaps reproduce exactly or to 1.2e-9. The resulting late A1 state is a mixed realisation across step 1870, contradicting section 11. B0 is clean (no boundary flag), B2 is borderline (single 2.2x boundary, no overlap data). B0 boundary 250 has a 58x ratio but at 3.8e-7 absolute amplitude (2700x below the gate)."
+  },
+  {
+   "id": "K5",
+   "claim": "fp32 does not grow faster than fp64 (prereg prediction refuted): late growth B2 -8.25e-5 vs B0 +1.53e-4 per step, fit R^2 0.002 / 0.005",
+   "verdict": "UNVERIFIABLE",
+   "my_number": "B0: primary +1.529e-4 (R2 0.0052), tool +1.254e-4, |dKE| +1.764e-4, nyq-mean +1.254e-4, half-median +1.322e-4; permutation frac positive 0.489, two-sided p 0.468. B2: primary -8.253e-5 (R2 0.0021), tool -1.658e-4, |dKE| -1.339e-4, half-median -1.454e-4; permutation frac positive 0.502, two-sided p 0.650. A1: primary +5.501e-4 (R2 0.0439, p 0.040)",
+   "d1_number": "-8.25e-5",
+   "tolerance": "sign + R2<0.01 rule -> UNVERIFIABLE",
+   "my_method": "independent 20-step block estimators on steps 2000..4000: detrended LS fit of 1+t+(-1)^t (primary), plain block odd/even mean, block mean |dKE|, block mean x*(-1)^t, half-median ratio; log-linear fit of log|amplitude| vs block index; 2000-permutation sign/magnitude test",
+   "notes": "The quoted slopes and R2 reproduce exactly (within 0.5%) and all estimators agree in sign (B0 > 0 > B2), but both R2 are below 0.01 (0.0021 / 0.0052) and the permutation null puts the observed slopes well inside the shuffled distribution (p 0.65 / 0.47; 50% positive). Per the challenge rule (R2 < 0.01 -> UNVERIFIABLE), the growth-rate sign is not meaningful, so \"fp32 does not grow faster than fp64\" cannot be decided from these slopes. What is measurable: the block envelopes of both B0 and B2 are O(3-8e-3) in the late half and neither shows a clean monotone growth; the prereg prediction \"B2 grows fastest\" is not supported, but neither is a no-growth claim."
+  },
+  {
+   "id": "K6",
+   "claim": "D2 fp64 L=30 (1000 steps): channel 179x, nu10 0.25x, ramp0 40x, solid_flatplate 1x, farfield_once 770x, base 1x (late odd/even relative to base 5.99e-6 = noise floor)",
+   "verdict": "CONFIRMED",
+   "my_number": "late oe: channel 1.0745e-3 (179.3x base), nu10 1.4951e-6 (0.250x), ramp0 2.3785e-4 (39.69x), solid_flatplate 5.9922e-6 (1.000x), farfield_once 4.6123e-3 (769.7x), base 5.9923e-6; noise floor (<1e-4): base, nu10, solid_flatplate; above gate (>=1e-3): channel, farfield_once; labels: channel/farfield_once sub_nyquist_oscillation, ramp0 transient, base/nu10/solid_flatplate stationary; 0 boundary flags in any D2 case",
+   "d1_number": "5.992e-06",
+   "tolerance": "2x (max rel diff 7.8% on farfield_once 4.612e-3 vs 0.005)",
+   "my_method": "independent stitching of D2_*.json (base 3 jobs, farfield_once 2 jobs, others 1 job) and own late-half (500 steps) odd/even, ratio to base, Nyquist amplitude, classification and boundary detector",
+   "notes": "Every value and ratio reproduces. Statement \"base itself at the noise floor -> within 1000 steps no case demonstrates suppression of a growing mode\" holds: base/nu10/solid_flatplate are all at the noise floor (base has no growing mode to suppress), the two above-gate cases (channel, farfield_once) excite the mode, ramp0 is 40x base but below the gate. Caveats: (i) D2 solid_flatplate ke_roi is numerically identical to base to max abs 3.55e-9 (relative 3.1e-10) despite solid_handling=flatplate_where vs marine_bounce, so that case is a vacuous probe of the solid-interior path; (ii) base and farfield_once splices are smooth (0 boundary flags)."
+  },
+  {
+   "id": "K7",
+   "claim": "Job ledger: section 9 lists 45 jobs (B0 14 / A1 15 / B2 6 / probe 1 / L30 9); blackboard ledger lane=SP1-D1 has 62 distinct job ids; task-book cap 24 — overrun documented?",
+   "verdict": "CONFIRMED",
+   "my_number": "section 9 rows = 45 (B0 14, A1 15, B2 6, probe 1, L30 9); ledger lane=SP1-D1 = 62 rows / 62 distinct job ids (not 60 rows); reconciliation: 45 contributing (42 with source_path + 3 aborted-at-checkpoint jobs that contributed 50 steps each: B0 j02, A1 j02, B2 j03) + 17 non-contributing (5 initial exceptions, 8 process aborts, 4 architecture-guard refusals); 0 unexplained rows; cap 24 -> 45 contributing = 1.88x cap, 62 total submissions = 2.58x cap",
+   "d1_number": "45 vs 62",
+   "tolerance": "exact counts",
+   "my_method": "parse section 9 table of SP1_D1_results.md; reconcile every row against the shared ledger lane=SP1-D1 by source_path and run_id; classify rows without source_path by their note text; counts only (no job identifiers stored)",
+   "notes": "Reconciliation is complete and no job is hidden: every section-9 row has a ledger row, and all 17 extra ledger rows are failed/aborted/refused attempts contributing no data. The overrun is disclosed in the findings note (\"the job count exceeds the nominal cap and every job is listed in ledger.jsonl\"); however SP1_D1_results.md section 9 tabulates only the 45 contributing jobs and does not summarise the 17 failed/refused attempts (they appear in the ledger only), and section 10 marks P2 \"incomplete\" while D2 results are present."
+  },
+  {
+   "id": "K8",
+   "claim": "Branch tests: sp1_d1_test_*.py (>=6) pass and the opt-in switch off path is bitwise identical (L=16 checksum)",
+   "verdict": "CONFIRMED",
+   "my_number": "18 passed in 10.1 s (sp1_d1_test_analysis.py + sp1_d1_test_switch.py); golden state sha256 760e4b92e68dac0a... matched; golden artifact sha256 fca20be91fa59edd... matched; legacy-twin bit-identical test passes",
+   "d1_number": "6",
+   "tolerance": "exact",
+   "my_method": "run the two branch test files with pytest (timed, <120 s) and independently call the L=16 switch-off smoke to recompute the state and artifact SHA256 against the golden constants",
+   "notes": "Test count is 18 (>=6) and all pass; the switch-off path reproduces the legacy twin bit-for-bit and the L=16 golden checksums match when recomputed independently."
+  },
+  {
+   "id": "K9",
+   "claim": "sp1_d1_analysis.py regenerates SP1_D1_results.md from the micro JSON with no hand-typed numbers",
+   "verdict": "CONFIRMED",
+   "my_number": "markdown 204 lines, 1 diff line = the \"Generated <timestamp>\" line, 0 numeric diff lines; SP1_D1_results.json identical except generated_utc; SP1_D2_results.json identical",
+   "d1_number": "0 diff lines",
+   "tolerance": "exact (timestamp line excluded)",
+   "my_method": "run sp1_d1_analysis.py into a unique temporary directory from docs/suboff_accuracy/SP1_data and diff the regenerated markdown and JSON against the committed files (ignoring the generated timestamp line/field)",
+   "notes": "Recomputation reproduces the report with zero numeric differences: no hand-typed numbers were detected. Note the markdown header timestamps differ only because the file was regenerated at a later time."
+  },
+  {
+   "id": "K10",
+   "claim": "Prereg fidelity: section 2 quotes match SP1_prereg.json verbatim; GATE_* constants unchanged on the branch; window choice (full/late, after step 1000) as written",
+   "verdict": "CONFIRMED",
+   "my_number": "all 5 quotes verbatim True; prereg sha256 19adf416... matches section 2; created_at present; all 6 GATE_* constants equal prereg values; sp1_period2.py diff vs base empty (0 files); falsification condition \"at any time after step 1000\" implemented via full+late-half criteria and non-overlapping 250/100-step windows from step 1001",
+   "d1_number": "verbatim",
+   "tolerance": "exact",
+   "my_method": "check verbatim presence of prereg stability criteria, falsification condition, predicted sign and supporting criterion in section 2; compare prereg sha256 and creation time; parse GATE_* constants from tools/suboff_accuracy/sp1_period2.py and compare with prereg thresholds; git diff origin/main..HEAD for sp1_period2.py; compare window semantics of the analysis with the prereg text",
+   "notes": "Fidelity confirmed. Minor notes: sub-window tiling leaves the trailing steps 3901..4000 (width 100) and 3751..4000 (width 250) unscanned, but the late-half criterion covers the whole 2000..4000 window; the \"at any time\" clause is approximated by window means (the late half alone already exceeds 1e-3 for A1, so the trigger does not depend on the tiling)."
+  },
+  {
+   "id": "K11",
+   "claim": "Decision FAIL -> pivot to kernel / limiter / solid-interior path, D3 not dispatched: consistent with prereg section 6 decision table; advisory on D3 with as-is fp64 config (B0 passes) and on fp32 production path",
+   "verdict": "CONFIRMED",
+   "my_number": "decision sentence matches prereg falsification_condition fallback (\"the kernel/limiter/solid-interior path must be examined\") and the prereg confirmation_run.status (\"gated: may only start after the stability gate is met at L=60\"); B0 gate pass reproduced but B0 last-1000-step block Nyquist amplitude median 4.69e-3 / max 1.32e-2 (>1e-3) with coherence 0.029; A1 pre-1870 block amplitude 4.6e-8 (~1.5e4x below B0) then restart artefact 5005x; B2 late oe 1.0705e-3 (>=1e-3), first 100-step window above gate at 1301",
+   "d1_number": "advisory",
+   "tolerance": "n/a (consistency + advisory)",
+   "my_method": "quote prereg falsification_condition and confirmation_run.status against the decision sentence; independent assessment of the B0/A1 readings, of the confound found in K4, and of the fp32 production path",
+   "notes": "(a) Consistent: prereg falsification_condition says the kernel/limiter/solid-interior path must be examined when A1 fails, and confirmation_run.status gates D3 on the L=60 stability gate; the decision text matches both verbatim. (b) Advisory (not a verdict): the data do NOT cleanly support \"as-is fp64 is stable, the fix is harmful\". B0 passes the prereg gate but still carries a growing/saturated Nyquist mode (block amplitude 4.7e-3 median / 1.3e-2 max, low coherence 0.029); A1 failed only after a restart artefact at step 1870, while before it A1 was ~1.5e4x quieter than B0. D3 as-is fp64 = 缓派 (gate pass is metric-dependent; clarify the mode-amplitude risk and/or tighten the gate before spending D3); D3 fix config = 缓派 (re-run A1 without the 1870 splice / with reproducible restart before calling the fix harmful); pivot ablation kernel/limiter = 可派 (independent of the boundary confound; prereg names it), solid-interior = 缓派 (D2 solid_flatplate is identical to base to 3.5e-9, so the switch currently has no measurable effect). (c) fp32 production path: the period-2 mode is NOT fp32-only. B0 (fp64) also has O(5e-3) block Nyquist amplitude in the late half but passes the window-mean odd/even gate (1.56e-4) because of low coherence; B2 (fp32) fails the same gate marginally (late 1.07e-3, full 1.32e-3) and crosses 1e-3 earlier (first 100-step window at 1301 vs 1901 for B0). So the gate failure is a metric/coherence difference, not evidence that the mode exists only in fp32; the production fp32 path would fail this gate at L=60 as configured."
+  }
+ ],
+ "dispatch_impact": {
+  "D3_as_is_fp64": "缓派",
+  "D3_fix_config": "缓派",
+  "pivot_ablation_kernel_limiter_solid": "可派（内核/限制器消融）；缓派（固体内部路径）",
+  "reasons": {
+   "D3_as_is_fp64": "B0 gate pass reproduces (1.56e-4 < 1e-3), but B0 still carries a Nyquist mode with 20-step amplitude median 4.7e-3 / max 1.3e-2 and low coherence 0.029; the pass depends on the window-mean metric. Confirm the mode-level risk or tighten the gate before a D3 confirmation run.",
+   "D3_fix_config": "A1 FAIL is confounded by the 1870 restart artefact (K4). Pre-1870 A1 amplitude 4.6e-8 is ~1.5e4x below B0 at the same step. Re-run A1 without a mid-run splice or verify restart reproducibility first; if it passes cleanly, the fix config is the preferable D3 candidate.",
+   "pivot_ablation_kernel_limiter_solid": "Kernel and limiter ablations are independent of the boundary confound and are named by the prereg falsification clause -> 可派. Solid-interior ablation is vacuous in the current D2 data: solid_flatplate and base differ by at most 3.5e-9 in ke_roi -> 缓派 until the flatplate_where switch is shown to act."
+  }
+ },
+ "verdict_summary": {
+  "CONFIRMED": 9,
+  "REFUTED": 1,
+  "UNVERIFIABLE": 1,
+  "sub_items_unverifiable": [
+   "K3 attribution (far_field_once vs inlet_sponge)"
+  ],
+  "ids": {
+   "CONFIRMED": [
+    "K1",
+    "K2",
+    "K3",
+    "K6",
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "K11"
+   ],
+   "REFUTED": [
+    "K4"
+   ],
+   "UNVERIFIABLE": [
+    "K5"
+   ]
+  }
+ },
+ "headline": "DONE — CH-D1: 9 CONFIRMED / 1 REFUTED / 1 UNVERIFIABLE",
+ "key_finding": "K4 REFUTED: the A1 splice at step 1870 is a restart artefact (overlap re-run diverges from step 1872 by up to 1.77e-2 in ke_roi; 20-step Nyquist amplitude jumps 5005x at the boundary), so the A1 gate failure and the \"fix excites the mode\" reading are confounded; before step 1870 A1 was ~1.5e4x quieter than B0. D3 with the as-is fp64 config and with the fix config are both 缓派 until the restart reproducibility issue is settled.",
+ "evidence_files": [
+  "docs/suboff_accuracy/CHD1_recompute.json",
+  "tools/suboff_accuracy/chd1_verify.py",
+  "tools/suboff_accuracy/chd1_test_verify.py"
+ ]
+}
