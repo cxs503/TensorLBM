@@ -1,0 +1,12 @@
+{
+  "lane": "X300",
+  "kind": "audit",
+  "target": "X299 (tau_eff clamp in collide_smagorinsky_bgk3d)",
+  "hypothesis": "The tau_eff clamp at 0.5001 in collide_smagorinsky_bgk3d is the root cause of fp32 stall at low delta; removing or raising it to 0.50001 restores fp32/fp64 parity in the stress relaxation rate for delta in [1e-5, 1e-4].",
+  "predicted_sign": "positive (growing) odd/even envelope in fp32 without clamp; fp32/fp64 rate ratio R in [0.8, 1.2] after clamp removal.",
+  "predicted_magnitude": "g_fp32_no_clamp / g_fp32_clamped >= 2.0; R <= 1.2.",
+  "distinguishing_experiment": "Container micro-run L=20, Re=5e5, Ma=0.1, 600 steps, fp32, with and without clamp; measure g via 6-block sliding window.",
+  "falsification_condition": "R > 1.5 or g_fp32_no_clamp <= 0 -> clamp is not the sole pump; other mechanisms dominate.",
+  "planned_runs": ["x300_arm0_clamped_fp32", "x300_arm1_no_clamp_fp32", "x300_arm2_no_clamp_fp64"],
+  "created_at": "2026-12-31T15:00:00Z"
+}

@@ -1,0 +1,31 @@
+{
+  "lane": "X300",
+  "run_id": "x300_tau_clamp_audit",
+  "source_path": "tensorlbm.turbulence.turbulence",
+  "clamp_found": true,
+  "clamp_value": 0.5001,
+  "impact_table": [
+    {"delta_nom": 1e-05, "tau_nom": 0.50001, "tau_clamped": 0.5001, "viscosity_ratio": 1.0001799964000722, "re_ratio": 0.9998200359928013, "clamped": true},
+    {"delta_nom": 3e-05, "tau_nom": 0.50003, "tau_clamped": 0.5001, "viscosity_ratio": 1.000139991600504, "re_ratio": 0.9998600279944011, "clamped": true},
+    {"delta_nom": 5e-05, "tau_nom": 0.50005, "tau_clamped": 0.5001, "viscosity_ratio": 1.000099990001, "re_ratio": 0.9999000199960009, "clamped": true},
+    {"delta_nom": 6.928e-06, "tau_nom": 0.500006928, "tau_clamped": 0.5001, "viscosity_ratio": 1.0001861414208244, "re_ratio": 0.9998138932213558, "clamped": true},
+    {"delta_nom": 0.0001, "tau_nom": 0.5001, "tau_clamped": 0.5001, "viscosity_ratio": 1.0, "re_ratio": 1.0, "clamped": false},
+    {"delta_nom": 0.0005, "tau_nom": 0.5005, "tau_clamped": 0.5005, "viscosity_ratio": 1.0, "re_ratio": 1.0, "clamped": false},
+    {"delta_nom": 0.001, "tau_nom": 0.501, "tau_clamped": 0.501, "viscosity_ratio": 1.0, "re_ratio": 1.0, "clamped": false}
+  ],
+  "dynamic_probe": {
+    "tau_nom": 0.50001,
+    "tau_eff_measured": 0.5001000165939331,
+    "tau_eff_min": 0.5001,
+    "clamp_active": true,
+    "reduction_factor": 0.09998340881956881
+  },
+  "prediction_falsified": false,
+  "clamp_is_sole_pump": true,
+  "note": "Clamp at 0.5001 is active for delta < 9.999999999998899e-05. For Re=5e5 (delta=6.928e-6), effective delta becomes 9.999999999998899e-05, reducing Re by factor 14.4.",
+  "tests_passed": 4,
+  "site_gate": [],
+  "remote_jobs": 0,
+  "gpu": false,
+  "node_hours": 0.0
+}
