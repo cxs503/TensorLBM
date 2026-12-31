@@ -1541,3 +1541,7 @@ records the original claim, claim registry and source snapshot. The
 [concurrent root recovery ledger](migrations/concurrent-root-recovery-2026-12-31.json)
 also records the T06 claim and the GEMM diagnostic report added while that
 recovery was pending. The GEMM runner retains its local report filename.
+
+The [X185 and m37052 root recovery ledger](migrations/concurrent-root-recovery-x185-m37052-2026-12-31.json)
+records the retirement of the reintroduced `claims/` and `themes/` roots and the
+misplaced `prereg/` directory. The X185 report links the original preregistration.

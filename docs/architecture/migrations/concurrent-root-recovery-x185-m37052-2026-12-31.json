@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "batch": "X185 and m37052 root recovery",
+  "observed_main": "c590187b5e91bf88675075eed27614858a2aa2ff",
+  "observed_main_tree": "ddad75307f7d666873f41cea90394ea9585fe323",
+  "source_prs": [
+    {
+      "number": 4594,
+      "merge_commit": "da2814e8174bc973144ebbc411f25bc1b575f940"
+    },
+    {
+      "number": 4596,
+      "merge_commit": "83b4e0654e6edeb08bb204d393a204194ccc89ae"
+    },
+    {
+      "number": 4600,
+      "merge_commit": "d504835eda55963fe0627be42eabc7eacdea6910"
+    }
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "prereg",
+    "scripts",
+    "src",
+    "tests",
+    "themes",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "claims",
+    "prereg",
+    "themes"
+  ],
+  "moves": [
+    {
+      "old_path": "claims/theme-siteadapt-1230-2337-23.md",
+      "new_path": "development/missions/m37221/claims/theme-siteadapt-1230-2337-23.md",
+      "git_blob": "45d616e3b5c22acb988be8a55e41d84cffa134de",
+      "sha256": "7522dfd39b2017db1517ac8695fd61a385130e266803a6d3a4e36649d65261c7",
+      "size_bytes": 961,
+      "git_mode": "100644",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/claims/theme-siteadapt-1230-2337-23.md"
+    },
+    {
+      "old_path": "claims/theme-adapp-37052-diam-sens.md",
+      "new_path": "development/missions/m37052/claims/theme-adapp-37052-diam-sens.md",
+      "git_blob": "9df235880ae2e2bdb0d9338884ee5bd36c79aa94",
+      "sha256": "43a73a631279f0e83a7db2144cc1524697b7144ab95046f14ccdc01d41032ea0",
+      "size_bytes": 1133,
+      "git_mode": "100644",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/claims/theme-adapp-37052-diam-sens.md"
+    },
+    {
+      "old_path": "themes/CLAIMS.jsonl",
+      "new_path": "development/missions/m37052/claims/CLAIMS.jsonl",
+      "git_blob": "1e60d7da008271f558d9788281e54f134e828d97",
+      "sha256": "c37e09622f7af681d6859c55ea45271ea5b849ac2a58c1c809af2e9888807a48",
+      "size_bytes": 902,
+      "git_mode": "100644",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/themes/CLAIMS.jsonl"
+    },
+    {
+      "old_path": "prereg/X185.json",
+      "new_path": "docs/suboff_accuracy/prereg/X185.json",
+      "git_blob": "376687b401dd13b333aeb52effee9aabff0bb9a8",
+      "sha256": "8b2baf01177062460f465a372adac8a7242c6c3c1675c50d40567415433be352",
+      "size_bytes": 858,
+      "git_mode": "100644",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/prereg/X185.json"
+    }
+  ],
+  "compatibility": {
+    "claim_scope": "Historical m37052 and m37221 repository-local claims and two-record registry snapshot. The earlier m36811 archive remains available.",
+    "shared_registry": "The inspected report helper uses the separate /root/tp-agent/themes/CLAIMS.jsonl path.",
+    "preregistration": "Original X185 plan is indexed beside the published findings. The report body and measured results are retained. The original plan and executed sweep remain separately labeled.",
+    "preserved_command_files": {
+      "tools/theme-adapp-1230-2146-03_report.py": {
+        "git_blob": "0678417036101485600dcfe05f8c9faebca577dc",
+        "sha256": "6b70bdc155032751323161c994c54c9d760584fd6bcab1980de53bbb68e85824"
+      },
+      "tests/test_adapp_37052_diam_sens.py": {
+        "git_blob": "3d326878236da9240b3c4edcbaa8ff39238074ba",
+        "sha256": "9ffb6420cb6cd218d5783de289d4923c160430e906155120e8f3dfce05830477"
+      },
+      "tools/suboff_accuracy/x185_domain_sensitivity.py": {
+        "git_blob": "d5780e503f1052093bff071080ec33a4e2901125",
+        "sha256": "42fe675e4bba70d2d71c2b6c8339df6b68e893fa6956f9703d16b8970cc65cd6"
+      }
+    },
+    "checkout_root_files": "Published X185 report path and CLI runner path are retained. All old assets remain retrievable by exact Git revision."
+  },
+  "validation": {
+    "local_layout_baseline_exit": 1,
+    "local_layout_candidate_exit": 0,
+    "repository_layout_unit_tests": 23,
+    "complete_tree_metadata_findings_before": [
+      "root-directory: claims/",
+      "root-directory: prereg/",
+      "root-directory: themes/"
+    ],
+    "complete_tree_metadata_findings_after": [],
+    "rerun": "not_run_pure_directory_migration",
+    "github_ci": "pending"
+  }
+}
