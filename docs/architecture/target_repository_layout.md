@@ -1552,3 +1552,8 @@ remain searchable from their existing reports.
 
 The [native source import compatibility receipt](migrations/native-source-import-compatibility-2026-12-31.json)
 records the CPU replay of the boundary and turbulence aliases and the D3Q27 compatibility shims.
+
+The [m37070 root recovery ledger](migrations/m37070-root-recovery-2026-12-31.json)
+indexes the original X256 mission claim and claim registry snapshot. The
+[X256 audit report](../suboff_accuracy/X256_audit.md) retains its original
+URL. Its reported verdict is not a real SUBOFF rerun receipt.

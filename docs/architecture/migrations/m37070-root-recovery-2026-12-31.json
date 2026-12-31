@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "batch": "m37070 X256 mission claims root recovery",
+  "observed_main": "943ed26a9a7793ad4d2c2fc28d25ea4422015378",
+  "observed_main_tree": "2735ebde14d678a3e77bc82c2c71e5f2ed8bba95",
+  "source_prs": [
+    {
+      "number": 4618,
+      "merge_commit": "943ed26a9a7793ad4d2c2fc28d25ea4422015378"
+    }
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "themes",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "claims",
+    "themes"
+  ],
+  "entries": [
+    {
+      "old_path": "claims/theme-suboff-1230-2103-74.md",
+      "new_path": "development/missions/m37070/claims/theme-suboff-1230-2103-74.md",
+      "git_blob": "5ad9e21515a8f158471938ea408474ba1870b1e9",
+      "size_bytes": 983,
+      "git_mode": "100644",
+      "sha256": "f0b9a48fcf67910add08fcd39a657de7801662653e9668cba84d4256a50b9c9d",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/943ed26a9a7793ad4d2c2fc28d25ea4422015378/claims/theme-suboff-1230-2103-74.md"
+    },
+    {
+      "old_path": "themes/CLAIMS.jsonl",
+      "new_path": "development/missions/m37070/claims/CLAIMS.jsonl",
+      "git_blob": "3e202726118bb6f410670aad93809890079b250c",
+      "size_bytes": 968,
+      "git_mode": "100644",
+      "sha256": "d2c5b4b5643ca57bfd1479cd4eff3f124eff207acd4ac34eb36653b1cbe19638",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/943ed26a9a7793ad4d2c2fc28d25ea4422015378/themes/CLAIMS.jsonl"
+    }
+  ],
+  "compatibility": {
+    "claim_registry": "The full two-row snapshot is preserved. Its m36811 row matches the historical per-mission snapshot byte-for-byte.",
+    "runtime_dependencies": "The X256 audit CLI reads input supplied through --input and does not read mission claims. The AD_APP historical report helper reads a separate absolute agent-workspace registry, not the repository registry.",
+    "old_paths": "The old repository paths remain retrievable through the observed main commit linked for each entry. The path references inside the archived claim text describe its original context.",
+    "retained_paths": {
+      "development/missions/m36811/claims/CLAIMS.jsonl": "e96807d8ac4a868f15881221248e382be16c62d3",
+      "benchmarks/LBM-SUBOFF-BENCH/case.json": "4f29d0f5a04c2c75a0e5db36ba5ca79fe6471117",
+      "tools/suboff_accuracy/x256_audit.py": "ab5c6d55fffaadeaee6e490cb03faa47fb5d7fc2",
+      "docs/suboff_accuracy/X256_audit.md": "f47a80fdcff2927fea607462a5cc1eb6481bbffa",
+      "docs/suboff_accuracy/X256_audit.json": "cb0b4e6f3fea8b6e51c034a7f0f1672db4b3f528",
+      "tools/theme-adapp-1230-2146-03_report.py": "0678417036101485600dcfe05f8c9faebca577dc"
+    },
+    "scientific_evidence": "The linked X256 report records a 500-sample analysis. This migration does not establish that the samples came from a real G1 run and does not assign a scientific verdict."
+  },
+  "validation": {
+    "baseline_scoped_layout_exit": 1,
+    "candidate_scoped_layout_exit": 0,
+    "layout_tests": 23,
+    "byte_identical_moves": 2,
+    "baseline_full_tree_entries": 26632,
+    "full_tree_metadata_findings_before": [
+      "root-directory: claims/",
+      "root-directory: themes/"
+    ],
+    "full_tree_metadata_findings_after": [],
+    "github_ci": "pending",
+    "scientific_acceptance": "not_evaluated"
+  }
+}
