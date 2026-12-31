@@ -1,0 +1,75 @@
+{
+  "task_key": "theme-adapp-1231-1730-53",
+  "part_a_static": {
+    "n_rows": 4,
+    "g_ad_column_all_identical": true,
+    "g_ad_column_value": -95.50743917870153,
+    "g_scaled_column_all_identical": false,
+    "n_distinct_g_ad_true": 4,
+    "true_rows": [
+      {
+        "parameter": "r_over_l",
+        "theta0": 0.15,
+        "g_ad_in_json": -95.50743917870153,
+        "g_scaled_in_json": 1108.7755357724907,
+        "g_ad_true_from_scaled": 7391.8369051499385,
+        "self_consistent": true
+      },
+      {
+        "parameter": "l_over_d_mult",
+        "theta0": 1.0,
+        "g_ad_in_json": -95.50743917870153,
+        "g_scaled_in_json": -989.1102883562803,
+        "g_ad_true_from_scaled": -989.1102883562803,
+        "self_consistent": true
+      },
+      {
+        "parameter": "stern_len_mult",
+        "theta0": 1.0,
+        "g_ad_in_json": -95.50743917870153,
+        "g_scaled_in_json": -95.50743917870153,
+        "g_ad_true_from_scaled": -95.50743917870153,
+        "self_consistent": true
+      },
+      {
+        "parameter": "nose_len_mult",
+        "theta0": 1.0,
+        "g_ad_in_json": -95.50743917870153,
+        "g_scaled_in_json": -57.459428165927704,
+        "g_ad_true_from_scaled": -57.459428165927704,
+        "self_consistent": true
+      }
+    ]
+  },
+  "part_b_dynamic": {
+    "n_distinct_g_ad": 4,
+    "rows": [
+      {
+        "parameter": "r_over_l",
+        "g_ad_reextracted": 7391.8369051499385,
+        "g_fd_reextracted": 7391.836848372198,
+        "rel_err": 7.681140877290836e-09
+      },
+      {
+        "parameter": "l_over_d_mult",
+        "g_ad_reextracted": -989.1102883562803,
+        "g_fd_reextracted": -989.1103101051613,
+        "rel_err": 2.1988327499966855e-08
+      },
+      {
+        "parameter": "nose_len_mult",
+        "g_ad_reextracted": -57.459428165927704,
+        "g_fd_reextracted": -57.45942753037525,
+        "rel_err": 1.1060890677446407e-08
+      },
+      {
+        "parameter": "stern_len_mult",
+        "g_ad_reextracted": -95.50743917870153,
+        "g_fd_reextracted": -95.50745092838042,
+        "rel_err": 1.230237036122196e-07
+      }
+    ]
+  },
+  "part_b_ok": true,
+  "dynamic_matches_static_true": true
+}

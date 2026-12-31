@@ -1,0 +1,16 @@
+# absolute paths normalised to repository-relative form
+...............                                                          [100%]
+=============================== warnings summary ===============================
+tests/test_theme-adapp-1231-1719-48_t09_ranking_audit.py::test_hull_params_mirror
+  <site-packages>/pyparsing/core.py:26: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+
+tests/test_theme-adapp-1231-1719-48_t09_ranking_audit.py::test_hull_params_mirror
+  src/tensorlbm/boundary/boundaries.py:783: DeprecationWarning: invalid escape sequence '\p'
+    """Zero-gradient (Neumann) outlet boundary condition (D2Q9).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+15 passed, 2 warnings in 17.14s
+rc_audit=0

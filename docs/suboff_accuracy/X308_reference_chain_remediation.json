@@ -1,0 +1,262 @@
+{
+  "schema": "suboff-accuracy-x308-remediation/v1",
+  "generated_by": "tools/suboff_accuracy/x308_remediate_artifacts.py",
+  "appended_hull_reference": 0.003667,
+  "appended_hull_rel_tol": 0.001,
+  "scope_policy": "consumer-scope artifacts are remediated in place by the accompanying patch; frozen archive snapshots and evidence copies of earlier lanes are declared superseded and are not rewritten",
+  "artifacts": [
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "scope": "consumer",
+      "mode": "in_place_patch",
+      "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 5.92,
+      "anchor_RT_N": 87.4,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 2949.0272413706184,
+      "corrected_ct_reference": 0.0031420662705313055,
+      "corrected_reference_error_pct": 3458.417274316576,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.11180782894106057,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "scope": "consumer",
+      "mode": "in_place_patch",
+      "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 5.92,
+      "anchor_RT_N": 87.4,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 2031.1754638432787,
+      "corrected_ct_reference": 0.0031420662705313055,
+      "corrected_reference_error_pct": 2387.223296086568,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.07815020425913304,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "scope": "consumer",
+      "mode": "in_place_patch",
+      "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 11.84,
+      "anchor_RT_N": 332.9,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 1943.2222934989222,
+      "corrected_ct_reference": 0.002991973287928694,
+      "corrected_reference_error_pct": 2404.1988778741775,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.07492496150260548,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "scope": "consumer",
+      "mode": "in_place_patch",
+      "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 16.0,
+      "anchor_RT_N": 576.9,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 2506.030465213586,
+      "corrected_ct_reference": 0.002839277854784622,
+      "corrected_reference_error_pct": 1163.5347782818374,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.035875263147258175,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "scope": "archive",
+      "mode": "superseded",
+      "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 5.92,
+      "anchor_RT_N": 87.4,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 2949.0272413706184,
+      "corrected_ct_reference": 0.0031420662705313055,
+      "corrected_reference_error_pct": 3458.417274316576,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.11180782894106057,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "scope": "archive",
+      "mode": "superseded",
+      "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 5.92,
+      "anchor_RT_N": 87.4,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 2031.1754638432787,
+      "corrected_ct_reference": 0.0031420662705313055,
+      "corrected_reference_error_pct": 2387.223296086568,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.07815020425913304,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "scope": "archive",
+      "mode": "superseded",
+      "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 11.84,
+      "anchor_RT_N": 332.9,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 1943.2222934989222,
+      "corrected_ct_reference": 0.002991973287928694,
+      "corrected_reference_error_pct": 2404.1988778741775,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.07492496150260548,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "scope": "archive",
+      "mode": "superseded",
+      "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 16.0,
+      "anchor_RT_N": 576.9,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003667,
+      "stored_reference_error_pct": 2506.030465213586,
+      "corrected_ct_reference": 0.002839277854784622,
+      "corrected_reference_error_pct": 1163.5347782818374,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.035875263147258175,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "docs/suboff_accuracy/x52_fixed/S0-A1-G0_x52_fixed.json",
+      "scope": "docs",
+      "mode": "superseded",
+      "sha256": "373ba11e7ab87aefc32fedd3a574d936c8ac4bef3cdd96840d9e2a4a7906f27d",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 5.92,
+      "anchor_RT_N": 87.4,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003142,
+      "stored_reference_error_pct": 2949.0272413706184,
+      "corrected_ct_reference": 0.0031420662705313055,
+      "corrected_reference_error_pct": 3458.417274316576,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.11180782894106057,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "docs/suboff_accuracy/x52_fixed/S0-A1_x52_fixed.json",
+      "scope": "docs",
+      "mode": "superseded",
+      "sha256": "bd32985bab0832929e8d35ce9f35dee684d12fc366fdfffda4670754199061ad",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 5.92,
+      "anchor_RT_N": 87.4,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003142,
+      "stored_reference_error_pct": 2031.1754638432787,
+      "corrected_ct_reference": 0.0031420662705313055,
+      "corrected_reference_error_pct": 2387.223296086568,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.07815020425913304,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "docs/suboff_accuracy/x52_fixed/S0-A3_x52_fixed.json",
+      "scope": "docs",
+      "mode": "superseded",
+      "sha256": "65f58e694c5e6f46597b1ca9bc33a7c620e04c5cfe43e932f8a990baef33da4c",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 11.84,
+      "anchor_RT_N": 332.9,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003142,
+      "stored_reference_error_pct": 1943.2222934989222,
+      "corrected_ct_reference": 0.002991973287928694,
+      "corrected_reference_error_pct": 2404.1988778741775,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.07492496150260548,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    },
+    {
+      "path": "docs/suboff_accuracy/x52_fixed/S0-A5_x52_fixed.json",
+      "scope": "docs",
+      "mode": "superseded",
+      "sha256": "ade17d2dd16978fdc6fbe624fb55d770a1e6a507714550bc063c8cccee5038f6",
+      "hull_type": "BARE_HULL",
+      "anchor_speed_kn": 16.0,
+      "anchor_RT_N": 576.9,
+      "normalisation": {
+        "rho_kg_m3": 1000.0,
+        "wsa_m2": 5.998,
+        "formula": "C_T = R_T / (0.5 rho V^2 S)"
+      },
+      "stored_ct_reference": 0.003142,
+      "stored_reference_error_pct": 2506.030465213586,
+      "corrected_ct_reference": 0.002839277854784622,
+      "corrected_reference_error_pct": 1163.5347782818374,
+      "numerator_field": "result.Ct_cv",
+      "numerator": 0.035875263147258175,
+      "reference_basis": "in-repo tow-tank registry, configuration 1 (bare hull), point at the artifact's own declared anchor speed"
+    }
+  ],
+  "skipped": []
+}

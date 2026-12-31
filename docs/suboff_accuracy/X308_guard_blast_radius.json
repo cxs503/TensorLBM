@@ -1,0 +1,87 @@
+{
+  "schema": "suboff-accuracy-x308-guard-blast-radius/v1",
+  "question": "does the proposed source guard alone break the existing bare-hull AMR tests?",
+  "patches": [
+    "docs/suboff_accuracy/X308_amr_guard.patch",
+    "docs/suboff_accuracy/X308_amr_guard_callsites.patch"
+  ],
+  "reproduce": [
+    "python3 tools/suboff_accuracy/x308_guard_blast_radius.py build --tree <tmp>/srconly --patches docs/suboff_accuracy/X308_amr_guard.patch",
+    "python3 tools/suboff_accuracy/x308_guard_blast_radius.py run --tree <tmp>/srconly --mode patched",
+    "python3 tools/suboff_accuracy/x308_guard_blast_radius.py build --tree <tmp>/both",
+    "python3 tools/suboff_accuracy/x308_guard_blast_radius.py run --tree <tmp>/both --mode patched",
+    "python3 tools/suboff_accuracy/x308_guard_blast_radius.py run --tree <tmp>/both --mode current"
+  ],
+  "current_tree_control": {
+    "mode": "current",
+    "files": {
+      "tests/test_suboff_amr_observer_bracket.py": {
+        "rc": 0,
+        "summary": "8 passed, 1 skipped, 1 warning in 14.95s",
+        "failures": [],
+        "value_errors": []
+      },
+      "tests/test_suboff_amr_wallmodel_runner_f5.py": {
+        "rc": 0,
+        "summary": "11 passed, 1 warning in 13.96s",
+        "failures": [],
+        "value_errors": []
+      }
+    }
+  },
+  "source_guard_only": {
+    "mode": "patched",
+    "files": {
+      "tests/test_suboff_amr_observer_bracket.py": {
+        "rc": 1,
+        "summary": "4 failed, 4 passed, 1 skipped, 1 warning in 4.35s",
+        "failures": [
+          "FAILED tests/test_suboff_amr_observer_bracket.py::test_legacy_mode_stores_exact_zeros_and_no_new_keys",
+          "FAILED tests/test_suboff_amr_observer_bracket.py::test_full_step_mode_captures_injection_and_populates_leaf_ledger",
+          "FAILED tests/test_suboff_amr_observer_bracket.py::test_full_step_mode_changes_no_physics_legacy_series_bitwise",
+          "FAILED tests/test_suboff_amr_observer_bracket.py::test_observer_mode_validation_and_empty_mailbox_read_nan"
+        ],
+        "value_errors": [
+          "E   ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+          "src/tensorlbm/suboff_amr_wallmodel_runner.py:288: ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+          "E   ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+          "src/tensorlbm/suboff_amr_wallmodel_runner.py:288: ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly"
+        ]
+      },
+      "tests/test_suboff_amr_wallmodel_runner_f5.py": {
+        "rc": 1,
+        "summary": "5 failed, 6 passed, 1 warning in 5.16s",
+        "failures": [
+          "FAILED tests/test_suboff_amr_wallmodel_runner_f5.py::test_config_validate_rejects_bad_seal_settings",
+          "FAILED tests/test_suboff_amr_wallmodel_runner_f5.py::test_hybrid_switches_run_finite",
+          "FAILED tests/test_suboff_amr_wallmodel_runner_f5.py::test_run_loop_default_passes_hook_none",
+          "FAILED tests/test_suboff_amr_wallmodel_runner_f5.py::test_pre_restrict_hook_forwarding_contract",
+          "FAILED tests/test_suboff_amr_wallmodel_runner_f5.py::test_inert_hook_preserves_legacy_result"
+        ],
+        "value_errors": [
+          "E   ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+          "src/tensorlbm/suboff_amr_wallmodel_runner.py:288: ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+          "E   ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+          "src/tensorlbm/suboff_amr_wallmodel_runner.py:288: ValueError: bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly"
+        ]
+      }
+    }
+  },
+  "source_guard_plus_call_sites": {
+    "mode": "patched",
+    "files": {
+      "tests/test_suboff_amr_observer_bracket.py": {
+        "rc": 0,
+        "summary": "8 passed, 1 skipped, 1 warning in 13.11s",
+        "failures": [],
+        "value_errors": []
+      },
+      "tests/test_suboff_amr_wallmodel_runner_f5.py": {
+        "rc": 0,
+        "summary": "11 passed, 1 warning in 15.34s",
+        "failures": [],
+        "value_errors": []
+      }
+    }
+  }
+}

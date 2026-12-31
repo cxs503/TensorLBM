@@ -1,0 +1,221 @@
+{
+  "schema": "suboff-accuracy-x308-remediation-verification/v1",
+  "patches": {
+    "docs/suboff_accuracy/X308_amr_guard.patch": {
+      "git_apply_check_rc": 0,
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X308_amr_guard_callsites.patch": {
+      "git_apply_check_rc": 0,
+      "stderr_tail": ""
+    },
+    "docs/suboff_accuracy/X308_artifact_reference_fix.patch": {
+      "git_apply_check_rc": 0,
+      "stderr_tail": ""
+    }
+  },
+  "source_patch_apply": {
+    "cmd": "patch -p1 --batch --forward -i <repo>/docs/suboff_accuracy/X308_amr_guard.patch",
+    "rc": 0,
+    "stdout_tail": "patching file src/tensorlbm/suboff_amr_wallmodel_runner.py\n",
+    "stderr_tail": ""
+  },
+  "gate_current_tree": {
+    "rc": 1,
+    "n_blocking": 15,
+    "n_violations": 32,
+    "clauses": [
+      "anchor_provenance",
+      "artifact_reference",
+      "config_guard",
+      "config_guard_divergence",
+      "derived_field"
+    ],
+    "n_artifacts": 12
+  },
+  "gate_remediated_tree": {
+    "rc": 0,
+    "n_blocking": 0,
+    "n_violations": 17,
+    "clauses": [
+      "anchor_provenance",
+      "artifact_reference",
+      "derived_field"
+    ],
+    "n_artifacts": 12,
+    "non_blocking": [
+      {
+        "clause": "artifact_reference",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "superseded": true
+      },
+      {
+        "clause": "artifact_reference",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "superseded": true
+      },
+      {
+        "clause": "artifact_reference",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "superseded": true
+      },
+      {
+        "clause": "artifact_reference",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "superseded": true
+      },
+      {
+        "clause": "derived_field",
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A1-G0_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "derived_field",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A1-G0_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A1_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "derived_field",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A1_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A3_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "derived_field",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A3_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "anchor_provenance",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A5_x52_fixed.json",
+        "superseded": true
+      },
+      {
+        "clause": "derived_field",
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A5_x52_fixed.json",
+        "superseded": true
+      }
+    ]
+  },
+  "guard_probe_table_patched": {
+    "table": {
+      "SuboffWallModelLesConfig": [
+        {
+          "value": 0.003667,
+          "outcome": "rejected",
+          "message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+          "in_appended_band": true
+        },
+        {
+          "value": 0.0036670000001,
+          "outcome": "rejected",
+          "message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+          "in_appended_band": true
+        },
+        {
+          "value": 0.003668,
+          "outcome": "rejected",
+          "message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+          "in_appended_band": true
+        },
+        {
+          "value": 0.0036743,
+          "outcome": "accepted",
+          "message": "",
+          "in_appended_band": false
+        },
+        {
+          "value": 0.0036633,
+          "outcome": "accepted",
+          "message": "",
+          "in_appended_band": false
+        },
+        {
+          "value": 0.003142,
+          "outcome": "accepted",
+          "message": "",
+          "in_appended_band": false
+        }
+      ],
+      "SuboffAMRWallModelConfig": [
+        {
+          "value": 0.003667,
+          "outcome": "rejected",
+          "message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+          "in_appended_band": true
+        },
+        {
+          "value": 0.0036670000001,
+          "outcome": "rejected",
+          "message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+          "in_appended_band": true
+        },
+        {
+          "value": 0.003668,
+          "outcome": "rejected",
+          "message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct",
+          "in_appended_band": true
+        },
+        {
+          "value": 0.0036743,
+          "outcome": "accepted",
+          "message": "",
+          "in_appended_band": false
+        },
+        {
+          "value": 0.0036633,
+          "outcome": "accepted",
+          "message": "",
+          "in_appended_band": false
+        },
+        {
+          "value": 0.003142,
+          "outcome": "accepted",
+          "message": "",
+          "in_appended_band": false
+        }
+      ]
+    },
+    "violations": []
+  },
+  "existing_tests_note": "the blast radius on the existing bare-hull AMR tests is measured by tools/suboff_accuracy/x308_guard_blast_radius.py",
+  "verdict": {
+    "gate_fails_closed_on_current_tree": true,
+    "gate_clean_on_remediated_tree": true,
+    "patches_apply": true
+  }
+}

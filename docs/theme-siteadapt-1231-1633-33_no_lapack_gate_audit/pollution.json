@@ -1,0 +1,92 @@
+{
+  "merged": {
+    "after": {
+      "current_count": 4,
+      "missing": [
+        "lbm.collision.bgk.d2q9",
+        "lbm.collision.bgk.d3q27",
+        "lbm.collision.cascaded.d3q19",
+        "lbm.collision.cascaded.d3q27",
+        "lbm.collision.kbc.d3q19",
+        "lbm.collision.kbc.d3q27",
+        "lbm.collision.mrt.d2q9",
+        "lbm.collision.mrt.d3q27",
+        "lbm.collision.rlbm.d3q27",
+        "lbm.collision.trt.d3q27"
+      ],
+      "missing_count": 10,
+      "snapshot_count": 14,
+      "snapshot_imported": [
+        "solver3d",
+        "d3q27",
+        "solver",
+        "cascaded_collision",
+        "entropic_kbc"
+      ]
+    },
+    "returncode": 1,
+    "snapshot_count": 14,
+    "snapshot_imported": [
+      "solver3d",
+      "d3q27",
+      "solver",
+      "cascaded_collision",
+      "entropic_kbc"
+    ],
+    "statuses": {
+      "test_collide_mrt3d_callable": "PASSED",
+      "test_import_without_lapack": "PASSED",
+      "test_inverse_identity_residual": "PASSED",
+      "test_m_d3q19_data_finite": "PASSED",
+      "test_m_d3q19_inv_data_finite": "PASSED",
+      "test_module_identity_preserved": "FAILED",
+      "test_registry_state_preserved": "FAILED"
+    },
+    "tail": "ests/test_audit_check.py::test_module_identity_preserved FAILED         [100%]\n\n=================================== FAILURES ===================================\nE   AssertionError: 10 capability ids lost: ['lbm.collision.bgk.d2q9', 'lbm.collision.bgk.d3q27', 'lbm.collision.cascaded.d3q19', 'lbm.collision.cascaded.d3q27', 'lbm.collision.kbc.d3q19']\n    assert not ['lbm.collision.bgk.d2q9', 'lbm.collision.bgk.d3q27', 'lbm.collision.cascaded.d3q19', 'lbm.collision.cascaded.d3q27', 'lbm.collision.kbc.d3q19', 'lbm.collision.kbc.d3q27', ...]\n<tree><path>:38: AssertionError: 10 capability ids lost: ['lbm.collision.bgk.d2q9', 'lbm.collision.bgk.d3q27', 'lbm.collision.cascaded.d3q19', 'lbm.collision.cascaded.d3q27', 'lbm.collision.kbc.d3q19']\nE   AssertionError: assert 140731755163664 == 140737188121072\n     +  where 140731755163664 = id(<module 'tensorlbm.solver3d' from '<tree><path>'>)\n<tree><path>:46: AssertionError: assert 140731755163664 == 140737188121072\n=============================== warnings summary ===============================\n<path>:14\n  <path>:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https:/<path>#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https:/<path>\n=========================== short test summary info ============================\nFAILED tests/test_audit_check.py::test_registry_state_preserved - AssertionEr...\nFAILED tests/test_audit_check.py::test_module_identity_preserved - AssertionE...\n==================== 2 failed, 5 passed, 1 warning in 4.43s ====================\n"
+  },
+  "preexisting": {
+    "after": {
+      "current_count": 4,
+      "missing": [
+        "lbm.collision.bgk.d2q9",
+        "lbm.collision.bgk.d3q27",
+        "lbm.collision.cascaded.d3q19",
+        "lbm.collision.cascaded.d3q27",
+        "lbm.collision.kbc.d3q19",
+        "lbm.collision.kbc.d3q27",
+        "lbm.collision.mrt.d2q9",
+        "lbm.collision.mrt.d3q27",
+        "lbm.collision.rlbm.d3q27",
+        "lbm.collision.trt.d3q27"
+      ],
+      "missing_count": 10,
+      "snapshot_count": 14,
+      "snapshot_imported": [
+        "solver3d",
+        "d3q27",
+        "solver",
+        "cascaded_collision",
+        "entropic_kbc"
+      ]
+    },
+    "returncode": 1,
+    "snapshot_count": 14,
+    "snapshot_imported": [
+      "solver3d",
+      "d3q27",
+      "solver",
+      "cascaded_collision",
+      "entropic_kbc"
+    ],
+    "statuses": {
+      "test_inverse_f64_no_lapack": "PASSED",
+      "test_module_identity_preserved": "FAILED",
+      "test_rank_f64_no_lapack": "PASSED",
+      "test_registry_state_preserved": "FAILED",
+      "test_singular_values_numerical_equivalence": "PASSED",
+      "test_singular_values_pure_torch_no_lapack": "PASSED",
+      "test_solver3d_import_no_lapack": "PASSED"
+    },
+    "tail": "ests/test_audit_check.py::test_module_identity_preserved FAILED         [100%]\n\n=================================== FAILURES ===================================\nE   AssertionError: 10 capability ids lost: ['lbm.collision.bgk.d2q9', 'lbm.collision.bgk.d3q27', 'lbm.collision.cascaded.d3q19', 'lbm.collision.cascaded.d3q27', 'lbm.collision.kbc.d3q19']\n    assert not ['lbm.collision.bgk.d2q9', 'lbm.collision.bgk.d3q27', 'lbm.collision.cascaded.d3q19', 'lbm.collision.cascaded.d3q27', 'lbm.collision.kbc.d3q19', 'lbm.collision.kbc.d3q27', ...]\n<tree><path>:38: AssertionError: 10 capability ids lost: ['lbm.collision.bgk.d2q9', 'lbm.collision.bgk.d3q27', 'lbm.collision.cascaded.d3q19', 'lbm.collision.cascaded.d3q27', 'lbm.collision.kbc.d3q19']\nE   AssertionError: assert 140731793343408 == 140737225149632\n     +  where 140731793343408 = id(<module 'tensorlbm.solver3d' from '<tree><path>'>)\n<tree><path>:46: AssertionError: assert 140731793343408 == 140737225149632\n=============================== warnings summary ===============================\n<path>:14\n  <path>:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https:/<path>#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https:/<path>\n=========================== short test summary info ============================\nFAILED tests/test_audit_check.py::test_registry_state_preserved - AssertionEr...\nFAILED tests/test_audit_check.py::test_module_identity_preserved - AssertionE...\n==================== 2 failed, 5 passed, 1 warning in 5.13s ====================\n"
+  }
+}

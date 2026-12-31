@@ -39,11 +39,11 @@
       "trend_pct": 80.69394971060922,
       "ci95_pct_ftt_blocks": null,
       "extension": {
-        "min_additional_steps": 8800,
-        "target_post_warmup_steps": 8000,
-        "target_total_steps": 10000,
         "statistical_success_guaranteed": false,
-        "target_warmup_steps": 2000
+        "target_total_steps": 10000,
+        "min_additional_steps": 8800,
+        "target_warmup_steps": 2000,
+        "target_post_warmup_steps": 8000
       },
       "legacy_x200_estimate_steps": 8000,
       "correction_steps": 800,
@@ -69,11 +69,11 @@
       "trend_pct": 15.392834359669902,
       "ci95_pct_ftt_blocks": null,
       "extension": {
-        "min_additional_steps": 12134,
-        "target_post_warmup_steps": 10667,
-        "target_total_steps": 13334,
         "statistical_success_guaranteed": false,
-        "target_warmup_steps": 2667
+        "target_total_steps": 13334,
+        "min_additional_steps": 12134,
+        "target_warmup_steps": 2667,
+        "target_post_warmup_steps": 10667
       },
       "legacy_x200_estimate_steps": 10667,
       "correction_steps": 1467,
@@ -99,11 +99,11 @@
       "trend_pct": 183.18300627338363,
       "ci95_pct_ftt_blocks": null,
       "extension": {
-        "min_additional_steps": 12134,
-        "target_post_warmup_steps": 10667,
-        "target_total_steps": 13334,
         "statistical_success_guaranteed": false,
-        "target_warmup_steps": 2667
+        "target_total_steps": 13334,
+        "min_additional_steps": 12134,
+        "target_warmup_steps": 2667,
+        "target_post_warmup_steps": 10667
       },
       "legacy_x200_estimate_steps": 10667,
       "correction_steps": 1467,
@@ -129,11 +129,11 @@
       "trend_pct": 261.4326310056628,
       "ci95_pct_ftt_blocks": null,
       "extension": {
-        "min_additional_steps": 12134,
-        "target_post_warmup_steps": 10667,
-        "target_total_steps": 13334,
         "statistical_success_guaranteed": false,
-        "target_warmup_steps": 2667
+        "target_total_steps": 13334,
+        "min_additional_steps": 12134,
+        "target_warmup_steps": 2667,
+        "target_post_warmup_steps": 10667
       },
       "legacy_x200_estimate_steps": 10667,
       "correction_steps": 1467,
