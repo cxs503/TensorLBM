@@ -279,6 +279,10 @@ def _validate_population(f: torch.Tensor) -> None:
         raise ValueError(f"f must contain real floating-point populations; got {f.dtype}")
 
 
+class _GeometryTypeError(TypeError, ValueError):
+    """Non-tensor geometry error compatible with both public exception contracts."""
+
+
 def _validate_mask(mask: torch.Tensor, f: torch.Tensor) -> None:
     """Validate the hard-solid mask contract without breaking autograd.
 
@@ -289,9 +293,9 @@ def _validate_mask(mask: torch.Tensor, f: torch.Tensor) -> None:
     turn an invalid mask into an empty (identity) geometry.
     """
     if not isinstance(mask, torch.Tensor):
-        raise ValueError("mask must be a boolean torch.Tensor")
+        raise _GeometryTypeError("mask must be a boolean torch.Tensor")
     if mask.dtype != torch.bool:
-        raise ValueError("mask must have dtype torch.bool")
+        raise ValueError("mask must have dtype torch.bool; mask must be boolean")
     if mask.layout != torch.strided or mask.is_nested:
         raise ValueError("mask must be a dense strided tensor")
     expected = tuple(f.shape[1:])
@@ -321,6 +325,35 @@ def _validate_fluid_weight_tensor(weight: torch.Tensor, f: torch.Tensor) -> None
     expected = tuple(f.shape[1:])
     if weight.ndim != 3 or tuple(weight.shape) != expected:
         raise ValueError(f"fluid weight must have shape {expected}; got {tuple(weight.shape)}")
+
+
+def _validate_geometry_tensor(
+    value: torch.Tensor,
+    f: torch.Tensor,
+    name: str,
+    *,
+    boolean: bool = False,
+) -> None:
+    """Validate a spatial geometry field before dtype conversion or broadcasting.
+
+    Real fluid-weight fields delegate to the main-line validator so its dense,
+    floating-point, exact-grid contract remains the single source of truth.
+    The boolean form is retained for callers that need the generic geometry
+    contract; hard masks continue to use the stronger dedicated validator.
+    """
+    if not boolean:
+        _validate_fluid_weight_tensor(value, f)
+        return
+    if not isinstance(value, torch.Tensor):
+        raise TypeError(f"{name} must be a torch.Tensor, got {type(value).__name__}")
+    if value.dtype != torch.bool:
+        raise ValueError(f"{name} must be boolean, got {value.dtype}")
+    expected = tuple(f.shape[1:])
+    if value.ndim != 3 or tuple(value.shape) != expected:
+        raise ValueError(
+            f"{name} must have shape (nz, ny, nx) matching f {expected}, "
+            f"got {tuple(value.shape)}"
+        )
 
 
 def moment_matrices(
@@ -1323,6 +1356,20 @@ def differentiable_step_gemm(
         from .theme_adapp_1229_2056_93_forced_step import collide_gemm_forced, validate_force
 
         force = validate_force(force, tuple(f.shape[1:]), f.dtype, f.device)
+    # Validate geometry before collision or band planning.  The main-line
+    # fluid-weight validator remains the single implementation of the real,
+    # dense, exact-grid contract; this only moves it ahead of the kernel work.
+    w = None
+    if weight is not None:
+        _validate_geometry_tensor(weight, f, "weight")
+        w = weight.to(dtype=f.dtype, device=f.device)
+        _validate_fluid_weight(w)
+    elif soft is not None:
+        w = soft.fluid_weight(f.shape[1], f.shape[2], f.shape[3], dtype=f.dtype, device=f.device)
+        _validate_geometry_tensor(w, f, "fluid weight")
+        _validate_fluid_weight(w)
+    elif mask is not None:
+        w = 1.0 - mask.to(dtype=f.dtype)
     k = kernels(tau, dtype=f.dtype, device=f.device)
     if force is None:
         f_col = _collide_step(
@@ -1344,17 +1391,6 @@ def differentiable_step_gemm(
             split=form == "split",
             backward_precision=backward_precision,
         )
-    w = None
-    if weight is not None:
-        _validate_fluid_weight_tensor(weight, f)
-        w = weight.to(dtype=f.dtype, device=f.device)
-    elif soft is not None:
-        w = soft.fluid_weight(f.shape[1], f.shape[2], f.shape[3], dtype=f.dtype, device=f.device)
-        _validate_fluid_weight_tensor(w, f)
-    elif mask is not None:
-        w = 1.0 - mask.to(dtype=f.dtype)
-    if w is not None and (weight is not None or soft is not None):
-        _validate_fluid_weight(w)
     if isinstance(band, str):
         if band != "auto":
             raise ValueError(f"band must be 'auto' or a BandPlan, got {band!r}")

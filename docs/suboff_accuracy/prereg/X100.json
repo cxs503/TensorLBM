@@ -1,0 +1,12 @@
+{
+  "lane": "X100",
+  "kind": "hypothesis",
+  "target": "H5",
+  "hypothesis": "阶梯几何离散化误差 C_T(L) 随 L 增加以 L^(-p) 衰减，p≈1.0-1.5；L≥40 时相对光滑参考的 C_T 偏差可降至 <2%。",
+  "predicted_sign": "positive (C_T decreases as L increases)",
+  "predicted_magnitude": "p ≈ 1.2; L=40 相对 L=20 的 C_T 降幅约 1.5-2.5%",
+  "distinguishing_experiment": "L=20/30/40 三档容器微算例（L≤40，50步），固定 Re=1000, Ma=0.06, BGK, 解析法向，统计定常门判定",
+  "falsification_condition": "C_T 不随 L 单调下降，或 L=40 相对 L=20 降幅 <0.5%",
+  "planned_runs": "x100_staircase_error.py --L 20 30 40 --steps 50",
+  "created_at": "2026-12-30T23:00:00Z"
+}

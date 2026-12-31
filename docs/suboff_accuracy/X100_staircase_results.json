@@ -1,0 +1,41 @@
+[
+  {
+    "L": 10,
+    "C_T": 2.4400914602488125e-05,
+    "stationary": false,
+    "rel_diff_half": 599.3520289606456,
+    "n_samples": 8,
+    "S_lu2": 64.87,
+    "tau": 0.503,
+    "note": "container-smoke; CI95 not computed for <50 steps"
+  },
+  {
+    "L": 15,
+    "C_T": -1.448902054680245e-07,
+    "stationary": false,
+    "rel_diff_half": 3072.1473956746167,
+    "n_samples": 8,
+    "S_lu2": 145.95,
+    "tau": 0.5045,
+    "note": "container-smoke; CI95 not computed for <50 steps"
+  },
+  {
+    "L": 20,
+    "C_T": 1.4823522650283086e-11,
+    "stationary": false,
+    "rel_diff_half": 2.3333333333333335,
+    "n_samples": 8,
+    "S_lu2": 259.47,
+    "tau": 0.506,
+    "note": "container-smoke; CI95 not computed for <50 steps"
+  },
+  {
+    "_fit": {
+      "C_T_inf": 1.4823522650283086e-11,
+      "p": 1.0,
+      "k": 0.0,
+      "L_2pct": null,
+      "fit_note": "3-point fit; C_T_inf guessed from largest L"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+10 dense {'invocation_elapsed_seconds': 11.455976349003322, 'steps_advanced': 100, 'seconds_per_step': 0.11455976349003322}
+10 sparse_stationary {'invocation_elapsed_seconds': 9.58781669200107, 'steps_advanced': 100, 'seconds_per_step': 0.0958781669200107}
+{'diameter': 10, 'steps': 100, 'exact': {'populations': True, 'drag_force_history': True, 'bfl_drag_history': True, 'lift_force_history': True}, 'dense_elapsed_s': 11.455976349003322, 'sparse_elapsed_s': 9.58781669200107}
+12 dense {'invocation_elapsed_seconds': 16.062757090003288, 'steps_advanced': 100, 'seconds_per_step': 0.16062757090003288}
+12 sparse_stationary {'invocation_elapsed_seconds': 11.10700183800509, 'steps_advanced': 100, 'seconds_per_step': 0.1110700183800509}
+{'diameter': 12, 'steps': 100, 'exact': {'populations': True, 'drag_force_history': True, 'bfl_drag_history': True, 'lift_force_history': True}, 'dense_elapsed_s': 16.062757090003288, 'sparse_elapsed_s': 11.10700183800509}

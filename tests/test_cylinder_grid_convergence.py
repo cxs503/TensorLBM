@@ -13,6 +13,8 @@ def _record(radius: float) -> dict[str, object]:
         "schema": "tensorlbm-cylinder-bfl-control-volume-v4",
         "configuration": {
             "schema_version": 4,
+            "bfl_moving_wall_correction": "far_branch_scaled_v1",
+            "bfl_backend": "dense",
             "shape_zyx": [3, 16 * radius, 24 * radius],
             "radius": radius,
             "center_x_fraction": 0.3,
@@ -94,3 +96,15 @@ def test_rejected_source_quality_rejects_sequence(records: list[dict[str, object
 def test_requires_three_records(records: list[dict[str, object]]) -> None:
     with pytest.raises(ValueError, match="at least three"):
         assess_cylinder_grid_convergence(records[:2])
+
+
+@pytest.mark.parametrize("version", [None, "legacy_unscaled"])
+def test_old_moving_wall_evidence_cannot_be_promoted(records, version):
+    for record in records:
+        if version is None:
+            record["configuration"].pop("bfl_moving_wall_correction")
+        else:
+            record["configuration"]["bfl_moving_wall_correction"] = version
+    result = assess_cylinder_grid_convergence(records)
+    assert not result["configuration_identity"]["current_moving_wall_contract"]
+    assert not result["admitted"]

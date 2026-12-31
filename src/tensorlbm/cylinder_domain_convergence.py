@@ -5,12 +5,16 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING
 
+from .cylinder_contract import BFL_MOVING_WALL_CORRECTION
+
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
 
 _IDENTITY_FIELDS = (
     "schema_version",
+    "bfl_moving_wall_correction",
+    "bfl_backend",
     "radius",
     "center_x_fraction",
     "reynolds",
@@ -108,6 +112,10 @@ def assess_cylinder_domain_convergence(
         for *_, configuration, _ in parsed
         for field in (*_IDENTITY_FIELDS, "shape_zyx", "domain_clearance_diameters")
     )
+    wall_contract_current = all(
+        configuration.get("bfl_moving_wall_correction") == BFL_MOVING_WALL_CORRECTION
+        for *_, configuration, _ in parsed
+    )
     identity_equal = required_present and all(
         configuration.get(field) == baseline.get(field)
         for *_, configuration, _ in parsed[1:]
@@ -137,6 +145,7 @@ def assess_cylinder_domain_convergence(
     provenance_admitted = (
         schema_valid
         and required_present
+        and wall_contract_current
         and identity_equal
         and fixed_axes_equal
         and clearance_consistent
@@ -178,6 +187,7 @@ def assess_cylinder_domain_convergence(
             "v4_schema": schema_valid,
             "required_fields_present": required_present,
             "identity_fields_equal": identity_equal,
+            "current_moving_wall_contract": wall_contract_current,
             "spanwise_and_streamwise_cells_invariant": fixed_axes_equal,
             "recorded_lateral_clearance_diameters": recorded_lateral_clearances,
             "clearance_consistent_with_shape": clearance_consistent,
@@ -290,6 +300,9 @@ def assess_cylinder_streamwise_clearance_pair(
 
     base, expanded = parsed
     identity_equal = all(
+        record["configuration"]["bfl_moving_wall_correction"] == BFL_MOVING_WALL_CORRECTION
+        for record in parsed
+    ) and all(
         base["configuration"][field] == expanded["configuration"][field]
         for field in _STREAMWISE_IDENTITY_FIELDS
     )

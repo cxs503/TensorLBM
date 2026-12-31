@@ -16,6 +16,7 @@ from tensorlbm.cylinder_bfl_control_volume import (
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--device", default="cuda:0")
+    p.add_argument("--bfl-backend", choices=("dense", "sparse_stationary"), default="dense")
     p.add_argument("--nx", type=int, default=320)
     p.add_argument("--ny", type=int, default=200)
     p.add_argument("--nz", type=int, default=3)
@@ -81,6 +82,7 @@ def main() -> None:
         minimum_shedding_cycles=args.minimum_shedding_cycles,
         far_field_mode=args.far_field_mode,
         device=args.device,
+        bfl_backend=args.bfl_backend,
         collision_model=args.collision_model,
         collision_chunk_cells=args.collision_chunk_cells,
         compile_natural_kbc=args.compile_natural_kbc,

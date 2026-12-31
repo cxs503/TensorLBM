@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "batch": "X185 and m37052 root recovery",
-  "observed_main": "83b4e0654e6edeb08bb204d393a204194ccc89ae",
-  "observed_main_tree": "2033c4301c7b07457875067dceb29fcfdd26f301",
+  "observed_main": "c590187b5e91bf88675075eed27614858a2aa2ff",
+  "observed_main_tree": "ddad75307f7d666873f41cea90394ea9585fe323",
   "source_prs": [
     {
       "number": 4594,
@@ -11,6 +11,10 @@
     {
       "number": 4596,
       "merge_commit": "83b4e0654e6edeb08bb204d393a204194ccc89ae"
+    },
+    {
+      "number": 4600,
+      "merge_commit": "d504835eda55963fe0627be42eabc7eacdea6910"
     }
   ],
   "top_level_directories_before": [
@@ -49,13 +53,22 @@
   ],
   "moves": [
     {
+      "old_path": "claims/theme-siteadapt-1230-2337-23.md",
+      "new_path": "development/missions/m37221/claims/theme-siteadapt-1230-2337-23.md",
+      "git_blob": "45d616e3b5c22acb988be8a55e41d84cffa134de",
+      "sha256": "7522dfd39b2017db1517ac8695fd61a385130e266803a6d3a4e36649d65261c7",
+      "size_bytes": 961,
+      "git_mode": "100644",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/claims/theme-siteadapt-1230-2337-23.md"
+    },
+    {
       "old_path": "claims/theme-adapp-37052-diam-sens.md",
       "new_path": "development/missions/m37052/claims/theme-adapp-37052-diam-sens.md",
       "git_blob": "9df235880ae2e2bdb0d9338884ee5bd36c79aa94",
       "sha256": "43a73a631279f0e83a7db2144cc1524697b7144ab95046f14ccdc01d41032ea0",
       "size_bytes": 1133,
       "git_mode": "100644",
-      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/83b4e0654e6edeb08bb204d393a204194ccc89ae/claims/theme-adapp-37052-diam-sens.md"
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/claims/theme-adapp-37052-diam-sens.md"
     },
     {
       "old_path": "themes/CLAIMS.jsonl",
@@ -64,7 +77,7 @@
       "sha256": "c37e09622f7af681d6859c55ea45271ea5b849ac2a58c1c809af2e9888807a48",
       "size_bytes": 902,
       "git_mode": "100644",
-      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/83b4e0654e6edeb08bb204d393a204194ccc89ae/themes/CLAIMS.jsonl"
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/themes/CLAIMS.jsonl"
     },
     {
       "old_path": "prereg/X185.json",
@@ -73,11 +86,11 @@
       "sha256": "8b2baf01177062460f465a372adac8a7242c6c3c1675c50d40567415433be352",
       "size_bytes": 858,
       "git_mode": "100644",
-      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/83b4e0654e6edeb08bb204d393a204194ccc89ae/prereg/X185.json"
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/c590187b5e91bf88675075eed27614858a2aa2ff/prereg/X185.json"
     }
   ],
   "compatibility": {
-    "claim_scope": "Historical repository-local claim and two-record registry snapshot. The earlier m36811 archive remains available.",
+    "claim_scope": "Historical m37052 and m37221 repository-local claims and two-record registry snapshot. The earlier m36811 archive remains available.",
     "shared_registry": "The inspected report helper uses the separate /root/tp-agent/themes/CLAIMS.jsonl path.",
     "preregistration": "Original X185 plan is indexed beside the published findings. The report body and measured results are retained. The original plan and executed sweep remain separately labeled.",
     "preserved_command_files": {
