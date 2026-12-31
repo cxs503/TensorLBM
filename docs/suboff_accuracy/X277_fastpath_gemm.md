@@ -1,5 +1,13 @@
 # X277 Q2 快速路径 GEMM 等价性验证与审计
 
+## 归档核对
+
+X277 的等价性结论待独立复核。[文档附带的 JSON](X277_fastpath_gemm_results.json)记录两路力值为 0.3138871，[原脚本输出目录中的 JSON](../../tools/docs/suboff_accuracy/X277_fastpath_gemm_results.json)记录两路为 0.0。两份文件使用同一运行标识和计时，原件均保留。
+
+[审计脚本](../../tools/suboff_accuracy/x277_fastpath_gemm.py)读取 `fx`，字段缺失时填入 0.0。[求解入口](../../src/tensorlbm/suboff_fast_cpu.py)返回末步力 `fx_last`。强制使用的 `torch` 后端也是 [GEMM 分发器](../../src/tensorlbm/gemm_step.py)的默认值，单凭这个环境变量无法证明两路用了不同的内核。原报告列出的 `prereg/X277.json` 在本次核对的提交中未被 Git 跟踪。
+
+两份 JSON 显示的历史 `PASS` 均不计入本次科学验收。该条目及两个原始文件可从 [SUBOFF 快路径 GEMM Benchmark](../../benchmarks/suboff_common_gemm_dispatch_history/benchmark_case.json)检索。
+
 ## 1. 任务概述
 验证 SUBOFF 生产快速路径 (`suboff_fast_cpu`) 的碰撞 GEMM 在显式路由通过 `gemm_step._mm` 分发器后，是否与原始路径数值等价（≤1e-6 相对误差），并记录容器内微计时。
 
