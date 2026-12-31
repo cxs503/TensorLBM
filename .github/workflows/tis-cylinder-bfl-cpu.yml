@@ -13,6 +13,9 @@ on:
       - 'tests/test_cylinder_contour_balance.py'
       - 'src/tensorlbm/cylinder_contract.py'
       - 'src/tensorlbm/cylinder_regrid.py'
+      - 'src/tensorlbm/boundary/sponge_layer.py'
+      - 'tests/test_sponge_layer.py'
+      - 'benchmarks/cylinder_drag_geometry_history/tis_prepared_sponge_20261231/**'
       - 'tests/test_cylinder_planar_regrid.py'
       - 'src/tensorlbm/cylinder_grid_convergence.py'
       - 'src/tensorlbm/cylinder_domain_convergence.py'
@@ -44,7 +47,7 @@ jobs:
       - run: |
           python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e . pytest
-      - run: python -m pytest -q tests/test_tis_bfl_moving_wall.py tests/test_bfl_suboff.py tests/test_bfl_momentum_conservation.py tests/test_bfl_common_consolidation.py tests/test_cylinder_bfl_control_volume.py tests/test_bfl_sparse.py tests/test_cylinder_grid_convergence.py tests/test_cylinder_domain_convergence.py tests/test_cylinder_planar_regrid.py tests/test_prepared_control_volume.py tests/test_control_volume_force.py tests/test_control_volume_autograd.py tests/test_cylinder_surface_diagnostic.py tests/test_cylinder_contour_balance.py
+      - run: python -m pytest -q tests/test_tis_bfl_moving_wall.py tests/test_bfl_suboff.py tests/test_bfl_momentum_conservation.py tests/test_bfl_common_consolidation.py tests/test_cylinder_bfl_control_volume.py tests/test_bfl_sparse.py tests/test_cylinder_grid_convergence.py tests/test_cylinder_domain_convergence.py tests/test_cylinder_planar_regrid.py tests/test_prepared_control_volume.py tests/test_control_volume_force.py tests/test_control_volume_autograd.py tests/test_cylinder_surface_diagnostic.py tests/test_cylinder_contour_balance.py tests/test_sponge_layer.py
       - name: Verify archived D20 evidence (not physical admission)
         run: python benchmarks/cylinder_drag_geometry_history/tis_d20_completion_20261231/verify_archived_d20.py
   cylinder:

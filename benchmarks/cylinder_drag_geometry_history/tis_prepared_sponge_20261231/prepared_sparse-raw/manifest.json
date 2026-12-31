@@ -1,0 +1,70 @@
+{
+  "source_checkpoint_sha256": "20804ff6b2653b74ce3cb62bc621196b87be1516ecbafdd7f4665e0707da302c",
+  "step": 24,
+  "sample_count": 20,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      800,
+      400
+    ],
+    "radius": 10,
+    "center_x_fraction": 0.3,
+    "reynolds": 100,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 4,
+    "ramp_steps": 0,
+    "sponge_width": 40,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 16,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation",
+    "sponge_backend": "prepared_sparse",
+    "initial_state": {
+      "schema": "tensorlbm-cylinder-lateral-expansion-v1",
+      "sha256": "05b39abf6df845fe2b56014d2987d70e4eeefa82d8388966d926769cb944ca1a",
+      "source_checkpoint_sha256": "426972dc35f7c7983727dd2ec41e28b4dd2ee2074b11adb734eef3f6bd04c0ad",
+      "source_step": 20000,
+      "diagnostics": {
+        "source_shape_zyx": [
+          1,
+          400,
+          400
+        ],
+        "symmetric_added_rows_per_side": 200,
+        "blend_width_cells": 40,
+        "core_population_bitwise_equal": true,
+        "core_cells": 128000,
+        "minimum_population": 0.018011152744293213,
+        "same_radius_and_tau": true,
+        "independent_grid_or_domain_validation": false
+      }
+    }
+  },
+  "tensor_sha256": {
+    "drag_force_history": "1de8b073097808a8e41d93e693ece24f5aca86c2527ccf8d1a221a66b4036376",
+    "bfl_drag_history": "10fb3163822e1f2cac5c05c3ccff22481b365215197f9fadb5d092852b50b190",
+    "lift_force_history": "914cf4ea8bafea00c3eb84a093f5dcef6b09828cd354a01d6c954ae63bb23aa4"
+  },
+  "chunks": [
+    {
+      "path": "force-00000-00020.json.gz.b64",
+      "start": 0,
+      "stop": 20,
+      "json_sha256": "7d72cfa0d9fa126d2ca28bc8957ca08c4a74f22a4d5e63b821494a9e2646794d",
+      "base64_sha256": "2701f4ffebb82e834ec1d851031cb267fd48d4c6bb66fb65742363c0ff1d1743"
+    }
+  ]
+}

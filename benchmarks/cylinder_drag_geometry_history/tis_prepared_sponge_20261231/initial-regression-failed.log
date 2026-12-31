@@ -1,0 +1,44 @@
+.............................F.............................              [100%]
+=================================== FAILURES ===================================
+________________ test_prepared_sponge_checkpoint_and_trajectory ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-20/test_prepared_sponge_checkpoin0')
+
+    def test_prepared_sponge_checkpoint_and_trajectory(tmp_path):
+        common = dict(nx=48, ny=40, nz=1, radius=4, reynolds=30, lattice_speed=.04,
+            warmup_steps=2, ramp_steps=4, sponge_width=3, cv_margin=2,
+            report_interval=0, steps=24, device="cpu", collision_model="planar_cumulant_d2q9",
+            bfl_backend="sparse_stationary")
+        paths={k:tmp_path/(k+".pt") for k in ("dense","prepared_sparse")}
+        states={}
+        for key,path in paths.items():
+            run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(
+                **common,sponge_backend=key,checkpoint_path=str(path)))
+            states[key]=torch.load(path,weights_only=True)
+        for field in ("populations","drag_force_history","bfl_drag_history","lift_force_history"):
+>           assert torch.equal(states["dense"][field],states["prepared_sparse"][field]),field
+E           AssertionError: populations
+E           assert False
+E            +  where False = <built-in method equal of type object at 0x7fc1cab7fba0>(tensor([[[[0.3325, 0.3325, 0.3325,  ..., 0.3325, 0.3325, 0.3325],\n          [0.3325, 0.3325, 0.3325,  ..., 0.3325, 0.3...77, 0.0277, 0.0277,  ..., 0.0277, 0.0277, 0.0277],\n          [0.0277, 0.0277, 0.0277,  ..., 0.0277, 0.0277, 0.0277]]]]), tensor([[[[0.3325, 0.3325, 0.3325,  ..., 0.3325, 0.3325, 0.3325],\n          [0.3325, 0.3325, 0.3325,  ..., 0.3325, 0.3...77, 0.0277, 0.0277,  ..., 0.0277, 0.0277, 0.0277],\n          [0.0277, 0.0277, 0.0277,  ..., 0.0277, 0.0277, 0.0277]]]]))
+E            +    where <built-in method equal of type object at 0x7fc1cab7fba0> = torch.equal
+
+tests/test_cylinder_bfl_control_volume.py:362: AssertionError
+=============================== warnings summary ===============================
+../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../../../../home/agent/.local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /home/agent/.local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== collection-ignore ===============================
+(triton absent): 22 files: test_backend_dispatch.py, test_backend_family_parity.py, test_capability_registry.py, test_checkpoint.py, test_codegen_pin.py, test_free_energy_soy_cupy_dropin.py, test_gpu_core_path.py, test_hardware_portability.py, test_hetero_equivalence.py, test_precision_policy.py, test_reporters.py, test_selective_halo_exchange.py, test_torch_fallback.py, test_triton_autograd_path.py, test_triton_backend_guards.py, test_triton_fused.py, test_triton_fused_asymmetric.py, test_triton_fused_diff.py, test_triton_kernel_smag_closure.py, test_triton_obstacle_wall_parity.py, test_triton_suboff_mass_reduce.py, test_voxel_accel.py
+=========================== short test summary info ============================
+FAILED tests/test_cylinder_bfl_control_volume.py::test_prepared_sponge_checkpoint_and_trajectory
+1 failed, 58 passed, 2 warnings in 22.46s

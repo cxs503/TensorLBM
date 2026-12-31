@@ -1,0 +1,30 @@
+{
+  "schema": "tensorlbm-prepared-sponge-cpu-parity-v1",
+  "steps": 24,
+  "threads": 2,
+  "torch_version": "2.16.0+cpu",
+  "initial_state_sha256": "05b39abf6df845fe2b56014d2987d70e4eeefa82d8388966d926769cb944ca1a",
+  "runs": {
+    "dense": {
+      "elapsed_seconds": 12.027740405996155,
+      "seconds_per_step": 0.5011558502498398,
+      "checkpoint_sha256": "15bb16c835464e512319ccbb45afc1827473a906df12a54395a89b5b88ccece2",
+      "cd": 1.435586725710891
+    },
+    "prepared_sparse": {
+      "elapsed_seconds": 5.939538255996013,
+      "seconds_per_step": 0.24748076066650052,
+      "checkpoint_sha256": "20804ff6b2653b74ce3cb62bc621196b87be1516ecbafdd7f4665e0707da302c",
+      "cd": 1.435586725710891
+    }
+  },
+  "max_absolute_errors": {
+    "populations": 0.0,
+    "drag_force_history": 0.0,
+    "bfl_drag_history": 0.0,
+    "lift_force_history": 0.0
+  },
+  "speedup_dense_over_prepared": 2.0250295372462754,
+  "parity_admitted": true,
+  "physical_validation": false
+}

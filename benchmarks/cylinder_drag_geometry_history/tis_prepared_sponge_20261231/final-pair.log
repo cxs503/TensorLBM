@@ -1,0 +1,2 @@
+dense {'elapsed_seconds': 10.281370090000564, 'seconds_per_step': 0.4283904204166902, 'checkpoint_sha256': '15bb16c835464e512319ccbb45afc1827473a906df12a54395a89b5b88ccece2', 'cd': 1.435586725710891}
+prepared_sparse {'elapsed_seconds': 8.697572548000608, 'seconds_per_step': 0.362398856166692, 'checkpoint_sha256': '20804ff6b2653b74ce3cb62bc621196b87be1516ecbafdd7f4665e0707da302c', 'cd': 1.435586725710891}
