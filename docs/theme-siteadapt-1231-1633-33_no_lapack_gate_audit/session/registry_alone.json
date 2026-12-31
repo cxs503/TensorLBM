@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "error": 0,
+    "failed": 0,
+    "passed": 10,
+    "skipped": 0
+  },
+  "failed": [],
+  "files": [
+    "tests/test_capability_registry.py"
+  ],
+  "returncode": 0
+}

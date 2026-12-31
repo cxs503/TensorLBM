@@ -1,0 +1,125 @@
+{
+  "audited_artifact": "tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py",
+  "checks_not_run": [
+    "full-suite ordering of the F2 interaction",
+    "a real wheel without LAPACK",
+    "the production CPU runner"
+  ],
+  "comparison_gate": "tests/test_theme-siteadapt-1230-1815-50_no_lapack.py",
+  "disposition": "request_changes",
+  "findings": [
+    {
+      "evidence": [
+        "probe.json (A1i vs A3i counters)",
+        "matrix/M2.json",
+        "matrix/M3.json",
+        "matrix/M5.json"
+      ],
+      "id": "F1",
+      "impact": "A regression that breaks the pure-torch inverse or the pure-torch SVD is invisible to this gate; M2, M3 and M5 all survive it.",
+      "likelihood": "certain for the current mask (measured, not inferred)",
+      "scope": "the audited gate only; the comparison gate covers the torch side",
+      "severity": "high",
+      "title": "The gate never executes the no-LAPACK fallback it is named after"
+    },
+    {
+      "evidence": [
+        "session/merged_then_registry.json",
+        "session/registry_alone.json",
+        "pollution.json"
+      ],
+      "id": "F2",
+      "impact": "tests/test_capability_registry.py::test_import_mode_matches_static_mode fails when the gate runs earlier in the session; the comparison gate has the same defect, the audited gate triggers it five times per session.",
+      "likelihood": "certain for that file order (measured); unknown for the default full-suite order (not run)",
+      "scope": "any test in the same session that reads process-wide module or registry state",
+      "severity": "high",
+      "title": "Running the gate first breaks an unrelated existing test in the same session"
+    },
+    {
+      "evidence": [
+        "tests/test_theme-siteadapt-1230-1815-50_no_lapack.py::test_solver3d_import_no_lapack"
+      ],
+      "id": "F3",
+      "impact": "solver3d no-LAPACK import was already covered, with a stronger mask (whole torch.linalg blocked) and a full module purge; the new file reads as a gap filler and can be mistaken for the only coverage.",
+      "likelihood": "certain (both files exist on this commit)",
+      "scope": "documentation of the audited gate",
+      "severity": "medium",
+      "title": "The stated coverage gap does not exist"
+    },
+    {
+      "evidence": [
+        "matrix/M4.json",
+        "AST assertion inventory (\u00a75)"
+      ],
+      "id": "F4",
+      "impact": "Only one of five tests carries a numeric comparison; no gate re-checks the module's own import-time rank contract, so a vacuous rank assertion (M4) survives both gates.",
+      "likelihood": "certain for the current assertions (AST-derived and mutation-tested)",
+      "scope": "the audited gate and the comparison gate",
+      "severity": "medium",
+      "title": "Assertions are weak and the rank contract is unpinned"
+    },
+    {
+      "evidence": [
+        "matrix/M5.json"
+      ],
+      "id": "F5",
+      "impact": "A module-level LAPACK dependency introduced inside linalg_safe is not re-executed under this gate, so it cannot be observed.",
+      "likelihood": "certain for the current purge policy (M5 survives)",
+      "scope": "the audited gate only",
+      "severity": "low",
+      "title": "linalg_safe stays cached while everything else is purged"
+    },
+    {
+      "evidence": [
+        "probe.json (A3, A3b, A3i)"
+      ],
+      "id": "F6",
+      "impact": "A fresh interpreter with every LAPACK entry point blocked imports solver3d successfully and builds matrices whose identity residuals and rank match the LAPACK path; the deviation is quantified in \u00a72.",
+      "likelihood": "measured on this container only",
+      "scope": "the production 3D import chain",
+      "severity": "informational",
+      "title": "The underlying contract holds and is better than the gates suggest"
+    }
+  ],
+  "independence_limitations": [
+    "same model family as the author of the audited artifact"
+  ],
+  "mutants": {
+    "M0": {
+      "audited_gate": "pass",
+      "comparison_gate": "pass",
+      "matches_expectation": true
+    },
+    "M1": {
+      "audited_gate": "caught",
+      "comparison_gate": "pass",
+      "matches_expectation": true
+    },
+    "M2": {
+      "audited_gate": "pass",
+      "comparison_gate": "caught",
+      "matches_expectation": true
+    },
+    "M3": {
+      "audited_gate": "pass",
+      "comparison_gate": "caught",
+      "matches_expectation": true
+    },
+    "M4": {
+      "audited_gate": "pass",
+      "comparison_gate": "pass",
+      "matches_expectation": true
+    },
+    "M5": {
+      "audited_gate": "pass",
+      "comparison_gate": "caught",
+      "matches_expectation": true
+    },
+    "M6": {
+      "audited_gate": "caught",
+      "comparison_gate": "pass",
+      "matches_expectation": true
+    }
+  },
+  "task_key": "theme-siteadapt-1231-1633-33"
+}

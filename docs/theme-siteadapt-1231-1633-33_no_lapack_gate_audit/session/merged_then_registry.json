@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "error": 0,
+    "failed": 1,
+    "passed": 14,
+    "skipped": 0
+  },
+  "failed": [
+    "tests/test_capability_registry.py::test_import_mode_matches_static_mode"
+  ],
+  "files": [
+    "tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py",
+    "tests/test_capability_registry.py"
+  ],
+  "returncode": 1
+}

@@ -1,0 +1,20 @@
+# command (repository root):
+# python3 -m pytest \
+#   tests/test_theme-siteadapt-1231-1633-33_no_lapack_gate_audit.py \
+#   tests/test_theme_siteadapt_1231_1430_01_solver3d_no_lapack.py \
+#   tests/test_theme-siteadapt-1230-1815-50_no_lapack.py -q --tb=short
+# absolute paths in the captured output are replaced by <path>
+
+..............                                                           [100%]
+=============================== warnings summary ===============================
+<path>:14
+  <path>:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https:/<path>#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https:/<path>
+============================== collection-ignore ===============================
+none (every test file under tests/ is collectable here)
+14 passed, 1 warning in 31.16s

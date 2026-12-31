@@ -1,0 +1,53 @@
+{
+  "description": "linalg_safe gains a module-level torch.linalg call",
+  "expect": {
+    "merged": "pass",
+    "preexisting": "caught"
+  },
+  "file": "src/tensorlbm/linalg_safe.py",
+  "gates": {
+    "merged": {
+      "counts": {
+        "error": 0,
+        "failed": 0,
+        "passed": 5,
+        "skipped": 0
+      },
+      "matches_expectation": true,
+      "observed": "pass",
+      "returncode": 0,
+      "statuses": {
+        "test_collide_mrt3d_callable": "PASSED",
+        "test_import_without_lapack": "PASSED",
+        "test_inverse_identity_residual": "PASSED",
+        "test_m_d3q19_data_finite": "PASSED",
+        "test_m_d3q19_inv_data_finite": "PASSED"
+      }
+    },
+    "preexisting": {
+      "counts": {
+        "error": 0,
+        "failed": 1,
+        "passed": 4,
+        "skipped": 0
+      },
+      "matches_expectation": true,
+      "observed": "caught",
+      "returncode": 1,
+      "statuses": {
+        "test_inverse_f64_no_lapack": "PASSED",
+        "test_rank_f64_no_lapack": "PASSED",
+        "test_singular_values_numerical_equivalence": "PASSED",
+        "test_singular_values_pure_torch_no_lapack": "PASSED",
+        "test_solver3d_import_no_lapack": "FAILED"
+      }
+    }
+  },
+  "id": "M5",
+  "kind": "module-level-torch-lapack",
+  "mutation_applied": {
+    "applied": true,
+    "occurrences": 1
+  },
+  "resolves_inside_tree": true
+}
