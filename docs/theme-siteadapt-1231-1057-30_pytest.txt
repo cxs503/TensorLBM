@@ -1,0 +1,8 @@
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+src/tensorlbm/boundary/boundaries.py:783
+  ./src/tensorlbm/boundary/boundaries.py:783: DeprecationWarning: invalid escape sequence '\p'
+    """Zero-gradient (Neumann) outlet boundary condition (D2Q9).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 1 warning in 38.41s

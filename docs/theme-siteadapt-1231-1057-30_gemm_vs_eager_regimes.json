@@ -1,0 +1,726 @@
+{
+  "task_key": "theme-siteadapt-1231-1057-30",
+  "thresholds": {
+    "rel_tol_fp64": 1e-10,
+    "rel_tol_fp32": 1e-05,
+    "repro_rel_tol": 1e-09,
+    "repro_diff_tol": 1e-12
+  },
+  "published_module_rerun": {
+    "rc": 0,
+    "counts": {
+      "passed": 3
+    }
+  },
+  "published_module_green": true,
+  "stale_evidence_probe": {
+    "deselected_run": {
+      "rc": 0,
+      "counts": {
+        "passed": 2,
+        "deselected": 1
+      }
+    },
+    "evidence_bytes_unchanged": true,
+    "hazard_confirmed": true
+  },
+  "protocol_reproduction": {
+    "mine": {
+      "single_step": {
+        "rows": [
+          {
+            "tau": 0.6,
+            "amp": 0.01,
+            "max_rel_diff": 8.757326179277741e-16
+          },
+          {
+            "tau": 0.6,
+            "amp": 0.05,
+            "max_rel_diff": 8.786519131693106e-16
+          },
+          {
+            "tau": 0.6,
+            "amp": 0.1,
+            "max_rel_diff": 1.0838618704404866e-15
+          },
+          {
+            "tau": 1.0,
+            "amp": 0.01,
+            "max_rel_diff": 4.40084576824482e-16
+          },
+          {
+            "tau": 1.0,
+            "amp": 0.05,
+            "max_rel_diff": 4.4181182219298435e-16
+          },
+          {
+            "tau": 1.0,
+            "amp": 0.1,
+            "max_rel_diff": 6.450675345528722e-16
+          },
+          {
+            "tau": 2.0,
+            "amp": 0.01,
+            "max_rel_diff": 4.4006636248255783e-16
+          },
+          {
+            "tau": 2.0,
+            "amp": 0.05,
+            "max_rel_diff": 4.3452537888913275e-16
+          },
+          {
+            "tau": 2.0,
+            "amp": 0.1,
+            "max_rel_diff": 4.414159691454966e-16
+          },
+          {
+            "tau": 5.0,
+            "amp": 0.01,
+            "max_rel_diff": 2.2007430309733988e-16
+          },
+          {
+            "tau": 5.0,
+            "amp": 0.05,
+            "max_rel_diff": 2.2159360447828922e-16
+          },
+          {
+            "tau": 5.0,
+            "amp": 0.1,
+            "max_rel_diff": 2.2200101945924832e-16
+          }
+        ],
+        "max_rel_diff": 1.0838618704404866e-15
+      },
+      "periodic_flow": {
+        "metrics": {
+          "mass": {
+            "eager": 575.8768674519885,
+            "gemm": 575.8768674519885,
+            "rel_diff": 0.0
+          },
+          "px": {
+            "eager": 28.802996262773895,
+            "gemm": 28.802996262773878,
+            "rel_diff": 6.1672640693151865e-16
+          },
+          "py": {
+            "eager": 0.0008005506978032706,
+            "gemm": 0.0008005506978012722,
+            "rel_diff": 2.49628343315288e-12
+          },
+          "ke": {
+            "eager": 0.7203625734309742,
+            "gemm": 0.7203625734309731,
+            "rel_diff": 1.5412003143602228e-15
+          }
+        },
+        "max_rel_diff": 2.49628343315288e-12
+      },
+      "cylinder": {
+        "cd_eager": 3.8209523193360773,
+        "cd_gemm": 3.8209523193359467,
+        "cd_abs_diff": 1.305622276959184e-13,
+        "fx_eager": 0.03820952319336078,
+        "fx_gemm": 0.038209523193359476,
+        "fx_rel_diff": 3.414101891125479e-14
+      }
+    },
+    "agreement_vs_published": {
+      "checks": [
+        {
+          "metric": "single_step.max_rel_diff",
+          "mine": 1.0838618704404866e-15,
+          "published": 1.0838618704404866e-15,
+          "delta": 0.0,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.max_rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.mass.eager",
+          "mine": 575.8768674519885,
+          "published": 575.8768674519885,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.mass.rel_diff",
+          "mine": 0.0,
+          "published": 0.0,
+          "delta": 0.0,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.px.eager",
+          "mine": 28.802996262773895,
+          "published": 28.802996262773895,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.px.rel_diff",
+          "mine": 6.1672640693151865e-16,
+          "published": 0.0,
+          "delta": 6.1672640693151865e-16,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.py.eager",
+          "mine": 0.0008005506978032706,
+          "published": 0.0008005506978032706,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.py.rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.ke.eager",
+          "mine": 0.7203625734309742,
+          "published": 0.7203625734309742,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.ke.rel_diff",
+          "mine": 1.5412003143602228e-15,
+          "published": 0.0,
+          "delta": 1.5412003143602228e-15,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": true
+        },
+        {
+          "metric": "cylinder.cd_eager",
+          "mine": 3.8209523193360773,
+          "published": 3.8209523193360773,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.cd_gemm",
+          "mine": 3.8209523193359467,
+          "published": 3.8209523193359467,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.fx_eager",
+          "mine": 0.03820952319336078,
+          "published": 0.03820952319336078,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.fx_gemm",
+          "mine": 0.038209523193359476,
+          "published": 0.038209523193359476,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.cd_abs_diff",
+          "mine": 1.305622276959184e-13,
+          "published": 1.305622276959184e-13,
+          "delta": 0.0,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": false
+        }
+      ],
+      "all_pass": false,
+      "violations": [
+        {
+          "metric": "periodic_flow.max_rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.py.rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        }
+      ],
+      "violations_all_float32_limited": true,
+      "max_abs_delta": 2.49628343315288e-12,
+      "max_rel_delta": 0.0
+    },
+    "agreement_vs_fresh_rerun": {
+      "checks": [
+        {
+          "metric": "single_step.max_rel_diff",
+          "mine": 1.0838618704404866e-15,
+          "published": 1.0838618704404866e-15,
+          "delta": 0.0,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.max_rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.mass.eager",
+          "mine": 575.8768674519885,
+          "published": 575.8768674519885,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.mass.rel_diff",
+          "mine": 0.0,
+          "published": 0.0,
+          "delta": 0.0,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.px.eager",
+          "mine": 28.802996262773895,
+          "published": 28.802996262773895,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.px.rel_diff",
+          "mine": 6.1672640693151865e-16,
+          "published": 0.0,
+          "delta": 6.1672640693151865e-16,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.py.eager",
+          "mine": 0.0008005506978032706,
+          "published": 0.0008005506978032706,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.py.rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.ke.eager",
+          "mine": 0.7203625734309742,
+          "published": 0.7203625734309742,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "periodic_flow.ke.rel_diff",
+          "mine": 1.5412003143602228e-15,
+          "published": 0.0,
+          "delta": 1.5412003143602228e-15,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": true
+        },
+        {
+          "metric": "cylinder.cd_eager",
+          "mine": 3.8209523193360773,
+          "published": 3.8209523193360773,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.cd_gemm",
+          "mine": 3.8209523193359467,
+          "published": 3.8209523193359467,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.fx_eager",
+          "mine": 0.03820952319336078,
+          "published": 0.03820952319336078,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.fx_gemm",
+          "mine": 0.038209523193359476,
+          "published": 0.038209523193359476,
+          "delta": 0.0,
+          "kind": "rel",
+          "pass": true,
+          "float32_limited": false
+        },
+        {
+          "metric": "cylinder.cd_abs_diff",
+          "mine": 1.305622276959184e-13,
+          "published": 1.305622276959184e-13,
+          "delta": 0.0,
+          "kind": "abs",
+          "pass": true,
+          "float32_limited": false
+        }
+      ],
+      "all_pass": false,
+      "violations": [
+        {
+          "metric": "periodic_flow.max_rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        },
+        {
+          "metric": "periodic_flow.py.rel_diff",
+          "mine": 2.49628343315288e-12,
+          "published": 0.0,
+          "delta": 2.49628343315288e-12,
+          "kind": "abs",
+          "pass": false,
+          "float32_limited": true
+        }
+      ],
+      "violations_all_float32_limited": true,
+      "max_abs_delta": 2.49628343315288e-12,
+      "max_rel_delta": 0.0
+    },
+    "agreement_like_for_like": {
+      "rows": [
+        {
+          "metric": "periodic_flow.mass.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.px.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.py.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.ke.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.max_rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "cylinder.fx_rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "single_step.max_rel_diff",
+          "mine_same_construction": 1.0838618704404866e-15,
+          "published": 1.0838618704404866e-15,
+          "pass": true
+        },
+        {
+          "metric": "cylinder.cd_abs_diff",
+          "mine_same_construction": 1.305622276959184e-13,
+          "published": 1.305622276959184e-13,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    "agreement_like_for_like_vs_fresh": {
+      "rows": [
+        {
+          "metric": "periodic_flow.mass.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.px.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.py.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.ke.rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "periodic_flow.max_rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "cylinder.fx_rel_diff",
+          "mine_same_construction": 0.0,
+          "published": 0.0,
+          "pass": true
+        },
+        {
+          "metric": "single_step.max_rel_diff",
+          "mine_same_construction": 1.0838618704404866e-15,
+          "published": 1.0838618704404866e-15,
+          "pass": true
+        },
+        {
+          "metric": "cylinder.cd_abs_diff",
+          "mine_same_construction": 1.305622276959184e-13,
+          "published": 1.305622276959184e-13,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    }
+  },
+  "regimes": {
+    "d3q19_fp64": {
+      "grid": [
+        10,
+        12,
+        14
+      ],
+      "steps": 30,
+      "single_step": [
+        {
+          "tau": 0.6,
+          "max_rel_diff": 1.4016107779949437e-15
+        },
+        {
+          "tau": 1.0,
+          "max_rel_diff": 8.065113959064254e-16
+        },
+        {
+          "tau": 2.0,
+          "max_rel_diff": 4.4358098689449e-16
+        }
+      ],
+      "periodic_metrics_rel_diff": {
+        "mass": 1.3518765873523594e-16,
+        "px": 3.378768355359776e-16,
+        "py": 6.337558779558085e-16,
+        "pz": 3.59827299299521e-15,
+        "ke": 1.055808542750956e-15
+      },
+      "max_rel_diff": 3.59827299299521e-15,
+      "tolerance": 1e-10,
+      "pass": true
+    },
+    "fp32": {
+      "rows": [
+        {
+          "lattice": "D2Q9",
+          "tau": 0.6,
+          "max_rel_diff": 5.841005494049768e-07
+        },
+        {
+          "lattice": "D2Q9",
+          "tau": 1.0,
+          "max_rel_diff": 3.509962032740692e-07
+        },
+        {
+          "lattice": "D2Q9",
+          "tau": 2.0,
+          "max_rel_diff": 2.363282343941241e-07
+        },
+        {
+          "lattice": "D3Q19",
+          "tau": 0.6,
+          "max_rel_diff": 7.917256973576494e-07
+        },
+        {
+          "lattice": "D3Q19",
+          "tau": 1.0,
+          "max_rel_diff": 4.5351371085326335e-07
+        },
+        {
+          "lattice": "D3Q19",
+          "tau": 2.0,
+          "max_rel_diff": 2.380374856671679e-07
+        }
+      ],
+      "max_rel_diff": 7.917256973576494e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    "noncontiguous": {
+      "rows": [
+        {
+          "variant": "permuted_view",
+          "shape": [
+            9,
+            24,
+            24
+          ],
+          "is_contiguous": false,
+          "max_rel_diff": 6.581084272881416e-16,
+          "max_rel_diff_vs_contiguous_gemm": 0.0
+        },
+        {
+          "variant": "strided_slice",
+          "shape": [
+            9,
+            24,
+            24
+          ],
+          "is_contiguous": false,
+          "max_rel_diff": 4.4271595476789125e-16,
+          "max_rel_diff_vs_contiguous_gemm": 0.0
+        }
+      ],
+      "max_rel_diff": 6.581084272881416e-16,
+      "tolerance": 1e-10,
+      "pass": true
+    },
+    "grad_enabled": {
+      "forward_max_rel_diff": 4.4181182219298435e-16,
+      "gemm_output_requires_grad": true,
+      "gemm_output_has_grad_fn": true,
+      "grad_finite": true,
+      "grad_max_rel_diff_informational": 8.977273430324338e-16,
+      "tolerance": 1e-10,
+      "pass": true
+    },
+    "spatial_tau": {
+      "tau_field_range": [
+        0.6015899257831108,
+        1.1995993014630617
+      ],
+      "max_rel_diff": 8.71538064612517e-16,
+      "tolerance": 1e-10,
+      "pass": true
+    }
+  },
+  "arm_separation_probe": {
+    "bitwise_identical_outputs": false,
+    "max_rel_diff": 4.4181182219298435e-16,
+    "gemm_arm_uses_matmul_helper": true,
+    "eager_arm_uses_matmul_helper": false,
+    "pass": true
+  },
+  "published_metric_resolution": {
+    "rows": [
+      {
+        "metric": "periodic_flow.mass.rel_diff",
+        "published_reported": 0.0,
+        "float64_recomputed": 0.0
+      },
+      {
+        "metric": "periodic_flow.px.rel_diff",
+        "published_reported": 0.0,
+        "float64_recomputed": 6.1672640693151865e-16
+      },
+      {
+        "metric": "periodic_flow.py.rel_diff",
+        "published_reported": 0.0,
+        "float64_recomputed": 2.49628343315288e-12
+      },
+      {
+        "metric": "periodic_flow.ke.rel_diff",
+        "published_reported": 0.0,
+        "float64_recomputed": 1.5412003143602228e-15
+      },
+      {
+        "metric": "cylinder.fx_rel_diff",
+        "published_reported": 0.0,
+        "float64_recomputed": 3.414101891125479e-14
+      }
+    ],
+    "sensitivity_probe": {
+      "injected_relative_perturbation": 1e-12,
+      "default_dtype_for_python_float": "torch.float32",
+      "float32_tensor_metric": 0.0,
+      "float64_tensor_metric": 1.000105321898778e-12,
+      "float32_metric_detects": false,
+      "float64_metric_detects": true,
+      "float32_tensor_eps": 1.1920928955078125e-07
+    },
+    "all_published_reports_are_zero": true
+  },
+  "all_pass": true
+}
