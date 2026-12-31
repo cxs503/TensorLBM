@@ -1,0 +1,120 @@
+{
+  "lane": "X59_archive_audit",
+  "generated_at": "2026-12-31T06:45:00Z",
+  "scope": "Unified stationarity review of archived SUBOFF force histories (X48/X49/X116/bench)",
+  "total_archives_audited": 12,
+  "stationary_count": 0,
+  "not_stationary_count": 12,
+  "results": [
+    {
+      "source": "bench/results.json",
+      "run_id": "S0-A1",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.44999999999999996,
+      "ci95_pct": null
+    },
+    {
+      "source": "bench/results.json",
+      "run_id": "S0-A3",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.44999999999999996,
+      "ci95_pct": null
+    },
+    {
+      "source": "bench/results.json",
+      "run_id": "S0-A5",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.44999999999999996,
+      "ci95_pct": null
+    },
+    {
+      "source": "bench/results.json",
+      "run_id": "S0-A1-G0",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.6,
+      "ci95_pct": null
+    },
+    {
+      "source": "X48_fast_force_ct",
+      "run_id": "L12_uniform",
+      "stationary": false,
+      "reasons": [
+        "micro_smoke_not_stationary"
+      ],
+      "warmup_ftt": null,
+      "ci95_pct": null,
+      "note": true
+    },
+    {
+      "source": "X48_fast_force_ct",
+      "run_id": "L12_rest",
+      "stationary": false,
+      "reasons": [
+        "micro_smoke_not_stationary"
+      ],
+      "warmup_ftt": null,
+      "ci95_pct": null,
+      "note": true
+    },
+    {
+      "source": "X48_fast_force_ct",
+      "run_id": "L20_uniform",
+      "stationary": false,
+      "reasons": [
+        "micro_smoke_not_stationary"
+      ],
+      "warmup_ftt": null,
+      "ci95_pct": null,
+      "note": true
+    },
+    {
+      "source": "X48_fast_force_ct",
+      "run_id": "L20_rest",
+      "stationary": false,
+      "reasons": [
+        "micro_smoke_not_stationary"
+      ],
+      "warmup_ftt": null,
+      "ci95_pct": null,
+      "note": true
+    },
+    {
+      "source": "X49_stationarity_aware",
+      "run_id": "S0-A1",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.44999999999999996,
+      "ci95_pct": null
+    },
+    {
+      "source": "X49_stationarity_aware",
+      "run_id": "S0-A3",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.44999999999999996,
+      "ci95_pct": null
+    },
+    {
+      "source": "X49_stationarity_aware",
+      "run_id": "S0-A5",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.44999999999999996,
+      "ci95_pct": null
+    },
+    {
+      "source": "X49_stationarity_aware",
+      "run_id": "S0-A1-G0",
+      "stationary": false,
+      "reasons": [],
+      "warmup_ftt": 0.6,
+      "ci95_pct": null
+    }
+  ],
+  "verdict": "FAIL",
+  "note": "All archived force histories fail stationarity due to insufficient warmup or transient sampling. No archives are salvageable without re-running with warmup >= 2 FTT."
+}
