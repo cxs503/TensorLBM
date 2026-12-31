@@ -108,5 +108,72 @@
       "benchmarks/theme_siteadapt_1230_1432_24_t06_results.json": "f2982e50ab38dcd57e115a2cb76628818b2ee71f"
     },
     "validation": "Reproduced the original assertion on the exact-file staging projection. The new test passes on that projection and fails when the real T06 result's case declaration is removed. Full GitHub CI remains pending."
+  },
+  "concurrent_main_revalidation": {
+    "observed_main": "d3083e6bfacc22df5f6a9145994aac44e3e994c8",
+    "observed_main_tree": "933ad67b05b363b45b334009f8953e76eba1d465",
+    "previous_pr_head": "3a880b968dea33d261839a094216eb729b181519",
+    "tracked_entries_in_main": 26644,
+    "new_main_paths_retained": [
+      "docs/m37093/siteadapt_gap_audit.json",
+      "docs/m37093/siteadapt_gap_audit.md",
+      "docs/suboff_accuracy/CHH3_challenge.md",
+      "docs/suboff_accuracy/CHH3_claims.json",
+      "docs/suboff_accuracy/CHH3_stationarity_results.json",
+      "docs/suboff_accuracy/X277_fastpath_gemm.md",
+      "docs/suboff_accuracy/X277_fastpath_gemm_results.json",
+      "tools/docs/suboff_accuracy/X277_fastpath_gemm_results.json",
+      "tools/suboff_accuracy/chh3_stationarity.py",
+      "tools/suboff_accuracy/chh3_test_stationarity.py",
+      "tools/suboff_accuracy/x277_fastpath_gemm.py",
+      "tools/theme-siteadapt-1230-2135-97_gap_audit.py"
+    ],
+    "root_dirs_in_main": [
+      ".github",
+      "app",
+      "benchmarks",
+      "claims",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "themes",
+      "tools"
+    ],
+    "root_dirs_in_candidate": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "validation": {
+      "scoped_original_root_assertion": "reproduced",
+      "scoped_candidate_layout": "passed",
+      "layout_tests_passed": 23,
+      "scoped_root_json_ownership": "passed",
+      "scoped_root_json_negative_control": "rejected omitted T06 result ownership",
+      "projected_full_tree_active_layout_findings": [],
+      "benchmark_manifests_checked_for_tracked_paths": 3,
+      "github_ci": "pending",
+      "scientific_replay": "not_run"
+    },
+    "root_json_rejected_by_previous_assertion": [
+      "benchmarks/baseline.json",
+      "benchmarks/theme-siteadapt-1230-1745-01_baseline_provenance.json",
+      "benchmarks/theme-siteadapt-1230-1811-50_t08_repro_evidence.json",
+      "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_baseline.json",
+      "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_provenance.json",
+      "benchmarks/theme_siteadapt_1230_1432_24_t06_results.json"
+    ]
   }
 }
