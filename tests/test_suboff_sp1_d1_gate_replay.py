@@ -22,7 +22,10 @@ def test_sp1_d1_continuity_rejects_archived_false_pass() -> None:
     arms = {}
     for name, (odd_even_failures, nyquist_failures) in expected_failures.items():
         archived_arm = audit["arms"][name]
-        jobs = [analysis.load_json(ARCHIVE / "SP1_data" / job["source_file"]) for job in archived_arm["jobs"]]
+        jobs = [
+            analysis.load_json(ARCHIVE / "SP1_data" / job["source_file"])
+            for job in archived_arm["jobs"]
+        ]
         arm = analysis.analyse_run(jobs, expected_steps=archived_arm["expected_steps"])
         arms[name] = arm
         gate = arm["gate"]
@@ -30,7 +33,10 @@ def test_sp1_d1_continuity_rejects_archived_false_pass() -> None:
         assert published["arms"][name]["gate"]["pass"] == (name == "B0")
         assert arm["steps_ok"] and gate["sustained_two_flow_throughs"]
         assert continuity["n_windows"] == 40
-        assert (continuity["odd_even_failures"], continuity["nyquist_failures"]) == (odd_even_failures, nyquist_failures)
+        assert (continuity["odd_even_failures"], continuity["nyquist_failures"]) == (
+            odd_even_failures,
+            nyquist_failures,
+        )
         assert not continuity["pass"] and not gate["pass"]
     assert arms["B0"]["gate"]["full_window"]["tool_gate_pass"]
     assert arms["B0"]["gate"]["late_half"]["tool_gate_pass"]
