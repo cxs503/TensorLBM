@@ -1,0 +1,138 @@
+{
+ "decomposition": {
+  "J_A_x0_minus_J_B_x0": 0.0,
+  "algebraic_residual": 0.0,
+  "dJ_A": 0.0446061954865653,
+  "dJ_A_rel": 0.025029574328964164,
+  "dJ_B": 0.0229210858446105,
+  "dJ_B_rel": 0.012861554669486169,
+  "dJ_C": 0.02103819346493352,
+  "dJ_C_rel": 0.012586935935908875,
+  "delta_field": -0.021685109641954803,
+  "delta_field_rel": -0.012326558363760107,
+  "window_term": 0.0018828923796769814,
+  "window_term_rel": 0.0011265152493586533
+ },
+ "gates": {
+  "A1_baseline_agreement": {
+   "limit": 1.7821395961555417e-09,
+   "pass": true,
+   "resid": 0.0
+  },
+  "A1b_decomposition_consistency": {
+   "limit": 1e-12,
+   "max_rel": 0.0,
+   "pass": true
+  },
+  "A2_ad_vs_fd": {
+   "gated_params": [
+    "l_over_d_mult",
+    "nose_len_mult",
+    "r_over_l",
+    "stern_len_mult"
+   ],
+   "limit": 0.15,
+   "max_rel": 7.97067645585823e-08,
+   "pass": true
+  },
+  "A3_frozen_dominates": {
+   "abs_delta_field": 0.021685109641954803,
+   "abs_window_term": 0.0018828923796769814,
+   "pass": true
+  },
+  "A4_finite_deterministic": {
+   "det_rel": 0.0,
+   "finite": true,
+   "limit": 1e-12,
+   "pass": true
+  }
+ },
+ "gradients": {
+  "ad_vs_fd_rel": {
+   "l_over_d_mult": 7.97067645585823e-08,
+   "nose_len_mult": 1.124854419157925e-10,
+   "r_over_l": 5.877305811241518e-09,
+   "stern_len_mult": 6.519660715379083e-11
+  },
+  "cos_sim_A_B": 0.9894525417223556,
+  "fd_richardson": {
+   "fin_scale": 0.0,
+   "l_over_d_mult": -2.075335724212849,
+   "nose_len_mult": -0.061035254287022944,
+   "r_over_l": -12.105086005227855,
+   "sail_scale": 0.0,
+   "sail_x_mult": 0.0,
+   "stern_len_mult": -0.10480850671386784
+  },
+  "grad_A_x0": {
+   "fin_scale": 0.0,
+   "l_over_d_mult": -2.0753355587945532,
+   "nose_len_mult": -0.06103525428015737,
+   "r_over_l": -12.105086076373148,
+   "sail_scale": 0.0,
+   "sail_x_mult": 0.0,
+   "stern_len_mult": -0.104808506720701
+  },
+  "grad_B_x0": {
+   "fin_scale": 0.0,
+   "l_over_d_mult": -0.6573982903231735,
+   "nose_len_mult": -0.013951062825782175,
+   "r_over_l": -26.63679257885165,
+   "sail_scale": 0.0,
+   "sail_x_mult": 0.0,
+   "stern_len_mult": -0.031496593041830626
+  }
+ },
+ "objectives": {
+  "J_A_x0": 1.7821395961555415,
+  "J_A_x1": 1.7375334006689762,
+  "J_B_x0": 1.7821395961555415,
+  "J_B_x1": 1.759218510310931,
+  "J_C_x0": 1.671430884534362,
+  "J_C_x1": 1.6503926910694284
+ },
+ "protocol": {
+  "L": 12.0,
+  "alpha": 0.02,
+  "fd_h": 0.001,
+  "fd_h2": 0.0005,
+  "grid": [
+   25,
+   25,
+   72
+  ],
+  "n_pre": 120,
+  "tau": 0.50216,
+  "w": 24,
+  "w_c": 48,
+  "x0": {
+   "fin_scale": 1.0,
+   "l_over_d_mult": 1.0,
+   "nose_len_mult": 1.0,
+   "r_over_l": 0.058343057176196034,
+   "sail_scale": 1.0,
+   "sail_x_mult": 1.0,
+   "stern_len_mult": 1.0
+  },
+  "x1": {
+   "fin_scale": 1.0,
+   "l_over_d_mult": 1.02,
+   "nose_len_mult": 1.0005881964872765,
+   "r_over_l": 0.05874014622970803,
+   "sail_scale": 1.0,
+   "sail_x_mult": 1.0,
+   "stern_len_mult": 1.001010039135855
+  }
+ },
+ "schema": "theme-adapp-1230-2358-31-confounder-separation/1",
+ "wall_s": {
+  "a1": 4.347913559526205,
+  "ad": 13.022057641297579,
+  "b0": 62.84041319787502,
+  "b1": 22.189521998167038,
+  "c": 72.64800802990794,
+  "f0": 18.068833459168673,
+  "fd_h": 50.178704649209976,
+  "fd_h2": 46.76900872960687
+ }
+}
