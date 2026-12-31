@@ -14,3 +14,13 @@ audit's absolute-value tolerance. Production regression acceptance is withheld
 until the default gate checks pinned absolute outputs. The declared schema
 accepted the control, and the audit records that it also accepts unknown fields
 and negative timing values.
+
+## Standalone result gate
+
+[#4692's gate report](../../docs/theme_adapp_1231_1659_39/report.md) describes the
+closed field set and pinned outputs. The [native gate replay](replays/2027-01-01-pinned-case-gate.json)
+records a default Re=1000 result and a real Re=1050 result from the same example.
+The gate binds the result to the default case and recomputes derivative agreement.
+The default result passes and the changed Reynolds number fails. The 10-second
+gate applies to the reported forward and backward time. Production CI and
+physical acceptance remain open.

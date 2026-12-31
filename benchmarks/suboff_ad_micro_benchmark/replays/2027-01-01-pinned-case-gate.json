@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:suboff_ad_micro_benchmark",
+  "observed_main": "7b63aa15eeabed65fb7057c3aa833d05d45dd491",
+  "main_git_tree": "36f7a055b45c1bf72ce40999e54b863c21100e6b",
+  "source_pr": 4692,
+  "environment": {
+    "device": "cpu",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "omp_num_threads": 1,
+    "mkl_num_threads": 1,
+    "openblas_num_threads": 1
+  },
+  "original_gate": {
+    "path": "src/tensorlbm/theme_adapp_1231_1659_39_ad_bench_gate.py",
+    "git_blob": "45b12cf925e5d8b764e6f44546a89e594b2f41d1",
+    "ref": "7b63aa15eeabed65fb7057c3aa833d05d45dd491"
+  },
+  "verification_inputs": [
+    {
+      "path": "examples/theme-adapp-1231-1231-59_ad_micro_bench.py",
+      "git_blob": "279f381f447229ffdd471558023de1e38ccf28d8",
+      "sha256": "e6fda3d7a9b905131ea8d05d875bb18c1f7a5155aa9a975c5c2327b76d1475bc",
+      "size_bytes": 4731
+    },
+    {
+      "path": "src/tensorlbm/theme_adapp_1231_1659_39_ad_bench_gate.py",
+      "git_blob": "53e24061d678258c1a600d7d15d69b2f285651c6",
+      "sha256": "77d1d574c141a54deeffdf5893d725fe6a849658638b06ee02227c670ad8bd86",
+      "size_bytes": 9431
+    },
+    {
+      "path": "tests/test_theme_adapp_1231_1659_39_ad_bench_gate.py",
+      "git_blob": "66ab8b50ab9b01402a8386da11cb6c025827a116",
+      "sha256": "6fe56e3608ac7d4e2c3d24c0c3c671895948dff1114ca2148f881d03a8118c4f",
+      "size_bytes": 9540
+    },
+    {
+      "path": "docs/theme_adapp_1231_1659_39/report.md",
+      "git_blob": "9a70ec484a0b03596696e4b6e8219e49d5a50a58",
+      "sha256": "da457dccbc2f977e9586510048190cd22e7f1ac5567fb7b0463c796077857c92",
+      "size_bytes": 4929
+    },
+    {
+      "path": "docs/theme_adapp_1231_1659_39/mutation_matrix.json",
+      "git_blob": "8be978a34b9103f1def9d9bc864e05704211741a",
+      "sha256": "bd1a9078f3a90af95070a9847895c37b3281706ed02f008aba175d60eec61885",
+      "size_bytes": 4425
+    }
+  ],
+  "commands": [
+    "python examples/theme-adapp-1231-1231-59_ad_micro_bench.py --re 1000 --out <result.json>",
+    "python examples/theme-adapp-1231-1231-59_ad_micro_bench.py --re 1050 --out <result.json>",
+    "python -m tensorlbm.theme_adapp_1231_1659_39_ad_bench_gate <result.json> --out <verdict.json>",
+    "python -m pytest -q tests/test_theme_adapp_1231_1659_39_ad_bench_gate.py"
+  ],
+  "tests_passed": 22,
+  "trials": [
+    {
+      "re": 1000,
+      "raw_output_utf8": "{\n  \"case\": \"ad_micro_bench\",\n  \"L\": 12.0,\n  \"n_steps\": 10,\n  \"re\": 1000.0,\n  \"u_in\": 0.06,\n  \"rho0\": 1.0,\n  \"dtype\": \"float64\",\n  \"device\": \"cpu\",\n  \"fd_h\": 0.001,\n  \"rel_err_max\": 0.0001,\n  \"forward_s\": 2.6996454339969205,\n  \"backward_s\": 0.8435945439996431,\n  \"total_s\": 3.5432399779965635,\n  \"cd\": 17.40521167298014,\n  \"ad_grad\": -8.018154459817154,\n  \"fd_grad\": -8.01816676634104,\n  \"rel_err\": 1.5348324788403498e-06,\n  \"verdict\": \"PASS\"\n}",
+      "raw_output_sha256": "7672f13728c2fd78a944d8a70d63dbd2c8ed634e7a6e2ff4e89799db4e48a091",
+      "original_result_gate": {
+        "gate": "theme_adapp_1231_1659_39_ad_bench_gate",
+        "schema_version": 1,
+        "checks": {
+          "schema": {
+            "ok": true,
+            "errors": []
+          },
+          "pinned_cd": {
+            "ok": true,
+            "value": 17.40521167298014,
+            "ref": 17.40521167298014,
+            "rel_dev": 0.0,
+            "tol": 0.001
+          },
+          "pinned_ad_grad": {
+            "ok": true,
+            "value": -8.018154459817154,
+            "ref": -8.018154459817154,
+            "rel_dev": 0.0,
+            "tol": 0.001
+          },
+          "pinned_fd_grad": {
+            "ok": true,
+            "value": -8.01816676634104,
+            "ref": -8.018166766342816,
+            "rel_dev": 2.2154151830025712e-13,
+            "tol": 0.001
+          },
+          "ad_vs_fd": {
+            "ok": true,
+            "rel_err": 1.5348324788403498e-06,
+            "threshold": 0.0001
+          },
+          "wall_budget": {
+            "ok": true,
+            "total_s": 3.5432399779965635,
+            "budget_s": 10.0
+          }
+        },
+        "verdict": "PASS"
+      },
+      "updated_result_gate": {
+        "gate": "theme_adapp_1231_1659_39_ad_bench_gate",
+        "schema_version": 1,
+        "checks": {
+          "schema": {
+            "ok": true,
+            "errors": []
+          },
+          "case": {
+            "ok": true,
+            "mismatches": {}
+          },
+          "pinned_cd": {
+            "ok": true,
+            "value": 17.40521167298014,
+            "ref": 17.40521167298014,
+            "rel_dev": 0.0,
+            "tol": 0.001
+          },
+          "pinned_ad_grad": {
+            "ok": true,
+            "value": -8.018154459817154,
+            "ref": -8.018154459817154,
+            "rel_dev": 0.0,
+            "tol": 0.001
+          },
+          "pinned_fd_grad": {
+            "ok": true,
+            "value": -8.01816676634104,
+            "ref": -8.018166766342816,
+            "rel_dev": 2.2154151830025712e-13,
+            "tol": 0.001
+          },
+          "ad_vs_fd": {
+            "ok": true,
+            "rel_err": 1.5348324788403498e-06,
+            "computed_rel_err": 1.5348324788403498e-06,
+            "reported_error_matches": true,
+            "reported_verdict": "PASS",
+            "threshold": 0.0001
+          },
+          "wall_budget": {
+            "ok": true,
+            "total_s": 3.5432399779965635,
+            "budget_s": 10.0
+          }
+        },
+        "verdict": "PASS"
+      }
+    },
+    {
+      "re": 1050,
+      "raw_output_utf8": "{\n  \"case\": \"ad_micro_bench\",\n  \"L\": 12.0,\n  \"n_steps\": 10,\n  \"re\": 1050.0,\n  \"u_in\": 0.06,\n  \"rho0\": 1.0,\n  \"dtype\": \"float64\",\n  \"device\": \"cpu\",\n  \"fd_h\": 0.001,\n  \"rel_err_max\": 0.0001,\n  \"forward_s\": 2.282860963998246,\n  \"backward_s\": 0.5537891650019446,\n  \"total_s\": 2.8366501290001906,\n  \"cd\": 17.403696313247384,\n  \"ad_grad\": -8.01770342420434,\n  \"fd_grad\": -8.01771572965393,\n  \"rel_err\": 1.534784830270719e-06,\n  \"verdict\": \"PASS\"\n}",
+      "raw_output_sha256": "ac1ebc1017a7acd533f95eefb3e18fadacc8f23055bd6e3eac289f70ed31cb79",
+      "original_result_gate": {
+        "gate": "theme_adapp_1231_1659_39_ad_bench_gate",
+        "schema_version": 1,
+        "checks": {
+          "schema": {
+            "ok": true,
+            "errors": []
+          },
+          "pinned_cd": {
+            "ok": true,
+            "value": 17.403696313247384,
+            "ref": 17.40521167298014,
+            "rel_dev": 8.706356241040689e-05,
+            "tol": 0.001
+          },
+          "pinned_ad_grad": {
+            "ok": true,
+            "value": -8.01770342420434,
+            "ref": -8.018154459817154,
+            "rel_dev": 5.6251798973737364e-05,
+            "tol": 0.001
+          },
+          "pinned_fd_grad": {
+            "ok": true,
+            "value": -8.01771572965393,
+            "ref": -8.018166766342816,
+            "rel_dev": 5.625184684108261e-05,
+            "tol": 0.001
+          },
+          "ad_vs_fd": {
+            "ok": true,
+            "rel_err": 1.534784830270719e-06,
+            "threshold": 0.0001
+          },
+          "wall_budget": {
+            "ok": true,
+            "total_s": 2.8366501290001906,
+            "budget_s": 10.0
+          }
+        },
+        "verdict": "PASS"
+      },
+      "updated_result_gate": {
+        "gate": "theme_adapp_1231_1659_39_ad_bench_gate",
+        "schema_version": 1,
+        "checks": {
+          "schema": {
+            "ok": true,
+            "errors": []
+          },
+          "case": {
+            "ok": false,
+            "mismatches": {
+              "re": {
+                "observed": 1050.0,
+                "expected": 1000.0
+              }
+            }
+          },
+          "pinned_cd": {
+            "ok": true,
+            "value": 17.403696313247384,
+            "ref": 17.40521167298014,
+            "rel_dev": 8.706356241040689e-05,
+            "tol": 0.001
+          },
+          "pinned_ad_grad": {
+            "ok": true,
+            "value": -8.01770342420434,
+            "ref": -8.018154459817154,
+            "rel_dev": 5.6251798973737364e-05,
+            "tol": 0.001
+          },
+          "pinned_fd_grad": {
+            "ok": true,
+            "value": -8.01771572965393,
+            "ref": -8.018166766342816,
+            "rel_dev": 5.625184684108261e-05,
+            "tol": 0.001
+          },
+          "ad_vs_fd": {
+            "ok": true,
+            "rel_err": 1.534784830270719e-06,
+            "computed_rel_err": 1.534784830270719e-06,
+            "reported_error_matches": true,
+            "reported_verdict": "PASS",
+            "threshold": 0.0001
+          },
+          "wall_budget": {
+            "ok": true,
+            "total_s": 2.8366501290001906,
+            "budget_s": 10.0
+          }
+        },
+        "verdict": "FAIL"
+      }
+    }
+  ],
+  "production_ci_acceptance": "not_evaluated",
+  "scientific_acceptance": "not_evaluated"
+}
