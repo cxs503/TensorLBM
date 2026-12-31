@@ -248,6 +248,14 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(len(ledger["new_case_ids"]), 11)
         for cid in ledger["new_case_ids"]:
             self.assertEqual(records[cid]["current_acceptance"], "not_evaluated")
+        x119 = json.loads(
+            (ROOT / "benchmarks/suboff_x119_confirmation_budget/static-replay.json").read_text()
+        )
+        runtime_path = "docs/evidence/suboff-re1m-mixed-precision-runtime-pilot-admitted-r1.json"
+        (runtime_input,) = (
+            asset for asset in x119["checked_assets"] if asset["path"] == runtime_path
+        )
+        self.assertEqual(x119["disposition"]["scientific_acceptance"], "not_evaluated")
         assigned = non_benchmark = 0
         for row in ledger["entries"]:
             path = row["path"]
@@ -265,8 +273,17 @@ class BenchmarkRegistryTests(unittest.TestCase):
                 self.assertEqual(asset["git_oid"], row["original_git_blob"])
                 self.assertEqual(asset["git_mode"], row["git_mode"])
                 links = {link["case_id"]: link["roles"] for link in asset["case_links"]}
-                self.assertEqual(set(links), set(row["case_roles"]))
-                for cid, role in row["case_roles"].items():
+                expected_roles = dict(row["case_roles"])
+                if path == runtime_path:
+                    self.assertEqual(runtime_input["git_blob"], row["original_git_blob"])
+                    self.assertEqual(runtime_input["sha256"], row["original_sha256"])
+                    self.assertEqual(runtime_input["size_bytes"], row["size_bytes"])
+                    self.assertEqual(
+                        records[x119["case_id"]]["current_acceptance"], "not_evaluated"
+                    )
+                    expected_roles[x119["case_id"]] = "evidence"
+                self.assertEqual(set(links), set(expected_roles))
+                for cid, role in expected_roles.items():
                     self.assertIn(role, links[cid])
                     self.assertIn(path, records[cid]["variants"][0][role])
                 if row["case_roles"]:
@@ -282,7 +299,21 @@ class BenchmarkRegistryTests(unittest.TestCase):
             and not asset["directory_case_ids"]
             and not asset["case_links"]
         ]
-        self.assertEqual(unassigned, ["docs/evidence/ci-quarantine-burndown-r1.json"])
+        intake = json.loads(
+            (
+                ROOT
+                / "docs/architecture/migrations/benchmark-registry-unassigned-intake-2027-01-01.json"
+            ).read_text()
+        )
+        self.assertEqual(intake["scientific_acceptance"], "not_evaluated")
+        pending = {row["path"]: row for row in intake["entries"]}
+        self.assertEqual(len(pending), len(intake["entries"]))
+        self.assertEqual(
+            set(unassigned), {"docs/evidence/ci-quarantine-burndown-r1.json"} | set(pending)
+        )
+        for path, row in pending.items():
+            self.assertEqual(by_path[path]["git_oid"], row["git_blob"])
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), row["sha256"])
         replay = ledger["checkpoint_runtime_replay"]
         for row in replay["assets"]:
             payload = (ROOT / row["path"]).read_bytes()
@@ -1676,7 +1707,16 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(self.registry("--case", canonical), [case])
         self.assertEqual(self.registry("--case", "xval/ludwig_fe_stress"), [case])
         self.assertEqual(case["cross_validation"]["criteria"]["threshold"], 0.15)
-        original, replay, ledger = (ROOT / path for path in variant["results"])
+        original_path = "development/experiments/xval_ludwig_fe_stress/results.json"
+        replay_path = f"{canonical}/replays/2026-11-21.json"
+        ledger_path = "docs/architecture/migrations/ludwig-fe-stress-2026-11-21.json"
+        native_path = f"{canonical}/replays/2026-12-31-native-cpu.json"
+        self.assertEqual(
+            set(variant["results"]), {original_path, replay_path, ledger_path, native_path}
+        )
+        original, replay, ledger = (
+            ROOT / path for path in (original_path, replay_path, ledger_path)
+        )
         evidence = json.loads(ledger.read_text())
         self.assertEqual(
             hashlib.sha256(original.read_bytes()).hexdigest(),
@@ -1685,9 +1725,17 @@ class BenchmarkRegistryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(replay.read_bytes()).hexdigest(), evidence["run"]["result_sha256"]
         )
-        summary = json.loads(replay.read_text())["summary"]
+        replay_result = json.loads(replay.read_text())
+        summary = replay_result["summary"]
         self.assertTrue(summary["pass_15pct"])
         self.assertGreater(summary["worst_force_diff_rel"], 1.0)
+        native = json.loads((ROOT / native_path).read_text())
+        self.assertEqual(native["case_id"], case["id"])
+        self.assertEqual(native["historical_replay"]["path"], replay_path)
+        self.assertEqual(
+            native["historical_replay"]["raw_sha256"], evidence["run"]["result_sha256"]
+        )
+        self.assertEqual(native["native_output"], replay_result)
 
     def test_young_laplace_and_two_pdf_archives_are_searchable(self):
         for name, result in (

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "observed_main": "c51547f69a3e23fcc2d455099c2d14d1b7bdd56e",
+  "observed_main_tree": "ab68e2c0e9f1b46fe2439d4b2be3dcbe93b539ae",
+  "scope": "Current docs/evidence files with no declared or directory-based Benchmark association, beyond the separately recorded CI quarantine receipt.",
+  "disposition": "Pending owner or non-Benchmark workflow classification. Remove a row when its ownership is explicitly registered or the original record is moved with a provenance ledger.",
+  "scientific_acceptance": "not_evaluated",
+  "entries": [
+    {
+      "path": "docs/evidence/ad_opt1/sensitivity_m36839.json",
+      "git_blob": "1397c8d4d0cd3efb4372f3e65e3b80409beb5e54",
+      "sha256": "d7bac80811849d6dd516b4bf6a98e46bb7dfb896cf01301771ad3d47d7363508"
+    },
+    {
+      "path": "docs/evidence/ad_opt1/sensitivity_ranking_m37518.json",
+      "git_blob": "fafec971fb5d70efbcf4a2b7cd874b16b36941ca",
+      "sha256": "7e1f89d51ff856bece88132db36da1399c5fed2d8c8d354d3cf4331d23303257"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1521_12/AUDIT_REPORT.md",
+      "git_blob": "096909cd744a0acabefc94712e93897451ad72c1",
+      "sha256": "b2bbd027d40b2c4a5c00e408c9f0b909a58455c97c435b919d3ab64c0e0ccafb"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1521_12/audit_evidence.json",
+      "git_blob": "1307d5ff0676b32768bf5c137239bbc271c37294",
+      "sha256": "e61720dbacc933a5dc743a9c8584978b1d5f5b623ca94089bce69932458b7b0a"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/AUDIT_REPORT.md",
+      "git_blob": "12ab43dbe2201a002da9d072c91b1a7908957f46",
+      "sha256": "8bc82319db4cfe792284472c6aa7a4f221b088847561ffbc7f510bd1ff988c85"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/arm_L12_n10.json",
+      "git_blob": "a75b17cb86dad2393dc9eb3d8599d97d80244294",
+      "sha256": "c1a2e7ece21840be562786a3b0055e09d6884659c26449e53a2223c3cd36c3cd"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/arm_L12_n10_t1.json",
+      "git_blob": "0bf1f29a91b314551ff4e0f860a531a9250483b1",
+      "sha256": "a4b125a7e1b8f06f950d5be748766001a00a1ff2e607c0ab60c29804d3804f0b"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/arm_L12_n30.json",
+      "git_blob": "3cc1d477e489d6b04ca218195666416f481e54d6",
+      "sha256": "6208d8fbc170ae81f5c9bd60e3a78ebe1bd8df5562546fe13a6d6517e1542a71"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/arm_L18_n10.json",
+      "git_blob": "90f25e0b8039d47f24caba51fb1feeafaf5132e4",
+      "sha256": "32a352dfd91189ce9a6b130af6b607062637a0e4e331e4b583b88d3d3dd4ba1e"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/arm_L24_n10.json",
+      "git_blob": "8316b9b2ac8e96eda131458f7c8cf98dcc74e2d8",
+      "sha256": "cef2340c0b40038bcb915f5952ca571cf546968d7ddf5a046f4c4c8cbf42058e"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/arm_L24_n30.json",
+      "git_blob": "cdbc1c70557340a9db2fd41baced3e8bcb61f09e",
+      "sha256": "eb4a13f5e4b4be71f1a606e16971b6de585ac39c571e7fcfa729e47905b1a35f"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/audit_evidence.json",
+      "git_blob": "89303adb1e47ef77209414a153415c89b228a2bc",
+      "sha256": "ea28c31f6357fd3b12fec4ec7a13f557db3abca5976544ce3be168ab4a9f0e8b"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/audited_rerun_ranking.json",
+      "git_blob": "909c41fb4ee7f08b9a66d21f59c939d508abf330",
+      "sha256": "c61ccef155df4d6fe3a2bcff339f00b60d8f21b15cb1645cca743a591065da2b"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/job_env.txt",
+      "git_blob": "3ff11a98ff418bdd9ce8a50a842265433a8fbef9",
+      "sha256": "ade675dab9314f5006bdc0dc7c627b1fabdd977f88802a1763584fbd4787e97f"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/pytest_audit.txt",
+      "git_blob": "f0464b0d4b86c0c08572398fcfb31f0b913b7ee5",
+      "sha256": "faa02374c27e8937c9bd18729edf5942fd89d22d0ac5a8e12d90a36afb475600"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1719_48/pytest_audited_suite.txt",
+      "git_blob": "0753a67a3030131b8f57fc3085193936a502f28c",
+      "sha256": "3bda52a768e1e78b9ad46d33304528664f426c16daefe2f48c1753abe947da5e"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1750_57/README.md",
+      "git_blob": "3d4844dbd1c732a709337a00b49351e2e8a6e7bf",
+      "sha256": "f10046dc6edcde7586b22685e8096fe75d6555ce5b0b5a34a7b7d7961ba3282d"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1750_57/reference_adjudication.json",
+      "git_blob": "2e98d319048fa967293cc102b8bb6a0783667b16",
+      "sha256": "b69bbbae75f6633e32ad91fbe156c45b2a514847b02cd8e85b5333f1e9910ecb"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_node_cli_units_after.json",
+      "git_blob": "51d335ae05f5d6a2bc33631a5d10a04c37658c3d",
+      "sha256": "f8945a069014297b996c486b132085a29d694d2617568f8e9a05e16b2172594b"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_node_cli_units_after.md",
+      "git_blob": "f541ddc2c1491678489de82542b4a93962e16aa3",
+      "sha256": "632c6260b866fe44465e5021490031a339df263753a4edac359696a4cf4a532a"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_node_cli_units_before.json",
+      "git_blob": "61fb72ff027c0c10012e09a245214252e2526d4d",
+      "sha256": "f8ff9f3aaae955e44c791630682eb887cd81ac81783e268d84e640798e6fd281"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_node_cli_units_before.md",
+      "git_blob": "98e5b329367a59bfeb3775bab61cdc5079c693d9",
+      "sha256": "7001711bccbd57f64c4fe1aae573d6d5156f0154eb6683706035b52f4228b951"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_pytest.json",
+      "git_blob": "7cb463485c991bd4ff7d34bb701912941a47b862",
+      "sha256": "e860e4e8da84499a9d9a735f2b6329f177b00c18b7fb4a4cc745a6c98254f293"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_report.md",
+      "git_blob": "84b10beaa56afe61f8e8728e06c598c35ed60a0d",
+      "sha256": "4c6cceb7f4bcafc5e74738de580f6d74ed0b986b45ce15fc00e086014b6750b6"
+    },
+    {
+      "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_summary.json",
+      "git_blob": "a18fc0471b53c12cedb305353a501bd8bb4b8fde",
+      "sha256": "e5f346c85c8f40f573ac545ed89987619018231216f558e1ad8c0bfd3f5b474d"
+    },
+    {
+      "path": "docs/evidence/suboff_multinode_ladder_2026-12/theme-siteadapt-1230-1136-47_multinode_diag.json",
+      "git_blob": "735ed08de86cbc560eee9121b230e9a40648dae3",
+      "sha256": "24bb21e6c13f23d36a59b81fc1064e0dd0971eda0e4a50150a8ad16928fb6376"
+    },
+    {
+      "path": "docs/evidence/suboff_multinode_ladder_2026-12/theme-siteadapt-1230-1136-47_multinode_diag_table.md",
+      "git_blob": "742a880db0a3c49bc16de036532fd7ef58410ef5",
+      "sha256": "15b455ad77c61f2ac8a39f4511b8fc83a322cc6f44999ab8ab87c4e3b6878ead"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_REPORT.md",
+      "git_blob": "bd0ce3f9c54c681116840ada13c4e7b280659dc5",
+      "sha256": "db8dd2fe4dcfb9c9c768485a4f2cd015f3a76a015c6521be747aeca54c8d7761"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_after.json",
+      "git_blob": "a4410c62da21f0fbb0564af59eb68acc54a3ed53",
+      "sha256": "b69743bb0e2782f6919a9506a868298d6ffa54e3d263eda576445cf2705cdbe4"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_audit.txt",
+      "git_blob": "932bfd8c7ad317f52ddea6ed9f1dc4ad4bfab2a5",
+      "sha256": "1e402f38917a6461c612dd77b2d0ad405507003102aff107c01f3fce9db7edde"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_before.json",
+      "git_blob": "6dc63f3193d9c0c6b10f9f470e7662d0f345fd62",
+      "sha256": "55dd0745e4aa92ce6eac5222b905de187f8b58847b36a61c4008f2428ec5e22e"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_pytest.txt",
+      "git_blob": "c2903b981df613f8a7d951c6684fd89297c23809",
+      "sha256": "7d359dbd0efa15c5ec768cab8746e9abc0f1107abe925dfb4bd33993e2e2bb4f"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_report_receipt.json",
+      "git_blob": "35e0688799481696ae5dc5f1e70f4294b6d71960",
+      "sha256": "88536f092977fd1bbda3216197abc036065fd080d36702ee6238e87bec1d2771"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1230-2018-37/theme-siteadapt-1230-2018-37_validation.json",
+      "git_blob": "38a47d31ba869caaa34d357f67794d05fe361b54",
+      "sha256": "99c77663963731427160c5ccaaed17df0e6e620d7da5904430ae5fbb78e0190f"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1231-1037-19/remote_fastbatch.json",
+      "git_blob": "5729b764e0567552cd5c65376496d47057217a15",
+      "sha256": "0b41739ad99866ea308b4e6cdd1d8ae05de3492cbb4d32e375328dd9b3e6257e"
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1231-1322-75/micro_ledger_smoke.json",
+      "git_blob": "58415f41f2cae52cbfbae0781fc513d507fa4c7a",
+      "sha256": "6e5d8ace4d36ad4c8c3da0c4702857fa202c7ac5ec93631a7156de78e1b3afd2"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_2032_49/baseline.json",
+      "git_blob": "2ad0e721c435a178d548090c5007149d06d0b459",
+      "sha256": "7c0f47f8b27c0ee6fc329557ef9438c764e9360c7bbb3b33a4ad07dce3809013"
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1230_2032_49/results.json",
+      "git_blob": "db9150603c9bdcf102d0b36f7201d48079618587",
+      "sha256": "93d960a348d8ae92fc698a24341c4ca2c5d3f6e833fdf0b0527e1f6dbfc512bc"
+    }
+  ]
+}
