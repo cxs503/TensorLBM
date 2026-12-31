@@ -1,0 +1,42 @@
+{
+  "task_key": "theme-siteadapt-1231-1924-94",
+  "generated_at_utc": "2026-12-31T20:09:40Z",
+  "command": "/usr/bin/python3 benchmarks/t08_perf_regression_micro.py --steps 50 --grid 16 --output artifacts/t08_fixed_run_m37606.json",
+  "fix": {
+    "file": "benchmarks/t08_perf_regression_micro.py",
+    "historical_flop_per_cell": 3668,
+    "corrected_flop_per_cell": 1261,
+    "overestimate_factor": 2.908802537668517,
+    "reference": "benchmarks/theme-siteadapt-1231-0441-13_t08_corrected_micro.py (FLOP_PER_CELL_PACKED=1261, merged with independent verification)",
+    "independent_rederivation": "benchmarks/theme-siteadapt-1231-0441-13_t08_flop_verify.py run in container: P=[4,19] M=[19,29] actual_total_per_cell=1261 t08_claimed=1834 overestimate=1.4544"
+  },
+  "run_fp64": {
+    "grid_size": 16,
+    "steps": 50,
+    "dtype": "torch.float64",
+    "device": "cpu",
+    "elapsed_s": 0.781318299472332,
+    "flop_per_cell": 1261,
+    "throughput_gflops": 0.33053468755872295,
+    "steps_per_sec": 63.99440539632541,
+    "old_style_throughput_gflops_same_elapsed": 0.9614601379582838,
+    "measured_ratio_old_over_new": 2.9088025376685174,
+    "expected_ratio": 2.908802537668517,
+    "rel_diff_ratio": 1.5267079978760332e-16
+  },
+  "run_bf16": {
+    "grid_size": 16,
+    "steps": 50,
+    "dtype": "torch.bfloat16",
+    "device": "cpu",
+    "elapsed_s": 0.44352199882268906,
+    "flop_per_cell": 1261,
+    "throughput_gflops": 0.5822773181161733,
+    "steps_per_sec": 112.73397967343885,
+    "old_style_throughput_gflops_same_elapsed": 1.6937297405631435,
+    "measured_ratio_old_over_new": 2.9088025376685174,
+    "expected_ratio": 2.908802537668517,
+    "rel_diff_ratio": 1.5267079978760332e-16
+  },
+  "tests": "pytest tests/test_theme-siteadapt-1231-1924-94_t08_flop_parity.py -> 4 passed (3.97 s); pytest tests/test_t08_perf_regression.py -> 3 passed (7.57 s); pytest tests/test_theme_siteadapt_1231_0441_13_t08_flop_fix.py -> 5 passed (28.45 s)"
+}

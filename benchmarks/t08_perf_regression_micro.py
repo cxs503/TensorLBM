@@ -25,6 +25,20 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from tensorlbm.gemm_step import differentiable_step_gemm
 
+# Corrected per-cell FLOP constant for the packed-form D3Q19 BGK collision
+# (independent re-derivation from the actual GEMM shapes in
+# tensorlbm.gemm_step: P is (4, 19), M is (19, 29), not (29, 29)):
+#   P @ f            = 4 * 19 * 2 = 152
+#   M @ [f;rho;J;K]  = 19 * 29 * 2 = 1102
+#   K_ij = J_i J_j / rho = 6 + 1 = 7
+#   total            = 1261
+# The historical value 1834 * 2 = 3668 assumed a 29 x 29 moment matrix and
+# double-counted the FMA factor, overestimating throughput by
+# 3668 / 1261 ~= 2.91x.  The derivation and the independent verification
+# live in benchmarks/theme-siteadapt-1231-0441-13_t08_flop_verify.py and
+# benchmarks/theme-siteadapt-1231-0441-13_t08_corrected_micro.py.
+FLOP_PER_CELL = 1261
+
 
 def create_random_state(grid_size: int, device: str = "cpu", dtype: torch.dtype = torch.float64):
     """Create a random D3Q19 population field."""
@@ -54,12 +68,11 @@ def run_benchmark(steps: int, grid_size: int, device: str = "cpu", dtype: torch.
     elapsed = end_time - start_time
     n_cells = grid_size ** 3
     n_steps = steps
-    # D3Q19 has 19 directions
-    # More accurate: P @ f (4x19 @ 19xN) + M @ [f;rho;J;K] (29x29 @ 29xN)
-    # P @ f: 4*19*N*2 = 152N
-    # M @ [f;rho;J;K]: 29*29*N*2 = 1682N
-    # Total: ~1834N per step
-    flops_per_step = n_cells * 1834 * 2  # FMA counts as 2 flops
+    # Packed-form D3Q19 BGK collision: FLOP_PER_CELL FLOP/cell (module
+    # constant).  The historical 1834 * 2 = 3668 assumed a 29 x 29 moment
+    # matrix and double-counted the FMA factor, overestimating throughput
+    # by 3668 / 1261 ~= 2.91x.
+    flops_per_step = n_cells * FLOP_PER_CELL
     total_flops = flops_per_step * n_steps
     throughput_gflops = total_flops / elapsed / 1e9
     
@@ -69,6 +82,7 @@ def run_benchmark(steps: int, grid_size: int, device: str = "cpu", dtype: torch.
         "dtype": str(dtype),
         "device": str(device),
         "elapsed_s": elapsed,
+        "flop_per_cell": FLOP_PER_CELL,
         "throughput_gflops": throughput_gflops,
         "steps_per_sec": n_steps / elapsed,
     }
