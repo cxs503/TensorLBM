@@ -1,0 +1,71 @@
+{
+ "schema": "suboff-accuracy-x291-fp-precision/v1",
+ "lane": "X291",
+ "generated_utc": "2026-12-31T12:13:41Z",
+ "prereg": "blackboard prereg/X291.json (hypothesis + updates; L=30->L-16 scale update recorded)",
+ "config": {
+  "L": 16,
+  "grid": [
+   128,
+   64,
+   64
+  ],
+  "cells_total": 524288,
+  "Re": 1000.0,
+  "Ma": 0.1,
+  "tau": 0.5048,
+  "steps": 160,
+  "warmup": 60,
+  "sample_every": 4,
+  "collision": "BGK (inline, dtype-aware)",
+  "force_observer": "control-volume momentum balance, per-step, time-averaged",
+  "ct_normalization": "C_T = F_x/(0.5*rho*u^2*S_lu2), S_lu2 = wetted area from build_suboff_mask geometry (same as x100 micro-cases)"
+ },
+ "arms": {
+  "fp32": {
+   "C_T_mean": 0.12585676360328443,
+   "C_T_tail_mean": 0.10021268584728812,
+   "C_T_tail_n": 10,
+   "stationary": false,
+   "half_window_rel": 0.2622254924061158,
+   "trend_pct": 105.59128745361122,
+   "ci95_pct": 249.83388052314854,
+   "n_samples": 25
+  },
+  "fp64": {
+   "C_T_mean": 0.12585137174478297,
+   "C_T_tail_mean": 0.10020838215487318,
+   "C_T_tail_n": 10,
+   "stationary": false,
+   "half_window_rel": 0.2622496017455815,
+   "trend_pct": 105.61156969731766,
+   "ci95_pct": 249.84497630212496,
+   "n_samples": 25
+  }
+ },
+ "tail_window": {
+  "n": 10,
+  "fp32_mean": 0.10021268584728812,
+  "fp64_mean": 0.10020838215487318,
+  "rel_diff": 4.2947429370634785e-05,
+  "threshold": 0.01
+ },
+ "per_sample_rel_diff": {
+  "max_finite": 0.0013343269969395475,
+  "mean_finite": 0.0002316744387976414,
+  "n_finite": 25,
+  "n_total": 25
+ },
+ "stationarity": "both arms NOT stationary (warmup 60 steps = 0.3 FTT, FTT=L/Ma=160; window 100 steps = 0.625 FTT < 1 FTT); half-window/trend/CI95 reported per arm; force still developing in first part of window (samples rise from negative to ~0.19)",
+ "verdict": "CONFIRMED: tail-window |C_T_fp32 - C_T_fp64|/C_T_fp64 = 4.295e-05 = 0.0043% < 1% threshold; fp precision is sub-dominant at Re=1000",
+ "caveats": [
+  "absolute C_T (~0.10-0.19) is a coarse-grid transient value (hull ~3.7 cells diameter), NOT comparable to the AFF-1 anchor C_T_exp=0.003142; only the arm-to-arm difference is the observable",
+  "tail window contains developing samples; common-mode transient cancels in the arm difference but a small transient-phase-shift component cannot be excluded",
+  "single grid/Re point; no L or Re sweep (container budget); extrapolation to Re=1.1647e7 not attempted (that is H3 territory for stability, and the production fast path is fp32 by design)"
+ ],
+ "evidence": {
+  "fp32_arm": "docs/suboff_accuracy/X291_arm_fp32.json",
+  "fp64_arm": "docs/suboff_accuracy/X291_arm_fp64.json"
+ },
+ "jobs": "0 remote (gate closed: q_hpcapp PENDING 337 > 200); 2 local container arms, wall 83 s + 111 s"
+}
