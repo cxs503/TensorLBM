@@ -1,0 +1,28 @@
+{
+  "scope": "The minimal differentiable SUBOFF fast path at L=12 and six steps. Compare the l_over_d_mult drag sensitivity with the central finite difference used by the published example.",
+  "criteria": {
+    "metric": "relative error between AD and central FD for l_over_d_mult",
+    "operator": "<",
+    "threshold": 0.0001
+  },
+  "source": [
+    "examples/theme-adapp-1230-1924-00_minimal_ad.py",
+    "tests/test_theme-adapp-1231-0823-85_minimal_ad_regression.py",
+    "src/tensorlbm/suboff_ad.py",
+    "src/tensorlbm/autograd_path.py",
+    "src/tensorlbm/gemm_step.py"
+  ],
+  "config": [
+    "examples/theme-adapp-1230-1924-00_minimal_ad.py"
+  ],
+  "documentation": [
+    "docs/theme-adapp-1230-1924-00_ad_fast_path_guide.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/ad_fast_path_minimal/theme-adapp-1230-1924-00_minimal_ad.json",
+    "docs/evidence/ad_fast_path_minimal/theme-adapp-1231-0823-85_minimal_ad_rerun.json",
+    "benchmarks/ad_fast_path_minimal/replays/2026-12-31-native-cpu.json"
+  ],
+  "evidence": []
+}
