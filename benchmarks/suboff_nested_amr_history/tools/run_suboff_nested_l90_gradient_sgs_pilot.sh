@@ -37,14 +37,14 @@ if [[ -n "$wait_for_pid" ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
-mkdir -p "$result_dir"
 python=${TENSORLBM_PYTHON:-$root/.venv/bin/python}
 export PYTHONPATH="$root/src:$root/examples${PYTHONPATH:+:$PYTHONPATH}"
 if [[ ${TENSORLBM_PREFLIGHT_ONLY:-0} == 1 ]]; then
   exec "$python" -c 'import tensorlbm; print(tensorlbm.__file__)'
 fi
+mkdir -p "$result_dir"
 stem="$result_dir/suboff-nested-${generation}-l90-${model}-masked-2400"
 resume=()
 if [[ -f "$stem.ckpt" ]]; then

@@ -41,10 +41,14 @@ if [[ -n "$wait_for_pid" ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
-mkdir -p "$result_dir"
 python=${TENSORLBM_PYTHON:-$root/.venv/bin/python}
+if [[ ${TENSORLBM_PREFLIGHT_ONLY:-0} == 1 ]]; then
+  PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}" \
+    exec "$python" -c 'import tensorlbm; print(tensorlbm.__file__)'
+fi
+mkdir -p "$result_dir"
 checkpoint="$result_dir/suboff-v6-equivalent-l${level}-${steps%000}k.ckpt"
 output="$result_dir/suboff-v6-equivalent-l${level}-${steps%000}k.json"
 resume=()

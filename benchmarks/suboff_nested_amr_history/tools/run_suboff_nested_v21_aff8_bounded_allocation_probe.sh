@@ -2,11 +2,11 @@
 set -euo pipefail
 
 if [[ $# -lt 1 || $# -gt 3 ]]; then
-  echo "usage: $0 GPU_UUID_LIST [RESULT_DIR] [WAIT_FOR_PID]" >&2
+  echo "usage: $0 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]" >&2
   exit 2
 fi
 
-gpu_list=$1
+gpu=$1
 result_dir=${2:-results/amr_campaign_20260801}
 wait_for_pid=${3:-}
 if [[ -n $wait_for_pid ]]; then
@@ -16,14 +16,17 @@ if [[ -n $wait_for_pid ]]; then
   done
 fi
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
-mkdir -p "$result_dir"
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}
 export PYTHONPATH="$root/src:$root/examples${PYTHONPATH:+:$PYTHONPATH}"
-stem="$result_dir/suboff-nested-v20-aff1-four-level-l120-multigpu-allocation-r1"
+if [[ ${TENSORLBM_PREFLIGHT_ONLY:-0} == 1 ]]; then
+  exec "$python" -c 'import tensorlbm; print(tensorlbm.__file__)'
+fi
+mkdir -p "$result_dir"
+stem="$result_dir/suboff-nested-v21-aff8-four-level-l90-bounded-allocation-r1"
 if [[ -f $stem.json ]]; then
-  echo "multi-GPU L120 allocation result already exists: $stem.json" >&2
+  echo "bounded AFF-8 allocation result already exists: $stem.json" >&2
   exit 0
 fi
 if [[ -f $stem.ckpt ]]; then
@@ -31,16 +34,15 @@ if [[ -f $stem.ckpt ]]; then
   exit 2
 fi
 
-export CUDA_VISIBLE_DEVICES=$gpu_list
+export CUDA_VISIBLE_DEVICES=$gpu
 exec "$python" examples/suboff_nested_static_amr_smoke.py \
-  --device cuda:0 --level-devices cuda:0,cuda:0,cuda:1,cuda:2 \
-  --hull-type bare_hull --speed-knots 5.92 \
-  --nx 600 --ny 120 --nz 120 --hull-length 120 \
+  --device cuda:0 --hull-type full --speed-knots 5.92 \
+  --nx 450 --ny 90 --nz 90 --hull-length 90 \
   --center-x-fraction 0.3 \
-  --outer-wall-margin 8 --outer-wake-cells 100 \
-  --inner-wall-margin 11 --inner-wake-cells 16 \
-  --deep-wall-margin 9 --deep-wake-cells 19 \
-  --cv-margin 11 --aux-cv-margins 5,16 \
+  --outer-wall-margin 6 --outer-wake-cells 75 \
+  --inner-wall-margin 8 --inner-wake-cells 12 \
+  --deep-wall-margin 7 --deep-wake-cells 14 \
+  --cv-margin 8 --aux-cv-margins 4,12 \
   --surface-force-interval 1 \
   --steps 1 --warmup-steps 0 --statistics-window-steps 1 \
   --ramp-steps 100 --report-interval 1 \
@@ -55,10 +57,8 @@ exec "$python" examples/suboff_nested_static_amr_smoke.py \
   --viscosity-ramp-start-step 0 --viscosity-ramp-end-step 0 \
   --collision-model natural_kbc --collision-chunk-cells 262144 \
   --wall-force-direction-chunk 4 --low-memory-wall-macroscopic \
-  --cs-smag 0 --wall-law musker \
-  --stress-exchange-distance 1.3333333333333333 \
-  --wall-exchange-distance-over-length-target 0.0013888888888888889 \
-  --sponge-width 24 --sponge-strength 0.3 \
+  --cs-smag 0 --wall-law musker --stress-exchange-distance 1.0 \
+  --sponge-width 18 --sponge-strength 0.3 \
   --far-field-mode non_equilibrium_extrapolation \
   --memory-bytes-per-cell 900 \
   --ghost-interpolation trilinear \

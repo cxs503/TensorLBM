@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "observed_main": "8f549a49a2341c39114cdded411777d7ec941588",
+  "observed_main_tree": "3e4251d89940b13e89801bf7d7891209ac2868ac",
+  "main_scripts_tracked_files": 90,
+  "candidate_scripts_tracked_files_before": 82,
+  "candidate_scripts_tracked_files_after": 77,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entries": [
+    {
+      "old_path": "scripts/run_suboff_nested_v17_chunked_allocation_probe.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v17_chunked_allocation_probe.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "db8ec3c79c30e4da2d349b93b50d34d86e78fa42",
+        "bytes": 3045,
+        "sha256": "42d09e5965730fb76033301567f005881184ba28c2f11676db505b8ad5e64380"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_nested_v17_chunked_allocation_probe.sh",
+      "new_sha256": "930e136430b226e9c73f5b92298180710258dc63c284d8715f4a514ba2042c03",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v17_chunked_allocation_probe.sh L90 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_nested_static_amr_smoke.py"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "0a90429b5e1ef5e178c3bdda6be9817ae6fa8d0d",
+        "bytes": 2644,
+        "sha256": "f0addc6400834216c02825ee8b4d339d168a6e6943b03455e236f8649b00182b"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh",
+      "new_sha256": "f1d45ec8bff8d83523649ce7c0f029d7723141dcc7ccd08d7a88ccd0d6c34a30",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh GPU_UUID_LIST [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_nested_static_amr_smoke.py"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "069c3a73cef1cbd868d032d43a25863d7a8a1a05",
+        "bytes": 2482,
+        "sha256": "c9949857f95926e6e90f8b54dee0c2696ff8195621a1c8b121bca7005322616d"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh",
+      "new_sha256": "3363605dee55a6a43e6f7ba3f175b90d08394db53fc784dd78c898167b462c88",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_nested_static_amr_smoke.py"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_v22_compiled_allocation_probe.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v22_compiled_allocation_probe.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "c157b1013bbfd528362442919725c3e10f953037",
+        "bytes": 249,
+        "sha256": "f4cfebc4aff382ac09d850f0852218a26d7192a9b8dcbfce15a957607c14c42c"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_nested_v22_compiled_allocation_probe.sh",
+      "new_sha256": "88ab1f956f4f674f10365465a61899bce4ac4c0856e7a1d1a1544374568f10d3",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v22_compiled_allocation_probe.sh L90 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v17_chunked_allocation_probe.sh"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_v28_scaled_wall_allocation_probe.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v28_scaled_wall_allocation_probe.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "69a33ff136b677c08ec15765d7a7e83a55023b03",
+        "bytes": 298,
+        "sha256": "2fee938b91f6b0bf9b2f0573ced9f6216c5daee6a4401cf8b4d3b7f4961941cb"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_nested_v28_scaled_wall_allocation_probe.sh",
+      "new_sha256": "79c28dc659295b98537df55c475c12a7303bf14f8cd02e0fd5d5852116035f2b",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v28_scaled_wall_allocation_probe.sh L90 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v17_chunked_allocation_probe.sh"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "benchmarks/suboff_nested_amr_history/README.md",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "2dc5745bda25c3fb816a5a1f0e935e62371b3d52",
+        "bytes": 18761,
+        "sha256": "6ba7476d30f0f48d5f2573cc1cd696952c189046c4acbdc810b623807692b8ac"
+      }
+    },
+    {
+      "path": "benchmarks/suboff_nested_amr_history/benchmark_case.json",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "5f518967a7458edd90b3408ab5122e367f3d525d",
+        "bytes": 22583,
+        "sha256": "1533d03de537980975c7cc4ee015c81021d60b4295e66d260dd55b0b221daa76"
+      }
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "746dd59b876184660aa69d8983ce93c717200ba4",
+        "bytes": 125985,
+        "sha256": "21f7af84b9ec99ebea977df464600ee2e2fd347965d6b010af589017b07c1784"
+      }
+    },
+    {
+      "path": "tests/test_validation_campaign_launchers.py",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "cdb331b7c509e51221d4edcbdcdd823ac7d1c2c7",
+        "bytes": 48361,
+        "sha256": "e3a679a714369d37f4b600941dcafef74dfbd6988cbc8c7fc50da4f55f97f165"
+      }
+    },
+    {
+      "path": "scripts/run_suboff_aff8_after_l120_allocation.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "d31bd407216bf3c7aba8d417f762d047c39fbec0",
+        "bytes": 705,
+        "sha256": "0dca6985262a2c7095c64e632cb42092c90403d28d3ba31f43b6919c939de2a1"
+      },
+      "new_sha256": "5597cfa254027914be363e5893e148c5fe42be3a98fd2e703e03145ddd84b10a"
+    },
+    {
+      "path": "scripts/run_suboff_l120_after_shared_gpu_dependencies.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "6145afca096868875af6e60b497a41255d443d3c",
+        "bytes": 975,
+        "sha256": "fb1010ffd48293dac298c0da30196d09a28d05af2c5b60c8c0b0ca5d770405b3"
+      },
+      "new_sha256": "3e13fb78ed938184ca61c42c0912313afeb83a0383b2c886aacb875aacc5aac6"
+    }
+  ],
+  "depends_on": "docs/architecture/migrations/suboff-nested-launcher-followup-2027-01-01.json",
+  "retained_scripts": {
+    "run_suboff_aff8_after_l120_allocation.sh": "Production handoff needs the original L120 allocation result and job environment.",
+    "run_suboff_l120_after_shared_gpu_dependencies.sh": "Production handoff needs the original Re500K, flat-plate and sphere dependency results and job environment.",
+    "run_suboff_nested_v30_re200k_long_l90.sh": "Production continuation needs the original V23 restart checkpoint."
+  },
+  "retained_models": "Original SUBOFF inference snapshots are required for checkpoint consumer compatibility.",
+  "preserved_historical_references": [
+    "docs/suboff_accuracy/SP0_inventory.json",
+    "docs/theme-siteadapt-1229-2127-14/after.json",
+    "docs/theme-siteadapt-1229-2127-14/before.json"
+  ],
+  "validation": {
+    "scientific_replay": "not_run",
+    "scientific_acceptance": "not_evaluated",
+    "targeted_layout_real_preflight_and_registry_tests_passed": 47,
+    "new_launchers_real_cpu_preflights_outside_checkout": 5,
+    "bash_syntax_passed": 7,
+    "production_commands_byte_equivalent_except_documented_path_and_opt_in_preflight": true,
+    "registered_benchmark_launcher_sources": 5,
+    "layout_check": "passed_locally",
+    "canonical_source_check": "passed_locally",
+    "manual_catalogue_check": "passed_locally"
+  }
+}

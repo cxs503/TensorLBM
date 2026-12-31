@@ -17,15 +17,18 @@ SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
 @pytest.mark.parametrize(
     ("script", "level"),
     (
-        ("scripts/run_suboff_v8_equivalent_level.sh", "L90"),
-        ("scripts/run_suboff_v9_equivalent_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_v8_equivalent_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh", "L90"),
         (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v3_equivalent_level.sh", "L90"),
         (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v4_continuation_level.sh", "L90"),
-        ("scripts/run_suboff_nested_v10_scaled_level.sh", "L90"),
-        ("scripts/run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v10_scaled_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v11_scaled_wall_level.sh", "L90"),
         (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v12_four_level_l90.sh", "L90"),
-        ("scripts/run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
-        ("scripts/run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v13_mass_conservative_l90.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v16_aff8_allocation_probe.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v23_re200k_compiled_l90.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v24_compiled_long_l90.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v29_re200k_scaled_wall_l90.sh", "L90"),
         (SPHERE_LAUNCHERS / "run_sphere_v3_equivalent_level.sh", "R9"),
         (CYLINDER_LAUNCHERS / "run_cylinder_v4_equivalent_level.sh", "R9"),
         (CYLINDER_LAUNCHERS / "run_cylinder_v4_domain_width.sh", "W30"),
@@ -58,6 +61,43 @@ def test_campaign_launcher_preflight_imports_current_checkout(
     assert completed.returncode == 0, completed.stderr
     imported = Path(completed.stdout.strip()).resolve()
     assert imported == (ROOT / "src" / "tensorlbm" / "__init__.py").resolve()
+
+
+@pytest.mark.parametrize(
+    ("launcher", "arguments"),
+    (
+        ("run_suboff_nested_v17_chunked_allocation_probe.sh", ("L90", "0")),
+        ("run_suboff_nested_v20_l120_multigpu_allocation_probe.sh", ("0,1,2",)),
+        ("run_suboff_nested_v21_aff8_bounded_allocation_probe.sh", ("0",)),
+        ("run_suboff_nested_v22_compiled_allocation_probe.sh", ("L90", "0")),
+        ("run_suboff_nested_v28_scaled_wall_allocation_probe.sh", ("L90", "0")),
+        ("run_suboff_v6_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_v7_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_v8_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_v9_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_nested_l90_gradient_sgs_pilot.sh", ("vreman", "0.1", "v31", "0")),
+    ),
+)
+def test_suboff_case_launcher_preflight_outside_checkout(
+    tmp_path: Path, launcher: str, arguments: tuple[str, ...]
+) -> None:
+    result_dir = tmp_path / "outputs"
+    env = os.environ | {
+        "TENSORLBM_PYTHON": sys.executable,
+        "TENSORLBM_PREFLIGHT_ONLY": "1",
+    }
+    completed = subprocess.run(
+        ["bash", str(ROOT / SUBOFF_NESTED_LAUNCHERS / launcher), *arguments, str(result_dir)],
+        cwd=tmp_path,
+        env=env,
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert Path(completed.stdout.strip()).resolve() == ROOT / "src" / "tensorlbm" / "__init__.py"
+    assert not result_dir.exists()
 
 
 def test_nested_v4_launcher_expands_audited_l150_continuation(
@@ -177,7 +217,7 @@ def test_mass_conservative_l90_launcher_can_form_clean_inlet_sponge_pair(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v13_mass_conservative_l90.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v13_mass_conservative_l90.sh"),
             "L90",
             "0",
             str(tmp_path),
@@ -214,7 +254,11 @@ def test_l120_multigpu_probe_preserves_geometric_similarity_and_memory_gates(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v20_l120_multigpu_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v20_l120_multigpu_allocation_probe.sh"
+            ),
             "GPU-a,GPU-b,GPU-c",
             str(tmp_path),
         ],
@@ -255,7 +299,11 @@ def test_aff8_bounded_probe_keeps_exact_geometry_and_fail_closed_memory(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v21_aff8_bounded_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v21_aff8_bounded_allocation_probe.sh"
+            ),
             "GPU-a",
             str(tmp_path),
         ],
@@ -409,7 +457,7 @@ def test_suboff_v9_launcher_uses_quadratic_inlet_pressure_observer(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_v9_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh"),
             "L120",
             "0",
             str(tmp_path),
@@ -451,7 +499,7 @@ def test_suboff_v9_launcher_can_extend_only_time_and_statistics(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_v9_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh"),
             "L120",
             "0",
             str(tmp_path),
@@ -503,7 +551,7 @@ def test_suboff_launcher_rejects_invalid_continuation_overrides(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_v9_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh"),
             "L120",
             "0",
             str(tmp_path),
@@ -658,7 +706,7 @@ def test_gradient_sgs_pilot_launcher_records_vreman_coefficient(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_l90_gradient_sgs_pilot.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_l90_gradient_sgs_pilot.sh"),
             "vreman",
             "0.1",
             "v31",
@@ -818,7 +866,7 @@ def test_nested_v10_launcher_scales_all_inner_physical_locations(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v10_scaled_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v10_scaled_level.sh"),
             "L150",
             "0",
             str(tmp_path),
@@ -867,7 +915,7 @@ def test_nested_v11_launcher_scales_flat_plate_wall_exchange(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v11_scaled_wall_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v11_scaled_wall_level.sh"),
             level,
             "0",
             str(tmp_path),
@@ -901,7 +949,11 @@ def test_v22_compiled_allocation_probe_uses_tensor_tau_executor(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v22_compiled_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v22_compiled_allocation_probe.sh"
+            ),
             "L90",
             "0",
             str(tmp_path),
@@ -935,7 +987,11 @@ def test_v28_allocation_probe_uses_scaled_wall_exchange(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v28_scaled_wall_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v28_scaled_wall_allocation_probe.sh"
+            ),
             "L90",
             "0",
             str(tmp_path),
@@ -981,7 +1037,7 @@ def test_compiled_production_launchers_lock_corrected_boundary_and_memory_path(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / launcher),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / launcher),
             "L90",
             "0",
             str(tmp_path),
@@ -1021,7 +1077,7 @@ def test_generic_compiled_reynolds_pilot_records_generation_and_target(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_compiled_reynolds_pilot.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_compiled_reynolds_pilot.sh"),
             "v25",
             "500000",
             "L90",
@@ -1059,7 +1115,7 @@ def test_v29_re200k_pilot_changes_only_scaled_wall_location(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v29_re200k_scaled_wall_l90.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v29_re200k_scaled_wall_l90.sh"),
             "L90",
             "0",
             str(tmp_path),

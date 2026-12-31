@@ -32,5 +32,5 @@ for artifact in "${required[@]}"; do
   fi
 done
 
-exec "$root/scripts/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh" \
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh" \
   "$gpu_list" "$result_dir"
