@@ -1,5 +1,7 @@
 # X266 生产快速路径 GEMM 等价性审计
 
+[Original preregistration](prereg/X266.json). The published report records the executed audit.
+
 ## 1. 案例介绍
 SUBOFF 裸艇阻力计算的生产快速路径 (`tensorlbm.suboff_fast_cpu.step()`) 为追求吞吐，碰撞阶段直接使用 `torch.mm` 计算矩阵乘积，绕过了 `tensorlbm.gemm_step._mm` 的分发层（默认路由至 `mixed_mm`，可选 `smallk` 内核）。H8 发现此设计后，需严格验证两条路径在 fp64 下的数值等价性，防止快路径回退导致阻力计算偏差。
 

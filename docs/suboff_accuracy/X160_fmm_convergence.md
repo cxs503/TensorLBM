@@ -1,5 +1,7 @@
 # X160: FMM Wall-Distance Field Convergence Verification
 
+[Original report submission](../../development/missions/m36906/report-submission.json). The submission retains the historical run summary.
+
 ## Task
 Validate `tensorlbm.boundary.wall_model.compute_wall_distance_fmm` on flat plate geometry.
 
