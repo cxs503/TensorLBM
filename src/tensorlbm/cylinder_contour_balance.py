@@ -84,11 +84,11 @@ def cylinder_contour_balance(before: torch.Tensor, after: torch.Tensor, *,
 
 def reconstruct_near_wall_mls(density: torch.Tensor, velocity_xy: torch.Tensor, *,
         center_xy: tuple[float,float], radius: float, tau: float, lattice_speed: float,
-        support: float=3.0, angular_samples: int=720) -> dict:
-    """Fluid-node local quadratic fit with exact no-slip signed-distance factor.
+        support: float=3.0, angular_samples: int=720, polynomial_degree: int=2) -> dict:
+    """Fluid-node local polynomial fit with exact no-slip signed-distance factor.
 
-    Pressure is quadratic in normal distance and tangential chord coordinate.
-    Velocity is distance times a linear polynomial, imposing zero velocity at
+    Pressure has degree two or three in the local coordinates.
+    Velocity is distance times a polynomial of one lower degree, imposing zero velocity at
     the analytic wall. The fit is independent of any force reference.
     """
     if density.ndim!=2 or velocity_xy.shape!=(2,*density.shape) or density.device!=velocity_xy.device:
@@ -96,6 +96,8 @@ def reconstruct_near_wall_mls(density: torch.Tensor, velocity_xy: torch.Tensor, 
     cx,cy=center_xy
     if not all(math.isfinite(x) for x in (cx,cy,radius,tau,lattice_speed,support)) or not (radius>0 and tau>.5 and lattice_speed>0 and support>=2.5 and angular_samples>=16):
         raise ValueError("invalid MLS geometry or parameters")
+    if polynomial_degree not in (2,3):
+        raise ValueError("MLS polynomial degree must be two or three")
     ny,nx=density.shape
     if min(cx,nx-1-cx,cy,ny-1-cy)<=radius+support+1:
         raise ValueError("support intersects outer domain")
@@ -119,7 +121,9 @@ def reconstruct_near_wall_mls(density: torch.Tensor, velocity_xy: torch.Tensor, 
     d=dist/support
     one=torch.ones_like(d)
     base=torch.stack((one,d,tang,d*d,d*tang,tang*tang),dim=-1)
-    vb=base[:,:,:3]*d[:,:,None]
+    if polynomial_degree==3:
+        base=torch.cat((base,torch.stack((d**3,d*d*tang,d*tang*tang,tang**3),dim=-1)),dim=-1)
+    vb=base[:,:,:3 if polynomial_degree==2 else 6]*d[:,:,None]
     weight=w.sqrt()[:,:,None]
     pdesign=base*weight; vdesign=vb*weight
     # Pseudoinverse with an explicit full-rank certificate and conditioning.
@@ -141,7 +145,7 @@ def reconstruct_near_wall_mls(density: torch.Tensor, velocity_xy: torch.Tensor, 
     normal=2*mu[:,None]*(vcoef*n).sum(1)[:,None]*n
     scale=(2*math.pi*radius/angular_samples)/(radius*lattice_speed**2)
     c=lambda v:(v.sum(0)*scale).tolist()
-    return {"schema":"tis-cylinder-near-wall-mls-v1","support":support,"angular_samples":angular_samples,
+    return {"schema":"tis-cylinder-near-wall-mls-v1","support":support,"angular_samples":angular_samples,"polynomial_degree":polynomial_degree,
         "min_fluid_donors":int(valid.sum(1).min()),"max_pressure_condition":float((ps[:,0]/ps[:,-1]).max()),
         "max_velocity_condition":float((vs[:,0]/vs[:,-1]).max()),
         "pressure_coefficient_xy":c(p),"shear_coefficient_xy":c(shear),

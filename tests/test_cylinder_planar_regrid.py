@@ -52,3 +52,24 @@ def test_real_cylinder_regrid_preserves_local_moments_and_fresh_history(tmp_path
     )
     assert out["configuration"]["resumed_from_step"] == 12
     assert len(torch.load(fine,weights_only=True)["drag_force_history"]) == 10
+
+
+def test_lateral_expansion_exact_core_and_fresh_checkpoint(tmp_path):
+    from tensorlbm.cylinder_regrid import build_planar_cylinder_lateral_expansion,DOMAIN_SCHEMA
+    common=dict(nx=64,ny=64,nz=1,radius=4,reynolds=100,lattice_speed=.08,
+        warmup_steps=2,ramp_steps=0,sponge_width=4,cv_margin=3,report_interval=0,
+        steps=12,device="cpu",collision_model="planar_cumulant_d2q9",bfl_backend="sparse_stationary")
+    source=tmp_path/"source.pt"; target=tmp_path/"target.pt"; initial=tmp_path/"initial.pt"
+    run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(**common,checkpoint_path=str(source)))
+    state=build_planar_cylinder_lateral_expansion(source,target_ny=96)
+    assert state["schema"]==DOMAIN_SCHEMA and state["diagnostics"]["core_population_bitwise_equal"]
+    assert not any("history" in k for k in state)
+    old=torch.load(source,weights_only=True)
+    assert torch.equal(state["populations"][:,:,20:76,:],old["populations"][:,:,4:60,:])
+    torch.save(state,initial)
+    out=run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(**(common|dict(ny=96,steps=8,checkpoint_path=str(target)))),initial_state_path=initial)
+    ck=torch.load(target,weights_only=True)
+    assert out["configuration"]["initial_state"]["schema"]==DOMAIN_SCHEMA
+    assert ck["step"]==8 and len(ck["drag_force_history"])==6
+    with pytest.raises(ValueError,match="symmetric"):
+        build_planar_cylinder_lateral_expansion(source,target_ny=97)

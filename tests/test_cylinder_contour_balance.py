@@ -35,7 +35,8 @@ def test_transient_storage_not_omitted():
     assert r["total_coefficient_xy"][0]==pytest.approx(-r["inventory_cells"]*.001/(10*.08**2),rel=1e-6)
 
 
-def test_wall_mls_manufactured_radial_shear_and_pressure():
+@pytest.mark.parametrize("degree,support",[(2,3.5),(3,5.)])
+def test_wall_mls_manufactured_radial_shear_and_pressure(degree,support):
     from tensorlbm.cylinder_contour_balance import reconstruct_near_wall_mls
     y,x=torch.meshgrid(torch.arange(160,dtype=torch.float64)-80,torch.arange(160,dtype=torch.float64)-80,indexing="ij")
     r=(x*x+y*y).sqrt().clamp_min(1e-12)
@@ -44,6 +45,6 @@ def test_wall_mls_manufactured_radial_shear_and_pressure():
     rho=1-3*A*n[0]
     velocity=-B*(r-R)*n[1]*t/rho
     rho[r<=R]=float("nan");velocity[:,r<=R]=float("nan")
-    z=reconstruct_near_wall_mls(rho,velocity,center_xy=(80.,80.),radius=R,tau=tau,lattice_speed=U,support=3.5)
+    z=reconstruct_near_wall_mls(rho,velocity,center_xy=(80.,80.),radius=R,tau=tau,lattice_speed=U,support=support,polynomial_degree=degree)
     assert z["pressure_coefficient_xy"][0]==pytest.approx(math.pi*A/U**2,rel=.01)
     assert z["shear_coefficient_xy"][0]==pytest.approx(math.pi*(tau-.5)/3*B/U**2,rel=.02)
