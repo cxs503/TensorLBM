@@ -17,8 +17,8 @@ SPHERE_LAUNCHERS = Path("benchmarks/sphere_drag_geometry_history/tools")
 @pytest.mark.parametrize(
     ("script", "level"),
     (
-        ("scripts/run_suboff_v8_equivalent_level.sh", "L90"),
-        ("scripts/run_suboff_v9_equivalent_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_v8_equivalent_level.sh", "L90"),
+        (SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh", "L90"),
         (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v3_equivalent_level.sh", "L90"),
         (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v4_continuation_level.sh", "L90"),
         (SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_v10_scaled_level.sh", "L90"),
@@ -71,9 +71,14 @@ def test_campaign_launcher_preflight_imports_current_checkout(
         ("run_suboff_nested_v21_aff8_bounded_allocation_probe.sh", ("0",)),
         ("run_suboff_nested_v22_compiled_allocation_probe.sh", ("L90", "0")),
         ("run_suboff_nested_v28_scaled_wall_allocation_probe.sh", ("L90", "0")),
+        ("run_suboff_v6_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_v7_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_v8_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_v9_equivalent_level.sh", ("L90", "0")),
+        ("run_suboff_nested_l90_gradient_sgs_pilot.sh", ("vreman", "0.1", "v31", "0")),
     ),
 )
-def test_nested_allocation_launcher_preflight_outside_checkout(
+def test_suboff_case_launcher_preflight_outside_checkout(
     tmp_path: Path, launcher: str, arguments: tuple[str, ...]
 ) -> None:
     result_dir = tmp_path / "outputs"
@@ -452,7 +457,7 @@ def test_suboff_v9_launcher_uses_quadratic_inlet_pressure_observer(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_v9_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh"),
             "L120",
             "0",
             str(tmp_path),
@@ -494,7 +499,7 @@ def test_suboff_v9_launcher_can_extend_only_time_and_statistics(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_v9_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh"),
             "L120",
             "0",
             str(tmp_path),
@@ -546,7 +551,7 @@ def test_suboff_launcher_rejects_invalid_continuation_overrides(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_v9_equivalent_level.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_v9_equivalent_level.sh"),
             "L120",
             "0",
             str(tmp_path),
@@ -701,7 +706,7 @@ def test_gradient_sgs_pilot_launcher_records_vreman_coefficient(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_l90_gradient_sgs_pilot.sh"),
+            str(ROOT / SUBOFF_NESTED_LAUNCHERS / "run_suboff_nested_l90_gradient_sgs_pilot.sh"),
             "vreman",
             "0.1",
             "v31",

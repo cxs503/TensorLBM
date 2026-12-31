@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "observed_main": "8f549a49a2341c39114cdded411777d7ec941588",
+  "observed_main_tree": "3e4251d89940b13e89801bf7d7891209ac2868ac",
+  "previous_candidate_tree": "660d2b1135e8e86a57224a6f27831e9b9d59db5b",
+  "main_scripts_tracked_files": 90,
+  "candidate_scripts_tracked_files_before": 77,
+  "candidate_scripts_tracked_files_after": 72,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entries": [
+    {
+      "old_path": "scripts/run_suboff_v6_equivalent_level.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_v6_equivalent_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "4cb3bfbedd67daa3855774f6643c3f36e68434a9",
+        "bytes": 2410,
+        "sha256": "4b8a4b0b1846ed6a3af73fbbce628fcf6dc6045aa414b284bb664d8a09aef644"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_v6_equivalent_level.sh",
+      "new_sha256": "01d2380251ac6e38efebdf233abc33ea63af9cd1203bef7754f2180396820ce9",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_v6_equivalent_level.sh L90|L120|L150 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_static_amr_resistance.py"
+    },
+    {
+      "old_path": "scripts/run_suboff_v7_equivalent_level.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_v7_equivalent_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "7558843f58b7cdf6506a95180fe300949c176a5c",
+        "bytes": 2801,
+        "sha256": "d3d714bb862fd1ed1701172944aed68f6fb53d8d22309064944cd6bbf1a0af12"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_v7_equivalent_level.sh",
+      "new_sha256": "919ffc7e7984e3a8ffc80e9a9941823ba4357d4cc864754b44dad9c7fda140ef",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_v7_equivalent_level.sh L90|L120|L150 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_static_amr_resistance.py"
+    },
+    {
+      "old_path": "scripts/run_suboff_v8_equivalent_level.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_v8_equivalent_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "e0ada2ab017bfb9c271f2a60cd08a5b610b6259c",
+        "bytes": 4635,
+        "sha256": "8e2b59650a9c50fc0fca6a39b2365cdd37a547fe7b90b1be1fcd882e77dd310c"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_v8_equivalent_level.sh",
+      "new_sha256": "76126c9e9eb88dde2a8544a9a676d610277ed0743432f2d58f151fe597869764",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_v8_equivalent_level.sh L90|L120|L150 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_static_amr_resistance.py"
+    },
+    {
+      "old_path": "scripts/run_suboff_v9_equivalent_level.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_v9_equivalent_level.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "54a885a855e2befaccd4275dba6136e7f3fae477",
+        "bytes": 562,
+        "sha256": "072d34906b075103e3730048ee6ca7ee986a8ff4fab5f4f022a17ce71aac4a32"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_v9_equivalent_level.sh",
+      "new_sha256": "0fe7e3d614c321e908e500ea02915ce7e205faee319d91d9fefa517e44470a93",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_v9_equivalent_level.sh L90|L120|L150 PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "benchmarks/suboff_nested_amr_history/tools/run_suboff_v8_equivalent_level.sh"
+    },
+    {
+      "old_path": "scripts/run_suboff_nested_l90_gradient_sgs_pilot.sh",
+      "new_path": "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_l90_gradient_sgs_pilot.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "c5455a13a80927dec5a42988b2f509b80bd8da49",
+        "bytes": 2823,
+        "sha256": "ee0359e674af84d66ce9bee52cf740ee9ad57719c2f43a010000effef743b4c9"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8f549a49a2341c39114cdded411777d7ec941588/scripts/run_suboff_nested_l90_gradient_sgs_pilot.sh",
+      "new_sha256": "9ac94e6112fb7693c0725edae39ffba473ace80e65f71114f8d41f4c9a37f2e7",
+      "compatibility_command": "bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_l90_gradient_sgs_pilot.sh wale|vreman COEFFICIENT GENERATION PHYSICAL_GPU [RESULT_DIR] [WAIT_FOR_PID]",
+      "delegate": "examples/suboff_nested_static_amr_smoke.py"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "benchmarks/suboff_nested_amr_history/README.md",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "ae87d0c618861fea4e18b20e88bace3abd81c0cf",
+        "bytes": 19304,
+        "sha256": "2f61cb076e41ecb40a43634343d4b7dff418cc9e090a559959dcb3122160aa69"
+      }
+    },
+    {
+      "path": "benchmarks/suboff_nested_amr_history/benchmark_case.json",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "981729ec150c93d3328ef3e1cffddffd207f3d70",
+        "bytes": 23186,
+        "sha256": "1940b445c1e51dfc9d65e43f597ad23dfb56a26e4d8acec71c774197aff2f414"
+      }
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "a0636a386a96592021213f9de4b91c41e77f4a6d",
+        "bytes": 126245,
+        "sha256": "1c37cc8e3e718362cb95125fb0433ba44ee6836af7c3bee97a0a521198733f83"
+      }
+    },
+    {
+      "path": "tests/test_validation_campaign_launchers.py",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "f7bf7cb8e50379521aae3b4d28f7ee291ef113f5",
+        "bytes": 49872,
+        "sha256": "66527fe8dca5787145ed4b73ce1fb115d347f3fb8a52f6078424ce5b1577708b"
+      }
+    },
+    {
+      "path": "docs/suboff-cfd-development-log-2026-08-01.md",
+      "previous_candidate": {
+        "git_mode": "100644",
+        "git_blob": "6cb25295317368eacb5b94de4ed05bce8c8bdd0d",
+        "bytes": 142922,
+        "sha256": "4b152cb93b9d166c7d5a2a647a20b851b7dcfc05cc19f3ffaf62bcf81486efa7"
+      }
+    }
+  ],
+  "historical_references_preserved": [
+    "development/verification/gitlab_ci_staged_gates/data/corpus_markers.json",
+    "docs/suboff_accuracy/SP0_inventory.json",
+    "docs/theme-siteadapt-1229-2127-14/after.json",
+    "docs/theme-siteadapt-1229-2127-14/before.json"
+  ],
+  "dependencies": [
+    "Bash",
+    "tensorlbm from src/",
+    "original CUDA runtime and checkpoint inputs for scientific reruns"
+  ],
+  "validation": {
+    "scientific_replay": "not_run",
+    "scientific_acceptance": "not_evaluated",
+    "selected_tests_passed": 52,
+    "real_cpu_preflights_outside_checkout_for_this_cohort": 5,
+    "bash_syntax_passed": 5,
+    "source_layout_manual_and_registry_checks": "passed_locally",
+    "production_inputs_preserved": "Byte equivalence after reversing the path changes and explicit preflight changes."
+  }
+}

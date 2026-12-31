@@ -646,7 +646,7 @@ validation.  Primary acceptance remains the Liu & Huang AFF-1/AFF-8 tow data.
     records.  The currently running internally consistent v6 sequence remains
     diagnostic grid/time evidence and will not be relabelled as final physical
     validation.  Its launcher is superseded by
-    the current `scripts/run_suboff_v8_equivalent_level.sh`; the later v8
+    the [V8 launcher](../benchmarks/suboff_nested_amr_history/tools/run_suboff_v8_equivalent_level.sh); the later v8
     revision also corrects force-frame provenance.  Fifty-eight focused CAD,
     area, AMR and convergence tests pass.
 80. The first fresh exact sphere member, R9 on 216x144x144, completes 7200

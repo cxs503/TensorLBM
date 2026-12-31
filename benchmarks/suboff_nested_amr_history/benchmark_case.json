@@ -88,7 +88,12 @@
     "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh",
     "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh",
     "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v22_compiled_allocation_probe.sh",
-    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v28_scaled_wall_allocation_probe.sh"
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v28_scaled_wall_allocation_probe.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_v6_equivalent_level.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_v7_equivalent_level.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_v8_equivalent_level.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_v9_equivalent_level.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_l90_gradient_sgs_pilot.sh"
   ],
   "config": [],
   "documentation": [
@@ -401,6 +406,7 @@
     "docs/architecture/migrations/suboff-sgs-force-inspectors-2026-12-15.json",
     "docs/architecture/migrations/suboff-nested-launcher-chain-2026-12-30.json",
     "docs/architecture/migrations/suboff-nested-launcher-followup-2027-01-01.json",
-    "docs/architecture/migrations/suboff-nested-allocation-launchers-2027-01-01.json"
+    "docs/architecture/migrations/suboff-nested-allocation-launchers-2027-01-01.json",
+    "docs/architecture/migrations/suboff-early-amr-launchers-2027-01-01.json"
   ]
 }

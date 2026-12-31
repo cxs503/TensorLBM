@@ -166,3 +166,16 @@ checkout import without creating a result directory or running the solver.
 Omit the optional waiting PID for a standalone preflight. The
 [allocation launcher ledger](../../docs/architecture/migrations/suboff-nested-allocation-launchers-2027-01-01.json)
 lists the original paths and the two retained dependency schedulers.
+
+### Early equivalent-level and gradient-SGS launchers
+
+The [V6](tools/run_suboff_v6_equivalent_level.sh),
+[V7](tools/run_suboff_v7_equivalent_level.sh),
+[V8](tools/run_suboff_v8_equivalent_level.sh) and
+[V9](tools/run_suboff_v9_equivalent_level.sh) launchers and the
+[L90 gradient-SGS pilot](tools/run_suboff_nested_l90_gradient_sgs_pilot.sh)
+use the same checkout-root resolution and original production arguments.
+CPU import preflight uses `TENSORLBM_PREFLIGHT_ONLY=1` and an explicit
+`TENSORLBM_PYTHON`. Omit the optional wait PID for a standalone check.
+The [early AMR launcher ledger](../../docs/architecture/migrations/suboff-early-amr-launchers-2027-01-01.json)
+records the former commands and source fingerprints.
