@@ -1,0 +1,181 @@
+{
+  "schema": "suboff-x285-of12-band-rerun/v1",
+  "lane": "X285",
+  "target_lane": "X181",
+  "scope": {
+    "solver_runs": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "physical_validation_verdict": null
+  },
+  "rerun": {
+    "tool": "tools/suboff_accuracy/x181_of12_band.py",
+    "exit_code": 0,
+    "stdout_tail": "_re12e6_archived_partial | -0.0238729055343 | 12000000 | archived_h2_wetted_area_lu2 | 2.12793995147 | 21.0413779789 | 18.4835261915 | not_stationary_incomplete | docs/suboff_accuracy/H2_archived_reanalysis.json\n\nRe policy: RANS Re_L differs from the LBM main anchor; values are parallel only.\nPhysical validation verdict: not assessed.\nDONE — wrote /tmp/pytest-of-root/pytest-12940/x2850/rerun.json\n",
+    "stderr_tail": "",
+    "scratch_sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7"
+  },
+  "input_drift": {
+    "inputs": [
+      {
+        "input": "source_json",
+        "path": "docs/suboff_accuracy/X181_of12_band_source.json",
+        "committed_sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384",
+        "current_sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384",
+        "changed": false
+      },
+      {
+        "input": "experimental_example",
+        "path": "examples/suboff_experimental_resistance.py",
+        "committed_sha256": "a949bbb8ddbbb782e2828c32e24da397959ffdf5747fe6318b2150cf1eaeaae5",
+        "current_sha256": "a949bbb8ddbbb782e2828c32e24da397959ffdf5747fe6318b2150cf1eaeaae5",
+        "changed": false
+      },
+      {
+        "input": "sp0_document",
+        "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "committed_sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a",
+        "current_sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a",
+        "changed": false
+      },
+      {
+        "input": "sp0_analysis",
+        "path": "docs/suboff_accuracy/SP0_analysis.json",
+        "committed_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "current_sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+        "changed": false
+      },
+      {
+        "input": "lbm_archive",
+        "path": "docs/suboff_accuracy/X02_literature_table.json",
+        "committed_sha256": "2e876512658140c23fde052df6d6b9252bb620743268a3d1d614c6b46465d136",
+        "current_sha256": "2e876512658140c23fde052df6d6b9252bb620743268a3d1d614c6b46465d136",
+        "changed": false
+      },
+      {
+        "input": "lbm_results",
+        "path": "benchmarks/LBM-SUBOFF-BENCH/results.json",
+        "committed_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+        "current_sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+        "changed": false
+      },
+      {
+        "input": "lbm_h2_archive",
+        "path": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+        "committed_sha256": "1db513fc77811ac3c29357c08a4877c132794dea1a4b5f41a1bbfc83702e8be7",
+        "current_sha256": "1db513fc77811ac3c29357c08a4877c132794dea1a4b5f41a1bbfc83702e8be7",
+        "changed": false
+      }
+    ],
+    "n_changed": 0
+  },
+  "diff_committed_vs_rerun": {
+    "n_numeric_compared": 306,
+    "max_rel_diff": 0.0,
+    "mismatches": [],
+    "paths_only_in_committed": [],
+    "paths_only_in_rerun": []
+  },
+  "independent_recompute": {
+    "frontal_area_m2": 0.2026829916389991,
+    "dynamic_pressure_pa": 4630.7076956,
+    "records": [
+      {
+        "record_id": "of12:382279",
+        "Cd_frontal": 0.091811496,
+        "F_N_recomputed": 86.1711200151273,
+        "C_T_wetted_recomputed": 0.0031058097036154152,
+        "dev_from_87_40_N_pct_recomputed": -1.4060411726232325,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": 0.0,
+        "rel_diff_dev_pct": 2.3688275554985947e-15
+      },
+      {
+        "record_id": "of12:404467",
+        "Cd_frontal": 0.091734124,
+        "F_N_recomputed": 86.09850131062639,
+        "C_T_wetted_recomputed": 0.0031031923548207915,
+        "dev_from_87_40_N_pct_recomputed": -1.4891289352100874,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": 0.0,
+        "rel_diff_dev_pct": 3.429539103378726e-15
+      },
+      {
+        "record_id": "of12:835814",
+        "Cd_frontal": 0.091320777,
+        "F_N_recomputed": 85.71054799871332,
+        "C_T_wetted_recomputed": 0.003089209605606463,
+        "dev_from_87_40_N_pct_recomputed": -1.9330114431197734,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": 0.0,
+        "rel_diff_dev_pct": 1.8379165273158538e-15
+      },
+      {
+        "record_id": "of12:1379617",
+        "Cd_frontal": 0.091206551,
+        "F_N_recomputed": 85.60333939430447,
+        "C_T_wetted_recomputed": 0.0030853455555183867,
+        "dev_from_87_40_N_pct_recomputed": -2.055675750223725,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": 0.0,
+        "rel_diff_dev_pct": 1.944276906616023e-15
+      },
+      {
+        "record_id": "standalone:64512",
+        "Cd_frontal": 0.093804546,
+        "F_N_recomputed": 88.04172836188759,
+        "C_T_wetted_recomputed": 0.0031732308251467612,
+        "dev_from_87_40_N_pct_recomputed": 0.7342429769880859,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": null,
+        "rel_diff_dev_pct": null
+      },
+      {
+        "record_id": "standalone:94208",
+        "Cd_frontal": 0.092497194,
+        "F_N_recomputed": 86.81469263104603,
+        "C_T_wetted_recomputed": 0.0031290055733586733,
+        "dev_from_87_40_N_pct_recomputed": -0.6696880651647333,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": null,
+        "rel_diff_dev_pct": null
+      },
+      {
+        "record_id": "standalone:153600",
+        "Cd_frontal": 0.092246501,
+        "F_N_recomputed": 86.57940078273596,
+        "C_T_wetted_recomputed": 0.0031205251021110586,
+        "dev_from_87_40_N_pct_recomputed": -0.9389007062517692,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": null,
+        "rel_diff_dev_pct": null
+      },
+      {
+        "record_id": "standalone:192000",
+        "Cd_frontal": 0.09190783,
+        "F_N_recomputed": 86.26153580222586,
+        "C_T_wetted_recomputed": 0.003109068501097465,
+        "dev_from_87_40_N_pct_recomputed": -1.3025906153022209,
+        "rel_diff_F": 0.0,
+        "rel_diff_CT": null,
+        "rel_diff_dev_pct": null
+      }
+    ],
+    "max_rel_diff_vs_rerun": 3.429539103378726e-15,
+    "band_of12_wetted": {
+      "n_records": 4,
+      "C_T_min": 0.0030853455555183867,
+      "C_T_max": 0.0031058097036154152,
+      "C_T_center": 0.0030955776295669007,
+      "C_T_width": 2.046414809702855e-05,
+      "C_T_width_pct_of_center": 0.6610768827623188,
+      "center_dev_from_exp_anchor_pct": -1.479556348012474,
+      "re_policy": "RANS band at Re_L=1.3218e7 vs LBM main anchor Re_L=1.1647e7: side-by-side deviation only, no Re correction, no validation verdict."
+    }
+  },
+  "verdict": "PASS",
+  "verdict_reasons": [],
+  "tolerance": {
+    "rel": 1e-12
+  }
+}
