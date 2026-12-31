@@ -1,0 +1,196 @@
+{
+  "gate": "theme_adapp_1231_1659_39_ad_bench_gate",
+  "reference": "docs/evidence/ad_micro_bench/theme-adapp-1231-1231-59_result.json",
+  "n_rows": 14,
+  "n_match": 14,
+  "all_match": true,
+  "rows": [
+    {
+      "id": "M0",
+      "description": "control: committed result",
+      "expected": "PASS",
+      "observed": "PASS",
+      "match": true,
+      "failed_checks": [],
+      "ad_vs_fd_ok": true
+    },
+    {
+      "id": "M1",
+      "description": "drag normalisation x2 (missing-q*L^2 class, common-mode)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad"
+      ],
+      "ad_vs_fd_ok": true
+    },
+    {
+      "id": "M2",
+      "description": "Reynolds number 5% off (common-mode)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad"
+      ],
+      "ad_vs_fd_ok": true
+    },
+    {
+      "id": "M3",
+      "description": "force functional uses squared solid weight (common-mode)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad"
+      ],
+      "ad_vs_fd_ok": true
+    },
+    {
+      "id": "M4",
+      "description": "AD path detaches solid weight of the loss (AD-only)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_ad_grad",
+        "ad_vs_fd"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "M5",
+      "description": "AD path relaxation time offset (AD-only)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_ad_grad",
+        "ad_vs_fd"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "M6",
+      "description": "FD reference broken (FD-only)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_fd_grad",
+        "ad_vs_fd"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "M7",
+      "description": "weight decoupled from shape parameters (zero gradient, rel_err=0)",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "pinned_ad_grad",
+        "pinned_fd_grad"
+      ],
+      "ad_vs_fd_ok": true
+    },
+    {
+      "id": "S1",
+      "description": "unknown field",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "schema",
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad",
+        "ad_vs_fd",
+        "wall_budget"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "S2",
+      "description": "negative total_s",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "schema",
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad",
+        "ad_vs_fd",
+        "wall_budget"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "S3",
+      "description": "non-finite cd",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "schema",
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad",
+        "ad_vs_fd",
+        "wall_budget"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "S4",
+      "description": "illegal verdict string",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "schema",
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad",
+        "ad_vs_fd",
+        "wall_budget"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "S5",
+      "description": "missing required field fd_grad",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "schema",
+        "pinned_cd",
+        "pinned_ad_grad",
+        "pinned_fd_grad",
+        "ad_vs_fd",
+        "wall_budget"
+      ],
+      "ad_vs_fd_ok": false
+    },
+    {
+      "id": "W1",
+      "description": "total_s over the 10 s budget",
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "match": true,
+      "failed_checks": [
+        "wall_budget"
+      ],
+      "ad_vs_fd_ok": true
+    }
+  ]
+}
