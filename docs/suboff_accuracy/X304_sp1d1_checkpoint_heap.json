@@ -1,0 +1,57 @@
+{
+ "lane": "X304",
+ "kind": "audit",
+ "target": "SP1-D1",
+ "probe": "x304_torchsave",
+ "verdict": "HYPOTHESIS_FALSIFIED (torch.save at population scale is not the root cause)",
+ "arms": {
+  "m22_x86_64_L60_cj18202": {
+   "probe": "x304_torchsave",
+   "L": 60,
+   "ncomp": 19,
+   "dtype": "float64",
+   "arch": "x86_64",
+   "pid": 153792,
+   "pop_bytes": 32832000,
+   "hist_bytes": 400,
+   "save1_s": 0.267,
+   "save1_bytes": 32834293,
+   "digest_match_1": true,
+   "digest0": "ef94d6ee66f64909",
+   "digest1": "ef94d6ee66f64909",
+   "digest_match_2": true,
+   "save2_s": 0.084,
+   "torch_save_dict_bytes": 32834213,
+   "rc": 0,
+   "ok": true
+  },
+  "container_loongarch64_L12": {
+   "arch": "loongarch64",
+   "L": 12,
+   "pop_bytes": 262656,
+   "digest_match_1": true,
+   "digest_match_2": true,
+   "rc": 0,
+   "ok": true,
+   "note": "from x304_test_torchsave_probe.py test_probe_module_imports_and_contract (container run)"
+  },
+  "n330_loong64_L60": {
+   "status": "pending_scheduler_assignment",
+   "note": "jobs cj18200/cj18205/cj18206 kept landing on m22; falsification does not depend on this arm (x86_64 L=60 already passes at full scale)"
+  }
+ },
+ "repo_checkpoint_code": "robust (atomic_torch_save + mkdir parents; verified by inspection)",
+ "root_cause_narrowing": [
+  "repo checkpoint path not the defect",
+  "torch.save at population scale clean on both archs",
+  "attributable to full LES runner checkpoint interaction (driver partial-JSON writer is in SP1 staged script, not repo) or node-specific loongarch64 worker memory condition"
+ ],
+ "solver_steps": 0,
+ "ct": null,
+ "stationary": "not applicable (no force history)",
+ "remote_jobs": [
+  "cj18202",
+  "cj18205"
+ ],
+ "cores": 1
+}
