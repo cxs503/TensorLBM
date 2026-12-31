@@ -1,0 +1,36 @@
+{
+  "schema": "suboff-accuracy-x52-fix/v1",
+  "total": 4,
+  "fixed": 4,
+  "skipped": 0,
+  "details": [
+    {
+      "status": "fixed",
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "dst": "docs/suboff_accuracy/x52_fixed/S0-A1-G0_x52_fixed.json",
+      "old_ct": 0.003667,
+      "new_ct": 0.003142
+    },
+    {
+      "status": "fixed",
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "dst": "docs/suboff_accuracy/x52_fixed/S0-A1_x52_fixed.json",
+      "old_ct": 0.003667,
+      "new_ct": 0.003142
+    },
+    {
+      "status": "fixed",
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "dst": "docs/suboff_accuracy/x52_fixed/S0-A3_x52_fixed.json",
+      "old_ct": 0.003667,
+      "new_ct": 0.003142
+    },
+    {
+      "status": "fixed",
+      "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "dst": "docs/suboff_accuracy/x52_fixed/S0-A5_x52_fixed.json",
+      "old_ct": 0.003667,
+      "new_ct": 0.003142
+    }
+  ]
+}
