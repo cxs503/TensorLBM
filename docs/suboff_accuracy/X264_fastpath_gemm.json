@@ -1,0 +1,15 @@
+{
+  "lane": "X264",
+  "task_key": "theme-suboff-1230-1924-97",
+  "steps": 150,
+  "L": 40.0,
+  "Re": 1000.0,
+  "max_rel_err": 0.0,
+  "mean_rel_err_last_window": 0.0,
+  "all_finite": true,
+  "elapsed_s": 112.14670848846436,
+  "verdict": "PASS",
+  "threshold": "1e-6",
+  "stationary": "not_checked_micro",
+  "note": "container micro-run; L=40, 150 steps; fastpath torch.mm vs canonical mixed_mm"
+}
