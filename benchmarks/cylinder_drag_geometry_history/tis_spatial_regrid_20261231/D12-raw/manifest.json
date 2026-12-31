@@ -1,0 +1,112 @@
+{
+  "source_checkpoint_sha256": "57c3065e89704bf760080b97d96eef18fc217437533de267e6a33d0ee22ee446",
+  "step": 15000,
+  "sample_count": 10000,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      240,
+      240
+    ],
+    "radius": 6.0,
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 5000,
+    "ramp_steps": 2000,
+    "sponge_width": 20,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 8,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation"
+  },
+  "tensor_sha256": {
+    "drag_force_history": "766c418a0e49065b6c8b715f58e53b7b14f83df529d3aef44047d981ab0b2998",
+    "bfl_drag_history": "de2c1e587d8170d193592e37c9041ee2aefda02352676fe764810dd51956f3b2",
+    "lift_force_history": "bd08b3419775ebcc33d5de68bb2d34e30d96710930db6fa98a4d5d9d12ccd9e3"
+  },
+  "chunks": [
+    {
+      "path": "force-00000-01000.json.gz.b64",
+      "start": 0,
+      "stop": 1000,
+      "json_sha256": "f046827d5ae223ed99b9792c1a6daa7c9d539542f326f50694607a15c309d366",
+      "base64_sha256": "75ad992741fb09abdf945f08a06501ffd9f397e6275777706f4a5ebda66af7fd"
+    },
+    {
+      "path": "force-01000-02000.json.gz.b64",
+      "start": 1000,
+      "stop": 2000,
+      "json_sha256": "6f73628d98299c48acdc3597cad4b94908f8a4a6ab640f64d615059174412f9b",
+      "base64_sha256": "4a095bbbd118a219ae34b9d7302fe52111efc8e1e4db866df172e630efba414e"
+    },
+    {
+      "path": "force-02000-03000.json.gz.b64",
+      "start": 2000,
+      "stop": 3000,
+      "json_sha256": "55e2dd8924e1ada28d002743a3e85ebaf5a6faa4497a05778f88a75565186fce",
+      "base64_sha256": "d51d9602db50518b74b54eb9920876ceb5a4b567241a8bf3d4dd7b481446f1d8"
+    },
+    {
+      "path": "force-03000-04000.json.gz.b64",
+      "start": 3000,
+      "stop": 4000,
+      "json_sha256": "ccaedf5add2bc44b4ed2f7b89b55612ea34cd7a8d8582ff872cc19490abd1e88",
+      "base64_sha256": "a51e705bb75a66e5dc93611c956aa3b87b7a1c3395eb036a217ee7039708844e"
+    },
+    {
+      "path": "force-04000-05000.json.gz.b64",
+      "start": 4000,
+      "stop": 5000,
+      "json_sha256": "305f2668b06c6f1c1cd7d792335145dfd67d2e79d268a9fdbc22ad639d3d275a",
+      "base64_sha256": "d3c31f31be8dbee035a393612c42b561047afeed8a5e19bd5141d732137007a8"
+    },
+    {
+      "path": "force-05000-06000.json.gz.b64",
+      "start": 5000,
+      "stop": 6000,
+      "json_sha256": "73d93536418b6952bb0b1374749fc87f40425b17c11992f2768e5dd8a5df9729",
+      "base64_sha256": "fcf7f1806e60840c3a6612e2d5ba3ee3e959f3bfc8ae7891e32fcb4555759bf4"
+    },
+    {
+      "path": "force-06000-07000.json.gz.b64",
+      "start": 6000,
+      "stop": 7000,
+      "json_sha256": "a0964d3dfb1aa2c938c26e36cd8ea81809281e651ef657aae1d9768b530be48a",
+      "base64_sha256": "d51cfeadf110b3bab8b77c5dc15f7f5f5414161ab207d706a5a47bc991b4965e"
+    },
+    {
+      "path": "force-07000-08000.json.gz.b64",
+      "start": 7000,
+      "stop": 8000,
+      "json_sha256": "bc9a1d847b2d7cc90fcbee833977ab6b4d7c60779800dcc80323bcda075a3f54",
+      "base64_sha256": "ab8038b5c3b1b4e46f43b15fdb5718f0b212c168b9e8370ea491727b8b8c7c92"
+    },
+    {
+      "path": "force-08000-09000.json.gz.b64",
+      "start": 8000,
+      "stop": 9000,
+      "json_sha256": "71fb4afcea3354376ff22d7083a2345edd1ea13727c7f4b33893b57268ed75f0",
+      "base64_sha256": "a5939693fbca2c729603b7f86bcc5eb98e956fba0dc47b53b2ca81cbf18d8bc7"
+    },
+    {
+      "path": "force-09000-10000.json.gz.b64",
+      "start": 9000,
+      "stop": 10000,
+      "json_sha256": "26ad8e6b29fa7bc8719ef47bf834e4f5a1e2d052b0f07bcb777325218bdd9d98",
+      "base64_sha256": "7ebdf5f5c75909c68d2567f4edf7b7b4033611afb9d03939bf6e090da96a2156"
+    }
+  ]
+}

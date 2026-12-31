@@ -15,6 +15,7 @@ _IDENTITY_FIELDS = (
     "schema_version",
     "bfl_moving_wall_correction",
     "bfl_backend",
+    "cv_observer_backend",
     "radius",
     "center_x_fraction",
     "reynolds",
@@ -86,6 +87,8 @@ def assess_cylinder_domain_convergence(
             raise ValueError("each record needs configuration and result mappings")
         if not isinstance(acceptance, dict):
             raise ValueError("each record needs an acceptance mapping")
+        configuration = dict(configuration)
+        configuration.setdefault("cv_observer_backend", "dense")
         shape = configuration.get("shape_zyx")
         if not isinstance(shape, list) or len(shape) != 3:
             raise ValueError("each record needs a three-dimensional shape_zyx")
@@ -103,6 +106,8 @@ def assess_cylinder_domain_convergence(
         source_quality &= (
             acceptance.get("numerical_quality_admitted") is True
             and acceptance.get("wake_stationarity_target_met") is True
+            and configuration["cv_observer_backend"] in {"dense", "prepared_sparse"}
+            and "initial_state" not in configuration
         )
     parsed.sort(key=lambda item: item[0])
     widths = [item[0] for item in parsed]
@@ -246,6 +251,8 @@ def assess_cylinder_streamwise_clearance_pair(
         ):
             raise ValueError("each record needs configuration/result/acceptance")
         assert isinstance(configuration, dict)
+        configuration = dict(configuration)
+        configuration.setdefault("cv_observer_backend", "dense")
         assert isinstance(result, dict)
         assert isinstance(acceptance, dict)
         missing = [
@@ -298,6 +305,8 @@ def assess_cylinder_streamwise_clearance_pair(
                 "numerical_quality_admitted": (
                     acceptance.get("numerical_quality_admitted") is True
                     and acceptance.get("wake_stationarity_target_met") is True
+                    and configuration["cv_observer_backend"] in {"dense", "prepared_sparse"}
+                    and "initial_state" not in configuration
                 ),
             }
         )

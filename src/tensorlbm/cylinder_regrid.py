@@ -1,0 +1,143 @@
+"""Explicit 2:1 planar cylinder warm-start, not an AMR or restart claim."""
+from __future__ import annotations
+
+import hashlib
+import io
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+
+from .amr_population_transfer import rescale_nonequilibrium_d2q9
+from .cylinder_contract import BFL_MOVING_WALL_CORRECTION
+from .d3q19 import equilibrium3d
+from .planar_d3q19 import lift_d2q9_to_d3q19, marginalize_d3q19_to_d2q9
+
+SCHEMA = "tensorlbm-cylinder-planar-regrid-v1"
+
+
+def _fluid_mask(ny, nx, center_x_fraction, radius):
+    y, x = torch.meshgrid(
+        torch.arange(ny, dtype=torch.float64),
+        torch.arange(nx, dtype=torch.float64), indexing="ij",
+    )
+    return (x-nx*center_x_fraction).square()+(y-ny/2).square() > radius**2
+
+
+def build_planar_cylinder_regrid(source_path: str | Path) -> dict:
+    """Create fresh initial populations at twice the in-plane resolution.
+
+    Source solid populations are excluded from interpolation; newly sampled
+    target solid nodes get canonical frozen equilibrium. No force histories
+    or elapsed time are copied. This remesh is not globally conservative
+    across the changed discrete solid volume; density/momentum preservation
+    is checked locally against the interpolated fluid donor moments.
+    """
+    raw = Path(source_path).read_bytes()
+    source = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
+    c = source["configuration"]
+    if (
+        source["schema"] != "tensorlbm-cylinder-checkpoint-v4"
+        or c.get("bfl_moving_wall_correction") != BFL_MOVING_WALL_CORRECTION
+        or c["collision_model"] != "planar_cumulant_d2q9"
+        or c["shape_zyx"][0] != 1
+        or source["step"] < max(1, c["ramp_steps"])
+    ):
+        raise ValueError("regrid requires a corrected, activated planar cylinder checkpoint")
+    _, ny, nx = c["shape_zyx"]
+    pop = source["populations"]
+    if (
+        pop.shape != (19, 1, ny, nx) or pop.dtype != torch.float32
+        or not bool(torch.isfinite(pop).all())
+    ):
+        raise ValueError("invalid source populations")
+    # Match the solver's geometric convention: node i maps to i/2, not
+    # half-cell-shifted image resizing. Clamp only the outermost half cell.
+    yy, xx = torch.meshgrid(
+        torch.arange(2*ny, dtype=torch.float64)/2,
+        torch.arange(2*nx, dtype=torch.float64)/2, indexing="ij",
+    )
+    grid = torch.stack((2*xx/(nx-1)-1, 2*yy/(ny-1)-1), dim=-1)[None]
+    donor_fluid = _fluid_mask(ny, nx, c["center_x_fraction"], c["radius"])
+    target_fluid = _fluid_mask(2*ny, 2*nx, c["center_x_fraction"], 2*c["radius"])
+    marginal = marginalize_d3q19_to_d2q9(pop.double())[:, 0]
+    mask = donor_fluid.to(torch.float64)[None, None]
+    sampled = F.grid_sample(
+        (marginal[None]*mask), grid, mode="bilinear",
+        padding_mode="border", align_corners=True,
+    )[0]
+    weight = F.grid_sample(mask, grid, mode="bilinear",
+                           padding_mode="border", align_corners=True)[0, 0]
+    if not bool((weight[target_fluid] > 1e-12).all()):
+        raise ValueError("target fluid cell has no valid source fluid donor")
+    rho = torch.ones((1, 2*ny, 2*nx), dtype=torch.float64)
+    ux = torch.full_like(rho, c["lattice_speed"])
+    z = torch.zeros_like(rho)
+    canonical = equilibrium3d(rho, ux, z, z)
+    marginal_fine = marginalize_d3q19_to_d2q9(canonical)[:, 0].clone()
+    marginal_fine[:, target_fluid] = sampled[:, target_fluid] / weight[target_fluid]
+    tau_source = .5 + 3*c["lattice_speed"]*(2*c["radius"])/c["reynolds"]
+    tau_target = .5 + 2*(tau_source-.5)
+    scaled = rescale_nonequilibrium_d2q9(
+        marginal_fine, tau_source=tau_source, tau_target=tau_target,
+        spatial_ratio=.5,
+    )
+    # Keep canonical populations inside target solid; only fluid is transferred.
+    fine = lift_d2q9_to_d3q19(scaled[:, None])
+    fine = torch.where(target_fluid[None, None], fine, canonical).float()
+    if not bool(torch.isfinite(fine).all()) or float(fine[:,0,target_fluid].min()) <= 0:
+        raise ValueError("non-positive/non-finite transferred populations")
+    restored = marginalize_d3q19_to_d2q9(fine.double())[:,0]
+    from .d2q9 import _c_on
+    velocities = _c_on(torch.device("cpu")).double()
+    def moments(field):
+        return torch.cat((field.sum(0, keepdim=True),
+                          torch.einsum("qi,qyx->iyx", velocities, field)), dim=0)
+    error = (moments(restored)-moments(marginal_fine))[:,target_fluid].abs().amax(dim=1)
+    if float(error.max()) > 2e-7:
+        raise ValueError("regrid local moment preservation failed")
+    target = {key:c[key] for key in (
+        "center_x_fraction", "reynolds", "lattice_speed", "collision_model",
+        "sponge_strength", "sponge_inlet", "far_field_mode",
+    )}
+    target.update(shape_zyx=[1,2*ny,2*nx],radius=2*c["radius"],
+                  sponge_width=2*c["sponge_width"], cv_margin=2*c["cv_margin"])
+    return {
+        "schema":SCHEMA, "populations":fine,
+        "source_checkpoint_sha256":hashlib.sha256(raw).hexdigest(),
+        "source_step":source["step"], "target":target,
+        "diagnostics": {
+            "tau_source":tau_source,"tau_target":tau_target,
+            "max_local_density_momentum_error":error.tolist(),
+            "minimum_fluid_population":float(fine[:,0,target_fluid].min()),
+            "minimum_fluid_donor_weight":float(weight[target_fluid].min()),
+            "source_fluid_cells":int(donor_fluid.sum()),
+            "target_fluid_cells":int(target_fluid.sum()),
+        },
+    }
+
+
+def load_planar_cylinder_regrid(path, config):
+    raw = Path(path).read_bytes()
+    state = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
+    if state.get("schema") != SCHEMA or config.ramp_steps != 0 or config.warmup_steps <= 0:
+        raise ValueError("regrid requires fresh warm-up with stationary wall")
+    expected = {key:getattr(config,key) for key in (
+        "center_x_fraction", "reynolds", "lattice_speed", "collision_model",
+        "sponge_strength", "sponge_inlet", "far_field_mode", "radius",
+        "sponge_width", "cv_margin",
+    )}
+    expected["shape_zyx"] = [config.nz,config.ny,config.nx]
+    if state["target"] != expected:
+        raise ValueError("regrid target differs from requested physical configuration")
+    pop = state["populations"]
+    if (
+        pop.dtype != torch.float32 or list(pop.shape) != [19,*expected["shape_zyx"]]
+        or not bool(torch.isfinite(pop).all()) or float(pop.min()) <= 0
+    ):
+        raise ValueError("invalid regrid populations")
+    return pop.to(config.device), {
+        "schema":SCHEMA, "sha256":hashlib.sha256(raw).hexdigest(),
+        "source_checkpoint_sha256":state["source_checkpoint_sha256"],
+        "source_step":state["source_step"], "diagnostics":state["diagnostics"],
+    }

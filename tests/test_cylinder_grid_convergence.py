@@ -119,3 +119,16 @@ def test_missing_or_failed_wake_gate_rejects_promotion(records, wake):
     result = assess_cylinder_grid_convergence(records)
     assert not result["source_numerical_quality_admitted"]
     assert not result["admitted"]
+
+
+def test_regridded_exploratory_source_is_not_independent_convergence_evidence(records):
+    records[0]["configuration"]["initial_state"] = {"schema": "tensorlbm-cylinder-planar-regrid-v1"}
+    result = assess_cylinder_grid_convergence(records)
+    assert not result["source_numerical_quality_admitted"]
+    assert not result["admitted"]
+
+
+def test_mixed_cv_observer_backend_rejects_convergence(records):
+    records[0]["configuration"]["cv_observer_backend"] = "prepared_sparse"
+    result = assess_cylinder_grid_convergence(records)
+    assert not result["admitted"]
