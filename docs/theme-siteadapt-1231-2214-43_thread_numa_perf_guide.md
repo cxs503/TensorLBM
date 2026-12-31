@@ -45,7 +45,7 @@ python3 benchmarks/theme_siteadapt_t12_thread_scale.py \
 ## 4. 实测证据（本表由渲染脚本从证据 JSON 程序化注入，零手抄）
 
 证据文件：`docs/evidence/theme-siteadapt-1231-2214-43_thread_scale_container.json`
-渲染脚本：`scripts/theme-siteadapt-1231-2214-43_render_guide_table.py`
+渲染脚本：[render_guide_table.py](../benchmarks/t12_cpu_thread_effect_history/render_guide_table.py)
 （重跑渲染脚本可刷新本节；一致性由
 `tests/test_theme_siteadapt_1231_2214_43_thread_guide.py` 强制。）
 

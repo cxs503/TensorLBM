@@ -12,7 +12,7 @@ minimum schema checks (schema version, >=4 thread points per workload,
 finite positive medians, min<=median<=max, samples consistent with median).
 
 Usage:
-    python3 scripts/theme-siteadapt-1231-2214-43_render_guide_table.py \
+    python3 benchmarks/t12_cpu_thread_effect_history/render_guide_table.py \
         --json docs/evidence/theme-siteadapt-1231-2214-43_thread_scale_container.json \
         --guide docs/theme-siteadapt-1231-2214-43_thread_numa_perf_guide.md
 """

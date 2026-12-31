@@ -17,16 +17,6 @@
       "sha256": "9b303963d3cae49879ac9d83f4ed8e6ff8ced40458a9f61f61b9ee290566918f"
     },
     {
-      "path": "docs/evidence/adapp_1231_1521_12/AUDIT_REPORT.md",
-      "git_blob": "096909cd744a0acabefc94712e93897451ad72c1",
-      "sha256": "b2bbd027d40b2c4a5c00e408c9f0b909a58455c97c435b919d3ab64c0e0ccafb"
-    },
-    {
-      "path": "docs/evidence/adapp_1231_1521_12/audit_evidence.json",
-      "git_blob": "1307d5ff0676b32768bf5c137239bbc271c37294",
-      "sha256": "e61720dbacc933a5dc743a9c8584978b1d5f5b623ca94089bce69932458b7b0a"
-    },
-    {
       "path": "docs/evidence/adapp_1231_1719_48/AUDIT_REPORT.md",
       "git_blob": "12ab43dbe2201a002da9d072c91b1a7908957f46",
       "sha256": "8bc82319db4cfe792284472c6aa7a4f221b088847561ffbc7f510bd1ff988c85"
@@ -85,16 +75,6 @@
       "path": "docs/evidence/adapp_1231_1719_48/pytest_audited_suite.txt",
       "git_blob": "0753a67a3030131b8f57fc3085193936a502f28c",
       "sha256": "3bda52a768e1e78b9ad46d33304528664f426c16daefe2f48c1753abe947da5e"
-    },
-    {
-      "path": "docs/evidence/adapp_1231_1750_57/README.md",
-      "git_blob": "3d4844dbd1c732a709337a00b49351e2e8a6e7bf",
-      "sha256": "f10046dc6edcde7586b22685e8096fe75d6555ce5b0b5a34a7b7d7961ba3282d"
-    },
-    {
-      "path": "docs/evidence/adapp_1231_1750_57/reference_adjudication.json",
-      "git_blob": "2e98d319048fa967293cc102b8bb6a0783667b16",
-      "sha256": "b69bbbae75f6633e32ad91fbe156c45b2a514847b02cd8e85b5333f1e9910ecb"
     },
     {
       "path": "docs/evidence/adapp_1231_2005_09/t09_gad_root_cause.md",
@@ -201,5 +181,6 @@
       "git_blob": "db9150603c9bdcf102d0b36f7201d48079618587",
       "sha256": "93d960a348d8ae92fc698a24341c4ca2c5d3f6e833fdf0b0527e1f6dbfc512bc"
     }
-  ]
+  ],
+  "last_reconciled_main": "797b29c0101956e41b4f900a2e77b20023185cc8"
 }
