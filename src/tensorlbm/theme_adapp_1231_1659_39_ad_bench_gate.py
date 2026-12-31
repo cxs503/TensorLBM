@@ -17,9 +17,11 @@ Checks (the verdict is PASS only if **all** pass):
 * ``schema``        strict document validation: closed field set (unknown fields
                     rejected), exact types, finite values, non-negative timings,
                     ``verdict`` in {PASS, FAIL}, ``total_s == forward_s + backward_s``;
+* ``case``          input metadata matches the pinned reference case;
 * ``pinned_cd``     ``|cd - cd_ref| / |cd_ref| <= 1e-3``;
 * ``pinned_ad_grad``/``pinned_fd_grad``  same relative tolerance on the gradients;
-* ``ad_vs_fd``      ``rel_err < 1e-4`` (the original gate, kept as one check);
+* ``ad_vs_fd``      recompute the error from both gradients, compare it with
+                    the reported error, and require a passing verdict below ``1e-4``;
 * ``wall_budget``   ``total_s <= 10.0`` s (the T13 spec).
 
 Pinned reference = the committed result document
@@ -52,6 +54,20 @@ PINNED = {
     "cd": 17.40521167298014,
     "ad_grad": -8.018154459817154,
     "fd_grad": -8.018166766342816,
+}
+
+#: Input contract for the committed T13 reference outputs.
+PINNED_CASE = {
+    "case": "ad_micro_bench",
+    "L": 12.0,
+    "n_steps": 10,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "dtype": "float64",
+    "device": "cpu",
+    "fd_h": 1e-3,
+    "rel_err_max": 1e-4,
 }
 
 #: Pre-declared relative tolerance for the pinned checks.
@@ -167,16 +183,27 @@ def gate(doc) -> dict:
     schema_errors = validate_result(doc)
     checks = {"schema": {"ok": not schema_errors, "errors": schema_errors}}
     if schema_errors:
-        for name in ("pinned_cd", "pinned_ad_grad", "pinned_fd_grad", "ad_vs_fd", "wall_budget"):
+        for name in ("case", "pinned_cd", "pinned_ad_grad", "pinned_fd_grad", "ad_vs_fd", "wall_budget"):
             checks[name] = {"ok": False, "note": "not_evaluated: schema invalid"}
         return {"gate": GATE_ID, "schema_version": SCHEMA_VERSION, "checks": checks,
                 "verdict": "FAIL"}
+    mismatches = {
+        key: {"observed": doc[key], "expected": ref}
+        for key, ref in PINNED_CASE.items()
+        if doc[key] != ref
+    }
+    checks["case"] = {"ok": not mismatches, "mismatches": mismatches}
     checks["pinned_cd"] = _pinned_check("cd", doc["cd"], PINNED["cd"])
     checks["pinned_ad_grad"] = _pinned_check("ad_grad", doc["ad_grad"], PINNED["ad_grad"])
     checks["pinned_fd_grad"] = _pinned_check("fd_grad", doc["fd_grad"], PINNED["fd_grad"])
+    computed_error = abs(doc["ad_grad"] - doc["fd_grad"]) / max(abs(doc["ad_grad"]), 1e-30)
+    consistent = math.isclose(doc["rel_err"], computed_error, rel_tol=1e-9, abs_tol=1e-12)
     checks["ad_vs_fd"] = {
-        "ok": doc["rel_err"] < AD_VS_FD_MAX,
+        "ok": computed_error < AD_VS_FD_MAX and consistent and doc["verdict"] == "PASS",
         "rel_err": doc["rel_err"],
+        "computed_rel_err": computed_error if math.isfinite(computed_error) else None,
+        "reported_error_matches": consistent,
+        "reported_verdict": doc["verdict"],
         "threshold": AD_VS_FD_MAX,
     }
     checks["wall_budget"] = {

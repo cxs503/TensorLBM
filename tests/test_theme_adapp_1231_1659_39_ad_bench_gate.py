@@ -187,6 +187,31 @@ def test_total_s_consistency_rejected(committed):
     assert any("total_s != forward_s + backward_s" in e for e in validate_result(d))
 
 
+def test_nondefault_reynolds_cannot_use_reference_outputs(committed):
+    record = _mutate(committed, re=1050.0)
+    result = gate(record)
+    assert result["verdict"] == "FAIL"
+    assert result["checks"]["case"]["mismatches"] == {
+        "re": {"observed": 1050.0, "expected": 1000.0},
+    }
+
+
+def test_ad_vs_fd_recomputes_error_from_gradients(committed):
+    record = _mutate(committed, fd_grad=committed["ad_grad"] * (1 + 2e-4), rel_err=0.0)
+    result = gate(record)
+    check = result["checks"]["ad_vs_fd"]
+    assert result["checks"]["pinned_fd_grad"]["ok"] is True
+    assert check["computed_rel_err"] == pytest.approx(2e-4)
+    assert check["reported_error_matches"] is False
+    assert result["verdict"] == "FAIL"
+
+
+def test_producer_failure_is_not_promoted(committed):
+    result = gate(_mutate(committed, verdict="FAIL"))
+    assert result["checks"]["ad_vs_fd"]["reported_error_matches"] is True
+    assert result["verdict"] == "FAIL"
+
+
 # --- wall budget -------------------------------------------------------------
 
 def test_w1_wall_budget_exceeded_fails(committed):

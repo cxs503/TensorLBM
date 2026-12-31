@@ -4,27 +4,32 @@
     "current_acceptance": "not_evaluated",
     "native_micro_replay": "passed",
     "physics_acceptance": "not_evaluated",
-    "production_regression_acceptance": "withheld_common_mode_blind_spot",
-    "strict_result_schema_acceptance": "withheld"
+    "production_regression_acceptance": "withheld_no_verified_ci_execution",
+    "strict_result_schema_acceptance": "standalone_gate_only",
+    "local_pinned_result_gate": "passed_default_rejected_wrong_reynolds"
   },
   "source": [
     "examples/theme-adapp-1231-1231-59_ad_micro_bench.py",
     "tests/test_theme_adapp_1231_1231_59_ad_micro_bench.py",
     "src/tensorlbm/suboff_ad.py",
     "src/tensorlbm/autograd_path.py",
-    "src/tensorlbm/diff_voxelize.py"
+    "src/tensorlbm/diff_voxelize.py",
+    "src/tensorlbm/theme_adapp_1231_1659_39_ad_bench_gate.py",
+    "tests/test_theme_adapp_1231_1659_39_ad_bench_gate.py"
   ],
   "config": [],
   "documentation": [
     "benchmarks/suboff_ad_micro_benchmark/README.md",
     "docs/theme-adapp-1231-1450-03/report.md",
-    "docs/theme-adapp-1231-1450-03/PREREG.md"
+    "docs/theme-adapp-1231-1450-03/PREREG.md",
+    "docs/theme_adapp_1231_1659_39/report.md"
   ],
   "reference_files": [
     "docs/schemas/ad_micro_bench_result.json"
   ],
   "results": [
-    "benchmarks/suboff_ad_micro_benchmark/replays/2026-12-31-native-cpu.json"
+    "benchmarks/suboff_ad_micro_benchmark/replays/2026-12-31-native-cpu.json",
+    "benchmarks/suboff_ad_micro_benchmark/replays/2027-01-01-pinned-case-gate.json"
   ],
   "evidence": [
     "docs/evidence/ad_micro_bench/theme-adapp-1231-1231-59_result.json",
@@ -32,6 +37,7 @@
     "docs/theme-adapp-1231-1450-03/audit_results.json",
     "docs/theme-adapp-1231-1450-03/mutation_M1_audited.json",
     "docs/theme-adapp-1231-1450-03/mutation_M2_audited.json",
-    "docs/theme-adapp-1231-1450-03/mutation_M3_audited.json"
+    "docs/theme-adapp-1231-1450-03/mutation_M3_audited.json",
+    "docs/theme_adapp_1231_1659_39/mutation_matrix.json"
   ]
 }
