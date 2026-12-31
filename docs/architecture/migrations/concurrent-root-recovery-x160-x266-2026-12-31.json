@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "batch": "X160 and X266 concurrent root recovery",
+  "observed_main": "52cca667ffe98768e0943e97e5d65919be181d4e",
+  "observed_main_tree": "e4432888f6cbea0854591a8fa37a5e01683c561e",
+  "source_prs": [
+    {
+      "number": 4607,
+      "merge_commit": "f1a33bb9709aa507a39f6ccbdc3e7ccc83c72716"
+    },
+    {
+      "number": 4604,
+      "merge_commit": "272e0c54333b2a3293d4baa12846e48208d8f52b"
+    }
+  ],
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "prereX266",
+    "scripts",
+    "src",
+    "tests",
+    "themes",
+    "tmp",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "claims",
+    "prereX266",
+    "themes",
+    "tmp"
+  ],
+  "moves": [
+    {
+      "old_path": "claims/theme-suboff-1230-1724-17.md",
+      "new_path": "development/missions/m36906/claims/theme-suboff-1230-1724-17.md",
+      "git_blob": "f489c7535a53c65620a32d913c117a9d997ea2fb",
+      "size_bytes": 1022,
+      "git_mode": "100644",
+      "sha256": "9d6097af20fbd857ef50590a145585b5867fe26f95c498464849cef1b54f3c80",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/52cca667ffe98768e0943e97e5d65919be181d4e/claims/theme-suboff-1230-1724-17.md"
+    },
+    {
+      "old_path": "themes/CLAIMS.jsonl",
+      "new_path": "development/missions/m36906/claims/CLAIMS.jsonl",
+      "git_blob": "3ce009f7142794545ab8764250a8b75316b8507f",
+      "size_bytes": 898,
+      "git_mode": "100644",
+      "sha256": "1991c1aef40497cce943525f65d5f5272cc2d893a8c7ded4cf1b1fcb84e11544",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/52cca667ffe98768e0943e97e5d65919be181d4e/themes/CLAIMS.jsonl"
+    },
+    {
+      "old_path": "tmp/report.json",
+      "new_path": "development/missions/m36906/report-submission.json",
+      "git_blob": "8637c9143611fa7e926ab659fec77ff86f306928",
+      "size_bytes": 500,
+      "git_mode": "100644",
+      "sha256": "bcea88af46bd239c2fcc53f3e7ceaf6c17bb9b22126676f10cbbc831f3a94bf8",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/52cca667ffe98768e0943e97e5d65919be181d4e/tmp/report.json"
+    },
+    {
+      "old_path": "prereX266/X266.json",
+      "new_path": "docs/suboff_accuracy/prereg/X266.json",
+      "git_blob": "d98c9e5b50a75a40f4c3e5ef6bdbacf51dd365d7",
+      "size_bytes": 496,
+      "git_mode": "100644",
+      "sha256": "a055e2d7266947448e1cbf09add9ab5b8f6c392e7fa24fc581e7b83d416c5fdb",
+      "original_at_revision": "https://github.com/cxs503/TensorLBM/blob/52cca667ffe98768e0943e97e5d65919be181d4e/prereX266/X266.json"
+    }
+  ],
+  "compatibility": {
+    "claim_scope": "The preserved registry is the two-record snapshot committed with m36906; earlier mission snapshots retain their original locations.",
+    "report_payload": "The X160 submission concerns m36906. The inspected publishing tool uses the operating-system path /tmp/report.json and is unchanged.",
+    "published_report_paths": [
+      "docs/suboff_accuracy/X160_fmm_convergence.md",
+      "docs/suboff_accuracy/X266_fastpath_gemm.md"
+    ],
+    "original_runners": {
+      "tools/suboff_accuracy/x266_fastpath_gemm.py": {
+        "git_blob": "3548c8a197958a7266c114997a3a19976011f866",
+        "sha256": "5c13e8650e8f6313f3ca2d15210395e7f2829b42a1bd93d88e54a1bf8a0e686e"
+      },
+      "tools/suboff_accuracy/x160_fmm_wall_distance_convergence.py": {
+        "git_blob": "1b069402d336e2b04eea1341a1ca59ac207c4d9d",
+        "sha256": "7935fa39f5fe67868447e8135831ae3844591d87e6523e6c2ddf8a3031dfa76b"
+      },
+      "tools/suboff_accuracy/publish_report.py": {
+        "git_blob": "a91a8479de628814443faf5c5b1af7bec2fed8d8",
+        "sha256": "f0596520b9fb62b84ba7c81f25d11834df5dad7a6699985786afb93e9ed187b5"
+      }
+    },
+    "historical_scope": "Published report bodies and previous results are preserved. Their historical claims are not fresh scientific evidence."
+  },
+  "validation": {
+    "local_layout_baseline_exit": 1,
+    "local_layout_candidate_exit": 0,
+    "repository_layout_unit_tests": 23,
+    "current_main_metadata_entries": 26518,
+    "full_tree_static_findings_before": [
+      "root-directory: claims/",
+      "root-directory: prereX266/",
+      "root-directory: themes/",
+      "root-directory: tmp/"
+    ],
+    "full_tree_static_findings_after": [],
+    "github_ci": "pending",
+    "scientific_replay": "not_run_pure_directory_migration"
+  }
+}

@@ -1545,3 +1545,7 @@ recovery was pending. The GEMM runner retains its local report filename.
 The [X185 and m37052 root recovery ledger](migrations/concurrent-root-recovery-x185-m37052-2026-12-31.json)
 records the retirement of the reintroduced `claims/` and `themes/` roots and the
 misplaced `prereg/` directory. The X185 report links the original preregistration.
+
+The [X160 and X266 root recovery ledger](migrations/concurrent-root-recovery-x160-x266-2026-12-31.json)
+records the next concurrent root regressions. The original mission submission and preregistration
+remain searchable from their existing reports.
