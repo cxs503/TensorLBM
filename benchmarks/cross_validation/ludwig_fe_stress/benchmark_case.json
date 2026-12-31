@@ -20,7 +20,8 @@
   "results": [
     "development/experiments/xval_ludwig_fe_stress/results.json",
     "benchmarks/cross_validation/ludwig_fe_stress/replays/2026-11-21.json",
-    "docs/architecture/migrations/ludwig-fe-stress-2026-11-21.json"
+    "docs/architecture/migrations/ludwig-fe-stress-2026-11-21.json",
+    "benchmarks/cross_validation/ludwig_fe_stress/replays/2026-12-31-native-cpu.json"
   ],
   "references": [
     {
