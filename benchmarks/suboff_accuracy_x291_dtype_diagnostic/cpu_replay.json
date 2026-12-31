@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:suboff_accuracy_x291_dtype_diagnostic",
+  "observed_main": "6de57d8481ec99acedbcbb5b9164a01bc41470f4",
+  "main_git_tree": "756af6096fee623f4d7a6f89b8e3fd51f5582402",
+  "source_pr": 4658,
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python tools/suboff_accuracy/x291_fp_precision.py --L 16 --steps 160 --Re 1000 --Ma 0.1 --warmup 60 --sample-every 4 --out replay.json",
+  "runner_exit_code": 0,
+  "environment": {
+    "device": "cpu",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "threads": 1
+  },
+  "verified_git_inputs": [
+    {
+      "path": "tools/suboff_accuracy/x291_fp_precision.py",
+      "git_blob": "d89fcc03048737f94dbb9b140d93d7cfff13d89e",
+      "sha256": "dd5b852ebc3a7b174c35461cce46cd88df5e628e35c21764bc620ee1880c97ca",
+      "size_bytes": 9163
+    },
+    {
+      "path": "docs/suboff_accuracy/X291_fp_precision.md",
+      "git_blob": "5c6890df5d6766f46437d3c4fdbefabff09cba6b",
+      "sha256": "f22b2ffef7534c8bd5c73fd1fdb424b6548ef28abda9ef0d4d6a26fadbdf46cd",
+      "size_bytes": 3512
+    },
+    {
+      "path": "docs/suboff_accuracy/X291_fp_precision.json",
+      "git_blob": "4d6b8712c818293a438e10147deaff2830acd7a5",
+      "sha256": "b5ab4af84ef1c2914d58f364c5de7ae54a472517ad718a37babeba81b2fb9bdd",
+      "size_bytes": 2722
+    },
+    {
+      "path": "docs/suboff_accuracy/X291_arm_fp32.json",
+      "git_blob": "254f23f8e9fe18782461d49266e05dbb05fe4b70",
+      "sha256": "3e3661375b803a1662378755c04af475578d9c375fe92e1443fc979759c4f07e",
+      "size_bytes": 1469
+    },
+    {
+      "path": "docs/suboff_accuracy/X291_arm_fp64.json",
+      "git_blob": "32c0d9a4c11d3bf0e3ecf1c8d8b4fabda7609712",
+      "sha256": "41ee1187d2008e3fc257cf82bb3510c38b6db21dfc8471f4f68e62e509947996",
+      "size_bytes": 1469
+    },
+    {
+      "path": "src/tensorlbm/__init__.py",
+      "git_blob": "ae94877189e3c6af56ac686e2096fa99467a4f83",
+      "sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+      "size_bytes": 135002
+    },
+    {
+      "path": "src/tensorlbm/d3q19.py",
+      "git_blob": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+      "sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "size_bytes": 5772
+    },
+    {
+      "path": "src/tensorlbm/solver3d.py",
+      "git_blob": "c6410e026c5d75e4ad0c1d811784e941d615c5cf",
+      "sha256": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "size_bytes": 26409
+    },
+    {
+      "path": "src/tensorlbm/suboff_cad.py",
+      "git_blob": "9cc377e67150aa5f942a46e5c661e4ae512cea19",
+      "sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "size_bytes": 85529
+    },
+    {
+      "path": "src/tensorlbm/external_open_boundary.py",
+      "git_blob": "24312bc3ba54ae66fd753641e13904fa1d44b5a3",
+      "sha256": "b335eb813a848f1fe9a8008c27de7d9db9df0984d26ed4bd613fa5d958b9b5a7",
+      "size_bytes": 7762
+    },
+    {
+      "path": "src/tensorlbm/control_volume_force.py",
+      "git_blob": "0278259eec00d9ff31b10fc6027ac6c7c2f99c4a",
+      "sha256": "d9e137918f471f280570e4d9f61dafba11f5aa6703aa21a3fdc035b03aad8ba3",
+      "size_bytes": 15585
+    }
+  ],
+  "raw_output_utf8": "{\n \"smoke\": false,\n \"fp32\": {\n  \"dtype\": \"float32\",\n  \"L\": 16,\n  \"grid\": [\n   128,\n   64,\n   64\n  ],\n  \"cells_total\": 524288,\n  \"Re\": 1000.0,\n  \"Ma\": 0.1,\n  \"tau\": 0.5048,\n  \"steps\": 160,\n  \"warmup\": 60,\n  \"sample_every\": 4,\n  \"n_samples\": 25,\n  \"S_lu2\": 166.06,\n  \"force_observer\": \"control-volume momentum balance (per-step, time-averaged)\",\n  \"C_T_mean\": 0.1258541229229784,\n  \"C_T_tail_mean\": 0.10021653676462303,\n  \"C_T_tail_n\": 10,\n  \"stationary\": false,\n  \"stationary_note\": \"not-stationary: warmup < 2 flow-through times (FTT = L/Ma steps) and window < 1 FTT; half-window/trend/CI95 reported as computed\",\n  \"half_window_rel\": 0.262202635909576,\n  \"trend_pct\": 105.61096551636437,\n  \"ci95_pct\": 249.83464250577723,\n  \"ci95_blocks\": 8,\n  \"ci95_basis\": \"equal blocks of sampling window (window < 1 FTT)\",\n  \"samples\": [\n   -0.001600185593366479,\n   -0.003573950099669406,\n   -0.007936864908267312,\n   -0.020909931510238202,\n   -0.020593225751370528,\n   -0.017903075313102933,\n   0.0013761028537947798,\n   0.050213943041190735,\n   0.18342984403944237,\n   0.6393855297427629,\n   0.4644023047453464,\n   0.48238244327194607,\n   0.3238194032661831,\n   0.21877798092418382,\n   -0.14708261328060537,\n   -0.23110551524274275,\n   -0.041918996212267946,\n   0.02485598216182594,\n   0.16832509525968237,\n   0.1591560198078238,\n   0.19476376720671046,\n   0.16973069130362162,\n   0.1929434022852617,\n   0.1713726837800437,\n   0.1940422372962715\n  ]\n },\n \"fp64\": {\n  \"dtype\": \"float64\",\n  \"L\": 16,\n  \"grid\": [\n   128,\n   64,\n   64\n  ],\n  \"cells_total\": 524288,\n  \"Re\": 1000.0,\n  \"Ma\": 0.1,\n  \"tau\": 0.5048,\n  \"steps\": 160,\n  \"warmup\": 60,\n  \"sample_every\": 4,\n  \"n_samples\": 25,\n  \"S_lu2\": 166.06,\n  \"force_observer\": \"control-volume momentum balance (per-step, time-averaged)\",\n  \"C_T_mean\": 0.12585137174478236,\n  \"C_T_tail_mean\": 0.10020838215486719,\n  \"C_T_tail_n\": 10,\n  \"stationary\": false,\n  \"stationary_note\": \"not-stationary: warmup < 2 flow-through times (FTT = L/Ma steps) and window < 1 FTT; half-window/trend/CI95 reported as computed\",\n  \"half_window_rel\": 0.2622496017455953,\n  \"trend_pct\": 105.61156969730013,\n  \"ci95_pct\": 249.844976302135,\n  \"ci95_blocks\": 8,\n  \"ci95_basis\": \"equal blocks of sampling window (window < 1 FTT)\",\n  \"samples\": [\n   -0.0016027571601203634,\n   -0.0035732980858740352,\n   -0.00793407608435385,\n   -0.020912898286759015,\n   -0.02059308867559659,\n   -0.017901437778577275,\n   0.0013738592912157625,\n   0.05021309410376015,\n   0.18341926388598875,\n   0.6393731879753887,\n   0.46441323947196633,\n   0.4824090686769831,\n   0.3238210625801026,\n   0.2187756200727102,\n   -0.14708036791594653,\n   -0.2311214918447815,\n   -0.041967297203889455,\n   0.024871605622970257,\n   0.16832726282652166,\n   0.15915156342313674,\n   0.19476068240738265,\n   0.169724919562293,\n   0.1929243594183461,\n   0.17134796988054724,\n   0.19406424745614495\n  ]\n },\n \"tail_rel_diff\": 8.13765234053656e-05,\n \"hypothesis\": \"tail-window |C_T_fp32 - C_T_fp64| / C_T_fp64 < 1%\",\n \"verdict\": \"CONFIRMED: fp precision sub-dominant at Re=1000\"\n}\n",
+  "raw_output_sha256": "fd19df8c3a30e6fba02ef0021002ce5dc842d575b44de48306f4be4cb15713e2",
+  "observations": {
+    "fp32_tail_mean": 0.10021653676462303,
+    "fp64_tail_mean": 0.10020838215486719,
+    "tail_relative_difference": 8.13765234053656e-05,
+    "historical_tail_relative_difference": 4.2947429370634785e-05,
+    "samples_per_arm": 25,
+    "tau": 0.5048,
+    "stationarity_passed": false
+  },
+  "source_audit": {
+    "hull_mask_loads": 1,
+    "sole_consumer": "observe_control_volume_force",
+    "hull_boundary_enforced": false,
+    "finding": "The hull mask is used by the control-volume observer only. Collision, streaming, outer boundaries and mass correction do not impose a hull wall."
+  },
+  "scientific_acceptance": {
+    "decision": "withheld",
+    "blocking_findings": [
+      "The hull mask is used by the control-volume observer only. Collision, streaming, outer boundaries and mass correction do not impose a hull wall.",
+      "Both measured sample windows fail the original stationarity checks."
+    ],
+    "allowed_inference": "Floating-point sensitivity of this transient unmasked-flow diagnostic at the recorded settings.",
+    "required_followup": "Use a solver with an enforced hull boundary and run the same two precision arms to a stationary window before estimating resistance uncertainty.",
+    "external_preregistration": "Named by the original report; no tracked copy was used."
+  }
+}
