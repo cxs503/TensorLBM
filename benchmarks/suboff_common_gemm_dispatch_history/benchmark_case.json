@@ -1,18 +1,21 @@
 {
-  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open.",
+  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records.",
   "criteria": {
     "current_acceptance": "not_evaluated",
-    "recorded_scope": "dispatcher equivalence and archived step timing"
+    "recorded_scope": "dispatcher equivalence and archived step timing",
+    "x277_archived_evidence_state": "blocked_conflicting_force_records"
   },
   "source": [
     "src/tensorlbm/gemm_step.py",
     "src/tensorlbm/suboff_fast_cpu.py",
     "tools/theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
-    "tests/test_theme_siteadapt_1229_1722_25_suboff_gemm_route.py"
+    "tests/test_theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
+    "tools/suboff_accuracy/x277_fastpath_gemm.py"
   ],
   "config": [],
   "documentation": [
-    "docs/theme_siteadapt_1229_1722_25/REPORT.md"
+    "docs/theme_siteadapt_1229_1722_25/REPORT.md",
+    "docs/suboff_accuracy/X277_fastpath_gemm.md"
   ],
   "reference_files": [],
   "results": [
@@ -20,6 +23,8 @@
     "docs/theme_siteadapt_1229_1722_25/result.json"
   ],
   "evidence": [
-    "docs/theme_siteadapt_1229_1722_25/verification.json"
+    "docs/theme_siteadapt_1229_1722_25/verification.json",
+    "docs/suboff_accuracy/X277_fastpath_gemm_results.json",
+    "tools/docs/suboff_accuracy/X277_fastpath_gemm_results.json"
   ]
 }
