@@ -1,0 +1,11 @@
+--- a/docs/suboff_accuracy/X119_confirm_budget.json
++++ b/docs/suboff_accuracy/X119_confirm_budget.json
+@@ -153,7 +153,7 @@
+           "wall_treatment_not_recorded"
+         ]
+       },
+-      "current_source_sha256": "c79f7579b185927f975511ab0d21b2545e9b505e143cb5a020c79b9bcc171dd5",
++      "current_source_sha256": "c31f41977cff8a7e3fee5e432f2323816bbb1185506fc1ac75ef9ec0fb7ce15c",
+       "hardware_class": "CPU",
+       "id": "l240_single_node_six_repeats",
+       "measured_source_sha256": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b",
