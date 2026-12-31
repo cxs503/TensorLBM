@@ -1,0 +1,27 @@
+{
+  "part": "mutation",
+  "id": "M0",
+  "kind": "control",
+  "description": "no mutation",
+  "mults": null,
+  "runner": "audited",
+  "result": {
+    "mode": "subject run_micro_bench()",
+    "verdict": "PASS",
+    "values": {
+      "cd": 17.405211672980137,
+      "ad_grad": -8.01815445981716,
+      "fd_grad": -8.01816676634104,
+      "rel_err": 1.5348324781757233e-06
+    },
+    "timing": {
+      "forward_s": 0.35804270952939987,
+      "backward_s": 0.5779852718114853,
+      "total_s": 0.9360279813408852
+    },
+    "error": null
+  },
+  "wall_s": 1.5966820679605007,
+  "process_peak_rss_kb": 1801584.0,
+  "threads": 8
+}

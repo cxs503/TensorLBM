@@ -1,0 +1,42 @@
+# Command log of the audit (theme-adapp-1231-1450-03)
+# Every command was run from the repository root. "rc" is the process exit code.
+# All audit runs set OMP_NUM_THREADS=8 unless the command says otherwise.
+
+# --- subject, exploratory (runner default thread count; later recorded as coldstart_threads_128.json)
+PYTHONPATH=src python3 examples/theme-adapp-1231-1231-59_ad_micro_bench.py --out <tmp>/first.json            rc=0
+
+# --- audit parts
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py schema --out docs/theme-adapp-1231-1450-03     rc=0
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py repro --out docs/theme-adapp-1231-1450-03      rc=0   (run twice: once for the first table, once after a field was renamed)
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py ladder --out docs/theme-adapp-1231-1450-03     rc=0   (run twice: second time with the post-hoc asymptotic fit added)
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py kink --out docs/theme-adapp-1231-1450-03 --n 81  rc=0   (run twice: second time with the central-difference readout added)
+
+# --- cold-start wall clock / peak RSS, one file per thread count
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out docs/theme-adapp-1231-1450-03 --threads 8 --n 7    rc=0
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out docs/theme-adapp-1231-1450-03 --threads 1 --n 3    rc=0
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out docs/theme-adapp-1231-1450-03 --threads 2 --n 3    rc=0
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out docs/theme-adapp-1231-1450-03 --threads 4 --n 3    rc=0
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out docs/theme-adapp-1231-1450-03 --threads 128 --n 1  rc=0   (outside the audit thread cap, recorded because the subject's documented command runs at the runner default)
+
+# --- mutation matrix, one process per (mutation, runner)
+for id in M0 M1 M2 M3 M4 M5 M6 M7; do for runner in audited hardened; do
+  PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py mutation --out docs/theme-adapp-1231-1450-03 --id $id --runner $runner
+done; done                                                                                                          rc=0 for all 16 runs
+# (a first batch ran both runners in one process and was discarded: the stateful AD-only mutations
+#  M4/M5 act on the first rollout call only, so they did not reach the second runner)
+
+# --- tests
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py pytest --out docs/theme-adapp-1231-1450-03 --target subject   rc=0  (4 passed)
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py pytest --out docs/theme-adapp-1231-1450-03 --target audit     rc=0  (13 passed)
+
+# --- merge and report
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py merge --out docs/theme-adapp-1231-1450-03      rc=0
+PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_make_report.py --out docs/theme-adapp-1231-1450-03                   rc=0  (first attempt rc=1, KeyError on a merged field; fixed and rerun)
+
+# --- site scan of every new file (output in site_gate.txt, all empty)
+python3 -c "import sys; sys.path.insert(0, <platform>); import site_gate as sg; print(sg.scan_strict(open(sys.argv[1], encoding='utf-8').read()))" <file>   rc=0
+
+# --- failed / blocked attempts (kept for the record)
+# coldstart writer: first attempt completed the 7 runs and then raised TypeError (path concatenation); rerun rc=0
+# two commands were refused by the local compute gate (a background-runner invocation and a test invocation with an
+#   extra option and a redirection); both were replaced by direct foreground commands, no result was lost

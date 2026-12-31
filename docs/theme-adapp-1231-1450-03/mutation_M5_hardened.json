@@ -1,0 +1,58 @@
+{
+  "part": "mutation",
+  "id": "M5",
+  "kind": "ad-only",
+  "description": "AD path relaxation time offset by 1e-3",
+  "mults": null,
+  "runner": "hardened",
+  "result": {
+    "mode": "hardened_run()",
+    "record": {
+      "case": "ad_micro_bench",
+      "L": 12.0,
+      "n_steps": 10,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "rho0": 1.0,
+      "dtype": "float64",
+      "device": "cpu",
+      "fd_h": 0.001,
+      "rel_err_max": 0.0001,
+      "forward_s": 0.358883511275053,
+      "backward_s": 0.6296583488583565,
+      "total_s": 0.9885418601334095,
+      "cd": 17.419924728957547,
+      "ad_grad": -8.02254473648457,
+      "fd_grad": -8.01816676634104,
+      "rel_err": 0.0005457084113996737,
+      "verdict": "FAIL",
+      "grad_is_none": false,
+      "mults_used_fd": [],
+      "wall_full_s": 1.9176079593598843,
+      "peak_rss_kb": 1995936.0
+    },
+    "error": null
+  },
+  "wall_s": 1.9176079593598843,
+  "process_peak_rss_kb": 1995936.0,
+  "threads": 8,
+  "gate": {
+    "verdict": "FAIL",
+    "checks": {
+      "rel_err_below_threshold": false,
+      "gradient_present_and_nonzero": true,
+      "pinned_cd": false,
+      "pinned_ad_grad": false,
+      "pinned_fd_grad": true,
+      "strict_schema": true,
+      "wall_le_limit": true,
+      "peak_rss_recorded": true
+    },
+    "failed": [
+      "pinned_ad_grad",
+      "pinned_cd",
+      "rel_err_below_threshold"
+    ],
+    "pinned_skipped": false
+  }
+}

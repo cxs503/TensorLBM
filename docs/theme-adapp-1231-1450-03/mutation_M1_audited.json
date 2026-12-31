@@ -1,0 +1,27 @@
+{
+  "part": "mutation",
+  "id": "M1",
+  "kind": "common-mode",
+  "description": "drag normalisation multiplied by 2 (the missing-q*L^2 defect class)",
+  "mults": null,
+  "runner": "audited",
+  "result": {
+    "mode": "subject run_micro_bench()",
+    "verdict": "PASS",
+    "values": {
+      "cd": 34.810423345960274,
+      "ad_grad": -16.03630891963432,
+      "fd_grad": -16.03633353268208,
+      "rel_err": 1.5348324781757233e-06
+    },
+    "timing": {
+      "forward_s": 0.3452216573059559,
+      "backward_s": 0.547359012067318,
+      "total_s": 0.8925806693732738
+    },
+    "error": null
+  },
+  "wall_s": 1.6137628108263016,
+  "process_peak_rss_kb": 2096912.0,
+  "threads": 8
+}

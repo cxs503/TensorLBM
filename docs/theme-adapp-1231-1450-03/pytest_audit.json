@@ -1,0 +1,23 @@
+{
+  "part": "pytest",
+  "target": "audit",
+  "test_file": "tests/test_theme-adapp-1231-1450-03_micro_bench_audit.py",
+  "command": "python -m pytest -q tests/test_theme-adapp-1231-1450-03_micro_bench_audit.py",
+  "rc": 0,
+  "wall_s": 9.070782139897346,
+  "counts": {
+    "passed": 13
+  },
+  "summary_line": "13 passed, 2 warnings in 5.88s",
+  "tail": [
+    "  as each test gets a new instance while the fixture runs only once per class.",
+    "  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.",
+    "  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method",
+    "    fixturefunc = resolve_fixture_function(fixturedef, request)",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "============================== collection-ignore ===============================",
+    "none (every test file under tests/ is collectable here)",
+    "13 passed, 2 warnings in 5.88s"
+  ],
+  "threads": 8
+}

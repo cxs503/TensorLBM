@@ -1,0 +1,94 @@
+{
+  "part": "coldstart",
+  "command": "python examples/theme-adapp-1231-1231-59_ad_micro_bench.py --out <tmp>",
+  "thread_cap_note": "every run sets OMP_NUM_THREADS explicitly; the first group is the audit thread cap",
+  "wall_limit_s": 10.0,
+  "group": "threads_4",
+  "omp_num_threads": 4,
+  "primary": true,
+  "runs": [
+    {
+      "wall_s": 7.638103149831295,
+      "rc": 0,
+      "maxrss_kb": 1863872,
+      "user_s": 11.554893,
+      "sys_s": 1.466059,
+      "total_s": 1.376072682440281,
+      "forward_s": 0.4262037016451359,
+      "backward_s": 0.949868980795145,
+      "verdict": "PASS",
+      "rel_err": 1.5348324783972654e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 6.989136289805174,
+      "rc": 0,
+      "maxrss_kb": 1877216,
+      "user_s": 10.940342,
+      "sys_s": 1.235119,
+      "total_s": 1.2386651784181595,
+      "forward_s": 0.43500151112675667,
+      "backward_s": 0.8036636672914028,
+      "verdict": "PASS",
+      "rel_err": 1.5348324783972654e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 7.340940818190575,
+      "rc": 0,
+      "maxrss_kb": 1921504,
+      "user_s": 10.715661,
+      "sys_s": 1.475933,
+      "total_s": 1.1868966296315193,
+      "forward_s": 0.43027377873659134,
+      "backward_s": 0.756622850894928,
+      "verdict": "PASS",
+      "rel_err": 1.5348324783972654e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "summary": {
+    "n_runs": 3,
+    "all_rc_zero": true,
+    "wall_s": {
+      "n": 3,
+      "min": 6.989136289805174,
+      "median": 7.340940818190575,
+      "max": 7.638103149831295
+    },
+    "total_s": {
+      "n": 3,
+      "min": 1.1868966296315193,
+      "median": 1.2386651784181595,
+      "max": 1.376072682440281
+    },
+    "maxrss_kb": {
+      "n": 3,
+      "min": 1863872,
+      "median": 1877216,
+      "max": 1921504
+    },
+    "wall_all_le_limit": true,
+    "total_s_all_le_limit": true,
+    "fd_and_import_overhead_s_median": 6.102275639772415,
+    "import_baseline_maxrss_kb": 596256,
+    "rollout_own_rss_kb_median": 1280960
+  },
+  "import_baseline": {
+    "wall_s": 4.6837049797177315,
+    "rc": 0,
+    "maxrss_kb": 596256,
+    "stdout_tail": [
+      "592112"
+    ]
+  }
+}
