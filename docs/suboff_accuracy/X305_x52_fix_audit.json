@@ -1,0 +1,1221 @@
+{
+  "lane": "X305",
+  "kind": "audit",
+  "target": "merged X52 reference-value fix deliveries (artifact fix + AMR BARE_HULL guard proposal)",
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "ct_normalization": "not applicable (no C_T computed; static recomputation of stored artifacts)",
+  "stationarity": "not applicable (0 solver steps)",
+  "predictions": {
+    "P1_stale_derived_field": {
+      "verdict": "confirmed",
+      "n_stale_artifacts": 4,
+      "artifacts": [
+        "S0-A1-G0",
+        "S0-A1",
+        "S0-A3",
+        "S0-A5"
+      ],
+      "max_delta_percentage_points": 509.46508647981364
+    },
+    "P2_inert_for_consumers": {
+      "verdict": "confirmed",
+      "n_contaminated_originals": 4,
+      "n_consumer_hits": 21,
+      "files_referencing_fixed_output": [
+        "tools/suboff_accuracy/x52_test_ct_reference_fix.py"
+      ],
+      "n_run_artifacts_with_aff8_in_result": 8,
+      "uncovered_by_delivered_fix": [
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+      ]
+    },
+    "P3_provenance_rounding": {
+      "verdict": "confirmed_sign_only",
+      "relative_difference": 2.1091385604174275e-05,
+      "closest_anchor": 0.0031420662705313055,
+      "fix_tool_reads_repository_anchor": false
+    },
+    "P4_path_regex_misclassification": {
+      "verdict": "partially_confirmed",
+      "synthetic_false_positives": [
+        "runs/s0_full_hull_aff8.json",
+        "runs/res0lution_study.json",
+        "runs/case_S08_appendages.json",
+        "runs/aff10_sail.json"
+      ],
+      "synthetic_false_negatives": [
+        "runs/naked_hull_run.json"
+      ],
+      "repository_misclassified": [],
+      "n_repository_run_artifacts": 12
+    },
+    "P5_guard_semantics_divergence": {
+      "verdict": "confirmed",
+      "divergences": [
+        {
+          "ct_reference": 0.0036670000001,
+          "proposal_rejects": false,
+          "merged_guard_rejects": true
+        },
+        {
+          "ct_reference": 0.003668,
+          "proposal_rejects": false,
+          "merged_guard_rejects": true
+        }
+      ]
+    },
+    "P6_amr_defect_live": {
+      "verdict": "confirmed",
+      "defect_live_default_reference": true,
+      "defect_live_explicit_aff8": true,
+      "amr_validate_mentions_ct_reference": false
+    }
+  },
+  "prereg_magnitude_checks": [
+    {
+      "prediction": "P1",
+      "artifact": "S0-A1-G0",
+      "prereg_clause": "relative delta of order +16.7% (ratio of the two references)",
+      "observed_relative_delta": 0.17275699570785585,
+      "within_2_percentage_points": true,
+      "reproduction_class": "exact"
+    },
+    {
+      "prediction": "P1",
+      "artifact": "S0-A1",
+      "prereg_clause": "relative delta of order +16.7% (ratio of the two references)",
+      "observed_relative_delta": 0.1753173463712352,
+      "within_2_percentage_points": true,
+      "reproduction_class": "exact"
+    },
+    {
+      "prediction": "P1",
+      "artifact": "S0-A3",
+      "prereg_clause": "relative delta of order +16.7% (ratio of the two references)",
+      "observed_relative_delta": 0.1756896820853162,
+      "within_2_percentage_points": true,
+      "reproduction_class": "exact"
+    },
+    {
+      "prediction": "P1",
+      "artifact": "S0-A5",
+      "prereg_clause": "relative delta of order +16.7% (ratio of the two references)",
+      "observed_relative_delta": 0.17276095693154292,
+      "within_2_percentage_points": true,
+      "reproduction_class": "approximate"
+    },
+    {
+      "prediction": "P2",
+      "prereg_clause": "4/4 tracked benchmark artifacts still carry the AFF-8 reference",
+      "observed": "4/4",
+      "additional_unpredicted": [
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+      ],
+      "within_prereg_bound": true
+    },
+    {
+      "prediction": "P3",
+      "prereg_clause": "relative difference of the literal vs the repository anchor below 1e-5",
+      "observed_relative_difference": 2.1091385604174275e-05,
+      "within_prereg_bound": false,
+      "note": "sign clause (literal strictly below the anchor) holds; the magnitude bound does not"
+    },
+    {
+      "prediction": "P4",
+      "prereg_clause": ">=1 misclassified file in the tracked ct_reference~0.003667 inventory",
+      "observed_repository_misclassified": 0,
+      "observed_synthetic_false_positives": 4,
+      "observed_synthetic_false_negatives": 1,
+      "within_prereg_bound": true
+    },
+    {
+      "prediction": "P5",
+      "prereg_clause": ">=1 of 6 pre-declared probe values diverge",
+      "observed": "2/6",
+      "within_prereg_bound": true
+    },
+    {
+      "prediction": "P6",
+      "prereg_clause": "validate() returns None for the bare-hull default configuration",
+      "observed": "returns None",
+      "within_prereg_bound": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "fixed artifacts keep a reference-derived error computed against the old AFF-8 reference",
+      "evidence": {
+        "artifact": "S0-A1-G0",
+        "stored_reference_error_pct": 2949.0272413706184,
+        "recomputed_against_new_reference_pct": 3458.492327850432,
+        "delta_percentage_points": 509.46508647981364,
+        "numerator": "result.Ct_cv",
+        "n_artifacts_affected": 4
+      },
+      "reproduction": "recompute abs(numerator - ct_reference)/ct_reference*100 from the artifact's own result block",
+      "impact": "any consumer reading reference_error_pct from the fixed copies understates the error by ~14% relative"
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "the fix is inert for consumers: tracked benchmark artifacts still carry the AFF-8 reference",
+      "evidence": {
+        "n_contaminated_originals": 4,
+        "consumer_hits": 21,
+        "files_referencing_fixed_output": [
+          "tools/suboff_accuracy/x52_test_ct_reference_fix.py"
+        ],
+        "n_run_artifacts_with_aff8_in_result": 8,
+        "uncovered_by_delivered_fix": [
+          "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+          "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+          "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+          "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+        ]
+      },
+      "reproduction": "parse benchmarks/LBM-SUBOFF-BENCH/solver_runs/*.json and read result.ct_reference",
+      "impact": "any consumer reading the artifacts' own reference fields compares bare-hull runs against the appended-hull anchor; the benchmark aggregation script documents that it discounts this field, which lowers but does not remove the exposure",
+      "mitigation": "the benchmark aggregation script states that the runner field is not used and recomputes against the bare-hull reference"
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "title": "the fix literal is a hard-coded rounded value, not read from the repository anchor",
+      "evidence": {
+        "fix_literal": 0.003142,
+        "closest_anchor": 0.0031420662705313055,
+        "relative_difference": 2.1091385604174275e-05,
+        "fix_tool_reads_repository_anchor": false
+      },
+      "reproduction": "compare the literal in the fix tool with the transcribed anchor values",
+      "impact": "reference drift is possible if the transcribed anchor is revised; magnitude is far below the 5% gate"
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "title": "the bare-hull path predicate misclassifies both directions on the pre-declared battery",
+      "evidence": {
+        "false_positives": [
+          "runs/s0_full_hull_aff8.json",
+          "runs/res0lution_study.json",
+          "runs/case_S08_appendages.json",
+          "runs/aff10_sail.json"
+        ],
+        "false_negatives": [
+          "runs/naked_hull_run.json"
+        ],
+        "repository_misclassified": [],
+        "structured_hull_type_available": true
+      },
+      "reproduction": "apply the delivered regex to the pre-declared synthetic path battery",
+      "impact": "a full-hull artifact whose path contains 's0'/'aff1' would be silently rewritten; a bare-hull artifact without a marker would be skipped"
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "title": "the proposed guard (exact equality) diverges from the merged sibling guard (rel_tol=1e-3)",
+      "evidence": {
+        "divergences": [
+          {
+            "ct_reference": 0.0036670000001,
+            "proposal_rejects": false,
+            "merged_guard_rejects": true
+          },
+          {
+            "ct_reference": 0.003668,
+            "proposal_rejects": false,
+            "merged_guard_rejects": true
+          }
+        ],
+        "probe_table": [
+          {
+            "ct_reference": 0.003667,
+            "current_main_amr_rejects": false,
+            "proposal_rejects": true,
+            "merged_les_guard_rejects": true
+          },
+          {
+            "ct_reference": 0.0036670000001,
+            "current_main_amr_rejects": false,
+            "proposal_rejects": false,
+            "merged_les_guard_rejects": true
+          },
+          {
+            "ct_reference": 0.003668,
+            "current_main_amr_rejects": false,
+            "proposal_rejects": false,
+            "merged_les_guard_rejects": true
+          },
+          {
+            "ct_reference": 0.0036743,
+            "current_main_amr_rejects": false,
+            "proposal_rejects": false,
+            "merged_les_guard_rejects": false
+          },
+          {
+            "ct_reference": 0.0036633,
+            "current_main_amr_rejects": false,
+            "proposal_rejects": false,
+            "merged_les_guard_rejects": false
+          },
+          {
+            "ct_reference": 0.003142,
+            "current_main_amr_rejects": false,
+            "proposal_rejects": false,
+            "merged_les_guard_rejects": false
+          }
+        ]
+      },
+      "reproduction": "evaluate both validate() implementations on the pre-declared probe values",
+      "impact": "near-AFF-8 references pass the proposed AMR guard while the LES guard rejects them"
+    },
+    {
+      "id": "F6",
+      "severity": "high",
+      "title": "the AMR configuration guard defect is still live on the current source",
+      "evidence": {
+        "defect_live_default_reference": true,
+        "defect_live_explicit_aff8": true,
+        "amr_validate_mentions_ct_reference": false,
+        "proposal_applies_and_compiles": true
+      },
+      "reproduction": "construct the bare-hull configuration with the dataclass default and call validate()",
+      "impact": "a bare-hull AMR run silently reports its error against the appended-hull anchor (+16.7% reference offset)"
+    }
+  ],
+  "artifacts": {
+    "records": [
+      {
+        "artifact": "S0-A1-G0",
+        "original_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "original_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+        "original_strict_issues": [],
+        "original_carries_aff8": true,
+        "original_carries_new_ref": false,
+        "fixed_path": "docs/suboff_accuracy/x52_fixed/S0-A1-G0_x52_fixed.json",
+        "fixed_sha256": "373ba11e7ab87aefc32fedd3a574d936c8ac4bef3cdd96840d9e2a4a7906f27d",
+        "fixed_strict_issues": [],
+        "fixed_carries_aff8": false,
+        "fixed_carries_new_ref": true,
+        "reference_error": {
+          "stored_reference_error_pct": 2949.0272413706184,
+          "reproduces_under": "old_ref",
+          "reproduction_class": "exact",
+          "numerator": "result.Ct_cv",
+          "residual": 0.0,
+          "recomputed_new_ref_pct": 3458.492327850432,
+          "delta_percentage_points": 509.46508647981364,
+          "relative_delta": 0.17275699570785585,
+          "stale": true
+        },
+        "result_reference_keys": [
+          "ct_reference",
+          "reference_area",
+          "reference_error_pct"
+        ],
+        "stationarity_block_keys": [
+          "autocorrelation_standard_error_pct",
+          "autocorrelation_zero_crossing_lag",
+          "block_count",
+          "block_means",
+          "block_size",
+          "confidence95_half_width_pct",
+          "dominant_period_power_fraction",
+          "dominant_period_steps",
+          "effective_sample_count",
+          "finite",
+          "half_mean_drift_pct",
+          "integrated_autocorrelation_time_steps",
+          "linear_trend_pct",
+          "mean",
+          "relative_range_pct",
+          "sample_count",
+          "standard_error_pct",
+          "sufficiently_sampled"
+        ],
+        "fix_tag": {
+          "original_ct": 0.003667,
+          "corrected_ct": 0.003142,
+          "defect_id": "X52"
+        },
+        "changed_line_count": 7,
+        "structure": {
+          "identical_except_reference_and_tag": true,
+          "differing_pointers": []
+        }
+      },
+      {
+        "artifact": "S0-A1",
+        "original_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "original_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+        "original_strict_issues": [],
+        "original_carries_aff8": true,
+        "original_carries_new_ref": false,
+        "fixed_path": "docs/suboff_accuracy/x52_fixed/S0-A1_x52_fixed.json",
+        "fixed_sha256": "bd32985bab0832929e8d35ce9f35dee684d12fc366fdfffda4670754199061ad",
+        "fixed_strict_issues": [],
+        "fixed_carries_aff8": false,
+        "fixed_carries_new_ref": true,
+        "reference_error": {
+          "stored_reference_error_pct": 2031.1754638432787,
+          "reproduces_under": "old_ref",
+          "reproduction_class": "exact",
+          "numerator": "result.Ct_cv",
+          "residual": 0.0,
+          "recomputed_new_ref_pct": 2387.275756178645,
+          "delta_percentage_points": 356.1002923353665,
+          "relative_delta": 0.1753173463712352,
+          "stale": true
+        },
+        "result_reference_keys": [
+          "ct_reference",
+          "reference_area",
+          "reference_error_pct"
+        ],
+        "stationarity_block_keys": [
+          "autocorrelation_standard_error_pct",
+          "autocorrelation_zero_crossing_lag",
+          "block_count",
+          "block_means",
+          "block_size",
+          "confidence95_half_width_pct",
+          "dominant_period_power_fraction",
+          "dominant_period_steps",
+          "effective_sample_count",
+          "finite",
+          "half_mean_drift_pct",
+          "integrated_autocorrelation_time_steps",
+          "linear_trend_pct",
+          "mean",
+          "relative_range_pct",
+          "sample_count",
+          "standard_error_pct",
+          "sufficiently_sampled"
+        ],
+        "fix_tag": {
+          "original_ct": 0.003667,
+          "corrected_ct": 0.003142,
+          "defect_id": "X52"
+        },
+        "changed_line_count": 7,
+        "structure": {
+          "identical_except_reference_and_tag": true,
+          "differing_pointers": []
+        }
+      },
+      {
+        "artifact": "S0-A3",
+        "original_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "original_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+        "original_strict_issues": [],
+        "original_carries_aff8": true,
+        "original_carries_new_ref": false,
+        "fixed_path": "docs/suboff_accuracy/x52_fixed/S0-A3_x52_fixed.json",
+        "fixed_sha256": "65f58e694c5e6f46597b1ca9bc33a7c620e04c5cfe43e932f8a990baef33da4c",
+        "fixed_strict_issues": [],
+        "fixed_carries_aff8": false,
+        "fixed_carries_new_ref": true,
+        "reference_error": {
+          "stored_reference_error_pct": 1943.2222934989222,
+          "reproduces_under": "old_ref",
+          "reproduction_class": "exact",
+          "numerator": "result.Ct_cv",
+          "residual": 0.0,
+          "recomputed_new_ref_pct": 2284.626400464847,
+          "delta_percentage_points": 341.4041069659247,
+          "relative_delta": 0.1756896820853162,
+          "stale": true
+        },
+        "result_reference_keys": [
+          "ct_reference",
+          "reference_area",
+          "reference_error_pct"
+        ],
+        "stationarity_block_keys": [
+          "autocorrelation_standard_error_pct",
+          "autocorrelation_zero_crossing_lag",
+          "block_count",
+          "block_means",
+          "block_size",
+          "confidence95_half_width_pct",
+          "dominant_period_power_fraction",
+          "dominant_period_steps",
+          "effective_sample_count",
+          "finite",
+          "half_mean_drift_pct",
+          "integrated_autocorrelation_time_steps",
+          "linear_trend_pct",
+          "mean",
+          "relative_range_pct",
+          "sample_count",
+          "standard_error_pct",
+          "sufficiently_sampled"
+        ],
+        "fix_tag": {
+          "original_ct": 0.003667,
+          "corrected_ct": 0.003142,
+          "defect_id": "X52"
+        },
+        "changed_line_count": 7,
+        "structure": {
+          "identical_except_reference_and_tag": true,
+          "differing_pointers": []
+        }
+      },
+      {
+        "artifact": "S0-A5",
+        "original_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "original_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+        "original_strict_issues": [],
+        "original_carries_aff8": true,
+        "original_carries_new_ref": false,
+        "fixed_path": "docs/suboff_accuracy/x52_fixed/S0-A5_x52_fixed.json",
+        "fixed_sha256": "ade17d2dd16978fdc6fbe624fb55d770a1e6a507714550bc063c8cccee5038f6",
+        "fixed_strict_issues": [],
+        "fixed_carries_aff8": false,
+        "fixed_carries_new_ref": true,
+        "reference_error": {
+          "stored_reference_error_pct": 2506.030465213586,
+          "reproduces_under": "old_ref",
+          "reproduction_class": "approximate",
+          "numerator": "result.drag_stationarity.block_means.mean",
+          "residual": 0.0008547966486869198,
+          "recomputed_new_ref_pct": 2938.9746864834847,
+          "delta_percentage_points": 432.94422126989866,
+          "relative_delta": 0.17276095693154292,
+          "stale": true
+        },
+        "result_reference_keys": [
+          "ct_reference",
+          "reference_area",
+          "reference_error_pct"
+        ],
+        "stationarity_block_keys": [
+          "autocorrelation_standard_error_pct",
+          "autocorrelation_zero_crossing_lag",
+          "block_count",
+          "block_means",
+          "block_size",
+          "confidence95_half_width_pct",
+          "dominant_period_power_fraction",
+          "dominant_period_steps",
+          "effective_sample_count",
+          "finite",
+          "half_mean_drift_pct",
+          "integrated_autocorrelation_time_steps",
+          "linear_trend_pct",
+          "mean",
+          "relative_range_pct",
+          "sample_count",
+          "standard_error_pct",
+          "sufficiently_sampled"
+        ],
+        "fix_tag": {
+          "original_ct": 0.003667,
+          "corrected_ct": 0.003142,
+          "defect_id": "X52"
+        },
+        "changed_line_count": 7,
+        "structure": {
+          "identical_except_reference_and_tag": true,
+          "differing_pointers": []
+        }
+      }
+    ]
+  },
+  "inventory": {
+    "n_files_with_ct_reference": 27,
+    "n_run_artifacts": 12,
+    "n_documents": 15,
+    "skipped_large_files": 0,
+    "rows": [
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": true
+      },
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": true
+      },
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": true
+      },
+      {
+        "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": true
+      },
+      {
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003667,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": true,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X156_chunk_merge_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X170_fixed_re_ma_sensitivity.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 12,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X171_x144_repair_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 4,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X21_implied_re_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 2,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X224_aff1_reference_binding.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 20,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X228_x224_reference_contract_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 110,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X231_resume_merge_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 12,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X233_x228_source_binding_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 254,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X235_x231_output_binding_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 6,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X236_resume_input_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 12,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X241_override_binding_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 12,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X246_x241_coherent_resume_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 12,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X252_x235_coherent_schema_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 6,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X257_x252_audit_note_audit.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 6,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/X301_x52_amr_reference_fix.json",
+        "kind": "document",
+        "result_ct_reference": null,
+        "n_ct_reference_pointers": 12,
+        "content_truth": "n/a",
+        "path_predicate_says_bare": false,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": true,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A1-G0_x52_fixed.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003142,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A1_x52_fixed.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003142,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A3_x52_fixed.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003142,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      },
+      {
+        "path": "docs/suboff_accuracy/x52_fixed/S0-A5_x52_fixed.json",
+        "kind": "run_artifact",
+        "result_ct_reference": 0.003142,
+        "n_ct_reference_pointers": 1,
+        "content_truth": "bare",
+        "path_predicate_says_bare": true,
+        "carries_aff8_in_result": false,
+        "carries_aff8_anywhere": false,
+        "in_benchmark_tree": false
+      }
+    ],
+    "misclassified": [],
+    "run_artifacts_with_aff8_in_result": [
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+    ],
+    "n_run_artifacts_with_aff8_in_result": 8,
+    "covered_by_delivered_fix": [
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+    ],
+    "uncovered_by_delivered_fix": [
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "development/archived/mission_workspaces/cj12454/repo/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+    ]
+  },
+  "provenance": {
+    "fix_literal": 0.003142,
+    "anchors": [
+      {
+        "source": "benchmarks/LBM-SUBOFF-BENCH/verdict.json",
+        "pointer": "/criteria/M1_primary_anchor_error/per_anchor/0/CT_ref_S0",
+        "value": 0.0031420662705313055
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/0/C_T",
+        "value": 0.0031420662705313055
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/0/recompute/C_T_from_RT",
+        "value": 0.0031420662705313055
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/0/recompute/C_T_decimal",
+        "value": 0.0031420662705313055
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/0/recompute/registered_C_T",
+        "value": 0.0031420662705313055
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/1/C_T",
+        "value": 0.0030515568154928377
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/1/recompute/C_T_from_RT",
+        "value": 0.0030515568154928377
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/1/recompute/C_T_decimal",
+        "value": 0.0030515568154928386
+      },
+      {
+        "source": "benchmarks/anchors/dtrc-suboff-1989.json",
+        "pointer": "/anchor_points/1/recompute/registered_C_T",
+        "value": 0.0030515568154928377
+      }
+    ],
+    "n_anchors": 9,
+    "verdict": {
+      "mismatch": true,
+      "closest": 0.0031420662705313055,
+      "relative_difference": 2.1091385604174275e-05,
+      "bitwise_equal": false
+    },
+    "fix_tool_reads_repository_anchor": false,
+    "note": "anchors restricted to numeric values in (0.0030, 0.0033) from repository-transcribed sources"
+  },
+  "consumers": {
+    "consumer_hits": [
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/make_report.py",
+        "line": "355",
+        "text": "for r_ in res[\"solver_runs\"]"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/make_report.py",
+        "line": "431",
+        "text": "f\"{r_['run_id']} {fmt(r_['observer_difference_pct'], 4)} %\" for r_ in res[\"solver_runs\"]"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/make_report.py",
+        "line": "436",
+        "text": "for r_ in res[\"solver_runs\"]"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/make_report.py",
+        "line": "481",
+        "text": "\"- runner 的 `reference_error_pct` 用其内置 `ct_reference=0.003667`（那是 AFF-8 锚点 1），**不是**裸艇参考；本单所有误差均以自算裸艇参考为准。\""
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "13",
+        "text": "``solver_runs/`` (produced by ``solver_run.py`` on the compute node);"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "262",
+        "text": "def collect_solver_runs(case: dict, refs: dict) -> list[dict]:"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "264",
+        "text": "rundir = CASE_DIR / \"solver_runs\""
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "536",
+        "text": "runs = collect_solver_runs(case, refs)"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "627",
+        "text": "\"solver_runs\": rows,"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "631",
+        "text": "\"n_solver_runs\": len(rows),"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "633",
+        "text": "\"The runner's own 'reference_error_pct' field uses its built-in ct_reference = 0.003667, \""
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/run.py",
+        "line": "712",
+        "text": "\"n_solver_runs\": len(rows),"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "11",
+        "text": "--run-id S0-A1 --anchor A1 --grid G1 --out benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "177",
+        "text": "# ct_reference=0.003667 is the fully appended hull (AFF-8) anchor, so the"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "186",
+        "text": "ct_reference = rt_n / (0.5 * rho * v_ms * v_ms * wsa)"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "199",
+        "text": "ct_reference=ct_reference,"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "248",
+        "text": "\"ct_reference\": ct_reference,"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "249",
+        "text": "\"ct_reference_source\": reference_source,"
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "250",
+        "text": "\"ct_reference_formula\": \"RT_N / (0.5 * rho * V_mps^2 * WSA_m2)\","
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "251",
+        "text": "\"ct_reference_registry\": \"SUBOFF_TOW_TANK_RESISTANCE_TABLE14 configuration 1 (bare hull)\","
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "273",
+        "text": "out = pathlib.Path(args.out or f\"benchmarks/LBM-SUBOFF-BENCH/solver_runs/{args.run_id}.json\")"
+      }
+    ],
+    "n_consumer_hits": 21,
+    "pipeline_documents_discount": true,
+    "discount_lines": [
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/make_report.py",
+        "line": "481",
+        "text": "\"- runner 的 `reference_error_pct` 用其内置 `ct_reference=0.003667`（那是 AFF-8 锚点 1），**不是**裸艇参考；本单所有误差均以自算裸艇参考为准。\""
+      },
+      {
+        "file": "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
+        "line": "177",
+        "text": "# ct_reference=0.003667 is the fully appended hull (AFF-8) anchor, so the"
+      }
+    ],
+    "files_referencing_fixed_output": [
+      "tools/suboff_accuracy/x52_test_ct_reference_fix.py"
+    ],
+    "originals": [
+      {
+        "artifact": "S0-A1-G0",
+        "carries_aff8": true
+      },
+      {
+        "artifact": "S0-A1",
+        "carries_aff8": true
+      },
+      {
+        "artifact": "S0-A3",
+        "carries_aff8": true
+      },
+      {
+        "artifact": "S0-A5",
+        "carries_aff8": true
+      }
+    ]
+  },
+  "guards": {
+    "amr_src_sha256": "2e1125e7b77793aca48635db2d45d3c2eae999961b10b0e66dca0abd74b26daf",
+    "guard_tool_bound_sha256": "2e1125e7b77793aca48635db2d45d3c2eae999961b10b0e66dca0abd74b26daf",
+    "sha_bound_to_current_src": true,
+    "defect_live_default_reference": true,
+    "defect_live_explicit_aff8": true,
+    "amr_validate_mentions_ct_reference": false,
+    "proposal_applies_and_compiles": true,
+    "proposal_inserted_lines": 8,
+    "probe_table": [
+      {
+        "ct_reference": 0.003667,
+        "current_main_amr_rejects": false,
+        "proposal_rejects": true,
+        "merged_les_guard_rejects": true
+      },
+      {
+        "ct_reference": 0.0036670000001,
+        "current_main_amr_rejects": false,
+        "proposal_rejects": false,
+        "merged_les_guard_rejects": true
+      },
+      {
+        "ct_reference": 0.003668,
+        "current_main_amr_rejects": false,
+        "proposal_rejects": false,
+        "merged_les_guard_rejects": true
+      },
+      {
+        "ct_reference": 0.0036743,
+        "current_main_amr_rejects": false,
+        "proposal_rejects": false,
+        "merged_les_guard_rejects": false
+      },
+      {
+        "ct_reference": 0.0036633,
+        "current_main_amr_rejects": false,
+        "proposal_rejects": false,
+        "merged_les_guard_rejects": false
+      },
+      {
+        "ct_reference": 0.003142,
+        "current_main_amr_rejects": false,
+        "proposal_rejects": false,
+        "merged_les_guard_rejects": false
+      }
+    ],
+    "divergences": [
+      {
+        "ct_reference": 0.0036670000001,
+        "proposal_rejects": false,
+        "merged_guard_rejects": true
+      },
+      {
+        "ct_reference": 0.003668,
+        "proposal_rejects": false,
+        "merged_guard_rejects": true
+      }
+    ]
+  },
+  "synthetic_path_battery": {
+    "false_positives": [
+      "runs/s0_full_hull_aff8.json",
+      "runs/res0lution_study.json",
+      "runs/case_S08_appendages.json",
+      "runs/aff10_sail.json"
+    ],
+    "false_negatives": [
+      "runs/naked_hull_run.json"
+    ],
+    "n": 11
+  },
+  "mutation_battery": [
+    {
+      "mutation": "M1_error_recomputed_for_new_reference",
+      "expected": false,
+      "observed": false,
+      "detector_fired_as_expected": true,
+      "note": "stale detector must stay silent when the stored error matches the new reference"
+    },
+    {
+      "mutation": "M2_fixed_artifact_reference_reverted",
+      "expected": false,
+      "observed": false,
+      "detector_fired_as_expected": true,
+      "note": "new-reference detector must fail when the artifact carries the AFF-8 value"
+    },
+    {
+      "mutation": "M3_original_artifact_corrected",
+      "expected": false,
+      "observed": false,
+      "detector_fired_as_expected": true,
+      "note": "contamination detector must stay silent once the original carries the AFF-1 value"
+    },
+    {
+      "mutation": "M4_classifier_always_match",
+      "expected": true,
+      "observed": true,
+      "detector_fired_as_expected": true,
+      "note": "always-matching predicate must produce false positives on the synthetic battery"
+    },
+    {
+      "mutation": "M5_classifier_never_match",
+      "expected": true,
+      "observed": true,
+      "detector_fired_as_expected": true,
+      "note": "never-matching predicate must produce false negatives on the synthetic battery"
+    },
+    {
+      "mutation": "M6_fix_literal_mutated_to_aff8",
+      "expected": true,
+      "observed": true,
+      "detector_fired_as_expected": true,
+      "note": "provenance detector must flag a literal that matches no repository anchor"
+    },
+    {
+      "mutation": "M7_amr_validate_patched_to_reject",
+      "expected": false,
+      "observed": false,
+      "detector_fired_as_expected": true,
+      "note": "liveness detector must report not-live once validate() rejects the default"
+    },
+    {
+      "mutation": "M8_proposal_guard_rel_tol_1e-3",
+      "expected": [],
+      "observed": [],
+      "detector_fired_as_expected": true,
+      "note": "divergence detector must be silent when both guards use the same predicate"
+    },
+    {
+      "mutation": "M9_proposal_guard_disabled",
+      "expected": true,
+      "observed": true,
+      "detector_fired_as_expected": true,
+      "note": "divergence detector must fire when the proposal guard rejects nothing"
+    },
+    {
+      "mutation": "M10_structural_pollution",
+      "expected": false,
+      "observed": false,
+      "detector_fired_as_expected": true,
+      "note": "structural detector must flag an extra field in the fixed copy"
+    },
+    {
+      "mutation": "M11_duplicate_key_injection",
+      "expected": true,
+      "observed": true,
+      "detector_fired_as_expected": true,
+      "note": "strict loader must report a duplicate ct_reference key"
+    }
+  ],
+  "mutation_battery_all_expected": true
+}
