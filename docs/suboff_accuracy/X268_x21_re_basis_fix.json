@@ -1,0 +1,117 @@
+{
+  "schema": "suboff-accuracy-x268-x21-re-basis-fix/v1",
+  "generated_utc": "2026-12-31T00:31:26.567094+00:00",
+  "solver_run_sha256": "f8b8a36c8efe600f583d5725c5f8b063cbfc2d23acf454bd57af7654e4ad4d85",
+  "real_records": [
+    "S0-A1",
+    "S0-A3",
+    "S0-A5"
+  ],
+  "re_basis": {
+    "per_record": [
+      {
+        "run_id": "S0-A1",
+        "re_anchor": 11647265.09120281,
+        "resolved_reynolds": 100000.0,
+        "re_ladder_factor": 0.008585706534277312,
+        "error": null
+      },
+      {
+        "run_id": "S0-A3",
+        "re_anchor": 23294530.18240562,
+        "resolved_reynolds": 100000.0,
+        "re_ladder_factor": 0.004292853267138656,
+        "error": null
+      },
+      {
+        "run_id": "S0-A5",
+        "re_anchor": 31479094.841088675,
+        "resolved_reynolds": 100000.0,
+        "re_ladder_factor": 0.0031767114176826055,
+        "error": null
+      }
+    ],
+    "flagged_groups": [
+      {
+        "resolved_reynolds": 100000.0,
+        "n_records": 3,
+        "distinct_re_anchor": [
+          11647265.09120281,
+          23294530.18240562,
+          31479094.841088675
+        ],
+        "run_ids": [
+          "S0-A1",
+          "S0-A3",
+          "S0-A5"
+        ],
+        "conclusion": "cross-anchor C_T differences within this group cannot be attributed to the collision Reynolds number"
+      }
+    ],
+    "defect_present": true,
+    "n_records": 3,
+    "n_flagged_groups": 1
+  },
+  "ladder_check": [
+    {
+      "run_id": "S0-A1",
+      "re_anchor": 11647265.09120281,
+      "resolved_reynolds": 100000.0,
+      "ladder_factor": 0.008585706534277312,
+      "x21_ref": 0.008586,
+      "rel_err": 3.4179562390870404e-05,
+      "pass": true
+    },
+    {
+      "run_id": "S0-A3",
+      "re_anchor": 23294530.18240562,
+      "resolved_reynolds": 100000.0,
+      "ladder_factor": 0.004292853267138656,
+      "x21_ref": 0.004293,
+      "rel_err": 3.4179562390870404e-05,
+      "pass": true
+    },
+    {
+      "run_id": "S0-A5",
+      "re_anchor": 31479094.841088675,
+      "resolved_reynolds": 100000.0,
+      "ladder_factor": 0.0031767114176826055,
+      "x21_ref": 0.003177,
+      "rel_err": 9.083484966779629e-05,
+      "pass": true
+    }
+  ],
+  "ladder_pass": true,
+  "control_single_anchor": {
+    "defect_present": false,
+    "ok": true
+  },
+  "control_distinct_collision_re": {
+    "defect_present": false,
+    "ok": true
+  },
+  "defect_arm_ok": true,
+  "diff_apply_check": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "",
+    "pass": true
+  },
+  "diff_apply_compile": {
+    "apply_rc": 0,
+    "compile_rc": 0,
+    "pass": true,
+    "stderr": ""
+  },
+  "legal_api_matrix": {
+    "n_cases": 24,
+    "max_rel_err": 0.0,
+    "pass": true
+  },
+  "illegal_inputs": {
+    "n_cases": 18,
+    "n_rejected": 18,
+    "pass": true
+  },
+  "all_pass": true
+}
