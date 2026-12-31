@@ -1,0 +1,59 @@
+{
+  "lane": "X296",
+  "kind": "verification_debt_followup",
+  "target": "X119 (db4fcfd81) / X289 (m37421)",
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "reproduce_staleness": {
+    "rc": 1,
+    "expected_rc": 1,
+    "pass": true,
+    "stdout_tail": [
+      "X119 --check FAIL: committed JSON/Markdown differs from a fresh build"
+    ],
+    "stderr_tail": []
+  },
+  "regenerate": {
+    "rc": 0,
+    "expected_rc": 0,
+    "pass": true,
+    "stdout_tail": [
+      "X119 wrote docs/suboff_accuracy/X296_x119_regen.json and docs/suboff_accuracy/X296_x119_regen.md"
+    ],
+    "stderr_tail": []
+  },
+  "verify_regen_check": {
+    "rc": 0,
+    "expected_rc": 0,
+    "pass": true,
+    "stdout_tail": [
+      "X119 --check PASS"
+    ],
+    "stderr_tail": []
+  },
+  "verify_fail_closed": {
+    "validated_cheapest_is_null": true,
+    "n_selection_eligible_zero": true,
+    "status_no_validated_cheapest": true,
+    "row0_source_hash_match_false": true,
+    "row0_measured_sha": "ce56c58e1ca183988265a0a3e5cf8954379122d67b8411b1d81b244a6269f30b",
+    "row0_current_sha": "c31f41977cff8a7e3fee5e432f2323816bbb1185506fc1ac75ef9ec0fb7ce15c",
+    "pass": true
+  },
+  "make_patch": {
+    "patch_path": "docs/suboff_accuracy/X296_x119_regen.patch",
+    "patch_bytes": 564,
+    "n_hunks": 2
+  },
+  "verify_patch_applies": {
+    "rc": 0,
+    "expected_rc": 0,
+    "pass": true,
+    "stderr_tail": []
+  },
+  "all_gates_pass": true,
+  "n_gates_pass": 5,
+  "n_gates_total": 5
+}
