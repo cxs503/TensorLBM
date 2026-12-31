@@ -29,7 +29,10 @@
     "tests/test_theme_siteadapt_1229_1902_15_t08_regression_evidence.py",
     "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_micro.py",
     "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_witness.py",
-    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py"
+    "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py",
+    "benchmarks/theme-siteadapt-1231-0441-13_t08_corrected_micro.py",
+    "benchmarks/theme-siteadapt-1231-0441-13_t08_flop_verify.py",
+    "tests/test_theme_siteadapt_1231_0441_13_t08_flop_fix.py"
   ],
   "documentation": [
     "docs/evidence/theme_siteadapt_t08/summary.md",
@@ -40,7 +43,8 @@
     "docs/theme-siteadapt-1230-1858-78_t08_witness/REPORT.md",
     "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_witness.png",
     "docs/architecture/migrations/t08-witness-evidence-discovery-2026-12-31.json",
-    "docs/architecture/migrations/t08-native-cpu-replay-2026-12-31.json"
+    "docs/architecture/migrations/t08-native-cpu-replay-2026-12-31.json",
+    "docs/theme-siteadapt-1231-0441-13_t08_flop_fix_report.md"
   ],
   "config": [
     "benchmarks/t08_cpu_gemm_micro_history/theme_siteadapt_t08_micro.schema.json"
@@ -56,7 +60,8 @@
     "docs/evidence/t08-cpu-replay/2026-12-31/strict-baseline-run.json",
     "docs/evidence/t08-cpu-replay/2026-12-31/strict-replay.json",
     "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate-baseline.json",
-    "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate.json"
+    "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate.json",
+    "benchmarks/t08_cpu_gemm_micro_history/replays/2026-12-31-t08-flop-accounting.json"
   ],
   "evidence": [
     "docs/evidence/theme_siteadapt_t08/pytest.txt",
@@ -92,6 +97,7 @@
     "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/noise_run_9.json",
     "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/pytest.txt",
     "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_provenance.json",
-    "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_meta.json"
+    "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_meta.json",
+    "docs/theme-siteadapt-1231-0441-13_t08_flop_fix_evidence.json"
   ]
 }

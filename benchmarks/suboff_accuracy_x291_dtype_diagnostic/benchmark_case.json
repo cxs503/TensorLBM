@@ -1,0 +1,26 @@
+{
+  "scope": "X291 CPU replay of the historical FP32 versus FP64 control-volume diagnostic on a transient D3Q19 grid. The observer has a hull mask and the flow update has no hull wall.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "diagnostic_replayed": true,
+    "stationarity_passed": false,
+    "hull_boundary_enforced": false,
+    "resistance_precision_acceptance": "withheld"
+  },
+  "source": [
+    "tools/suboff_accuracy/x291_fp_precision.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/X291_fp_precision.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/suboff_accuracy_x291_dtype_diagnostic/cpu_replay.json"
+  ],
+  "evidence": [
+    "docs/suboff_accuracy/X291_fp_precision.json",
+    "docs/suboff_accuracy/X291_arm_fp32.json",
+    "docs/suboff_accuracy/X291_arm_fp64.json"
+  ]
+}

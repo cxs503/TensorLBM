@@ -1557,3 +1557,6 @@ The [m37070 root recovery ledger](migrations/m37070-root-recovery-2026-12-31.jso
 indexes the original X256 mission claim and claim registry snapshot. The
 [X256 audit report](../suboff_accuracy/X256_audit.md) retains its original
 URL. Its reported verdict is not a real SUBOFF rerun receipt.
+
+The [m37331 root recovery ledger](migrations/m37331-root-recovery-2026-12-31.json)
+records the byte-identical move of the X277 soft-mix mission claim to development.

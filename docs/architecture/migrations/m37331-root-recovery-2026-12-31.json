@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "batch": "Restore the 11-root layout after the X277 soft-mix mission",
+  "observed_main": "21e1a0f76d200d0f5a61c8e1d37f2da135792aa3",
+  "observed_main_tree": "4aec642080890d88c9f3ba4f16d484b3350476f3",
+  "source_pr": 4651,
+  "original_commit": "aef00313676f914ca9ef46972d4adf9631f0de0f",
+  "merge_commit": "06adc1a83737c72ce1563bd71fcdaf541da55ab3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_top_level_directories": [
+    "claims"
+  ],
+  "entries": [
+    {
+      "old_path": "claims/theme-suboff-1231-0533-30.md",
+      "new_path": "development/missions/m37331/claims/theme-suboff-1231-0533-30.md",
+      "git_blob": "b478fd72efa28b691037f5741fdc2a15e1d5cda1",
+      "git_mode": "100644",
+      "size_bytes": 1842,
+      "sha256": "8540e5232eb54171cb89db2bf1fd8e20a35451c2aa1087e80294a76b8ebce68b",
+      "historical_url": "https://github.com/cxs503/TensorLBM/blob/21e1a0f76d200d0f5a61c8e1d37f2da135792aa3/claims/theme-suboff-1231-0533-30.md"
+    }
+  ],
+  "dependencies": {
+    "claim_role": "Historical mission registration",
+    "source_and_reference_paths": {
+      "tools/suboff_accuracy/x277_soft_mix_audit.py": "5a213d259884ed8377960d3289ee0b3060b282e8",
+      "docs/suboff_accuracy/X277_findings.md": "210794c7edc34ff57fcfc8eaae41545bf6cc6e5b",
+      "docs/suboff_accuracy/X277_prereg.json": "0116c93116ce194add8ae541bbe7bf63d34d5cd5"
+    },
+    "compatibility": "The original path remains retrievable at the recorded Git revision. The checked X277 runner, findings and preregistration have no literal dependency on the moved path. Their published paths are retained."
+  },
+  "validation": {
+    "full_git_tree_entry_count": 26800,
+    "baseline_scoped_layout_exit": 1,
+    "candidate_scoped_layout_exit": 0,
+    "layout_tests_passed": 23,
+    "byte_identical_moves": 1,
+    "github_ci": "pending",
+    "scientific_replay": "not_run"
+  }
+}

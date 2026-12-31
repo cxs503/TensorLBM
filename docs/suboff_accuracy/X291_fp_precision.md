@@ -1,5 +1,9 @@
 # X291 — fp32 vs fp64 BGK 碰撞精度作为 SUBOFF C_T 误差源（T01 误差预算跟进）
 
+> **独立复核（2026-12-31）**　[原参数 CPU 复跑和源码核验](../../benchmarks/suboff_accuracy_x291_dtype_diagnostic/cpu_replay.json)已归入[案例索引](../../benchmarks/suboff_accuracy_x291_dtype_diagnostic/benchmark_case.json)。双臂各 160 步、25 个样本，实际 τ=0.5048。推进过程没有施加艇体壁面，掩码只用于控制体力观测。两臂也均未定常。这批证据仅支持该瞬态诊断的精度比较，SUBOFF 阻力误差预算的验收暂缓。下文保留原始记录。
+
+**原始证据**　[FP32 力史](X291_arm_fp32.json) · [FP64 力史](X291_arm_fp64.json) · [原始分析](X291_fp_precision.json) · [初次提交的说明书](https://github.com/cxs503/TensorLBM/blob/6de57d8481ec99acedbcbb5b9164a01bc41470f4/docs/suboff_accuracy/X291_fp_precision.md)
+
 ## 2026-12-31T12:19:00Z — 容器双臂微算例完成（0 远端作业）
 
 **Headline — DONE —** L=16/Re=1000/Ma=0.1 D3Q19 BGK SUBOFF 裸艇阶梯几何，fp32 与 fp64
