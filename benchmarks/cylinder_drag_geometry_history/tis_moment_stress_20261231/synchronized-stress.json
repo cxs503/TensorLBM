@@ -1,0 +1,198 @@
+{
+  "schema": "tis-cylinder-synchronized-stress-v1",
+  "pairs": [
+    {
+      "before_sha256": "f7e270c23407bb88d9f41f288107a6e1017f4955ecb2a695c02af5928fe5a000",
+      "after_sha256": "ecb431fc1eb3d91f0a28e2f3c8b5072cf781de33b3eeed09e5b204b3663bd575",
+      "step": 5501,
+      "reference_step": 10500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "kinetic_cd": 1.426699396688491,
+      "discrete_wall_impulse": {
+        "schema": "tis-discrete-cylinder-wall-impulse-v1",
+        "active_links": 368,
+        "max_intersection_error_cells": 3.10092538313711e-08,
+        "total_force": [
+          0.09130935929715633,
+          0.009972920641303062,
+          0.0
+        ],
+        "normal_force": [
+          0.06624955451157977,
+          0.00977149772186664,
+          0.0
+        ],
+        "tangential_force": [
+          0.025059804785576678,
+          0.00020142291943631846,
+          0.0
+        ],
+        "cd": 1.4267087390180677,
+        "closure_vs_cv_pct": 0.0006548211626286504,
+        "closure_vs_bfl_pct": 7.54772775044095e-05
+      },
+      "probes": [
+        {
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "gradient_midpoint_cd": 1.3215007468253237,
+          "moment_midpoint_cd": 1.3058562514415937,
+          "gradient_closure_pct": 7.373567978464402,
+          "moment_closure_pct": 8.470119601044635
+        },
+        {
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "gradient_midpoint_cd": 1.3255631778879855,
+          "moment_midpoint_cd": 1.3102928680720263,
+          "gradient_closure_pct": 7.088824670091868,
+          "moment_closure_pct": 8.159148934012013
+        },
+        {
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "gradient_midpoint_cd": 1.3467447214150448,
+          "moment_midpoint_cd": 1.298760672767452,
+          "gradient_closure_pct": 5.604171100024923,
+          "moment_closure_pct": 8.967461836599728
+        }
+      ],
+      "closure_1pct": false
+    },
+    {
+      "before_sha256": "cc6a609d2f9dbf4675da769fe30f0cadc9d23d565507efddcde09772a862c273",
+      "after_sha256": "f397135a58cdae84f9ed43496ebe5098c6380ffe84b02c52647c7c6f797f12d4",
+      "step": 6001,
+      "reference_step": 10500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "kinetic_cd": 1.4412952587008476,
+      "discrete_wall_impulse": {
+        "schema": "tis-discrete-cylinder-wall-impulse-v1",
+        "active_links": 368,
+        "max_intersection_error_cells": 3.10092538313711e-08,
+        "total_force": [
+          0.09224309213459492,
+          0.011398935690522194,
+          0.0
+        ],
+        "normal_force": [
+          0.067040063142771,
+          0.008794624387034114,
+          0.0
+        ],
+        "tangential_force": [
+          0.025203028991823917,
+          0.0026043113034880383,
+          0.0
+        ],
+        "cd": 1.4412983146030456,
+        "closure_vs_cv_pct": 0.00021202471731653118,
+        "closure_vs_bfl_pct": 0.0004058766742311848
+      },
+      "probes": [
+        {
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "gradient_midpoint_cd": 1.3359946339171611,
+          "moment_midpoint_cd": 1.3200328956247493,
+          "gradient_closure_pct": 7.305971774208307,
+          "moment_closure_pct": 8.413429680286436
+        },
+        {
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "gradient_midpoint_cd": 1.3396203660903294,
+          "moment_midpoint_cd": 1.3238232019241,
+          "gradient_closure_pct": 7.054411092850312,
+          "moment_closure_pct": 8.15045051092684
+        },
+        {
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "gradient_midpoint_cd": 1.3602825033403196,
+          "moment_midpoint_cd": 1.3115117117822965,
+          "gradient_closure_pct": 5.620829935536674,
+          "moment_closure_pct": 9.004646767209598
+        }
+      ],
+      "closure_1pct": false
+    },
+    {
+      "before_sha256": "fa74d40fad448fa3ef031dd5097c38b29d23081ace6aa4c0d9499b097be1a56c",
+      "after_sha256": "23c691cbc80f406bd5096c722fa9af757378f8890ce88feb05edb839059f8886",
+      "step": 10001,
+      "reference_step": 10500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "kinetic_cd": 1.4401460066437721,
+      "discrete_wall_impulse": {
+        "schema": "tis-discrete-cylinder-wall-impulse-v1",
+        "active_links": 368,
+        "max_intersection_error_cells": 3.10092538313711e-08,
+        "total_force": [
+          0.09216919913887978,
+          0.02231689542531967,
+          0.0
+        ],
+        "normal_force": [
+          0.06702670602341915,
+          0.01972576288217652,
+          0.0
+        ],
+        "tangential_force": [
+          0.02514249311546035,
+          0.0025911325431432486,
+          0.0
+        ],
+        "cd": 1.4401437365449965,
+        "closure_vs_cv_pct": 0.00015762976567324885,
+        "closure_vs_bfl_pct": 0.00016571387922449137
+      },
+      "probes": [
+        {
+          "offsets": [
+            1.5,
+            2.5
+          ],
+          "gradient_midpoint_cd": 1.3339162161978644,
+          "moment_midpoint_cd": 1.3181306428521384,
+          "gradient_closure_pct": 7.376320869956365,
+          "moment_closure_pct": 8.472430102832957
+        },
+        {
+          "offsets": [
+            2.0,
+            3.0
+          ],
+          "gradient_midpoint_cd": 1.337470147689583,
+          "moment_midpoint_cd": 1.3219986861561983,
+          "gradient_closure_pct": 7.1295450933807025,
+          "moment_closure_pct": 8.203843217460532
+        },
+        {
+          "offsets": [
+            2.5,
+            3.5
+          ],
+          "gradient_midpoint_cd": 1.3581442858815218,
+          "moment_midpoint_cd": 1.3098934221443925,
+          "gradient_closure_pct": 5.693986608576826,
+          "moment_closure_pct": 9.044401324483086
+        }
+      ],
+      "closure_1pct": false
+    }
+  ],
+  "physical_admission": false
+}
