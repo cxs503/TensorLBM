@@ -1,0 +1,30 @@
+{
+  "scope": "X160 m36906 planar FMM wall-distance verification against the analytical distance d = y.",
+  "criteria": {
+    "planar_cpu_replay": "passed",
+    "max_absolute_error_limit_lattice_units": 1.0,
+    "max_absolute_error_observed_lattice_units": 0.0,
+    "current_acceptance": "not_evaluated",
+    "scope": "The passing replay covers plane geometry only. Exact errors give no estimated convergence order."
+  },
+  "source": [
+    "src/tensorlbm/boundary/wall_model.py",
+    "tools/suboff_accuracy/x160_fmm_wall_distance_convergence.py",
+    "tools/suboff_accuracy/x160_test_x160_fmm_wall_distance_convergence.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/X160_fmm_convergence.md",
+    "docs/architecture/migrations/concurrent-root-recovery-x160-x266-2026-12-31.json",
+    "docs/architecture/migrations/x160-fmm-cpu-replay-2026-12-31.json"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/suboff_accuracy/X160_fmm_convergence.json",
+    "docs/evidence/x160-fmm-cpu-replay/2026-12-31/flat-plate-result.json"
+  ],
+  "evidence": [
+    "development/missions/m36906/report-submission.json",
+    "development/missions/m36906/claims/theme-suboff-1230-1724-17.md"
+  ]
+}
