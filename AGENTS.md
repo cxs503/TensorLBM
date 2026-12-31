@@ -12,6 +12,13 @@ Before making changes, read the [Tensor ecosystem vision](https://github.com/cxs
 - Distinguish implementation, unit tests, integration tests, benchmarks, domain validation, and production deployment evidence. Never claim more than the evidence establishes.
 - Keep changes scoped, reviewable, and reversible. Do not optimize for PR count, code volume, or workflow completion alone.
 
+## Mission claims
+
+Store a mission's claim and any registry snapshot under
+`development/missions/<mission-id>/claims/`. Before opening a PR, run
+`python tools/check_repository_layout.py` on the checkout with the proposed
+files staged. The checker enforces the [repository layout](docs/architecture/repository_layout.md).
+
 ## Model H evidence
 
 Append Model H algorithm audit updates to the [current report](development/verification/modelh-entry-validation/evidence/algorithm_audit_current.txt). Keep generated run output under `outputs/` and submit audit updates through a PR so the repository layout check runs before merge.

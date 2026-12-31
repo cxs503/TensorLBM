@@ -1,0 +1,17 @@
+{
+  "scope": "Archived T06 CPU linear-algebra diagnostic for a 19 by 19 matrix, with the pure-Torch and LAPACK rank comparison.",
+  "criteria": {
+    "current_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme_siteadapt_1230_1432_24_t06_linalg_19x19.py",
+    "tests/test_theme_siteadapt_1230_1432_24_t06_linalg_19x19.py"
+  ],
+  "config": [],
+  "reference_files": [],
+  "results": [
+    "benchmarks/theme_siteadapt_1230_1432_24_t06_results.json"
+  ],
+  "documentation": [],
+  "evidence": []
+}

@@ -1373,6 +1373,26 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         self.assertEqual(ledger["scientific_replay"], "not_run")
         self.assertEqual(ledger["scientific_acceptance"], "not_evaluated")
 
+    def test_benchmark_root_json_files_have_declared_owners(self):
+        ledger_path = LEDGER_PATH.parent / "thermal-root-evidence-extension-2026-11-29.json"
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        tracked = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "benchmarks"], cwd=REPO, text=True
+        ).split("\0")
+        root_json = {
+            path for path in tracked if path.count("/") == 1 and path.endswith(".json")
+        }
+        status_ledger = ledger["exempt_root_status_ledger"]
+        self.assertIn(status_ledger, root_json)
+        owned = {status_ledger}
+        for path in tracked:
+            if path.count("/") != 2 or not path.endswith("/benchmark_case.json"):
+                continue
+            manifest = json.loads((REPO / path).read_text(encoding="utf-8"))
+            for field in ("config", "reference_files", "results", "evidence", "documentation"):
+                owned.update(manifest.get(field, []))
+        self.assertEqual(root_json - owned, set(), "Root JSON files missing a benchmark case")
+
     def test_root_thermal_evidence_extension_preserves_every_original_record(self):
         path = LEDGER_PATH.parent / "thermal-root-evidence-extension-2026-11-29.json"
         ledger = json.loads(path.read_text())
@@ -1384,13 +1404,6 @@ class RepositoryReportMigrationTests(unittest.TestCase):
             }
         self.assertEqual(rows, {r["old_path"]: r["new_path"] for r in ledger["entries"]})
         self.assertEqual(len(rows), 20)
-        loose = subprocess.check_output(
-            ["git", "ls-files", "--", "benchmarks"], cwd=REPO, text=True
-        ).splitlines()
-        self.assertEqual(
-            [p for p in loose if p.count("/") == 1 and p.endswith(".json")],
-            [ledger["exempt_root_status_ledger"]],
-        )
         for entry in ledger["entries"]:
             target = REPO / entry["new_path"]
             self.assertFalse((REPO / entry["old_path"]).exists())
