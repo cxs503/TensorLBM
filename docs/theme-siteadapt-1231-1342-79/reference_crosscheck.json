@@ -1,0 +1,75 @@
+{
+  "audited_artifact_stored_ledger": {
+    "allocated_domain_s": 241.03805010393262,
+    "busy_domain_s": 23.056938869999996,
+    "cores": 8,
+    "domains": 1,
+    "effective_efficiency": 0.5956011731201459,
+    "t_serial_s": 17.945318176061846,
+    "utilisation": 0.09565684280991374,
+    "waste_domain_s": 12.184438086929731,
+    "window_s": 30.129756262991577
+  },
+  "inputs": {
+    "busy_core_s": 23.056938869999996,
+    "cores": 8,
+    "domains": 1,
+    "solo": {
+      "gemm": {
+        "cpu_mean_s": 3.05488787,
+        "wall_mean_s": 3.083173932041973
+      },
+      "suboff": {
+        "cpu_mean_s": 20.002050999999998,
+        "wall_mean_s": 14.862144244019873
+      }
+    },
+    "synthetic_items": [
+      {
+        "cls": "suboff",
+        "cpu_s": 20.002050999999998,
+        "id": "suboff_L24_P1_s100",
+        "mlups": 16.457,
+        "t_end": 14.862144244019873,
+        "t_start": 0.0,
+        "threads": 1,
+        "type": "fwd",
+        "wall_s": 14.862144244019873,
+        "work": 0.0
+      },
+      {
+        "cls": "gemm",
+        "cpu_s": 3.05488787,
+        "id": "gemm_fp64_1024",
+        "mlups": 1.0,
+        "t_end": 17.945318176061846,
+        "t_start": 14.862144244019873,
+        "threads": 1,
+        "type": "gemm",
+        "wall_s": 3.083173932041973,
+        "work": 0.0
+      }
+    ],
+    "t_serial_s": 17.945318176061846,
+    "window_s": 30.129756262991577
+  },
+  "ratios": {
+    "stored_allocated_over_reference_allocated": 8.007908641326665,
+    "stored_busy_over_reference_busy": 7.950668575862068,
+    "waste_pct_from_stored_columns": 5.054985335998176,
+    "waste_pct_ratio": 8.00002320719187,
+    "waste_pct_reference_units": 40.44
+  },
+  "reference": {
+    "allocated_domain_s": 30.1,
+    "busy_domain_s": 2.9,
+    "effective_efficiency": 0.5956,
+    "speedup_vs_single_domain": 0.596,
+    "t_serial_list_s": 17.9,
+    "utilisation": 0.0957,
+    "waste_domain_s": 12.2,
+    "waste_pct_of_allocated": 40.44
+  },
+  "reference_entry_point": "examples/hybrid_compute_demo/analyze_scale.py::round_metrics",
+  "schema": "tensorlbm.siteadapt.t14-hyb-audit.reference-crosscheck/1"
+}

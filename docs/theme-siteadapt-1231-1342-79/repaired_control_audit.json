@@ -1,0 +1,406 @@
+{
+  "blocks": {
+    "result": {
+      "checks": [
+        {
+          "detail": "ledger object and non-empty item_summaries list are required",
+          "id": "result.structure",
+          "ok": true
+        },
+        {
+          "detail": "missing ledger keys: []",
+          "id": "result.ledger_keys",
+          "ok": true
+        },
+        {
+          "detail": "cores must be an integer >= 1",
+          "id": "result.cores_type",
+          "ok": true
+        },
+        {
+          "detail": "domains must be an integer >= 1",
+          "id": "result.domains_type",
+          "ok": true
+        },
+        {
+          "detail": "every item needs wall_s > 0 and cpu_s >= 0",
+          "id": "result.items_finite",
+          "ok": true
+        },
+        {
+          "detail": "window_s must be finite and > 0 (got 30.129756262991577)",
+          "id": "result.window_positive",
+          "ok": true
+        },
+        {
+          "detail": "window_s (30.129756) must cover the summed item walls (17.945318)",
+          "id": "result.window_covers_items",
+          "ok": true
+        },
+        {
+          "detail": "stored 0.04782842140495687 vs recomputed 0.047828421405",
+          "id": "result.identity_utilisation",
+          "ok": true
+        },
+        {
+          "detail": "stored 0.5956011731201459 vs recomputed 0.59560117312",
+          "id": "result.identity_effective_efficiency",
+          "ok": true
+        },
+        {
+          "detail": "stored 12.184438086929731 vs recomputed 12.1844380869",
+          "id": "result.identity_waste",
+          "ok": true
+        },
+        {
+          "detail": "stored 17.945318176061846 vs recomputed 17.9453181761",
+          "id": "result.identity_t_serial",
+          "ok": true
+        },
+        {
+          "detail": "busy/allocated stored columns must reproduce the stored utilisation (busy=1.4410586793749998 allocated=30.129756262991577 utilisation=0.04782842140495687)",
+          "id": "result.ratio_internal",
+          "ok": true
+        },
+        {
+          "detail": "stored 30.129756262991577 vs reference implementation 30.129756263",
+          "id": "result.unit_allocated_domain_s",
+          "ok": true
+        },
+        {
+          "detail": "stored 1.4410586793749998 vs reference implementation 1.44105867937",
+          "id": "result.unit_busy_domain_s",
+          "ok": true
+        },
+        {
+          "detail": "node_class must be one of ('fast', 'slow') (got 'fast')",
+          "id": "result.node_class_label",
+          "ok": true
+        },
+        {
+          "detail": "MemTotal_kb=525337144 threshold_kb=560000000 -> fast (record 'fast', block 'fast')",
+          "id": "result.node_class_rule",
+          "ok": true
+        },
+        {
+          "detail": "reported 537.945235456 GB vs kernel-unit conversion 537.945235 GB",
+          "id": "result.node_class_memory_unit",
+          "ok": true
+        },
+        {
+          "detail": "item definitions with thread caps are required to audit the denominator",
+          "id": "result.item_definitions_present",
+          "ok": true
+        },
+        {
+          "detail": "max item thread cap 16 must not exceed ledger cores 16",
+          "id": "result.item_caps_within_cores",
+          "ok": true
+        },
+        {
+          "detail": "envelope needs request_cpus>=1, wall_s>0, waited_s>=0 and an integer rc (got 16, 127.7, 91.1, 0)",
+          "id": "result.envelope_fields",
+          "ok": true
+        },
+        {
+          "detail": "ledger cores 16 must not exceed the allocation 16",
+          "id": "result.cores_within_allocation",
+          "ok": true
+        },
+        {
+          "detail": "ledger window 30.129756 must fit inside the job wall 127.700000",
+          "id": "result.window_within_job_wall",
+          "ok": true
+        },
+        {
+          "detail": "the ledger must disclose envelope_core_s, envelope_busy_fraction (expected 2043.200000 and 0.011285, got {'envelope_core_s': 2043.2, 'envelope_busy_fraction': 0.011284719493931086})",
+          "id": "result.envelope_disclosed",
+          "ok": true
+        },
+        {
+          "detail": "instruction-set family is required (got 'aarch64')",
+          "id": "result.arch_present",
+          "ok": true
+        }
+      ],
+      "findings": [
+        {
+          "blocking": false,
+          "check_ids": [],
+          "detail": "the ledger accounts for 482.1 core-seconds of the 2043.2 core-seconds the job held (23.59%); the busy fraction over the whole envelope is 1.1285% against the 4.7828% reported inside the window",
+          "evidence": {
+            "envelope_core_s": 2043.2,
+            "job_wall_s": 127.7,
+            "ledger_allocated_core_s": 482.07610020786524,
+            "window_s": 30.129756262991577
+          },
+          "id": "result.envelope_not_covered",
+          "severity": "high",
+          "title": "the ledger window covers only part of the job envelope"
+        }
+      ],
+      "readiness": [
+        {
+          "detail": "node class must be recomputable from the record and its memory unit must be correct",
+          "id": "result.node_class_verifiable",
+          "ok": true
+        },
+        {
+          "detail": "item thread caps must be recorded and must not exceed the ledger core count",
+          "id": "result.item_caps_recorded",
+          "ok": true
+        },
+        {
+          "detail": "allocation, job wall, queue wait and return code must accompany the block",
+          "id": "result.envelope_metadata",
+          "ok": true
+        },
+        {
+          "detail": "the ledger core count must equal the allocated core count (16 vs 16)",
+          "id": "result.cores_equal_allocation",
+          "ok": true
+        },
+        {
+          "detail": "the ledger must disclose the envelope account (envelope_core_s, envelope_busy_fraction)",
+          "id": "result.envelope_disclosed",
+          "ok": true
+        },
+        {
+          "detail": "the instruction-set family must be recorded with the timings",
+          "id": "result.arch_recorded",
+          "ok": true
+        }
+      ],
+      "readiness_reasons": [],
+      "recomputed": {
+        "allocated_core_s": 482.07610020786524,
+        "allocation_consistent_utilisation": 0.04782842140495687,
+        "busy_core_s": 23.056938869999996,
+        "cores": 16,
+        "domains": 1,
+        "effective_efficiency": 0.5956011731201459,
+        "envelope_busy_fraction": 0.011284719493931086,
+        "envelope_core_s": 2043.2,
+        "item_thread_caps": [
+          16,
+          16
+        ],
+        "ledger_allocated_fraction_of_envelope": 0.23594170918552526,
+        "ledger_window_fraction_of_job_wall": 0.23594170918552526,
+        "max_item_threads": 16,
+        "mem_total_gb_rel_error": 0.0,
+        "mem_total_gb_reported": 537.945235456,
+        "mem_total_gb_true_decimal": 537.945235456,
+        "reference_allocated_domain_s": 30.129756262991577,
+        "reference_busy_domain_s": 1.4410586793749998,
+        "rounded_transcription": false,
+        "t_serial_s": 17.945318176061846,
+        "utilisation": 0.04782842140495687,
+        "waste_domain_s": 12.184438086929731,
+        "window_s": 30.129756262991577
+      },
+      "verdict": "PASS"
+    }
+  },
+  "checks": [
+    {
+      "detail": "ledger object and non-empty item_summaries list are required",
+      "id": "result.structure",
+      "ok": true
+    },
+    {
+      "detail": "missing ledger keys: []",
+      "id": "result.ledger_keys",
+      "ok": true
+    },
+    {
+      "detail": "cores must be an integer >= 1",
+      "id": "result.cores_type",
+      "ok": true
+    },
+    {
+      "detail": "domains must be an integer >= 1",
+      "id": "result.domains_type",
+      "ok": true
+    },
+    {
+      "detail": "every item needs wall_s > 0 and cpu_s >= 0",
+      "id": "result.items_finite",
+      "ok": true
+    },
+    {
+      "detail": "window_s must be finite and > 0 (got 30.129756262991577)",
+      "id": "result.window_positive",
+      "ok": true
+    },
+    {
+      "detail": "window_s (30.129756) must cover the summed item walls (17.945318)",
+      "id": "result.window_covers_items",
+      "ok": true
+    },
+    {
+      "detail": "stored 0.04782842140495687 vs recomputed 0.047828421405",
+      "id": "result.identity_utilisation",
+      "ok": true
+    },
+    {
+      "detail": "stored 0.5956011731201459 vs recomputed 0.59560117312",
+      "id": "result.identity_effective_efficiency",
+      "ok": true
+    },
+    {
+      "detail": "stored 12.184438086929731 vs recomputed 12.1844380869",
+      "id": "result.identity_waste",
+      "ok": true
+    },
+    {
+      "detail": "stored 17.945318176061846 vs recomputed 17.9453181761",
+      "id": "result.identity_t_serial",
+      "ok": true
+    },
+    {
+      "detail": "busy/allocated stored columns must reproduce the stored utilisation (busy=1.4410586793749998 allocated=30.129756262991577 utilisation=0.04782842140495687)",
+      "id": "result.ratio_internal",
+      "ok": true
+    },
+    {
+      "detail": "stored 30.129756262991577 vs reference implementation 30.129756263",
+      "id": "result.unit_allocated_domain_s",
+      "ok": true
+    },
+    {
+      "detail": "stored 1.4410586793749998 vs reference implementation 1.44105867937",
+      "id": "result.unit_busy_domain_s",
+      "ok": true
+    },
+    {
+      "detail": "node_class must be one of ('fast', 'slow') (got 'fast')",
+      "id": "result.node_class_label",
+      "ok": true
+    },
+    {
+      "detail": "MemTotal_kb=525337144 threshold_kb=560000000 -> fast (record 'fast', block 'fast')",
+      "id": "result.node_class_rule",
+      "ok": true
+    },
+    {
+      "detail": "reported 537.945235456 GB vs kernel-unit conversion 537.945235 GB",
+      "id": "result.node_class_memory_unit",
+      "ok": true
+    },
+    {
+      "detail": "item definitions with thread caps are required to audit the denominator",
+      "id": "result.item_definitions_present",
+      "ok": true
+    },
+    {
+      "detail": "max item thread cap 16 must not exceed ledger cores 16",
+      "id": "result.item_caps_within_cores",
+      "ok": true
+    },
+    {
+      "detail": "envelope needs request_cpus>=1, wall_s>0, waited_s>=0 and an integer rc (got 16, 127.7, 91.1, 0)",
+      "id": "result.envelope_fields",
+      "ok": true
+    },
+    {
+      "detail": "ledger cores 16 must not exceed the allocation 16",
+      "id": "result.cores_within_allocation",
+      "ok": true
+    },
+    {
+      "detail": "ledger window 30.129756 must fit inside the job wall 127.700000",
+      "id": "result.window_within_job_wall",
+      "ok": true
+    },
+    {
+      "detail": "the ledger must disclose envelope_core_s, envelope_busy_fraction (expected 2043.200000 and 0.011285, got {'envelope_core_s': 2043.2, 'envelope_busy_fraction': 0.011284719493931086})",
+      "id": "result.envelope_disclosed",
+      "ok": true
+    },
+    {
+      "detail": "instruction-set family is required (got 'aarch64')",
+      "id": "result.arch_present",
+      "ok": true
+    }
+  ],
+  "claim_readiness": "READY",
+  "comparability": {
+    "arch_by_block": {
+      "result": "aarch64"
+    },
+    "batch_class_claim_supported": false,
+    "node_class_by_block": {
+      "result": "fast"
+    },
+    "reason": "a batch-class claim needs two blocks with the same instruction-set family and different node classes",
+    "same_arch_opposite_class_pairs": []
+  },
+  "findings": [
+    {
+      "blocking": false,
+      "check_ids": [],
+      "detail": "the ledger accounts for 482.1 core-seconds of the 2043.2 core-seconds the job held (23.59%); the busy fraction over the whole envelope is 1.1285% against the 4.7828% reported inside the window",
+      "evidence": {
+        "envelope_core_s": 2043.2,
+        "job_wall_s": 127.7,
+        "ledger_allocated_core_s": 482.07610020786524,
+        "window_s": 30.129756262991577
+      },
+      "id": "result.envelope_not_covered",
+      "severity": "high",
+      "title": "the ledger window covers only part of the job envelope"
+    }
+  ],
+  "n_blocking_findings": 0,
+  "n_checks": 24,
+  "n_failed_checks": 0,
+  "n_findings": 1,
+  "not_run": [
+    "the audited artifact was not re-executed on its original host class",
+    "checkpoint resume bit-identity was not re-verified",
+    "prose claims in the accompanying document were not machine-checked"
+  ],
+  "readiness": [
+    {
+      "detail": "node class must be recomputable from the record and its memory unit must be correct",
+      "id": "result.node_class_verifiable",
+      "ok": true
+    },
+    {
+      "detail": "item thread caps must be recorded and must not exceed the ledger core count",
+      "id": "result.item_caps_recorded",
+      "ok": true
+    },
+    {
+      "detail": "allocation, job wall, queue wait and return code must accompany the block",
+      "id": "result.envelope_metadata",
+      "ok": true
+    },
+    {
+      "detail": "the ledger core count must equal the allocated core count (16 vs 16)",
+      "id": "result.cores_equal_allocation",
+      "ok": true
+    },
+    {
+      "detail": "the ledger must disclose the envelope account (envelope_core_s, envelope_busy_fraction)",
+      "id": "result.envelope_disclosed",
+      "ok": true
+    },
+    {
+      "detail": "the instruction-set family must be recorded with the timings",
+      "id": "result.arch_recorded",
+      "ok": true
+    },
+    {
+      "detail": "the artifact verdict must be PASS",
+      "id": "document.verdict_pass",
+      "ok": true
+    }
+  ],
+  "readiness_reasons": [],
+  "schema": "tensorlbm.siteadapt.t14-hyb-audit/1",
+  "static_scan": null,
+  "tool": "theme-siteadapt-1231-1342-79_t14_hyb_audit",
+  "verdict": "PASS"
+}
