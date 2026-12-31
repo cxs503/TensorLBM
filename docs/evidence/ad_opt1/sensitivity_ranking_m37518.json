@@ -17,7 +17,7 @@
     {
       "rank": 1,
       "parameter": "r_over_l",
-      "g_ad": -95.50743917870153,
+      "g_ad": 7391.8369051499385,
       "g_scaled": 1108.7755357724907,
       "abs_g_scaled": 1108.7755357724907,
       "worth_optimizing": true
@@ -25,7 +25,7 @@
     {
       "rank": 2,
       "parameter": "l_over_d_mult",
-      "g_ad": -95.50743917870153,
+      "g_ad": -989.1102883562803,
       "g_scaled": -989.1102883562803,
       "abs_g_scaled": 989.1102883562803,
       "worth_optimizing": true
@@ -41,7 +41,7 @@
     {
       "rank": 4,
       "parameter": "nose_len_mult",
-      "g_ad": -95.50743917870153,
+      "g_ad": -57.459428165927704,
       "g_scaled": -57.459428165927704,
       "abs_g_scaled": 57.459428165927704,
       "worth_optimizing": true
