@@ -1,0 +1,132 @@
+{
+  "schema": "tis-cylinder-checkpoint-wake-audit-v1",
+  "checkpoint_sha256": "cc6a609d2f9dbf4675da769fe30f0cadc9d23d565507efddcde09772a862c273",
+  "expected_steps": 20000,
+  "actual_steps": 6000,
+  "history_samples": 2000,
+  "requested_window": 16000,
+  "complete": false,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      400,
+      400
+    ],
+    "radius": 10.0,
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 4000,
+    "ramp_steps": 0,
+    "sponge_width": 40,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 16,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation",
+    "initial_state": {
+      "schema": "tensorlbm-cylinder-planar-regrid-v1",
+      "sha256": "ba35da6256a48bafa1db522a17012f1cf5becf84ea0f7e5c28a7e35146f60b14",
+      "source_checkpoint_sha256": "3468adfa7427eaff531ee5f6974bea48b3010b0044b44bee7ff0d9ce782c5d03",
+      "source_step": 20000,
+      "diagnostics": {
+        "tau_source": 0.524,
+        "tau_target": 0.548,
+        "max_local_density_momentum_error": [
+          3.5390257835388184e-08,
+          1.4901161193847656e-08,
+          1.30385160446167e-08
+        ],
+        "minimum_fluid_population": 0.017407260835170746,
+        "minimum_fluid_donor_weight": 0.4999999999999929,
+        "source_fluid_cells": 39919,
+        "target_fluid_cells": 159683
+      }
+    }
+  },
+  "migration": null,
+  "admitted": false,
+  "cd": 1.4370249926141696,
+  "cd_link": 1.4370251558721066,
+  "strouhal": 0.14723898219535755,
+  "cycles": 1.1779118575628607,
+  "observer_difference_pct": 1.1360827945661293e-05,
+  "drag_stationarity": {
+    "sample_count": 2000,
+    "block_size": 250,
+    "block_count": 8,
+    "mean": 1.4370249926141696,
+    "block_means": [
+      1.4282638768199831,
+      1.4438345873495564,
+      1.4340823146048933,
+      1.43112784542609,
+      1.4456679242430255,
+      1.4329188666306436,
+      1.433847179519944,
+      1.446457346319221
+    ],
+    "relative_range_pct": 1.266051014613261,
+    "half_mean_drift_pct": 0.37547524613766114,
+    "linear_trend_pct": 0.5130215937757954,
+    "standard_error_pct": 0.1757488049428388,
+    "confidence95_half_width_pct": 0.4156459236898138,
+    "autocorrelation_zero_crossing_lag": 183,
+    "integrated_autocorrelation_time_steps": 223.10033005353216,
+    "effective_sample_count": 8.964576607843238,
+    "autocorrelation_standard_error_pct": 0.18386065332979942,
+    "dominant_period_steps": 666.6666666666666,
+    "dominant_period_power_fraction": 0.8663418320268466,
+    "finite": true,
+    "sufficiently_sampled": true
+  },
+  "wake_stationarity": {
+    "sample_count": 2000,
+    "half_windows": [
+      {
+        "samples": 1000,
+        "lift_rms": 0.23619988867668976,
+        "strouhal": 0.26365606039088313,
+        "cycles": 1.0546242415635325
+      },
+      {
+        "samples": 1000,
+        "lift_rms": 0.2655662852621138,
+        "strouhal": 0.2713884350912266,
+        "cycles": 1.0855537403649065
+      }
+    ],
+    "amplitude_drift_target_pct": 10.0,
+    "frequency_drift_target_pct": 5.0,
+    "minimum_half_cycles": 3.5,
+    "amplitude_drift_pct": 11.705211754272467,
+    "frequency_drift_pct": 2.890366975320855,
+    "finite": true,
+    "sufficiently_sampled": false,
+    "admitted": false
+  },
+  "maximum_plane_spread": 0.0,
+  "gates": {
+    "completion": false,
+    "reynolds_100": true,
+    "drag_5pct": false,
+    "st_5pct": false,
+    "drag_stationarity_1pct": true,
+    "force_observer_1pct": true,
+    "eight_cycles": false,
+    "wake_stationarity": false,
+    "domain_clearance": true,
+    "planar_extrusion": true
+  }
+}

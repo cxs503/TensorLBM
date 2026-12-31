@@ -1,0 +1,75 @@
+{
+  "source_checkpoint_sha256": "cc6a609d2f9dbf4675da769fe30f0cadc9d23d565507efddcde09772a862c273",
+  "step": 6000,
+  "sample_count": 2000,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      400,
+      400
+    ],
+    "radius": 10.0,
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 4000,
+    "ramp_steps": 0,
+    "sponge_width": 40,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 16,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation",
+    "initial_state": {
+      "schema": "tensorlbm-cylinder-planar-regrid-v1",
+      "sha256": "ba35da6256a48bafa1db522a17012f1cf5becf84ea0f7e5c28a7e35146f60b14",
+      "source_checkpoint_sha256": "3468adfa7427eaff531ee5f6974bea48b3010b0044b44bee7ff0d9ce782c5d03",
+      "source_step": 20000,
+      "diagnostics": {
+        "tau_source": 0.524,
+        "tau_target": 0.548,
+        "max_local_density_momentum_error": [
+          3.5390257835388184e-08,
+          1.4901161193847656e-08,
+          1.30385160446167e-08
+        ],
+        "minimum_fluid_population": 0.017407260835170746,
+        "minimum_fluid_donor_weight": 0.4999999999999929,
+        "source_fluid_cells": 39919,
+        "target_fluid_cells": 159683
+      }
+    }
+  },
+  "tensor_sha256": {
+    "drag_force_history": "613013b334db91656174e256cef41d0869aab2bd267c775700e9942d99c7ba9e",
+    "bfl_drag_history": "7d23d8e03909e92e175bf7b8e8d3342d6986070f6c88bb094463b163950e85b3",
+    "lift_force_history": "7b2a485b3820776b4b7e7ea3a3930cc1787d1ccb1f74556c3a854a69dea9930b"
+  },
+  "chunks": [
+    {
+      "path": "force-00000-01000.json.gz.b64",
+      "start": 0,
+      "stop": 1000,
+      "json_sha256": "df15db819171c34fd12f8a53225e6df97720e983bf50a9cd05e089eb2c4e9e01",
+      "base64_sha256": "e3a31d9f0ce2800b6a3deb397370457c667492c6651b5bdca905e72c301b1f12"
+    },
+    {
+      "path": "force-01000-02000.json.gz.b64",
+      "start": 1000,
+      "stop": 2000,
+      "json_sha256": "e1cf15dd6daa9c756abe32cb96e98fdeebb8b6dcaa06d65f61309c750383682e",
+      "base64_sha256": "8fdea3aede708dd53dc40689808a1437e5939aa2afc061cb846f2d265e88db49"
+    }
+  ]
+}
