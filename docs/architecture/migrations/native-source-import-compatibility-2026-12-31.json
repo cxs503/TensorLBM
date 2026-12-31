@@ -851,5 +851,35 @@
     "d3q27_legacy_module_identity": "passed",
     "scientific_validation": "not_evaluated",
     "full_checkout_ci": "pending"
+  },
+  "concurrent_main_revalidation": {
+    "observed_main": "a64fd61ec9afbd6a0d79a7ea7e56621a7b19b5a8",
+    "observed_main_tree": "64ab9cd385ad2f7236d7f40f950296c3a022651c",
+    "previous_receipt_git_blob": "b0a47fb95ad9d9481feb6a2721f836c90100f044",
+    "projected_input_count": 156,
+    "unchanged_input_count": 155,
+    "changed_inputs": [
+      {
+        "path": "src/tensorlbm/boundary/sponge_layer.py",
+        "previous_git_blob": "1eec7f9379b14e0a9a75195f4ce03cb11a283aee",
+        "git_blob": "bf82e0d2a7d0099601eb470db34886d908d42c44",
+        "sha256": "e9616274c754311155b0fb76927f32eed5cbaaa7b8ecfe476c7a15449669b929",
+        "size_bytes": 7113
+      }
+    ],
+    "command": "PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider tests/test_legacy_import_paths.py tests/test_d3q27_spherical.py::test_legacy_module_paths_resolve_to_canonical_implementations",
+    "environment": {
+      "python": "3.12.16",
+      "torch": "2.16.0+cpu",
+      "architecture": "x86_64",
+      "cpu_threads": 1
+    },
+    "result": {
+      "exit_code": 0,
+      "passed": 74,
+      "warnings": 2,
+      "duration_seconds": 165.23,
+      "scope": "Real source import compatibility on a Git-blob-verified projection. GitHub CI and numerical acceptance remain separate."
+    }
   }
 }
