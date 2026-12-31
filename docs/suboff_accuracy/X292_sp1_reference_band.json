@@ -1,0 +1,853 @@
+{
+  "schema": "suboff-x292-sp1-reference-band/v1",
+  "lane": "X292",
+  "title": "SP1 reference-band entry: RANS wet-area band at Re_L != main-anchor Re",
+  "scope": {
+    "solver_steps": 0,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "verdict": null,
+    "statement": "Reference qualification only. No flow solver was run, no experimental uncertainty was established, and no acceptance verdict is inferred for any solver."
+  },
+  "inputs": {
+    "docs/suboff_accuracy/X181_of12_band_source.json": {
+      "sha256": "3af0be88475b9e29fad62872c1f342848b51b6b4ea1940652b5fbabe3d286384",
+      "bytes": 26476
+    },
+    "docs/suboff_accuracy/X181_of12_band.json": {
+      "sha256": "16120d40c2d2c4e1495435eec73ae9ca25ebafc4760b589f07c8269f99dd2cc7",
+      "bytes": 50801
+    },
+    "docs/suboff_accuracy/SP0_analysis.json": {
+      "sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723",
+      "bytes": 12112
+    },
+    "benchmarks/LBM-SUBOFF-BENCH/case.json": {
+      "sha256": "2ce4473a47e6df99020ab32c343fb1174de71eaa2327c6b724eaee4ef3579414",
+      "bytes": 17702
+    },
+    "benchmarks/LBM-SUBOFF-BENCH/results.json": {
+      "sha256": "6bcd7fd92acb95ef2b4a6d16644295fe78611460fad31160aa06889ca74089f3",
+      "bytes": 43801
+    },
+    "docs/suboff_accuracy/X258_sp1_budget.md": {
+      "sha256": "99ed0bfa396f9fd6a5899aa79592c19d5760c787f2c167f0124e5a6c02322f2d",
+      "bytes": 7203
+    }
+  },
+  "normalization": {
+    "definition": "C_T = R_T / (0.5 rho V^2 S), S from the analytic bare-hull wetted area used by examples/suboff_experimental_resistance.py",
+    "S_case_m2": 5.998,
+    "S_analytic_m2": 5.991554683620843,
+    "case_to_analytic_ct_factor": 1.0010757335482185,
+    "frontal_area_definition": "A_ref = pi*D^2/4",
+    "re_policy": "RANS records are at Re_L != main-anchor Re; the raw band is reported as-is and the Re transfer is reported separately as a model-based estimate, never as a corrected reference."
+  },
+  "experimental_anchor": {
+    "anchor_id": "A1",
+    "speed_knots": 5.92,
+    "speed_m_s": 3.04550848,
+    "rho_kg_m3": 1000.0,
+    "nu_m2_s": 1.139e-06,
+    "length_m": 4.356,
+    "S_case_m2": 5.998,
+    "S_analytic_m2": 5.991554683620843,
+    "resistance_n": 87.4,
+    "dynamic_pressure_pa": 4637.560950875955,
+    "C_T_ref_case": 0.0031420662705313055,
+    "C_T_ref_analytic": 0.0031454462966292417,
+    "frozen_gate_reference": 0.003142,
+    "reference_basis_shift_pct": 0.10757335482185493,
+    "Re_anchor": 11647265.09120281,
+    "Re_from_conventions": 11647265.09120281,
+    "C_F_ittc1957_at_anchor": 0.00292208264136114,
+    "one_plus_k_case_basis": 1.0752831648415304,
+    "one_plus_k_analytic_basis": 1.076439883015785,
+    "cross_checks": {
+      "ct_case_vs_sp0": 0.0,
+      "ct_analytic_vs_sp0": 0.0,
+      "ct_case_vs_results_row": 0.0,
+      "resistance_vs_results_row": 0.0,
+      "speed_vs_results_row": 0.0,
+      "re_vs_conventions": 0.0
+    },
+    "c_f_vs_results_row": 0.0,
+    "source": "src/tensorlbm/suboff_reference_data.py::SUBOFF_TOW_TANK_RESISTANCE_TABLE14"
+  },
+  "rans_records": [
+    {
+      "record_id": "of12:382279",
+      "solver": "OpenFOAM Foundation 12",
+      "group": "openfoam12",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "source_sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "source_table": "4.1",
+        "source_excerpt_sha256": "8014a51532de3804388c48f1f210cdc07073f261dc3313a6f93bfc79935b975b"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.8096,
+        "F_ref_N": 87.4
+      },
+      "cells": 382279,
+      "Cd_frontal": 0.091811496,
+      "pressure_Cd_frontal": 0.013889513,
+      "viscous_Cd_frontal": 0.077921983,
+      "decomposition_closure_rel": 1.511552301447572e-16,
+      "decomposition_residual_abs": 1.3877787807814457e-17,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": 13218056.809580836,
+      "Re_L_self_consistency_rel": 1.4497511677639694e-12,
+      "F_N": 86.1711200151273,
+      "F_N_from_Cd": 86.1711200151273,
+      "F_N_source": "Cd*q*A_ref",
+      "F_N_roundtrip_rel": 0.0,
+      "C_T_wetted_SP0": 0.003105809703615415,
+      "C_T_case_basis": 0.0031024722701120376,
+      "C_T_pressure_wetted_SP0": 0.0004698560216674004,
+      "C_T_viscous_wetted_SP0": 0.0026359536819480145,
+      "viscous_share": 0.8487170604430626,
+      "relative_deviation_from_F_ref_pct": -1.4060411726232325,
+      "source_reported_deviation_pct": 1.406,
+      "source_deviation_sign_convention": "unsigned_magnitude",
+      "unparsed_raw_fields": [
+        "grid"
+      ]
+    },
+    {
+      "record_id": "of12:404467",
+      "solver": "OpenFOAM Foundation 12",
+      "group": "openfoam12",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "source_sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "source_table": "4.1",
+        "source_excerpt_sha256": "8014a51532de3804388c48f1f210cdc07073f261dc3313a6f93bfc79935b975b"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.8096,
+        "F_ref_N": 87.4
+      },
+      "cells": 404467,
+      "Cd_frontal": 0.091734124,
+      "pressure_Cd_frontal": 0.013815218,
+      "viscous_Cd_frontal": 0.077918906,
+      "decomposition_closure_rel": 0.0,
+      "decomposition_residual_abs": 0.0,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": 13218056.809580836,
+      "Re_L_self_consistency_rel": 1.4497511677639694e-12,
+      "F_N": 86.09850131062639,
+      "F_N_from_Cd": 86.09850131062639,
+      "F_N_source": "Cd*q*A_ref",
+      "F_N_roundtrip_rel": 0.0,
+      "C_T_wetted_SP0": 0.0031031923548207915,
+      "C_T_case_basis": 0.003099857733861772,
+      "C_T_pressure_wetted_SP0": 0.00046734276197789374,
+      "C_T_viscous_wetted_SP0": 0.002635849592842898,
+      "viscous_share": 0.8493993576479785,
+      "relative_deviation_from_F_ref_pct": -1.4891289352100874,
+      "source_reported_deviation_pct": 1.489,
+      "source_deviation_sign_convention": "unsigned_magnitude",
+      "unparsed_raw_fields": [
+        "grid"
+      ]
+    },
+    {
+      "record_id": "of12:835814",
+      "solver": "OpenFOAM Foundation 12",
+      "group": "openfoam12",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "source_sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "source_table": "4.1",
+        "source_excerpt_sha256": "8014a51532de3804388c48f1f210cdc07073f261dc3313a6f93bfc79935b975b"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.8096,
+        "F_ref_N": 87.4
+      },
+      "cells": 835814,
+      "Cd_frontal": 0.091320777,
+      "pressure_Cd_frontal": 0.011392361,
+      "viscous_Cd_frontal": 0.079928417,
+      "decomposition_closure_rel": 1.095041054538601e-08,
+      "decomposition_residual_abs": 9.999999994736442e-10,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": 13218056.809580836,
+      "Re_L_self_consistency_rel": 1.4497511677639694e-12,
+      "F_N": 85.71054799871332,
+      "F_N_from_Cd": 85.71054799871332,
+      "F_N_source": "Cd*q*A_ref",
+      "F_N_roundtrip_rel": 0.0,
+      "C_T_wetted_SP0": 0.003089209605606463,
+      "C_T_case_basis": 0.0030858900101963824,
+      "C_T_pressure_wetted_SP0": 0.0003853820804846684,
+      "C_T_viscous_wetted_SP0": 0.0027038275589499083,
+      "viscous_share": 0.8752489808535029,
+      "relative_deviation_from_F_ref_pct": -1.9330114431197734,
+      "source_reported_deviation_pct": 1.933,
+      "source_deviation_sign_convention": "unsigned_magnitude",
+      "unparsed_raw_fields": [
+        "grid"
+      ]
+    },
+    {
+      "record_id": "of12:1379617",
+      "solver": "OpenFOAM Foundation 12",
+      "group": "openfoam12",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "source_sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "source_table": "4.1",
+        "source_excerpt_sha256": "8014a51532de3804388c48f1f210cdc07073f261dc3313a6f93bfc79935b975b"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.8096,
+        "F_ref_N": 87.4
+      },
+      "cells": 1379617,
+      "Cd_frontal": 0.091206551,
+      "pressure_Cd_frontal": 0.010317542,
+      "viscous_Cd_frontal": 0.080889009,
+      "decomposition_closure_rel": 0.0,
+      "decomposition_residual_abs": 0.0,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": 13218056.809580836,
+      "Re_L_self_consistency_rel": 1.4497511677639694e-12,
+      "F_N": 85.60333939430447,
+      "F_N_from_Cd": 85.60333939430447,
+      "F_N_source": "Cd*q*A_ref",
+      "F_N_roundtrip_rel": 0.0,
+      "C_T_wetted_SP0": 0.0030853455555183867,
+      "C_T_case_basis": 0.003082030112329934,
+      "C_T_pressure_wetted_SP0": 0.0003490229814037623,
+      "C_T_viscous_wetted_SP0": 0.0027363225741146246,
+      "viscous_share": 0.886877182758506,
+      "relative_deviation_from_F_ref_pct": -2.055675750223725,
+      "source_reported_deviation_pct": 2.056,
+      "source_deviation_sign_convention": "unsigned_magnitude",
+      "unparsed_raw_fields": [
+        "grid"
+      ]
+    },
+    {
+      "record_id": "standalone:64512",
+      "solver": "TensorFVM standalone",
+      "group": "standalone",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/standalone.md",
+        "source_sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "source_table": "6",
+        "source_excerpt_sha256": "34081933b85aa19643073c710fc05c40c185564c17ffe1c6804aa214d410d12f"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.809580836,
+        "F_ref_N": 87.4
+      },
+      "cells": 64512,
+      "Cd_frontal": 0.093804546,
+      "pressure_Cd_frontal": 0.010440026,
+      "viscous_Cd_frontal": 0.08336452,
+      "decomposition_closure_rel": 0.0,
+      "decomposition_residual_abs": 0.0,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": null,
+      "Re_L_self_consistency_rel": null,
+      "F_N": 88.042,
+      "F_N_from_Cd": 88.04172836188759,
+      "F_N_source": "source_F_N",
+      "F_N_roundtrip_rel": 3.085324190827366e-06,
+      "C_T_wetted_SP0": 0.0031732406156227953,
+      "C_T_case_basis": 0.0031698307223725656,
+      "C_T_pressure_wetted_SP0": 0.00035316638405279036,
+      "C_T_viscous_wetted_SP0": 0.00282006444109397,
+      "viscous_share": 0.8887017351315765,
+      "relative_deviation_from_F_ref_pct": 0.7345537757437024,
+      "source_reported_deviation_pct": 0.734,
+      "source_deviation_sign_convention": "signed_F_minus_Fref",
+      "unparsed_raw_fields": [
+        "directory",
+        "resolution",
+        "y_plus"
+      ]
+    },
+    {
+      "record_id": "standalone:94208",
+      "solver": "TensorFVM standalone",
+      "group": "standalone",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/standalone.md",
+        "source_sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "source_table": "6",
+        "source_excerpt_sha256": "34081933b85aa19643073c710fc05c40c185564c17ffe1c6804aa214d410d12f"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.809580836,
+        "F_ref_N": 87.4
+      },
+      "cells": 94208,
+      "Cd_frontal": 0.092497194,
+      "pressure_Cd_frontal": 0.009090886,
+      "viscous_Cd_frontal": 0.083406308,
+      "decomposition_closure_rel": 0.0,
+      "decomposition_residual_abs": 0.0,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": null,
+      "Re_L_self_consistency_rel": null,
+      "F_N": 86.815,
+      "F_N_from_Cd": 86.81469263104603,
+      "F_N_source": "source_F_N",
+      "F_N_roundtrip_rel": 3.540505142763226e-06,
+      "C_T_wetted_SP0": 0.0031290166516582197,
+      "C_T_case_basis": 0.0031256542804885654,
+      "C_T_pressure_wetted_SP0": 0.0003075275230594382,
+      "C_T_viscous_wetted_SP0": 0.0028214780502992345,
+      "viscous_share": 0.9017139773941423,
+      "relative_deviation_from_F_ref_pct": -0.6693363844393684,
+      "source_reported_deviation_pct": -0.67,
+      "source_deviation_sign_convention": "signed_F_minus_Fref",
+      "unparsed_raw_fields": [
+        "directory",
+        "resolution",
+        "y_plus"
+      ]
+    },
+    {
+      "record_id": "standalone:153600",
+      "solver": "TensorFVM standalone",
+      "group": "standalone",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/standalone.md",
+        "source_sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "source_table": "6",
+        "source_excerpt_sha256": "34081933b85aa19643073c710fc05c40c185564c17ffe1c6804aa214d410d12f"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.809580836,
+        "F_ref_N": 87.4
+      },
+      "cells": 153600,
+      "Cd_frontal": 0.092246501,
+      "pressure_Cd_frontal": 0.008604742,
+      "viscous_Cd_frontal": 0.083641759,
+      "decomposition_closure_rel": 0.0,
+      "decomposition_residual_abs": 0.0,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": null,
+      "Re_L_self_consistency_rel": null,
+      "F_N": 86.579,
+      "F_N_from_Cd": 86.57940078273596,
+      "F_N_source": "source_F_N",
+      "F_N_roundtrip_rel": 4.629077267137812e-06,
+      "C_T_wetted_SP0": 0.0031205106569592465,
+      "C_T_case_basis": 0.0031171574261408684,
+      "C_T_pressure_wetted_SP0": 0.00029108218866956604,
+      "C_T_viscous_wetted_SP0": 0.0028294429134414923,
+      "viscous_share": 0.9067243231909413,
+      "relative_deviation_from_F_ref_pct": -0.9393592677345677,
+      "source_reported_deviation_pct": -0.939,
+      "source_deviation_sign_convention": "signed_F_minus_Fref",
+      "unparsed_raw_fields": [
+        "directory",
+        "resolution",
+        "y_plus"
+      ]
+    },
+    {
+      "record_id": "standalone:192000",
+      "solver": "TensorFVM standalone",
+      "group": "standalone",
+      "provenance": {
+        "source_repo": "TensorFVM",
+        "source_commit": "4cc3550ab06be362214e6fb51787cee2ffc0aa63",
+        "source_path": "docs/verification-openfoam-suboff/standalone.md",
+        "source_sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "source_table": "6",
+        "source_excerpt_sha256": "34081933b85aa19643073c710fc05c40c185564c17ffe1c6804aa214d410d12f"
+      },
+      "operating_conditions": {
+        "L_m": 4.356,
+        "U_m_s": 3.046,
+        "rho_kg_m3": 998.2,
+        "D_m": 0.508,
+        "Re_L": 13218056.809580836,
+        "F_ref_N": 87.4
+      },
+      "cells": 192000,
+      "Cd_frontal": 0.09190783,
+      "pressure_Cd_frontal": 0.008259746,
+      "viscous_Cd_frontal": 0.083648084,
+      "decomposition_closure_rel": 0.0,
+      "decomposition_residual_abs": 0.0,
+      "decomposition_allowed_abs": 3.0000000000000004e-09,
+      "decomposition_printed_digit_budget_abs": 3.0000000000000004e-09,
+      "dynamic_pressure_pa": 4630.7076956,
+      "frontal_area_m2": 0.2026829916389991,
+      "Re_L_from_own_conditions": null,
+      "Re_L_self_consistency_rel": null,
+      "F_N": 86.262,
+      "F_N_from_Cd": 86.26153580222586,
+      "F_N_source": "source_F_N",
+      "F_N_roundtrip_rel": 5.3812544821097936e-06,
+      "C_T_wetted_SP0": 0.0031090852318763043,
+      "C_T_case_basis": 0.0031057442785636658,
+      "C_T_pressure_wetted_SP0": 0.0002794116248383384,
+      "C_T_viscous_wetted_SP0": 0.0028296568762591263,
+      "viscous_share": 0.9101252185844563,
+      "relative_deviation_from_F_ref_pct": -1.3020594965675116,
+      "source_reported_deviation_pct": -1.303,
+      "source_deviation_sign_convention": "signed_F_minus_Fref",
+      "unparsed_raw_fields": [
+        "directory",
+        "resolution",
+        "y_plus"
+      ]
+    }
+  ],
+  "rans_band": {
+    "openfoam12": {
+      "n_records": 4,
+      "C_T_min": 0.0030853455555183867,
+      "C_T_max": 0.003105809703615415,
+      "C_T_mean": 0.0030958893048902637,
+      "spread_pct": 0.66326924257889,
+      "record_ids": [
+        "of12:382279",
+        "of12:404467",
+        "of12:835814",
+        "of12:1379617"
+      ]
+    },
+    "standalone": {
+      "n_records": 4,
+      "C_T_min": 0.0031090852318763043,
+      "C_T_max": 0.0031732406156227953,
+      "C_T_mean": 0.0031329632890291417,
+      "spread_pct": 2.063481022930125,
+      "record_ids": [
+        "standalone:64512",
+        "standalone:94208",
+        "standalone:153600",
+        "standalone:192000"
+      ]
+    },
+    "all": {
+      "n_records": 8,
+      "C_T_min": 0.0030853455555183867,
+      "C_T_max": 0.0031732406156227953,
+      "C_T_mean": 0.0031144262969597025,
+      "spread_pct": 2.8487914407901993,
+      "record_ids": [
+        "of12:382279",
+        "of12:404467",
+        "of12:835814",
+        "of12:1379617",
+        "standalone:64512",
+        "standalone:94208",
+        "standalone:153600",
+        "standalone:192000"
+      ]
+    }
+  },
+  "re_transfer": {
+    "definition": "Model A scales only the viscous component by the ITTC-1957 C_F ratio C_F(Re_anchor)/C_F(Re_record) and keeps the pressure component fixed; model B scales the total C_T by the same ratio (equivalent to a constant form factor (1+k) = C_T/C_F).",
+    "Re_anchor": 11647265.09120281,
+    "C_F_ittc1957_at_anchor": 0.00292208264136114,
+    "transfer_factor": 1.0218077956459581,
+    "transfer_pct": 2.180779564595814,
+    "transfer_factor_min": 1.0218077956457068,
+    "transfer_factor_max": 1.0218077956459581,
+    "records": [
+      {
+        "record_id": "of12:382279",
+        "Re_L": 13218056.8096,
+        "C_F_ittc1957_at_record_Re": 0.002859718485034538,
+        "transfer_factor": 1.0218077956459581,
+        "C_T_raw": 0.003105809703615415,
+        "C_T_model_A_viscous_scaled": 0.0031632940428435482,
+        "C_T_model_B_total_scaled": 0.0031735405669470937,
+        "model_spread_pct": 0.32391943223635256,
+        "one_plus_k_implied_at_record_Re": 1.086054351107887
+      },
+      {
+        "record_id": "of12:404467",
+        "Re_L": 13218056.8096,
+        "C_F_ittc1957_at_record_Re": 0.002859718485034538,
+        "transfer_factor": 1.0218077956459581,
+        "C_T_raw": 0.0031031923548207915,
+        "C_T_model_A_viscous_scaled": 0.003160674424094992,
+        "C_T_model_B_total_scaled": 0.003170866139544823,
+        "model_spread_pct": 0.32245382099895803,
+        "one_plus_k_implied_at_record_Re": 1.0851391040972738
+      },
+      {
+        "record_id": "of12:835814",
+        "Re_L": 13218056.8096,
+        "C_F_ittc1957_at_record_Re": 0.002859718485034538,
+        "transfer_factor": 1.0218077956459581,
+        "C_T_raw": 0.003089209605606463,
+        "C_T_model_A_viscous_scaled": 0.003148174158302066,
+        "C_T_model_B_total_scaled": 0.0031565784573930594,
+        "model_spread_pct": 0.2669578831536512,
+        "one_plus_k_implied_at_record_Re": 1.080249549657736
+      },
+      {
+        "record_id": "of12:1379617",
+        "Re_L": 13218056.8096,
+        "C_F_ittc1957_at_record_Re": 0.002859718485034538,
+        "transfer_factor": 1.0218077956459581,
+        "C_T_raw": 0.0030853455555183867,
+        "C_T_model_A_viscous_scaled": 0.0031450187190361005,
+        "C_T_model_B_total_scaled": 0.003152630140890297,
+        "model_spread_pct": 0.24201515266430995,
+        "one_plus_k_implied_at_record_Re": 1.07889835019237
+      },
+      {
+        "record_id": "standalone:64512",
+        "Re_L": 13218056.809580836,
+        "C_F_ittc1957_at_record_Re": 0.0028597184850352414,
+        "transfer_factor": 1.0218077956457068,
+        "C_T_raw": 0.0031732406156227953,
+        "C_T_model_A_viscous_scaled": 0.003234730214185862,
+        "C_T_model_B_total_scaled": 0.003242441998502954,
+        "model_spread_pct": 0.238405796046659,
+        "one_plus_k_implied_at_record_Re": 1.109633914047204
+      },
+      {
+        "record_id": "standalone:94208",
+        "Re_L": 13218056.809580836,
+        "C_F_ittc1957_at_record_Re": 0.0028597184850352414,
+        "transfer_factor": 1.0218077956457068,
+        "C_T_raw": 0.0031290166516582197,
+        "C_T_model_A_viscous_scaled": 0.003190535790098446,
+        "C_T_model_B_total_scaled": 0.0031972536073695958,
+        "model_spread_pct": 0.21055451852312057,
+        "one_plus_k_implied_at_record_Re": 1.0941694673906546
+      },
+      {
+        "record_id": "standalone:153600",
+        "Re_L": 13218056.809580836,
+        "C_F_ittc1957_at_record_Re": 0.0028597184850352414,
+        "transfer_factor": 1.0218077956457068,
+        "C_T_raw": 0.0031205106569592465,
+        "C_T_model_A_viscous_scaled": 0.0031822290149585834,
+        "C_T_model_B_total_scaled": 0.003188562115676464,
+        "model_spread_pct": 0.19901461171119017,
+        "one_plus_k_implied_at_record_Re": 1.0911950505928179
+      },
+      {
+        "record_id": "standalone:192000",
+        "Re_L": 13218056.809580836,
+        "C_F_ittc1957_at_record_Re": 0.0028597184850352414,
+        "transfer_factor": 1.0218077956457068,
+        "C_T_raw": 0.0031090852318763043,
+        "C_T_model_A_viscous_scaled": 0.003170777080002393,
+        "C_T_model_B_total_scaled": 0.0031768875272581475,
+        "model_spread_pct": 0.19271134808853674,
+        "one_plus_k_implied_at_record_Re": 1.0871997534533508
+      }
+    ]
+  },
+  "acceptance_windows": {
+    "case_WSA": {
+      "C_T_ref": 0.0031420662705313055,
+      "strict_3pct": {
+        "lower": 0.003047804282415366,
+        "upper": 0.003236328258647245,
+        "n_raw_records_inside": 8,
+        "n_records": 8
+      },
+      "gate_5pct": {
+        "lower": 0.00298496295700474,
+        "upper": 0.003299169584057871,
+        "n_raw_records_inside": 8,
+        "n_records": 8
+      },
+      "hard_gate_15pct": {
+        "lower": 0.0026707563299516097,
+        "upper": 0.003613376211111001,
+        "n_raw_records_inside": 8,
+        "n_records": 8
+      }
+    },
+    "analytic_wetted_area": {
+      "C_T_ref": 0.0031454462966292417,
+      "strict_3pct": {
+        "lower": 0.0030510829077303645,
+        "upper": 0.003239809685528119,
+        "n_raw_records_inside": 8,
+        "n_records": 8
+      },
+      "gate_5pct": {
+        "lower": 0.0029881739817977796,
+        "upper": 0.0033027186114607037,
+        "n_raw_records_inside": 8,
+        "n_records": 8
+      },
+      "hard_gate_15pct": {
+        "lower": 0.0026736293521348554,
+        "upper": 0.0036172632411236275,
+        "n_raw_records_inside": 8,
+        "n_records": 8
+      }
+    },
+    "transferred_analytic_basis": {
+      "strict_3pct_window": [
+        0.0030510829077303645,
+        0.003239809685528119
+      ],
+      "n_model_A_inside": 8,
+      "n_model_B_inside": 7,
+      "n_records": 8
+    }
+  },
+  "reference_disagreement": {
+    "spread_openfoam12_pct": 0.66326924257889,
+    "spread_standalone_pct": 2.063481022930125,
+    "spread_all_records_pct": 2.8487914407901993,
+    "re_transfer_pct": 2.180779564595814,
+    "re_transfer_model_spread_pct_min": 0.19271134808853674,
+    "re_transfer_model_spread_pct_max": 0.32391943223635256,
+    "g2_transcription_threshold_pct": 1.0,
+    "strict_gate_pct": 3.0,
+    "gate_pct": 5.0,
+    "spread_all_over_strict_gate": 0.9495971469300665,
+    "re_transfer_over_strict_gate": 0.7269265215319379,
+    "summation_policy": "components are reported separately; no root-sum-square or linear sum is formed, because the mesh/solver spread and the Re transfer are not independent additive error terms"
+  },
+  "x181_crosscheck": {
+    "target": "docs/suboff_accuracy/X181_of12_band.json",
+    "max_rel_diff_C_T": 1.396353641658605e-16,
+    "max_rel_diff_deviation_pct": 8.766265664220996e-15,
+    "per_record_rel_diff_C_T": {
+      "of12:382279": 1.396353641658605e-16,
+      "of12:404467": 0.0,
+      "of12:835814": 0.0,
+      "of12:1379617": 0.0,
+      "standalone:64512": 0.0,
+      "standalone:94208": 0.0,
+      "standalone:153600": 0.0,
+      "standalone:192000": 0.0
+    },
+    "tolerance": 1e-12
+  },
+  "lbm_main_anchor_context": {
+    "run_id": "S0-A1",
+    "anchor": "A1",
+    "Re_anchor": 11647265.09120281,
+    "Re_resolved": 100000.0,
+    "Ct_sim_primary": 0.08798992992151564,
+    "CT_ref_S0": 0.0031420662705313055,
+    "err_pct_M1": 2700.3842804574915,
+    "valid_for_M1": false,
+    "eligible_M1_pass": false,
+    "stationarity_verdict": "not_stationary",
+    "note": "context only; this entry does not adjudicate the archived LBM row"
+  },
+  "sp1_budget_second_reference_scan": {
+    "path": "docs/suboff_accuracy/X258_sp1_budget.md",
+    "sha256": "99ed0bfa396f9fd6a5899aa79592c19d5760c787f2c167f0124e5a6c02322f2d",
+    "bytes": 7203,
+    "keywords": [
+      "OF12",
+      "OpenFOAM",
+      "X181",
+      "参照带",
+      "reference band",
+      "RANS"
+    ],
+    "hits": {
+      "OF12": 0,
+      "OpenFOAM": 0,
+      "X181": 0,
+      "参照带": 0,
+      "reference band": 0,
+      "RANS": 0
+    },
+    "n_hits_total": 0,
+    "carries_rans_reference": false
+  },
+  "sp1_classification": {
+    "class": "diagnostic_only",
+    "acceptance_use": "prohibited",
+    "reasons": [
+      "re_mismatch_with_main_anchor",
+      "spread_above_transcription_level_threshold",
+      "re_transfer_comparable_to_strict_gate"
+    ]
+  },
+  "sp1_budget_entry_proposal": {
+    "purpose": "candidate row for the SP1 error budget, to be merged by the budget owner",
+    "class": "diagnostic_only",
+    "acceptance_use": "prohibited",
+    "components": [
+      {
+        "name": "rans_band_spread_all_records",
+        "value_pct": 2.8487914407901993,
+        "unit": "percent of C_T",
+        "additive": false
+      },
+      {
+        "name": "rans_band_spread_openfoam12",
+        "value_pct": 0.66326924257889,
+        "unit": "percent of C_T",
+        "additive": false
+      },
+      {
+        "name": "re_transfer_total_scaling",
+        "value_pct": 2.180779564595814,
+        "unit": "percent of C_T",
+        "additive": false
+      },
+      {
+        "name": "re_transfer_model_spread",
+        "value_pct": 0.32391943223635256,
+        "unit": "percent of C_T",
+        "additive": false
+      }
+    ],
+    "do_not": "must not enter a physical root-sum-square budget and must not be used as an acceptance reference"
+  },
+  "prereg_check": [
+    {
+      "id": "P1_total_scaling_factor",
+      "predicted": "1.019 <= r <= 1.024",
+      "observed": 1.0218077956459581,
+      "holds": true
+    },
+    {
+      "id": "P2_viscous_scaling_factor",
+      "predicted": "1.017 <= C_T_A/C_T <= 1.020",
+      "observed": 1.0185086482153807,
+      "observed_max": 1.0198424435244118,
+      "holds": true
+    },
+    {
+      "id": "P3_model_spread_pct",
+      "predicted": "0.1 <= model spread <= 0.6 (percent)",
+      "observed": 0.24950407042784728,
+      "holds": true
+    },
+    {
+      "id": "P4_transferred_of12_vs_anchor_pct",
+      "predicted": "+0.3 <= dev <= +1.0 (percent, analytic basis, model A)",
+      "observed": [
+        0.5674153850101504,
+        0.4841324896269539,
+        0.08672415344517237,
+        -0.013593542944900783
+      ],
+      "holds": false
+    },
+    {
+      "id": "P5_sign_flip",
+      "predicted": "raw OF12 deviation negative, transferred deviation positive",
+      "observed": {
+        "raw_max": -1.4060411726232325,
+        "transferred_min": -0.013593542944900783
+      },
+      "holds": false
+    },
+    {
+      "id": "P6_band_spreads_pct",
+      "predicted": "0.4 <= OF12 spread <= 1.0 and 2.4 <= all-8 spread <= 3.4",
+      "observed": {
+        "openfoam12": 0.66326924257889,
+        "all": 2.8487914407901993
+      },
+      "holds": true
+    },
+    {
+      "id": "P7_recomputation_rel_diff",
+      "predicted": "max relative difference to the audited band <= 1e-12",
+      "observed": 1.396353641658605e-16,
+      "holds": true
+    }
+  ],
+  "qualification": {
+    "reference_grade": "in-repo transcription of an external solver report (grade C)",
+    "source_binding": "each record carries source commit, path, table, line and excerpt sha256",
+    "re_mismatch": {
+      "rans_Re_L_min": 13218056.809580836,
+      "rans_Re_L_max": 13218056.8096,
+      "main_anchor_Re_L": 11647265.09120281,
+      "ratio_min": 1.134863567204669,
+      "ratio_max": 1.1348635672063143,
+      "matches": false
+    },
+    "source_deviation_column": "the source tables quote a deviation against an F_ref measured at a different Reynolds number, and the two tables do not share a sign convention; the column must not be read as a signed RANS-vs-experiment deviation at the main-anchor Reynolds number",
+    "turbulence_modelling": "the source states fully turbulent RANS with no explicit transition trigger; the transition condition of the experiment is not established in this repository",
+    "uncertainty": "no experimental or numerical uncertainty was established for the band"
+  },
+  "limitations": [
+    "No flow solver was run; this entry is a recomputation of checked-in evidence.",
+    "The Re transfer is a model-based estimate with two variants; neither variant has been independently checked.",
+    "The band mixes two solvers and eight meshes; the coarsest standalone mesh dominates the spread.",
+    "No independent review by a different model was performed."
+  ]
+}
