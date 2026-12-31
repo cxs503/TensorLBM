@@ -1549,3 +1549,6 @@ misplaced `prereg/` directory. The X185 report links the original preregistratio
 The [X160 and X266 root recovery ledger](migrations/concurrent-root-recovery-x160-x266-2026-12-31.json)
 records the next concurrent root regressions. The original mission submission and preregistration
 remain searchable from their existing reports.
+
+The [native source import compatibility receipt](migrations/native-source-import-compatibility-2026-12-31.json)
+records the CPU replay of the boundary and turbulence aliases and the D3Q27 compatibility shims.
