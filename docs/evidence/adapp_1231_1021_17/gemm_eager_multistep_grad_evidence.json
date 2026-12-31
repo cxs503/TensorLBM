@@ -1,0 +1,70 @@
+{
+  "task_key": "theme-adapp-1231-1021-17",
+  "description": "Multi-step (20) GEMM-vs-eager gradient equivalence, D3Q19 8x8x8 fp64 tau=0.9; loss=sum(f_T^2); dL/dtau scalar rel + dL/df0 full-vector rel L2.",
+  "config": {
+    "grid": [
+      8,
+      8,
+      8
+    ],
+    "steps": 20,
+    "tau": 0.9,
+    "dtype": "float64",
+    "seed": 42,
+    "tol": 1e-06
+  },
+  "results": [
+    {
+      "collision": "bgk",
+      "steps": 20,
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "dtype": "float64",
+      "g_tau_gemm": 0.0011072500893192228,
+      "g_tau_eager": 0.0011072500886094119,
+      "rel_err_tau": 6.410574328200049e-10,
+      "rel_err_f0": 2.2464892311397073e-15,
+      "f0_grad_norm_eager": 27.514265689685057,
+      "pass_tau": true,
+      "pass_f0": true
+    },
+    {
+      "collision": "mrt",
+      "steps": 20,
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "dtype": "float64",
+      "g_tau_gemm": 0.0011549959166202274,
+      "g_tau_eager": 0.0011549959166202383,
+      "rel_err_tau": 9.387064983382007e-15,
+      "rel_err_f0": 5.590309415616559e-15,
+      "f0_grad_norm_eager": 27.514264422713712,
+      "pass_tau": true,
+      "pass_f0": true
+    },
+    {
+      "collision": "cumulant",
+      "steps": 20,
+      "grid": [
+        8,
+        8,
+        8
+      ],
+      "dtype": "float64",
+      "g_tau_gemm": 0.0012095904698627821,
+      "g_tau_eager": 0.0012095904698627821,
+      "rel_err_tau": 0.0,
+      "rel_err_f0": 0.0,
+      "f0_grad_norm_eager": 27.514264623859862,
+      "pass_tau": true,
+      "pass_f0": true
+    }
+  ],
+  "all_pass": true
+}
