@@ -1,0 +1,152 @@
+{
+  "schema": "suboff-accuracy-x296-x10-dynamic-pressure-fix/v1",
+  "generated_at": "2026-12-31T13:44:49Z",
+  "scope": {
+    "solver_runs": 1,
+    "remote_jobs": 0,
+    "gpu_jobs": 0,
+    "node_hours": 0.0,
+    "physical_accuracy_claim": false,
+    "valid_ct_claim": false
+  },
+  "committed_x114_evidence": {
+    "evidence_path": "docs/suboff_accuracy/X114_x10_normalization_audit.json",
+    "n_runs": 6,
+    "max_rel_diff_vs_qL2": 1.5419764230904951e-16,
+    "committed_summary_max_rel_error": 8.881784197001252e-16,
+    "rows": [
+      {
+        "run_id": "L40_Re1e3",
+        "key": "x10_over_correct_analytic",
+        "value": 2.88,
+        "expected_qL2": 2.88,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L40_Re1e3",
+        "key": "x10_over_correct_pidl",
+        "value": 2.88,
+        "expected_qL2": 2.88,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L40_Re3p162e3",
+        "key": "x10_over_correct_analytic",
+        "value": 2.8799999999999994,
+        "expected_qL2": 2.88,
+        "rel_diff": 1.5419764230904951e-16
+      },
+      {
+        "run_id": "L40_Re3p162e3",
+        "key": "x10_over_correct_pidl",
+        "value": 2.88,
+        "expected_qL2": 2.88,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L40_Re1e4",
+        "key": "x10_over_correct_analytic",
+        "value": 2.88,
+        "expected_qL2": 2.88,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L40_Re1e4",
+        "key": "x10_over_correct_pidl",
+        "value": 2.88,
+        "expected_qL2": 2.88,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L60_Re1e3",
+        "key": "x10_over_correct_analytic",
+        "value": 6.48,
+        "expected_qL2": 6.4799999999999995,
+        "rel_diff": 1.3706457094137734e-16
+      },
+      {
+        "run_id": "L60_Re1e3",
+        "key": "x10_over_correct_pidl",
+        "value": 6.479999999999999,
+        "expected_qL2": 6.4799999999999995,
+        "rel_diff": 1.3706457094137737e-16
+      },
+      {
+        "run_id": "L60_Re3p162e3",
+        "key": "x10_over_correct_analytic",
+        "value": 6.48,
+        "expected_qL2": 6.4799999999999995,
+        "rel_diff": 1.3706457094137734e-16
+      },
+      {
+        "run_id": "L60_Re3p162e3",
+        "key": "x10_over_correct_pidl",
+        "value": 6.4799999999999995,
+        "expected_qL2": 6.4799999999999995,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L60_Re1e4",
+        "key": "x10_over_correct_analytic",
+        "value": 6.4799999999999995,
+        "expected_qL2": 6.4799999999999995,
+        "rel_diff": 0.0
+      },
+      {
+        "run_id": "L60_Re1e4",
+        "key": "x10_over_correct_pidl",
+        "value": 6.4799999999999995,
+        "expected_qL2": 6.4799999999999995,
+        "rel_diff": 0.0
+      }
+    ]
+  },
+  "micro_case": {
+    "config": {
+      "L": 12.0,
+      "Re": 1000.0,
+      "steps": 60,
+      "warm": 20,
+      "log_every": 5,
+      "u_in": 0.06,
+      "rho0": 1.0,
+      "init": "rest",
+      "P": 1
+    },
+    "fx_mean_tail": 0.22435259819030762,
+    "fx_last": 0.22435259819030762,
+    "r_over_l": 0.058343056589365005,
+    "dynamic_pressure": 0.0018,
+    "expected_ratio_qL2": 0.2592,
+    "wall_s": 5.5289459228515625,
+    "stationary": "未定常 (warm < 2 流经时间；仅验证归一化恒等式，无 C_T 精度声明)",
+    "analytical": {
+      "x10_old": 0.710505292990115,
+      "corrected": 2.741146963696432,
+      "ratio": 0.25919999999999993,
+      "ratio_rel_diff": 2.1416339209590212e-16
+    },
+    "pidl": {
+      "x10_old": 0.6120149866129236,
+      "corrected": 2.36116892983381,
+      "ratio": 0.25920000000000004,
+      "ratio_rel_diff": 2.1416339209590208e-16
+    }
+  },
+  "fix_diff_sha256": "4d75a7364d27cc8173092463430d6eecf4429e370da623540b61d13d2c2864d7",
+  "fix_diff": {
+    "git_apply_check_rc": 0,
+    "git_apply_check_stderr": "",
+    "temp_apply_rc": 0,
+    "py_compile_rc": 0,
+    "py_compile_stderr": "",
+    "patched_semantics": {
+      "analytical_rel_diff": 0.0,
+      "pidl_rel_diff": 0.0,
+      "old_formula_would_give_ratio": 0.9982000000000001
+    },
+    "restored_identical": true
+  },
+  "fix_diff_text": "--- a/tools/suboff_accuracy/x10_reynolds_staircase.py\n+++ b/tools/suboff_accuracy/x10_reynolds_staircase.py\n@@ -36,21 +36,22 @@\n ANALYTICAL_AREA_RATIO = 0.315764851302  # S / L^2\n \n \n-def compute_ct_analytical(fx: float) -> float:\n-    \"\"\"从无量纲力 fx 计算 C_T，使用解析湿表面积归一化。\n-\n-    C_T = fx / (S / L^2) = fx / 0.315764851302\n+def compute_ct_analytical(fx: float, q: float) -> float:\n+    \"\"\"从原始格子力 fx 计算 C_T，使用解析湿表面积归一化。\n+\n+    fx 为原始格子力（量纲 rho0*u_in^2*cell^2）；q = 0.5*rho0*u_in^2 为动压。\n+    C_T = fx / (q * S / L^2) = fx / (q * 0.315764851302)\n     \"\"\"\n-    return fx / ANALYTICAL_AREA_RATIO\n-\n-\n-def compute_ct_pidl(fx: float, r_over_l: float, L: float) -> float:\n-    \"\"\"从无量纲力 fx 计算 C_T，使用 pi*D*L 归一化。\n+    return fx / (q * ANALYTICAL_AREA_RATIO)\n+\n+\n+def compute_ct_pidl(fx: float, r_over_l: float, L: float, q: float) -> float:\n+    \"\"\"从原始格子力 fx 计算 C_T，使用 pi*D*L 归一化。\n \n     S = pi * D * L = pi * 2 * r_over_l * L^2\n-    C_T = fx / (pi * 2 * r_over_l * L^2 / L^2) = fx / (pi * 2 * r_over_l)\n+    C_T = fx / (q * pi * 2 * r_over_l * L^2 / L^2) = fx / (q * pi * 2 * r_over_l)\n     \"\"\"\n-    return fx / (math.pi * 2.0 * r_over_l)\n+    return fx / (q * math.pi * 2.0 * r_over_l)\n \n \n def run_reynolds_staircase(\n@@ -60,6 +61,7 @@\n     warm_steps: int = 100,\n     log_every: int = 50,\n     u_in: float = 0.06,\n+    rho0: float = 1.0,\n ) -> Dict[str, Any]:\n     \"\"\"运行雷诺数阶梯算例。\n \n@@ -110,6 +112,7 @@\n                 steps=steps,\n                 re=Re,\n                 u_in=u_in,\n+                rho0=rho0,\n                 P=1,\n                 threads=1,\n                 warm=warm_steps,\n@@ -140,14 +143,16 @@\n             # Use mean tail force for C_T\n             fx_avg = fx_mean_tail\n \n+            # X296/X114-F1: fx is the raw lattice force; divide by dynamic pressure q\n+            q_dyn = 0.5 * rho0 * u_in * u_in\n             # Compute C_T using analytical area normalization\n-            ct_analytical = compute_ct_analytical(fx_avg)\n+            ct_analytical = compute_ct_analytical(fx_avg, q_dyn)\n             cf_ittc = compute_ittc1957_cf(Re)\n             deviation_analytical = (ct_analytical - cf_ittc) / ct_analytical if ct_analytical != 0 else float(\"nan\")\n \n             # Also compute using piDL normalization for comparison\n             r_over_l = rec.get(\"r_over_l\", 1.0 / 17.14)\n-            ct_pidl = compute_ct_pidl(fx_avg, r_over_l, L)\n+            ct_pidl = compute_ct_pidl(fx_avg, r_over_l, L, q_dyn)\n             deviation_pidl = (ct_pidl - cf_ittc) / ct_pidl if ct_pidl != 0 else float(\"nan\")\n \n             run_result = {\n",
+  "all_checks_pass": true
+}
