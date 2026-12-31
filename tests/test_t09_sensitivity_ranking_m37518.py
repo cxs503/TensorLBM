@@ -102,10 +102,12 @@ def test_sensitivity_ranking_fp64():
 
     # Extract scaled gradients: g_scaled = g_ad * theta0
     scaled_grads = {}
+    g_ad_by_param = {}
     for param in HULL_PARAMS:
         # Use the first (best) step result
         step_key = min(fd_results[param].keys(), key=lambda k: float(k))
         g_ad = fd_results[param][step_key]["g_ad"]
+        g_ad_by_param[param] = g_ad
         scaled_grads[param] = g_ad * theta[param]
 
     # Rank by absolute scaled gradient (descending)
@@ -117,7 +119,7 @@ def test_sensitivity_ranking_fp64():
         ranking_table.append({
             "rank": rank,
             "parameter": param,
-            "g_ad": float(g_ad),
+            "g_ad": float(g_ad_by_param[param]),
             "g_scaled": float(g_scaled),
             "abs_g_scaled": float(abs(g_scaled)),
             "worth_optimizing": abs(g_scaled) > threshold,
