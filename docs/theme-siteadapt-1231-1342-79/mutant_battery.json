@@ -1,0 +1,479 @@
+{
+  "mutants": [
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.ratio_internal"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.ratio_internal",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.ratio_internal",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "allocated_column_rescaled_only",
+      "n_failed_checks": 10,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.ratio_internal"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.unit_busy_domain_s",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.ratio_internal",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "busy_column_doubled",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.cores_within_allocation"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.cores_within_allocation",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.cores_within_allocation",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "cores_above_allocation",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.cores_domains_invalid"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.cores_type",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.cores_type"
+      ],
+      "mutant": "cores_zero",
+      "n_failed_checks": 6,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.domains_unverified"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.domains_evidenced",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.domains_evidenced",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit"
+      ],
+      "mutant": "domains_rescaled_consistently",
+      "n_failed_checks": 9,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.identity_effective_efficiency"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.identity_effective_efficiency",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.identity_effective_efficiency",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "effective_shifted",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.envelope_fields",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_fields",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "envelope_field_missing",
+      "n_failed_checks": 10,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.window_within_job_wall"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.window_within_job_wall",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s",
+        "result.window_within_job_wall"
+      ],
+      "mutant": "envelope_wall_below_window",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.item_caps_exceed_cores"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.item_caps_within_cores",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.item_caps_within_cores",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "item_cap_above_cores",
+      "n_failed_checks": 10,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.identity_waste",
+        "result.ledger_keys"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.ledger_keys",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.identity_waste",
+        "result.item_definitions_present",
+        "result.ledger_keys",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "ledger_key_dropped",
+      "n_failed_checks": 12,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.node_class_rule"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.node_class_rule",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.node_class_rule",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "memory_figure_crosses_threshold",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.item_0_invalid"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.items_finite",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.items_finite"
+      ],
+      "mutant": "nan_item_wall",
+      "n_failed_checks": 6,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.item_0_invalid"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.items_finite",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.items_finite"
+      ],
+      "mutant": "negative_item_cpu",
+      "n_failed_checks": 6,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.node_class_rule"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.node_class_rule",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.node_class_rule",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "node_class_flipped",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.identity_t_serial"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.identity_t_serial",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.identity_t_serial",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "t_serial_column_shifted",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.identity_utilisation",
+        "result.ratio_internal"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.identity_utilisation",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.identity_utilisation",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.ratio_internal",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "utilisation_scaled",
+      "n_failed_checks": 12,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.identity_waste"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.identity_waste",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.identity_waste",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "mutant": "waste_shifted",
+      "n_failed_checks": 11,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    },
+    {
+      "blocking_findings": [
+        "container_smoke.component_columns_not_reference_units",
+        "result.component_columns_not_reference_units",
+        "result.identity_effective_efficiency",
+        "result.identity_utilisation",
+        "result.identity_waste",
+        "result.window_covers_items"
+      ],
+      "claim_readiness": "NOT_READY",
+      "expected_check_failed": true,
+      "expected_failed_check": "result.window_covers_items",
+      "failed_checks": [
+        "container_smoke.envelope_present",
+        "container_smoke.item_definitions_present",
+        "container_smoke.node_class_record_present",
+        "container_smoke.unit_allocated_domain_s",
+        "container_smoke.unit_busy_domain_s",
+        "result.envelope_disclosed",
+        "result.identity_effective_efficiency",
+        "result.identity_utilisation",
+        "result.identity_waste",
+        "result.item_definitions_present",
+        "result.node_class_memory_unit",
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s",
+        "result.window_covers_items"
+      ],
+      "mutant": "window_below_items",
+      "n_failed_checks": 14,
+      "uncovered_failed_checks": [],
+      "verdict": "FAIL"
+    }
+  ],
+  "n_false_accepts": 0,
+  "n_mutants": 18,
+  "n_rejected": 18,
+  "schema": "tensorlbm.siteadapt.t14-hyb-audit.mutants/1"
+}

@@ -1,0 +1,478 @@
+{
+  "blocks": {
+    "result": {
+      "checks": [
+        {
+          "detail": "ledger object and non-empty item_summaries list are required",
+          "id": "result.structure",
+          "ok": true
+        },
+        {
+          "detail": "missing ledger keys: []",
+          "id": "result.ledger_keys",
+          "ok": true
+        },
+        {
+          "detail": "cores must be an integer >= 1",
+          "id": "result.cores_type",
+          "ok": true
+        },
+        {
+          "detail": "domains must be an integer >= 1",
+          "id": "result.domains_type",
+          "ok": true
+        },
+        {
+          "detail": "every item needs wall_s > 0 and cpu_s >= 0",
+          "id": "result.items_finite",
+          "ok": true
+        },
+        {
+          "detail": "window_s must be finite and > 0 (got 28.869750279933214)",
+          "id": "result.window_positive",
+          "ok": true
+        },
+        {
+          "detail": "window_s (28.869750) must cover the summed item walls (25.212865)",
+          "id": "result.window_covers_items",
+          "ok": true
+        },
+        {
+          "detail": "stored 0.3943987454721531 vs recomputed 0.394398745472",
+          "id": "result.identity_utilisation",
+          "ok": true
+        },
+        {
+          "detail": "stored 0.8733316054211302 vs recomputed 0.873331605421",
+          "id": "result.identity_effective_efficiency",
+          "ok": true
+        },
+        {
+          "detail": "stored 3.6568849198520184 vs recomputed 3.65688491985",
+          "id": "result.identity_waste",
+          "ok": true
+        },
+        {
+          "detail": "stored 25.212865360081196 vs recomputed 25.2128653601",
+          "id": "result.identity_t_serial",
+          "ok": true
+        },
+        {
+          "detail": "busy/allocated stored columns must reproduce the stored utilisation (busy=45.54477317 allocated=115.47900111973286 utilisation=0.3943987454721531)",
+          "id": "result.ratio_internal",
+          "ok": true
+        },
+        {
+          "detail": "stored 115.47900111973286 vs reference implementation 28.8697502799",
+          "id": "result.unit_allocated_domain_s",
+          "ok": false
+        },
+        {
+          "detail": "stored 45.54477317 vs reference implementation 11.3861932925",
+          "id": "result.unit_busy_domain_s",
+          "ok": false
+        },
+        {
+          "detail": "node_class must be one of ('fast', 'slow') (got 'slow')",
+          "id": "result.node_class_label",
+          "ok": true
+        },
+        {
+          "detail": "MemTotal_kb=1062022400 threshold_kb=560000000 -> slow (record 'slow', block 'slow')",
+          "id": "result.node_class_rule",
+          "ok": true
+        },
+        {
+          "detail": "reported 1062.0224 GB vs kernel-unit conversion 1087.510938 GB",
+          "id": "result.node_class_memory_unit",
+          "ok": false
+        },
+        {
+          "detail": "item definitions with thread caps are required to audit the denominator",
+          "id": "result.item_definitions_present",
+          "ok": true
+        },
+        {
+          "detail": "max item thread cap 4 must not exceed ledger cores 4",
+          "id": "result.item_caps_within_cores",
+          "ok": true
+        },
+        {
+          "detail": "no job envelope metadata accompanies this block",
+          "id": "result.envelope_present",
+          "ok": false
+        },
+        {
+          "detail": "instruction-set family is required (got 'loongarch64')",
+          "id": "result.arch_present",
+          "ok": true
+        }
+      ],
+      "findings": [
+        {
+          "blocking": true,
+          "check_ids": [
+            "result.unit_allocated_domain_s",
+            "result.unit_busy_domain_s"
+          ],
+          "detail": "the reference implementation stores allocated_domain_s = domains x window and busy_domain_s = cpu_total / cores (domain-seconds); this artifact stores core-seconds, i.e. both columns are larger by exactly the core count (allocated x4, busy x4).  The three headline columns agree, but any quantity that mixes the stored columns with waste_domain_s inherits the factor: waste as a percentage of allocated is 3.1667% from the stored columns against 12.6668% in reference units.",
+          "evidence": {
+            "cores": 4,
+            "reference_allocated_domain_s": 28.869750279933214,
+            "reference_busy_domain_s": 11.3861932925,
+            "stored_allocated_domain_s": 115.47900111973286,
+            "stored_busy_domain_s": 45.54477317,
+            "waste_pct_from_stored_columns": 3.166709864471746,
+            "waste_pct_reference_units": 12.666839457886985
+          },
+          "id": "result.component_columns_not_reference_units",
+          "severity": "high",
+          "title": "stored busy/allocated columns are not in the reference implementation's units"
+        },
+        {
+          "blocking": false,
+          "check_ids": [
+            "result.node_class_memory_unit"
+          ],
+          "detail": "the kernel reports MemTotal in kB (1024-byte units), so the decimal-GB value is MemTotal_kb x 1024 / 1e9 = 1087.510938 GB, not the reported 1062.022400 GB (relative error 2.3437%).  The class rule itself works in kB and is unaffected for the recorded hosts, but a consumer that applies a decimal-GB threshold to the reported field disagrees with the kB rule for MemTotal_kb in [546875000, 560000000).",
+          "evidence": {
+            "disagreement_band_kb": [
+              546875000.0,
+              560000000.0
+            ],
+            "mem_total_kb": 1062022400,
+            "rel_error": 0.023437499999999972,
+            "reported_gb_decimal": 1062.0224,
+            "true_gb_decimal": 1087.5109376
+          },
+          "id": "result.node_class_memory_unit",
+          "severity": "medium",
+          "title": "memory figure labelled as decimal GB is the kernel kB count over 1e6"
+        },
+        {
+          "blocking": false,
+          "check_ids": [],
+          "detail": "MemTotal_kb=1062022400 is 1.90x the threshold; the label is a memory-only heuristic and must not be read as a fleet batch class",
+          "evidence": {},
+          "id": "result.node_class_far_above_threshold",
+          "severity": "medium",
+          "title": "memory heuristic labels a host far above the threshold without a caveat"
+        },
+        {
+          "blocking": false,
+          "check_ids": [
+            "result.envelope_present"
+          ],
+          "detail": "allocation, job wall and queue wait are absent, so the ledger cannot be read as a job-level account",
+          "evidence": {},
+          "id": "result.envelope_missing",
+          "severity": "medium",
+          "title": "no job envelope metadata"
+        }
+      ],
+      "readiness": [
+        {
+          "detail": "node class must be recomputable from the record and its memory unit must be correct",
+          "id": "result.node_class_verifiable",
+          "ok": false
+        },
+        {
+          "detail": "item thread caps must be recorded and must not exceed the ledger core count",
+          "id": "result.item_caps_recorded",
+          "ok": true
+        },
+        {
+          "detail": "allocation, job wall, queue wait and return code must accompany the block",
+          "id": "result.envelope_metadata",
+          "ok": false
+        },
+        {
+          "detail": "cannot compare the ledger core count with an absent allocation",
+          "id": "result.cores_equal_allocation",
+          "ok": false
+        },
+        {
+          "detail": "the ledger must disclose the envelope account (envelope_core_s, envelope_busy_fraction)",
+          "id": "result.envelope_disclosed",
+          "ok": false
+        },
+        {
+          "detail": "the instruction-set family must be recorded with the timings",
+          "id": "result.arch_recorded",
+          "ok": true
+        }
+      ],
+      "readiness_reasons": [
+        "result.node_class_verifiable: node class must be recomputable from the record and its memory unit must be correct",
+        "result.envelope_metadata: allocation, job wall, queue wait and return code must accompany the block",
+        "result.cores_equal_allocation: cannot compare the ledger core count with an absent allocation",
+        "result.envelope_disclosed: the ledger must disclose the envelope account (envelope_core_s, envelope_busy_fraction)"
+      ],
+      "recomputed": {
+        "allocated_core_s": 115.47900111973286,
+        "busy_core_s": 45.54477317,
+        "cores": 4,
+        "domains": 1,
+        "effective_efficiency": 0.8733316054211302,
+        "item_thread_caps": [
+          4,
+          1
+        ],
+        "max_item_threads": 4,
+        "mem_total_gb_rel_error": 0.023437499999999972,
+        "mem_total_gb_reported": 1062.0224,
+        "mem_total_gb_true_decimal": 1087.5109376,
+        "reference_allocated_domain_s": 28.869750279933214,
+        "reference_busy_domain_s": 11.3861932925,
+        "rounded_transcription": false,
+        "t_serial_s": 25.212865360081196,
+        "unit_factor_allocated": 4.0,
+        "unit_factor_busy": 4.0,
+        "utilisation": 0.3943987454721531,
+        "waste_domain_s": 3.6568849198520184,
+        "waste_pct_from_stored_columns": 3.166709864471746,
+        "waste_pct_reference_units": 12.666839457886985,
+        "window_s": 28.869750279933214
+      },
+      "verdict": "FAIL"
+    }
+  },
+  "checks": [
+    {
+      "detail": "ledger object and non-empty item_summaries list are required",
+      "id": "result.structure",
+      "ok": true
+    },
+    {
+      "detail": "missing ledger keys: []",
+      "id": "result.ledger_keys",
+      "ok": true
+    },
+    {
+      "detail": "cores must be an integer >= 1",
+      "id": "result.cores_type",
+      "ok": true
+    },
+    {
+      "detail": "domains must be an integer >= 1",
+      "id": "result.domains_type",
+      "ok": true
+    },
+    {
+      "detail": "every item needs wall_s > 0 and cpu_s >= 0",
+      "id": "result.items_finite",
+      "ok": true
+    },
+    {
+      "detail": "window_s must be finite and > 0 (got 28.869750279933214)",
+      "id": "result.window_positive",
+      "ok": true
+    },
+    {
+      "detail": "window_s (28.869750) must cover the summed item walls (25.212865)",
+      "id": "result.window_covers_items",
+      "ok": true
+    },
+    {
+      "detail": "stored 0.3943987454721531 vs recomputed 0.394398745472",
+      "id": "result.identity_utilisation",
+      "ok": true
+    },
+    {
+      "detail": "stored 0.8733316054211302 vs recomputed 0.873331605421",
+      "id": "result.identity_effective_efficiency",
+      "ok": true
+    },
+    {
+      "detail": "stored 3.6568849198520184 vs recomputed 3.65688491985",
+      "id": "result.identity_waste",
+      "ok": true
+    },
+    {
+      "detail": "stored 25.212865360081196 vs recomputed 25.2128653601",
+      "id": "result.identity_t_serial",
+      "ok": true
+    },
+    {
+      "detail": "busy/allocated stored columns must reproduce the stored utilisation (busy=45.54477317 allocated=115.47900111973286 utilisation=0.3943987454721531)",
+      "id": "result.ratio_internal",
+      "ok": true
+    },
+    {
+      "detail": "stored 115.47900111973286 vs reference implementation 28.8697502799",
+      "id": "result.unit_allocated_domain_s",
+      "ok": false
+    },
+    {
+      "detail": "stored 45.54477317 vs reference implementation 11.3861932925",
+      "id": "result.unit_busy_domain_s",
+      "ok": false
+    },
+    {
+      "detail": "node_class must be one of ('fast', 'slow') (got 'slow')",
+      "id": "result.node_class_label",
+      "ok": true
+    },
+    {
+      "detail": "MemTotal_kb=1062022400 threshold_kb=560000000 -> slow (record 'slow', block 'slow')",
+      "id": "result.node_class_rule",
+      "ok": true
+    },
+    {
+      "detail": "reported 1062.0224 GB vs kernel-unit conversion 1087.510938 GB",
+      "id": "result.node_class_memory_unit",
+      "ok": false
+    },
+    {
+      "detail": "item definitions with thread caps are required to audit the denominator",
+      "id": "result.item_definitions_present",
+      "ok": true
+    },
+    {
+      "detail": "max item thread cap 4 must not exceed ledger cores 4",
+      "id": "result.item_caps_within_cores",
+      "ok": true
+    },
+    {
+      "detail": "no job envelope metadata accompanies this block",
+      "id": "result.envelope_present",
+      "ok": false
+    },
+    {
+      "detail": "instruction-set family is required (got 'loongarch64')",
+      "id": "result.arch_present",
+      "ok": true
+    }
+  ],
+  "claim_readiness": "NOT_READY",
+  "comparability": {
+    "arch_by_block": {
+      "result": "loongarch64"
+    },
+    "batch_class_claim_supported": false,
+    "node_class_by_block": {
+      "result": "slow"
+    },
+    "reason": "a batch-class claim needs two blocks with the same instruction-set family and different node classes",
+    "same_arch_opposite_class_pairs": []
+  },
+  "findings": [
+    {
+      "blocking": true,
+      "check_ids": [
+        "result.unit_allocated_domain_s",
+        "result.unit_busy_domain_s"
+      ],
+      "detail": "the reference implementation stores allocated_domain_s = domains x window and busy_domain_s = cpu_total / cores (domain-seconds); this artifact stores core-seconds, i.e. both columns are larger by exactly the core count (allocated x4, busy x4).  The three headline columns agree, but any quantity that mixes the stored columns with waste_domain_s inherits the factor: waste as a percentage of allocated is 3.1667% from the stored columns against 12.6668% in reference units.",
+      "evidence": {
+        "cores": 4,
+        "reference_allocated_domain_s": 28.869750279933214,
+        "reference_busy_domain_s": 11.3861932925,
+        "stored_allocated_domain_s": 115.47900111973286,
+        "stored_busy_domain_s": 45.54477317,
+        "waste_pct_from_stored_columns": 3.166709864471746,
+        "waste_pct_reference_units": 12.666839457886985
+      },
+      "id": "result.component_columns_not_reference_units",
+      "severity": "high",
+      "title": "stored busy/allocated columns are not in the reference implementation's units"
+    },
+    {
+      "blocking": false,
+      "check_ids": [
+        "result.envelope_present"
+      ],
+      "detail": "allocation, job wall and queue wait are absent, so the ledger cannot be read as a job-level account",
+      "evidence": {},
+      "id": "result.envelope_missing",
+      "severity": "medium",
+      "title": "no job envelope metadata"
+    },
+    {
+      "blocking": false,
+      "check_ids": [],
+      "detail": "MemTotal_kb=1062022400 is 1.90x the threshold; the label is a memory-only heuristic and must not be read as a fleet batch class",
+      "evidence": {},
+      "id": "result.node_class_far_above_threshold",
+      "severity": "medium",
+      "title": "memory heuristic labels a host far above the threshold without a caveat"
+    },
+    {
+      "blocking": false,
+      "check_ids": [
+        "result.node_class_memory_unit"
+      ],
+      "detail": "the kernel reports MemTotal in kB (1024-byte units), so the decimal-GB value is MemTotal_kb x 1024 / 1e9 = 1087.510938 GB, not the reported 1062.022400 GB (relative error 2.3437%).  The class rule itself works in kB and is unaffected for the recorded hosts, but a consumer that applies a decimal-GB threshold to the reported field disagrees with the kB rule for MemTotal_kb in [546875000, 560000000).",
+      "evidence": {
+        "disagreement_band_kb": [
+          546875000.0,
+          560000000.0
+        ],
+        "mem_total_kb": 1062022400,
+        "rel_error": 0.023437499999999972,
+        "reported_gb_decimal": 1062.0224,
+        "true_gb_decimal": 1087.5109376
+      },
+      "id": "result.node_class_memory_unit",
+      "severity": "medium",
+      "title": "memory figure labelled as decimal GB is the kernel kB count over 1e6"
+    }
+  ],
+  "n_blocking_findings": 1,
+  "n_checks": 21,
+  "n_failed_checks": 4,
+  "n_findings": 4,
+  "not_run": [
+    "the audited artifact was not re-executed on its original host class",
+    "checkpoint resume bit-identity was not re-verified",
+    "prose claims in the accompanying document were not machine-checked"
+  ],
+  "readiness": [
+    {
+      "detail": "node class must be recomputable from the record and its memory unit must be correct",
+      "id": "result.node_class_verifiable",
+      "ok": false
+    },
+    {
+      "detail": "item thread caps must be recorded and must not exceed the ledger core count",
+      "id": "result.item_caps_recorded",
+      "ok": true
+    },
+    {
+      "detail": "allocation, job wall, queue wait and return code must accompany the block",
+      "id": "result.envelope_metadata",
+      "ok": false
+    },
+    {
+      "detail": "cannot compare the ledger core count with an absent allocation",
+      "id": "result.cores_equal_allocation",
+      "ok": false
+    },
+    {
+      "detail": "the ledger must disclose the envelope account (envelope_core_s, envelope_busy_fraction)",
+      "id": "result.envelope_disclosed",
+      "ok": false
+    },
+    {
+      "detail": "the instruction-set family must be recorded with the timings",
+      "id": "result.arch_recorded",
+      "ok": true
+    },
+    {
+      "detail": "the artifact verdict must be PASS",
+      "id": "document.verdict_pass",
+      "ok": false
+    }
+  ],
+  "readiness_reasons": [
+    "result.node_class_verifiable: node class must be recomputable from the record and its memory unit must be correct",
+    "result.envelope_metadata: allocation, job wall, queue wait and return code must accompany the block",
+    "result.cores_equal_allocation: cannot compare the ledger core count with an absent allocation",
+    "result.envelope_disclosed: the ledger must disclose the envelope account (envelope_core_s, envelope_busy_fraction)",
+    "document.verdict_pass: the artifact verdict must be PASS"
+  ],
+  "schema": "tensorlbm.siteadapt.t14-hyb-audit/1",
+  "static_scan": null,
+  "tool": "theme-siteadapt-1231-1342-79_t14_hyb_audit",
+  "verdict": "FAIL"
+}

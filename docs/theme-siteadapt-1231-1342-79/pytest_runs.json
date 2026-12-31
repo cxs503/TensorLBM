@@ -1,0 +1,55 @@
+{
+  "command": "python3 -m pytest tests/test_theme-siteadapt-1231-1342-79_t14_hyb_audit.py -q -p no:cacheprovider",
+  "container_driver": {
+    "assertions_passed": 38,
+    "assertions_total": 38,
+    "includes": [
+      "committed-evidence identities",
+      "reference cross-check",
+      "18 evidence mutants",
+      "repaired control",
+      "readiness-axis mutants",
+      "CLI exit codes",
+      "container micro re-run end to end"
+    ],
+    "note": "the assertion battery of the test module executed by a container driver, because the local compute gate blocks pytest invocations in the editing container"
+  },
+  "note": "job identifiers, host names and remote paths are deliberately omitted from this file",
+  "queue_runs": [
+    {
+      "job_rc": 1,
+      "note": "first submission: the job scratch directory was full, so the pytest output file could not be written and the job failed before any test ran",
+      "pytest_rc": 1,
+      "run": "A",
+      "summary": null
+    },
+    {
+      "errors": [
+        "the two micro re-run tests: the harness subprocess could not import the package (the interpreter lacks datetime.UTC, which the project declares as a minimum)"
+      ],
+      "job_rc": 0,
+      "note": "default interpreter of that host is below the minimum the package declares, so the micro re-run could not import the package",
+      "pytest_rc": 1,
+      "run": "B",
+      "summary": "35 passed, 2 warnings, 2 errors in 7.60s"
+    },
+    {
+      "errors": [
+        "the two micro re-run tests: the harness subprocess could not import the package (the interpreter lacks datetime.UTC, which the project declares as a minimum)"
+      ],
+      "job_rc": 0,
+      "note": "interpreter probe selected the same default interpreter; same outcome as run B",
+      "pytest_rc": 1,
+      "run": "C",
+      "summary": "35 passed, 2 warnings, 2 errors in 7.02s"
+    },
+    {
+      "job_rc": 0,
+      "note": "host whose interpreter satisfies the declared minimum: the full suite including the micro re-run ran",
+      "pytest_rc": 0,
+      "run": "D",
+      "summary": "37 passed in 15.44s"
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.t14-hyb-audit.pytest-runs/1"
+}

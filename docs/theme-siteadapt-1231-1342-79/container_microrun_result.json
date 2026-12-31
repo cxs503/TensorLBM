@@ -1,0 +1,78 @@
+{
+  "affinity_cpus": 128,
+  "arch": "loongarch64",
+  "cores": 4,
+  "domains": 1,
+  "item_summaries": [
+    {
+      "cls": "suboff",
+      "cpu_s": 31.555600000000002,
+      "finite": true,
+      "id": "suboff_L24_P1_s100",
+      "mlups": 5.581,
+      "ms_per_step": 64.506,
+      "type": "suboff",
+      "wall_s": 11.1876027174294
+    },
+    {
+      "cls": "gemm",
+      "cpu_s": 13.98917317,
+      "gflops": 7.655769815922567,
+      "id": "gemm_fp64_1024",
+      "iters": 50,
+      "n": 1024,
+      "type": "gemm",
+      "wall_s": 14.025262642651796
+    }
+  ],
+  "items": [
+    {
+      "cls": "suboff",
+      "id": "suboff_L24_P1_s100",
+      "params": {
+        "L": 24.0,
+        "P": 1,
+        "eps": 0.5,
+        "pin": "none",
+        "re": 1000.0,
+        "steps": 100,
+        "threads": 4,
+        "u_in": 0.06,
+        "warm": 10
+      },
+      "type": "suboff"
+    },
+    {
+      "cls": "gemm",
+      "id": "gemm_fp64_1024",
+      "params": {
+        "dtype": "float64",
+        "iters": 50,
+        "n": 1024
+      },
+      "type": "gemm"
+    }
+  ],
+  "ledger": {
+    "allocated_domain_s": 115.47900111973286,
+    "busy_domain_s": 45.54477317,
+    "cores": 4,
+    "domains": 1,
+    "effective_efficiency": 0.8733316054211302,
+    "t_serial_s": 25.212865360081196,
+    "utilisation": 0.3943987454721531,
+    "waste_domain_s": 3.6568849198520184,
+    "window_s": 28.869750279933214
+  },
+  "node_class": "slow",
+  "node_class_record": {
+    "affinity_cpus": 128,
+    "mem_total_gb_decimal": 1062.0224,
+    "mem_total_kb": 1062022400,
+    "node_class": "slow",
+    "rule": "MemTotal_kb >= 560000000 -> slow; otherwise fast",
+    "threshold_kb": 560000000
+  },
+  "resumed_from_checkpoint": false,
+  "schema": "tensorlbm.siteadapt.t14-hyb-retest/1"
+}
