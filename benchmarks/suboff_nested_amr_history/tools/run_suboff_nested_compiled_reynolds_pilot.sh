@@ -37,7 +37,7 @@ export TENSORLBM_WALL_FORCE_DIRECTION_CHUNK=4
 export TENSORLBM_LOW_MEMORY_WALL_MACROSCOPIC=1
 export TENSORLBM_COMPILE_NATURAL_KBC=1
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 arguments=("$level" "$gpu" "$result_dir")
 if [[ -n $wait_for_pid ]]; then
   arguments+=("$wait_for_pid")

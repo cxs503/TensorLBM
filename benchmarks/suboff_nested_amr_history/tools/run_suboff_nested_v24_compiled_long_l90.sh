@@ -14,5 +14,5 @@ export TENSORLBM_COMPILE_NATURAL_KBC=1
 # violated this scaling and overpredicted its mean wall shear.
 export TENSORLBM_STRESS_EXCHANGE_DISTANCE=8.4375
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh" "$@"

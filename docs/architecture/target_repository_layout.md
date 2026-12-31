@@ -599,6 +599,11 @@ The [m407 and actuator-disk tools ledger](migrations/m407-triage-and-actuator-di
 archives both three-tool campaigns under development, links their original
 checksums and retained evidence, and records the missing replay inputs.
 
+The [SUBOFF nested launcher follow-up ledger](migrations/suboff-nested-launcher-followup-2027-01-01.json)
+places eight more launchers with the existing nested-AMR Benchmark and records
+their argument-preserving entry points, original checksums and remaining restart
+dependencies.
+
 The [SUBOFF checkpoint retrieval ledger](migrations/suboff-checkpoint-pinned-retrieval-2026-12-07.json)
 records the verified commit-pinned download and strict CPU loading. The
 published path under `models/` stays in place pending original-data inference

@@ -141,3 +141,20 @@ The V3 equivalent-level, V4 continuation and V12 four-level L90 launchers
 live in [tools](tools/). Existing callers in `scripts/` still use their published
 commands. The [migration ledger](../../docs/architecture/migrations/suboff-nested-launcher-chain-2026-12-30.json) records the original
 files, compatibility commands, and hardware and checkpoint requirements.
+
+## Scaled-level, allocation and compiled-Re launchers
+
+The V10, V11, V13, V16, V23, V24 and V29 entry points and the generic compiled
+Reynolds pilot are in [tools/](tools/). The existing positional arguments and
+environment overrides still apply. CPU preflight imports the checkout package
+without starting the solver. For example, from the repository root:
+
+```bash
+TENSORLBM_PREFLIGHT_ONLY=1 TENSORLBM_PYTHON=python3 \
+  bash benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v23_re200k_compiled_l90.sh L90 0
+```
+
+The [follow-up migration ledger](../../docs/architecture/migrations/suboff-nested-launcher-followup-2027-01-01.json)
+maps each former command to its current path and pins the original bytes.
+The V30 continuation entry point stays in `scripts/` until its original V23
+checkpoint and restart environment are available.

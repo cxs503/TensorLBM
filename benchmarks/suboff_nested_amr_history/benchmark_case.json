@@ -75,7 +75,15 @@
     "benchmarks/suboff_nested_amr_history/inspect_suboff_checkpoint.py",
     "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v3_equivalent_level.sh",
     "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v4_continuation_level.sh",
-    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh"
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v12_four_level_l90.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v10_scaled_level.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v11_scaled_wall_level.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v13_mass_conservative_l90.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v16_aff8_allocation_probe.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v23_re200k_compiled_l90.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v24_compiled_long_l90.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v29_re200k_scaled_wall_l90.sh",
+    "benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_compiled_reynolds_pilot.sh"
   ],
   "config": [],
   "documentation": [
@@ -386,6 +394,7 @@
     "docs/evidence/wall-traction-source-moment-audit-r1.json",
     "docs/architecture/migrations/engineering-evidence-ownership-2026-12-01.json",
     "docs/architecture/migrations/suboff-sgs-force-inspectors-2026-12-15.json",
-    "docs/architecture/migrations/suboff-nested-launcher-chain-2026-12-30.json"
+    "docs/architecture/migrations/suboff-nested-launcher-chain-2026-12-30.json",
+    "docs/architecture/migrations/suboff-nested-launcher-followup-2027-01-01.json"
   ]
 }
