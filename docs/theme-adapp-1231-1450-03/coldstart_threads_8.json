@@ -1,0 +1,158 @@
+{
+  "part": "coldstart",
+  "command": "python examples/theme-adapp-1231-1231-59_ad_micro_bench.py --out <tmp>",
+  "thread_cap_note": "every run sets OMP_NUM_THREADS explicitly; the first group is the audit thread cap",
+  "wall_limit_s": 10.0,
+  "group": "threads_8",
+  "omp_num_threads": 8,
+  "primary": true,
+  "runs": [
+    {
+      "wall_s": 8.268184009939432,
+      "rc": 0,
+      "maxrss_kb": 2115744,
+      "user_s": 16.928952,
+      "sys_s": 3.161854,
+      "total_s": 1.247219979763031,
+      "forward_s": 0.42028946056962013,
+      "backward_s": 0.8269305191934109,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 8.712032530456781,
+      "rc": 0,
+      "maxrss_kb": 2020336,
+      "user_s": 17.485386,
+      "sys_s": 2.044651,
+      "total_s": 0.9525327384471893,
+      "forward_s": 0.3877601586282253,
+      "backward_s": 0.564772579818964,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 9.243372149765491,
+      "rc": 0,
+      "maxrss_kb": 1954320,
+      "user_s": 18.063423,
+      "sys_s": 1.822002,
+      "total_s": 1.1887005232274532,
+      "forward_s": 0.4002280905842781,
+      "backward_s": 0.7884724326431751,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 8.129849530756474,
+      "rc": 0,
+      "maxrss_kb": 2040272,
+      "user_s": 15.61829,
+      "sys_s": 1.205544,
+      "total_s": 0.9319351427257061,
+      "forward_s": 0.37955938279628754,
+      "backward_s": 0.5523757599294186,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 6.184412680566311,
+      "rc": 0,
+      "maxrss_kb": 1905904,
+      "user_s": 13.444792,
+      "sys_s": 0.978992,
+      "total_s": 0.9054898284375668,
+      "forward_s": 0.393167357891798,
+      "backward_s": 0.5123224705457687,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 7.339783497154713,
+      "rc": 0,
+      "maxrss_kb": 1938704,
+      "user_s": 14.865067,
+      "sys_s": 1.713336,
+      "total_s": 0.9316927120089531,
+      "forward_s": 0.3787175714969635,
+      "backward_s": 0.5529751405119896,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    },
+    {
+      "wall_s": 6.795383989810944,
+      "rc": 0,
+      "maxrss_kb": 1839744,
+      "user_s": 13.107455,
+      "sys_s": 1.179002,
+      "total_s": 0.7577011212706566,
+      "forward_s": 0.27153367921710014,
+      "backward_s": 0.48616744205355644,
+      "verdict": "PASS",
+      "rel_err": 1.5348324781757233e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "summary": {
+    "n_runs": 7,
+    "all_rc_zero": true,
+    "wall_s": {
+      "n": 7,
+      "min": 6.184412680566311,
+      "median": 8.129849530756474,
+      "max": 9.243372149765491
+    },
+    "total_s": {
+      "n": 7,
+      "min": 0.7577011212706566,
+      "median": 0.9319351427257061,
+      "max": 1.247219979763031
+    },
+    "maxrss_kb": {
+      "n": 7,
+      "min": 1839744,
+      "median": 1954320,
+      "max": 2115744
+    },
+    "wall_all_le_limit": true,
+    "total_s_all_le_limit": true,
+    "fd_and_import_overhead_s_median": 7.197914388030767,
+    "import_baseline_maxrss_kb": 721696,
+    "rollout_own_rss_kb_median": 1232624
+  },
+  "import_baseline": {
+    "wall_s": 4.64357415959239,
+    "rc": 0,
+    "maxrss_kb": 721696,
+    "stdout_tail": [
+      "717568"
+    ]
+  }
+}

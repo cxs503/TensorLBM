@@ -1,0 +1,57 @@
+{
+  "part": "mutation",
+  "id": "M4",
+  "kind": "ad-only",
+  "description": "AD path detaches the solid weight of the loss (direct geometry term lost)",
+  "mults": null,
+  "runner": "hardened",
+  "result": {
+    "mode": "hardened_run()",
+    "record": {
+      "case": "ad_micro_bench",
+      "L": 12.0,
+      "n_steps": 10,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "rho0": 1.0,
+      "dtype": "float64",
+      "device": "cpu",
+      "fd_h": 0.001,
+      "rel_err_max": 0.0001,
+      "forward_s": 0.40409182012081146,
+      "backward_s": 0.7655135169625282,
+      "total_s": 1.1696053370833397,
+      "cd": 17.405211672980137,
+      "ad_grad": 8.526797972037826,
+      "fd_grad": -8.01816676634104,
+      "rel_err": 1.9403490961830272,
+      "verdict": "FAIL",
+      "grad_is_none": false,
+      "mults_used_fd": [],
+      "wall_full_s": 2.127198088914156,
+      "peak_rss_kb": 2090912.0
+    },
+    "error": null
+  },
+  "wall_s": 2.127198088914156,
+  "process_peak_rss_kb": 2090912.0,
+  "threads": 8,
+  "gate": {
+    "verdict": "FAIL",
+    "checks": {
+      "rel_err_below_threshold": false,
+      "gradient_present_and_nonzero": true,
+      "pinned_cd": true,
+      "pinned_ad_grad": false,
+      "pinned_fd_grad": true,
+      "strict_schema": true,
+      "wall_le_limit": true,
+      "peak_rss_recorded": true
+    },
+    "failed": [
+      "pinned_ad_grad",
+      "rel_err_below_threshold"
+    ],
+    "pinned_skipped": false
+  }
+}

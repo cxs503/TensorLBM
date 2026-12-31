@@ -1,0 +1,428 @@
+{
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "blocking": true,
+      "title": "The gate is blind to common-mode defects: any change that hits the AD and FD paths identically passes",
+      "claim": "The subject is the CI regression guard of the differentiable SUBOFF fast path (T13: 'micro benchmark + result schema, against regressions').",
+      "evidence": {
+        "control": {
+          "cd": 17.405211672980137,
+          "ad_grad": -8.01815445981716,
+          "rel_err": 1.5348324781757233e-06
+        },
+        "rows": [
+          {
+            "id": "M1",
+            "description": "drag normalisation multiplied by 2 (the missing-q*L^2 defect class)",
+            "cd": 34.810423345960274,
+            "cd_rel_change_vs_control": 1.0,
+            "ad_grad_rel_change_vs_control": 1.0,
+            "ad_grad": -16.03630891963432,
+            "fd_grad": -16.03633353268208,
+            "rel_err": 1.5348324781757233e-06,
+            "subject_verdict": "PASS",
+            "hardened_failed_checks": [
+              "pinned_ad_grad",
+              "pinned_cd",
+              "pinned_fd_grad"
+            ]
+          },
+          {
+            "id": "M2",
+            "description": "Reynolds number 5 % off (relaxation time changes in both paths)",
+            "cd": 17.40369631324738,
+            "cd_rel_change_vs_control": -8.706356241039437e-05,
+            "ad_grad_rel_change_vs_control": -5.625179897439381e-05,
+            "ad_grad": -8.01770342420434,
+            "fd_grad": -8.017715729652153,
+            "rel_err": 1.5347846087163978e-06,
+            "subject_verdict": "PASS",
+            "hardened_failed_checks": [
+              "pinned_ad_grad",
+              "pinned_cd",
+              "pinned_fd_grad"
+            ]
+          },
+          {
+            "id": "M3",
+            "description": "force functional uses the squared solid weight",
+            "cd": 2.3558985251373863,
+            "cd_rel_change_vs_control": -0.8646440750390479,
+            "ad_grad_rel_change_vs_control": -0.7964789097610393,
+            "ad_grad": -1.631863537366373,
+            "fd_grad": -1.6318647628292826,
+            "rel_err": 7.509591834932962e-07,
+            "subject_verdict": "PASS",
+            "hardened_failed_checks": [
+              "pinned_ad_grad",
+              "pinned_cd",
+              "pinned_fd_grad"
+            ]
+          }
+        ],
+        "pin_rtol": 1e-09
+      },
+      "impact": "A drag-normalisation defect of the missing-q*L^2 class, a viscosity/relaxation-time change or a changed force functional moves cd and the gradient (relative change of cd against the control: M1 1.00e+00, M2 -8.71e-05, M3 -8.65e-01) while the AD-vs-FD relative error stays at the control value, so the subject reports PASS. The guard cannot protect the SUBOFF confirm run against this defect class.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py mutation --out <dir> --id M1 --runner audited",
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py mutation --out <dir> --id M1 --runner hardened"
+      ],
+      "remediation": "Pin cd, ad_grad and fd_grad of the default case against the committed values inside the gate (relative tolerance 1e-09 is sufficient: the largest cross-thread drift of the primary quantities measured here is 2.215e-13). The hardened gate in the audit tool does this and rejects all three mutations."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "blocking": false,
+      "title": "The declared result schema is orphaned and open: no gate loads it, and it accepts extra properties and negative times",
+      "claim": "The subject ships docs/schemas/ad_micro_bench_result.json as the result contract, and a test is named test_micro_bench_output_schema.",
+      "evidence": {
+        "additionalProperties": "absent",
+        "numeric_properties": 14,
+        "numeric_properties_without_bounds": 14,
+        "schema_referenced_by_subject_script": false,
+        "schema_referenced_by_subject_test": false,
+        "repo_files_referencing_schema": [
+          "tools/theme-adapp-1231-1450-03_micro_bench_audit.py"
+        ],
+        "probes_accepted_by_schema": [
+          "extra_property_peak_rss_mb",
+          "negative_total_s"
+        ],
+        "probes_accepted_by_subject_key_presence_test": [
+          "extra_property_peak_rss_mb",
+          "wrong_type_n_steps_string",
+          "negative_total_s",
+          "illegal_verdict_OK"
+        ],
+        "probes_rejected_by_strict_schema": [
+          "extra_property_peak_rss_mb",
+          "wrong_type_n_steps_string",
+          "negative_total_s",
+          "illegal_verdict_OK"
+        ]
+      },
+      "impact": "A result file with an unknown field, a negative wall time or an illegal verdict is never rejected: the script writes the JSON without validation and the test only checks that the required keys exist. The schema file is documentation, not a contract.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py schema --out <dir>"
+      ],
+      "remediation": "Validate the record against a closed schema (additionalProperties false, numeric bounds) in the script before writing and in a test; the audit's strict schema rejects all four probe documents and accepts the control record."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "blocking": false,
+      "title": "The '<=10 s' claim is not measured by the artifact and fails at the runner's default thread count",
+      "claim": "The merge commit message and the T13 topic state a CI-friendly budget of 10 s; the test asserts result['total_s'] < 10.",
+      "evidence": {
+        "groups": {
+          "threads_1": {
+            "omp_num_threads": 1,
+            "n_runs": 3,
+            "wall_min": 7.827171362936497,
+            "wall_median": 7.857815440744162,
+            "wall_max": 8.010745588690042,
+            "total_s_median": 2.044152956455946,
+            "overhead_median_s": 5.813662484288216,
+            "wall_all_le_limit": true
+          },
+          "threads_2": {
+            "omp_num_threads": 2,
+            "n_runs": 3,
+            "wall_min": 6.62242479249835,
+            "wall_median": 7.462888039648533,
+            "wall_max": 7.590339090675116,
+            "total_s_median": 1.2482002191245556,
+            "overhead_median_s": 6.214687820523977,
+            "wall_all_le_limit": true
+          },
+          "threads_4": {
+            "omp_num_threads": 4,
+            "n_runs": 3,
+            "wall_min": 6.989136289805174,
+            "wall_median": 7.340940818190575,
+            "wall_max": 7.638103149831295,
+            "total_s_median": 1.2386651784181595,
+            "overhead_median_s": 6.102275639772415,
+            "wall_all_le_limit": true
+          },
+          "threads_8": {
+            "omp_num_threads": 8,
+            "n_runs": 7,
+            "wall_min": 6.184412680566311,
+            "wall_median": 8.129849530756474,
+            "wall_max": 9.243372149765491,
+            "total_s_median": 0.9319351427257061,
+            "overhead_median_s": 7.197914388030767,
+            "wall_all_le_limit": true
+          },
+          "threads_128": {
+            "omp_num_threads": 128,
+            "n_runs": 1,
+            "wall_min": 14.966339100152254,
+            "wall_median": 14.966339100152254,
+            "wall_max": 14.966339100152254,
+            "total_s_median": 5.56215437874198,
+            "overhead_median_s": 9.404184721410275,
+            "wall_all_le_limit": false
+          }
+        },
+        "groups_over_limit": [
+          "threads_128"
+        ],
+        "committed_total_s": 5.521858997642994,
+        "primary_group": "threads_8",
+        "primary_wall_max": 9.243372149765491,
+        "wall_limit_s": 10.0
+      },
+      "impact": "total_s covers the forward and backward of the AD path only. The whole script (imports, kernel setup, two FD rollouts) is several times longer, and at the runner's default thread count it exceeds the 10 s budget. The test's assertion is on the weaker quantity, so the claim and the gate are not the same thing.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out <dir> --threads 8 --n 7",
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out <dir> --threads 128 --n 1"
+      ],
+      "remediation": "Measure and gate the whole-script wall time, record the thread count with it, and state in the docstring whether the budget is for the AD path or for the script."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "blocking": false,
+      "title": "A zero-gradient regression has no verdict: the subject crashes with an unrelated traceback and the rel_err rule alone would pass it",
+      "claim": "The gate is rel_err < rel_err_max with rel_err = |ad - fd| / max(|ad|, 1e-30).",
+      "evidence": {
+        "subject_error": {
+          "type": "AttributeError",
+          "message": "'NoneType' object has no attribute 'detach'"
+        },
+        "hardened_record_rel_err": 0.0,
+        "hardened_record_grad_is_none": true,
+        "hardened_failed_checks": [
+          "gradient_present_and_nonzero",
+          "pinned_ad_grad",
+          "pinned_fd_grad"
+        ]
+      },
+      "impact": "When the objective stops depending on the parameter both gradients vanish and the rel_err rule evaluates 0 < threshold, i.e. a vacuous PASS; the subject happens to crash one line earlier on the missing .grad attribute, so the outcome is a non-zero exit without a diagnosable verdict.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py mutation --out <dir> --id M7 --runner audited"
+      ],
+      "remediation": "Fail explicitly when the gradient is missing or exactly zero (the hardened gate does)."
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "blocking": false,
+      "title": "The FD reference drops non-default multipliers (latent: not reachable through the script's current API)",
+      "claim": "_cd_for(mults, cfg) is the FD reference of the benchmark.",
+      "evidence": {
+        "mults": {
+          "nose_len_mult": 1.1
+        },
+        "ad_grad": -7.968965580814026,
+        "fd_grad_subject_path": -8.01816676634104,
+        "fd_grad_control_case": -8.01816676634104,
+        "fd_grad_corrected": -7.968976633112135,
+        "rel_err_subject_path": 0.006174099389445158,
+        "rel_err_corrected": 1.3869175361134873e-06,
+        "verdict_subject_rule": "FAIL",
+        "verdict_corrected_rule": "PASS"
+      },
+      "impact": "With a non-default multiplier set the FD path evaluates the default geometry while the AD path uses the multiplier, so the reported rel_err compares two different hulls and the gate fails spuriously. run_micro_bench does not expose mults today, so the defect is latent.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py mutation --out <dir> --id M6 --runner audited"
+      ],
+      "remediation": "Build the FD geometry from {**cfg.mults, PARAM: x0 +/- h} (the hardened runner does)."
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "blocking": false,
+      "title": "No memory number is reported although the case is not micro in memory",
+      "claim": "The AD board requires performance claims to carry wall-clock ratio and peak memory; the subject reports forward_s, backward_s and total_s only.",
+      "evidence": {
+        "memory_field_in_schema": false,
+        "schema_numeric_properties": [
+          "L",
+          "ad_grad",
+          "backward_s",
+          "cd",
+          "fd_grad",
+          "fd_h",
+          "forward_s",
+          "n_steps",
+          "re",
+          "rel_err",
+          "rel_err_max",
+          "rho0",
+          "total_s",
+          "u_in"
+        ],
+        "groups": {
+          "threads_1": {
+            "omp_num_threads": 1,
+            "maxrss_kb_median": 1826128,
+            "maxrss_kb_max": 1942432,
+            "import_baseline_maxrss_kb": 480432,
+            "rollout_own_rss_kb_median": 1345696
+          },
+          "threads_2": {
+            "omp_num_threads": 2,
+            "maxrss_kb_median": 1777920,
+            "maxrss_kb_max": 1961152,
+            "import_baseline_maxrss_kb": 516560,
+            "rollout_own_rss_kb_median": 1261360
+          },
+          "threads_4": {
+            "omp_num_threads": 4,
+            "maxrss_kb_median": 1877216,
+            "maxrss_kb_max": 1921504,
+            "import_baseline_maxrss_kb": 596256,
+            "rollout_own_rss_kb_median": 1280960
+          },
+          "threads_8": {
+            "omp_num_threads": 8,
+            "maxrss_kb_median": 1954320,
+            "maxrss_kb_max": 2115744,
+            "import_baseline_maxrss_kb": 721696,
+            "rollout_own_rss_kb_median": 1232624
+          },
+          "threads_128": {
+            "omp_num_threads": 128,
+            "maxrss_kb_median": 5131312,
+            "maxrss_kb_max": 5131312,
+            "import_baseline_maxrss_kb": 1076016,
+            "rollout_own_rss_kb_median": 4055296
+          }
+        }
+      },
+      "impact": "The process peak of the default case is dominated by the rollout itself (process peak minus the import-only baseline), not by the interpreter, and it grows strongly with the thread count. Without a reported number a memory regression of the differentiable step is invisible to this gate.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py coldstart --out <dir> --threads 8 --n 7"
+      ],
+      "remediation": "Record the subprocess peak RSS (and the import baseline) next to the timings."
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "blocking": false,
+      "title": "Three of the four tests do not test a regression",
+      "claim": "The subject ships 4 tests; the commit message states '4 tests PASS'.",
+      "evidence": {
+        "counts": {
+          "passed": 4
+        },
+        "wall_s": 14.285681188106537,
+        "best_fd2_rel_err": 1.0294630223975859e-07,
+        "best_fd4_rel_err": 1.0319835816594502e-08,
+        "strict_threshold_used_by_fail_test": 1e-10
+      },
+      "impact": "test_micro_bench_output_schema checks key presence only (it never loads the schema), test_micro_bench_json_serialization is a dict round-trip, and test_micro_bench_fail_on_strict_threshold asserts FAIL at a threshold below the FD accuracy floor, so it exercises the comparison operator rather than a degraded gradient. Only test_micro_bench_pass carries a substantive assertion, and its timing bound is a non-deterministic quantity.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py pytest --out <dir> --target subject"
+      ],
+      "remediation": "Replace the threshold trick with a real gradient-degradation injection (the audit's M4/M5 mutations) and validate the record against the schema."
+    },
+    {
+      "id": "F8",
+      "severity": "info",
+      "blocking": false,
+      "title": "The committed values reproduce to rounding level, not bitwise, across thread counts",
+      "claim": "The committed evidence JSON holds cd, ad_grad, fd_grad and rel_err.",
+      "evidence": {
+        "committed": {
+          "cd": 17.40521167298014,
+          "ad_grad": -8.018154459817154,
+          "fd_grad": -8.018166766342816,
+          "rel_err": 1.5348327003822083e-06
+        },
+        "worst_rel_diff_by_key": {
+          "cd": 2.0411780939818936e-16,
+          "ad_grad": 6.646255749882717e-16,
+          "fd_grad": 2.2154151830025712e-13,
+          "rel_err": 1.447757041768374e-07
+        },
+        "thread_counts_bitwise_equal": [],
+        "threads_tested": [
+          8,
+          1,
+          2,
+          4
+        ]
+      },
+      "impact": "The pre-declared expectation was bitwise equality. The primary quantities drift by at most a few units in the last place, far below any gate; rel_err itself is a difference of nearly equal numbers, so its relative drift is amplified but still six orders below the threshold. No consequence for the verdict; the record should say 'reproduces to rounding level'.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py repro --out <dir>"
+      ],
+      "remediation": "State the reproduction tolerance explicitly next to the committed evidence."
+    },
+    {
+      "id": "F9",
+      "severity": "info",
+      "blocking": false,
+      "title": "The FD reference is sound at the subject's step size; the pre-declared order window was not asymptotic",
+      "claim": "The subject compares AD against one central difference at h = 1e-3 with a 1e-4 threshold.",
+      "evidence": {
+        "rel_err_at_subject_h": 1.5348324781757233e-06,
+        "gate_margin_at_subject_h": 65.15369033554617,
+        "best_fd2": {
+          "h": 0.0001,
+          "rel_err": 1.0294630223975859e-07,
+          "fd2": -8.018155285256512
+        },
+        "best_fd4": {
+          "h": 0.001,
+          "rel_err": 1.0319835816594502e-08,
+          "fd4": -8.018154542563197
+        },
+        "slope_fd2_predeclared_window": 1.6043557793597147,
+        "slope_fd2_asymptotic_window": 1.9143630678481294,
+        "slope_fd4_asymptotic_window": 3.69728791161431,
+        "central_rel_dev_at_nominal": 1.302820191616131e-07,
+        "second_difference_max_over_median": 1.0321277504039246
+      },
+      "impact": "The pre-declared expectation (order 2 over h >= 1e-2) is not met: that window is outside the asymptotic regime because a 1e-2 multiplier change moves the hull by about the SDF blur width. Inside 3e-4..3e-3 the second-order stencil converges at the expected order and the fourth-order stencil at about fourth order. The gate margin at the subject's step is ample.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py ladder --out <dir>",
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py kink --out <dir> --n 81"
+      ],
+      "remediation": "None required; a fourth-order stencil at the same h would tighten the check by two orders."
+    },
+    {
+      "id": "F10",
+      "severity": "info",
+      "blocking": false,
+      "title": "The micro case is under-resolved: no cell reaches a solid weight of one half",
+      "claim": "The default case is L=12, 10 steps, Re=1000, fp64.",
+      "evidence": {
+        "grid": [
+          25,
+          25,
+          72
+        ],
+        "solid_weight_max": 0.49650500938712916,
+        "cells_solid_gt_half": 0,
+        "cells_solid_gt_0": 25736,
+        "band_plan_bb": [
+          [
+            0,
+            25
+          ],
+          [
+            0,
+            25
+          ],
+          [
+            3,
+            46
+          ]
+        ]
+      },
+      "impact": "At this resolution the soft hull is a faint blur, so cd and the gradient are startup-transient numbers of an under-resolved geometry. They are valid as a pinned smoke reference and must not be read as a physical resistance coefficient.",
+      "reproduction": [
+        "PYTHONPATH=src python3 tools/theme-adapp-1231-1450-03_micro_bench_audit.py kink --out <dir> --n 81"
+      ],
+      "remediation": "Say so in the benchmark docstring next to the pinned values."
+    }
+  ],
+  "count": 10
+}

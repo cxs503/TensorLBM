@@ -1,0 +1,62 @@
+{
+  "part": "coldstart",
+  "command": "python examples/theme-adapp-1231-1231-59_ad_micro_bench.py --out <tmp>",
+  "thread_cap_note": "every run sets OMP_NUM_THREADS explicitly; the first group is the audit thread cap",
+  "wall_limit_s": 10.0,
+  "group": "threads_128",
+  "omp_num_threads": 128,
+  "primary": true,
+  "runs": [
+    {
+      "wall_s": 14.966339100152254,
+      "rc": 0,
+      "maxrss_kb": 5131312,
+      "user_s": 341.627157,
+      "sys_s": 67.473581,
+      "total_s": 5.56215437874198,
+      "forward_s": 2.4774519987404346,
+      "backward_s": 3.084702380001545,
+      "verdict": "PASS",
+      "rel_err": 1.5348327003822083e-06,
+      "stdout_tail": [
+        "Rel Err: 1.53e-06 (max: 1.00e-04)"
+      ],
+      "stderr_tail": []
+    }
+  ],
+  "summary": {
+    "n_runs": 1,
+    "all_rc_zero": true,
+    "wall_s": {
+      "n": 1,
+      "min": 14.966339100152254,
+      "median": 14.966339100152254,
+      "max": 14.966339100152254
+    },
+    "total_s": {
+      "n": 1,
+      "min": 5.56215437874198,
+      "median": 5.56215437874198,
+      "max": 5.56215437874198
+    },
+    "maxrss_kb": {
+      "n": 1,
+      "min": 5131312,
+      "median": 5131312,
+      "max": 5131312
+    },
+    "wall_all_le_limit": false,
+    "total_s_all_le_limit": true,
+    "fd_and_import_overhead_s_median": 9.404184721410275,
+    "import_baseline_maxrss_kb": 1076016,
+    "rollout_own_rss_kb_median": 4055296
+  },
+  "import_baseline": {
+    "wall_s": 6.535858940333128,
+    "rc": 0,
+    "maxrss_kb": 1076016,
+    "stdout_tail": [
+      "1076016"
+    ]
+  }
+}

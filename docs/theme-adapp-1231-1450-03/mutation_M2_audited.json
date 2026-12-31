@@ -1,0 +1,27 @@
+{
+  "part": "mutation",
+  "id": "M2",
+  "kind": "common-mode",
+  "description": "Reynolds number 5 % off (relaxation time changes in both paths)",
+  "mults": null,
+  "runner": "audited",
+  "result": {
+    "mode": "subject run_micro_bench()",
+    "verdict": "PASS",
+    "values": {
+      "cd": 17.40369631324738,
+      "ad_grad": -8.01770342420434,
+      "fd_grad": -8.017715729652153,
+      "rel_err": 1.5347846087163978e-06
+    },
+    "timing": {
+      "forward_s": 0.36392271891236305,
+      "backward_s": 0.7160342521965504,
+      "total_s": 1.0799569711089134
+    },
+    "error": null
+  },
+  "wall_s": 2.027744010090828,
+  "process_peak_rss_kb": 1980688.0,
+  "threads": 8
+}
