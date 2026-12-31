@@ -1,0 +1,61 @@
+{
+  "module_under_audit": "src/tensorlbm/gemm_collision.py",
+  "cumulant_gemm_vs_eager": [
+    {
+      "dtype": "float32",
+      "tau": 0.6,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0
+    },
+    {
+      "dtype": "float32",
+      "tau": 0.8,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0
+    },
+    {
+      "dtype": "float32",
+      "tau": 1.5,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0
+    },
+    {
+      "dtype": "float64",
+      "tau": 0.6,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0
+    },
+    {
+      "dtype": "float64",
+      "tau": 0.8,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0
+    },
+    {
+      "dtype": "float64",
+      "tau": 1.5,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0
+    }
+  ],
+  "trt_gemm_vs_independent_reference": [
+    {
+      "lattice": "D2Q9",
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_abs_diff_vs_single_rate_bgk": 0.297983459884964,
+      "opposite_matrix_is_identity": false
+    },
+    {
+      "lattice": "D3Q19",
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_abs_diff_vs_single_rate_bgk": 0.2803347308210269,
+      "opposite_matrix_is_identity": false
+    },
+    {
+      "lattice": "D3Q27",
+      "max_abs_diff": 2.220446049250313e-16,
+      "max_abs_diff_vs_single_rate_bgk": 0.3020330932720843,
+      "opposite_matrix_is_identity": false
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "purpose": "targeted re-check of the surviving mutants against other repository tests that import the GEMM collision module but are outside the GEMM consistency detector family",
+  "runs": [
+    {
+      "id": "__baseline__",
+      "kind": "baseline",
+      "detectors": [
+        "tests/test_ad_mrt_cumulant_gemm_m35967.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 4
+      },
+      "duration_s": 6.46,
+      "summary": "4 passed, 1 warning in 4.43s"
+    },
+    {
+      "id": "cumulant_one_stress",
+      "kind": "semantic",
+      "func": "collide_cumulant_gemm",
+      "note": "one off-diagonal stress component never relaxed",
+      "old": "pi_xy_s = (1.0 - omega) * pi_xy",
+      "new": "pi_xy_s = pi_xy",
+      "detectors": [
+        "tests/test_ad_mrt_cumulant_gemm_m35967.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 4
+      },
+      "duration_s": 7.32,
+      "summary": "4 passed, 1 warning in 0.34s",
+      "killed": false
+    },
+    {
+      "id": "cumulant_omega_inverted",
+      "kind": "semantic",
+      "func": "collide_cumulant_gemm",
+      "note": "stress relaxation factor (1 - omega) -> omega",
+      "old": "pi_xx_s = (1.0 - omega) * pi_xx",
+      "new": "pi_xx_s = omega * pi_xx",
+      "detectors": [
+        "tests/test_ad_mrt_cumulant_gemm_m35967.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 4
+      },
+      "duration_s": 5.57,
+      "summary": "4 passed, 1 warning in 0.34s",
+      "killed": false
+    },
+    {
+      "id": "__baseline__",
+      "kind": "baseline",
+      "detectors": [
+        "tests/test_theme_siteadapt_1230_1903_84_gemm_finite_rate_contract.py",
+        "tests/test_common_trt_gemm.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 63
+      },
+      "duration_s": 5.98,
+      "summary": "63 passed, 1 warning in 4.30s"
+    },
+    {
+      "id": "trt_opposite_identity",
+      "kind": "semantic",
+      "func": "_opposite_matrix",
+      "note": "opposite-direction matrix degenerates to the identity",
+      "old": "opposite = (c[:, None, :] == -c[None, :, :]).all(-1)",
+      "new": "opposite = (c[:, None, :] == c[None, :, :]).all(-1)",
+      "detectors": [
+        "tests/test_theme_siteadapt_1230_1903_84_gemm_finite_rate_contract.py",
+        "tests/test_common_trt_gemm.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 63
+      },
+      "duration_s": 6.15,
+      "summary": "63 passed, 1 warning in 1.06s",
+      "killed": false
+    },
+    {
+      "id": "__baseline__",
+      "kind": "baseline",
+      "detectors": [
+        "tests/test_quadtree_level_collision.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 3
+      },
+      "duration_s": 5.44,
+      "summary": "3 passed, 1 warning in 3.73s"
+    },
+    {
+      "id": "backend_split_route",
+      "kind": "semantic",
+      "func": "collide_bgk_backend",
+      "note": "dispatch table routes the split backend to the packed GEMM operator",
+      "old": "\"split\": collide_bgk_gemm_split,",
+      "new": "\"split\": collide_bgk_gemm,",
+      "detectors": [
+        "tests/test_quadtree_level_collision.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 3
+      },
+      "duration_s": 5.68,
+      "summary": "3 passed, 1 warning in 0.32s",
+      "killed": false
+    },
+    {
+      "id": "backend_packed_route",
+      "kind": "semantic",
+      "func": "collide_bgk_backend",
+      "note": "dispatch table routes the packed backend to the unfused GEMM operator",
+      "old": "\"packed\": collide_bgk_gemm_fused,",
+      "new": "\"packed\": collide_bgk_gemm,",
+      "detectors": [
+        "tests/test_quadtree_level_collision.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 3
+      },
+      "duration_s": 5.68,
+      "summary": "3 passed, 1 warning in 0.32s",
+      "killed": false
+    },
+    {
+      "id": "__baseline__",
+      "kind": "baseline",
+      "detectors": [
+        "tests/test_theme-siteadapt-1230-2104-76_bf16_collision_bound.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 15
+      },
+      "duration_s": 5.76,
+      "summary": "15 passed, 1 warning in 4.17s"
+    },
+    {
+      "id": "mixed_no_promote",
+      "kind": "equivalent-expected",
+      "func": "collide_bgk_gemm_mixed",
+      "note": "promotion to FP32 removed; FP32 state minus BF16 equilibrium promotes back",
+      "old": "feq = _matmul(a, torch.stack(features).to(gemm_dtype)).float().reshape_as(f)",
+      "new": "feq = _matmul(a, torch.stack(features).to(gemm_dtype)).reshape_as(f)",
+      "detectors": [
+        "tests/test_theme-siteadapt-1230-2104-76_bf16_collision_bound.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 15
+      },
+      "duration_s": 6.47,
+      "summary": "15 passed, 1 warning in 0.89s",
+      "killed": false
+    }
+  ]
+}

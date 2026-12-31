@@ -1,0 +1,895 @@
+{
+  "target": "src/tensorlbm/gemm_collision.py",
+  "detectors": [
+    "tests/test_common_bgk_gemm.py",
+    "tests/test_common_fused_bgk_gemm.py",
+    "tests/test_common_trt_gemm.py",
+    "tests/test_common_split_gemm.py",
+    "tests/test_common_mixed_gemm.py",
+    "tests/test_conservative_mixed_gemm.py",
+    "tests/test_common_rlbm_gemm.py",
+    "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+    "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+    "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+    "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+    "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+  ],
+  "baseline": {
+    "id": "__baseline__",
+    "kind": "baseline",
+    "detectors": [
+      "tests/test_common_bgk_gemm.py",
+      "tests/test_common_fused_bgk_gemm.py",
+      "tests/test_common_trt_gemm.py",
+      "tests/test_common_split_gemm.py",
+      "tests/test_common_mixed_gemm.py",
+      "tests/test_conservative_mixed_gemm.py",
+      "tests/test_common_rlbm_gemm.py",
+      "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+      "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+      "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+      "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+      "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+    ],
+    "rc": 0,
+    "counts": {
+      "passed": 103
+    },
+    "duration_s": 34.36,
+    "summary": "103 passed, 1 warning in 32.69s"
+  },
+  "counts": {
+    "semantic_total": 25,
+    "semantic_killed": 20,
+    "semantic_survived": 5,
+    "control_total": 2,
+    "control_killed": 2,
+    "equivalent_expected_total": 1,
+    "equivalent_expected_survived": 1
+  },
+  "survivors": [
+    "trt_opposite_identity",
+    "backend_split_route",
+    "backend_packed_route",
+    "cumulant_one_stress",
+    "cumulant_omega_inverted"
+  ],
+  "records": [
+    {
+      "id": "control_bgk_identity",
+      "kind": "control",
+      "func": "collide_bgk_gemm",
+      "note": "control: collision removed entirely; must be detected",
+      "old": "return f - (f - feq) / tau",
+      "new": "return f",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 16,
+        "passed": 87
+      },
+      "duration_s": 33.33,
+      "summary": "16 failed, 87 passed, 1 warning in 28.13s",
+      "killed": true
+    },
+    {
+      "id": "control_mrt_no_relax",
+      "kind": "control",
+      "func": "collide_mrt_gemm",
+      "note": "control: MRT relaxation removed entirely; must be detected",
+      "old": "f_col = _matmul(M_inv, m_star).reshape_as(f)",
+      "new": "f_col = _matmul(M_inv, m).reshape_as(f)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 4,
+        "passed": 99
+      },
+      "duration_s": 35.11,
+      "summary": "4 failed, 99 passed, 1 warning in 29.28s",
+      "killed": true
+    },
+    {
+      "id": "mixed_no_promote",
+      "kind": "equivalent-expected",
+      "func": "collide_bgk_gemm_mixed",
+      "note": "promotion to FP32 removed; FP32 state minus BF16 equilibrium promotes back",
+      "old": "feq = _matmul(a, torch.stack(features).to(gemm_dtype)).float().reshape_as(f)",
+      "new": "feq = _matmul(a, torch.stack(features).to(gemm_dtype)).reshape_as(f)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 103
+      },
+      "duration_s": 35.74,
+      "summary": "103 passed, 1 warning in 30.03s",
+      "killed": false
+    },
+    {
+      "id": "backend_packed_route",
+      "kind": "semantic",
+      "func": "collide_bgk_backend",
+      "note": "dispatch table routes the packed backend to the unfused GEMM operator",
+      "old": "\"packed\": collide_bgk_gemm_fused,",
+      "new": "\"packed\": collide_bgk_gemm,",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 103
+      },
+      "duration_s": 34.98,
+      "summary": "103 passed, 1 warning in 29.71s",
+      "killed": false
+    },
+    {
+      "id": "backend_split_route",
+      "kind": "semantic",
+      "func": "collide_bgk_backend",
+      "note": "dispatch table routes the split backend to the packed GEMM operator",
+      "old": "\"split\": collide_bgk_gemm_split,",
+      "new": "\"split\": collide_bgk_gemm,",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 103
+      },
+      "duration_s": 35.05,
+      "summary": "103 passed, 1 warning in 29.40s",
+      "killed": false
+    },
+    {
+      "id": "bgk_quadratic_features_zero",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm",
+      "note": "second-order equilibrium terms dropped",
+      "old": "features = [rho, *j, *[j[i] * u[i] for i in range(d)]]",
+      "new": "features = [rho, *j, *[torch.zeros_like(j[i]) for i in range(d)]]",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 16,
+        "passed": 87
+      },
+      "duration_s": 36.01,
+      "summary": "16 failed, 87 passed, 1 warning in 29.10s",
+      "killed": true
+    },
+    {
+      "id": "bgk_relax_sign",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm",
+      "note": "sign error in the relaxation increment",
+      "old": "return f - (f - feq) / tau",
+      "new": "return f + (f - feq) / tau",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 17,
+        "passed": 86
+      },
+      "duration_s": 36.26,
+      "summary": "17 failed, 86 passed, 1 warning in 29.84s",
+      "killed": true
+    },
+    {
+      "id": "bgk_rho_floor",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm",
+      "note": "density floor raised to 1.0: velocity wrong wherever rho < 1",
+      "old": "u = j / rho.clamp_min(1e-12)",
+      "new": "u = j / rho.clamp_min(1.0)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 4,
+        "passed": 99
+      },
+      "duration_s": 35.07,
+      "summary": "4 failed, 99 passed, 1 warning in 29.50s",
+      "killed": true
+    },
+    {
+      "id": "bgk_tau_scale",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm",
+      "note": "relaxation rate off by 0.1 %",
+      "old": "return f - (f - feq) / tau",
+      "new": "return f - (f - feq) / (tau * 1.001)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 16,
+        "passed": 87
+      },
+      "duration_s": 34.64,
+      "summary": "16 failed, 87 passed, 1 warning in 28.97s",
+      "killed": true
+    },
+    {
+      "id": "conservative_sign",
+      "kind": "semantic",
+      "func": "restore_collision_moments",
+      "note": "moment restoration applied with the wrong sign",
+      "old": "return candidate + _matmul(k, residual).reshape_as(f)",
+      "new": "return candidate - _matmul(k, residual).reshape_as(f)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 3,
+        "passed": 100
+      },
+      "duration_s": 35.49,
+      "summary": "3 failed, 100 passed, 1 warning in 29.53s",
+      "killed": true
+    },
+    {
+      "id": "conservative_skip",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm_mixed_conservative",
+      "note": "conservation correction silently skipped",
+      "old": "return restore_collision_moments(f, candidate, lattice=lattice)",
+      "new": "return candidate",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 3,
+        "passed": 100
+      },
+      "duration_s": 35.01,
+      "summary": "3 failed, 100 passed, 1 warning in 29.40s",
+      "killed": true
+    },
+    {
+      "id": "cumulant_omega_inverted",
+      "kind": "semantic",
+      "func": "collide_cumulant_gemm",
+      "note": "stress relaxation factor (1 - omega) -> omega",
+      "old": "pi_xx_s = (1.0 - omega) * pi_xx",
+      "new": "pi_xx_s = omega * pi_xx",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 103
+      },
+      "duration_s": 36.11,
+      "summary": "103 passed, 1 warning in 30.60s",
+      "killed": false
+    },
+    {
+      "id": "cumulant_one_stress",
+      "kind": "semantic",
+      "func": "collide_cumulant_gemm",
+      "note": "one off-diagonal stress component never relaxed",
+      "old": "pi_xy_s = (1.0 - omega) * pi_xy",
+      "new": "pi_xy_s = pi_xy",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 103
+      },
+      "duration_s": 35.23,
+      "summary": "103 passed, 1 warning in 29.68s",
+      "killed": false
+    },
+    {
+      "id": "d2q9_diag_weight",
+      "kind": "semantic",
+      "func": "_matrices",
+      "note": "D2Q9 diagonal weight 1/36 -> 1/18 (mass not conserved)",
+      "old": "[4 / 9 if n == 0 else 1 / 9 if n == 1 else 1 / 36 for n in norm.tolist()]",
+      "new": "[4 / 9 if n == 0 else 1 / 9 if n == 1 else 1 / 18 for n in norm.tolist()]",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 7,
+        "passed": 96
+      },
+      "duration_s": 34.75,
+      "summary": "7 failed, 96 passed, 1 warning in 29.40s",
+      "killed": true
+    },
+    {
+      "id": "eq_cross_coeff",
+      "kind": "semantic",
+      "func": "_matrices",
+      "note": "off-diagonal equilibrium coefficient missing the factor 2",
+      "old": "cols += [9 * c[:, i] * c[:, j] for i in range(d) for j in range(i + 1, d)]",
+      "new": "cols += [4.5 * c[:, i] * c[:, j] for i in range(d) for j in range(i + 1, d)]",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 22,
+        "passed": 36,
+        "errors": 45
+      },
+      "duration_s": 36.76,
+      "summary": "22 failed, 36 passed, 1 warning, 45 errors in 30.76s",
+      "killed": true
+    },
+    {
+      "id": "eq_linear_coeff",
+      "kind": "semantic",
+      "func": "_matrices",
+      "note": "first-order equilibrium coefficient 3 -> 3.5",
+      "old": "cols = [torch.ones_like(w)] + [3 * c[:, i] for i in range(d)]",
+      "new": "cols = [torch.ones_like(w)] + [3.5 * c[:, i] for i in range(d)]",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 31,
+        "passed": 27,
+        "errors": 45
+      },
+      "duration_s": 36.29,
+      "summary": "31 failed, 27 passed, 1 warning, 45 errors in 30.41s",
+      "killed": true
+    },
+    {
+      "id": "fused_missing_eye_scale",
+      "kind": "semantic",
+      "func": "_fused_matrix",
+      "note": "fused matrix forgets the (1 - omega) population block",
+      "old": "matrix = torch.cat(((1 - omega) * torch.eye(q, dtype=torch.float64), omega * a), dim=1)",
+      "new": "matrix = torch.cat((torch.eye(q, dtype=torch.float64), omega * a), dim=1)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 38.59,
+      "summary": "6 failed, 97 passed, 1 warning in 31.68s",
+      "killed": true
+    },
+    {
+      "id": "fused_tau_cache_key",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm_fused",
+      "note": "fused relaxation uses a 0.1 % wrong tau",
+      "old": "matrix = _fused_matrix(lattice, str(f.device), f.dtype, float(tau))",
+      "new": "matrix = _fused_matrix(lattice, str(f.device), f.dtype, float(tau) * 1.001)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 38.38,
+      "summary": "6 failed, 97 passed, 1 warning in 31.46s",
+      "killed": true
+    },
+    {
+      "id": "hermite_weight_drop",
+      "kind": "semantic",
+      "func": "_hermite_matrices",
+      "note": "Hermite reconstruction loses the lattice weights",
+      "old": "b = 4.5 * w[:, None] * b",
+      "new": "b = 4.5 * b",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 38.18,
+      "summary": "6 failed, 97 passed, 1 warning in 31.28s",
+      "killed": true
+    },
+    {
+      "id": "mixed_moments_lowp",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm_mixed",
+      "note": "macroscopic moments leak into the low-precision operand dtype",
+      "old": "p, _ = _matrices(lattice, str(f.device), torch.float32)",
+      "new": "p, _ = _matrices(lattice, str(f.device), gemm_dtype)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 35.7,
+      "summary": "6 failed, 97 passed, 1 warning in 30.04s",
+      "killed": true
+    },
+    {
+      "id": "mrt_no_equilibrium",
+      "kind": "semantic",
+      "func": "collide_mrt_gemm",
+      "note": "relaxation towards zero instead of towards the equilibrium moments",
+      "old": "m_star = m - s_vec.unsqueeze(1) * (m - m_eq)",
+      "new": "m_star = m - s_vec.unsqueeze(1) * m",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 4,
+        "passed": 99
+      },
+      "duration_s": 35.78,
+      "summary": "4 failed, 99 passed, 1 warning in 30.19s",
+      "killed": true
+    },
+    {
+      "id": "mrt_rate_swap",
+      "kind": "semantic",
+      "func": "collide_mrt_gemm",
+      "note": "shear and third-order relaxation rates swapped (historical defect shape)",
+      "old": "s_vec = _mrt3d_s_vec(\n        s_e,\n        s_eps,\n        s_q,\n        s_pi,\n        1.0 / tau,",
+      "new": "s_vec = _mrt3d_s_vec(\n        s_e,\n        s_eps,\n        s_q,\n        1.0 / tau,\n        s_pi,",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 4,
+        "passed": 99
+      },
+      "duration_s": 37.16,
+      "summary": "4 failed, 99 passed, 1 warning in 30.89s",
+      "killed": true
+    },
+    {
+      "id": "rlbm_relax_factor",
+      "kind": "semantic",
+      "func": "regularized_relax_gemm",
+      "note": "non-equilibrium relaxation factor (1 - 1/tau) -> (1 - tau)",
+      "old": "return feq + (1 - 1 / tau) * projected",
+      "new": "return feq + (1 - tau) * projected",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 38.18,
+      "summary": "6 failed, 97 passed, 1 warning in 31.01s",
+      "killed": true
+    },
+    {
+      "id": "split_drop_quadratic",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm_split",
+      "note": "split backend drops the quadratic equilibrium GEMM",
+      "old": "eq = _matmul(a[:, : d + 1], linear) + _matmul(a[:, d + 1 :], quadratic)",
+      "new": "eq = _matmul(a[:, : d + 1], linear)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 34.15,
+      "summary": "6 failed, 97 passed, 1 warning in 28.61s",
+      "killed": true
+    },
+    {
+      "id": "split_tau_invert",
+      "kind": "semantic",
+      "func": "collide_bgk_gemm_split",
+      "note": "relaxation divides by tau -> multiplies by tau",
+      "old": "return (flat + (eq - flat) / tau).reshape_as(f)",
+      "new": "return (flat + (eq - flat) * tau).reshape_as(f)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 35.33,
+      "summary": "6 failed, 97 passed, 1 warning in 29.09s",
+      "killed": true
+    },
+    {
+      "id": "trt_opposite_identity",
+      "kind": "semantic",
+      "func": "_opposite_matrix",
+      "note": "opposite-direction matrix degenerates to the identity",
+      "old": "opposite = (c[:, None, :] == -c[None, :, :]).all(-1)",
+      "new": "opposite = (c[:, None, :] == c[None, :, :]).all(-1)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 0,
+      "counts": {
+        "passed": 103
+      },
+      "duration_s": 39.01,
+      "summary": "103 passed, 1 warning in 31.91s",
+      "killed": false
+    },
+    {
+      "id": "trt_rate_swap",
+      "kind": "semantic",
+      "func": "trt_relax_gemm",
+      "note": "symmetric/antisymmetric rate pair swapped",
+      "old": "r = 0.5 * (sp + sm) * eye + 0.5 * (sp - sm) * opp",
+      "new": "r = 0.5 * (sp + sm) * eye + 0.5 * (sm - sp) * opp",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 36.99,
+      "summary": "6 failed, 97 passed, 1 warning in 30.91s",
+      "killed": true
+    },
+    {
+      "id": "trt_sm_formula",
+      "kind": "semantic",
+      "func": "trt_relax_gemm",
+      "note": "magic-parameter relation uses tau_plus instead of tau_plus - 0.5",
+      "old": "sm = 1 / (0.5 + lambda_trt / (tau_plus - 0.5))",
+      "new": "sm = 1 / (0.5 + lambda_trt / tau_plus)",
+      "detectors": [
+        "tests/test_common_bgk_gemm.py",
+        "tests/test_common_fused_bgk_gemm.py",
+        "tests/test_common_trt_gemm.py",
+        "tests/test_common_split_gemm.py",
+        "tests/test_common_mixed_gemm.py",
+        "tests/test_conservative_mixed_gemm.py",
+        "tests/test_common_rlbm_gemm.py",
+        "tests/test_theme-siteadapt-1231-0512-21_gemm_vs_eager_consistency.py",
+        "tests/test_theme_siteadapt_1231_0721_63_mrt_gemm_consistency.py",
+        "tests/test_theme-siteadapt-1230-1842-71_gemm_path_consistency.py",
+        "tests/test_theme_siteadapt_1229_1559_62_gemm_consistency.py",
+        "tests/test_theme_siteadapt_1230_0003_31_gemm_backend_consistency.py"
+      ],
+      "rc": 1,
+      "counts": {
+        "failed": 6,
+        "passed": 97
+      },
+      "duration_s": 37.57,
+      "summary": "6 failed, 97 passed, 1 warning in 31.10s",
+      "killed": true
+    }
+  ]
+}
