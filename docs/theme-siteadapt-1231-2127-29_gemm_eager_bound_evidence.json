@@ -1,0 +1,99 @@
+{
+  "task_key": "theme-siteadapt-1231-2127-29",
+  "run_id": "m37644-final",
+  "generated_utc": "2026-12-31T22:45:09Z",
+  "protocol": "same grid (L=12) + same 50 steps + same boundaries + same force estimator; only the collision arithmetic differs (eager vs GEMM split/packed)",
+  "steps": 50,
+  "checkpoints": [
+    1,
+    10,
+    25,
+    50
+  ],
+  "tol": {
+    "float64": 1e-12,
+    "float32": 1e-05
+  },
+  "arms": {
+    "float64_split": {
+      "final_field_rel": 1.1760103741718665e-14,
+      "checkpoint_field_rel": {
+        "1": 1.0005668462213381e-15,
+        "10": 4.930663770825406e-15,
+        "25": 8.779184400873383e-15,
+        "50": 1.1760103741718665e-14
+      },
+      "max_force_rel": 1.3319587175129941e-14,
+      "force_first": 4.038774727912196,
+      "force_last": 0.309723006605199,
+      "tau": 0.50216,
+      "u_in": 0.06,
+      "grid_nx_ny_nz": [
+        72,
+        25,
+        25
+      ],
+      "band_cells": 25736
+    },
+    "float64_packed": {
+      "final_field_rel": 1.1263197949815059e-14,
+      "checkpoint_field_rel": {
+        "1": 1.0005668462213381e-15,
+        "10": 4.601952852770379e-15,
+        "25": 7.950959457394761e-15,
+        "50": 1.1263197949815059e-14
+      },
+      "max_force_rel": 1.366721430216341e-14,
+      "force_first": 4.038774727912196,
+      "force_last": 0.309723006605199,
+      "tau": 0.50216,
+      "u_in": 0.06,
+      "grid_nx_ny_nz": [
+        72,
+        25,
+        25
+      ],
+      "band_cells": 25736
+    },
+    "float32_split": {
+      "final_field_rel": 5.691179921996081e-06,
+      "checkpoint_field_rel": {
+        "1": 5.371751967686578e-07,
+        "10": 1.9412282199482433e-06,
+        "25": 3.823985480266856e-06,
+        "50": 5.691179921996081e-06
+      },
+      "max_force_rel": 6.190157511996869e-06,
+      "force_first": 4.0387678146362305,
+      "force_last": 0.30971407890319824,
+      "tau": 0.50216,
+      "u_in": 0.06,
+      "grid_nx_ny_nz": [
+        72,
+        25,
+        25
+      ],
+      "band_cells": 6680
+    },
+    "float32_packed": {
+      "final_field_rel": 5.5133305068011396e-06,
+      "checkpoint_field_rel": {
+        "1": 4.476460162550211e-07,
+        "10": 1.9412282199482433e-06,
+        "25": 4.090775291842874e-06,
+        "50": 5.5133305068011396e-06
+      },
+      "max_force_rel": 7.337712724877965e-06,
+      "force_first": 4.0387678146362305,
+      "force_last": 0.30971407890319824,
+      "tau": 0.50216,
+      "u_in": 0.06,
+      "grid_nx_ny_nz": [
+        72,
+        25,
+        25
+      ],
+      "band_cells": 6680
+    }
+  }
+}

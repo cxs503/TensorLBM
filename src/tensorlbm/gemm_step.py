@@ -26,7 +26,10 @@ Two execution forms share the matrices, tables, band plan and kernels:
   buffers (no clone, no allocation per step).
 
 Against the production chain the only differences are floating-point re-association (GEMM summation
-order, ``f_col + s (f - f_col)`` for ``w f_col + s f``): ~1e-7 relative per step, force ~1e-6.
+order, ``f_col + s (f - f_col)`` for ``w f_col + s f``).  Measured on an identical L=12 grid over
+50 steps (``docs/theme-siteadapt-1231-2127-29_gemm_eager_bound_evidence.json``): the fp64 production
+reference differs by ~1e-15 per step (~1e-14 after 50 steps, force ~1e-14); fp32 differs by ~5e-7 per
+step (~6e-6 after 50 steps, force ~7e-6) -- the fp32 scale, not a dtype-independent bound.
 """
 
 from __future__ import annotations

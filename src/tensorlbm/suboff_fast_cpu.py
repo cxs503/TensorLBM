@@ -27,9 +27,11 @@ The lattice tables, GEMM matrices, band plan and per-step kernels are those of
 :mod:`tensorlbm.gemm_step` (the device-independent common module; its autograd form
 ``differentiable_step_gemm`` is the differentiable twin of this executor).
 
-Differences to the eager chain are pure floating-point re-association (GEMM summation order):
-~1e-7 relative after one step, ~1e-6 after 100 steps, force ~1e-6 relative; the process count P
-does not change the result.
+Differences to the eager chain are pure floating-point re-association (GEMM summation order).
+Measured on an identical L=12 grid over 50 steps
+(``docs/theme-siteadapt-1231-2127-29_gemm_eager_bound_evidence.json``): the fp64 production reference
+differs by ~1e-15 per step (~1e-14 after 50 steps, force ~1e-14); fp32 differs by ~5e-7 per step
+(~6e-6 after 50 steps, force ~7e-6).  The process count P does not change the result.
 
 CLI (``python -m tensorlbm.suboff_fast_cpu --L 120 --P 16 --steps 20000 --fx-file drag.txt``)
 prints ``FX step=... fx=... fy=... fz=...`` lines, one ``SRES {...}`` summary and ``SDONE``;
