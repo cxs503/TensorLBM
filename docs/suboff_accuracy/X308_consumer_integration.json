@@ -1,0 +1,46 @@
+{
+  "schema": "suboff-accuracy-x308-consumer-integration/v1",
+  "runs": {
+    "original": {
+      "changed_artifacts": [],
+      "rc": 0,
+      "stdout_tail": "{\"overall\": \"FAIL\", \"G1\": true, \"G2\": true, \"M1_pass\": 0, \"n_primary\": 3, \"max_ref_spread_pct\": 0.17234247787431728}\n",
+      "stderr_tail": ""
+    },
+    "remediated": {
+      "changed_artifacts": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+      ],
+      "rc": 0,
+      "stdout_tail": "{\"overall\": \"FAIL\", \"G1\": true, \"G2\": true, \"M1_pass\": 0, \"n_primary\": 3, \"max_ref_spread_pct\": 0.17234247787431728}\n",
+      "stderr_tail": ""
+    }
+  },
+  "comparison": {
+    "results.json": {
+      "n_fields": 877,
+      "n_changed": 0,
+      "max_rel_diff": 0.0,
+      "changed": []
+    },
+    "verdict.json": {
+      "n_fields": 98,
+      "n_changed": 0,
+      "max_rel_diff": 0.0,
+      "changed": []
+    }
+  },
+  "changed_artifacts": [
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+  ],
+  "artifact_inputs_differ": true,
+  "published_numbers_changed": false,
+  "verdict_original": "FAIL",
+  "verdict_remediated": "FAIL"
+}
