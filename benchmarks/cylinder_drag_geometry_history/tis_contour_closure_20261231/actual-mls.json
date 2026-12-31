@@ -1,0 +1,742 @@
+{
+  "schema": "tis-near-wall-mls-audit-v1",
+  "pairs": [
+    {
+      "step": 5501,
+      "kinetic_cd": 1.426699396688491,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "f7e270c23407bb88d9f41f288107a6e1017f4955ecb2a695c02af5928fe5a000",
+        "ecb431fc1eb3d91f0a28e2f3c8b5072cf781de33b3eeed09e5b204b3663bd575",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "supports": [
+        {
+          "support": 3.0,
+          "midpoint_cd": 1.5280359036646511,
+          "closure_pct": 7.102863238841482,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.2073242526501662,
+                0.154645758759212
+              ],
+              "shear_coefficient_xy": [
+                0.30188440807931594,
+                -0.0049383544057641435
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018820163276202753,
+                -0.0001063667333688891
+              ],
+              "total_coefficient_xy": [
+                1.528028824005685,
+                0.14960103762007895
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.2073431495686135,
+                0.15591933798009885
+              ],
+              "shear_coefficient_xy": [
+                0.3018800134842045,
+                -0.0047754670340143
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018819820270798794,
+                -9.409994665784178e-05
+              ],
+              "total_coefficient_xy": [
+                1.528042983323617,
+                0.15104977099942674
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 3.5,
+          "midpoint_cd": 1.5080803745826148,
+          "closure_pct": 5.704143289260295,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.1810333802227655,
+                0.1540864336386803
+              ],
+              "shear_coefficient_xy": [
+                0.30282064650956325,
+                -0.0051784058519489945
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.024219089604760134,
+                -0.00015291931177678858
+              ],
+              "total_coefficient_xy": [
+                1.5080731163370888,
+                0.14875510847495457
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.1810525610931502,
+                0.15535895266517388
+              ],
+              "shear_coefficient_xy": [
+                0.3028162918428939,
+                -0.005018160090602085
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.02421877989209633,
+                -0.0001380032912255785
+              ],
+              "total_coefficient_xy": [
+                1.5080876328281405,
+                0.15020278928334604
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 4.0,
+          "midpoint_cd": 1.4888970565016073,
+          "closure_pct": 4.359549037273237,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1574259012816543,
+                0.15363701920805
+              ],
+              "shear_coefficient_xy": [
+                0.3016297219415355,
+                -0.005478157589649785
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.02983439887037704,
+                -0.00022095274626532466
+              ],
+              "total_coefficient_xy": [
+                1.4888900220935668,
+                0.147937908872135
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1574444964861423,
+                0.1549085538219646
+              ],
+              "shear_coefficient_xy": [
+                0.30162545375037725,
+                -0.005321416169404385
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.029834140673128298,
+                -0.0002032643155920356
+              ],
+              "total_coefficient_xy": [
+                1.4889040909096478,
+                0.14938387333696815
+              ],
+              "physical_admission": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 6001,
+      "kinetic_cd": 1.4412952587008476,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "cc6a609d2f9dbf4675da769fe30f0cadc9d23d565507efddcde09772a862c273",
+        "f397135a58cdae84f9ed43496ebe5098c6380ffe84b02c52647c7c6f797f12d4",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "supports": [
+        {
+          "support": 3.0,
+          "midpoint_cd": 1.5414073081381456,
+          "closure_pct": 6.945977851029417,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.2192368730759915,
+                0.14685770220604308
+              ],
+              "shear_coefficient_xy": [
+                0.30332614002105196,
+                0.03299080122721482
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018889301668843405,
+                0.0022588923120393945
+              ],
+              "total_coefficient_xy": [
+                1.5414523147658867,
+                0.18210739574529733
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.2191508651755278,
+                0.1456112605152122
+              ],
+              "shear_coefficient_xy": [
+                0.3033228722151473,
+                0.03291637235425588
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018888564119729383,
+                0.0022526409427039355
+              ],
+              "total_coefficient_xy": [
+                1.5413623015104045,
+                0.18078027381217213
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 3.5,
+          "midpoint_cd": 1.5219696478550826,
+          "closure_pct": 5.597353399119146,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.1934622068285148,
+                0.14658972109491442
+              ],
+              "shear_coefficient_xy": [
+                0.3042380725793244,
+                0.03264998208621444
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.0243149271513732,
+                0.002791209468734574
+              ],
+              "total_coefficient_xy": [
+                1.5220152065592119,
+                0.18203091264986343
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.1933748675042881,
+                0.14534935052144404
+              ],
+              "shear_coefficient_xy": [
+                0.3042349279913972,
+                0.03257781138822712
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.024314293655268184,
+                0.002783551269966624
+              ],
+              "total_coefficient_xy": [
+                1.5219240891509533,
+                0.18071071317963786
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 4.0,
+          "midpoint_cd": 1.503149602857184,
+          "closure_pct": 4.291580353361501,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1702376566885828,
+                0.14645261759941766
+              ],
+              "shear_coefficient_xy": [
+                0.3030053160780506,
+                0.03218491221162729
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.02995258402045254,
+                0.0033635461995296843
+              ],
+              "total_coefficient_xy": [
+                1.5031955567870856,
+                0.18200107601057472
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.170149258118329,
+                0.1452163388454239
+              ],
+              "shear_coefficient_xy": [
+                0.3030023365492635,
+                0.0321156769142275
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.029952054259689782,
+                0.0033544815649337897
+              ],
+              "total_coefficient_xy": [
+                1.5031036489272824,
+                0.18068649732458525
+              ],
+              "physical_admission": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 10001,
+      "kinetic_cd": 1.4401460066437721,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "fa74d40fad448fa3ef031dd5097c38b29d23081ace6aa4c0d9499b097be1a56c",
+        "23c691cbc80f406bd5096c722fa9af757378f8890ce88feb05edb839059f8886",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "supports": [
+        {
+          "support": 3.0,
+          "midpoint_cd": 1.5412724769686745,
+          "closure_pct": 7.021959569264465,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.220050498559891,
+                0.31903262906322527
+              ],
+              "shear_coefficient_xy": [
+                0.30231580041457745,
+                0.02384866865818971
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018863573097064622,
+                0.0019119119394174502
+              ],
+              "total_coefficient_xy": [
+                1.541229872071533,
+                0.34479320966083243
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.220129814426805,
+                0.31939027368357475
+              ],
+              "shear_coefficient_xy": [
+                0.3023213881397926,
+                0.02397667667274066
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018863879299218466,
+                0.0019203625030744396
+              ],
+              "total_coefficient_xy": [
+                1.5413150818658161,
+                0.34528731285938996
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 3.5,
+          "midpoint_cd": 1.5213018675774317,
+          "closure_pct": 5.635252297979943,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.1937512898381166,
+                0.3181434710302986
+              ],
+              "shear_coefficient_xy": [
+                0.3032375397281954,
+                0.023242757968992812
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.024269419541922535,
+                0.002335911843253971
+              ],
+              "total_coefficient_xy": [
+                1.5212582491082343,
+                0.3437221408425455
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.193832736151424,
+                0.3185001584106407
+              ],
+              "shear_coefficient_xy": [
+                0.3032429874764301,
+                0.023369815744580354
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.024269762418775088,
+                0.002346456756753296
+              ],
+              "total_coefficient_xy": [
+                1.5213454860466291,
+                0.34421643091197446
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 4.0,
+          "midpoint_cd": 1.502099354142502,
+          "closure_pct": 4.301879615880811,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1701331274859708,
+                0.3175009972185302
+              ],
+              "shear_coefficient_xy": [
+                0.30202707948176677,
+                0.022456610454693497
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.029894660883011157,
+                0.0027703091140902345
+              ],
+              "total_coefficient_xy": [
+                1.5020548678507482,
+                0.34272791678731396
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1702164452961528,
+                0.3178577357302268
+              ],
+              "shear_coefficient_xy": [
+                0.302032332248866,
+                0.022582335752691904
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.029895062889237524,
+                0.002783077036776647
+              ],
+              "total_coefficient_xy": [
+                1.502143840434256,
+                0.3432231485196953
+              ],
+              "physical_admission": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": 14001,
+      "kinetic_cd": 1.4338966575451195,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "9ccfb5e8e84cb475645d73794820c8ac4f24a26e9a8c8bab150953a8dd6910ca",
+        "ab76f5a2feee80d5cd5afe7ccabfecea1e3bd7d0bd4301100c29c516211d3f3a",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "supports": [
+        {
+          "support": 3.0,
+          "midpoint_cd": 1.5346667483372578,
+          "closure_pct": 7.027709442091883,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.2127572001187004,
+                -0.024653404802833633
+              ],
+              "shear_coefficient_xy": [
+                0.30307345573745315,
+                -0.024123514663087
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018876178566753263,
+                -0.0015432966855554954
+              ],
+              "total_coefficient_xy": [
+                1.5347068344229071,
+                -0.050320216151475965
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 12,
+              "max_pressure_condition": 48.57765703149929,
+              "max_velocity_condition": 7.746675556350742,
+              "pressure_coefficient_xy": [
+                1.2126841854443613,
+                -0.023221538503562726
+              ],
+              "shear_coefficient_xy": [
+                0.30306618211133796,
+                -0.02399823878163693
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.018876294695909263,
+                -0.0015330897784569394
+              ],
+              "total_coefficient_xy": [
+                1.5346266622516085,
+                -0.048752867063656495
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 3.5,
+          "midpoint_cd": 1.5150117943040302,
+          "closure_pct": 5.65697230215897,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.1867604171544157,
+                -0.024755896589312446
+              ],
+              "shear_coefficient_xy": [
+                0.303996591642,
+                -0.02400828697451947
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.02429719922034016,
+                -0.0019164299125546459
+              ],
+              "total_coefficient_xy": [
+                1.515054208016756,
+                -0.05068061347638652
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 3.5,
+              "angular_samples": 720,
+              "min_fluid_donors": 17,
+              "max_pressure_condition": 41.12627338190324,
+              "max_velocity_condition": 7.416553519213653,
+              "pressure_coefficient_xy": [
+                1.186682995617762,
+                -0.023328428852363168
+              ],
+              "shear_coefficient_xy": [
+                0.30398944517880466,
+                -0.023885764446255592
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.024296939794737783,
+                -0.001904174488031906
+              ],
+              "total_coefficient_xy": [
+                1.5149693805913045,
+                -0.04911836778665051
+              ],
+              "physical_admission": false
+            }
+          ]
+        },
+        {
+          "support": 4.0,
+          "midpoint_cd": 1.4960377210552025,
+          "closure_pct": 4.333719810496707,
+          "endpoints": [
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1633694566252415,
+                -0.02488947128599898
+              ],
+              "shear_coefficient_xy": [
+                0.3027806640782197,
+                -0.02383968213022294
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.029931437753336853,
+                -0.0023262176930398037
+              ],
+              "total_coefficient_xy": [
+                1.4960815584567977,
+                -0.05105537110926155
+              ],
+              "physical_admission": false
+            },
+            {
+              "schema": "tis-cylinder-near-wall-mls-v1",
+              "support": 4.0,
+              "angular_samples": 720,
+              "min_fluid_donors": 24,
+              "max_pressure_condition": 36.459885766167034,
+              "max_velocity_condition": 7.267410617169652,
+              "pressure_coefficient_xy": [
+                1.1632893181328923,
+                -0.02346441705517912
+              ],
+              "shear_coefficient_xy": [
+                0.3027737359800004,
+                -0.023720751580703355
+              ],
+              "normal_viscous_coefficient_xy": [
+                0.029930829540714094,
+                -0.0023118142031943274
+              ],
+              "total_coefficient_xy": [
+                1.495993883653607,
+                -0.049496982839076754
+              ],
+              "physical_admission": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "physical_admission": false
+}

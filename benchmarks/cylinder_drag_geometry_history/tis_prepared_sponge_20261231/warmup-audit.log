@@ -1,0 +1,61 @@
+{
+  "schema": "tis-cylinder-checkpoint-wake-audit-v1",
+  "checkpoint_sha256": "840a2d5765b38aca19d7614396db8eba017a354df9f55563d5df37a44ad70efe",
+  "expected_steps": 20000,
+  "actual_steps": 1800,
+  "history_samples": 0,
+  "requested_window": 16000,
+  "complete": false,
+  "configuration": {
+    "schema_version": 4,
+    "bfl_link_fraction_convention": "ray_parameter_q_equals_t_v2",
+    "bfl_population_reconstruction": "post_collision_outgoing_and_upstream_v2",
+    "bfl_moving_wall_correction": "far_branch_scaled_v1",
+    "bfl_backend": "sparse_stationary",
+    "shape_zyx": [
+      1,
+      800,
+      400
+    ],
+    "radius": 10.0,
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "collision_chunk_cells": 0,
+    "compile_natural_kbc": false,
+    "warmup_steps": 4000,
+    "ramp_steps": 0,
+    "sponge_width": 40,
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "cv_margin": 16,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "periodic_axes": [
+      "z"
+    ],
+    "link_force_frame": "laboratory_after_wall_activation",
+    "initial_state": {
+      "schema": "tensorlbm-cylinder-lateral-expansion-v1",
+      "sha256": "05b39abf6df845fe2b56014d2987d70e4eeefa82d8388966d926769cb944ca1a",
+      "source_checkpoint_sha256": "426972dc35f7c7983727dd2ec41e28b4dd2ee2074b11adb734eef3f6bd04c0ad",
+      "source_step": 20000,
+      "diagnostics": {
+        "source_shape_zyx": [
+          1,
+          400,
+          400
+        ],
+        "symmetric_added_rows_per_side": 200,
+        "blend_width_cells": 40,
+        "core_population_bitwise_equal": true,
+        "core_cells": 128000,
+        "minimum_population": 0.018011152744293213,
+        "same_radius_and_tau": true,
+        "independent_grid_or_domain_validation": false
+      }
+    }
+  },
+  "migration": null,
+  "admitted": false
+}

@@ -14,6 +14,7 @@ from .d3q19 import equilibrium3d
 from .planar_d3q19 import lift_d2q9_to_d3q19, marginalize_d3q19_to_d2q9
 
 SCHEMA = "tensorlbm-cylinder-planar-regrid-v1"
+DOMAIN_SCHEMA = "tensorlbm-cylinder-lateral-expansion-v1"
 
 
 def _fluid_mask(ny, nx, center_x_fraction, radius):
@@ -117,10 +118,60 @@ def build_planar_cylinder_regrid(source_path: str | Path) -> dict:
     }
 
 
+def build_planar_cylinder_lateral_expansion(source_path: str | Path, *, target_ny: int) -> dict:
+    """Same-diameter lateral sensitivity warm start, not independent evidence.
+
+    Retain the old interior nodes exactly at translated integer coordinates.
+    Blend only the old lateral sponge bands to far-field equilibrium, and
+    initialize the new exterior rows to equilibrium. No elapsed time or
+    statistics are inherited. Added volume is not a conservation claim.
+    """
+    raw = Path(source_path).read_bytes()
+    state = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
+    c = state["configuration"]
+    nz, ny, nx = c["shape_zyx"]
+    old = state["populations"]
+    if (state["schema"] != "tensorlbm-cylinder-checkpoint-v4"
+        or c.get("bfl_moving_wall_correction") != BFL_MOVING_WALL_CORRECTION
+        or c["collision_model"] != "planar_cumulant_d2q9"
+        or nz != 1 or state["step"] < max(1,c["ramp_steps"])
+        or old.shape != (19,1,ny,nx) or old.dtype != torch.float32
+        or not bool(torch.isfinite(old).all()) or float(old.min()) <= 0):
+        raise ValueError("lateral expansion requires finite corrected planar checkpoint")
+    if type(target_ny) is not int or target_ny<=ny or (target_ny-ny)%2:
+        raise ValueError("lateral expansion requires a larger symmetric integer domain")
+    width=c["sponge_width"]
+    if width < 2 or ny/2-c["radius"]-c["cv_margin"]<=width+2:
+        raise ValueError("old lateral sponge is not separated from the body/control volume")
+    pad=(target_ny-ny)//2
+    rho=torch.ones((1,target_ny,nx),dtype=old.dtype)
+    z=torch.zeros_like(rho)
+    new=equilibrium3d(rho,torch.full_like(rho,c["lattice_speed"]),z,z)
+    y=torch.arange(ny,dtype=torch.float64)
+    distance=torch.minimum(y,ny-1-y)
+    a=(distance/width).clamp(0,1)
+    w=(a*a*(3-2*a)).to(old.dtype)[None,None,:,None]
+    center=new[:,:,pad:pad+ny,:]
+    copied=torch.where(w==1,old,w*old+(1-w)*center)
+    new[:,:,pad:pad+ny,:]=copied
+    core=(distance>=width)
+    exact=torch.equal(new[:,:,pad:pad+ny,:][:,:,core,:],old[:,:,core,:])
+    if not exact or not bool(torch.isfinite(new).all()) or float(new.min())<=0:
+        raise ValueError("domain transfer failed exact-core/positivity gate")
+    target={key:c[key] for key in ("center_x_fraction","reynolds","lattice_speed","collision_model",
+        "sponge_strength","sponge_inlet","far_field_mode","radius","sponge_width","cv_margin")}
+    target["shape_zyx"]=[1,target_ny,nx]
+    return {"schema":DOMAIN_SCHEMA,"populations":new,"source_checkpoint_sha256":hashlib.sha256(raw).hexdigest(),
+        "source_step":state["step"],"target":target,"diagnostics":{
+            "source_shape_zyx":[1,ny,nx],"symmetric_added_rows_per_side":pad,
+            "blend_width_cells":width,"core_population_bitwise_equal":exact,
+            "core_cells":int(core.sum())*nx,"minimum_population":float(new.min()),
+            "same_radius_and_tau":True,"independent_grid_or_domain_validation":False}}
+
 def load_planar_cylinder_regrid(path, config):
     raw = Path(path).read_bytes()
     state = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
-    if state.get("schema") != SCHEMA or config.ramp_steps != 0 or config.warmup_steps <= 0:
+    if state.get("schema") not in {SCHEMA, DOMAIN_SCHEMA} or config.ramp_steps != 0 or config.warmup_steps <= 0:
         raise ValueError("regrid requires fresh warm-up with stationary wall")
     expected = {key:getattr(config,key) for key in (
         "center_x_fraction", "reynolds", "lattice_speed", "collision_model",
@@ -137,7 +188,7 @@ def load_planar_cylinder_regrid(path, config):
     ):
         raise ValueError("invalid regrid populations")
     return pop.to(config.device), {
-        "schema":SCHEMA, "sha256":hashlib.sha256(raw).hexdigest(),
+        "schema":state["schema"], "sha256":hashlib.sha256(raw).hexdigest(),
         "source_checkpoint_sha256":state["source_checkpoint_sha256"],
         "source_step":state["source_step"], "diagnostics":state["diagnostics"],
     }

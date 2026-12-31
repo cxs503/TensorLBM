@@ -232,3 +232,27 @@ def test_production_inlet_sponge_absorbs_upstream_acoustic_return() -> None:
     finally:
         torch.set_num_threads(previous_threads)
     assert damped_inlet < 0.01 * undamped_inlet
+
+@pytest.mark.parametrize("q", [19, 27])
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+def test_prepared_static_sponge_matches_dense(q, dtype):
+    from tensorlbm.sponge_layer import PreparedEquilibriumDifferenceSponge
+    from tensorlbm.d3q27 import equilibrium27
+    shape=(3, 19, 35)
+    generator=torch.Generator().manual_seed(112)
+    rho=1+.01*torch.rand(shape,generator=generator,dtype=dtype)
+    u=.08*torch.rand(shape,generator=generator,dtype=dtype)
+    f=(equilibrium3d if q==19 else equilibrium27)(rho,u,u*.2,u*.1)
+    sigma=build_sponge_sigma_3d(shape,width=3,faces=("x+", "y-"),dtype=dtype)
+    target=(.08,0.,0.)
+    p=PreparedEquilibriumDifferenceSponge(sigma,velocity_target=target)
+    expected=apply_equilibrium_difference_sponge(f,sigma,velocity_target=target)
+    actual=p(f)
+    assert torch.equal(actual[:,sigma==0],f[:,sigma==0])
+    torch.testing.assert_close(actual,expected,atol=2*torch.finfo(dtype).eps,rtol=0.)
+    assert torch.equal(p(f),actual)
+    assert torch.equal(PreparedEquilibriumDifferenceSponge(sigma*0)(f),f)
+    with pytest.raises(ValueError,match="mismatch"):
+        p(f[:,:,:,:-1])
+    with pytest.raises(ValueError,match="static"):
+        PreparedEquilibriumDifferenceSponge(sigma.requires_grad_())

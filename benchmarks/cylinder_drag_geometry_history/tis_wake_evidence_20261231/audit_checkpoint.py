@@ -51,6 +51,8 @@ def audit_checkpoint(path: Path, expected_steps: int, window: int = 0, migration
         raise ValueError("unverified moving-wall provenance")
     if cfg.get("bfl_backend") not in {"dense", "sparse_stationary"}:
         raise ValueError("unverified BFL backend")
+    if cfg.get("sponge_backend", "dense") not in {"dense", "prepared_sparse"}:
+        raise ValueError("unverified sponge backend")
     n = max(0, actual-cfg["warmup_steps"])
     fields = ("drag_force_history", "bfl_drag_history", "lift_force_history")
     pop = state["populations"]
@@ -87,6 +89,7 @@ def audit_checkpoint(path: Path, expected_steps: int, window: int = 0, migration
         "sponge_strength", "sponge_inlet", "cv_margin", "far_field_mode",
         "bfl_backend",
     )}
+    settings["sponge_backend"] = cfg.get("sponge_backend", "dense")
     nz, ny, nx = cfg["shape_zyx"]
     config = CylinderBFLControlVolumeConfig(
         **settings, nx=nx, ny=ny, nz=nz, steps=expected_steps,

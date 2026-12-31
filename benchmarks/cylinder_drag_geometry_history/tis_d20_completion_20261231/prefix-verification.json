@@ -1,0 +1,55 @@
+{
+  "previous_archive": "benchmarks/cylinder_drag_geometry_history/tis_contour_closure_20261231/D20-partial-raw-14000",
+  "identical_chunks": [
+    {
+      "file": "force-00000-01000.json.gz.b64",
+      "identical": true,
+      "sha256": "e3a31d9f0ce2800b6a3deb397370457c667492c6651b5bdca905e72c301b1f12"
+    },
+    {
+      "file": "force-01000-02000.json.gz.b64",
+      "identical": true,
+      "sha256": "8fdea3aede708dd53dc40689808a1437e5939aa2afc061cb846f2d265e88db49"
+    },
+    {
+      "file": "force-02000-03000.json.gz.b64",
+      "identical": true,
+      "sha256": "dc53fa5613c004475dac90aad096f4afb063050516267aa00765a7592b07cfd8"
+    },
+    {
+      "file": "force-03000-04000.json.gz.b64",
+      "identical": true,
+      "sha256": "af96c18df8b8463478bd80c1e92d4caf1c671d8060e7373d4c9f55d0a5aaa42c"
+    },
+    {
+      "file": "force-04000-05000.json.gz.b64",
+      "identical": true,
+      "sha256": "184e408f0221e7500940f918b51249e43a1ef6db0614b94bc72344154b326a47"
+    },
+    {
+      "file": "force-05000-06000.json.gz.b64",
+      "identical": true,
+      "sha256": "596a84fc82ea9cd22ad4daa85408ec721d79cc3246aa9ae63105e61fc56f03b3"
+    },
+    {
+      "file": "force-06000-07000.json.gz.b64",
+      "identical": true,
+      "sha256": "4807f6423a172c37a41fe1dd5b06f1671cfad1f58fd6150536673bcf98fcc052"
+    },
+    {
+      "file": "force-07000-08000.json.gz.b64",
+      "identical": true,
+      "sha256": "60c48017f359af06b88ca1f7536c1998b00c0d2b49d31cb3ff43b060e114c636"
+    },
+    {
+      "file": "force-08000-09000.json.gz.b64",
+      "identical": true,
+      "sha256": "933c32d05cc5a1a05ba374c4bad6548eb6989a90aa050421a77e0f3b68af4688"
+    },
+    {
+      "file": "force-09000-10000.json.gz.b64",
+      "identical": true,
+      "sha256": "58ea255aac921e22bad2c34110a8827f5d0fbe5dd7dfb962776873e9b96aa8bc"
+    }
+  ]
+}

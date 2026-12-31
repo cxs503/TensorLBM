@@ -31,7 +31,7 @@ from .planar_d3q19 import (
     maximum_planar_plane_spread,
 )
 from .solver3d import stream3d
-from .sponge_layer import apply_equilibrium_difference_sponge, build_sponge_sigma_3d
+from .sponge_layer import (apply_equilibrium_difference_sponge, build_sponge_sigma_3d, PreparedEquilibriumDifferenceSponge)
 
 # Henderson (1995), DOI 10.1063/1.868459, Table I unsteady-wake fits
 # evaluated at Re=100.  The two terms are independently reproducible from
@@ -74,6 +74,7 @@ class CylinderBFLControlVolumeConfig:
     device: str = "cpu"
     bfl_backend: str = "dense"
     cv_observer_backend: str = "dense"
+    sponge_backend: str = "dense"
 
     @property
     def nu(self) -> float:
@@ -128,6 +129,8 @@ class CylinderBFLControlVolumeConfig:
             raise ValueError("unknown bfl_backend")
         if self.cv_observer_backend not in {"dense", "prepared_sparse"}:
             raise ValueError("unknown cv_observer_backend")
+        if self.sponge_backend not in {"dense", "prepared_sparse"}:
+            raise ValueError("unknown sponge_backend")
         if self.collision_chunk_cells < 0:
             raise ValueError("collision_chunk_cells must be non-negative")
         if self.compile_natural_kbc and self.collision_model != "natural_kbc_d3q19":
@@ -350,6 +353,8 @@ def run_cylinder_bfl_control_volume(
     # Preserve existing checkpoint signatures for the unchanged dense observer.
     if config.cv_observer_backend != "dense":
         checkpoint_signature["cv_observer_backend"] = config.cv_observer_backend
+    if config.sponge_backend != "dense":
+        checkpoint_signature["sponge_backend"] = config.sponge_backend
     if initial_state_path is not None:
         from .cylinder_regrid import load_planar_cylinder_regrid
         f, checkpoint_signature["initial_state"] = load_planar_cylinder_regrid(
@@ -430,6 +435,9 @@ def run_cylinder_bfl_control_volume(
         PreparedControlVolumeObserver(f, cv, solid=solid, periodic_axes=("z",))
         if config.cv_observer_backend == "prepared_sparse" else None
     )
+    prepared_sponge = (PreparedEquilibriumDifferenceSponge(
+        sigma, velocity_target=(config.lattice_speed, 0., 0.))
+        if config.sponge_backend == "prepared_sparse" else None)
     natural_kbc_executor = NaturalKBCCollisionExecutor(
         compile_enabled=config.compile_natural_kbc,
     )
@@ -475,7 +483,7 @@ def run_cylinder_bfl_control_volume(
                 wall_density=rho_post,
                 return_force=True,
             )
-        f = apply_equilibrium_difference_sponge(
+        f = prepared_sponge(f) if prepared_sponge is not None else apply_equilibrium_difference_sponge(
             f,
             sigma,
             velocity_target=(config.lattice_speed, 0.0, 0.0),

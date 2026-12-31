@@ -18,6 +18,7 @@ _IDENTITY_FIELDS = (
     "bfl_moving_wall_correction",
     "bfl_backend",
     "cv_observer_backend",
+    "sponge_backend",
     "center_x_fraction",
     "reynolds",
     "lattice_speed",
@@ -69,6 +70,7 @@ def assess_cylinder_grid_convergence(
             raise ValueError("each record needs an acceptance mapping")
         configuration = dict(configuration)
         configuration.setdefault("cv_observer_backend", "dense")
+        configuration.setdefault("sponge_backend", "dense")
         if (
             "collision_chunk_cells" not in configuration
             or "compile_natural_kbc" not in configuration
@@ -90,6 +92,7 @@ def assess_cylinder_grid_convergence(
             acceptance.get("numerical_quality_admitted") is True
             and acceptance.get("wake_stationarity_target_met") is True
             and configuration["cv_observer_backend"] in {"dense", "prepared_sparse"}
+            and configuration["sponge_backend"] in {"dense", "prepared_sparse"}
             and "initial_state" not in configuration
         )
     parsed.sort(key=lambda item: item[0])

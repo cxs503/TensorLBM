@@ -117,8 +117,56 @@ def apply_equilibrium_difference_sponge(
     return f + sigma.to(device=f.device, dtype=f.dtype).unsqueeze(0) * (target_eq - local_eq)
 
 
+class PreparedEquilibriumDifferenceSponge:
+    """Compact, static D3Q19/D3Q27 damping operator for finite populations.
+
+    Only nonzero-sigma cells participate in the existing equilibrium-difference
+    kernel. Construct once per fixed geometry and target; the input is never
+    mutated. This is an opt-in computational path, not a change of damping law.
+    """
+    def __init__(self, sigma: torch.Tensor, *, rho_target: float = 1.0,
+                 velocity_target: tuple[float, float, float] = (0., 0., 0.)):
+        import math
+        if (sigma.ndim != 3 or not sigma.is_floating_point()
+                or not bool(torch.isfinite(sigma).all())
+                or bool(((sigma < 0) | (sigma > 1)).any())):
+            raise ValueError("expected finite 3D sponge strength in [0,1]")
+        if sigma.requires_grad:
+            raise ValueError("prepared sponge requires static coefficients")
+        if len(velocity_target) != 3 or not all(math.isfinite(v) for v in (*velocity_target, rho_target)) or rho_target <= 0:
+            raise ValueError("invalid target equilibrium")
+        self.shape = tuple(sigma.shape)
+        self.device = sigma.device
+        self.rho_target = rho_target
+        self.velocity_target = tuple(velocity_target)
+        self.indices = sigma.reshape(-1).nonzero().flatten()
+        self.sigma = sigma.reshape(-1).index_select(0, self.indices).reshape(1, 1, -1)
+        # Align compact reduction tails without adding any physical cells.
+        self.pad = (-self.indices.numel()) % 64
+        self.padded_indices = (torch.cat((self.indices, self.indices[:1].expand(self.pad)))
+                               if self.pad else self.indices)
+        self.padded_sigma = (torch.nn.functional.pad(self.sigma, (0, self.pad))
+                             if self.pad else self.sigma)
+
+    def __call__(self, f: torch.Tensor) -> torch.Tensor:
+        if (f.ndim != 4 or f.shape[0] not in (19, 27)
+                or tuple(f.shape[1:]) != self.shape or f.device != self.device
+                or not f.is_floating_point()):
+            raise ValueError("population shape, lattice or device mismatch")
+        flat = f.reshape(f.shape[0], -1)
+        if not self.indices.numel():
+            return f.clone()
+        n = self.indices.numel()
+        compact = flat.index_select(1, self.padded_indices).reshape(f.shape[0], 1, 1, -1)
+        damped = apply_equilibrium_difference_sponge(
+            compact, self.padded_sigma, rho_target=self.rho_target,
+            velocity_target=self.velocity_target)
+        return flat.index_copy(1, self.indices, damped.reshape(f.shape[0], -1)[:, :n]).reshape_as(f)
+
+
 __all__ = [
     "apply_equilibrium_difference_sponge",
+    "PreparedEquilibriumDifferenceSponge",
     "build_anisotropic_sponge_sigma_3d",
     "build_sponge_sigma_3d",
     "smoothstep5",

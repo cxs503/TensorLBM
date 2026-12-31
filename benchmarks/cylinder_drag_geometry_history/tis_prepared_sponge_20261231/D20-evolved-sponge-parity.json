@@ -1,0 +1,12 @@
+{
+  "step": 1800,
+  "checkpoint_sha256": "840a2d5765b38aca19d7614396db8eba017a354df9f55563d5df37a44ad70efe",
+  "active_cells": 60800,
+  "total_cells": 320000,
+  "population_min": 0.017896834760904312,
+  "population_max": 0.33724379539489746,
+  "finite": true,
+  "max_abs_difference": 0.0,
+  "bitwise_equal": true,
+  "physical_admission": false
+}

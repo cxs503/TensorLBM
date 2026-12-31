@@ -345,3 +345,24 @@ def test_bfl_mean_matches_fp64_checkpoint_history(tmp_path):
     den = .5 * cfg.lattice_speed**2 * 2 * cfg.radius * cfg.nz
     expected = math.fsum(history) / len(history) / den
     assert result["result"]["cd_bfl_link"] == expected
+
+
+def test_prepared_sponge_checkpoint_and_trajectory(tmp_path):
+    common = dict(nx=48, ny=40, nz=1, radius=4, reynolds=30, lattice_speed=.04,
+        warmup_steps=2, ramp_steps=4, sponge_width=3, cv_margin=2,
+        report_interval=0, steps=24, device="cpu", collision_model="planar_cumulant_d2q9",
+        bfl_backend="sparse_stationary")
+    paths={k:tmp_path/(k+".pt") for k in ("dense","prepared_sparse")}
+    states={}
+    for key,path in paths.items():
+        run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(
+            **common,sponge_backend=key,checkpoint_path=str(path)))
+        states[key]=torch.load(path,weights_only=True)
+    for field in ("populations","drag_force_history","bfl_drag_history","lift_force_history"):
+        assert torch.equal(states["dense"][field],states["prepared_sparse"][field]),field
+    assert "sponge_backend" not in states["dense"]["configuration"]
+    assert states["prepared_sparse"]["configuration"]["sponge_backend"]=="prepared_sparse"
+    common["steps"]=25
+    with pytest.raises(ValueError,match="configuration"):
+        run_cylinder_bfl_control_volume(CylinderBFLControlVolumeConfig(
+            **common,sponge_backend="prepared_sparse",checkpoint_path=str(paths["dense"]),resume=True))

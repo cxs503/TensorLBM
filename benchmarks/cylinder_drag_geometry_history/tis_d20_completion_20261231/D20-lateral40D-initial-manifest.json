@@ -1,0 +1,36 @@
+{
+  "schema": "tensorlbm-cylinder-lateral-expansion-v1",
+  "source_checkpoint_sha256": "426972dc35f7c7983727dd2ec41e28b4dd2ee2074b11adb734eef3f6bd04c0ad",
+  "source_step": 20000,
+  "target": {
+    "center_x_fraction": 0.3,
+    "reynolds": 100.0,
+    "lattice_speed": 0.08,
+    "collision_model": "planar_cumulant_d2q9",
+    "sponge_strength": 0.2,
+    "sponge_inlet": false,
+    "far_field_mode": "non_equilibrium_extrapolation",
+    "radius": 10.0,
+    "sponge_width": 40,
+    "cv_margin": 16,
+    "shape_zyx": [
+      1,
+      800,
+      400
+    ]
+  },
+  "diagnostics": {
+    "source_shape_zyx": [
+      1,
+      400,
+      400
+    ],
+    "symmetric_added_rows_per_side": 200,
+    "blend_width_cells": 40,
+    "core_population_bitwise_equal": true,
+    "core_cells": 128000,
+    "minimum_population": 0.018011152744293213,
+    "same_radius_and_tau": true,
+    "independent_grid_or_domain_validation": false
+  }
+}
