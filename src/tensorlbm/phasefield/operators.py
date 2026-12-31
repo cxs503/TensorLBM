@@ -165,6 +165,21 @@ def laplacian_2d_4th(
     if field.ndim != 2:
         raise ValueError("laplacian_2d_4th requires a 2-D scalar tensor")
     _validate(field, boundary, solid_mask)
+    # Compose the symmetric nearest-neighbor operator for physical boundaries.
+    # Each application respects fluid connectivity; no second hop crosses a wall.
+    # Fourth-order consistency is established for periodic and compatible smooth
+    # flat-wall Neumann data, not arbitrary masked geometries.
+    if boundary != "periodic" or solid_mask is not None:
+        def axis(v: torch.Tensor, dim: int) -> torch.Tensor:
+            return (_neighbor(v, dim, -1, boundary, solid_mask) - v
+                    + (_neighbor(v, dim, 1, boundary, solid_mask) - v))
+
+        result = torch.zeros_like(field)
+        for dim in (0, 1):
+            first = axis(field, dim)
+            result = result + first - axis(first, dim) / 12.0
+        return result if solid_mask is None else result.masked_fill(solid_mask, 0.0)
+
     # 1-D 4th-order stencil along each axis, summed.
     # x-axis (dim=1): -f_{i-2} + 16f_{i-1} - 30f_i + 16f_{i+1} - f_{i+2}
     # y-axis (dim=0): -f_{j-2} + 16f_{j-1} - 30f_j + 16f_{j+1} - f_{j+2}
