@@ -1560,3 +1560,7 @@ URL. Its reported verdict is not a real SUBOFF rerun receipt.
 
 The [m37331 root recovery ledger](migrations/m37331-root-recovery-2026-12-31.json)
 records the byte-identical move of the X277 soft-mix mission claim to development.
+
+The [m37518 T09 claim ledger](migrations/m37518-t09-claim-placement-2027-01-01.json)
+records the byte-identical move from docs claims to the development
+mission archive, including the original Git permalink.
