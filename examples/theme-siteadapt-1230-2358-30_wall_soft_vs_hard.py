@@ -162,6 +162,10 @@ def run_arm(
         if hard:
             f = bounce_back_cells_3d(f, obstacle)
         else:
+            # The soft operator transmits only (1-w) of the pre-operator
+            # momentum exchange to the wall: f_post = w f + (1-w) f_opp, so the
+            # wall impulse is sum c_k (f - f_post) = (1-w) sum c_k (f - f_opp).
+            F = (1.0 - soft_w) * F
             f = _soft_bounce_back(f, obstacle, soft_w, opp)
         return F
 
