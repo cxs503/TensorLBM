@@ -1,0 +1,105 @@
+{
+ "lane": "X301",
+ "task_key": "theme-suboff-1231-1450-01",
+ "kind": "audit",
+ "target": "X52 residual: SuboffAMRWallModelConfig AFF-8 default ct_reference=0.003667, no BARE_HULL fail-closed guard (registered by X291 audit 2026-12-31T11:22:06Z)",
+ "date": "2026-12-31T15:35:06.048128+00:00",
+ "src_path": "src/tensorlbm/suboff_amr_wallmodel_runner.py",
+ "src_sha256": "2e1125e7b77793aca48635db2d45d3c2eae999961b10b0e66dca0abd74b26daf",
+ "src_sha256_bound": true,
+ "fix_diff_matches_stored": true,
+ "fixed_source_compiles": true,
+ "guard_lines_inserted": 8,
+ "bare_hull_counterexamples_rejected_by_fixed": 3,
+ "bare_hull_counterexamples_rejected_by_old": 0,
+ "expected_mismatches": {},
+ "selfcheck_pass": true,
+ "replay": {
+  "bare_hull_default_reference": {
+   "kwargs": {
+    "hull_type": "BARE_HULL"
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": false,
+   "fixed_validate_raises": true
+  },
+  "bare_hull_explicit_aff8": {
+   "kwargs": {
+    "hull_type": "BARE_HULL",
+    "ct_reference": 0.003667
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": false,
+   "fixed_validate_raises": true
+  },
+  "bare_hull_case_insensitive": {
+   "kwargs": {
+    "hull_type": "bare_hull"
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": false,
+   "fixed_validate_raises": true
+  },
+  "bare_hull_aff1_reference": {
+   "kwargs": {
+    "hull_type": "BARE_HULL",
+    "ct_reference": 0.003142
+   },
+   "ct_reference": 0.003142,
+   "old_validate_raises": false,
+   "fixed_validate_raises": false
+  },
+  "full_default_reference": {
+   "kwargs": {},
+   "ct_reference": 0.003667,
+   "old_validate_raises": false,
+   "fixed_validate_raises": false
+  },
+  "with_sail_default_reference": {
+   "kwargs": {
+    "hull_type": "WITH_SAIL"
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": false,
+   "fixed_validate_raises": false
+  },
+  "invalid_hull_type": {
+   "kwargs": {
+    "hull_type": "BARE"
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": true,
+   "fixed_validate_raises": true
+  },
+  "invalid_mesh_source": {
+   "kwargs": {
+    "mesh_source": "other"
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": true,
+   "fixed_validate_raises": true
+  },
+  "invalid_levels": {
+   "kwargs": {
+    "levels": 3
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": true,
+   "fixed_validate_raises": true
+  },
+  "invalid_averaging_window": {
+   "kwargs": {
+    "warmup_steps": 20000,
+    "steps": 12000
+   },
+   "ct_reference": 0.003667,
+   "old_validate_raises": true,
+   "fixed_validate_raises": true
+  }
+ },
+ "solver_steps": 0,
+ "remote_jobs": 0,
+ "node_hours": 0.0,
+ "ct_normalization": "not applicable (no C_T computed; reference-denominator guard only)",
+ "stationary": "not applicable (no force history)"
+}
