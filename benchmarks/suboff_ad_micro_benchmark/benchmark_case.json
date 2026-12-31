@@ -3,7 +3,9 @@
   "criteria": {
     "current_acceptance": "not_evaluated",
     "native_micro_replay": "passed",
-    "physics_acceptance": "not_evaluated"
+    "physics_acceptance": "not_evaluated",
+    "production_regression_acceptance": "withheld_common_mode_blind_spot",
+    "strict_result_schema_acceptance": "withheld"
   },
   "source": [
     "examples/theme-adapp-1231-1231-59_ad_micro_bench.py",
@@ -14,7 +16,9 @@
   ],
   "config": [],
   "documentation": [
-    "benchmarks/suboff_ad_micro_benchmark/README.md"
+    "benchmarks/suboff_ad_micro_benchmark/README.md",
+    "docs/theme-adapp-1231-1450-03/report.md",
+    "docs/theme-adapp-1231-1450-03/PREREG.md"
   ],
   "reference_files": [
     "docs/schemas/ad_micro_bench_result.json"
@@ -23,6 +27,11 @@
     "benchmarks/suboff_ad_micro_benchmark/replays/2026-12-31-native-cpu.json"
   ],
   "evidence": [
-    "docs/evidence/ad_micro_bench/theme-adapp-1231-1231-59_result.json"
+    "docs/evidence/ad_micro_bench/theme-adapp-1231-1231-59_result.json",
+    "docs/theme-adapp-1231-1450-03/findings.json",
+    "docs/theme-adapp-1231-1450-03/audit_results.json",
+    "docs/theme-adapp-1231-1450-03/mutation_M1_audited.json",
+    "docs/theme-adapp-1231-1450-03/mutation_M2_audited.json",
+    "docs/theme-adapp-1231-1450-03/mutation_M3_audited.json"
   ]
 }
