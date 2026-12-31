@@ -100,7 +100,10 @@ def assess_cylinder_domain_convergence(
                 result,
             )
         )
-        source_quality &= acceptance.get("numerical_quality_admitted") is True
+        source_quality &= (
+            acceptance.get("numerical_quality_admitted") is True
+            and acceptance.get("wake_stationarity_target_met") is True
+        )
     parsed.sort(key=lambda item: item[0])
     widths = [item[0] for item in parsed]
     if len(set(widths)) != len(widths) or any(width <= 0.0 for width in widths):
@@ -294,6 +297,7 @@ def assess_cylinder_streamwise_clearance_pair(
                 "strouhal_reference": float(result["strouhal_reference"]),
                 "numerical_quality_admitted": (
                     acceptance.get("numerical_quality_admitted") is True
+                    and acceptance.get("wake_stationarity_target_met") is True
                 ),
             }
         )
