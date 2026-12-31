@@ -1,0 +1,139 @@
+{
+  "tool": "x295_field_compare",
+  "ref_dir": "TensorFVM/docs/suboff_multisolver/ref_fields",
+  "integrity": {
+    "hull_cp_part_sha256_ok": true,
+    "hull_cp_part_rows_ok": true,
+    "hull_cp_part_detail": [
+      {
+        "file": "hull_cp_table.part00.csv.gz",
+        "sha256_ok": true,
+        "rows": 45959,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part01.csv.gz",
+        "sha256_ok": true,
+        "rows": 45959,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part02.csv.gz",
+        "sha256_ok": true,
+        "rows": 45959,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part03.csv.gz",
+        "sha256_ok": true,
+        "rows": 45958,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part04.csv.gz",
+        "sha256_ok": true,
+        "rows": 45958,
+        "rows_ok": true
+      }
+    ],
+    "hull_cp_total_rows": 229793,
+    "hull_cp_total_rows_ok": true,
+    "wake_stations": [
+      0.978,
+      1.0,
+      1.1,
+      1.2,
+      1.5
+    ],
+    "wake_stations_ok": true,
+    "wake_grid_ok": true,
+    "centreplane_rows": 3945,
+    "centreplane_unique_ok": true,
+    "centreplane_x_range": [
+      -0.22348173123,
+      1.7939132421
+    ],
+    "centreplane_y_range": [
+      -1.48900137257,
+      1.39050637185
+    ],
+    "centreplane_range_ok": true,
+    "forces_rows": 1201,
+    "forces_rows_ok": true,
+    "forces_last_time": 1200.0,
+    "forces_last_Cd": 0.0950532771286,
+    "all_ok": true
+  },
+  "mode": "compare",
+  "lbm_meta": {
+    "tool": "x295_lbm_field_export",
+    "nx": 40,
+    "ny": 40,
+    "nz": 40,
+    "hull_length_lu": 4.356,
+    "u_in": 0.1,
+    "x_bow_lu": 11.822,
+    "n_steps": 60,
+    "note": "micro-scale pipeline demo; non-stationary; no accuracy claim"
+  },
+  "comparison": {
+    "hull_cp": {
+      "matched_points": 2016,
+      "ref_points": 229793,
+      "cp_l2_dev": 0.15957707531486115,
+      "cp_max_dev": 0.7324167802030664
+    },
+    "wake": {
+      "0.978": {
+        "available": true,
+        "matched_points": 6561,
+        "U_l2_dev": 0.32940039815101047,
+        "U_max_dev": 0.8180819229603453,
+        "p_l2_dev": 0.043184664949427666,
+        "p_max_dev": 0.1696810298168417
+      },
+      "1.0": {
+        "available": true,
+        "matched_points": 6561,
+        "U_l2_dev": 0.32749070395238367,
+        "U_max_dev": 0.8181781206707939,
+        "p_l2_dev": 0.041121737073264344,
+        "p_max_dev": 0.17273938676229705
+      },
+      "1.1": {
+        "available": true,
+        "matched_points": 6561,
+        "U_l2_dev": 0.3185577875395288,
+        "U_max_dev": 0.8069063629972372,
+        "p_l2_dev": 0.031936702476658765,
+        "p_max_dev": 0.08645894138169619
+      },
+      "1.2": {
+        "available": true,
+        "matched_points": 6561,
+        "U_l2_dev": 0.30678956065658775,
+        "U_max_dev": 0.7646776047271024,
+        "p_l2_dev": 0.02389564077436252,
+        "p_max_dev": 0.0545920347139036
+      },
+      "1.5": {
+        "available": true,
+        "matched_points": 6561,
+        "U_l2_dev": 0.23869690851866893,
+        "U_max_dev": 0.5839713043850181,
+        "p_l2_dev": 0.01720096487137445,
+        "p_max_dev": 0.034108385868835855
+      }
+    },
+    "centreplane": {
+      "matched_points": 3945,
+      "Ux_l2_dev": 0.5778347312859994,
+      "Uy_l2_dev": 0.05202067748976965,
+      "Uz_l2_dev": 0.007203488915477156,
+      "p_l2_dev": 0.07233959900697505
+    },
+    "forces": {
+      "available": false
+    }
+  }
+}

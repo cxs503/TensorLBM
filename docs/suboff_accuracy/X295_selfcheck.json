@@ -1,0 +1,68 @@
+{
+  "tool": "x295_field_compare",
+  "ref_dir": "TensorFVM/docs/suboff_multisolver/ref_fields",
+  "integrity": {
+    "hull_cp_part_sha256_ok": true,
+    "hull_cp_part_rows_ok": true,
+    "hull_cp_part_detail": [
+      {
+        "file": "hull_cp_table.part00.csv.gz",
+        "sha256_ok": true,
+        "rows": 45959,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part01.csv.gz",
+        "sha256_ok": true,
+        "rows": 45959,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part02.csv.gz",
+        "sha256_ok": true,
+        "rows": 45959,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part03.csv.gz",
+        "sha256_ok": true,
+        "rows": 45958,
+        "rows_ok": true
+      },
+      {
+        "file": "hull_cp_table.part04.csv.gz",
+        "sha256_ok": true,
+        "rows": 45958,
+        "rows_ok": true
+      }
+    ],
+    "hull_cp_total_rows": 229793,
+    "hull_cp_total_rows_ok": true,
+    "wake_stations": [
+      0.978,
+      1.0,
+      1.1,
+      1.2,
+      1.5
+    ],
+    "wake_stations_ok": true,
+    "wake_grid_ok": true,
+    "centreplane_rows": 3945,
+    "centreplane_unique_ok": true,
+    "centreplane_x_range": [
+      -0.22348173123,
+      1.7939132421
+    ],
+    "centreplane_y_range": [
+      -1.48900137257,
+      1.39050637185
+    ],
+    "centreplane_range_ok": true,
+    "forces_rows": 1201,
+    "forces_rows_ok": true,
+    "forces_last_time": 1200.0,
+    "forces_last_Cd": 0.0950532771286,
+    "all_ok": true
+  },
+  "mode": "selfcheck"
+}
