@@ -1,0 +1,27 @@
+{
+  "scope": "Fifty-step CPU comparison of drag and total lattice mass across eager and two GEMM collision forms on a soft sphere.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "native_micro_replay": "passed",
+    "physics_acceptance": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme-siteadapt-1231-1358-82_t10_gemm_eager_cd_energy.py",
+    "tests/test_theme-siteadapt-1231-1358-82_t10_gemm_eager_cd_energy.py",
+    "src/tensorlbm/autograd_path.py",
+    "src/tensorlbm/gemm_step.py",
+    "src/tensorlbm/d3q19.py",
+    "src/tensorlbm/soft_geometry.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/gemm_eager_drag_mass_parity/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "benchmarks/gemm_eager_drag_mass_parity/replays/2026-12-31-native-cpu.json"
+  ],
+  "evidence": [
+    "docs/evidence/theme-siteadapt-1231-1358-82/results.json"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:gemm_eager_drag_mass_parity",
+  "observed_main": "c2853ea48f97e7be3694587738654e91d0ef8ae5",
+  "main_git_tree": "8cc4966ed027c89da8165ebf5d3f58580dbd542f",
+  "environment": {
+    "device": "cpu",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "omp_num_threads": 1,
+    "mkl_num_threads": 1,
+    "openblas_num_threads": 1
+  },
+  "commands": [
+    "Import the pinned T10 module via importlib and call main(<output_path>)",
+    "python -m pytest -q tests/test_theme-siteadapt-1231-1358-82_t10_gemm_eager_cd_energy.py"
+  ],
+  "tests_passed": 5,
+  "observations": {
+    "campaign": "T10",
+    "source_pr": 4672,
+    "max_drag_relative_difference": 7.699322010465805e-16,
+    "max_mass_relative_difference": 0.0,
+    "max_state_difference": 2.275957200481571e-15,
+    "legacy_energy_field_quantity": "total_population_mass"
+  },
+  "inputs": [
+    {
+      "path": "benchmarks/theme-siteadapt-1231-1358-82_t10_gemm_eager_cd_energy.py",
+      "git_blob": "bdfe6b66ad0f4336ee0f2770a1061176ca62f49d",
+      "sha256": "5f1a141fb5c09c5484279e1af1b6f34993f062ef5aec7e8f181164363fc698ec",
+      "size_bytes": 7326
+    },
+    {
+      "path": "tests/test_theme-siteadapt-1231-1358-82_t10_gemm_eager_cd_energy.py",
+      "git_blob": "5a109e5953f7a814815e5e41b6ce1359b45462c8",
+      "sha256": "4d226979baa79cba133ad1a9afd389522cbf97702dd0ca3ed476d3eb55d8a96f",
+      "size_bytes": 2905
+    },
+    {
+      "path": "src/tensorlbm/autograd_path.py",
+      "git_blob": "e0750f1f544a2456579da547a603c6ae79ff98bc",
+      "sha256": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+      "size_bytes": 60649
+    },
+    {
+      "path": "src/tensorlbm/gemm_step.py",
+      "git_blob": "e9e0aca5a5406eddde8dbd30dfc1aaceb18eede4",
+      "sha256": "da570b7fb5349708fc739caf28c040ed0485fe0c8552a01391903332bb691842",
+      "size_bytes": 65127
+    },
+    {
+      "path": "src/tensorlbm/d3q19.py",
+      "git_blob": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+      "sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "size_bytes": 5772
+    },
+    {
+      "path": "src/tensorlbm/soft_geometry.py",
+      "git_blob": "a546e636f7864894abf2768b5fcbf2ad51517b19",
+      "sha256": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe",
+      "size_bytes": 31323
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-1231-1358-82/results.json",
+      "git_blob": "d2338e77137de38e11038c304dc188b1df6186df",
+      "sha256": "4d6f8abe8fb1ed5e6f70c49be134d27493d52d903bcb42714ff0688d42ba6362",
+      "size_bytes": 1482
+    }
+  ],
+  "raw_output_utf8": "{\n  \"case\": {\n    \"lattice\": \"D3Q19\",\n    \"grid\": [\n      8,\n      10,\n      20\n    ],\n    \"sphere\": {\n      \"center\": [\n        6.0,\n        5.0,\n        4.0\n      ],\n      \"radius\": 2.3,\n      \"epsilon\": 0.25\n    },\n    \"u_in\": 0.08,\n    \"tau\": 0.5036,\n    \"rho0\": 1.0,\n    \"steps\": 50,\n    \"seed\": 23,\n    \"closures\": \"equilibrium inlet / copy outlet / free-slip walls\"\n  },\n  \"gate\": {\n    \"cd_rel_tol\": 1e-10,\n    \"e_rel_tol\": 1e-10\n  },\n  \"eager\": {\n    \"cd\": 18.457280648718125,\n    \"energy\": 1596.8915486877609,\n    \"drag_x\": 0.9815744354264138,\n    \"wall_s\": 0.10290813446044922\n  },\n  \"arms\": [\n    {\n      \"form\": \"split\",\n      \"cd\": 18.457280648718115,\n      \"cd_ref\": 18.457280648718125,\n      \"cd_rel_diff\": 5.774491507849353e-16,\n      \"energy\": 1596.8915486877609,\n      \"energy_ref\": 1596.8915486877609,\n      \"energy_rel_diff\": 0.0,\n      \"cd_pass\": true,\n      \"energy_pass\": true,\n      \"wall_s\": 0.12986969947814941\n    },\n    {\n      \"form\": \"packed\",\n      \"cd\": 18.45728064871811,\n      \"cd_ref\": 18.457280648718125,\n      \"cd_rel_diff\": 7.699322010465805e-16,\n      \"energy\": 1596.8915486877609,\n      \"energy_ref\": 1596.8915486877609,\n      \"energy_rel_diff\": 0.0,\n      \"cd_pass\": true,\n      \"energy_pass\": true,\n      \"wall_s\": 0.08072304725646973\n    }\n  ],\n  \"non_trivial\": {\n    \"max_state_diff\": 2.275957200481571e-15,\n    \"paths_differ\": true\n  },\n  \"all_pass\": true,\n  \"env\": {\n    \"python\": \"3.12.16\",\n    \"torch\": \"2.16.0+cpu\",\n    \"device\": \"cpu\"\n  }\n}\n",
+  "raw_output_sha256": "3f761878f58c04493157b97ef275ac724f0c3414373cc0bbd18157003bbb99f8",
+  "acceptance_scope": "Numerical implementation parity on the pinned test case.",
+  "scientific_acceptance": "not_evaluated"
+}

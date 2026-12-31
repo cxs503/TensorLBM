@@ -1,0 +1,28 @@
+{
+  "scope": "Checkpointed ten-step FP64 AD versus central difference on the reduced SUBOFF case.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "native_micro_replay": "passed",
+    "physics_acceptance": "not_evaluated"
+  },
+  "source": [
+    "examples/theme-adapp-1231-1231-59_ad_micro_bench.py",
+    "tests/test_theme_adapp_1231_1231_59_ad_micro_bench.py",
+    "src/tensorlbm/suboff_ad.py",
+    "src/tensorlbm/autograd_path.py",
+    "src/tensorlbm/diff_voxelize.py"
+  ],
+  "config": [],
+  "documentation": [
+    "benchmarks/suboff_ad_micro_benchmark/README.md"
+  ],
+  "reference_files": [
+    "docs/schemas/ad_micro_bench_result.json"
+  ],
+  "results": [
+    "benchmarks/suboff_ad_micro_benchmark/replays/2026-12-31-native-cpu.json"
+  ],
+  "evidence": [
+    "docs/evidence/ad_micro_bench/theme-adapp-1231-1231-59_result.json"
+  ]
+}
