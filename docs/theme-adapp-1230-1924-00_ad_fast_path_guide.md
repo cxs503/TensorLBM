@@ -141,3 +141,8 @@ following it.
 | `examples/theme-adapp-1230-1924-00_minimal_ad.py` | Minimal runnable example (CPU, AD vs FD self-check, JSON evidence). |
 | `docs/evidence/ad_fast_path_minimal/theme-adapp-1230-1924-00_minimal_ad.json` | Measured evidence record of the minimal case. |
 | `tests/test_theme-adapp-1230-1924-00_minimal_ad.py` | Pytest gate: example runs, JSON schema complete, AD vs FD below threshold. |
+
+The [minimal AD benchmark](../benchmarks/ad_fast_path_minimal/benchmark_case.json)
+indexes the historical results and a [native CPU replay](../benchmarks/ad_fast_path_minimal/replays/2026-12-31-native-cpu.json).
+The replay checks the six-step `l_over_d_mult` sensitivity against the
+existing central-difference threshold.

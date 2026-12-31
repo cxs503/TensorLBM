@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "case_id": "campaign:ad_fast_path_minimal",
+  "observed_main": "f917bec0bb0a94b4dd1199092395bfe380f0f51d",
+  "observed_main_tree": "d95d9ebdfbabe2a2ae4763ada59cf5671b2681c7",
+  "runtime": {
+    "device": "cpu",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "einops": "0.8.2",
+    "threads": 1
+  },
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=src python3 examples/theme-adapp-1230-1924-00_minimal_ad.py --out outputs/native-ad.json",
+  "test_command": "PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider tests/test_theme-adapp-1231-0823-85_minimal_ad_regression.py",
+  "execution": {
+    "example_exit_code": 0,
+    "pytest_exit_code": 0,
+    "targeted_tests_passed": 8,
+    "pytest_warnings": 2
+  },
+  "verified_inputs": {
+    "docs/evidence/ad_fast_path_minimal/theme-adapp-1230-1924-00_minimal_ad.json": {
+      "git_blob": "ebda19ddb0cfbe783b1a638efa59f7d195e0b17e",
+      "sha256": "9258c2acb7649b9f000829b7f6af9341c723fe9208e7fa5b1af0aff2974c06df",
+      "bytes": 647
+    },
+    "docs/evidence/ad_fast_path_minimal/theme-adapp-1231-0823-85_minimal_ad_rerun.json": {
+      "git_blob": "36654455e8938d71ea28d4769d84a296f97f9291",
+      "sha256": "fefd45696bdf21432ba3fc649f3ca6761d46c1f01ee2945b57cf739ea703b560",
+      "bytes": 648
+    },
+    "docs/theme-adapp-1230-1924-00_ad_fast_path_guide.md": {
+      "git_blob": "d1bb1f3677d5ce0dfb9bf188c360283cf0d25d4e",
+      "sha256": "9d59e80cb809200f88f2f981266db8bf2022c453d721d30752f21a6b1ee43fdc",
+      "bytes": 7470
+    },
+    "examples/theme-adapp-1230-1924-00_minimal_ad.py": {
+      "git_blob": "d4d56fa85193a6f19ae41aa97270a6df76015281",
+      "sha256": "195d190975ac69b462cdf487409369fcf848ab7a7f12ae31c9065dc2f91be32c",
+      "bytes": 5224
+    },
+    "src/tensorlbm/__init__.py": {
+      "git_blob": "ae94877189e3c6af56ac686e2096fa99467a4f83",
+      "sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+      "bytes": 135002
+    },
+    "src/tensorlbm/_collision_primitives.py": {
+      "git_blob": "02341bf8d9511e3bbb0c7fad9e8a966250839463",
+      "sha256": "defea1dda88935137406274cc63e298096a4201ccef4af22c04b5a6f44bb57a4",
+      "bytes": 3060
+    },
+    "src/tensorlbm/_lattice3d_primitives.py": {
+      "git_blob": "bbfb019693083f56054f9c37e53a21c7e7b4a706",
+      "sha256": "8670980e36261e48e87d6887aa49e2f6a37742d1fc0e6899c42e84041bee8a08",
+      "bytes": 6444
+    },
+    "src/tensorlbm/_version.py": {
+      "git_blob": "493f7415d73d5d2a0875222a1c7296000935cccc",
+      "sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+      "bytes": 22
+    },
+    "src/tensorlbm/ai/__init__.py": {
+      "git_blob": "3589cede0ebc3dc5b8e9f40de42ddb4deae6162b",
+      "sha256": "39d1d2ac3226c4297b0153a943634b180a72e2cf964c95c66d1e21b95c252a1d",
+      "bytes": 9045
+    },
+    "src/tensorlbm/ai/cylinder_multimodal_data.py": {
+      "git_blob": "9a450c34e5bdae517f3fc98c623b7c8759062bf1",
+      "sha256": "513941bb8d0631bf8257a4ad040cd4c353770e407a3c61601a6606f0af0fe23c",
+      "bytes": 43638
+    },
+    "src/tensorlbm/ai/cylinder_multimodal_model.py": {
+      "git_blob": "b14fae620463ca3777370d98c65d6a795e633df2",
+      "sha256": "5987db1e3ddeb4e7a18d1048380b434f400f6b6c156e1d883048ddbaa976892a",
+      "bytes": 70240
+    },
+    "src/tensorlbm/ai/database.py": {
+      "git_blob": "94f10082c4916592bb49564783d480d5d39e3c6c",
+      "sha256": "6dc3a026e78a32c47e67d374ded53b140d61caebf8e3a2df29a543315a554cd5",
+      "bytes": 8030
+    },
+    "src/tensorlbm/ai/dataset.py": {
+      "git_blob": "bdf53ac7dacffe7503a61d3e590e38560d289597",
+      "sha256": "62c4c077be131674bf328f66f2ac92ad272fbc3ed7162b6e3a4fcdc02501eb22",
+      "bytes": 8148
+    },
+    "src/tensorlbm/ai/drag_cond.py": {
+      "git_blob": "591ba4f5062773b83e04d7e3153d21b540f8cffa",
+      "sha256": "5b0d6300cdfd48d232ad4df8357c22c1a3daf349611352791fc87e82a013ee9b",
+      "bytes": 27322
+    },
+    "src/tensorlbm/ai/drag_surrogate.py": {
+      "git_blob": "84dfcf7ad4e2502c4d030c0e9ed368149480e192",
+      "sha256": "275f2ee4d8748dbd24a73d8dba5704700899ef31ab08b90e85c232af986ca55e",
+      "bytes": 28630
+    },
+    "src/tensorlbm/ai/field_borrow.py": {
+      "git_blob": "64e3e294dc15fd8a759008ad5c937c4d3c61bd19",
+      "sha256": "eaf6f13f74053df6858704085101e903a464bb709fa1e1dee64d760483841d45",
+      "bytes": 12502
+    },
+    "src/tensorlbm/ai/field_provider.py": {
+      "git_blob": "9e4a3ba29e5a7d8d00c698eb03a4d2479943d3be",
+      "sha256": "1837105ef37c0afeda37f92e50559394123370dcbfc51890cd86e4856c2b78d7",
+      "bytes": 28461
+    },
+    "src/tensorlbm/ai/fno.py": {
+      "git_blob": "39956d7db4f7221d22b772461cf33a2bad31a087",
+      "sha256": "5e34f0df0d6269684803510a4015f96cd0dc6dbca672143b09ef9a99fff304e8",
+      "bytes": 9594
+    },
+    "src/tensorlbm/ai/inference.py": {
+      "git_blob": "eef54048c08f8e3f98b4b673ab9c8429a0c52a3b",
+      "sha256": "33b956073e42f99c14c0043a3f767fe2a17c974548df7b57a6a992279bc9ddde",
+      "bytes": 2734
+    },
+    "src/tensorlbm/ai/inference_service.py": {
+      "git_blob": "be90bcb7cf8e446a7864d7d495a8ae67db47b464",
+      "sha256": "cd499153814e6e0609aa60d669377540f5aa7aa348b6d891352ca163e07cfd20",
+      "bytes": 84797
+    },
+    "src/tensorlbm/ai/model.py": {
+      "git_blob": "b1683c1ccb51bb86dcce3bb5297bfd1c956c8025",
+      "sha256": "cf153d5bcf251f0c907a65fa14cf0fb1efe0c3b2cb29894c4d23f04af2447187",
+      "bytes": 5123
+    },
+    "src/tensorlbm/ai/nn/__init__.py": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "src/tensorlbm/ai/nn/attention_module.py": {
+      "git_blob": "aa5d753d1290723eb18fd908b5b2c3d17a4b5f24",
+      "sha256": "a3446e53bf76a6f5c6c46a9f50f8ac81ebfc38b26077c643e47b2e16d637c03b",
+      "bytes": 26760
+    },
+    "src/tensorlbm/ai/nn/decoder_module.py": {
+      "git_blob": "c42c1adf0c7316cc2b5eddf1733d80f3d2e0a2ff",
+      "sha256": "aa26b8d8639151953af25900c4e3eaa9d99a0645c3ef59ad1484a8c512e14bf8",
+      "bytes": 8745
+    },
+    "src/tensorlbm/ai/nn/encoder_module.py": {
+      "git_blob": "a25d5971f2d9583a36f6f3deeef21cc8d11eac04",
+      "sha256": "6c723b0f48d8f63b0f1347a44d6f3c5caffadcad683887d02745434989454c73",
+      "bytes": 7561
+    },
+    "src/tensorlbm/ai/onnx_deploy.py": {
+      "git_blob": "11d9d1c5adfc02e49232f6720298b186dae4048d",
+      "sha256": "61d69fe6ad8f3b075b17d2a0b858427640a612eec0be8d484bb85acdda8da412",
+      "bytes": 42306
+    },
+    "src/tensorlbm/ai/pipeline.py": {
+      "git_blob": "c9df12c1f0a4d02be1faf7e0adbb4fe785adc6ec",
+      "sha256": "e0c8cc80c42a55be2ae578c1a690d0165bf3a160b127e4b6ae566e3acd37be15",
+      "bytes": 14845
+    },
+    "src/tensorlbm/ai/service_backends.py": {
+      "git_blob": "baa047bd9479103334ecfed2c4e8fc8c1f20a316",
+      "sha256": "0606ae9fb868df3124a0682e4a4063c0162ad69010e931886f43e152a824ae4d",
+      "bytes": 16610
+    },
+    "src/tensorlbm/ai/suboff_coord.py": {
+      "git_blob": "94207db68747485aec7d631cec211cebc43457c8",
+      "sha256": "43b996fec965a8b0acb6fbf885e14ba5c359e80b06759f6326aa26ff7c82c4ae",
+      "bytes": 18826
+    },
+    "src/tensorlbm/ai/suboff_dataset.py": {
+      "git_blob": "de195df6072d0d2c9e64ce73cc058c9b286b27c0",
+      "sha256": "86d32c3d6233f196292f1b481d6af32650b5cc2fc4059baef9be0b76e1d551fb",
+      "bytes": 100517
+    },
+    "src/tensorlbm/ai/train.py": {
+      "git_blob": "f7e612f53b5b960e23e86be0eeb80f40edf98049",
+      "sha256": "c6fb0cd6fb2c8c3bd13e7a99e86a3fb6da66251f5582ec0b755a829fdf4913d6",
+      "bytes": 17842
+    },
+    "src/tensorlbm/ai/transformer.py": {
+      "git_blob": "335a0ce3447e4e0dc1a195b6515d6e981ae9f61d",
+      "sha256": "f13253e218d815a785cbe74e487b22f192ba3f4c5adc528e3651453fa5a6645b",
+      "bytes": 25910
+    },
+    "src/tensorlbm/ai/trt_deploy.py": {
+      "git_blob": "c631cd8a00affffe231570de853f43e8a708ce7f",
+      "sha256": "552e1d56846e8145d788c83574ab5224508e5bdb638b6ce361ea6399ffe185a3",
+      "bytes": 21103
+    },
+    "src/tensorlbm/autograd_path.py": {
+      "git_blob": "e0750f1f544a2456579da547a603c6ae79ff98bc",
+      "sha256": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+      "bytes": 60649
+    },
+    "src/tensorlbm/backends/__init__.py": {
+      "git_blob": "7d8cdb8efc1674877f481bd26d5de948b911102b",
+      "sha256": "bb1ac75582b47d9be7e3ce53bc975861ed9dcadd8f914e3baf36769ff10d8b99",
+      "bytes": 3545
+    },
+    "src/tensorlbm/backends/contracts.py": {
+      "git_blob": "427a3dde3b9cb9fe07e22e4c73e1410acda3c4c4",
+      "sha256": "155e70545fc6ba6b79bfdfacb62b8608c90e736c08621c430cf7ea1dee3b29be",
+      "bytes": 3017
+    },
+    "src/tensorlbm/backends/mindspore_backend.py": {
+      "git_blob": "d59fabb08d303937e6660646270df4d7a2b28bfa",
+      "sha256": "ab87eda892b2041ea466702e5857c69f332b17f125694b061127041956f94be6",
+      "bytes": 14574
+    },
+    "src/tensorlbm/backends/paddle_backend.py": {
+      "git_blob": "26f8046da834c792cc56f8d8507c3648e191dd6f",
+      "sha256": "3756145208eb6e04a944767bc05d6fc2ba640c0b8a1d21f043b8a32eb5b36d4b",
+      "bytes": 15255
+    },
+    "src/tensorlbm/backends/torch_backend.py": {
+      "git_blob": "676eaaff94ed2145c700b9c851d78c819321e99e",
+      "sha256": "27c845a51a3f6dae3387f3b8556f78423c4f6f03a4197e2d5673c362ab483487",
+      "bytes": 16983
+    },
+    "src/tensorlbm/boundaries.py": {
+      "git_blob": "fd6a746f79c5de79e207ea5ad48d16c41f8b8cb5",
+      "sha256": "0b4ce9a248ac32648b8d898e02ef4c54b06e4bb6ef5b861edef552e38f3a3ad0",
+      "bytes": 406
+    },
+    "src/tensorlbm/boundary/__init__.py": {
+      "git_blob": "85c7158fc062f776a07b6899e1a21a9f5b43d7eb",
+      "sha256": "9a1b8270f0db9412610242c26814f6492990c0d9a206947adc779af85fbaa958",
+      "bytes": 2208
+    },
+    "src/tensorlbm/boundary/boundaries.py": {
+      "git_blob": "0ce0ba3eca6bf2ccf7f39496b0f240df9f58ad51",
+      "sha256": "58ee9e12a358863828494f27e8914c3c8fc497da28da58ef9148272f81919327",
+      "bytes": 40263
+    },
+    "src/tensorlbm/collision_d3q19_advanced.py": {
+      "git_blob": "97eee36f75c9547718fa69da161cf4085b83ac07",
+      "sha256": "4badba81b5dca6f355c87980ae4d74d9e568c24c0fa02177f743549924794b23",
+      "bytes": 9931
+    },
+    "src/tensorlbm/core/__init__.py": {
+      "git_blob": "8c2ca043991cd5dc21f0ca59480abe8ec39c211b",
+      "sha256": "c2639fe40f3f2797508749274f64cdc54364232bc03165c340b43e933d971729",
+      "bytes": 1086
+    },
+    "src/tensorlbm/core/lattice.py": {
+      "git_blob": "c49b0ee1ba56c2316aee6587972b52108ee36df6",
+      "sha256": "d38c013b3f488ad9354580f80079adfcd7787250f2a69632c4f35c75ba7a87fb",
+      "bytes": 2315
+    },
+    "src/tensorlbm/cumulant.py": {
+      "git_blob": "5598ee6fe893ccfe74a8742affc042a1d524de2b",
+      "sha256": "5bc0fbd259ff0ba09665e63081a6732c6c56c94cd27bd5ce519d7ea977d8809e",
+      "bytes": 61018
+    },
+    "src/tensorlbm/cylinder_flow.py": {
+      "git_blob": "2ee30eaf6ca8258e5ac7151ca5e88abe10366dec",
+      "sha256": "18a85f1796a12e3d37253ef5ab723760321308d7280e4a68465669d906d0a190",
+      "bytes": 39903
+    },
+    "src/tensorlbm/d2q9.py": {
+      "git_blob": "c1590f13125ed11a05363b1227e30e117c61d9d2",
+      "sha256": "2af96b358cff30d4880dfea9abe4ee6d93fbcd78336274122dfe1f24534b1db9",
+      "bytes": 3589
+    },
+    "src/tensorlbm/d3q19.py": {
+      "git_blob": "84c13a3ffee00d8430b933446a8263a30f87d49e",
+      "sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "bytes": 5772
+    },
+    "src/tensorlbm/d3q27.py": {
+      "git_blob": "f3fb02548a30a5c60e2b41615569d60b087d3d39",
+      "sha256": "2c764a22b39f196c62468d9e4a3bab955da7b23e89f3e053adf43b0a088e2569",
+      "bytes": 31241
+    },
+    "src/tensorlbm/data/__init__.py": {
+      "git_blob": "b774c9d4e79b2d08585e154bae961dca8eacb00f",
+      "sha256": "b7f64443f13edd5b019a0b79c03a17059c52db47b4b1f2882fb72fdadfd01564",
+      "bytes": 1268
+    },
+    "src/tensorlbm/data/catalog.py": {
+      "git_blob": "d552668fb4bba3ddb5d588af50976b9d461a8029",
+      "sha256": "1a4ab203a058fd16f210f729fedbf6934fd96bcb8973d119aa90913c1c2e8069",
+      "bytes": 18061
+    },
+    "src/tensorlbm/data/solver_export.py": {
+      "git_blob": "3dbf30a41e133f89c6b510404df6e665b43f34ba",
+      "sha256": "cca456fc1ae39a6dfdee1e49de761f7ac25a938826f1c47f891e998e0778354f",
+      "bytes": 34424
+    },
+    "src/tensorlbm/diff3d.py": {
+      "git_blob": "48dd3a8a41524f12869c6f29c0a329244f0efa4d",
+      "sha256": "caa7e0b676d9edd38b7e3b2103dbc491ab4e2abfbea5f52dc0b863ed5f739b0f",
+      "bytes": 28547
+    },
+    "src/tensorlbm/diff_voxelize.py": {
+      "git_blob": "578a4a2b097b8d07125f23424839c615906f92bd",
+      "sha256": "f29c788972a81d7acd6e8e8db0685d43ee034c1a9e66da6840276575a0ce65fc",
+      "bytes": 40401
+    },
+    "src/tensorlbm/drag_survey.py": {
+      "git_blob": "6a8f4fe7b1c449e8284107c9e9465cc890457848",
+      "sha256": "89ef6c4c5d0a92f7e078359290a6fff33c6d9bc7a57e6287d4c7c1462726bf35",
+      "bytes": 10362
+    },
+    "src/tensorlbm/fused_push_pull.py": {
+      "git_blob": "eb30bddb9d351d8ea06462e733acb12e8cfdd299",
+      "sha256": "8f24401fb59b5e3c9983c9fd8a99c986d2777e5abcc05fd421490dc2a9215f48",
+      "bytes": 13340
+    },
+    "src/tensorlbm/fused_push_pull3d.py": {
+      "git_blob": "4c8e52c084bfa6bb1c67d6ba225aa7b17e39c733",
+      "sha256": "54112f708634575b3166a52d38840262f30f515ad4dbe08e72e3b8977ab69752",
+      "bytes": 6437
+    },
+    "src/tensorlbm/gemm_collision.py": {
+      "git_blob": "71bb70287a93f80c5e8b740f8561d6f6ef7299e8",
+      "sha256": "fac997a50ed901f1acaafd2cf72ac2371d92166ad53fb625e7a19bad5c2a1c8a",
+      "bytes": 16760
+    },
+    "src/tensorlbm/gemm_step.py": {
+      "git_blob": "e9e0aca5a5406eddde8dbd30dfc1aaceb18eede4",
+      "sha256": "da570b7fb5349708fc739caf28c040ed0485fe0c8552a01391903332bb691842",
+      "bytes": 65127
+    },
+    "src/tensorlbm/input_contract.py": {
+      "git_blob": "29d5885b6b735068691304e61b8ed978d384fdff",
+      "sha256": "9e4e5ad07834447272d43a0f998bbd95e136bcbcd868eda82b9dad0db3ba9550",
+      "bytes": 4553
+    },
+    "src/tensorlbm/kernels/__init__.py": {
+      "git_blob": "528b5ed463a4a4c7d784376dc91e1d5acb1f077e",
+      "sha256": "27c8ad45d7596d3209dc6fad667455bdf3dddfb6044e43f214ca08411951a8f1",
+      "bytes": 629
+    },
+    "src/tensorlbm/kernels/small_k_gemm.py": {
+      "git_blob": "977d92e20059ce55e076dd7cfe1a828926b9fc52",
+      "sha256": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53",
+      "bytes": 16562
+    },
+    "src/tensorlbm/kernels/sme_f64_gemm.py": {
+      "git_blob": "64c8bdb892e8fa4c1804c01bd1e1b697bfb820ed",
+      "sha256": "a5ced2a4d2ed14206cad118ca4ce168b2ce0c72cb4bd8e2a7655adf3f27b1a77",
+      "bytes": 11991
+    },
+    "src/tensorlbm/les_bptt.py": {
+      "git_blob": "712b31ccb3c038dbb950a44881351acd0127e7fb",
+      "sha256": "cb341449c3fb3fa87c6fef3c3f68b3875984ae1400888b30bf61feb7149c649b",
+      "bytes": 18826
+    },
+    "src/tensorlbm/linalg_safe.py": {
+      "git_blob": "da49c529d27294fad3f4c6836bd97913b0942941",
+      "sha256": "4581b4b6742145bf23ca76a9341aea65a1766506f8c9773804d9e2708fee35fb",
+      "bytes": 16265
+    },
+    "src/tensorlbm/mixed_ad.py": {
+      "git_blob": "ae58db686bf5961e6d71a8f5313c9b0be8282569",
+      "sha256": "7b3e0f599ad6e3eb7b09ee943bd2df4dea9fee6c7fa6d259d234c90244fad04a",
+      "bytes": 5626
+    },
+    "src/tensorlbm/ml/__init__.py": {
+      "git_blob": "d706b923b2b5ccaea53bee45fea1e0054501c103",
+      "sha256": "fd245337c3b4c046f18550339cd362f4c2b90cea29ceee3a339268f4f2873b60",
+      "bytes": 1670
+    },
+    "src/tensorlbm/ml/training_job.py": {
+      "git_blob": "0d03cc54a22f5bf675d1953c1ca9a02c8bf6e2e9",
+      "sha256": "ca780be743fc3988fce38ab6af2c71e34617768e0c390cb01b9f577bc5213420",
+      "bytes": 12011
+    },
+    "src/tensorlbm/models/__init__.py": {
+      "git_blob": "622811ccb27e7d003b4bc240b58bdebf6823c162",
+      "sha256": "763a7c3b6e6855d9f15e6ace0c9c9bcc643a630e77ea93fc13048763c46ab499",
+      "bytes": 78
+    },
+    "src/tensorlbm/models/contracts.py": {
+      "git_blob": "eb612fa63481e6adc380878ca41a918ebb4ed5bd",
+      "sha256": "bac63d62d3adb7955b237b7cffd5e4138b3aa7896c045534d06a9c9af00458aa",
+      "bytes": 3338
+    },
+    "src/tensorlbm/models/torch_execution.py": {
+      "git_blob": "8bb2985d76e7db899b6ec80ad9a0afad24d0d820",
+      "sha256": "4fed67e9baa7b6265dcf34bdb7393272338d892324e670b0f7390462cb9a86df",
+      "bytes": 3614
+    },
+    "src/tensorlbm/registry.py": {
+      "git_blob": "b38c359f3e1d43cc30bf802079f92e08b09a6699",
+      "sha256": "eacfb47d2c0433d532e4eb815fc1dcabe937ba83cc0f4f1e1efe36c43a38a58f",
+      "bytes": 36335
+    },
+    "src/tensorlbm/soft_geometry.py": {
+      "git_blob": "a546e636f7864894abf2768b5fcbf2ad51517b19",
+      "sha256": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe",
+      "bytes": 31323
+    },
+    "src/tensorlbm/solver.py": {
+      "git_blob": "0f61f57abd3d5f61d08a7d4f2f55920f7dc74f7d",
+      "sha256": "23620eedc3c633b52c83b6901cc35a5d1d39885d6db9c95daa7619ede4cb3369",
+      "bytes": 25932
+    },
+    "src/tensorlbm/solver3d.py": {
+      "git_blob": "c6410e026c5d75e4ad0c1d811784e941d615c5cf",
+      "sha256": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "bytes": 26409
+    },
+    "src/tensorlbm/suboff_ad.py": {
+      "git_blob": "5d0faaafc4f1463781945f88ac12ad87c5700621",
+      "sha256": "991b9a1fddfe084e01015de2e721af742130bde2d5924f2bafa0f2a8596cf327",
+      "bytes": 23560
+    },
+    "src/tensorlbm/suboff_cad.py": {
+      "git_blob": "9cc377e67150aa5f942a46e5c661e4ae512cea19",
+      "sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "bytes": 85529
+    },
+    "src/tensorlbm/suboff_fast_cpu.py": {
+      "git_blob": "dee5228e100f11444eb3164a4769eae8f1dad97f",
+      "sha256": "ef5e70c3f60728373cae7214116f3cc79bb099f015f9c81c38901349b27c5010",
+      "bytes": 37380
+    },
+    "src/tensorlbm/theme_adapp_1229_2056_93_forced_step.py": {
+      "git_blob": "92212a0b8c90d04c1a4cbc8226bd6bb7c545b6e9",
+      "sha256": "15d52824b6e02579afdf1d65b01a6e6c12c8205b6322fbd16f29752005370555",
+      "bytes": 6304
+    },
+    "src/tensorlbm/theme_siteadapt_1230_0753_29_rank.py": {
+      "git_blob": "a8a9dc4dfd357b07598f07c395d9649cb54b0a12",
+      "sha256": "ae3cafd473fda3d75a435c0904b3b1656f788fe91f3058f107290def855ae3a4",
+      "bytes": 7466
+    },
+    "src/tensorlbm/turbulence/__init__.py": {
+      "git_blob": "f06402970dfaa952c89b526c489b9a63f5865fe2",
+      "sha256": "590c11529248cc701ceafccd192b3b553357ece6bc95fac298f3cc1f7f92a15f",
+      "bytes": 1545
+    },
+    "src/tensorlbm/utils.py": {
+      "git_blob": "940809ce862907dc8c8baf1090e75e197ab0d96f",
+      "sha256": "8c69f10fbe420de859185fdf45d925a6b9a53f5270fa7c4b6a91c1f659c91da7",
+      "bytes": 8297
+    },
+    "src/tensorlbm/voxelize.py": {
+      "git_blob": "b6174bc83720911ec228e82d0bd0aaa8a955efc7",
+      "sha256": "dce97e5b9aaa80f67efbba4d464a6915e93000eda4b28c34a933fc353b1af7b3",
+      "bytes": 30723
+    },
+    "tests/test_theme-adapp-1231-0823-85_minimal_ad_regression.py": {
+      "git_blob": "fb478b5a4fb787abf077edecfed06dd9f7594222",
+      "sha256": "c58ff76874ba96c2eba29dfdb9b87cce8f07fe597e440272404571b2fba04272",
+      "bytes": 4176
+    },
+    "tools/benchmark_registry.py": {
+      "git_blob": "c8de21eb7911e4f84efd09d84c1dd3bdf288e528",
+      "sha256": "27755bfd428f95c5a2415410a4e38813bdbd0f2f87a2dd28e0562d079d4004cc",
+      "bytes": 23891
+    },
+    "tools/check_benchmark_manuals.py": {
+      "git_blob": "9e558bb0613755ba3b734a858e6e8fcee3a15d8e",
+      "sha256": "7cb29814cd81c539c7aac6aa0994b38b5eeea6f519d5a8ddd580bfa0f3c96b9b",
+      "bytes": 4574
+    },
+    "src/tensorlbm/data/contracts.py": {
+      "git_blob": "57b1d46b8aa7d1f238a41d687c4b8b2089967c33",
+      "sha256": "760364a3e11cbf92670ff7bd9177a39e9b994ea0c4f30dcc5b95fd42d710e7b5",
+      "bytes": 8810
+    },
+    "src/tensorlbm/runtime/__init__.py": {
+      "git_blob": "d051b5300f16edd296847a2eed2a8c4631dd602e",
+      "sha256": "ae9c57a7f920a87da8cfbf5d005de63db5044adb4173b98f967e0f9527db26c5",
+      "bytes": 392
+    },
+    "src/tensorlbm/runtime/evidence.py": {
+      "git_blob": "49999e9ff03c078e117066cbf43445a158773e14",
+      "sha256": "e18da3fad0052a8c98cea5fc5c7c194430494206a958369ba04dcba175cfdbcc",
+      "bytes": 12220
+    },
+    "src/tensorlbm/data/field_dataset_r2.py": {
+      "git_blob": "6913e3c979e04f2934cbd896e59a61efd174d516",
+      "sha256": "ab1f0f140848f5c8207e8472e55ac25101c6d891d7a5ade0983434fc16b1afcd",
+      "bytes": 12659
+    },
+    "src/tensorlbm/data/field_r2.py": {
+      "git_blob": "f09306cd68122199289f296d8da4d4d8d71ff76c",
+      "sha256": "2bada89b9e4d69a1627ce84c456e5fbd5534d67b8fa1e1b1758c34effaacbdd1",
+      "bytes": 13504
+    },
+    "src/tensorlbm/data/quality.py": {
+      "git_blob": "4788758b0a5bed2cbb62b85ca0ee8fbfe8cd26fc",
+      "sha256": "0d0feb0be6e488483138e112d01196fe67c1e807d95f31af1bcc01f9dd01de50",
+      "bytes": 3069
+    },
+    "src/tensorlbm/data/sunway_bridge.py": {
+      "git_blob": "2c9b9b8d43787abd8a8f18c1cc59115bf0682a27",
+      "sha256": "3a48bcc88e96a7bd55b0db862f54cc2947e9c306bc26a77a2bf6be8ecfa424c4",
+      "bytes": 15872
+    },
+    "src/tensorlbm/boundary/equilibrium_extrapolation.py": {
+      "git_blob": "461cc6695e71c30ae3353243289e04d2daa7522e",
+      "sha256": "01410ae700a76f667d4bd6e0f15af9b1404ea153180af14cd84649a209b6c8c9",
+      "bytes": 11137
+    },
+    "src/tensorlbm/boundary/suction.py": {
+      "git_blob": "2e4cfa98643ccbae8a1cb98c4a7af53100cd6f48",
+      "sha256": "c77e23dc61b90923a57b429655efcd40edb8e38c329870103976cc6be8943a39",
+      "bytes": 11835
+    },
+    "src/tensorlbm/boundary/d2q9.py": {
+      "git_blob": "5bacd49a56a7d05089a098e82ce9fb4f352487df",
+      "sha256": "ddbf9eac56df2bb2c8650b5761921bd641a779a6cb5fa2f7bcc2834af18f0d0c",
+      "bytes": 931
+    },
+    "src/tensorlbm/boundary/solver2d.py": {
+      "git_blob": "2afbf5758db9f9fce1495a7bdac7ebd7e73d60c0",
+      "sha256": "9ae9176a9b6842dfcbf836cad32448f14b3b518111746d0d301cf979ee4b8ee1",
+      "bytes": 4072
+    },
+    "src/tensorlbm/boundary/wall_normal_iso8.py": {
+      "git_blob": "2e1bc18a6700a1e6d4892db42f6d5293ad31ddf7",
+      "sha256": "90d81fde0fed387f0cfa4a6c364d184d0075c8359ee13b5b2758fbdd4692d87c",
+      "bytes": 25042
+    },
+    "src/tensorlbm/boundary/wall_normal_preprocess.py": {
+      "git_blob": "850d27b83264bad56b3c45dd467b3cae28cbaf93",
+      "sha256": "8b7164b0391e582ef501bd4f14deab9b040662372992a0ca251dc5cccde7a939",
+      "bytes": 5400
+    },
+    "src/tensorlbm/boundary/nebb.py": {
+      "git_blob": "c6b0d6f47b303f6837a31487c75b55794efbd3dc",
+      "sha256": "9134c9dfbdb82d4867ff542ad707d73802768a11ca5e1017c94c00271b57e781",
+      "bytes": 18425
+    },
+    "src/tensorlbm/turbulence/turbulence.py": {
+      "git_blob": "107993e1ab0650eef835c7e1b63a4e9b64972048",
+      "sha256": "e10286d637f2c7f261b6e88888e2a50181ba0628c66f09232028b1ccebe097c1",
+      "bytes": 67514
+    }
+  },
+  "raw_native_output_sha256": "f6105b9ff13cfdbbd21a0a46357bf3d244630862def7d730c884874803675a0e",
+  "independent_checks": {
+    "fd_grad_from_output_pair": -10.398019004087544,
+    "relative_error": 1.4409533266425094e-06,
+    "criterion": "strictly less than the existing 1e-4 threshold",
+    "passed": true
+  },
+  "scope": "Native CPU differentiation of one geometry multiplier over six steps, compared with a central finite difference at the example's declared increment. Resistance magnitude validation and long-window stationarity were outside the run.",
+  "native_output": {
+    "case": "ad_fast_path_minimal",
+    "L": 12.0,
+    "n_steps": 6,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "dtype": "float64",
+    "device": "cpu",
+    "solver": "gemm",
+    "form": "split",
+    "checkpoint": true,
+    "grid": [
+      25,
+      25,
+      72
+    ],
+    "tau": 0.50216,
+    "param": "l_over_d_mult",
+    "cd": 21.851358704742925,
+    "ad_grad": -10.39800402104906,
+    "fd_h": 0.001,
+    "cd_plus": 21.840975039864492,
+    "cd_minus": 21.861771077872667,
+    "fd_grad": -10.398019004087544,
+    "ad_fd_rel_err": 1.4409533266425094e-06,
+    "forward_s": 2.290803281008266,
+    "backward_s": 0.5905618289980339,
+    "torch_version": "2.16.0+cpu",
+    "ad_fd_rel_err_threshold": 0.0001,
+    "verdict": "PASS"
+  },
+  "publication_base": {
+    "main": "db3a799121edafc82997d511f0ad35fe9e63d66b",
+    "main_tree": "8c5e36f09b86c66dbf564ee0978335c405e45c9d",
+    "retained_concurrent_paths": [
+      "docs/suboff_accuracy/X285_of12_band_rerun.json",
+      "docs/suboff_accuracy/X285_of12_band_rerun.md",
+      "tools/suboff_accuracy/x285_of12_band_rerun.py",
+      "tools/suboff_accuracy/x285_test_of12_band_rerun.py"
+    ]
+  }
+}
