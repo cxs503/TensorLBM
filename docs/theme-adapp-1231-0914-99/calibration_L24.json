@@ -1,0 +1,21 @@
+{
+ "L": 24.0,
+ "n_steps": 4,
+ "threads": 2,
+ "dtype": "float32",
+ "sdf_dtype": "float64",
+ "solver": "gemm",
+ "form": "split",
+ "checkpoint": false,
+ "grid": {
+  "nz": 50,
+  "ny": 50,
+  "nx": 144
+ },
+ "n_cells": 360000,
+ "t_forward_s": 0.7980417981743813,
+ "t_backward_s": 0.6219052523374557,
+ "t_ad_step_s": 0.35498676262795925,
+ "peak_rss_gb": 1.2282867431640625,
+ "loss": 16.959934877650067
+}
