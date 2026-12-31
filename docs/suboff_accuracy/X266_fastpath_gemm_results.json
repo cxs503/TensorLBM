@@ -1,0 +1,11 @@
+{
+  "lane": "X266",
+  "grid_L": 20.0,
+  "steps": 100,
+  "fast_path_wall_s": 19.725,
+  "gemm_wrapper_wall_s": 18.8692,
+  "field_rel_L2": 0.0,
+  "force_max_rel": 0.0,
+  "verdict": "PASS",
+  "notes": "Container micro benchmark. L=20 approximates hull with cylinder weight mask. Collision + streaming equivalence tested."
+}
