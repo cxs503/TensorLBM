@@ -1,0 +1,197 @@
+{
+ "lane": "X314",
+ "run_id": "x314_container_audit",
+ "prereg": "prereg/X314.json (kind=audit, target=X277 via X306 plan)",
+ "S1": {
+  "check": "S1_return_dict_keys",
+  "has_fx_key": false,
+  "has_fx_last": true,
+  "has_fx_mean_tail": true,
+  "keys": [
+   "L",
+   "P",
+   "bbox_cells",
+   "cpus",
+   "drag_normalization_ready",
+   "eps",
+   "finite",
+   "fx_last",
+   "fx_max_tail",
+   "fx_mean_tail",
+   "fx_min_tail",
+   "gemm_backend",
+   "grid",
+   "init",
+   "mlups",
+   "ms_min",
+   "ms_per_step",
+   "n_cells",
+   "nzl",
+   "pin",
+   "r_over_l",
+   "r_over_l_source",
+   "re",
+   "setup_s_max",
+   "steps",
+   "stream",
+   "tag",
+   "tau",
+   "thread_budget",
+   "threads",
+   "torch",
+   "u_in",
+   "wall_s",
+   "warm"
+  ]
+ },
+ "S2": {
+  "check": "S2_x277_verbatim_rerun",
+  "rc": 0,
+  "wall_s": 17.5,
+  "force_orig": 0.0,
+  "force_wrap": 0.0,
+  "tautology_reproduced": true,
+  "stdout_tail": "ne\": \"X277\",\n  \"run_id\": \"x277_container_micro\",\n  \"L\": 12.0,\n  \"Re\": 1000.0,\n  \"steps\": 50,\n  \"force_orig\": 0.0,\n  \"force_wrap\": 0.0,\n  \"force_rel_err\": 0.0,\n  \"equiv_passed\": true,\n  \"time_orig_s\": 4.331440679728985,\n  \"time_wrap_s\": 4.506647150963545,\n  \"batch\": \"container\",\n  \"hardware\": \"loong64 CPU\",\n  \"note\": \"Q2 fast path GEMM equivalence: wrapped via gemm_step._mm vs original fast path\"\n}"
+ },
+ "S3": {
+  "check": "S3_committed_json_vs_rerun",
+  "committed_force_orig": 0.3138871,
+  "committed_force_wrap": 0.3138871,
+  "rerun_force_orig": 0.0,
+  "rerun_force_wrap": 0.0,
+  "reproducible_from_committed_script": false
+ },
+ "S4": {
+  "check": "S4_source_grep",
+  "step_mm_out_calls": 2,
+  "step_direct_torch_mm_calls": 0,
+  "dispatcher_default_backend": "torch"
+ },
+ "E1": {
+  "check": "E1_kernel_mm_out_torch_vs_smallk",
+  "rows": [
+   {
+    "matrix": "M",
+    "dtype": "torch.float32",
+    "max_rel_diff": 0.0,
+    "torch_dispatch": {
+     "torch": 1,
+     "smallk": 0,
+     "other": 0
+    },
+    "smallk_dispatch": {
+     "torch": 0,
+     "smallk": 1,
+     "other": 0
+    },
+    "smallk_actually_used": true
+   },
+   {
+    "matrix": "M",
+    "dtype": "torch.float64",
+    "max_rel_diff": 0.0,
+    "torch_dispatch": {
+     "torch": 1,
+     "smallk": 0,
+     "other": 0
+    },
+    "smallk_dispatch": {
+     "torch": 0,
+     "smallk": 1,
+     "other": 0
+    },
+    "smallk_actually_used": true
+   },
+   {
+    "matrix": "P",
+    "dtype": "torch.float32",
+    "max_rel_diff": 0.0,
+    "torch_dispatch": {
+     "torch": 1,
+     "smallk": 0,
+     "other": 0
+    },
+    "smallk_dispatch": {
+     "torch": 0,
+     "smallk": 1,
+     "other": 0
+    },
+    "smallk_actually_used": true
+   },
+   {
+    "matrix": "P",
+    "dtype": "torch.float64",
+    "max_rel_diff": 0.0,
+    "torch_dispatch": {
+     "torch": 1,
+     "smallk": 0,
+     "other": 0
+    },
+    "smallk_dispatch": {
+     "torch": 0,
+     "smallk": 1,
+     "other": 0
+    },
+    "smallk_actually_used": true
+   }
+  ],
+  "worst_max_rel_diff": 0.0,
+  "pass": true
+ },
+ "E2": {
+  "check": "E2_fullpath_torch_vs_smallk",
+  "arms": {
+   "torch": {
+    "fx_last": 0.3138871192932129,
+    "fx_mean_tail": 0.3138871192932129,
+    "dispatch": {
+     "torch": 0,
+     "smallk": 0,
+     "other": 0
+    }
+   },
+   "smallk": {
+    "fx_last": 0.3138871192932129,
+    "fx_mean_tail": 0.3138871192932129,
+    "dispatch": {
+     "torch": 0,
+     "smallk": 0,
+     "other": 0
+    }
+   }
+  },
+  "fx_last_rel_diff": 0.0,
+  "fx_mean_tail_rel_diff": 0.0,
+  "worst_max_rel_diff": 0.0,
+  "smallk_actually_used_in_parent": false,
+  "note": "worker runs in a spawned process; parent-process spy counts are structurally 0; smallk provenance is established by E2b (fresh-process probe)",
+  "pass": true
+ },
+ "E2b": {
+  "check": "E2b_fresh_process_smallk_probe",
+  "rc": 0,
+  "dispatch": {
+   "torch": 0,
+   "smallk": 1
+  },
+  "build_info": {
+   "available": true,
+   "sve": false,
+   "nt_store": false,
+   "prefetch": false,
+   "sme": false,
+   "axpy": false,
+   "grouped_axpy": false
+  },
+  "last_error": null,
+  "smallk_actually_dispatched": true
+ },
+ "verdict": {
+  "x277_tautology_confirmed": true,
+  "proper_equivalence_within_tol": true,
+  "tol": 1e-06
+ },
+ "wall_s": 35.2,
+ "batch": "container",
+ "hardware": "loong64 CPU"
+}

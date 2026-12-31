@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "observed_main": "c51547f69a3e23fcc2d455099c2d14d1b7bdd56e",
-  "observed_main_tree": "ab68e2c0e9f1b46fe2439d4b2be3dcbe93b539ae",
+  "observed_main": "daaaee25061dbb0a5583f7124b86951c745db62e",
+  "observed_main_tree": "520d34701e20bc2dd2a4b1023369570ac7ddfe88",
   "scope": "Current docs/evidence files with no declared or directory-based Benchmark association, beyond the separately recorded CI quarantine receipt.",
   "disposition": "Pending owner or non-Benchmark workflow classification. Remove a row when its ownership is explicitly registered or the original record is moved with a provenance ledger.",
   "scientific_acceptance": "not_evaluated",
@@ -13,8 +13,8 @@
     },
     {
       "path": "docs/evidence/ad_opt1/sensitivity_ranking_m37518.json",
-      "git_blob": "fafec971fb5d70efbcf4a2b7cd874b16b36941ca",
-      "sha256": "7e1f89d51ff856bece88132db36da1399c5fed2d8c8d354d3cf4331d23303257"
+      "git_blob": "c1f130e9befa647b8121abce50649869004d5dfa",
+      "sha256": "9b303963d3cae49879ac9d83f4ed8e6ff8ced40458a9f61f61b9ee290566918f"
     },
     {
       "path": "docs/evidence/adapp_1231_1521_12/AUDIT_REPORT.md",
@@ -95,6 +95,11 @@
       "path": "docs/evidence/adapp_1231_1750_57/reference_adjudication.json",
       "git_blob": "2e98d319048fa967293cc102b8bb6a0783667b16",
       "sha256": "b69bbbae75f6633e32ad91fbe156c45b2a514847b02cd8e85b5333f1e9910ecb"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_2005_09/t09_gad_root_cause.md",
+      "git_blob": "82e8a8818c8b74bf107dfba0ae8f3a4fa18a0b86",
+      "sha256": "49af91d32daf31e7b267a127f8df491244ff9f176410834f6a83c06e6d1a5b51"
     },
     {
       "path": "docs/evidence/siteadapt/theme-siteadapt-1230-1842-66_node_cli_units_after.json",
