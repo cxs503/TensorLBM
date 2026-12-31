@@ -1,0 +1,41 @@
+{
+  "task_key": "theme-siteadapt-1231-1030-16",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card",
+  "tool": "tools/theme-siteadapt-1229-1538-54_artifact_pack.py",
+  "rounds": 3,
+  "mutation_model": "changes + additions only (no deletions) for the round-trip arm",
+  "savings": [
+    {
+      "round": 0,
+      "delta_bytes": 21224,
+      "full_bytes": 21224,
+      "savings_bytes": 0,
+      "savings_pct": 0.0
+    },
+    {
+      "round": 1,
+      "delta_bytes": 12866,
+      "full_bytes": 25369,
+      "savings_bytes": 12503,
+      "savings_pct": 49.285
+    },
+    {
+      "round": 2,
+      "delta_bytes": 21215,
+      "full_bytes": 29544,
+      "savings_bytes": 8329,
+      "savings_pct": 28.192
+    }
+  ],
+  "cumulative_roundtrip": {
+    "final_tree_files": 7,
+    "md5_mismatches": [],
+    "restored_equals_final": true
+  },
+  "deletion_limitation": {
+    "deletions_tracked_by_delta": false,
+    "deleted_file_resurrected_on_cumulative_unpack": true,
+    "note": "delta mechanism omits only md5-matching files; it never records deletions, so a file deleted in an earlier round is resurrected by a later cumulative unpack (characterized in the test suite)"
+  }
+}
