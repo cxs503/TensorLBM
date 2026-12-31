@@ -585,6 +585,62 @@ def _write_json(result: dict, path: Path) -> None:
     os.replace(tmp, path)
 
 
+def ledger_provenance(n_cpus_allowed: int) -> dict:
+    """Machine-readable provenance of the three ledger columns of one repeat.
+
+    The columns are deliberately *not* the canonical ledger of
+    ``tools/theme-siteadapt-1230-0416-37_three_col_ledger.py``: they are derived from the
+    fields this harness already measures, so the provenance is recorded next to the numbers
+    instead of being left implicit.  ``canonical_ledger_computable`` is ``False`` because no
+    queue wait is recorded and the useful core-time is not separated from the CPU spent
+    outside the stepping window.
+    """
+    return {
+        "utilization_numerator": "sres.wall_s - sres.setup_s_max",
+        "utilization_denominator": "sres.wall_s",
+        "effective_efficiency_numerator": (
+            "cpu_total_s (user+sys of the child tree over the whole external wall, including "
+            "interpreter start, imports, setup, teardown and barrier busy-wait)"
+        ),
+        "effective_efficiency_denominator": "wall_external_s * n_cpus_allowed",
+        "core_denominator": "affinity mask of the harness process (not a requested core count)",
+        "core_denominator_value": int(n_cpus_allowed),
+        "waited_s": None,
+        "canonical_ledger_computable": False,
+    }
+
+
+def ledger_violations(
+    *,
+    utilization: float,
+    effective_efficiency: float,
+    waste: float,
+    sres_wall_s: float,
+    sres_setup_s: float,
+) -> list[str]:
+    """Fail-closed flags for the three-column ledger of one repeat.
+
+    An empty list means the stored columns are internally consistent.  A non-empty list
+    marks a record whose ledger must not be quoted: the most important case is an
+    ``effective_efficiency`` above 1 (CPU accounting exceeding the allowed core-time), which
+    would silently turn the waste column negative.
+    """
+    out: list[str] = []
+    if not (0.0 <= effective_efficiency <= 1.0):
+        out.append("EFFECTIVE_EFFICIENCY_OUT_OF_UNIT_INTERVAL")
+    if not (0.0 <= waste <= 1.0):
+        out.append("WASTE_OUT_OF_UNIT_INTERVAL")
+    if not (0.0 <= utilization <= 1.0):
+        out.append("UTILIZATION_OUT_OF_UNIT_INTERVAL")
+    if abs((effective_efficiency + waste) - 1.0) > 2e-4:
+        out.append("CLOSURE_BROKEN")
+    if not (sres_wall_s > 0.0):
+        out.append("NON_POSITIVE_SOLVER_WALL")
+    elif sres_setup_s > sres_wall_s:
+        out.append("NEGATIVE_USEFUL_WINDOW")
+    return out
+
+
 def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     max_wall_s = getattr(args, "max_wall_s", None)
     if max_wall_s is not None:
@@ -666,6 +722,16 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     rec["utilization"] = round(_useful_s / _sres_wall if _sres_wall > 0 else 0.0, 4)
     rec["effective_efficiency"] = rec["cpu_util"]
     rec["waste"] = round(1.0 - rec["cpu_util"], 4)
+    # Provenance + fail-closed flags: a ledger that violates its own contract is marked
+    # instead of being quoted silently.
+    rec["ledger_provenance"] = ledger_provenance(n_allowed)
+    rec["ledger_violations"] = ledger_violations(
+        utilization=rec["utilization"],
+        effective_efficiency=rec["effective_efficiency"],
+        waste=rec["waste"],
+        sres_wall_s=_sres_wall,
+        sres_setup_s=_sres_setup,
+    )
     if returncode != 0 or "error" in sres:
         rec["error"] = "solver rc=%d" % returncode
         rec["stderr_tail"] = _sanitize("\n".join(stderr.splitlines()[-12:]), [str(repo_root)])
@@ -681,7 +747,26 @@ def summarize(repeats: list[dict]) -> dict:
         return out
 
     def stat(key, fn):
-        vals = [float(fn(r)) for r in ok]
+        vals: list[float] = []
+        for r in ok:
+            try:
+                vals.append(float(fn(r)))
+            except (KeyError, TypeError):
+                # A repeat that carries no value for this quantity (for example a record
+                # produced before the ledger columns existed) is skipped, never fabricated:
+                # the entry stays empty and the record is flagged as incomplete below.
+                continue
+        if not vals:
+            out[key] = {
+                "mean": None,
+                "min": None,
+                "max": None,
+                "range": None,
+                "range_pct": None,
+                "values": [],
+                "missing": True,
+            }
+            return
         mean = sum(vals) / len(vals)
         out[key] = {
             "mean": round(mean, 4),
@@ -690,6 +775,7 @@ def summarize(repeats: list[dict]) -> dict:
             "range": round(max(vals) - min(vals), 4),
             "range_pct": round(100.0 * (max(vals) - min(vals)) / mean, 3) if mean else None,
             "values": [round(v, 4) for v in vals],
+            "missing": False,
         }
 
     stat("ms_per_step", lambda r: r["sres"]["ms_per_step"])
@@ -704,6 +790,13 @@ def summarize(repeats: list[dict]) -> dict:
     stat("utilization", lambda r: r["utilization"])
     stat("effective_efficiency", lambda r: r["effective_efficiency"])
     stat("waste", lambda r: r["waste"])
+    out["ledger_violations"] = sorted(
+        {v for r in ok for v in r.get("ledger_violations", [])}
+    )
+    out["ledger_columns_complete"] = all(
+        all(col in r for col in ("utilization", "effective_efficiency", "waste")) for r in ok
+    )
+    out["ledger_clean"] = (not out["ledger_violations"]) and out["ledger_columns_complete"]
     out["all_finite"] = all(bool(r["sres"].get("finite")) for r in ok)
     out["threads"] = sorted({int(r["sres"].get("threads", [0])[0]) for r in ok})
     out["n_cells"] = ok[0]["sres"].get("n_cells")

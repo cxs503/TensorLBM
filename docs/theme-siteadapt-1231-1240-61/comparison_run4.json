@@ -1,0 +1,53 @@
+{
+  "schema": "tensorlbm.fastpath-ledger-probe-comparison/1",
+  "task_key": "theme-siteadapt-1231-1240-61",
+  "requested_cores": 128,
+  "canonical": {
+    "ok": true,
+    "ledger": {
+      "requested_cores": 128,
+      "waited_s": 0.0017,
+      "wall_s": 6.1023,
+      "useful_s": 0.5113,
+      "useful_core_s": 2.6813,
+      "utilization": 0.083788,
+      "effective_efficiency": 0.003433,
+      "waste": 0.996567
+    },
+    "waited_s_provenance": "measured launch-to-first-observed-child delay of a local run (no queue)"
+  },
+  "harness_equivalent": {
+    "utilization": 0.155172,
+    "effective_efficiency": 0.017535,
+    "waste": 0.982465,
+    "useful_s": 0.9,
+    "cpu_total_s": 13.6967,
+    "wall_external_s": 6.1023,
+    "sres_wall_s": 5.8,
+    "setup_s_max": 4.9,
+    "n_cpus_allowed": 128
+  },
+  "delta_harness_minus_canonical": {
+    "utilization": 0.071384,
+    "effective_efficiency": 0.014102,
+    "waste": -0.014102
+  },
+  "ratio_harness_over_canonical": {
+    "utilization": 1.852,
+    "effective_efficiency": 5.1078
+  },
+  "cpu_decomposition": {
+    "cpu_total_s": 13.6967,
+    "cpu_in_stepping_window_s": 2.6813,
+    "cpu_before_stepping_window_s": 10.9181,
+    "cpu_after_stepping_window_s": 0.1307,
+    "cpu_outside_fraction": 0.8042,
+    "mean_cores_in_stepping_window": 5.244,
+    "poll_interval_s": 0.02,
+    "n_samples": 291,
+    "polled_vs_rusage_cpu_s": [
+      13.73,
+      13.6967
+    ]
+  }
+}

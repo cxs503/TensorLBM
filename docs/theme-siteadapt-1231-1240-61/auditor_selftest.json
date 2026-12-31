@@ -1,0 +1,136 @@
+{
+  "legitimate_accepted": true,
+  "mutations": {
+    "missing_wall_external": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] MISSING_FIELD: wall_external_s"
+      ]
+    },
+    "missing_cpu_total": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] MISSING_FIELD: cpu_total_s"
+      ]
+    },
+    "missing_stored_waste": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] MISSING_FIELD: waste"
+      ]
+    },
+    "string_number": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] BAD_TYPE: cpu_total_s must be a real number, got str"
+      ]
+    },
+    "bool_number": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] BAD_TYPE: wall_external_s must be a real number, got bool"
+      ]
+    },
+    "non_finite_cpu": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] NON_FINITE: cpu_total_s"
+      ]
+    },
+    "stored_utilization_drift": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored utilization=0.5 != recomputed 0.8888888888888888"
+      ]
+    },
+    "stored_eff_drift": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored effective_efficiency=0.5 != recomputed 0.0640625",
+        "repeat[0] CLOSURE: effective_efficiency+waste=1.4359 != 1"
+      ]
+    },
+    "stored_waste_drift": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored waste=0.5 != recomputed 0.9359375",
+        "repeat[0] CLOSURE: effective_efficiency+waste=0.5641 != 1"
+      ]
+    },
+    "eff_above_one_negative_waste": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] EFF_RANGE: effective_efficiency=1.5 outside [0,1] (a value above 1 turns the waste column negative)",
+        "repeat[0] WASTE_RANGE: waste=-0.5 outside [0,1]"
+      ]
+    },
+    "negative_waste_only": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored waste=-0.25 != recomputed 0.9359375",
+        "repeat[0] CLOSURE: effective_efficiency+waste=-0.1859 != 1"
+      ]
+    },
+    "closure_broken": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored waste=0.9 != recomputed 0.9359375",
+        "repeat[0] CLOSURE: effective_efficiency+waste=0.9641000000000001 != 1"
+      ]
+    },
+    "setup_exceeds_wall": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored utilization=0.8889 != recomputed 0.0",
+        "repeat[0] NEGATIVE_USEFUL_WINDOW: setup_s_max=95.0 exceeds sres.wall_s=90.0"
+      ]
+    },
+    "cpu_split_inconsistent": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] CPU_SPLIT: cpu_total_s=410.0 != cpu_user_s+cpu_sys_s=600.0"
+      ]
+    },
+    "zero_cores": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] BAD_CORES: n_cpus_allowed must be >= 1, got 0"
+      ]
+    },
+    "float_cores": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] BAD_CORES: n_cpus_allowed must be an int, got float"
+      ]
+    },
+    "schema_mismatch": {
+      "rejected": true,
+      "reasons": [
+        "SCHEMA: unexpected schema 'something-else/9'"
+      ]
+    },
+    "repeats_not_list": {
+      "rejected": true,
+      "reasons": [
+        "SCHEMA: repeats must be a non-empty list"
+      ]
+    },
+    "summary_missing_column": {
+      "rejected": true,
+      "reasons": [
+        "SUMMARY: summary[waste] missing a finite mean"
+      ]
+    },
+    "utilization_out_of_range": {
+      "rejected": true,
+      "reasons": [
+        "repeat[0] COLUMN_MISMATCH: stored utilization=0.8889 != recomputed 0.0",
+        "repeat[0] NEGATIVE_USEFUL_WINDOW: setup_s_max=10.0 exceeds sres.wall_s=5.0"
+      ]
+    }
+  },
+  "n_mutations": 20,
+  "n_rejected": 20,
+  "n_crashes": 0,
+  "ok": true
+}
