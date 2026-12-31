@@ -1,0 +1,131 @@
+{
+  "task_key": "theme-siteadapt-1231-0512-21",
+  "rel_tol": 1e-10,
+  "single_step": {
+    "rows": [
+      {
+        "tau": 0.6,
+        "amp": 0.01,
+        "max_rel_diff": 8.757326179277741e-16,
+        "pass": true
+      },
+      {
+        "tau": 0.6,
+        "amp": 0.05,
+        "max_rel_diff": 8.786519131693106e-16,
+        "pass": true
+      },
+      {
+        "tau": 0.6,
+        "amp": 0.1,
+        "max_rel_diff": 1.0838618704404866e-15,
+        "pass": true
+      },
+      {
+        "tau": 1.0,
+        "amp": 0.01,
+        "max_rel_diff": 4.40084576824482e-16,
+        "pass": true
+      },
+      {
+        "tau": 1.0,
+        "amp": 0.05,
+        "max_rel_diff": 4.4181182219298435e-16,
+        "pass": true
+      },
+      {
+        "tau": 1.0,
+        "amp": 0.1,
+        "max_rel_diff": 6.450675345528722e-16,
+        "pass": true
+      },
+      {
+        "tau": 2.0,
+        "amp": 0.01,
+        "max_rel_diff": 4.4006636248255783e-16,
+        "pass": true
+      },
+      {
+        "tau": 2.0,
+        "amp": 0.05,
+        "max_rel_diff": 4.3452537888913275e-16,
+        "pass": true
+      },
+      {
+        "tau": 2.0,
+        "amp": 0.1,
+        "max_rel_diff": 4.414159691454966e-16,
+        "pass": true
+      },
+      {
+        "tau": 5.0,
+        "amp": 0.01,
+        "max_rel_diff": 2.2007430309733988e-16,
+        "pass": true
+      },
+      {
+        "tau": 5.0,
+        "amp": 0.05,
+        "max_rel_diff": 2.2159360447828922e-16,
+        "pass": true
+      },
+      {
+        "tau": 5.0,
+        "amp": 0.1,
+        "max_rel_diff": 2.2200101945924832e-16,
+        "pass": true
+      }
+    ],
+    "max_rel_diff": 1.0838618704404866e-15
+  },
+  "periodic_flow": {
+    "steps": 50,
+    "grid": [
+      24,
+      24
+    ],
+    "metrics": {
+      "mass": {
+        "eager": 575.8768674519885,
+        "gemm": 575.8768674519885,
+        "rel_diff": 0.0
+      },
+      "px": {
+        "eager": 28.802996262773895,
+        "gemm": 28.802996262773878,
+        "rel_diff": 0.0
+      },
+      "py": {
+        "eager": 0.0008005506978032706,
+        "gemm": 0.0008005506978012722,
+        "rel_diff": 0.0
+      },
+      "ke": {
+        "eager": 0.7203625734309742,
+        "gemm": 0.7203625734309731,
+        "rel_diff": 0.0
+      }
+    },
+    "max_rel_diff": 0.0
+  },
+  "cylinder": {
+    "grid": [
+      40,
+      80
+    ],
+    "steps": 2000,
+    "radius": 4,
+    "u0": [
+      0.05,
+      0.0
+    ],
+    "tau": 1.0,
+    "cd_eager": 3.8209523193360773,
+    "cd_gemm": 3.8209523193359467,
+    "cd_abs_diff": 1.305622276959184e-13,
+    "fx_eager": 0.03820952319336078,
+    "fx_gemm": 0.038209523193359476,
+    "fx_rel_diff": 0.0
+  },
+  "all_pass": true
+}
