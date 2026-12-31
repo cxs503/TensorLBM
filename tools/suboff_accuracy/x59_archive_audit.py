@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """X59 Archive Audit — unified stationarity review of archived SUBOFF force histories.
 
-Reads the archived evidence files from X48, X49, X116 and the main benchmark
-results.json, re-applies X59's fail-closed stationarity gate where raw data
-is available, and produces a unified verdict table.
+Summarizes the recorded stationarity decisions in X48, X49 and the main
+benchmark results.json, which contains integrated decisions from X116. The
+archive audit requires rows from each contributing source.
 
 Usage:
     python3 tools/suboff_accuracy/x59_archive_audit.py
@@ -18,13 +18,10 @@ import math
 import sys
 from pathlib import Path
 
-import numpy as np
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BENCH_RESULTS = REPO_ROOT / "benchmarks" / "LBM-SUBOFF-BENCH" / "results.json"
 X48_EVIDENCE = REPO_ROOT / "docs" / "suboff_accuracy" / "X48_fast_force_ct.json"
 X49_EVIDENCE = REPO_ROOT / "docs" / "suboff_accuracy" / "X49_stationarity_aware_results.json"
-X116_EVIDENCE = REPO_ROOT / "docs" / "suboff_accuracy" / "X116_integration_audit.json"
 DEFAULT_OUT_JSON = REPO_ROOT / "docs" / "suboff_accuracy" / "X59_archive_audit.json"
 DEFAULT_OUT_MD = REPO_ROOT / "docs" / "suboff_accuracy" / "X59_archive_audit.md"
 
@@ -220,15 +217,24 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
 
-    bench_data = load_json(BENCH_RESULTS)
-    x48_data = load_json(X48_EVIDENCE)
-    x49_data = load_json(X49_EVIDENCE)
-    x116_data = load_json(X116_EVIDENCE)
-
+    sources = (
+        (BENCH_RESULTS, audit_bench_results),
+        (X48_EVIDENCE, audit_x48),
+        (X49_EVIDENCE, audit_x49),
+    )
     all_results = []
-    all_results.extend(audit_bench_results(bench_data))
-    all_results.extend(audit_x48(x48_data))
-    all_results.extend(audit_x49(x49_data))
+    unrepresented = []
+    for path, audit_source in sources:
+        rows = audit_source(load_json(path))
+        if not rows:
+            unrepresented.append(path.relative_to(REPO_ROOT).as_posix())
+        all_results.extend(rows)
+    if unrepresented:
+        print(
+            "X59 archive audit missing evidence rows for: " + ", ".join(unrepresented),
+            file=sys.stderr,
+        )
+        return 1
 
     # Summary
     n_total = len(all_results)

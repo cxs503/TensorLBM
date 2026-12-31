@@ -4,14 +4,16 @@
     "benchmarks/LBM-SUBOFF-BENCH/run.py",
     "benchmarks/LBM-SUBOFF-BENCH/solver_run.py",
     "benchmarks/LBM-SUBOFF-BENCH/make_figures.py",
-    "benchmarks/LBM-SUBOFF-BENCH/make_report.py"
+    "benchmarks/LBM-SUBOFF-BENCH/make_report.py",
+    "tools/suboff_accuracy/x59_archive_audit.py"
   ],
   "config": [
     "benchmarks/LBM-SUBOFF-BENCH/case.json"
   ],
   "documentation": [
     "benchmarks/LBM-SUBOFF-BENCH/README.md",
-    "docs/m30437/REPORT.md"
+    "docs/m30437/REPORT.md",
+    "docs/suboff_accuracy/X59_archive_audit.md"
   ],
   "reference_files": [
     "src/tensorlbm/suboff_reference_data.py",
@@ -36,7 +38,9 @@
     "benchmarks/LBM-SUBOFF-BENCH/figures/fig4_geometry_and_reference.png",
     "benchmarks/LBM-SUBOFF-BENCH/figures/fig5_decomposition.png",
     "development/audit/m32173/dtrc_anchor_binding.json",
-    "docs/architecture/migrations/m32173-papers-root-retirement-2026-12-14.json"
+    "docs/architecture/migrations/m32173-papers-root-retirement-2026-12-14.json",
+    "docs/suboff_accuracy/X59_archive_audit.json",
+    "benchmarks/LBM-SUBOFF-BENCH/evidence/x59-archive-replay-2026-12-31.json"
   ],
   "criteria": {
     "M1": "Absolute total-resistance coefficient error at most 5% at at least two of three declared anchors.",
