@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "case_id": "xval:ludwig_fe_stress",
+  "observed_main": "a64fd61ec9afbd6a0d79a7ea7e56621a7b19b5a8",
+  "observed_main_tree": "64ab9cd385ad2f7236d7f40f950296c3a022651c",
+  "environment": {
+    "device": "cpu",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "dtype": "float64",
+    "omp_threads": 1,
+    "mkl_threads": 1,
+    "openblas_threads": 1
+  },
+  "inputs": {
+    "src/tensorlbm/__init__.py": {
+      "git_blob": "ae94877189e3c6af56ac686e2096fa99467a4f83",
+      "sha256": "401abb16d124c0207921e968495fe58480669008dbe0581781f0e251f149c93a",
+      "bytes": 135002
+    },
+    "src/tensorlbm/_version.py": {
+      "git_blob": "493f7415d73d5d2a0875222a1c7296000935cccc",
+      "sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+      "bytes": 22
+    },
+    "src/tensorlbm/free_energy_stress.py": {
+      "git_blob": "3b715578e41b41780fc19c92d981a70ca4a83a73",
+      "sha256": "1697a66ec1528e107fd9a0da166a64201ad862b3dbc535f0c955926e45d0f586",
+      "bytes": 18526
+    },
+    "benchmarks/cross_validation/ludwig_fe_stress/benchmark_case.json": {
+      "git_blob": "21c84557538edee3ccc076762a97a8a18192e718",
+      "sha256": "247fd937cb28401160c4de2b8468ecabbd8031192cf67bf07f1c047638fcda27",
+      "bytes": 1641
+    },
+    "benchmarks/cross_validation/ludwig_fe_stress/run_xval.py": {
+      "git_blob": "c57ea29de18ab6ddd659529e5fad4091934c06c1",
+      "sha256": "d0f75e83345f62d6ce51409958afd03dd8e30be4ebf40a34183276de1ceddf28",
+      "bytes": 6157
+    },
+    "development/experiments/xval_ludwig_fe_stress/run_xval.py": {
+      "git_blob": "252c0635161bfa7b8a66a159d033c6bb0f903010",
+      "sha256": "05d7dcc3da102319b127db7ea7bc53ec4635357963293a880ab1f8d694796f19",
+      "bytes": 356
+    },
+    "tests/test_free_energy_stress.py": {
+      "git_blob": "c8c789f5bbd99ed1ec2d5122fcf79fc65e36bffd",
+      "sha256": "6c7a518ae7e485ecc26865e4459da9e294a6fa0271df179e75a60e7a3e9dec86",
+      "bytes": 1761
+    },
+    "tests/conftest.py": {
+      "git_blob": "7e974933187ff7b12d1e95bc49a76fa25e4c2146",
+      "sha256": "7de34c765629f80b0b71b7f567979d9002abac03939592e893aaad2eab7611ed",
+      "bytes": 4160
+    },
+    "pyproject.toml": {
+      "git_blob": "53cb278c6e39ac875884924d749a5af57b9d8de2",
+      "sha256": "b7704e74c44ac74e2b023f4eb935e7535c868aaec0ba28b12831a6f2058f1795",
+      "bytes": 5747
+    }
+  },
+  "commands": {
+    "canonical": {
+      "command": [
+        "python3",
+        "benchmarks/cross_validation/ludwig_fe_stress/run_xval.py",
+        "--output-dir",
+        "outputs/native"
+      ],
+      "exit_code": 0,
+      "seconds": 2.215,
+      "stdout": "{\n  \"sigma_rel_err\": {\n    \"xi2.0_5pt\": 0.060894777198966465,\n    \"xi2.0_iso9\": 0.060894777198966465,\n    \"xi4.0_5pt\": 0.016279517568185742,\n    \"xi4.0_iso9\": 0.016279517568185742,\n    \"xi8.0_5pt\": 0.0041420191169203036,\n    \"xi8.0_iso9\": 0.0041420191169203036\n  },\n  \"force_diff_rel\": {\n    \"xi2.0_5pt\": 1.1663299683374788,\n    \"xi2.0_iso9\": 1.1663299683374775,\n    \"xi4.0_5pt\": 1.0421858656713558,\n    \"xi4.0_iso9\": 1.0421858656713716,\n    \"xi8.0_5pt\": 0.9919783531132065,\n    \"xi8.0_iso9\": 0.9919783531131008\n  },\n  \"worst_sigma_rel_err\": 0.060894777198966465,\n  \"worst_force_diff_rel\": 1.1663299683374788,\n  \"worst_curved_sigma_rel_err\": 0.016439595234128968,\n  \"pass_15pct\": true\n}\nxi2.0_5pt    sig_err=6.089e-02 resS=5.299e-02 resG=5.019e-02 fdiff=1.166e+00\nxi2.0_iso9   sig_err=6.089e-02 resS=5.299e-02 resG=5.019e-02 fdiff=1.166e+00\nxi4.0_5pt    sig_err=1.628e-02 resS=2.091e-02 resG=1.589e-02 fdiff=1.042e+00\nxi4.0_iso9   sig_err=1.628e-02 resS=2.091e-02 resG=1.589e-02 fdiff=1.042e+00\nxi8.0_5pt    sig_err=4.142e-03 resS=5.788e-03 resG=4.733e-03 fdiff=9.920e-01\nxi8.0_iso9   sig_err=4.142e-03 resS=5.788e-03 resG=4.733e-03 fdiff=9.920e-01\nL128_R32_xi4.0   sigc_err=1.644e-02 bal_lhs=0.0824 sigflat/R=0.0820 bal_err=5.339e-03\nL256_R64_xi8.0   sigc_err=4.183e-03 bal_lhs=0.0834 sigflat/R=0.0830 bal_err=5.184e-03\n",
+      "stderr": ""
+    },
+    "legacy": {
+      "command": [
+        "python3",
+        "development/experiments/xval_ludwig_fe_stress/run_xval.py",
+        "--output-dir",
+        "outputs/legacy"
+      ],
+      "exit_code": 0,
+      "seconds": 1.68,
+      "stdout": "{\n  \"sigma_rel_err\": {\n    \"xi2.0_5pt\": 0.060894777198966465,\n    \"xi2.0_iso9\": 0.060894777198966465,\n    \"xi4.0_5pt\": 0.016279517568185742,\n    \"xi4.0_iso9\": 0.016279517568185742,\n    \"xi8.0_5pt\": 0.0041420191169203036,\n    \"xi8.0_iso9\": 0.0041420191169203036\n  },\n  \"force_diff_rel\": {\n    \"xi2.0_5pt\": 1.1663299683374788,\n    \"xi2.0_iso9\": 1.1663299683374775,\n    \"xi4.0_5pt\": 1.0421858656713558,\n    \"xi4.0_iso9\": 1.0421858656713716,\n    \"xi8.0_5pt\": 0.9919783531132065,\n    \"xi8.0_iso9\": 0.9919783531131008\n  },\n  \"worst_sigma_rel_err\": 0.060894777198966465,\n  \"worst_force_diff_rel\": 1.1663299683374788,\n  \"worst_curved_sigma_rel_err\": 0.016439595234128968,\n  \"pass_15pct\": true\n}\nxi2.0_5pt    sig_err=6.089e-02 resS=5.299e-02 resG=5.019e-02 fdiff=1.166e+00\nxi2.0_iso9   sig_err=6.089e-02 resS=5.299e-02 resG=5.019e-02 fdiff=1.166e+00\nxi4.0_5pt    sig_err=1.628e-02 resS=2.091e-02 resG=1.589e-02 fdiff=1.042e+00\nxi4.0_iso9   sig_err=1.628e-02 resS=2.091e-02 resG=1.589e-02 fdiff=1.042e+00\nxi8.0_5pt    sig_err=4.142e-03 resS=5.788e-03 resG=4.733e-03 fdiff=9.920e-01\nxi8.0_iso9   sig_err=4.142e-03 resS=5.788e-03 resG=4.733e-03 fdiff=9.920e-01\nL128_R32_xi4.0   sigc_err=1.644e-02 bal_lhs=0.0824 sigflat/R=0.0820 bal_err=5.339e-03\nL256_R64_xi8.0   sigc_err=4.183e-03 bal_lhs=0.0834 sigflat/R=0.0830 bal_err=5.184e-03\n",
+      "stderr": ""
+    },
+    "targeted_tests": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_free_energy_stress.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.775,
+      "stdout": "...                                                                      [100%]\n=============================== warnings summary ===============================\n../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n../../../home/agent/.local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636\n  /home/agent/.local/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: timeout_func_only\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============================== collection-ignore ===============================\nnone (every test file under tests/ is collectable here)\n3 passed, 2 warnings in 1.42s\n",
+      "stderr": ""
+    }
+  },
+  "canonical_raw_sha256": "609cb9e8ab0e5614c4a817bcf8a54888e4027946c729a9af5fdf3aa633534836",
+  "legacy_raw_sha256": "609cb9e8ab0e5614c4a817bcf8a54888e4027946c729a9af5fdf3aa633534836",
+  "historical_replay": {
+    "path": "benchmarks/cross_validation/ludwig_fe_stress/replays/2026-11-21.json",
+    "raw_sha256": "609cb9e8ab0e5614c4a817bcf8a54888e4027946c729a9af5fdf3aa633534836",
+    "numerical_payload_equal_to_current": true
+  },
+  "gate": {
+    "accepted": true,
+    "operator": "<",
+    "relative_tension_error_limit": 0.15,
+    "planar_cases": 6,
+    "curved_cases": 2,
+    "planar_max_relative_error": 0.060894777198966465,
+    "curved_max_relative_error": 0.016439595234128968,
+    "force_difference": "diagnostic_only"
+  },
+  "scope": "Prescribed 2D static planar and curved-interface tension only. External Ludwig executable and time-evolving flow were outside execution scope.",
+  "native_output": {
+    "metric_defs": {
+      "sigma_rel_err": "|sum_window kappa|grad phi|^2 - sigma_analytic| / sigma_analytic (flat interface window)",
+      "force_diff_rel": "max|F_stress - F_gradmu| / max|F_gradmu| over the interface window",
+      "residual_stress_over_Fscale": "max|F_stress| / (sigma/xi^2) over the window (0 at equilibrium)",
+      "window": "+-8 xi around the interface centre; periodic-boundary artefacts excluded"
+    },
+    "cases": {
+      "planar": {
+        "xi2.0_5pt": {
+          "kappa": 2.0,
+          "xi": 2.0,
+          "scheme": "5pt",
+          "sigma_analytic": 1.3333333333333333,
+          "sigma_discrete": 1.2521402970680446,
+          "sigma_rel_err": 0.060894777198966465,
+          "residual_stress_over_Fscale": 0.05298945828925154,
+          "residual_gradmu_over_Fscale": 0.05018972215103662,
+          "force_diff_rel": 1.1663299683374788
+        },
+        "xi2.0_iso9": {
+          "kappa": 2.0,
+          "xi": 2.0,
+          "scheme": "iso9",
+          "sigma_analytic": 1.3333333333333333,
+          "sigma_discrete": 1.2521402970680446,
+          "sigma_rel_err": 0.060894777198966465,
+          "residual_stress_over_Fscale": 0.05298945828925146,
+          "residual_gradmu_over_Fscale": 0.050189722151036606,
+          "force_diff_rel": 1.1663299683374775
+        },
+        "xi4.0_5pt": {
+          "kappa": 8.0,
+          "xi": 4.0,
+          "scheme": "5pt",
+          "sigma_analytic": 2.6666666666666665,
+          "sigma_discrete": 2.623254619818171,
+          "sigma_rel_err": 0.016279517568185742,
+          "residual_stress_over_Fscale": 0.020907561240295497,
+          "residual_gradmu_over_Fscale": 0.015892347781163777,
+          "force_diff_rel": 1.0421858656713558
+        },
+        "xi4.0_iso9": {
+          "kappa": 8.0,
+          "xi": 4.0,
+          "scheme": "iso9",
+          "sigma_analytic": 2.6666666666666665,
+          "sigma_discrete": 2.623254619818171,
+          "sigma_rel_err": 0.016279517568185742,
+          "residual_stress_over_Fscale": 0.020907561240295497,
+          "residual_gradmu_over_Fscale": 0.015892347781163774,
+          "force_diff_rel": 1.0421858656713716
+        },
+        "xi8.0_5pt": {
+          "kappa": 32.0,
+          "xi": 8.0,
+          "scheme": "5pt",
+          "sigma_analytic": 5.333333333333333,
+          "sigma_discrete": 5.311242564709758,
+          "sigma_rel_err": 0.0041420191169203036,
+          "residual_stress_over_Fscale": 0.0057884716909678,
+          "residual_gradmu_over_Fscale": 0.004733387978392634,
+          "force_diff_rel": 0.9919783531132065
+        },
+        "xi8.0_iso9": {
+          "kappa": 32.0,
+          "xi": 8.0,
+          "scheme": "iso9",
+          "sigma_analytic": 5.333333333333333,
+          "sigma_discrete": 5.311242564709758,
+          "sigma_rel_err": 0.0041420191169203036,
+          "residual_stress_over_Fscale": 0.0057884716909683,
+          "residual_gradmu_over_Fscale": 0.004733387978392634,
+          "force_diff_rel": 0.9919783531131008
+        }
+      },
+      "curved_interface": {
+        "L128_R32_xi4.0": {
+          "L": 128,
+          "R": 32,
+          "xi": 4.0,
+          "R_over_xi": 8.0,
+          "sigma_analytic": 2.6666666666666665,
+          "sigma_from_curved_tensor": 2.6228277460423226,
+          "sigma_curved_rel_err": 0.016439595234128968,
+          "sigma_flat_discrete": 2.6232546191085766,
+          "radial_balance_lhs": 0.08241434502658447,
+          "sigma_flat_over_R": 0.08197670684714302,
+          "radial_balance_abs_rel_err": 0.005338567457430185,
+          "Pnn_centre": 0.2500042221106489,
+          "Pnn_far": 0.2499996405605932,
+          "note": "symmetric free energy: both bulk phases share p0, so the classical dP=sigma/R jump lives in the total (density-coupled) LBM pressure, not in the tensor"
+        },
+        "L256_R64_xi8.0": {
+          "L": 256,
+          "R": 64,
+          "xi": 8.0,
+          "R_over_xi": 8.0,
+          "sigma_analytic": 5.333333333333333,
+          "sigma_from_curved_tensor": 5.311023945147824,
+          "sigma_curved_rel_err": 0.0041830102847830175,
+          "sigma_flat_discrete": 5.31124256345119,
+          "radial_balance_lhs": 0.08341836938733119,
+          "sigma_flat_over_R": 0.08298816505392484,
+          "radial_balance_abs_rel_err": 0.005183923914052147,
+          "Pnn_centre": 0.2500077323451755,
+          "Pnn_far": 0.2499999065489721,
+          "note": "symmetric free energy: both bulk phases share p0, so the classical dP=sigma/R jump lives in the total (density-coupled) LBM pressure, not in the tensor"
+        }
+      }
+    },
+    "summary": {
+      "sigma_rel_err": {
+        "xi2.0_5pt": 0.060894777198966465,
+        "xi2.0_iso9": 0.060894777198966465,
+        "xi4.0_5pt": 0.016279517568185742,
+        "xi4.0_iso9": 0.016279517568185742,
+        "xi8.0_5pt": 0.0041420191169203036,
+        "xi8.0_iso9": 0.0041420191169203036
+      },
+      "force_diff_rel": {
+        "xi2.0_5pt": 1.1663299683374788,
+        "xi2.0_iso9": 1.1663299683374775,
+        "xi4.0_5pt": 1.0421858656713558,
+        "xi4.0_iso9": 1.0421858656713716,
+        "xi8.0_5pt": 0.9919783531132065,
+        "xi8.0_iso9": 0.9919783531131008
+      },
+      "worst_sigma_rel_err": 0.060894777198966465,
+      "worst_force_diff_rel": 1.1663299683374788,
+      "worst_curved_sigma_rel_err": 0.016439595234128968,
+      "pass_15pct": true
+    }
+  }
+}

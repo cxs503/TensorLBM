@@ -13,3 +13,8 @@ criterion is under 15% relative surface-tension error in every case. The
 force discrepancy is a diagnostic. See the [original report](../../../docs/XVAL_LUDWIG_FE_STRESS.md)
 and the [archived CPU replay](replays/2026-11-21.json). The case does not run
 the Ludwig executable or advance the archived verdict to current acceptance.
+
+The [2026-12-31 native CPU replay](replays/2026-12-31-native-cpu.json) records
+the current analytic gate over six planar and two curved cases. The legacy
+entry point emits the same result bytes as the canonical command. The receipt
+includes exact inputs and the three focused free-energy tests.
