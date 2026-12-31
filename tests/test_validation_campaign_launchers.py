@@ -63,6 +63,38 @@ def test_campaign_launcher_preflight_imports_current_checkout(
     assert imported == (ROOT / "src" / "tensorlbm" / "__init__.py").resolve()
 
 
+@pytest.mark.parametrize(
+    ("launcher", "arguments"),
+    (
+        ("run_suboff_nested_v17_chunked_allocation_probe.sh", ("L90", "0")),
+        ("run_suboff_nested_v20_l120_multigpu_allocation_probe.sh", ("0,1,2",)),
+        ("run_suboff_nested_v21_aff8_bounded_allocation_probe.sh", ("0",)),
+        ("run_suboff_nested_v22_compiled_allocation_probe.sh", ("L90", "0")),
+        ("run_suboff_nested_v28_scaled_wall_allocation_probe.sh", ("L90", "0")),
+    ),
+)
+def test_nested_allocation_launcher_preflight_outside_checkout(
+    tmp_path: Path, launcher: str, arguments: tuple[str, ...]
+) -> None:
+    result_dir = tmp_path / "outputs"
+    env = os.environ | {
+        "TENSORLBM_PYTHON": sys.executable,
+        "TENSORLBM_PREFLIGHT_ONLY": "1",
+    }
+    completed = subprocess.run(
+        ["bash", str(ROOT / SUBOFF_NESTED_LAUNCHERS / launcher), *arguments, str(result_dir)],
+        cwd=tmp_path,
+        env=env,
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert Path(completed.stdout.strip()).resolve() == ROOT / "src" / "tensorlbm" / "__init__.py"
+    assert not result_dir.exists()
+
+
 def test_nested_v4_launcher_expands_audited_l150_continuation(
     tmp_path: Path,
 ) -> None:
@@ -217,7 +249,11 @@ def test_l120_multigpu_probe_preserves_geometric_similarity_and_memory_gates(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v20_l120_multigpu_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v20_l120_multigpu_allocation_probe.sh"
+            ),
             "GPU-a,GPU-b,GPU-c",
             str(tmp_path),
         ],
@@ -258,7 +294,11 @@ def test_aff8_bounded_probe_keeps_exact_geometry_and_fail_closed_memory(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v21_aff8_bounded_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v21_aff8_bounded_allocation_probe.sh"
+            ),
             "GPU-a",
             str(tmp_path),
         ],
@@ -904,7 +944,11 @@ def test_v22_compiled_allocation_probe_uses_tensor_tau_executor(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v22_compiled_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v22_compiled_allocation_probe.sh"
+            ),
             "L90",
             "0",
             str(tmp_path),
@@ -938,7 +982,11 @@ def test_v28_allocation_probe_uses_scaled_wall_exchange(
     completed = subprocess.run(
         [
             "bash",
-            str(ROOT / "scripts" / "run_suboff_nested_v28_scaled_wall_allocation_probe.sh"),
+            str(
+                ROOT
+                / SUBOFF_NESTED_LAUNCHERS
+                / "run_suboff_nested_v28_scaled_wall_allocation_probe.sh"
+            ),
             "L90",
             "0",
             str(tmp_path),

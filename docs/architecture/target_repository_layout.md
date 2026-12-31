@@ -604,6 +604,10 @@ places eight more launchers with the existing nested-AMR Benchmark and records
 their argument-preserving entry points, original checksums and remaining restart
 dependencies.
 
+The [SUBOFF nested allocation launcher ledger](migrations/suboff-nested-allocation-launchers-2027-01-01.json)
+places five more allocation and compile probes with the same case. Two
+dependency schedulers remain under `scripts/` and delegate to the case paths.
+
 The [SUBOFF checkpoint retrieval ledger](migrations/suboff-checkpoint-pinned-retrieval-2026-12-07.json)
 records the verified commit-pinned download and strict CPU loading. The
 published path under `models/` stays in place pending original-data inference

@@ -158,3 +158,11 @@ The [follow-up migration ledger](../../docs/architecture/migrations/suboff-neste
 maps each former command to its current path and pins the original bytes.
 The V30 continuation entry point stays in `scripts/` until its original V23
 checkpoint and restart environment are available.
+
+The V17, V20, V21, V22 and V28 allocation and compile probes use the same
+[Benchmark launcher directory](tools/). With `TENSORLBM_PREFLIGHT_ONLY=1`
+and `TENSORLBM_PYTHON` set to a CPU Python interpreter, they verify the
+checkout import without creating a result directory or running the solver.
+Omit the optional waiting PID for a standalone preflight. The
+[allocation launcher ledger](../../docs/architecture/migrations/suboff-nested-allocation-launchers-2027-01-01.json)
+lists the original paths and the two retained dependency schedulers.

@@ -24,5 +24,5 @@ if [[ ! -s $l120_result ]]; then
   exit 1
 fi
 
-exec "$root/scripts/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh" \
+exec "$root/benchmarks/suboff_nested_amr_history/tools/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh" \
   "$gpu" "$result_dir"

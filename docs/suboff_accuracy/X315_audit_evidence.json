@@ -1,0 +1,277 @@
+{
+ "independent_recompute": {
+  "arms": {
+   "A1": {
+    "cont_trips": {
+     "100": 1745,
+     "1000": 497,
+     "20": 1864,
+     "250": 1702
+    },
+    "flip": false,
+    "implemented_pass": false,
+    "job_trips": 6,
+    "proposed_pass": false,
+    "stitched_steps": 4000
+   },
+   "B0": {
+    "cont_trips": {
+     "100": 2446,
+     "1000": 1705,
+     "20": 2646,
+     "250": 1768
+    },
+    "flip": true,
+    "implemented_pass": true,
+    "job_trips": 7,
+    "proposed_pass": false,
+    "stitched_steps": 4000
+   },
+   "B2": {
+    "cont_trips": {
+     "100": 2822,
+     "1000": 2260,
+     "20": 3019,
+     "250": 2457
+    },
+    "flip": false,
+    "implemented_pass": false,
+    "job_trips": 4,
+    "proposed_pass": false,
+    "stitched_steps": 4000
+   }
+  },
+  "b0_cont_trips_match": true,
+  "b0_flip_matches_published": true,
+  "b0_job_trips_match": true,
+  "b0_readings": {
+   "full_odd_even_rel": 0.0001517256351710194,
+   "late_detrend_over_raw": 2.5960658860839887,
+   "late_odd_even_rel": 0.00015636599068774348
+  },
+  "lane_decision": {
+   "implemented": "FAIL",
+   "proposed": "FAIL"
+  },
+  "x312_published_b0": {
+   "cont_trips": {
+    "100": 2446,
+    "1000": 1705,
+    "20": 2646,
+    "250": 1768
+   },
+   "full_odd_even_rel": 0.0001517256351710194,
+   "job_trips": 7,
+   "late_detrend_over_raw": 2.5960658860839887,
+   "late_odd_even_rel": 0.00015636599068774348
+  },
+  "zero_shared": true
+ },
+ "lane": "X315",
+ "probes": [
+  {
+   "expected": "fail-closed (pass=False)",
+   "fail_reasons": [
+    "non_finite_sample"
+   ],
+   "pass": false,
+   "probe": "P1_empty_series",
+   "verdict": "CONFIRMED_FAIL_CLOSED"
+  },
+  {
+   "expected": "fail-closed (pass=False)",
+   "fail_reasons": [
+    "span_below_two_flow_throughs"
+   ],
+   "pass": false,
+   "probe": "P2_single_sample",
+   "verdict": "CONFIRMED_FAIL_CLOSED"
+  },
+  {
+   "above_gate_c1": false,
+   "above_gate_odd_even_rel": 0.0019999999999998908,
+   "at_gate_c1": true,
+   "at_gate_odd_even_rel": 0.0009999999999998899,
+   "expected": "strict '<': at/above gate trips (c1=False); below passes",
+   "probe": "P3_threshold_boundary",
+   "verdict": "CHECK"
+  },
+  {
+   "arm_fail_reasons": [],
+   "arm_pass": true,
+   "expected": "39-sample strong-mode job NOT gated -> arm can pass (hole)",
+   "j02_gated": false,
+   "j02_n_samples": 39,
+   "j02_trip": false,
+   "job_min_samples": 40,
+   "probe": "P4_job_min_samples_hole",
+   "verdict": "HOLE_CONFIRMED"
+  },
+  {
+   "c2": false,
+   "expected": "detrended nyquist still trips c2 (no drift hole)",
+   "nyquist_amp_rel": 0.0040030104052521075,
+   "probe": "P6_criterion2_drift_robust",
+   "trip": true,
+   "verdict": "CONFIRMED_ROBUST"
+  },
+  {
+   "expected": "patched in-tree gate lacks finite/scale/span guards -> empty series may pass (asymmetry vs standalone tool)",
+   "patch_applied_to_copy": true,
+   "patched_continuity_gate_empty_pass": "True",
+   "probe": "P5_patch_guard_asymmetry",
+   "standalone_arm_verdict_empty_pass": false,
+   "verdict": "ASYMMETRY_CONFIRMED"
+  }
+ ],
+ "raw_job_sha256": {
+  "A1": [
+   {
+    "file": "D1_A1_j01.json",
+    "sha256": "40e510e8bbb1cabc606eb219e7e07b508c44ecdeae7be975c5cdcd54a3ebcdcf"
+   },
+   {
+    "file": "D1_A1_j02.json",
+    "sha256": "5a1c2ba1d5ab24b1b343126c6a4082703c17e22b0e6b648613855cb4cc72154e"
+   },
+   {
+    "file": "D1_A1_j03.json",
+    "sha256": "69d9f83588dfb4066139aed0c50244821d213df07a825d5bf82b899b067beb1c"
+   },
+   {
+    "file": "D1_A1_j04.json",
+    "sha256": "93c6778e0e791fbc09aa09a14edb73b007270be89b4456f9d9820b9e768d8044"
+   },
+   {
+    "file": "D1_A1_j05.json",
+    "sha256": "150e0af915c23141ccc8ca612e754d8fd90806a875757d9cd8a9c85c08b34e0c"
+   },
+   {
+    "file": "D1_A1_j06.json",
+    "sha256": "989a4db814caf4f6f9c44c6dd3691afdbfa87ca729c4dcd563a44c8392389980"
+   },
+   {
+    "file": "D1_A1_j07.json",
+    "sha256": "5fa3f4f1f5bdc1ebc8372a49f299b2a1abddb195527762ddb73f601cebd7ab30"
+   },
+   {
+    "file": "D1_A1_j08.json",
+    "sha256": "3601b8368e0b6f6bddfe27b9827a7fe56a6110bd3ec058e820c7fccecd11ae2d"
+   },
+   {
+    "file": "D1_A1_j09.json",
+    "sha256": "b29bb8d6eca6f682c3f72edb2c159a1002fd6146fad1797cf126ef77e8e907ff"
+   },
+   {
+    "file": "D1_A1_j10.json",
+    "sha256": "6ca8cfcf4050bad061d7cda40d381d9dda7b6798d9e2233555417cfa39025dd7"
+   },
+   {
+    "file": "D1_A1_j11.json",
+    "sha256": "9c087cd4ff18a178c4edee3e4992052adcc39fdbd928bd947ce5a153b7200cc5"
+   },
+   {
+    "file": "D1_A1_j12.json",
+    "sha256": "ed4d0ee7d9aef7dfc04a82c9ff70e3529e823b0a717091c4d661dca9aa97b438"
+   },
+   {
+    "file": "D1_A1_j13.json",
+    "sha256": "d0d4e80b8437855ac1a53829ab854d09519ce68fc1d64a639935a87d8cc9a345"
+   },
+   {
+    "file": "D1_A1_j14.json",
+    "sha256": "2defcba4a322c111892498b0489c1a1416025d70e55039e00512969f95828861"
+   },
+   {
+    "file": "D1_A1_j15.json",
+    "sha256": "e4a57f4c418a7afe67efc917013f1171da3cd25a605edeaeb491d2bb28efb0be"
+   }
+  ],
+  "B0": [
+   {
+    "file": "D1_B0_j01.json",
+    "sha256": "879f70814f5b82e1250f22936ffd40a2ad07adec27ce94755279021357983346"
+   },
+   {
+    "file": "D1_B0_j02.json",
+    "sha256": "447d32445bc29a09464be4291b68151895c821c5549cd09c3c7b940435d18372"
+   },
+   {
+    "file": "D1_B0_j03.json",
+    "sha256": "f42ec1293eb8a0f195ddafb704920300d27780bcca46c1f7b1106528fa04f94d"
+   },
+   {
+    "file": "D1_B0_j04.json",
+    "sha256": "ebbd2d10e0c1de2a118c1adea34541da8bfe47edc54f2fa22e6550e055fe8ca2"
+   },
+   {
+    "file": "D1_B0_j05.json",
+    "sha256": "1ecbf5d53c69bfbaec01d97a3d4c52814c3b58362f9228cfeea54b2362b6a59d"
+   },
+   {
+    "file": "D1_B0_j06.json",
+    "sha256": "1e49a7ea9cbfb1ebb68720ec6e3a5a42ae7f9a45c8e7c5deab5db51b66877426"
+   },
+   {
+    "file": "D1_B0_j07.json",
+    "sha256": "47c5e21fe8fd4d5c88af6b46f0a410b4b1e75585e543528e2735eea47a67003c"
+   },
+   {
+    "file": "D1_B0_j08.json",
+    "sha256": "a92ed5c939c59b42c330a27d8e990ecb9c1ca1afe5e34eb08a3938e929f86373"
+   },
+   {
+    "file": "D1_B0_j09.json",
+    "sha256": "f038e0a4da3a27fa0b410ace6a0cfb7afc8f1db47eace5fcbe09fb9063731600"
+   },
+   {
+    "file": "D1_B0_j10.json",
+    "sha256": "b07604c120eff412ac432e8314108c894202aff6d8c0a3b2938bd53cb366e1b0"
+   },
+   {
+    "file": "D1_B0_j11.json",
+    "sha256": "fbfee8b7dd2b7941d281303604e463d62dcf5dc23b40f8e48bb7177b09cea305"
+   },
+   {
+    "file": "D1_B0_j12.json",
+    "sha256": "157a0e4d5f45598e472e6e26d6cac1bb94c8433b9efcb8b597912be9dfe84977"
+   },
+   {
+    "file": "D1_B0_j13.json",
+    "sha256": "4452e3ed2cab4d13d1943b55d5dbe2a32251fc0848209f62bb634c8b74331726"
+   },
+   {
+    "file": "D1_B0_j14.json",
+    "sha256": "3b249604c2bddaf2f4d1f96f52e536fc89e074d9580b632fbc80f8b5b4cab91c"
+   }
+  ],
+  "B2": [
+   {
+    "file": "D1_B2_j01.json",
+    "sha256": "cba7951d746797c7dcfb0428f548c44401124202b08a54646483f036437b80dd"
+   },
+   {
+    "file": "D1_B2_j02.json",
+    "sha256": "c8c694c1715b8b258ab4fe5d6d0c4659a32303c71d2be85ec309a7e03e7460ec"
+   },
+   {
+    "file": "D1_B2_j03.json",
+    "sha256": "e0f987048c610b5d48ceabc7a05af62a8a48e3e2be3fae76ce04aee42a2a82c3"
+   },
+   {
+    "file": "D1_B2_j04.json",
+    "sha256": "84b458d212adaebe652de537584e8dce58799a446b4ae77f15a9a9d7aa0566bf"
+   },
+   {
+    "file": "D1_B2_j05.json",
+    "sha256": "676bb4dd548a1e49cd586a3e774a16bb6f570283757f7edb68cc08fd52a269d6"
+   },
+   {
+    "file": "D1_B2_j06.json",
+    "sha256": "97d8f06714a488f2910b6dff3913bbc3834c963ceb05113757daff2218c88945"
+   }
+  ]
+ },
+ "schema": "suboff-accuracy/x315-audit/v1",
+ "target": "X312 fail-closed continuity gate (m37608/PR#4710)"
+}
