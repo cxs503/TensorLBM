@@ -1,0 +1,714 @@
+{
+  "schema": "tis-nested-contour-closure-v1",
+  "pairs": [
+    {
+      "step": 5501,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "f7e270c23407bb88d9f41f288107a6e1017f4955ecb2a695c02af5928fe5a000",
+        "ecb431fc1eb3d91f0a28e2f3c8b5072cf781de33b3eeed09e5b204b3663bd575",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "contours": [
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 12.0,
+          "angular_samples": 1440,
+          "inventory_cells": 124,
+          "pressure_coefficient_xy": [
+            1.2826189505170966,
+            0.18179582503860922
+          ],
+          "viscous_coefficient_xy": [
+            0.2213937286490915,
+            -0.011231713989312763
+          ],
+          "advection_coefficient_xy": [
+            -0.06683568546301524,
+            0.0028439704185110395
+          ],
+          "storage_coefficient_xy": [
+            0.0004361500032246113,
+            -0.015439232811331749
+          ],
+          "total_coefficient_xy": [
+            1.4376131437063973,
+            0.15796884865647573
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.0001841252113093931,
+          "offset": 2.0,
+          "kinetic_cd": 1.426709583029151,
+          "reference_cv_cd": 1.426699396688491,
+          "discrete_closure_pct": 0.0007139794608100549,
+          "continuum_closure_pct": 0.7649647180925446
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 14.0,
+          "angular_samples": 1440,
+          "inventory_cells": 296,
+          "pressure_coefficient_xy": [
+            1.5743790563228872,
+            0.2082406340503626
+          ],
+          "viscous_coefficient_xy": [
+            0.11372624204598777,
+            -0.010643873214802159
+          ],
+          "advection_coefficient_xy": [
+            -0.25745792142042007,
+            0.012391095202181616
+          ],
+          "storage_coefficient_xy": [
+            0.0015439873095601797,
+            -0.05317854811437428
+          ],
+          "total_coefficient_xy": [
+            1.4321913642580153,
+            0.15680930792336778
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.0001034660109160156,
+          "offset": 4.0,
+          "kinetic_cd": 1.4267084479797632,
+          "reference_cv_cd": 1.426699396688491,
+          "discrete_closure_pct": 0.0006344217494626489,
+          "continuum_closure_pct": 0.38494216667306275
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 18.0,
+          "angular_samples": 1440,
+          "inventory_cells": 692,
+          "pressure_coefficient_xy": [
+            1.9798663230170699,
+            0.23865632977870055
+          ],
+          "viscous_coefficient_xy": [
+            0.061672145491814885,
+            -0.008542767552152882
+          ],
+          "advection_coefficient_xy": [
+            -0.613737734284878,
+            0.052637349826364546
+          ],
+          "storage_coefficient_xy": [
+            0.004692876245826483,
+            -0.1250997302122414
+          ],
+          "total_coefficient_xy": [
+            1.4324936104698331,
+            0.1576511818406708
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 8.069339918343881e-05,
+          "offset": 8.0,
+          "kinetic_cd": 1.4267094375099987,
+          "reference_cv_cd": 1.426699396688491,
+          "discrete_closure_pct": 0.0007037797542270542,
+          "continuum_closure_pct": 0.40612716279203426
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 22.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1200,
+          "pressure_coefficient_xy": [
+            2.2527513730198496,
+            0.20121356146966307
+          ],
+          "viscous_coefficient_xy": [
+            0.04429124683418551,
+            -0.0032878233867510904
+          ],
+          "advection_coefficient_xy": [
+            -0.8733431384116948,
+            0.11688276365836768
+          ],
+          "storage_coefficient_xy": [
+            0.007672322681173682,
+            -0.15848551993258297
+          ],
+          "total_coefficient_xy": [
+            1.4313718041235142,
+            0.1563229818086967
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.0003974786803876337,
+          "offset": 12.0,
+          "kinetic_cd": 1.42670824425295,
+          "reference_cv_cd": 1.426699396688491,
+          "discrete_closure_pct": 0.0006201421602464478,
+          "continuum_closure_pct": 0.32749768072154356
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 26.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1804,
+          "pressure_coefficient_xy": [
+            2.447004889099514,
+            0.09313899803979861
+          ],
+          "viscous_coefficient_xy": [
+            0.03416467806088265,
+            0.00842257584744559
+          ],
+          "advection_coefficient_xy": [
+            -1.0600798786197867,
+            0.1567601886280705
+          ],
+          "storage_coefficient_xy": [
+            0.009309966117143631,
+            -0.10307092452421784
+          ],
+          "total_coefficient_xy": [
+            1.4303996546577538,
+            0.15525083799109687
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 3.185923902502217e-05,
+          "offset": 16.0,
+          "kinetic_cd": 1.4267023943830281,
+          "reference_cv_cd": 1.426699396688491,
+          "discrete_closure_pct": 0.00021011395560981618,
+          "continuum_closure_pct": 0.2593579262633261
+        }
+      ]
+    },
+    {
+      "step": 6001,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "cc6a609d2f9dbf4675da769fe30f0cadc9d23d565507efddcde09772a862c273",
+        "f397135a58cdae84f9ed43496ebe5098c6380ffe84b02c52647c7c6f797f12d4",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "contours": [
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 12.0,
+          "angular_samples": 1440,
+          "inventory_cells": 124,
+          "pressure_coefficient_xy": [
+            1.2967786413893176,
+            0.15051956908822334
+          ],
+          "viscous_coefficient_xy": [
+            0.22169171091180298,
+            0.015046964142536428
+          ],
+          "advection_coefficient_xy": [
+            -0.0664947848615152,
+            0.005486069500537561
+          ],
+          "storage_coefficient_xy": [
+            0.0002550950739532709,
+            0.0058475707191973925
+          ],
+          "total_coefficient_xy": [
+            1.4522306625135586,
+            0.17690017345049472
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.0001831154427189627,
+          "offset": 2.0,
+          "kinetic_cd": 1.4412948512472212,
+          "reference_cv_cd": 1.4412952587008476,
+          "discrete_closure_pct": 2.8269962308870823e-05,
+          "continuum_closure_pct": 0.7587205846058149
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 14.0,
+          "angular_samples": 1440,
+          "inventory_cells": 296,
+          "pressure_coefficient_xy": [
+            1.590233892073437,
+            0.14959704170069407
+          ],
+          "viscous_coefficient_xy": [
+            0.11350623593506604,
+            0.0031212214755862474
+          ],
+          "advection_coefficient_xy": [
+            -0.25723245623416524,
+            0.013068611983151662
+          ],
+          "storage_coefficient_xy": [
+            0.0004682806320488453,
+            0.012158649042248726
+          ],
+          "total_coefficient_xy": [
+            1.4469759524063865,
+            0.1779455242016807
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 9.905859793630499e-05,
+          "offset": 4.0,
+          "kinetic_cd": 1.4412915625143796,
+          "reference_cv_cd": 1.4412952587008476,
+          "discrete_closure_pct": 0.00025644894380189964,
+          "continuum_closure_pct": 0.39413809705163216
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 18.0,
+          "angular_samples": 1440,
+          "inventory_cells": 692,
+          "pressure_coefficient_xy": [
+            2.0088832925112072,
+            0.18748701427819892
+          ],
+          "viscous_coefficient_xy": [
+            0.06128244452496031,
+            -0.0051895753607713235
+          ],
+          "advection_coefficient_xy": [
+            -0.6218934852951806,
+            0.013671922745275575
+          ],
+          "storage_coefficient_xy": [
+            -0.0007629860192537308,
+            -0.01657236134633422
+          ],
+          "total_coefficient_xy": [
+            1.4475092657217334,
+            0.17939700031636896
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 6.562062272819204e-05,
+          "offset": 8.0,
+          "kinetic_cd": 1.4412909222301096,
+          "reference_cv_cd": 1.4412952587008476,
+          "discrete_closure_pct": 0.00030087317028726807,
+          "continuum_closure_pct": 0.4311404608717707
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 22.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1200,
+          "pressure_coefficient_xy": [
+            2.3119144192013144,
+            0.29084385480918495
+          ],
+          "viscous_coefficient_xy": [
+            0.04396378619521275,
+            -0.01474928902309242
+          ],
+          "advection_coefficient_xy": [
+            -0.90449794180168,
+            0.0294495108564381
+          ],
+          "storage_coefficient_xy": [
+            -0.004129629814997315,
+            -0.12612025602720678
+          ],
+          "total_coefficient_xy": [
+            1.4472506337798496,
+            0.17942382061532391
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.00037566411562062673,
+          "offset": 12.0,
+          "kinetic_cd": 1.4412992750294507,
+          "reference_cv_cd": 1.4412952587008476,
+          "discrete_closure_pct": 0.0002786610570445838,
+          "continuum_closure_pct": 0.4131960500841485
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 26.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1804,
+          "pressure_coefficient_xy": [
+            2.531518983542439,
+            0.41209550626319974
+          ],
+          "viscous_coefficient_xy": [
+            0.03401771497504511,
+            -0.02582732769841351
+          ],
+          "advection_coefficient_xy": [
+            -1.1095360130256275,
+            0.12441971005139318
+          ],
+          "storage_coefficient_xy": [
+            -0.00842241570353508,
+            -0.3313491470180452
+          ],
+          "total_coefficient_xy": [
+            1.4475782697883217,
+            0.17933874159813426
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 8.238573801296265e-05,
+          "offset": 16.0,
+          "kinetic_cd": 1.441288593923673,
+          "reference_cv_cd": 1.4412952587008476,
+          "discrete_closure_pct": 0.00046241581205224417,
+          "continuum_closure_pct": 0.4359281035266472
+        }
+      ]
+    },
+    {
+      "step": 10001,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "fa74d40fad448fa3ef031dd5097c38b29d23081ace6aa4c0d9499b097be1a56c",
+        "23c691cbc80f406bd5096c722fa9af757378f8890ce88feb05edb839059f8886",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "contours": [
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 12.0,
+          "angular_samples": 1440,
+          "inventory_cells": 124,
+          "pressure_coefficient_xy": [
+            1.2970980866077413,
+            0.3551981232671573
+          ],
+          "viscous_coefficient_xy": [
+            0.22140938110180272,
+            -0.00012323485160837248
+          ],
+          "advection_coefficient_xy": [
+            -0.06688270540962563,
+            0.00842131065393277
+          ],
+          "storage_coefficient_xy": [
+            -0.0004703761078417301,
+            -0.013294513337314129
+          ],
+          "total_coefficient_xy": [
+            1.4511543861920768,
+            0.35020168573216753
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.00018436208996169405,
+          "offset": 2.0,
+          "kinetic_cd": 1.440143707441166,
+          "reference_cv_cd": 1.4401460066437721,
+          "discrete_closure_pct": 0.00015965066010495716,
+          "continuum_closure_pct": 0.7643932974517961
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 14.0,
+          "angular_samples": 1440,
+          "inventory_cells": 296,
+          "pressure_coefficient_xy": [
+            1.5924511335400864,
+            0.38639895230630816
+          ],
+          "viscous_coefficient_xy": [
+            0.11360722861367512,
+            -0.010190528165303468
+          ],
+          "advection_coefficient_xy": [
+            -0.25897196572641745,
+            0.026869987638124003
+          ],
+          "storage_coefficient_xy": [
+            -0.0012545788194984198,
+            -0.053355382988229394
+          ],
+          "total_coefficient_xy": [
+            1.4458318176078455,
+            0.34972302879089934
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 9.570749198030641e-05,
+          "offset": 4.0,
+          "kinetic_cd": 1.4401423104573041,
+          "reference_cv_cd": 1.4401460066437721,
+          "discrete_closure_pct": 0.0002566535928269565,
+          "continuum_closure_pct": 0.3948079526550259
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 18.0,
+          "angular_samples": 1440,
+          "inventory_cells": 692,
+          "pressure_coefficient_xy": [
+            2.008413398737462,
+            0.45790145487265
+          ],
+          "viscous_coefficient_xy": [
+            0.06160885645009728,
+            -0.01519144848988747
+          ],
+          "advection_coefficient_xy": [
+            -0.6220711643249344,
+            0.07626370155650915
+          ],
+          "storage_coefficient_xy": [
+            -0.0015386613085865974,
+            -0.16679923282936215
+          ],
+          "total_coefficient_xy": [
+            1.4464124295540384,
+            0.35217447510990957
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 5.9625543144562095e-05,
+          "offset": 8.0,
+          "kinetic_cd": 1.4401438529603183,
+          "reference_cv_cd": 1.4401460066437721,
+          "discrete_closure_pct": 0.00014954618794641559,
+          "continuum_closure_pct": 0.4351241388968611
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 22.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1200,
+          "pressure_coefficient_xy": [
+            2.2809184228372157,
+            0.5056678199691456
+          ],
+          "viscous_coefficient_xy": [
+            0.04446056910724876,
+            -0.01765392555783803
+          ],
+          "advection_coefficient_xy": [
+            -0.8800555950444252,
+            0.16992792779891475
+          ],
+          "storage_coefficient_xy": [
+            0.000487983925268054,
+            -0.30709695420227945
+          ],
+          "total_coefficient_xy": [
+            1.4458113808253072,
+            0.35084486800794273
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.000321893785666754,
+          "offset": 12.0,
+          "kinetic_cd": 1.4401488297153264,
+          "reference_cv_cd": 1.4401460066437721,
+          "discrete_closure_pct": 0.0001960267598757069,
+          "continuum_closure_pct": 0.393388875530624
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 26.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1804,
+          "pressure_coefficient_xy": [
+            2.4384013414152577,
+            0.4808473009437771
+          ],
+          "viscous_coefficient_xy": [
+            0.034287158775305165,
+            -0.012624056784907498
+          ],
+          "advection_coefficient_xy": [
+            -1.0318088223949287,
+            0.30328806677645653
+          ],
+          "storage_coefficient_xy": [
+            0.00385381281375885,
+            -0.4216143861413002
+          ],
+          "total_coefficient_xy": [
+            1.4447334906093932,
+            0.349896924794026
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.00012881674207985362,
+          "offset": 16.0,
+          "kinetic_cd": 1.4401451917365193,
+          "reference_cv_cd": 1.4401460066437721,
+          "discrete_closure_pct": 5.658504408783292e-05,
+          "continuum_closure_pct": 0.31854297720215596
+        }
+      ]
+    },
+    {
+      "step": 14001,
+      "reference_step": 14500,
+      "replayed_force_prefix_bitwise_equal": true,
+      "checkpoint_sha256": [
+        "9ccfb5e8e84cb475645d73794820c8ac4f24a26e9a8c8bab150953a8dd6910ca",
+        "ab76f5a2feee80d5cd5afe7ccabfecea1e3bd7d0bd4301100c29c516211d3f3a",
+        "83e19c5da9d18bae76df5fa1e92c9c975c6ab70324c3470c68f1bd7a9920fc8a"
+      ],
+      "contours": [
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 12.0,
+          "angular_samples": 1440,
+          "inventory_cells": 124,
+          "pressure_coefficient_xy": [
+            1.289058187791709,
+            -0.014452527075630927
+          ],
+          "viscous_coefficient_xy": [
+            0.22179661765795408,
+            -0.015215383190619504
+          ],
+          "advection_coefficient_xy": [
+            -0.06671173394096291,
+            -0.0022690955070914414
+          ],
+          "storage_coefficient_xy": [
+            0.0006446498446166515,
+            -0.011081108823418617
+          ],
+          "total_coefficient_xy": [
+            1.4447877213533167,
+            -0.043018114596760484
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.00018349445132582014,
+          "offset": 2.0,
+          "kinetic_cd": 1.4338976179715246,
+          "reference_cv_cd": 1.4338966575451195,
+          "discrete_closure_pct": 6.69801690392734e-05,
+          "continuum_closure_pct": 0.7595431477497849
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 14.0,
+          "angular_samples": 1440,
+          "inventory_cells": 296,
+          "pressure_coefficient_xy": [
+            1.581239865752611,
+            -0.0016093190722430387
+          ],
+          "viscous_coefficient_xy": [
+            0.11369061651281667,
+            -0.007096288391601794
+          ],
+          "advection_coefficient_xy": [
+            -0.25738116171756337,
+            -0.002707118008563567
+          ],
+          "storage_coefficient_xy": [
+            0.0019014114513993263,
+            -0.03285077400505543
+          ],
+          "total_coefficient_xy": [
+            1.4394507319992638,
+            -0.04426349947746383
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.0001029651029712719,
+          "offset": 4.0,
+          "kinetic_cd": 1.433898287359625,
+          "reference_cv_cd": 1.4338966575451195,
+          "discrete_closure_pct": 0.00011366331715755486,
+          "continuum_closure_pct": 0.38734133488064676
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 18.0,
+          "angular_samples": 1440,
+          "inventory_cells": 692,
+          "pressure_coefficient_xy": [
+            1.9929032523764738,
+            -0.012884543771325144
+          ],
+          "viscous_coefficient_xy": [
+            0.06146029397107122,
+            -0.0005728919567662096
+          ],
+          "advection_coefficient_xy": [
+            -0.6180991828080573,
+            0.01580412619486933
+          ],
+          "storage_coefficient_xy": [
+            0.0035627163015305996,
+            -0.04719750722870231
+          ],
+          "total_coefficient_xy": [
+            1.4398270798410182,
+            -0.044850816761924324
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 7.698519914159523e-05,
+          "offset": 8.0,
+          "kinetic_cd": 1.433900644769892,
+          "reference_cv_cd": 1.4338966575451195,
+          "discrete_closure_pct": 0.00027806918661758953,
+          "continuum_closure_pct": 0.413587845727444
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 22.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1200,
+          "pressure_coefficient_xy": [
+            2.2856323822851516,
+            -0.09912447275729107
+          ],
+          "viscous_coefficient_xy": [
+            0.04402373469793348,
+            0.00818867006071976
+          ],
+          "advection_coefficient_xy": [
+            -0.8936874052605157,
+            0.03550406078747968
+          ],
+          "storage_coefficient_xy": [
+            0.0031775853130966425,
+            0.009929499356076121
+          ],
+          "total_coefficient_xy": [
+            1.4391462970356659,
+            -0.045502242553015514
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 0.00040345976894714164,
+          "offset": 12.0,
+          "kinetic_cd": 1.433897064998746,
+          "reference_cv_cd": 1.4338966575451195,
+          "discrete_closure_pct": 2.8415829289388714e-05,
+          "continuum_closure_pct": 0.3661100305187905
+        },
+        {
+          "schema": "tis-cylinder-continuum-contour-v1",
+          "contour_radius": 26.0,
+          "angular_samples": 1440,
+          "inventory_cells": 1804,
+          "pressure_coefficient_xy": [
+            2.50560780969492,
+            -0.23003275251250285
+          ],
+          "viscous_coefficient_xy": [
+            0.033966984620740874,
+            0.02081955557980891
+          ],
+          "advection_coefficient_xy": [
+            -1.101439981218805,
+            -0.007479112079750773
+          ],
+          "storage_coefficient_xy": [
+            0.0010105723049491644,
+            0.1707945775706321
+          ],
+          "total_coefficient_xy": [
+            1.4391453854018048,
+            -0.04589773144181262
+          ],
+          "physical_admission": false,
+          "quadrature_refinement_difference_pct": 1.528674564133967e-05,
+          "offset": 16.0,
+          "kinetic_cd": 1.4339029439724982,
+          "reference_cv_cd": 1.4338966575451195,
+          "discrete_closure_pct": 0.00043841565189342585,
+          "continuum_closure_pct": 0.366046453143373
+        }
+      ]
+    }
+  ],
+  "physical_admission": false
+}
