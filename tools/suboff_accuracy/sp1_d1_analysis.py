@@ -14,6 +14,8 @@ Definitions used here (all predeclared in the prereg / the SP1 tool)
 * prereg criterion 1: ``odd_even_rel < GATE_ODD_EVEN_REL`` (dKE odd/even).
 * prereg criterion 2: ``nyquist_amp_rel < GATE_NYQUIST_AMP_REL`` and
   ``nyquist_to_next < GATE_NYQUIST_TO_NEXT``.
+* continuity: both prereg criteria must hold in every 100-step window
+  across the recorded ROI series, which must cover at least two flow-throughs.
 * growth rate per step: log-linear slope of the block odd/even envelope
   (``sp1_period2.block_odd_even_envelope`` + ``growth_rate``, block 20)
   divided by the block length; a second, phase-independent estimator fits
@@ -44,6 +46,7 @@ FALSIFY_RATE = 2.0e-3
 FALSIFY_AFTER_STEP = 1000
 #: sub-window width of the "at any time" scan
 SUBWINDOW = 250
+CONTINUITY_WINDOW = 100
 SERIES_KEYS = ("ke_roi", "ct_cv", "ct_me", "ct_wall_total", "rho_roi_mean")
 GROWTH_BLOCK = 20
 
@@ -329,6 +332,60 @@ def _stitch_any(jobs: Sequence[dict[str, Any]]) -> dict[str, Any]:
     return stitch(patched)
 
 
+def stability_gate(ke: Sequence[float], *, stitched_steps: int, flow_through_steps: float) -> dict[str, Any]:
+    """Apply the SP1-D1 ROI criteria to the complete recorded span."""
+    n = len(ke)
+    full = window_reading(ke)
+    late = window_reading(ke[n // 2:])
+    sustained = bool(
+        np.isfinite(flow_through_steps)
+        and flow_through_steps > 0.0
+        and n == stitched_steps
+        and n >= 2.0 * flow_through_steps - 1e-9
+    )
+    starts = list(range(0, n - CONTINUITY_WINDOW + 1, CONTINUITY_WINDOW))
+    if starts and starts[-1] + CONTINUITY_WINDOW < n:
+        # Cover the tail with a full window so it has the same spectral resolution.
+        starts.append(n - CONTINUITY_WINDOW)
+    odd_even_failures = 0
+    nyquist_failures = 0
+    first_failure = None
+    for start in starts:
+        reading = window_reading(ke[start : start + CONTINUITY_WINDOW])
+        odd_even_ok = reading["prereg_criterion_1_odd_even"]
+        nyquist_ok = reading["prereg_criterion_2_nyquist"]
+        odd_even_failures += int(not odd_even_ok)
+        nyquist_failures += int(not nyquist_ok)
+        if first_failure is None and not (odd_even_ok and nyquist_ok):
+            first_failure = start + 1
+
+    continuity_pass = bool(sustained and starts and first_failure is None)
+    prereg_pass = bool(
+        continuity_pass
+        and full["prereg_criterion_1_odd_even"]
+        and full["prereg_criterion_2_nyquist"]
+        and late["prereg_criterion_1_odd_even"]
+        and late["prereg_criterion_2_nyquist"]
+    )
+    tool_pass = bool(full["tool_gate_pass"] and late["tool_gate_pass"] and sustained)
+    return {
+        "full_window": full,
+        "late_half": late,
+        "sustained_two_flow_throughs": sustained,
+        "continuity": {
+            "window_steps": CONTINUITY_WINDOW,
+            "n_windows": len(starts),
+            "odd_even_failures": odd_even_failures,
+            "nyquist_failures": nyquist_failures,
+            "first_failed_window_start_step": first_failure,
+            "pass": continuity_pass,
+        },
+        "prereg_criteria_pass": prereg_pass,
+        "tool_gate_pass": tool_pass,
+        "pass": bool(prereg_pass and tool_pass),
+    }
+
+
 def analyse_run(
     jobs: Sequence[dict[str, Any]],
     *,
@@ -346,12 +403,11 @@ def analyse_run(
     cfg = last["configuration"]
     ft = float(cfg["flow_through_steps"])
     late_first = n // 2
-    full = window_reading(ke)
-    late = window_reading(ke[late_first:])
+    gate = stability_gate(ke, stitched_steps=n, flow_through_steps=ft)
     scan = subwindow_scan(ke)
     # the falsification clause says "at any time after step 1000": a second,
     # finer scan (100-step windows) is the more literal reading of that
-    scan_fine = subwindow_scan(ke, width=100)
+    scan_fine = subwindow_scan(ke, width=CONTINUITY_WINDOW)
     growth = {
         "full": fit_growth_rate(ke, first=0),
         "late_half": fit_growth_rate(ke, first=late_first),
@@ -376,14 +432,6 @@ def analyse_run(
     }
     dtypes = sorted({str(_driver_of(j).get("dtype_observed")) for j in jobs})
     flags = sorted({(bool(_driver_of(j).get("inlet_sponge")), bool(_driver_of(j).get("far_field_once"))) for j in jobs})
-    sustained = bool(n >= 2.0 * ft - 1e-9)
-    prereg_pass = bool(
-        full["prereg_criterion_1_odd_even"]
-        and full["prereg_criterion_2_nyquist"]
-        and late["prereg_criterion_1_odd_even"]
-        and late["prereg_criterion_2_nyquist"]
-    )
-    tool_pass = bool(full["tool_gate_pass"] and late["tool_gate_pass"] and sustained)
     out: dict[str, Any] = {
         "name": last.get("name"),
         "steps": n,
@@ -397,14 +445,7 @@ def analyse_run(
         "threads": cfg.get("threads"),
         "dtypes_observed": dtypes,
         "switch_flags": [list(f) for f in flags],
-        "gate": {
-            "full_window": full,
-            "late_half": late,
-            "sustained_two_flow_throughs": sustained,
-            "prereg_criteria_pass": prereg_pass,
-            "tool_gate_pass": tool_pass,
-            "pass": bool(prereg_pass and tool_pass),
-        },
+        "gate": gate,
         "block_envelope": envelope_stats,
         "subwindows_after_1000": scan,
         "subwindows_after_1000_fine": scan_fine,
@@ -688,6 +729,11 @@ def render_markdown(result: dict[str, Any], d2: dict[str, Any] | None) -> str:
     row("first 250-step window with odd/even >= 1e-3 (start step)", lambda a: a["subwindows_after_1000"]["first_window_above_gate_start_step"])
     row("first 100-step window with odd/even >= 1e-3 (start step)", lambda a: a["subwindows_after_1000_fine"]["first_window_above_gate_start_step"])
     row("sustained >= 2 flow-throughs", lambda a: a["gate"]["sustained_two_flow_throughs"])
+    row("100-step continuity windows", lambda a: a["gate"]["continuity"]["n_windows"])
+    row("continuity windows failing odd/even", lambda a: a["gate"]["continuity"]["odd_even_failures"])
+    row("continuity windows failing Nyquist", lambda a: a["gate"]["continuity"]["nyquist_failures"])
+    row("first failed continuity window (start step)", lambda a: a["gate"]["continuity"]["first_failed_window_start_step"])
+    row("ROI continuity gate", lambda a: a["gate"]["continuity"]["pass"])
     row("**stability gate (prereg + tool)**", lambda a: a["gate"]["pass"])
     A("")
     A("## 4. Late-window growth rate of the Nyquist amplitude (per step)")
@@ -815,8 +861,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir", default="docs/suboff_accuracy/SP1_data")
     p.add_argument("--prereg", default="docs/suboff_accuracy/SP1_prereg.json")
-    p.add_argument("--out-json", default="docs/suboff_accuracy/SP1_D1_results.json")
-    p.add_argument("--out-md", default="docs/suboff_accuracy/SP1_D1_results.md")
+    p.add_argument("--out-json", default="docs/suboff_accuracy/SP1_D1_results_v2.json")
+    p.add_argument("--out-md", default="docs/suboff_accuracy/SP1_D1_results_v2.md")
     p.add_argument("--d2-out", default="docs/suboff_accuracy/SP1_D2_results.json")
     a = p.parse_args()
 
@@ -929,7 +975,7 @@ def main() -> None:
         "Only the stability gate is decided here; no C_T accuracy claim is made (the prereg's C_T interval belongs to D3).",
     ]
     result = {
-        "schema": "suboff-accuracy/SP1-D1-results/v1",
+        "schema": "suboff-accuracy/SP1-D1-results/v2",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "prereg": {
             "path": str(prereg_path),
