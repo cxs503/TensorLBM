@@ -1,0 +1,51 @@
+{
+  "task_key": "theme-siteadapt-1231-0624-44",
+  "theme": "SITE_ADAPT",
+  "topic": "T14-ledger-gap",
+  "what": "Add the three-column ledger (utilization / effective_efficiency / waste) to the SUBOFF production fast-path benchmark benchmarks/suboff_fast_cpu_node.py",
+  "benchmark": "benchmarks/suboff_fast_cpu_node.py",
+  "test": "tests/test_theme_siteadapt_1231_0624_44_three_col_ledger.py",
+  "evidence": "docs/theme-siteadapt-1231-0624-44/bench_three_col_ledger.json",
+  "container_run": {
+    "L": 20,
+    "P": 2,
+    "steps": 20,
+    "warm": 5,
+    "repeats": 2,
+    "ms_per_step_mean": 11.747,
+    "mlups": 18.1,
+    "cpu_util_mean": 0.0466,
+    "mean_cores": 6.0,
+    "all_finite": true
+  },
+  "three_col_ledger": {
+    "utilization": {"mean": 0.1149, "min": 0.1136, "max": 0.1163},
+    "effective_efficiency": {"mean": 0.0466, "min": 0.0461, "max": 0.0472},
+    "waste": {"mean": 0.9533, "min": 0.9528, "max": 0.9539}
+  },
+  "closure": {
+    "eff_plus_waste": [1.0, 1.0],
+    "max_abs_residual": 0.0,
+    "tolerance": 2e-4
+  },
+  "tests": {
+    "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_theme_siteadapt_1231_0624_44_three_col_ledger.py -q",
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "wall_seconds": 37.77,
+    "existing_smoke": {
+      "command": "PYTHONPATH=$PWD/src python3 -m pytest tests/test_suboff_fast_cpu_node_smoke.py -q",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "site_gate": {
+    "benchmarks/suboff_fast_cpu_node.py": [],
+    "tests/test_theme_siteadapt_1231_0624_44_three_col_ledger.py": [],
+    "docs/theme-siteadapt-1231-0624-44/bench_three_col_ledger.json": []
+  },
+  "remote_jobs": [],
+  "note": "The L=20/P=2 micro run has low utilization (11%) because the 3.9s setup dominates the 0.5s of stepping in a 20-step run; the effective_efficiency (4.6%) shows the solver used ~6 of the allowed cores on average. This is the waste the three-column ledger exposes. Full-scale L=240 runs are the production benchmark; this micro run only validates the ledger arithmetic."
+}
