@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "change": "Move the m37518 T09 mission claim into its development archive.",
+  "observed_main": "7b63aa15eeabed65fb7057c3aa833d05d45dd491",
+  "observed_main_tree": "36f7a055b45c1bf72ce40999e54b863c21100e6b",
+  "source_pr": 4688,
+  "source_merge": "8a7042886ac29baefae2454153e484f8450fcf25",
+  "top_level_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_subdirectories": [
+    "docs/claims"
+  ],
+  "moves": [
+    {
+      "old": "docs/claims/theme-adapp-1231-1527-21.md",
+      "new": "development/missions/m37518/claims/theme-adapp-1231-1527-21.md",
+      "git_blob": "7140e8949aa94df9210371cc6319b2447a1ad5dc",
+      "mode": "100644",
+      "size_bytes": 2194,
+      "sha256": "f4fead67acd7f7928ed2f872f1856962c035537ffbd7749e77f99df381b3dfd1",
+      "historical_permalink": "https://github.com/cxs503/TensorLBM/blob/7b63aa15eeabed65fb7057c3aa833d05d45dd491/docs/claims/theme-adapp-1231-1527-21.md"
+    }
+  ],
+  "dependency_review": {
+    "checked_paths": [
+      "docs/evidence/ad_opt1/sensitivity_ranking_m37518.json",
+      "tests/test_t09_sensitivity_ranking_m37518.py"
+    ],
+    "uses_of_old_file_or_path": 0,
+    "task_key_retained": "theme-adapp-1231-1527-21"
+  },
+  "validation": {
+    "native_layout_unit_tests": 23,
+    "scoped_staged_layout": "passed",
+    "scientific_replay": "not_run"
+  }
+}
