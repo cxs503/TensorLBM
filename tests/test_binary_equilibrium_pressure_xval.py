@@ -96,7 +96,9 @@ def test_surface_tension_converges_with_interface_resolution() -> None:
 
 def test_lbm_run_holds_mechanical_equilibrium() -> None:
     """Production Korteweg-force LBM: uniform total normal pressure, low Mach."""
-    config = EquilibriumPressureConfig(A=1.0, B=1.0, interface_cells=2.0, nx=64, ny=8, steps=300, sample_every=100)
+    config = EquilibriumPressureConfig(
+        A=1.0, B=1.0, interface_cells=2.0, nx=64, ny=8, steps=300, sample_every=100
+    )
     run, phi = run_planar_equilibrium_lbm(config)
     assert len(run.max_velocity_history) == 3
     assert run.final_p_nn_total_deviation_relative < 0.25
@@ -112,7 +114,9 @@ def test_ch_phase_flux_gap_is_measured_not_assumed() -> None:
     """Guards the documented defect: production ``g`` dissolves an equilibrium droplet."""
     gap = diagnose_ch_phase_flux_gap(nx=32, ny=32, steps=200)
     assert gap["peak_decay_ratio"] < 0.9  # equilibrium peak is NOT preserved
-    assert gap["numerical_diffusivity_cs2_tau_minus_half"] == pytest.approx(1.0 / 3.0 * 0.2, rel=1e-12)
+    assert gap["numerical_diffusivity_cs2_tau_minus_half"] == pytest.approx(
+        1.0 / 3.0 * 0.2, rel=1e-12
+    )
     assert gap["diffusion_length_estimate"] > 5.0  # comparable to the droplet radius
 
 

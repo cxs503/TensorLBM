@@ -24,7 +24,6 @@ silently picked by a tie-break order.
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 import pytest
@@ -37,9 +36,19 @@ STEPS, WARMUP = 5000, 2000
 
 
 def _cfg(**kw):
-    base = dict(nx=NX, ny=NY, nz=NZ, re_tau=20.0, u_tau=0.002, steps=STEPS,
-                warmup=WARMUP, sample_interval=10, init_profile="parabolic",
-                noise_amplitude=0.0, threads=32)
+    base = dict(
+        nx=NX,
+        ny=NY,
+        nz=NZ,
+        re_tau=20.0,
+        u_tau=0.002,
+        steps=STEPS,
+        warmup=WARMUP,
+        sample_interval=10,
+        init_profile="parabolic",
+        noise_amplitude=0.0,
+        threads=32,
+    )
     base.update(kw)
     return ud.UnderIceChannelConfig(**base)
 
@@ -51,8 +60,9 @@ def smooth():
 
 @pytest.fixture(scope="module")
 def keel():
-    spec = ud.KeelArraySpec(nx=NX, ny=NY, nz=NZ, h_keel=4.0, coverage=0.5,
-                            n_ridges=2, height_modulation=0.0)
+    spec = ud.KeelArraySpec(
+        nx=NX, ny=NY, nz=NZ, h_keel=4.0, coverage=0.5, n_ridges=2, height_modulation=0.0
+    )
     mask = ud.triangular_keel_mask(spec)
     return ud.run_underice_channel_native(_cfg(), mask, spec=spec)
 
@@ -140,8 +150,9 @@ def _x_exchange_share(solid: np.ndarray, priority) -> float:
 
 
 def test_axis_aligned_rules_bracket_the_corner_normal():
-    spec = ud.KeelArraySpec(nx=NX, ny=NY, nz=NZ, h_keel=4.0, coverage=0.5,
-                            n_ridges=2, height_modulation=0.0)
+    spec = ud.KeelArraySpec(
+        nx=NX, ny=NY, nz=NZ, h_keel=4.0, coverage=0.5, n_ridges=2, height_modulation=0.0
+    )
     solid = ud.mirrored_solid(ud.triangular_keel_mask(spec))
     share_z = _x_exchange_share(solid, ("z", "y", "x"))
     share_x = _x_exchange_share(solid, ("x", "y", "z"))

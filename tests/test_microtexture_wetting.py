@@ -35,7 +35,6 @@ from tensorlbm.contact_line.microtexture import (
 )
 from tensorlbm.contact_line.microtexture_impact import ImpactRunner, scaling_fits
 
-
 # ---------------------------------------------------------------------------
 # geometry
 # ---------------------------------------------------------------------------
@@ -117,15 +116,15 @@ def test_crossover_matches_energy_criterion() -> None:
             state = predicted_wetting_state(PillarTexture(theta_y_deg=theta, **tex_kw))
             assert (state["state_predicted"] == "cassie") == (e < 0.0)
         assert (
-            predicted_wetting_state(
-                PillarTexture(theta_y_deg=theta_c + 1.0, **tex_kw)
-            )["state_predicted"]
+            predicted_wetting_state(PillarTexture(theta_y_deg=theta_c + 1.0, **tex_kw))[
+                "state_predicted"
+            ]
             == "cassie"
         )
         assert (
-            predicted_wetting_state(
-                PillarTexture(theta_y_deg=theta_c - 1.0, **tex_kw)
-            )["state_predicted"]
+            predicted_wetting_state(PillarTexture(theta_y_deg=theta_c - 1.0, **tex_kw))[
+                "state_predicted"
+            ]
             == "wenzel"
         )
 
@@ -133,8 +132,7 @@ def test_crossover_matches_energy_criterion() -> None:
 def test_breakthrough_pressure_scaling() -> None:
     sigma = 0.05611
     textures = [
-        PillarTexture(pitch=16, pillar_width=d, height=20, theta_y_deg=120.0)
-        for d in (4, 8, 12)
+        PillarTexture(pitch=16, pillar_width=d, height=20, theta_y_deg=120.0) for d in (4, 8, 12)
     ]
     p = [breakthrough_pressure(t, sigma)["p_c_abs_2d"] for t in textures]
     assert p == sorted(p)  # monotone increasing with the solid fraction (gap shrinks)
@@ -189,9 +187,7 @@ def test_static_textured_drop_is_cassie() -> None:
     # pillars across the drop footprint
     tex = PillarTexture(pitch=8, pillar_width=4, height=16, theta_y_deg=130.0)
     ch = TexturedChannel(nx=144, ny=88, wall_rows=2, texture=tex)
-    res = run_static_angle(
-        ch, drop_radius=18.0, relax_steps=150, init_angle_deg=150.0, every=10**9
-    )
+    res = run_static_angle(ch, drop_radius=18.0, relax_steps=150, init_angle_deg=150.0, every=10**9)
     assert math.isfinite(res["theta_app_deg"])
     assert res["groove_fill"] < 0.25  # grooves stay dry -> Cassie
     assert res["state_observed"] == "cassie"
@@ -219,9 +215,7 @@ def test_impalement_fill_increases_with_load() -> None:
 
     tex = PillarTexture(pitch=16, pillar_width=8, height=16, theta_y_deg=120.0)
     ch = TexturedChannel(nx=32, ny=56, wall_rows=2, texture=tex)
-    res = run_impalement(
-        ch, column_height=18.0, g_values=(1e-5, 6e-4), steps_per_g=250, refine=0
-    )
+    res = run_impalement(ch, column_height=18.0, g_values=(1e-5, 6e-4), steps_per_g=250, refine=0)
     fills = [h["groove_fill"] for h in sorted(res["history"], key=lambda h: h["g"])]
     assert math.isfinite(fills[0]) and math.isfinite(fills[1])
     assert fills[1] > fills[0]
@@ -238,9 +232,7 @@ def test_scaling_fits_recover_known_exponents() -> None:
     for r in (20.0, 30.0, 40.0):
         for we in (10.0, 40.0, 160.0):
             tau = 2.2 * math.sqrt(rho * r**3 / sigma)  # Richard/Clanet/Quere
-            pts.append(
-                {"R": r, "We": we, "beta_max": 0.9 * we**0.25, "tau_contact": tau}
-            )
+            pts.append({"R": r, "We": we, "beta_max": 0.9 * we**0.25, "tau_contact": tau})
     fits = scaling_fits(pts)
     # beta_max = 0.9 We^0.25 is recovered exactly
     assert fits["beta"]["b"] == pytest.approx(0.25, abs=1e-9)

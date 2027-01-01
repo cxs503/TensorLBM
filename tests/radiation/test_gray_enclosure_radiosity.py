@@ -67,7 +67,9 @@ def test_concentric_spheres_vs_series_resistance() -> None:
 
 def test_cube_enclosure_closed_form_family() -> None:
     """Six-face cube: F_opp from the family complement, F_adj closed form."""
-    enc = cube_enclosure(side=2.0, eps_opposite=0.9, eps_adjacent=0.85, T_opposite=420.0, T_adjacent=300.0)
+    enc = cube_enclosure(
+        side=2.0, eps_opposite=0.9, eps_adjacent=0.85, T_opposite=420.0, T_adjacent=300.0
+    )
     assert enc.summation_residual() < 1e-12
     assert enc.reciprocity_residual() < 1e-12
     sol = enc.solve()
@@ -136,7 +138,9 @@ def test_energy_conservation_multisurface_random_temperatures() -> None:
     enc = GrayEnclosure([GraySurface(1.0, e, T) for e, T in zip(eps, temps)], F)
     sol = enc.solve()
     assert sol.energy_residual < ENERGY_TOL
-    assert abs(sum(sol.total_power_leaving)) < 1e-6 * max(1.0, float(np.abs(sol.total_power_leaving).sum()))
+    assert abs(sum(sol.total_power_leaving)) < 1e-6 * max(
+        1.0, float(np.abs(sol.total_power_leaving).sum())
+    )
 
 
 def test_open_enclosure_sky_patch_energy_conservation() -> None:

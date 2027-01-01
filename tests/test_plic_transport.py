@@ -36,8 +36,13 @@ def disk(n, cx, cy, r=0.22):
 
 
 def slab(n, start):
-    row = [n * sum(max(0, min((i + 1) / n, start + 0.31 + k) - max(i / n, start + k))
-                   for k in range(-2, 3)) for i in range(n)]
+    row = [
+        n
+        * sum(
+            max(0, min((i + 1) / n, start + 0.31 + k) - max(i / n, start + k)) for k in range(-2, 3)
+        )
+        for i in range(n)
+    ]
     return torch.tensor(row, dtype=torch.float64).repeat(n, 1)
 
 

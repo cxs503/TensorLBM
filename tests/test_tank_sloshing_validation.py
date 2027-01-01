@@ -18,26 +18,26 @@ Acceptance criteria (from campaign node IN144-N07):
 from __future__ import annotations
 
 import math
+
+import numpy as np
 import pytest
 import torch
-import numpy as np
 
 from tensorlbm.tank_sloshing import (
+    ExcitationParams,
+    TankGeometry,
     abramson_resonance_frequency_2d,
     abramson_resonance_frequency_3d,
-    resonance_frequency_vs_fill_level,
-    TankGeometry,
-    ExcitationParams,
     extract_wall_pressure,
+    fatigue_damage_miner,
+    rainflow_counting,
+    resonance_frequency_vs_fill_level,
+    run_sloshing_simulation,
+    setup_rectangular_tank_2d,
+    sn_curve_basquin,
     spatial_average_pressure,
     temporal_smooth_pressure,
-    rainflow_counting,
-    sn_curve_basquin,
-    fatigue_damage_miner,
-    setup_rectangular_tank_2d,
-    run_sloshing_simulation,
 )
-
 
 # ============================================================================
 # Test 1: Abramson resonance frequencies

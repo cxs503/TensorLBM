@@ -23,9 +23,9 @@ from tensorlbm.air_lubrication import (
     mixture_viscosity,
     pal_drag_reduction,
     rise_velocity_schiller_naumann,
+    stokes_rise_velocity,
     stratified_channel_exact,
     stratified_drag_reduction_from_alpha,
-    stokes_rise_velocity,
 )
 
 
@@ -75,9 +75,7 @@ def test_mixture_viscosity_bounds():
 
 def test_schiller_naumann_reduces_to_stokes():
     d = 5e-6
-    assert rise_velocity_schiller_naumann(d) == pytest.approx(
-        stokes_rise_velocity(d), rel=0.02
-    )
+    assert rise_velocity_schiller_naumann(d) == pytest.approx(stokes_rise_velocity(d), rel=0.02)
     # and is smaller than Stokes once the bubble Reynolds number is O(10)
     assert rise_velocity_schiller_naumann(1e-3) < stokes_rise_velocity(1e-3)
 
@@ -211,6 +209,7 @@ def test_air_lubrication_constants_are_physical():
     # mu_air/mu_water = 1.8e-5 / 1.0e-3
     assert LAMBDA_AIR_WATER == pytest.approx(1.8e-2, rel=0.02)
 
+
 # ===========================================================================
 # turbulent boundary layer / interface-momentum frontier
 # ===========================================================================
@@ -261,9 +260,7 @@ def test_stretched_and_uniform_grids_agree():
 
 
 def test_drag_reduction_is_monotone_and_vanishes_without_air():
-    drs = [
-        drag_reduction_bl(2000.0, a, 0.3, n=400)["dr"] for a in (0.05, 0.2, 0.4)
-    ]
+    drs = [drag_reduction_bl(2000.0, a, 0.3, n=400)["dr"] for a in (0.05, 0.2, 0.4)]
     assert drs[0] < drs[1] < drs[2] < 1.0
     # negative control: no bubbles -> exactly zero drag reduction
     assert drag_reduction_bl(2000.0, 0.0, 0.0, n=400)["dr"] == pytest.approx(0.0, abs=1e-12)
@@ -273,9 +270,7 @@ def test_drag_reduction_splits_into_viscosity_and_turbulence():
     r = drag_reduction_bl(2000.0, 0.3, 0.3, alpha_damp=0.25, n=400)
     assert r["dr_viscosity_only"] > 0.0
     assert r["dr_turbulence_part"] > 0.0
-    assert r["dr"] == pytest.approx(
-        r["dr_viscosity_only"] + r["dr_turbulence_part"], rel=1e-12
-    )
+    assert r["dr"] == pytest.approx(r["dr_viscosity_only"] + r["dr_turbulence_part"], rel=1e-12)
     # switching the turbulence model off must change the answer
     off = drag_reduction_bl(2000.0, 0.3, 0.3, alpha_damp=0.0, n=400)
     assert abs(off["dr"] - r["dr"]) > 1e-3
@@ -303,24 +298,26 @@ def test_two_fluid_exact_recovers_single_fluid_and_conserves_layers():
 def test_interface_momentum_exchange_residual_below_1e6():
     rep = InterfaceMomentumAudit(H=64.0, h_gas=8.0, q_liquid=1.0).report()
     d = rep.as_dict()
-    for key in ("gas_balance", "liquid_balance", "total_momentum_residual",
-                "exchange_antisymmetry", "mass_residual"):
+    for key in (
+        "gas_balance",
+        "liquid_balance",
+        "total_momentum_residual",
+        "exchange_antisymmetry",
+        "mass_residual",
+    ):
         assert abs(d[key]) < 1e-6, key
 
 
 def test_negative_control_interface_bookkeeping_slip_is_detected():
     """A 1e-4 skew of the exchange applied to one phase must fail the 1e-6 gate."""
-    bad = InterfaceMomentumAudit(
-        H=64.0, h_gas=8.0, q_liquid=1.0, exchange_skew=1e-4
-    ).report()
+    bad = InterfaceMomentumAudit(H=64.0, h_gas=8.0, q_liquid=1.0, exchange_skew=1e-4).report()
     assert bad.exchange_antisymmetry > 1e-6
     assert bad.total_momentum_residual > 1e-6
 
 
 def test_bubble_capture_decreases_with_diameter_and_fails_for_large_bubbles():
     caps = [
-        bubble_capture_efficiency(d_median=d, delta_b=5e-3)["capture"]
-        for d in (2e-5, 4e-5, 1e-4)
+        bubble_capture_efficiency(d_median=d, delta_b=5e-3)["capture"] for d in (2e-5, 4e-5, 1e-4)
     ]
     assert caps[0] > caps[1] > caps[2]
     # negative control: millimetre bubbles rise out of a millimetre-scale layer
@@ -345,8 +342,14 @@ def test_air_layer_thickness_and_compressor_power_are_consistent():
 def test_q_air_sweep_has_an_interior_optimum():
     q = np.linspace(0.05, 4.0, 12)
     out = ship_air_lubrication_sweep(
-        q, u_ship=8.0, wetted_area=4000.0, breadth=20.0, re_theta=10000.0,
-        retention=0.5, mode="film", n=300,
+        q,
+        u_ship=8.0,
+        wetted_area=4000.0,
+        breadth=20.0,
+        re_theta=10000.0,
+        retention=0.5,
+        mode="film",
+        n=300,
     )
     nets = out["net"]
     i = int(np.argmax(nets))

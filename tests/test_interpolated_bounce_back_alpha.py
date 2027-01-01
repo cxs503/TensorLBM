@@ -24,7 +24,9 @@ from tensorlbm.boundary.interpolated_bounce_back import (
     interpolated_bounce_back,
     interpolated_bounce_back_2d,
 )
-from tensorlbm.d2q9 import C as C9, OPPOSITE as OPP9, W as W9
+from tensorlbm.d2q9 import OPPOSITE as OPP9
+from tensorlbm.d2q9 import C as C9
+from tensorlbm.d2q9 import W as W9
 
 
 def _channel(n_fluid=8, delta=0.3, nx=3, n_wall=2):
@@ -117,8 +119,13 @@ def test_correction_is_noop_when_alpha_hat_is_one():
     f_new, f_pre, f_old = _state(ny, nx, seed=3)
     plain = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_cli)
     corr = interpolated_bounce_back_2d(
-        f_new, f_pre, sdf, solid, alpha=alpha_cli,
-        post_collision_correction=True, f_old=f_old,
+        f_new,
+        f_pre,
+        sdf,
+        solid,
+        alpha=alpha_cli,
+        post_collision_correction=True,
+        f_old=f_old,
     )
     assert torch.allclose(plain, corr, rtol=0, atol=1e-16)
 
@@ -167,7 +174,9 @@ def test_custom_callable_alpha():
     sdf, fluid, solid = _channel()
     ny, nx = sdf.shape
     f_new, f_pre, _ = _state(ny, nx)
-    got = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=lambda q: 2.0 * torch.ones_like(q))
+    got = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, alpha=lambda q: 2.0 * torch.ones_like(q)
+    )
     ref = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=2.0)
     assert torch.allclose(got, ref, rtol=0, atol=0)
 
@@ -178,7 +187,13 @@ def test_inputs_not_mutated():
     f_new, f_pre, f_old = _state(ny, nx)
     f_new_c, f_pre_c = f_new.clone(), f_pre.clone()
     interpolated_bounce_back(
-        f_new, f_pre, sdf, solid, C9, OPP9,
-        post_collision_correction=True, f_old=f_old,
+        f_new,
+        f_pre,
+        sdf,
+        solid,
+        C9,
+        OPP9,
+        post_collision_correction=True,
+        f_old=f_old,
     )
     assert torch.equal(f_new, f_new_c) and torch.equal(f_pre, f_pre_c)

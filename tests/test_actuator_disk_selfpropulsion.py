@@ -31,7 +31,6 @@ from tensorlbm.actuator_disk_selfpropulsion import (
     solve_self_propulsion_brent,
 )
 
-
 # ---------------------------------------------------------------------------
 # 1. Loading shapes and the force distribution
 # ---------------------------------------------------------------------------
@@ -69,7 +68,11 @@ def test_axial_shapes_have_unit_compact_support() -> None:
 def test_force_distribution_integrals_are_exact(loading: str, axial: str) -> None:
     """The discrete force must integrate to exactly the requested T and Q."""
     spec = DiskForceSpec(
-        diameter=16.0, thrust=1.0, torque=0.25, loading=loading, axial=axial,
+        diameter=16.0,
+        thrust=1.0,
+        torque=0.25,
+        loading=loading,
+        axial=axial,
         center=(20.0, 24.0, 24.0),
     )
     shape = (48, 48, 60)
@@ -148,8 +151,9 @@ def test_anchor_is_monotone_and_has_analytic_slope() -> None:
 
 
 def _ship():
-    return ResistanceModel(length=230.0, wetted_area=9500.0, form_factor=1.15,
-                          rho=1025.0, nu=1.19e-6)
+    return ResistanceModel(
+        length=230.0, wetted_area=9500.0, form_factor=1.15, rho=1025.0, nu=1.19e-6
+    )
 
 
 def test_newton_self_propulsion_converges_within_20_iterations() -> None:
@@ -172,12 +176,20 @@ def test_newton_matches_brent() -> None:
     anchor = kp505_anchor()
     res = _ship()
     U = 12.0 * 0.514444
-    newton = solve_self_propulsion(U, anchor, res, 6.0, rho=1025.0,
-                                   wake_fraction=0.25, thrust_deduction=0.15,
-                                   mode="effective", tol=1e-10)
-    brent = solve_self_propulsion_brent(U, anchor, res, 6.0, rho=1025.0,
-                                        wake_fraction=0.25, thrust_deduction=0.15,
-                                        mode="effective")
+    newton = solve_self_propulsion(
+        U,
+        anchor,
+        res,
+        6.0,
+        rho=1025.0,
+        wake_fraction=0.25,
+        thrust_deduction=0.15,
+        mode="effective",
+        tol=1e-10,
+    )
+    brent = solve_self_propulsion_brent(
+        U, anchor, res, 6.0, rho=1025.0, wake_fraction=0.25, thrust_deduction=0.15, mode="effective"
+    )
     assert math.isclose(newton["n"], brent["n"], rel_tol=1e-6)
     assert math.isclose(newton["J"], brent["J"], rel_tol=1e-6)
     # thrust deduction mode balances T(1-t) = R
@@ -195,8 +207,9 @@ def test_self_propulsion_point_scales_with_resistance() -> None:
     res = _ship()
     U = 6.0
     a = solve_self_propulsion(U, anchor, res, 6.0, rho=1025.0)
-    res_hard = ResistanceModel(length=230.0, wetted_area=19000.0, form_factor=1.15,
-                               rho=1025.0, nu=1.19e-6)
+    res_hard = ResistanceModel(
+        length=230.0, wetted_area=19000.0, form_factor=1.15, rho=1025.0, nu=1.19e-6
+    )
     b = solve_self_propulsion(U, anchor, res_hard, 6.0, rho=1025.0)
     assert b["n"] > a["n"]
     assert b["J"] < a["J"]
@@ -219,7 +232,7 @@ def test_rankine_relations_and_energy_identity() -> None:
     assert math.isclose(rk["u_disk"], U * (1.0 + rk["a"]), rel_tol=1e-12)
     assert math.isclose(rk["u_far"], U * (1.0 + 2.0 * rk["a"]), rel_tol=1e-12)
     # C6 (analytic form): power input equals the far-wake kinetic-energy flux
-    ke_flux = 0.5 * rho * area * rk["u_disk"] * (rk["u_far"] ** 2 - U ** 2)
+    ke_flux = 0.5 * rho * area * rk["u_disk"] * (rk["u_far"] ** 2 - U**2)
     assert math.isclose(rk["power_input"], ke_flux, rel_tol=1e-12)
     # thrust from the momentum flux equals the imposed thrust
     assert math.isclose(rho * area * rk["u_disk"] * (rk["u_far"] - U), thrust, rel_tol=1e-12)
@@ -258,12 +271,20 @@ def _small_case(thrust_scale: float, steps: int = 60) -> LatticeConfig:
     anchor = kp505_anchor()
     n = u0 / (j * D)
     return LatticeConfig(
-        nx=50, ny=20, nz=20, diameter=D, u_inlet=u0,
-        tau=0.5 + 3.0 * (u0 * D / 60.0),   # Re_D = 60, nu = u0 D / Re
-        thrust=float(anchor.kt(j)) * n * n * D ** 4 * thrust_scale,
-        torque=float(anchor.kq(j)) * n * n * D ** 5 * thrust_scale,
-        n_steps=steps, sample_steps=max(10, steps // 3), report_every=steps,
-        disk_x_over_D=2.5, far_station_over_D=3.0, name="unit-test",
+        nx=50,
+        ny=20,
+        nz=20,
+        diameter=D,
+        u_inlet=u0,
+        tau=0.5 + 3.0 * (u0 * D / 60.0),  # Re_D = 60, nu = u0 D / Re
+        thrust=float(anchor.kt(j)) * n * n * D**4 * thrust_scale,
+        torque=float(anchor.kq(j)) * n * n * D**5 * thrust_scale,
+        n_steps=steps,
+        sample_steps=max(10, steps // 3),
+        report_every=steps,
+        disk_x_over_D=2.5,
+        far_station_over_D=3.0,
+        name="unit-test",
     )
 
 

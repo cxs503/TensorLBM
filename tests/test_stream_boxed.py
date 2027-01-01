@@ -17,15 +17,15 @@ bounce-back was not a bounce-back.  These tests pin the invariant:
 They also cover the sealed (non-periodic) streaming operator that removes the
 periodic-seam conduit between the two walls of a closed cavity.
 """
+
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
 
 from tensorlbm.amr_composite2d import stream_walls
-from tensorlbm.solver import C, OPPOSITE_2D, stream
+from tensorlbm.solver import OPPOSITE_2D, C, stream
 from tensorlbm.stream_boxed import seam_leak_fraction, stream_boxed
 
 OPP_CANONICAL = tuple(int(v) for v in OPPOSITE_2D)
@@ -128,8 +128,9 @@ def test_sessile_drop_holds_prescribed_angle():
     """
     from tensorlbm.cg_wetting_geometric import run_sessile_drop_contact_angle
 
-    res = run_sessile_drop_contact_angle(theta_deg=60.0, steps=300, ny=72, nx=80,
-                                         radius=16.0, sample_every=150, wetting=True)
+    res = run_sessile_drop_contact_angle(
+        theta_deg=60.0, steps=300, ny=72, nx=80, radius=16.0, sample_every=150, wetting=True
+    )
     assert abs(res["err_pct_cap"]) <= 15.0, res
     assert abs(res["err_pct_circle"]) <= 15.0, res
     assert float(res.get("blob_area", 0.0)) == 0.0, res

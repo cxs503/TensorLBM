@@ -168,8 +168,8 @@ def test_near_wall_flat_wall():
 def test_near_wall_corner_counts_both_neighbors():
     """A fluid cell touching solid on two faces is still a single True cell."""
     solid = torch.zeros(5, 5, 5, dtype=torch.bool)
-    solid[0, :, :] = True   # top face
-    solid[:, 0, :] = True   # side face
+    solid[0, :, :] = True  # top face
+    solid[:, 0, :] = True  # side face
     near = rwb.compute_near_wall_from_solid(solid)
     # fluid cell (1,1,*) touches solid on both -j and -i faces → True (once)
     assert near[1, 1, :].all()
@@ -207,6 +207,7 @@ def test_omega_is_documented_but_not_implemented():
     deliberate, reviewed change rather than a silent drift.  See the report §5.
     """
     import inspect
+
     sig = inspect.signature(rwb.set_rans_wall_bc_k_epsilon)
     assert "omega" not in sig.parameters, (
         "an 'omega' parameter now exists — update this test and the report "

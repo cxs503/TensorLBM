@@ -31,7 +31,6 @@ from tensorlbm.cavitation_numerics import (
     stability_budget,
 )
 
-
 # ---------------------------------------------------------------------------
 # pressure level
 # ---------------------------------------------------------------------------
@@ -170,7 +169,10 @@ def test_mixture_solver_anchor_flag_sets_the_offset():
         solver.step()
     assert solver.p_offset != 0.0
     cfg_off = CavitationFlowConfig(cells_per_chord=24, sigma=0.8, n_steps=1)
-    assert CavitationFlowConfig(**{**cfg_off.__dict__, "pressure_anchor": False}).pressure_anchor is False
+    assert (
+        CavitationFlowConfig(**{**cfg_off.__dict__, "pressure_anchor": False}).pressure_anchor
+        is False
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -211,8 +213,10 @@ def test_panel_engine_outward_normals():
 def test_lifting_branch_is_not_yet_validated():
     th = np.linspace(0.0, math.pi, 81)
     x = 0.5 * (1.0 - np.cos(th))
-    yt = 5.0 * 0.15 * (
-        0.2969 * np.sqrt(x) - 0.1260 * x - 0.3516 * x**2 + 0.2843 * x**3 - 0.1036 * x**4
+    yt = (
+        5.0
+        * 0.15
+        * (0.2969 * np.sqrt(x) - 0.1260 * x - 0.3516 * x**2 + 0.2843 * x**3 - 0.1036 * x**4)
     )
     up = np.stack([x, yt], axis=1)
     lo = np.stack([x[::-1], -yt[::-1]], axis=1)

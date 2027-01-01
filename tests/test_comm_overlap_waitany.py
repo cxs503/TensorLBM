@@ -33,7 +33,11 @@ def _case(nx: int = 16, world_size: int = 3, nz: int = 2, ny: int = 3) -> torch.
 @pytest.mark.parametrize("world_size", [2, 3, 4])
 def test_all_arms_are_bit_exact_versus_monolithic_reference(mode: str, world_size: int) -> None:
     result = run_virtual_case(
-        _case(nx=16), mode=mode, world_size=world_size, n_steps=4, model=MODEL,
+        _case(nx=16),
+        mode=mode,
+        world_size=world_size,
+        n_steps=4,
+        model=MODEL,
         collide_fn=collide_stub,
     )
     assert result["mismatch"] == 0
@@ -43,8 +47,9 @@ def test_all_arms_are_bit_exact_versus_monolithic_reference(mode: str, world_siz
 
 def test_pipelined_prefix_posts_every_request_before_the_interior_compute() -> None:
     """TCLB posts all Irecv/Isend, then runs the interior kernel under them."""
-    result = run_virtual_case(_case(), mode="waitany", world_size=3, n_steps=1, model=MODEL,
-                              collide_fn=collide_stub)
+    result = run_virtual_case(
+        _case(), mode="waitany", world_size=3, n_steps=1, model=MODEL, collide_fn=collide_stub
+    )
     assert result["mismatch"] == 0
     backend = VirtualClockBackend(supplier=lambda name, buf: None, **MODEL)
     transport = D3Q19OverlapTransport(backend, mode="waitany")
@@ -91,14 +96,25 @@ def test_stall_equals_the_analytic_overlap_bound(arm: str) -> None:
     t_comm = MODEL["latency_us"] + payload_bytes / MODEL["bandwidth_bytes_per_us"]
     t_interior = (nx // world_size - 2) * MODEL["compute_us"]["stream"]
     expected = max(0.0, t_comm - t_interior)
-    result = run_virtual_case(_case(nx=nx, nz=nz, ny=ny), mode=arm, world_size=world_size,
-                              n_steps=3, model=MODEL, collide_fn=collide_stub)
+    result = run_virtual_case(
+        _case(nx=nx, nz=nz, ny=ny),
+        mode=arm,
+        world_size=world_size,
+        n_steps=3,
+        model=MODEL,
+        collide_fn=collide_stub,
+    )
     assert result["mismatch"] == 0
     assert result["stall_us"] == pytest.approx(expected, rel=0, abs=1e-9)
     # and the blocked arm is exactly the full exposed transfer
-    blocked = run_virtual_case(_case(nx=nx, nz=nz, ny=ny), mode="blocking",
-                               world_size=world_size, n_steps=3, model=MODEL,
-                               collide_fn=collide_stub)
+    blocked = run_virtual_case(
+        _case(nx=nx, nz=nz, ny=ny),
+        mode="blocking",
+        world_size=world_size,
+        n_steps=3,
+        model=MODEL,
+        collide_fn=collide_stub,
+    )
     assert blocked["stall_us"] == pytest.approx(t_comm, rel=0, abs=1e-9)
     assert blocked["stall_us"] > result["stall_us"]
 
@@ -111,10 +127,12 @@ def test_waitany_consumes_an_early_arrival_while_a_late_one_is_in_flight(
     model = dict(MODEL)
     model["jitter_us"] = {"left": 0.0, "right": jitter_us}
     field = _case(nx=12)  # uniform 4/4/4 slabs: every rank sees the same timeline
-    waitany = run_virtual_case(field, mode="waitany", world_size=3, n_steps=3, model=model,
-                               collide_fn=collide_stub)
-    waitall = run_virtual_case(field, mode="waitall", world_size=3, n_steps=3, model=model,
-                               collide_fn=collide_stub)
+    waitany = run_virtual_case(
+        field, mode="waitany", world_size=3, n_steps=3, model=model, collide_fn=collide_stub
+    )
+    waitall = run_virtual_case(
+        field, mode="waitall", world_size=3, n_steps=3, model=model, collide_fn=collide_stub
+    )
     assert waitany["mismatch"] == waitall["mismatch"] == 0
     benefit = waitall["stall_us"] - waitany["stall_us"]
     assert benefit == pytest.approx(expected, rel=0, abs=1e-9)

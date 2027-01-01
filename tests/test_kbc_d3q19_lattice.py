@@ -27,7 +27,7 @@ import numpy as np
 import torch
 
 from tensorlbm import kbc_collision as kbc
-from tensorlbm.d3q19 import C, _W_VALUES
+from tensorlbm.d3q19 import _W_VALUES, C
 from tensorlbm.solver3d import equilibrium3d, macroscopic3d
 
 TAU = 0.5003877

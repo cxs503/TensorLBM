@@ -102,7 +102,10 @@ def test_closure_experiment_b_and_c_emit_no_i_to_g_conversion_events() -> None:
     report = run_free_surface_closure_experiment()
     seen = {"I_TO_L": 0, "I_TO_G": 0, "L_TO_G": 0, "G_TO_I": 0}
     for case in report.cases:
-        if case.case_id not in {"B_forced_conversion_deterministic", "C_dam_break_style_tiny_dynamic_topology"}:
+        if case.case_id not in {
+            "B_forced_conversion_deterministic",
+            "C_dam_break_style_tiny_dynamic_topology",
+        }:
             continue
         for step in case.steps:
             record = _as_mapping(step.runtime_ledger)

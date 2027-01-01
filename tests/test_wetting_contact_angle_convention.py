@@ -21,6 +21,7 @@ What is pinned here
 3. the solver entry point maps the angle as documented, and keeps the previous
    numeric behaviour available behind ``contact_angle_convention="reference"``.
 """
+
 from __future__ import annotations
 
 import math
@@ -33,8 +34,8 @@ from tensorlbm.cg_wetting_convention import (
     cap_convention_error,
     physical_to_reference_angle,
 )
-from tensorlbm.color_gradient2d import color_gradient_two_tau_step
 from tensorlbm.cg_wetting_geometric import sessile_drop_initial
+from tensorlbm.color_gradient2d import color_gradient_two_tau_step
 
 ANGLES = (30.0, 60.0, 90.0, 120.0, 150.0)
 
@@ -87,7 +88,9 @@ def test_ninety_degrees_is_blind_to_the_convention() -> None:
     a = cap_convention_error(90.0, "physical")
     b = cap_convention_error(90.0, "reference")
     assert a["theta_arg_deg"] == b["theta_arg_deg"] == pytest.approx(90.0)
-    assert a["err_vs_cap_normal_deg_mean"] == pytest.approx(b["err_vs_cap_normal_deg_mean"], abs=1e-9)
+    assert a["err_vs_cap_normal_deg_mean"] == pytest.approx(
+        b["err_vs_cap_normal_deg_mean"], abs=1e-9
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -105,11 +108,17 @@ def test_solver_physical_is_reference_with_the_mirrored_angle() -> None:
     """``physical 60`` must equal ``reference 120`` bit for bit."""
     f_r, f_b, solid = _state()
     phys = color_gradient_two_tau_step(
-        f_r, f_b, solid_mask=solid, wall_contact_angle=60.0,
+        f_r,
+        f_b,
+        solid_mask=solid,
+        wall_contact_angle=60.0,
         contact_angle_convention="physical",
     )
     ref = color_gradient_two_tau_step(
-        f_r, f_b, solid_mask=solid, wall_contact_angle=120.0,
+        f_r,
+        f_b,
+        solid_mask=solid,
+        wall_contact_angle=120.0,
         contact_angle_convention="reference",
     )
     assert torch.equal(phys[0], ref[0])
@@ -120,12 +129,18 @@ def test_solver_direction_map_is_mapped_too() -> None:
     """The per-face override goes through the same map."""
     f_r, f_b, solid = _state()
     phys = color_gradient_two_tau_step(
-        f_r, f_b, solid_mask=solid, wall_contact_angle=60.0,
+        f_r,
+        f_b,
+        solid_mask=solid,
+        wall_contact_angle=60.0,
         wall_contact_angle_by_direction={(0, -1): 45.0},
         contact_angle_convention="physical",
     )
     ref = color_gradient_two_tau_step(
-        f_r, f_b, solid_mask=solid, wall_contact_angle=120.0,
+        f_r,
+        f_b,
+        solid_mask=solid,
+        wall_contact_angle=120.0,
         wall_contact_angle_by_direction={(0, -1): 135.0},
         contact_angle_convention="reference",
     )
@@ -138,7 +153,10 @@ def test_solver_default_convention_is_physical_and_conserves_mass() -> None:
     m_r, m_b = float(f_r.sum()), float(f_b.sum())
     default = color_gradient_two_tau_step(f_r, f_b, solid_mask=solid, wall_contact_angle=60.0)
     explicit = color_gradient_two_tau_step(
-        f_r, f_b, solid_mask=solid, wall_contact_angle=60.0,
+        f_r,
+        f_b,
+        solid_mask=solid,
+        wall_contact_angle=60.0,
         contact_angle_convention="physical",
     )
     assert torch.equal(default[0], explicit[0]), "default convention is no longer physical"
@@ -150,6 +168,9 @@ def test_solver_rejects_unknown_convention() -> None:
     f_r, f_b, solid = _state()
     with pytest.raises(ValueError):
         color_gradient_two_tau_step(
-            f_r, f_b, solid_mask=solid, wall_contact_angle=60.0,
+            f_r,
+            f_b,
+            solid_mask=solid,
+            wall_contact_angle=60.0,
             contact_angle_convention="mirror",
         )

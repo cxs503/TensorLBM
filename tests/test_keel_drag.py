@@ -23,7 +23,6 @@ import pytest
 
 from tensorlbm import keel_drag as kd
 
-
 # ---------------------------------------------------------------------------
 # geometry
 # ---------------------------------------------------------------------------
@@ -69,19 +68,20 @@ def test_frontal_area_conventions_disagree_by_two_over_bk():
     # ratio between the two entries is 0.5 b_k/h_eff (per plan area they differ
     # by 2/b_k -- see the docstring of frontal_area_ratio)
     assert audit["section_area_over_plan"] == pytest.approx(
-        audit["silhouette_over_plan"] * 0.5 * geom.b_k / 32.0)
+        audit["silhouette_over_plan"] * 0.5 * geom.b_k / 32.0
+    )
 
 
 def test_streamwise_ridges_have_no_frontal_area():
     geom = kd.KeelGeometry(h_k=4.0, b_k=8.0, s_k=16.0, nx=32, ny=32, nz=66, theta_deg=0.0)
     audit = kd.keel_geometry_audit(geom, h_eff=32.0)
-    assert audit["S_fr_x_over_plan"] == 0.0        # structural negative control
-    assert audit["keel_volume_fraction"] > 0.0     # the roughness is still there
+    assert audit["S_fr_x_over_plan"] == 0.0  # structural negative control
+    assert audit["keel_volume_fraction"] > 0.0  # the roughness is still there
 
 
 def test_geometry_validation_guards():
     with pytest.raises(ValueError):
-        kd.KeelGeometry(h_k=4.0, b_k=16.0, s_k=16.0)       # ridges touch
+        kd.KeelGeometry(h_k=4.0, b_k=16.0, s_k=16.0)  # ridges touch
     with pytest.raises(ValueError):
         kd.KeelGeometry(h_k=40.0, b_k=8.0, s_k=16.0, nz=66)  # deeper than 45% clearance
     with pytest.raises(ValueError):
@@ -120,19 +120,36 @@ def _fake_record(**kw):
     skin_frac = kw.pop("skin_frac", 0.4)
     u_bulk = kw.pop("u_bulk", 0.01)
     rho = 1.0
-    q = rho * u_bulk ** 2
+    q = rho * u_bulk**2
     rec = {
-        "tau_me": tau_me, "tau_total": tau_balance,
-        "tau_skin": skin_frac * tau_me, "tau_form": (1.0 - skin_frac) * tau_me,
-        "cd_skin": skin_frac * tau_me / q, "cd_form": (1.0 - skin_frac) * tau_me / q,
-        "cd_total": tau_balance / q, "u_bulk": u_bulk, "u_tau_target": 0.002,
-        "u_tau_meas": 0.002, "nu": 0.0032, "tau": 0.5096, "h_eff": 32.0,
-        "re_tau": 20.0, "re_h": 100.0, "closure_residual": 0.0,
-        "momentum_balance_residual": 0.0, "stationarity_drift": 0.0,
-        "cd_form_face_legacy": 0.0, "cd_skin_gradient_legacy": 0.0,
-        "cd_skin_yface": 0.0, "max_mach": 0.02, "wall_seconds": 1.0,
-        "backend": "test", "config": {"steps": 10}, "u_plus_bulk": 5.0,
-        "profile": {"k": [], "y_plus": [], "u_plus": []}, "log_fit": None,
+        "tau_me": tau_me,
+        "tau_total": tau_balance,
+        "tau_skin": skin_frac * tau_me,
+        "tau_form": (1.0 - skin_frac) * tau_me,
+        "cd_skin": skin_frac * tau_me / q,
+        "cd_form": (1.0 - skin_frac) * tau_me / q,
+        "cd_total": tau_balance / q,
+        "u_bulk": u_bulk,
+        "u_tau_target": 0.002,
+        "u_tau_meas": 0.002,
+        "nu": 0.0032,
+        "tau": 0.5096,
+        "h_eff": 32.0,
+        "re_tau": 20.0,
+        "re_h": 100.0,
+        "closure_residual": 0.0,
+        "momentum_balance_residual": 0.0,
+        "stationarity_drift": 0.0,
+        "cd_form_face_legacy": 0.0,
+        "cd_skin_gradient_legacy": 0.0,
+        "cd_skin_yface": 0.0,
+        "max_mach": 0.02,
+        "wall_seconds": 1.0,
+        "backend": "test",
+        "config": {"steps": 10},
+        "u_plus_bulk": 5.0,
+        "profile": {"k": [], "y_plus": [], "u_plus": []},
+        "log_fit": None,
     }
     rec.update(kw)
     return rec
@@ -169,9 +186,9 @@ def test_pearson_and_spearman_recover_known_relations():
     anti = kd.pearson(x, -3 * x + 7)
     assert anti["r"] == pytest.approx(-1.0)
     assert anti["p"] == pytest.approx(0.0, abs=1e-12)
-    sp = kd.spearman(x, x ** 3)          # monotone but not linear
+    sp = kd.spearman(x, x**3)  # monotone but not linear
     assert sp["r"] == pytest.approx(1.0)
-    assert kd.pearson(x, x ** 3)["r"] < 1.0
+    assert kd.pearson(x, x**3)["r"] < 1.0
 
 
 def test_pearson_ignores_non_finite_and_needs_three_points():
@@ -192,14 +209,20 @@ def test_linear_fit_recovers_a_line_with_standard_errors():
 def test_ittc78_formula_matches_the_published_closed_form():
     # dCf = [105 (ks/L)^(1/3) - 0.64] x 1e-3, clipped at zero
     assert float(kd.ittc78_allowance(1.0e-5)) == pytest.approx(
-        (105.0 * (1e-5) ** (1.0 / 3.0) - 0.64) * 1e-3, rel=1e-12)
-    assert float(kd.ittc78_allowance(1.0e-9)) == 0.0        # clipped
+        (105.0 * (1e-5) ** (1.0 / 3.0) - 0.64) * 1e-3, rel=1e-12
+    )
+    assert float(kd.ittc78_allowance(1.0e-9)) == 0.0  # clipped
     assert float(kd.ittc78_allowance(1.0e-4)) > float(kd.ittc78_allowance(1.0e-5))
 
 
 def test_ittc78_comparison_reports_every_convention_and_flags_validity():
-    rec = {"cf_balance": 0.02, "cf_smooth": 0.01, "h_eff": 32.0,
-           "geometry": {"h_k": 4.0, "nx": 32}, "re_h": 100.0}
+    rec = {
+        "cf_balance": 0.02,
+        "cf_smooth": 0.01,
+        "h_eff": 32.0,
+        "geometry": {"h_k": 4.0, "nx": 32},
+        "re_h": 100.0,
+    }
     smooth = {"cf_balance": 0.01}
     comp = kd.ittc78_comparison(rec, smooth)
     assert set(comp["conventions"]) == set(kd.ITTC78_CONVENTIONS)
@@ -222,50 +245,67 @@ def test_frontal_drag_coefficient_matches_its_definition():
     rec = {"cd_form": 0.01, "geometry": {"S_fr_x_over_plan": 0.125}}
     assert kd.frontal_drag_coefficient(rec) == pytest.approx(2 * 0.01 / 0.125)
     with pytest.raises(ValueError):
-        kd.frontal_drag_coefficient({"cd_form": 0.0,
-                                     "geometry": {"S_fr_x_over_plan": 0.0}})
+        kd.frontal_drag_coefficient({"cd_form": 0.0, "geometry": {"S_fr_x_over_plan": 0.0}})
 
 
 def _record(case_id, family, h_k, cd_skin, cd_form, cd_total, re_h=100.0, **kw):
-    rec = {"case_id": case_id, "family": family,
-           "geometry": {"h_k": h_k, "nx": 32,
-                        "S_fr_x_over_plan": (h_k / 32.0) if h_k > 0 else 0.0},
-           "cd_skin": cd_skin,
-           "cd_form": cd_form, "cd_total_balance": cd_total,
-           "cf_balance": 2 * cd_total, "re_h": re_h, "re_h_converged": re_h,
-           "re_tau": kw.pop("re_tau", 20.0), "closure_identity_residual": 0.0,
-           "momentum_balance_residual": kw.pop("momentum_balance_residual", 0.0),
-           "h_eff": 32.0, "u_bulk": 0.01, "nu": 0.0032}
+    rec = {
+        "case_id": case_id,
+        "family": family,
+        "geometry": {"h_k": h_k, "nx": 32, "S_fr_x_over_plan": (h_k / 32.0) if h_k > 0 else 0.0},
+        "cd_skin": cd_skin,
+        "cd_form": cd_form,
+        "cd_total_balance": cd_total,
+        "cf_balance": 2 * cd_total,
+        "re_h": re_h,
+        "re_h_converged": re_h,
+        "re_tau": kw.pop("re_tau", 20.0),
+        "closure_identity_residual": 0.0,
+        "momentum_balance_residual": kw.pop("momentum_balance_residual", 0.0),
+        "h_eff": 32.0,
+        "u_bulk": 0.01,
+        "nu": 0.0032,
+    }
     rec.update(kw)
     return rec
 
 
 def test_criterion_a_closure_passes_and_fails():
-    good = [_record("a", "depth", 2.0, 0.02, 0.005, 0.025),
-            _record("b", "depth", 4.0, 0.02, 0.010, 0.030)]
+    good = [
+        _record("a", "depth", 2.0, 0.02, 0.005, 0.025),
+        _record("b", "depth", 4.0, 0.02, 0.010, 0.030),
+    ]
     assert kd.criterion_a_closure(good)["pass"] is True
     bad = [_record("a", "depth", 2.0, 0.02, 0.005, 0.023)]
     assert kd.criterion_a_closure(bad)["pass"] is False
 
 
 def test_criterion_b_form_vs_depth_detects_monotonicity():
-    ws = kd.criterion_b_form_vs_depth([
-        _record("d1", "depth", 1.0, 0.02, 0.002, 0.022),
-        _record("d2", "depth", 2.0, 0.02, 0.004, 0.024),
-        _record("d3", "depth", 4.0, 0.02, 0.008, 0.028),
-        _record("d4", "depth", 6.0, 0.02, 0.012, 0.032)])
+    ws = kd.criterion_b_form_vs_depth(
+        [
+            _record("d1", "depth", 1.0, 0.02, 0.002, 0.022),
+            _record("d2", "depth", 2.0, 0.02, 0.004, 0.024),
+            _record("d3", "depth", 4.0, 0.02, 0.008, 0.028),
+            _record("d4", "depth", 6.0, 0.02, 0.012, 0.032),
+        ]
+    )
     assert ws["pass"] is True
     assert ws["pearson"]["r"] == pytest.approx(1.0)
-    wired = kd.criterion_b_form_vs_depth([
-        _record("d1", "depth", 1.0, 0.02, 0.008, 0.028),
-        _record("d2", "depth", 2.0, 0.02, 0.004, 0.024),
-        _record("d3", "depth", 4.0, 0.02, 0.002, 0.022)])
+    wired = kd.criterion_b_form_vs_depth(
+        [
+            _record("d1", "depth", 1.0, 0.02, 0.008, 0.028),
+            _record("d2", "depth", 2.0, 0.02, 0.004, 0.024),
+            _record("d3", "depth", 4.0, 0.02, 0.002, 0.022),
+        ]
+    )
     assert wired["pass"] is False
 
 
 def test_criterion_c_skin_vs_re_detects_decay():
-    rows = [_record(f"r{i}", "reynolds", 4.0, 0.02 / (10 ** i), 0.01, 0.03,
-                    re_h=100.0 * 10 ** i) for i in range(4)]
+    rows = [
+        _record(f"r{i}", "reynolds", 4.0, 0.02 / (10**i), 0.01, 0.03, re_h=100.0 * 10**i)
+        for i in range(4)
+    ]
     res = kd.criterion_c_skin_vs_re(rows)
     assert res["pass"] is True
     # a 1/Re law is monotone but not linear: the rank correlation is -1 while the
@@ -274,37 +314,51 @@ def test_criterion_c_skin_vs_re_detects_decay():
     assert res["loglog"]["r"] == pytest.approx(-1.0)
     assert res["loglog"]["slope"] == pytest.approx(-1.0, rel=1e-6)
     assert res["pearson"]["r"] > -0.6
-    flat = [_record(f"r{i}", "reynolds", 4.0, 0.02, 0.01, 0.03,
-                    re_h=100.0 * 10 ** i) for i in range(4)]
+    flat = [
+        _record(f"r{i}", "reynolds", 4.0, 0.02, 0.01, 0.03, re_h=100.0 * 10**i) for i in range(4)
+    ]
     assert kd.criterion_c_skin_vs_re(flat)["pass"] is False
 
 
 def test_criterion_e_negative_control_three_subchecks():
-    records = [_record("smooth", "smooth", 0.0, 0.0225, 0.0, 0.0225),
-               _record("d1", "depth", 1.0, 0.02, 0.003, 0.023),
-               _record("d2", "depth", 2.0, 0.02, 0.006, 0.026),
-               _record("d3", "depth", 4.0, 0.02, 0.012, 0.032)]
+    records = [
+        _record("smooth", "smooth", 0.0, 0.0225, 0.0, 0.0225),
+        _record("d1", "depth", 1.0, 0.02, 0.003, 0.023),
+        _record("d2", "depth", 2.0, 0.02, 0.006, 0.026),
+        _record("d3", "depth", 4.0, 0.02, 0.012, 0.032),
+    ]
     res = kd.criterion_e_negative_control(records)
     assert res["level_ice_form_exactly_zero"] is True
     assert res["exponent_ok"] is True and res["C_D_bounded"] is True
     assert res["linear_intercept_diagnostic"]["gating"] is False
     assert res["pass"] is True
     # an offset in the depth law must be caught
-    offset = [_record("smooth", "smooth", 0.0, 0.0225, 0.0, 0.0225),
-              _record("d1", "depth", 1.0, 0.02, 0.010, 0.030),
-              _record("d2", "depth", 4.0, 0.02, 0.012, 0.032)]
+    offset = [
+        _record("smooth", "smooth", 0.0, 0.0225, 0.0, 0.0225),
+        _record("d1", "depth", 1.0, 0.02, 0.010, 0.030),
+        _record("d2", "depth", 4.0, 0.02, 0.012, 0.032),
+    ]
     assert kd.criterion_e_negative_control(offset)["pass"] is False
 
 
 def test_evaluate_aggregates_verdicts():
     records = [_record("smooth", "smooth", 0.0, 0.02, 0.0, 0.02)]
-    records += [_record(f"d{i}", "depth", float(h), 0.02, 0.003 * h, 0.02 + 0.003 * h)
-                for i, h in enumerate((1.0, 2.0, 4.0), start=1)]
-    records += [_record(f"r{i}", "reynolds", 4.0, 0.02 / (10 ** i), 0.01, 0.03,
-                        re_tau=10.0 * (i + 1)) for i in range(3)]
+    records += [
+        _record(f"d{i}", "depth", float(h), 0.02, 0.003 * h, 0.02 + 0.003 * h)
+        for i, h in enumerate((1.0, 2.0, 4.0), start=1)
+    ]
+    records += [
+        _record(f"r{i}", "reynolds", 4.0, 0.02 / (10**i), 0.01, 0.03, re_tau=10.0 * (i + 1))
+        for i in range(3)
+    ]
     out = kd.evaluate(records, [records[0]])
-    assert set(out["criteria"]) == {"a_closure", "b_form_vs_depth", "c_skin_vs_re",
-                                    "d_ittc78", "e_negative_control"}
+    assert set(out["criteria"]) == {
+        "a_closure",
+        "b_form_vs_depth",
+        "c_skin_vs_re",
+        "d_ittc78",
+        "e_negative_control",
+    }
     assert out["n_criteria"] == 5
     assert isinstance(out["all_pass"], bool)
 
@@ -321,7 +375,7 @@ def test_predict_field_drag_scales_with_the_ridge_drag_coefficient():
     base = kd.predict_field_drag(c_d_keel=1.5, h_eff_m=30.0, re_full=5.6e6)
     double = kd.predict_field_drag(c_d_keel=3.0, h_eff_m=30.0, re_full=5.6e6)
     assert double["cd_form"] == pytest.approx(2.0 * base["cd_form"])
-    assert double["cd_skin"] == pytest.approx(base["cd_skin"])   # form/skin independent
+    assert double["cd_skin"] == pytest.approx(base["cd_skin"])  # form/skin independent
     denser = kd.predict_field_drag(c_d_keel=1.5, h_eff_m=30.0, re_full=5.6e6, density=0.3)
     assert denser["cd_form"] > base["cd_form"]
     assert base["observed_band"] == kd.OBSERVED_CD_BAND_KEEL
@@ -333,20 +387,28 @@ def test_predict_field_drag_scales_with_the_ridge_drag_coefficient():
 
 
 def test_level_ice_run_has_no_form_drag_and_balances():
-    case = kd.smooth_case(grid=(8, 8, 14), re_tau=5.0, u_tau=0.005, steps=800,
-                          warmup=300, threads=2, case_id="tiny_smooth")
+    case = kd.smooth_case(
+        grid=(8, 8, 14),
+        re_tau=5.0,
+        u_tau=0.005,
+        steps=800,
+        warmup=300,
+        threads=2,
+        case_id="tiny_smooth",
+    )
     rec = kd.run_keel_case(case, renorm=True, probe_steps=300, max_passes=3)
-    assert rec["cd_form"] == 0.0                    # no x-normal faces at all
+    assert rec["cd_form"] == 0.0  # no x-normal faces at all
     assert rec["tau_me"] > 0.0
     assert rec["cd_skin"] == pytest.approx(rec["cd_total_measured"], rel=1e-12)
-    assert abs(rec["cd_closure_residual"]) < 0.05   # amplitude iteration converged
+    assert abs(rec["cd_closure_residual"]) < 0.05  # amplitude iteration converged
     assert rec["amplitude_factor"] > 0.0
 
 
 def test_shallow_keel_run_produces_a_positive_form_share():
     geom = kd.KeelGeometry(h_k=1.0, b_k=4.0, s_k=8.0, nx=8, ny=8, nz=14)
-    case = kd.keel_case("tiny_keel", "depth", geom, re_tau=5.0, u_tau=0.005,
-                        steps=800, warmup=300, threads=2)
+    case = kd.keel_case(
+        "tiny_keel", "depth", geom, re_tau=5.0, u_tau=0.005, steps=800, warmup=300, threads=2
+    )
     rec = kd.run_keel_case(case, renorm=True, probe_steps=200, max_passes=2)
     assert rec["geometry"]["S_fr_x_over_plan"] > 0.0
     assert rec["cd_total_balance"] > 0.0

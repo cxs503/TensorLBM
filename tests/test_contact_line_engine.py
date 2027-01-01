@@ -75,7 +75,7 @@ class TestInitialStates:
     def test_meniscus_fills_upstream(self):
         ch = Channel(nx=64, ny=32, wall_rows=2)
         f, rho = meniscus_state(ch, 20.0)
-        assert float(rho[16, 5]) > 1.5   # liquid on the left
+        assert float(rho[16, 5]) > 1.5  # liquid on the left
         assert float(rho[16, 55]) < 0.3  # vapour on the right
 
 
@@ -113,8 +113,9 @@ class TestStepper:
         f_u = stepper.run(f_u, 40)
         wall_mass1 = float(f_u[:, stepper.solid].sum())
         assert abs(wall_mass1 - wall_mass0) / wall_mass0 < 0.05
-        assert float(f_u.sum()) == pytest.approx(float(equilibrium(
-            rho_u, zero, zero).sum()), rel=1e-5)
+        assert float(f_u.sum()) == pytest.approx(
+            float(equilibrium(rho_u, zero, zero).sum()), rel=1e-5
+        )
 
     def test_uniform_wall_and_fraction_field(self):
         ch = Channel(nx=32, ny=24, wall_rows=2)
@@ -161,7 +162,11 @@ class TestWallPsiTensorPath:
         f, _ = sessile_drop_state(ch, 6.0)
         with pytest.raises(ValueError):
             collide_sc_single_component(
-                f, 5.0, tau=1.0, psi_fn=psi_exp, solid_mask=stepper.solid,
+                f,
+                5.0,
+                tau=1.0,
+                psi_fn=psi_exp,
+                solid_mask=stepper.solid,
                 wall_psi=torch.ones((3, 3)),
             )
 

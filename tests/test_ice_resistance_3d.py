@@ -9,36 +9,36 @@ Tests cover:
 """
 
 import math
+
 import pytest
 import torch
 
 from tensorlbm.ice_field_3d import (
     IceFieldConfig,
     IceFloe,
-    generate_floe_sizes,
-    estimate_n_particles,
-    generate_ice_field,
     compute_ice_concentration,
+    create_ice_field_dem_solver,
+    estimate_n_particles,
+    generate_floe_sizes,
+    generate_ice_field,
     ice_field_to_porous_medium,
     validate_ice_field,
-    create_ice_field_dem_solver,
-)
-from tensorlbm.ship_hull_geometry import (
-    KVLCC2Geometry,
-    kvlcc2_halfbreadth,
-    generate_hull_mask,
-    compute_hull_surface_cells,
-    compute_hull_resistance,
-    riska_ice_resistance,
-    riska_total_resistance,
 )
 from tensorlbm.ice_resistance_3d import (
     IceResistance3DConfig,
-    IceResistanceResult,
     IceResistance3DSolver,
+    IceResistanceResult,
     run_grid_convergence_study,
 )
-
+from tensorlbm.ship_hull_geometry import (
+    KVLCC2Geometry,
+    compute_hull_resistance,
+    compute_hull_surface_cells,
+    generate_hull_mask,
+    kvlcc2_halfbreadth,
+    riska_ice_resistance,
+    riska_total_resistance,
+)
 
 # ============================================================================
 # Ice Field Tests
@@ -474,12 +474,22 @@ class TestRiskaModel:
     def test_riska_thickness_scaling(self):
         """Ice resistance should scale with h_ice^2."""
         R1 = riska_ice_resistance(
-            h_ice=0.15, v_ship=2.0, L_pp=230.0, B=32.29,
-            phi=25.0, C_b=0.8098, psi=0.6,
+            h_ice=0.15,
+            v_ship=2.0,
+            L_pp=230.0,
+            B=32.29,
+            phi=25.0,
+            C_b=0.8098,
+            psi=0.6,
         )
         R2 = riska_ice_resistance(
-            h_ice=0.30, v_ship=2.0, L_pp=230.0, B=32.29,
-            phi=25.0, C_b=0.8098, psi=0.6,
+            h_ice=0.30,
+            v_ship=2.0,
+            L_pp=230.0,
+            B=32.29,
+            phi=25.0,
+            C_b=0.8098,
+            psi=0.6,
         )
         # Doubling thickness should roughly quadruple resistance
         ratio = R2 / R1

@@ -41,8 +41,12 @@ def test_reference_anchors_audit_clean():
         rec = reference_audit.audit_reference(name, refs[name])
         assert rec["pass"], rec["reasons"]
     src = (REPO / "benchmarks/verified/cylinder/re100_dfg/REFERENCE.md").read_text()
-    for q, band in (("cd", (3.22, 3.24)), ("st", (0.295, 0.305)),
-                    ("cl_amp", (0.99, 1.01)), ("dp", (2.46, 2.50))):
+    for q, band in (
+        ("cd", (3.22, 3.24)),
+        ("st", (0.295, 0.305)),
+        ("cl_amp", (0.99, 1.01)),
+        ("dp", (2.46, 2.50)),
+    ):
         assert cdfg.REFERENCE_BANDS["2D-2"][q] == band, q
         assert f"{band[0]:.4f}" in src and f"{band[1]:.4f}" in src, q
 
@@ -51,9 +55,14 @@ def test_reference_anchors_audit_clean():
 def test_probe_columns_are_fluid(D):
     cfg = cdfg.CaseConfig(D_cells=D)
     pr = cdfg.probe_columns(cfg)
-    mask = cylinder_mask(cfg.nx, cfg.ny, round(cdfg.CYL_CX / cfg.dx),
-                         round(cdfg.CYL_CY / cfg.dx), 0.5 * cdfg.CYL_D / cfg.dx,
-                         torch.device("cpu"))
+    mask = cylinder_mask(
+        cfg.nx,
+        cfg.ny,
+        round(cdfg.CYL_CX / cfg.dx),
+        round(cdfg.CYL_CY / cfg.dx),
+        0.5 * cdfg.CYL_D / cfg.dx,
+        torch.device("cpu"),
+    )
     for key in ("up_near", "up_far", "dn_near", "dn_far"):
         assert not bool(mask[pr["row"], pr[key]]), (D, key)
     # the DFG probe x positions themselves sit on the digital cylinder surface
@@ -75,8 +84,14 @@ def test_strouhal_extraction_recovers_known_period():
 
 def test_smoke_run_is_finite():
     """Tiny grid, few steps: the entry path executes and returns finite numbers."""
-    cfg = cdfg.CaseConfig(D_cells=10, n_steps=2401, avg_periods=1.0, report_every=0,
-                          row_sample_every=1, seed_ampl=0.02)
+    cfg = cdfg.CaseConfig(
+        D_cells=10,
+        n_steps=2401,
+        avg_periods=1.0,
+        report_every=0,
+        row_sample_every=1,
+        seed_ampl=0.02,
+    )
     res = cdfg.run_case(cfg, threads=2, keep_series=True)
     assert np.isfinite(res["cd"]) and res["cd"] > 0
     assert np.isfinite(res["dp"])

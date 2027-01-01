@@ -94,9 +94,7 @@ class TestRequireCapability:
             ("non_newtonian", "D3Q27", "MRT"),
         ],
     )
-    def test_require_unimplemented_combinations_withhold(
-        self, family, lattice, collision
-    ) -> None:
+    def test_require_unimplemented_combinations_withhold(self, family, lattice, collision) -> None:
         cap = require_physics_capability(family, lattice, collision)
         assert cap.implementation_status == NO_IMPLEMENTATION
         assert cap.entrypoint is None
@@ -141,6 +139,5 @@ class TestEvidencePointersAreReal:
                 resolve_dotted(path)  # raises EntrypointNotFound if it rotted
             refs, missing = resolve_test_evidence(cap.test_evidence, root)
             assert refs and not missing, (
-                f"{cap.family}/{cap.lattice}/{cap.collision}: "
-                f"unresolved evidence {missing}"
+                f"{cap.family}/{cap.lattice}/{cap.collision}: unresolved evidence {missing}"
             )

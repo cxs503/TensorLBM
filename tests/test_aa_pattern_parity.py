@@ -174,8 +174,10 @@ def test_allow_partial_read_is_the_control_arm():
     # the half state is not a valid time level: it differs from the complete one
     st.kernel_odd()
     rho_c, ux_c, uy_c = st.macroscopic()
-    rel = float(torch.sqrt(((ux - ux_c) ** 2 + (uy - uy_c) ** 2).mean())
-                / torch.sqrt((ux_c**2 + uy_c**2).mean()))
+    rel = float(
+        torch.sqrt(((ux - ux_c) ** 2 + (uy - uy_c) ** 2).mean())
+        / torch.sqrt((ux_c**2 + uy_c**2).mean())
+    )
     assert rel > 1e-3
 
 
@@ -211,8 +213,10 @@ def test_parity_blind_arm_is_detectable():
     assert bad.phase == "complete"
     rho_b, ux_b, uy_b = bad.macroscopic()
     rho_f, ux_f, uy_f = macroscopic(f)
-    rel = float(torch.sqrt(((ux_b - ux_f) ** 2 + (uy_b - uy_f) ** 2).mean())
-                / torch.sqrt((ux_f**2 + uy_f**2).mean()))
+    rel = float(
+        torch.sqrt(((ux_b - ux_f) ** 2 + (uy_b - uy_f) ** 2).mean())
+        / torch.sqrt((ux_f**2 + uy_f**2).mean())
+    )
     assert rel > 0.1, rel
 
 

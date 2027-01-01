@@ -51,7 +51,7 @@ def richardson_extrapolation(h_vals, q_vals):
     else:
         p_obs = float("nan")
     if not math.isnan(p_obs) and p_obs > 0:
-        rp = r ** p_obs
+        rp = r**p_obs
         q_inf = q3 + (q3 - q2) / (rp - 1) if abs(rp - 1) > 1e-12 else float("nan")
     else:
         q_inf = float("nan")

@@ -30,16 +30,16 @@ import math
 import pytest
 import torch
 
+from tensorlbm.boundary.boundaries3d import sphere_mask
+from tensorlbm.d3q19 import equilibrium3d
+from tensorlbm.momentum_exchange import momentum_exchange_wet_node
 from tensorlbm.stokes_sphere import (
+    _near_wall_mask,
     run_stokes_sphere,
     run_stokes_sphere_convergence,
     stokes_cd_analytical,
     stokes_force_analytical,
-    _near_wall_mask,
 )
-from tensorlbm.momentum_exchange import momentum_exchange_wet_node
-from tensorlbm.d3q19 import equilibrium3d
-from tensorlbm.boundary.boundaries3d import sphere_mask
 
 
 # ---------------------------------------------------------------------------
@@ -74,15 +74,18 @@ def test_stokes_force_analytical():
 def test_stokes_sphere_re01_d16():
     """Stokes sphere Re=0.1, D=16: Cd within ±5% of 24/Re=240."""
     result = run_stokes_sphere(
-        re=0.1, d_cells=16, domain_factor=5.0,
-        steps=6000, warmup=1500,
-        device="cpu", dtype=torch.float64,
+        re=0.1,
+        d_cells=16,
+        domain_factor=5.0,
+        steps=6000,
+        warmup=1500,
+        device="cpu",
+        dtype=torch.float64,
     )
     cd_ref = 240.0
     err = abs(result["cd"] - cd_ref) / cd_ref * 100.0
-    assert err < 5.0, (
-        "Re=0.1 D=16: Cd={:.4f} vs ref={}, err={:.2f}%".format(
-            result["cd"], cd_ref, err)
+    assert err < 5.0, "Re=0.1 D=16: Cd={:.4f} vs ref={}, err={:.2f}%".format(
+        result["cd"], cd_ref, err
     )
 
 
@@ -93,15 +96,18 @@ def test_stokes_sphere_re01_d16():
 def test_stokes_sphere_re005_d20():
     """Stokes sphere Re=0.05, D=20: Cd within ±5% of 24/Re=480."""
     result = run_stokes_sphere(
-        re=0.05, d_cells=20, domain_factor=5.0,
-        steps=6000, warmup=1500,
-        device="cpu", dtype=torch.float64,
+        re=0.05,
+        d_cells=20,
+        domain_factor=5.0,
+        steps=6000,
+        warmup=1500,
+        device="cpu",
+        dtype=torch.float64,
     )
     cd_ref = 480.0
     err = abs(result["cd"] - cd_ref) / cd_ref * 100.0
-    assert err < 5.0, (
-        "Re=0.05 D=20: Cd={:.4f} vs ref={}, err={:.2f}%".format(
-            result["cd"], cd_ref, err)
+    assert err < 5.0, "Re=0.05 D=20: Cd={:.4f} vs ref={}, err={:.2f}%".format(
+        result["cd"], cd_ref, err
     )
 
 
@@ -124,13 +130,11 @@ def test_stokes_sphere_grid_convergence():
 
     err_strs = ["{:.4f}".format(e) for e in errors]
     cd_strs = ["{:.4f}".format(r["cd"]) for r in results]
-    assert errors[-1] < errors[0], (
-        "Grid convergence failed: errors={}, Cd={}".format(err_strs, cd_strs)
+    assert errors[-1] < errors[0], "Grid convergence failed: errors={}, Cd={}".format(
+        err_strs, cd_strs
     )
 
-    assert errors[-1] < 0.05, (
-        "Finest grid error {:.2f}% > 5%".format(errors[-1] * 100)
-    )
+    assert errors[-1] < 0.05, "Finest grid error {:.2f}% > 5%".format(errors[-1] * 100)
 
 
 # ---------------------------------------------------------------------------
@@ -146,7 +150,7 @@ def test_wet_node_mem_zero_on_equilibrium():
     """
     dev = torch.device("cpu")
     nz, ny, nx = 30, 30, 30
-    solid = sphere_mask(nx, ny, nz, nx/2, ny/2, nz/2, 8.0, device=dev)
+    solid = sphere_mask(nx, ny, nz, nx / 2, ny / 2, nz / 2, 8.0, device=dev)
     near = _near_wall_mask(solid)
 
     # Fluid: uniform flow equilibrium
@@ -177,15 +181,18 @@ def test_wet_node_mem_zero_on_equilibrium():
 def test_stokes_sphere_re01_d24_tight():
     """Stokes sphere Re=0.1, D=24: Cd within ±3% of 24/Re=240."""
     result = run_stokes_sphere(
-        re=0.1, d_cells=24, domain_factor=5.0,
-        steps=8000, warmup=2000,
-        device="cpu", dtype=torch.float64,
+        re=0.1,
+        d_cells=24,
+        domain_factor=5.0,
+        steps=8000,
+        warmup=2000,
+        device="cpu",
+        dtype=torch.float64,
     )
     cd_ref = 240.0
     err = abs(result["cd"] - cd_ref) / cd_ref * 100.0
-    assert err < 3.0, (
-        "Re=0.1 D=24: Cd={:.4f} vs ref={}, err={:.2f}%".format(
-            result["cd"], cd_ref, err)
+    assert err < 3.0, "Re=0.1 D=24: Cd={:.4f} vs ref={}, err={:.2f}%".format(
+        result["cd"], cd_ref, err
     )
 
 
@@ -201,9 +208,12 @@ def test_near_wall_mask():
     near = _near_wall_mask(solid)
 
     expected_near = [
-        (1, 2, 2), (3, 2, 2),
-        (2, 1, 2), (2, 3, 2),
-        (2, 2, 1), (2, 2, 3),
+        (1, 2, 2),
+        (3, 2, 2),
+        (2, 1, 2),
+        (2, 3, 2),
+        (2, 2, 1),
+        (2, 2, 3),
     ]
     for k, j, i in expected_near:
         assert near[k, j, i], "Cell ({},{},{}) should be near-wall".format(k, j, i)
@@ -234,8 +244,8 @@ def test_stokes_force_cd_consistency():
     area = math.pi * r**2
     f_cd = cd * 0.5 * rho * u**2 * area
 
-    assert f_stokes == pytest.approx(f_cd, rel=1e-10), (
-        "F_stokes={} vs F_cd={}".format(f_stokes, f_cd)
+    assert f_stokes == pytest.approx(f_cd, rel=1e-10), "F_stokes={} vs F_cd={}".format(
+        f_stokes, f_cd
     )
 
 

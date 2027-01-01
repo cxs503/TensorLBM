@@ -24,19 +24,44 @@ import pytest
 import torch
 
 from tensorlbm.propeller_ice_milling import (
-    BLADE, ICE, MillingConfig, Iso19906Ice, GeometryCache, build_labels,
-    equilibrium, macroscopic, lbm_step, run_milling, dissipation_rate,
-    torque_coefficient, richardson_order, dominant_frequency, count_pulses,
-    smooth_signal, fluctuation_rms, mass_ledger_residual, energy_ledger_residual,
-    iso19906_milling_torque, physical_scaling, blade_mask, ice_mask,
+    BLADE,
+    ICE,
+    GeometryCache,
+    Iso19906Ice,
+    MillingConfig,
+    blade_mask,
+    build_labels,
+    count_pulses,
+    dissipation_rate,
+    dominant_frequency,
+    energy_ledger_residual,
+    equilibrium,
+    fluctuation_rms,
+    ice_mask,
+    iso19906_milling_torque,
+    lbm_step,
+    macroscopic,
+    mass_ledger_residual,
+    physical_scaling,
+    richardson_order,
+    run_milling,
+    smooth_signal,
+    torque_coefficient,
 )
 
 torch.set_num_threads(1)
 
 
 def _cfg(**kw):
-    base = dict(n=48, revolutions=0.5, idle_revolutions=0.0, tip_ma=0.18,
-                reynolds=120.0, blade_thickness_frac=0.12, gap_frac=0.15)
+    base = dict(
+        n=48,
+        revolutions=0.5,
+        idle_revolutions=0.0,
+        tip_ma=0.18,
+        reynolds=120.0,
+        blade_thickness_frac=0.12,
+        gap_frac=0.15,
+    )
     base.update(kw)
     return MillingConfig(**base)
 
@@ -62,7 +87,8 @@ def test_blade_never_overlaps_ice_and_gap_stays_open():
             r_ice_min = float(r[ice].min())
             r_blade_max = float(r[blade].max())
             assert r_ice_min - r_blade_max >= 0.5 * cfg.gap, (
-                "tip clearance smaller than half the prescribed gap")
+                "tip clearance smaller than half the prescribed gap"
+            )
     # the blade mask must actually rotate (otherwise nothing is moving)
     a = cache.labels(0.0)
     b = cache.labels(math.pi / 3.0)
@@ -88,7 +114,7 @@ def test_frozen_geometry_mass_is_conserved_to_machine_precision():
     """With the rotor *and* the wall velocity frozen there is no source term, so
     the half-way bounce-back must conserve ``sum(f)`` to round-off."""
     cfg = _cfg(n=48)
-    cfg.omega = 0.0                      # frozen rotor: no moving-wall term
+    cfg.omega = 0.0  # frozen rotor: no moving-wall term
     cache = GeometryCache(cfg)
     labels = cache.labels(0.0).clone()
     solid = labels > 0
@@ -161,16 +187,14 @@ def test_momentum_exchange_force_sign_and_symmetry():
     cfg = MillingConfig(n=n, tip_ma=0.18, reynolds=200.0)
     labels = torch.zeros((n, n), dtype=torch.int8)
     c = n // 2
-    labels[c - 3:c + 3, c - 3:c + 3] = ICE
+    labels[c - 3 : c + 3, c - 3 : c + 3] = ICE
     u0 = 0.02
-    f = equilibrium(torch.ones((n, n)),
-                    torch.full((n, n), u0), torch.zeros((n, n)))
+    f = equilibrium(torch.ones((n, n)), torch.full((n, n), u0), torch.zeros((n, n)))
     acc = np.zeros(2)
     for it in range(60):
         f, diag, _ = lbm_step(f, labels, cfg, collect_dissipation=False)
-        if it >= 20:                     # discard the impulsive start-up
-            acc += np.array([float(diag["force"][ICE, 0]),
-                             float(diag["force"][ICE, 1])])
+        if it >= 20:  # discard the impulsive start-up
+            acc += np.array([float(diag["force"][ICE, 0]), float(diag["force"][ICE, 1])])
     fx, fy = acc / 40.0
     assert fx > 0.0, f"drag must point downstream, got Fx={fx}"
     assert abs(fy) < 0.15 * abs(fx), f"lift must vanish by symmetry, got Fy={fy}"
@@ -184,7 +208,7 @@ def test_momentum_exchange_force_sign_and_symmetry():
 def test_richardson_order_recovers_a_known_exponent():
     hs = [1.0, 0.8, 0.625]
     exact, amp, p_true = 1.5, 2.0, 2.0
-    vals = [exact + amp * h ** p_true for h in hs]
+    vals = [exact + amp * h**p_true for h in hs]
     out = richardson_order(hs, vals)
     assert abs(out["p"] - p_true) < 0.05
     assert abs(out["f_extrapolated"] - exact) < 1e-6
@@ -236,15 +260,20 @@ def test_physical_scaling_and_torque_coefficient():
     sc = physical_scaling(cfg, rev_per_s=2.0)
     assert sc["u_tip_m_per_s"] == pytest.approx(2.0 * math.pi * 2.0, rel=1e-12)
     ct = torque_coefficient(10.0, cfg)
-    assert ct == pytest.approx(10.0 / (cfg.omega ** 2 * cfg.blade_radius ** 4))
+    assert ct == pytest.approx(10.0 / (cfg.omega**2 * cfg.blade_radius**4))
 
 
 def test_energy_ledger_runs_and_reports_all_terms():
     cfg = _cfg(n=48, revolutions=0.25)
     hist = run_milling(cfg, collect_dissipation=True)
     led = energy_ledger_residual(hist, cfg)
-    for key in ("int_power_in", "delta_total_energy", "int_dissipation",
-                "boundary_energy", "relative"):
+    for key in (
+        "int_power_in",
+        "delta_total_energy",
+        "int_dissipation",
+        "boundary_energy",
+        "relative",
+    ):
         assert key in led
     assert led["int_dissipation"] > 0.0
     assert led["int_power_in"] != 0.0

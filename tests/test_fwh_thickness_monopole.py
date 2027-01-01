@@ -37,7 +37,8 @@ def _fibonacci_sphere(n: int, radius: float) -> tuple[torch.Tensor, torch.Tensor
     phi = torch.acos(1.0 - 2.0 * i / n)
     theta = math.pi * (1.0 + 5.0**0.5) * i
     normals = torch.stack(
-        [torch.sin(phi) * torch.cos(theta), torch.sin(phi) * torch.sin(theta), torch.cos(phi)], dim=-1
+        [torch.sin(phi) * torch.cos(theta), torch.sin(phi) * torch.sin(theta), torch.cos(phi)],
+        dim=-1,
     )
     return radius * normals, normals
 
@@ -112,14 +113,18 @@ def test_pulsating_sphere_within_3pct_of_exact_solution() -> None:
 
     omega = 2.0 * math.pi * f
     k = omega / C0
-    amp = -1j * omega * RHO0 * A_SPHERE**2 * U_SURF * complex(math.cos(-k * A_SPHERE), math.sin(-k * A_SPHERE))
+    amp = (
+        -1j
+        * omega
+        * RHO0
+        * A_SPHERE**2
+        * U_SURF
+        * complex(math.cos(-k * A_SPHERE), math.sin(-k * A_SPHERE))
+    )
     amp /= complex(1.0, -k * A_SPHERE)
     vals = amp * complex(math.cos(k * 5.0), math.sin(k * 5.0)) / 5.0
     p_ex = torch.tensor(
-        [
-            (vals * complex(math.cos(-omega * ti), math.sin(-omega * ti))).real
-            for ti in t.tolist()
-        ],
+        [(vals * complex(math.cos(-omega * ti), math.sin(-omega * ti))).real for ti in t.tolist()],
         dtype=torch.float64,
     )
     rel_rms = float((p[0][sel] - p_ex[sel]).norm() / p_ex[sel].norm())

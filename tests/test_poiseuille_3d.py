@@ -38,10 +38,7 @@ from tensorlbm.poiseuille_3d_resolution import (
 )
 
 ARTIFACT = (
-    Path(__file__).resolve().parents[1]
-    / "artifacts"
-    / "poiseuille_3d_resolution"
-    / "results.json"
+    Path(__file__).resolve().parents[1] / "artifacts" / "poiseuille_3d_resolution" / "results.json"
 )
 
 

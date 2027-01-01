@@ -12,6 +12,7 @@ All references are exact/analytic (no hand-copied numbers):
 * the control arm (eps = 1) deposits exactly ``sum_m f_m ds_m`` -- exact
   bookkeeping that the corrected arm deliberately trades away.
 """
+
 import math
 
 import torch
@@ -49,8 +50,7 @@ def test_delta_partition_of_unity_exact():
     """sum_i phi(|r - i|) == 1 for all fractional offsets (analytic)."""
     for frac in (0.0, 0.1, 0.25, 0.3, 0.5, 0.618, 0.75, 0.9):
         total = sum(
-            float(life_delta_3pt(torch.tensor(abs(frac - i), dtype=DT)))
-            for i in range(-5, 6)
+            float(life_delta_3pt(torch.tensor(abs(frac - i), dtype=DT))) for i in range(-5, 6)
         )
         assert abs(total - 1.0) < 1e-14, (frac, total)
 
@@ -118,7 +118,7 @@ def test_deposit_bookkeeping_control_exact_and_cost_of_correction():
             assert dev < tol, dev
         else:
             # the trade-off is real and bounded by the epsilon spread
-            assert 0.0 < dev < float(eps.max()) , (dev, float(eps.max()))
+            assert 0.0 < dev < float(eps.max()), (dev, float(eps.max()))
 
 
 def test_vectorised_and_stencil_paths_match_loop():

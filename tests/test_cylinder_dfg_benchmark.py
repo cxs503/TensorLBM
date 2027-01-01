@@ -41,8 +41,14 @@ def test_dp_bands_are_the_same_interval_in_two_unit_systems():
 
 def test_dp_reported_in_both_unit_systems_from_one_run():
     """One smoke run: dp_over_rho_u2 must be dp/2 (no hidden renormalisation)."""
-    cfg = cdfg.CaseConfig(D_cells=10, n_steps=2401, avg_periods=1.0, report_every=0,
-                          row_sample_every=1, seed_ampl=0.02)
+    cfg = cdfg.CaseConfig(
+        D_cells=10,
+        n_steps=2401,
+        avg_periods=1.0,
+        report_every=0,
+        row_sample_every=1,
+        seed_ampl=0.02,
+    )
     res = cdfg.run_case(cfg, threads=2, keep_series=False)
     assert res["dp_over_rho_u2"] == pytest.approx(res["dp"] / 2.0, rel=1e-12)
     # and the comparison error is computed in the 0.5ρU² convention
@@ -67,9 +73,23 @@ def test_case_pool_entry_emits_machine_readable_comparison(tmp_path):
     """CLI end-to-end on a tiny grid: summary.json carries numeric ref vs got."""
     out = tmp_path / "quick"
     r = subprocess.run(
-        [sys.executable, str(POOL / "run_case.py"), "--grids", "10", "--steps", "4800",
-         "--avg-periods", "6", "--threads", "2", "--out", str(out)],
-        capture_output=True, text=True, cwd=str(REPO),
+        [
+            sys.executable,
+            str(POOL / "run_case.py"),
+            "--grids",
+            "10",
+            "--steps",
+            "4800",
+            "--avg-periods",
+            "6",
+            "--threads",
+            "2",
+            "--out",
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(REPO),
         timeout=1200,
     )
     assert r.returncode in (0, 1), r.stderr[-2000:]
@@ -79,7 +99,7 @@ def test_case_pool_entry_emits_machine_readable_comparison(tmp_path):
     v = summary["verdict"]
     assert set(v["per_metric"]) == {"cd", "cl_amp", "st", "dp"}
     for m, d in v["per_metric"].items():
-        assert isinstance(d["err_pct"], float), m          # numeric, not a string
+        assert isinstance(d["err_pct"], float), m  # numeric, not a string
         assert len(d["ref_band"]) == 2, m
         assert math.isfinite(d["got"]) and math.isfinite(d["err_pct"]), m
     result = json.loads((out / "results_D10.json").read_text())

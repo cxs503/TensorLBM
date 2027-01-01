@@ -18,8 +18,6 @@ The four claims the module makes, each pinned by an independent check:
 All solvers run small enough for CI (``ny <= 25``).
 """
 
-import math
-
 import numpy as np
 import pytest
 
@@ -42,10 +40,8 @@ def test_rule_recovers_imposed_moving_wall_velocity():
     uw = 0.02
     res = cal.plane_channel_3d(0.0, ny=NY, g=0.0, uw_low=-uw, uw_high=uw, steps=STEPS)
     assert res.converged
-    lo = cal.wall_velocity_from_rule(res.f_low, 0.0, float(res.rho_profile[0]),
-                                     top=False, uw=-uw)
-    hi = cal.wall_velocity_from_rule(res.f_high, 0.0, float(res.rho_profile[-1]),
-                                     top=True, uw=uw)
+    lo = cal.wall_velocity_from_rule(res.f_low, 0.0, float(res.rho_profile[0]), top=False, uw=-uw)
+    hi = cal.wall_velocity_from_rule(res.f_high, 0.0, float(res.rho_profile[-1]), top=True, uw=uw)
     assert np.allclose(lo, -uw, rtol=0, atol=1e-12)
     assert np.allclose(hi, uw, rtol=0, atol=1e-12)
 
@@ -81,7 +77,7 @@ def test_one_sided_wall_fit_is_exact_on_a_quadratic():
     b = 0.7
     H = 10.0
     y = np.array([1.0, 2.0, 3.0])
-    u = G / (2 * NU) * (H ** 2 - (y - 0.5 - H) ** 2) + G * H * b / NU
+    u = G / (2 * NU) * (H**2 - (y - 0.5 - H) ** 2) + G * H * b / NU
     fit = cal.one_sided_wall_fit(u, y, 0.5)
     assert fit["gradient"] == pytest.approx(G * H / NU, rel=1e-12)
     assert fit["residual"] < 1e-18
@@ -121,21 +117,18 @@ def test_sigma_from_slip_length_roundtrip():
 # 3. mesh dependence and the retuning recipe
 # ---------------------------------------------------------------------------
 def test_fixed_sigma_physical_slip_length_shrinks_with_mesh():
-    out = cal.resolution_slip_study(beta=0.10, resolutions=(17, 25), steps=20000,
-                                    retune=False)
+    out = cal.resolution_slip_study(beta=0.10, resolutions=(17, 25), steps=20000, retune=False)
     rows = out["rows"]
     assert rows[0]["b_phys_fixed_sigma"] > rows[1]["b_phys_fixed_sigma"]
     # b_lu is the *nearly* lattice-invariant quantity: it varies only through the
     # discrete amplitude defect c = -0.065/H (~0.3% between ny=17 and 25)
-    assert rows[0]["b_lu_fixed_sigma"] == pytest.approx(rows[1]["b_lu_fixed_sigma"],
-                                                        rel=1e-2)
+    assert rows[0]["b_lu_fixed_sigma"] == pytest.approx(rows[1]["b_lu_fixed_sigma"], rel=1e-2)
     # ... while the physical slip length changes by ~50% between those two meshes
     assert rows[0]["b_phys_fixed_sigma"] / rows[1]["b_phys_fixed_sigma"] > 1.4
 
 
 def test_retuning_holds_physical_slip_length():
-    out = cal.resolution_slip_study(beta=0.10, resolutions=(17, 25), steps=20000,
-                                    retune=True)
+    out = cal.resolution_slip_study(beta=0.10, resolutions=(17, 25), steps=20000, retune=True)
     assert out["arm_retuned_rel_err_max"] < 1e-3
     b = [r["b_phys_retuned"] for r in out["rows"]]
     assert abs(b[0] / b[1] - 1.0) < 1e-3
@@ -158,7 +151,7 @@ def test_free_slip_asymptotics_is_finite_and_linear_in_one_minus_sigma():
 
 
 def test_pipe_inversion_convergence_reduces_bias():
-    sigma = cal.sigma_for_slip_length(0.5)      # operator slip length = 0.5
+    sigma = cal.sigma_for_slip_length(0.5)  # operator slip length = 0.5
     out = cal.pipe_inversion_convergence(sigma, radii=(17, 25), steps=40000)
     r = out["rows"]
     # the quadratic-fit bias must shrink with radial resolution

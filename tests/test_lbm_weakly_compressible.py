@@ -28,7 +28,9 @@ import pytest
 
 from tensorlbm.verification import weakly_compressible as wv
 
-ARTIFACTS = Path(__file__).resolve().parents[1] / "benchmarks" / "verified" / "lbm_weakly_compressible"
+ARTIFACTS = (
+    Path(__file__).resolve().parents[1] / "benchmarks" / "verified" / "lbm_weakly_compressible"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -150,8 +152,12 @@ def test_differential_error_recovers_the_ma2_order():
 
 
 def test_differential_error_distinguishes_order_one_from_order_two():
-    s2 = wv.profile_error_vs_lowest_mach(_synthetic_channel_sweep([0.01, 0.05, 0.1, 0.2, 0.3], exponent=2.0))
-    s1 = wv.profile_error_vs_lowest_mach(_synthetic_channel_sweep([0.01, 0.05, 0.1, 0.2, 0.3], exponent=1.0))
+    s2 = wv.profile_error_vs_lowest_mach(
+        _synthetic_channel_sweep([0.01, 0.05, 0.1, 0.2, 0.3], exponent=2.0)
+    )
+    s1 = wv.profile_error_vs_lowest_mach(
+        _synthetic_channel_sweep([0.01, 0.05, 0.1, 0.2, 0.3], exponent=1.0)
+    )
     assert abs(s2["exponent_diff"] - 2.0) < 0.05
     # the first-order control is biased slightly high (the reference run's own
     # Ma_ref term is subtracted, adding a small negative offset); it must still
@@ -263,7 +269,12 @@ def _synthetic_record(no_filter=True, st_ma2=0.0):
     poisson = wv.pressure_poisson_sweep(pressure)
     independence = wv.hydrodynamic_mach_independence(cylinder)
     independence["c2_literal"] = {
-        "status": wv.NOT_MEASURABLE, "mach": 0.01, "st": None, "blowup_step": 300, "steps": 300, "tau": 0.503
+        "status": wv.NOT_MEASURABLE,
+        "mach": 0.01,
+        "st": None,
+        "blowup_step": 300,
+        "steps": 300,
+        "tau": 0.503,
     }
     record["pressure_poisson_c6"] = poisson
     record["mach_independence"] = independence
@@ -278,7 +289,10 @@ def wc_record(poiseuille, pressure, cylinder, acoustic):
     from tensorlbm.weak_compressibility import build_verification_record
 
     return build_verification_record(
-        poiseuille=poiseuille, pressure_channel=pressure, cylinder=cylinder, acoustic_filter=acoustic
+        poiseuille=poiseuille,
+        pressure_channel=pressure,
+        cylinder=cylinder,
+        acoustic_filter=acoustic,
     )
 
 
@@ -301,7 +315,10 @@ def test_gates_contain_every_criterion_and_flag_missing_preconditioner():
     assert gates["c1_poiseuille_ma2_scaling"]["status"] == wv.PASS
     assert abs(gates["c1_poiseuille_ma2_scaling"]["exponent"] - 2.0) < 0.05
     assert gates["c4_acoustic_filter"]["status"] == wv.NOT_SUPPORTED
-    assert "c2_literal_ma_0p01" in gates["c8_honest_gate"]["requirements"]["unmeasurable_criteria_declared"]
+    assert (
+        "c2_literal_ma_0p01"
+        in gates["c8_honest_gate"]["requirements"]["unmeasurable_criteria_declared"]
+    )
 
 
 def _valid_instrument():
@@ -371,7 +388,9 @@ def test_task_specs_hold_the_viscosity_fixed():
 # ---------------------------------------------------------------------------
 # artifact integration (skipped when the campaign has not been run)
 # ---------------------------------------------------------------------------
-@pytest.mark.skipif(not (ARTIFACTS / "gates.json").exists(), reason="campaign artifacts not present")
+@pytest.mark.skipif(
+    not (ARTIFACTS / "gates.json").exists(), reason="campaign artifacts not present"
+)
 def test_recorded_gates_are_consistent_with_recorded_numbers():
     """The artifact must be *self-consistent*, whatever the verdicts are.
 
@@ -426,7 +445,9 @@ def test_recorded_gates_are_consistent_with_recorded_numbers():
     assert gates["c8_honest_gate"]["status"] == wv.PASS
 
 
-@pytest.mark.skipif(not (ARTIFACTS / "ma_sweep.csv").exists(), reason="campaign artifacts not present")
+@pytest.mark.skipif(
+    not (ARTIFACTS / "ma_sweep.csv").exists(), reason="campaign artifacts not present"
+)
 def test_cylinder_strouhal_and_drag_are_reported_and_validated():
     """The recorded cylinder numbers must be finite and the validation gate honest.
 
@@ -439,8 +460,14 @@ def test_cylinder_strouhal_and_drag_are_reported_and_validated():
 
     rows = list(csv.DictReader((ARTIFACTS / "ma_sweep.csv").read_text().splitlines()))
     cyl = [r for r in rows if r["case"] == "cylinder_re100"]
-    st = [float(r["value"]) for r in cyl if r["quantity"] == "st" and np.isfinite(float(r["value"]))]
-    cd = [float(r["value"]) for r in cyl if r["quantity"] == "cd_mean" and np.isfinite(float(r["value"]))]
+    st = [
+        float(r["value"]) for r in cyl if r["quantity"] == "st" and np.isfinite(float(r["value"]))
+    ]
+    cd = [
+        float(r["value"])
+        for r in cyl
+        if r["quantity"] == "cd_mean" and np.isfinite(float(r["value"]))
+    ]
     assert st and cd, "no converged cylinder coefficients in the artifact"
     assert all(np.isfinite(v) for v in st + cd), (st, cd)
     # the artifact records *invalid* points too (e.g. St=9.86 at Ma=0.01, where no
@@ -451,7 +478,10 @@ def test_cylinder_strouhal_and_drag_are_reported_and_validated():
         assert any(not (0.14 <= v <= 0.20) for v in st), st
     gates = json.loads((ARTIFACTS / "gates.json").read_text())["gates"]
     instrument = gates["c0_cylinder_instrument_validation"]
-    cd_ok = all(abs(v - wv.CYLINDER_REFERENCE["cd"]) / wv.CYLINDER_REFERENCE["cd"] <= 0.15 for v in cd)
-    assert instrument["validated"] is bool(cd_ok and all(
-        abs(s - wv.CYLINDER_REFERENCE["st"]) <= wv.CYLINDER_REFERENCE["st_tol"] for s in st
-    ))
+    cd_ok = all(
+        abs(v - wv.CYLINDER_REFERENCE["cd"]) / wv.CYLINDER_REFERENCE["cd"] <= 0.15 for v in cd
+    )
+    assert instrument["validated"] is bool(
+        cd_ok
+        and all(abs(s - wv.CYLINDER_REFERENCE["st"]) <= wv.CYLINDER_REFERENCE["st_tol"] for s in st)
+    )

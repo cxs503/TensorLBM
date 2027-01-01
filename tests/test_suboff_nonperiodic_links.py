@@ -2,8 +2,9 @@
 
 import pytest
 import torch
-from tensorlbm.d3q19 import C
+
 from tensorlbm.boundary.nonperiodic_links import halfway_fluid_solid_links_3d
+from tensorlbm.d3q19 import C
 
 
 def brute(solid):

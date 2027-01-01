@@ -11,7 +11,6 @@ import pytest
 
 from tensorlbm.cavitation_dynamics import (
     CLOUD_REFERENCE,
-    ventilation_number,
     SHEET_REFERENCE,
     KunzClosure,
     cavitation_number,
@@ -25,6 +24,7 @@ from tensorlbm.cavitation_dynamics import (
     thrust_derating,
     thrust_derating_vs_sigma,
     vapour_pressure,
+    ventilation_number,
 )
 from tensorlbm.cavitation_dynamics.kunz_fv import ALPHA_CAVITY, RHO_VAPOUR, RHO_WATER
 from tensorlbm.cavitation_dynamics.thrust import (
@@ -34,8 +34,8 @@ from tensorlbm.cavitation_dynamics.thrust import (
     propeller_design,
 )
 
-C_KUNZ = 800.0   # calibrated value is ~1.6e3; 800 keeps the tests fast and the
-                 # qualitative behaviour identical (see validation.json sensitivity table)
+C_KUNZ = 800.0  # calibrated value is ~1.6e3; 800 keeps the tests fast and the
+# qualitative behaviour identical (see validation.json sensitivity table)
 
 
 # --------------------------------------------------------------------------- #
@@ -45,13 +45,13 @@ def test_vapour_pressure_matches_saturation_table():
     """Antoine fit at 20 C must give the saturated vapour pressure 2.339 kPa."""
     p_v = vapour_pressure(20.0)
     assert 2200.0 < p_v < 2450.0
-    assert vapour_pressure(30.0) > p_v            # monotone in temperature
+    assert vapour_pressure(30.0) > p_v  # monotone in temperature
 
 
 def test_cavitation_number_definition():
     """sigma = (p_inf - p_v) / (0.5 rho U^2) for a hand-computable case."""
     p_v = vapour_pressure(20.0)
-    p_inf = p_v + 0.5 * RHO_WATER * 10.0 ** 2 * 1.5
+    p_inf = p_v + 0.5 * RHO_WATER * 10.0**2 * 1.5
     assert cavitation_number(p_inf, p_v, 10.0, RHO_WATER) == pytest.approx(1.5, rel=1e-12)
     # increasing the ambient pressure at fixed speed increases sigma
     assert cavitation_number(p_inf * 1.2, p_v, 10.0) > 1.5
@@ -73,9 +73,9 @@ def test_cp_distribution_shape():
     x = np.linspace(0.0, 1.0, 201)
     cp = naca0015_cp(x)
     i_pk = int(np.argmin(cp))
-    assert 0.0 < x[i_pk] < 0.10                # suction peak close to the LE
-    assert cp[i_pk] < -1.5                     # sigma_i = -Cp_min > 1.5
-    assert cp[-1] > cp[i_pk] + 1.0             # pressure recovery towards the TE
+    assert 0.0 < x[i_pk] < 0.10  # suction peak close to the LE
+    assert cp[i_pk] < -1.5  # sigma_i = -Cp_min > 1.5
+    assert cp[-1] > cp[i_pk] + 1.0  # pressure recovery towards the TE
     assert np.all(cp > -4.0)
 
 
@@ -88,9 +88,9 @@ def test_kunz_source_branches():
     s = np.array([-1.0, 0.0, 1.0])
     alpha = np.array([0.1, 0.1, 0.1])
     src = clo.source(s, alpha)
-    assert src[0] > 0.0                        # s < 0 -> evaporation
+    assert src[0] > 0.0  # s < 0 -> evaporation
     assert src[1] == pytest.approx(0.0, abs=1e-15)
-    assert src[2] < 0.0                        # s > 0 -> condensation
+    assert src[2] < 0.0  # s > 0 -> condensation
 
 
 def test_kunz_source_availability_factors():
@@ -111,8 +111,10 @@ def test_kunz_mass_transfer_is_rho_v_times_source():
 # --------------------------------------------------------------------------- #
 def test_cavity_length_decreases_with_sigma():
     """Monotone: lower cavitation number -> longer cavity."""
-    lengths = [steady_cavity_length(s, n_cells=80, t_end=8.0, c_dest=C_KUNZ, c_prod=C_KUNZ)
-               for s in (0.7, 0.9, 1.1)]
+    lengths = [
+        steady_cavity_length(s, n_cells=80, t_end=8.0, c_dest=C_KUNZ, c_prod=C_KUNZ)
+        for s in (0.7, 0.9, 1.1)
+    ]
     assert lengths[0] > lengths[1] > lengths[2] > 0.0
 
 
@@ -127,8 +129,9 @@ def test_sigma_infinity_alpha_vanishes():
     """E4 negative control: alpha_v -> 0 as sigma -> infinity (monotone decay)."""
     maxima = []
     for sigma in (2.0, 4.0, 8.0):
-        res = run_dynamics(sigma, n_cells=80, t_end=6.0, c_dest=C_KUNZ, c_prod=C_KUNZ,
-                           shedding=False)
+        res = run_dynamics(
+            sigma, n_cells=80, t_end=6.0, c_dest=C_KUNZ, c_prod=C_KUNZ, shedding=False
+        )
         maxima.append(float(np.max(res.alpha_final)))
     assert maxima[0] >= maxima[1] >= maxima[2]
     assert maxima[-1] < 1.0e-3
@@ -147,8 +150,9 @@ def test_single_phase_limit():
 # --------------------------------------------------------------------------- #
 def test_mass_budget_closes():
     """E6: steady-state evaporation balances condensation + outflow (residual < 1 %)."""
-    res = run_dynamics(0.8, n_cells=100, t_end=14.0, c_dest=C_KUNZ, c_prod=C_KUNZ,
-                       shedding=False, budget_from=7.0)
+    res = run_dynamics(
+        0.8, n_cells=100, t_end=14.0, c_dest=C_KUNZ, c_prod=C_KUNZ, shedding=False, budget_from=7.0
+    )
     assert res.mass_evap > 0.0
     assert abs(res.mass_evap - res.mass_cond - res.mass_out) / res.mass_evap < 0.01
     assert res.mass_balance < 1.0e-6
@@ -170,7 +174,7 @@ def test_shedding_strouhal_in_band():
     """E7: the measured break-off Strouhal number sits in the 0.2-0.3 band."""
     res = run_dynamics(0.50, n_cells=100, t_end=18.0, c_dest=C_KUNZ, c_prod=C_KUNZ)
     assert 0.20 <= res.st_l <= 0.30
-    assert res.st_c > res.st_l          # chord-based number is larger for L < c
+    assert res.st_c > res.st_l  # chord-based number is larger for L < c
 
 
 def test_measured_frequency_matches_spectrum():
@@ -203,8 +207,9 @@ def test_sigma_critical_reference_from_measured_curve():
 
 
 def test_sigma_critical_dynamics_is_bracketed():
-    out = sigma_critical_dynamics(n_cells=80, t_end=7.0, sigma_lo=0.35, sigma_hi=1.0,
-                                  c_dest=C_KUNZ, c_prod=C_KUNZ)
+    out = sigma_critical_dynamics(
+        n_cells=80, t_end=7.0, sigma_lo=0.35, sigma_hi=1.0, c_dest=C_KUNZ, c_prod=C_KUNZ
+    )
     assert out["converged"]
     assert 0.3 < out["sigma_critical"] < 1.0
     lo, hi = out["bracket"]
@@ -226,8 +231,8 @@ def test_blade_section_lift_loss_bounds():
 def test_thrust_derating_monotone_in_sigma():
     sweep = thrust_derating_vs_sigma([0.4, 0.6, 1.0, 2.5], loss_model="area_fraction")
     der = np.abs(sweep["derating"])
-    assert np.all(np.diff(der) <= 1e-6)        # derating shrinks as sigma grows
-    assert der[-1] < 0.02                      # no cavitation -> no derating
+    assert np.all(np.diff(der) <= 1e-6)  # derating shrinks as sigma grows
+    assert der[-1] < 0.02  # no cavitation -> no derating
 
 
 def test_thrust_derating_at_sigma_06_in_empirical_band():
@@ -235,7 +240,7 @@ def test_thrust_derating_at_sigma_06_in_empirical_band():
     design = propeller_design(0.6)
     res = thrust_derating(design, loss_model="area_fraction")
     assert 0.10 <= abs(res["derating"]) <= 0.15
-    assert res["kT_wet"] > 0.05                # a realistic loading, not a flat plate
+    assert res["kT_wet"] > 0.05  # a realistic loading, not a flat plate
 
 
 def test_thrust_derating_resolves_blade_position():
@@ -274,5 +279,5 @@ def test_geometry_guard_blade_chord_and_area():
     assert np.all(c > 0.0)
     assert c[1] == pytest.approx(geo.chord_over_diameter * geo.diameter, rel=1e-9)
     beta = geo.pitch_angle(r)
-    assert np.all(beta > 0.0) and beta[0] > beta[1] > beta[2]   # pitch angle falls outboard
+    assert np.all(beta > 0.0) and beta[0] > beta[1] > beta[2]  # pitch angle falls outboard
     assert ALPHA_CAVITY == 0.5

@@ -11,7 +11,6 @@ Validates:
 8. Maxwell audit: operator vs flow agreement < 5%
 """
 
-import math
 import numpy as np
 import pytest
 
@@ -39,8 +38,8 @@ class TestPlanePoiseuilleInversion:
         H = (ny - 2) / 2.0
         res = ps.channel_poiseuille(sigma=0.3, ny=ny, tau=tau, g=g, steps=30000, tol=1e-12)
         inv = ps.invert_slip_length(res)
-        u_center_ana = g * H**2 / (2*nu) + g * H * inv["b"] / nu
-        u_center_sim = float(res.u[len(res.coord)//2])
+        u_center_ana = g * H**2 / (2 * nu) + g * H * inv["b"] / nu
+        u_center_sim = float(res.u[len(res.coord) // 2])
         rel_err = abs(u_center_sim - u_center_ana) / u_center_ana
         assert rel_err < 0.02, f"Center velocity error {rel_err:.2e} exceeds 2%"
 
@@ -76,7 +75,7 @@ class TestPipePoiseuilleInversion:
         nu = ps.nu_from_tau(tau)
         R = nr - 1.5
         res = ps.pipe_poiseuille(sigma=0.0, nr=nr, tau=tau, g=g, steps=30000, tol=1e-10)
-        u_max_ana = g * R**2 / (4*nu)
+        u_max_ana = g * R**2 / (4 * nu)
         rel_err = abs(res.u.max() - u_max_ana) / u_max_ana
         assert rel_err < 0.02, f"Pipe no-slip u_max error {rel_err:.2e} exceeds 2%"
 
@@ -127,7 +126,7 @@ class TestNoSlipControl:
         nu = ps.nu_from_tau(tau)
         H = (ny - 2) / 2.0
         res = ps.channel_poiseuille(sigma=0.0, ny=ny, tau=tau, g=g, steps=30000, tol=1e-12)
-        u_max_ana = g * H**2 / (2*nu)
+        u_max_ana = g * H**2 / (2 * nu)
         rel_err = abs(res.u.max() - u_max_ana) / u_max_ana
         assert rel_err < 0.005, f"σ=0 u_max error {rel_err:.2e} exceeds 0.5%"
 
@@ -145,7 +144,7 @@ class TestFreeSlipLimit:
             res = ps.channel_poiseuille(sigma=s, ny=33, tau=0.8, g=1e-5, steps=30000, tol=1e-10)
             u_max_vals.append(float(res.u.max()))
         for i in range(len(u_max_vals) - 1):
-            assert u_max_vals[i] < u_max_vals[i+1], "u_max should grow as σ→1"
+            assert u_max_vals[i] < u_max_vals[i + 1], "u_max should grow as σ→1"
 
     def test_sigma_1_does_not_crash(self):
         """σ=1 (pure specular) should not crash; velocity becomes uniform."""

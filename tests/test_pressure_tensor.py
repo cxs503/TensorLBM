@@ -121,7 +121,7 @@ def test_korteweg_stress_integrates_to_sigma():
     integral = float(pn_pt.sum(dim=0).mean())
     psi = psi_exp(rho)
     dpsi = 0.5 * (torch.roll(psi, -1, dims=0) - torch.roll(psi, 1, dims=0))
-    sigma = abs(G_EFF * CS2 * st["kappa3"]) * float((dpsi ** 2).sum(dim=0).mean())
+    sigma = abs(G_EFF * CS2 * st["kappa3"]) * float((dpsi**2).sum(dim=0).mean())
     assert sigma > 1e-3
     assert abs(integral - sigma) / sigma < 0.10
 
@@ -137,7 +137,7 @@ def test_sigma_scales_with_kappa3():
         st = build_stencil(name)
         psi = psi_exp(rho)
         dpsi = 0.5 * (torch.roll(psi, -1, dims=0) - torch.roll(psi, 1, dims=0))
-        sk[name] = abs(G_EFF * CS2 * st["kappa3"]) * float((dpsi ** 2).sum(dim=0).mean())
+        sk[name] = abs(G_EFF * CS2 * st["kappa3"]) * float((dpsi**2).sum(dim=0).mean())
     ratio = sk["shell4"] / sk["d2q9"]
     assert abs(ratio - 1.375) < 1e-9
 

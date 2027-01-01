@@ -18,9 +18,15 @@ import pytest
 
 from tensorlbm.stability.von_neumann_full import (
     CS,
-    D2Q9_C, D2Q9_W, D2Q9_Q,
-    D3Q19_C, D3Q19_W, D3Q19_Q,
+    D2Q9_C,
+    D2Q9_Q,
+    D2Q9_W,
+    D3Q19_C,
+    D3Q19_Q,
+    D3Q19_W,
     Collision,
+    _lambda_max_grid,
+    _lambda_max_grid_nonconserved,
     acoustic_attenuation,
     amplification_matrix,
     equilibrium,
@@ -30,40 +36,49 @@ from tensorlbm.stability.von_neumann_full import (
     spectrum,
     stability_scan,
     trt_lambda_comparison,
-    _lambda_max_grid,
-    _lambda_max_grid_nonconserved,
 )
-
 
 # ===========================================================================
 # C1: Long-wave limit — acoustic speed
 # ===========================================================================
 
-@pytest.mark.parametrize("kind,lattice", [
-    ("bgk", "d2q9"), ("bgk", "d3q19"),
-    ("trt", "d2q9"), ("trt", "d3q19"),
-    ("mrt", "d2q9"), ("mrt", "d3q19"),
-])
+
+@pytest.mark.parametrize(
+    "kind,lattice",
+    [
+        ("bgk", "d2q9"),
+        ("bgk", "d3q19"),
+        ("trt", "d2q9"),
+        ("trt", "d3q19"),
+        ("mrt", "d2q9"),
+        ("mrt", "d3q19"),
+    ],
+)
 def test_c1_acoustic_speed_long_wave(kind: str, lattice: str) -> None:
     """C1: c_s^num / c_s^theory − 1 ≤ 1e-4 as k → 0."""
     coll = Collision(kind=kind, tau=0.7, lattice=lattice)
     k = 1e-4
     result = acoustic_attenuation(k, coll)
     cs_rel_err = result["cs_rel_err"]
-    assert cs_rel_err < 1e-4, (
-        f"C1 FAIL: {coll.label()} k={k} cs_rel_err={cs_rel_err:.2e} > 1e-4"
-    )
+    assert cs_rel_err < 1e-4, f"C1 FAIL: {coll.label()} k={k} cs_rel_err={cs_rel_err:.2e} > 1e-4"
 
 
 # ===========================================================================
 # C2: Dissipation — Im ω vs νk²
 # ===========================================================================
 
-@pytest.mark.parametrize("kind,lattice", [
-    ("bgk", "d2q9"), ("bgk", "d3q19"),
-    ("trt", "d2q9"), ("trt", "d3q19"),
-    ("mrt", "d2q9"), ("mrt", "d3q19"),
-])
+
+@pytest.mark.parametrize(
+    "kind,lattice",
+    [
+        ("bgk", "d2q9"),
+        ("bgk", "d3q19"),
+        ("trt", "d2q9"),
+        ("trt", "d3q19"),
+        ("mrt", "d2q9"),
+        ("mrt", "d3q19"),
+    ],
+)
 def test_c2_shear_dissipation(kind: str, lattice: str) -> None:
     """C2: Shear Im ω = −νk², slope relative error ≤ 1% at small k."""
     coll = Collision(kind=kind, tau=0.7, lattice=lattice)
@@ -96,10 +111,15 @@ def test_c2_shear_dissipation(kind: str, lattice: str) -> None:
     )
 
 
-@pytest.mark.parametrize("kind,lattice", [
-    ("bgk", "d2q9"), ("bgk", "d3q19"),
-    ("trt", "d2q9"), ("trt", "d3q19"),
-])
+@pytest.mark.parametrize(
+    "kind,lattice",
+    [
+        ("bgk", "d2q9"),
+        ("bgk", "d3q19"),
+        ("trt", "d2q9"),
+        ("trt", "d3q19"),
+    ],
+)
 def test_c2_acoustic_attenuation_bgk_trt(kind: str, lattice: str) -> None:
     """C2: Acoustic Im ω = −νk² for BGK/TRT (inherent bulk viscosity)."""
     coll = Collision(kind=kind, tau=0.7, lattice=lattice)
@@ -155,6 +175,7 @@ def test_c2_acoustic_attenuation_mrt() -> None:
 # C3: Isotropy
 # ===========================================================================
 
+
 def test_c3_isotropy_d2q9() -> None:
     """C3: D2Q9 c_s^num at 0°/22.5°/45° relative difference ≤ 1e-3."""
     for kind in ("bgk", "trt", "mrt"):
@@ -164,8 +185,7 @@ def test_c3_isotropy_d2q9() -> None:
         cs_mean = np.mean(cs_values)
         max_diff = max(abs(c / cs_mean - 1.0) for c in cs_values)
         assert max_diff < 1e-3, (
-            f"C3 FAIL: {coll.label()} max cs diff={max_diff:.2e} > 1e-3, "
-            f"cs_values={cs_values}"
+            f"C3 FAIL: {coll.label()} max cs diff={max_diff:.2e} > 1e-3, cs_values={cs_values}"
         )
 
 
@@ -173,11 +193,18 @@ def test_c3_isotropy_d2q9() -> None:
 # C4: Stability boundary
 # ===========================================================================
 
-@pytest.mark.parametrize("kind,lattice", [
-    ("bgk", "d2q9"), ("bgk", "d3q19"),
-    ("trt", "d2q9"), ("trt", "d3q19"),
-    ("mrt", "d2q9"), ("mrt", "d3q19"),
-])
+
+@pytest.mark.parametrize(
+    "kind,lattice",
+    [
+        ("bgk", "d2q9"),
+        ("bgk", "d3q19"),
+        ("trt", "d2q9"),
+        ("trt", "d3q19"),
+        ("mrt", "d2q9"),
+        ("mrt", "d3q19"),
+    ],
+)
 def test_c4_stability_tau_extremes(kind: str, lattice: str) -> None:
     """C4: τ=0.5001 and τ=2, |λ|_max ≤ 1+1e-12."""
     for tau in [0.5001, 2.0]:
@@ -195,6 +222,7 @@ def test_c4_stability_tau_extremes(kind: str, lattice: str) -> None:
 # C5: TRT Λ=3/16 optimality
 # ===========================================================================
 
+
 @pytest.mark.parametrize("lattice", ["d2q9", "d3q19"])
 def test_c5_trt_stable_at_optimal(lattice: str) -> None:
     """C5: TRT Λ=3/16 is stable (all non-conserved |μ| < 1) across k range."""
@@ -204,7 +232,7 @@ def test_c5_trt_stable_at_optimal(lattice: str) -> None:
 
     # Check at several k values
     for kx in [0.1, 0.5, 1.0, 2.0]:
-        k = np.array([kx, 0.0] + [0.0] * (len(u0) - 2))[:len(u0)]
+        k = np.array([kx, 0.0] + [0.0] * (len(u0) - 2))[: len(u0)]
         sp = spectrum(k, trt_opt, u0)
         # Exclude conserved modes (|μ| ≈ 1)
         non_conserved = np.abs(sp["mu"] - 1.0) > 1e-6
@@ -229,7 +257,7 @@ def test_c5_trt_negative_control(lattice: str) -> None:
 
     # Compare at several k values
     for kx in [0.1, 0.5, 1.0, 2.0]:
-        k = np.array([kx, 0.0] + [0.0] * (len(u0) - 2))[:len(u0)]
+        k = np.array([kx, 0.0] + [0.0] * (len(u0) - 2))[: len(u0)]
         sp_opt = spectrum(k, trt_opt, u0)
         sp_bad = spectrum(k, trt_bad, u0)
 
@@ -249,6 +277,7 @@ def test_c5_trt_negative_control(lattice: str) -> None:
 # ===========================================================================
 # Additional consistency tests
 # ===========================================================================
+
 
 def test_equilibrium_jacobian_fd() -> None:
     """Equilibrium Jacobian matches finite difference."""

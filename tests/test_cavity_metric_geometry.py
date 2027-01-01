@@ -269,7 +269,10 @@ def test_run_metadata_persists_metric_and_centreline(tmp_path) -> None:
 
     # The written CSV uses the recipe wall planes, not linspace(0, 1, n).
     planes = cavity_wall_planes(32)
-    csv_y = [float(row.split(",")[0]) for row in (run_dir / "ghia_comparison.csv").read_text().splitlines()[1:]]
+    csv_y = [
+        float(row.split(",")[0])
+        for row in (run_dir / "ghia_comparison.csv").read_text().splitlines()[1:]
+    ]
     expected = centreline_coordinates_between(32, planes["y_lower"], planes["y_upper"])
     assert np.allclose(csv_y, expected, atol=1e-6)
 

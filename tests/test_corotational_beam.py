@@ -24,7 +24,7 @@ from tensorlbm.corotational_beam import (
 )
 
 CLAMP = [(0, "x"), (0, "y"), (0, "theta")]
-A_SECTION = 1.2e5      # A/I = 1.2e5  ->  h/L = 0.01 (slender)
+A_SECTION = 1.2e5  # A/I = 1.2e5  ->  h/L = 0.01 (slender)
 
 
 def _beam(n=8, form="consistent", rho=1.0, bc=CLAMP):
@@ -34,8 +34,10 @@ def _beam(n=8, form="consistent", rho=1.0, bc=CLAMP):
 def _grad_u(b, q, eps=1e-6):
     eye = np.eye(b.n_dof)
     return np.array(
-        [(b.strain_energy(q + eps * eye[i]) - b.strain_energy(q - eps * eye[i])) / (2 * eps)
-         for i in range(b.n_dof)]
+        [
+            (b.strain_energy(q + eps * eye[i]) - b.strain_energy(q - eps * eye[i])) / (2 * eps)
+            for i in range(b.n_dof)
+        ]
     )
 
 
@@ -59,7 +61,7 @@ def test_rigid_body_rotation_gives_zero_internal_force():
     R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
     q = np.zeros(b.n_dof)
     for i in range(b.n_node):
-        q[3 * i: 3 * i + 2] = R @ b.x0[i] - b.x0[i]
+        q[3 * i : 3 * i + 2] = R @ b.x0[i] - b.x0[i]
         q[3 * i + 2] = th
     assert np.abs(b.internal_forces(q)).max() < 1e-9
 
@@ -88,7 +90,8 @@ def test_tangent_is_exact_derivative_and_symmetric():
     def fd_err(eps):
         Kfd = np.column_stack(
             [
-                (b.internal_forces(q + eps * eye[i]) - b.internal_forces(q - eps * eye[i])) / (2 * eps)
+                (b.internal_forces(q + eps * eye[i]) - b.internal_forces(q - eps * eye[i]))
+                / (2 * eps)
                 for i in range(b.n_dof)
             ]
         )
@@ -100,7 +103,7 @@ def test_tangent_is_exact_derivative_and_symmetric():
     # ratio is asserted as well so the looser bound cannot hide a real defect.
     assert fd_err(1e-4) < 1e-3
     assert fd_err(1e-6) < 1e-7
-    assert fd_err(1e-6) / fd_err(1e-5) < 0.2      # ~eps^2 (measured 0.010)
+    assert fd_err(1e-6) / fd_err(1e-5) < 0.2  # ~eps^2 (measured 0.010)
     assert np.linalg.norm(K - K.T) / np.linalg.norm(K) < 1e-12
     assert np.abs(K - K.T).max() / np.abs(K).max() < 1e-12
 
@@ -176,8 +179,7 @@ def test_newmark_undamped_amplitude_preserved():
     amp_end = 0.5 * (tip[-per:].max() - tip[-per:].min())
     assert abs(amp_end / amp - 1.0) < 0.01
     qd = np.gradient(res["q_hist"], T1 / 200, axis=0)
-    E = np.array([b.kinetic_energy(v) + b.potential_energy(u)
-                  for u, v in zip(res["q_hist"], qd)])
+    E = np.array([b.kinetic_energy(v) + b.potential_energy(u) for u, v in zip(res["q_hist"], qd)])
     assert np.max(np.abs(E - b.potential_energy(q0))) / abs(b.potential_energy(q0)) < 0.05
     assert res["converged"]
 
@@ -198,6 +200,7 @@ def test_bad_input_validation():
         CorotationalBeam2D([[0.0, 0.0]], E=1.0, A=1.0, I=1.0, rho=1.0)
     with pytest.raises(ValueError):
         straight_beam(1.0, 2, E=1.0, A=1.0, I=1.0, rho=1.0, formulation="timoshenko")
+
 
 # ----------------------------------------------------------------------
 # temporal order of Newmark + Newton against a semi-analytic reference
@@ -240,8 +243,9 @@ def test_newmark_second_order_free_vibration():
 
     def err(frac, legacy):
         dt = T1 / frac
-        res = b.solve_newmark(dt=dt, n_steps=2 * frac, q0=q0,
-                              qddot0=np.zeros(b.n_dof) if legacy else None)
+        res = b.solve_newmark(
+            dt=dt, n_steps=2 * frac, q0=q0, qddot0=np.zeros(b.n_dof) if legacy else None
+        )
         t = dt * np.arange(1, 2 * frac + 1)
         c = res["q_hist"] @ (b.M @ phi)
         ex = np.cos(np.outer(t, w)) * c0
@@ -250,7 +254,7 @@ def test_newmark_second_order_free_vibration():
     _, p_new = _order(lambda f: err(f, False))
     _, p_old = _order(lambda f: err(f, True))
     assert p_new >= 1.9, p_new
-    assert p_old < 1.6, p_old          # the defect this test pins down
+    assert p_old < 1.6, p_old  # the defect this test pins down
 
 
 def test_newmark_second_order_forced_vibration_and_load_time_level():
@@ -265,13 +269,21 @@ def test_newmark_second_order_forced_vibration_and_load_time_level():
 
     def err(frac, level):
         dt = T1 / frac
-        res = b.solve_newmark(dt=dt, n_steps=2 * frac, load_time_level=level,
-                              loads=lambda t: {b.n_node - 1: (0.0, P * np.sin(Om * t), 0.0)})
+        res = b.solve_newmark(
+            dt=dt,
+            n_steps=2 * frac,
+            load_time_level=level,
+            loads=lambda t: {b.n_node - 1: (0.0, P * np.sin(Om * t), 0.0)},
+        )
         t = dt * np.arange(1, 2 * frac + 1)
         c = res["q_hist"] @ (b.M @ phi)
-        ex = np.array([F[i] / w[i] * (w[i] * np.sin(Om * t) - Om * np.sin(w[i] * t))
-                       / (w[i] ** 2 - Om ** 2) for i in range(2)]).T
-        assert res["converged"]          # residual scale must not fake failure
+        ex = np.array(
+            [
+                F[i] / w[i] * (w[i] * np.sin(Om * t) - Om * np.sin(w[i] * t)) / (w[i] ** 2 - Om**2)
+                for i in range(2)
+            ]
+        ).T
+        assert res["converged"]  # residual scale must not fake failure
         return np.linalg.norm(c[:, 0] - ex[:, 0]) / np.linalg.norm(ex[:, 0])
 
     _, p_new = _order(lambda f: err(f, "t"))

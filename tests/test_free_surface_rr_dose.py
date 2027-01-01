@@ -17,6 +17,7 @@ simultaneously
 These tests pin that semantics down (and pin the tau < 0.5 negative-viscosity
 regime that the 0.5x dose arm lands in).
 """
+
 from __future__ import annotations
 
 import torch
@@ -46,8 +47,14 @@ def _perturbed(n: int = 6, seed: int = 7) -> tuple[torch.Tensor, torch.Tensor]:
     uy = 0.03 * torch.randn(n, n, n, generator=g)
     uz = 0.02 * torch.randn(n, n, n, generator=g)
     feq = equilibrium3d(rho, ux, uy, uz)
-    pi = [0.02 * torch.ones(n, n, n), -0.01 * torch.ones(n, n, n), 0.015 * torch.ones(n, n, n),
-          0.008 * torch.ones(n, n, n), 0.0 * torch.ones(n, n, n), 0.0 * torch.ones(n, n, n)]
+    pi = [
+        0.02 * torch.ones(n, n, n),
+        -0.01 * torch.ones(n, n, n),
+        0.015 * torch.ones(n, n, n),
+        0.008 * torch.ones(n, n, n),
+        0.0 * torch.ones(n, n, n),
+        0.0 * torch.ones(n, n, n),
+    ]
     f = feq + reconstruct_second_order_stress_d3q19(*pi)
     return f, feq
 

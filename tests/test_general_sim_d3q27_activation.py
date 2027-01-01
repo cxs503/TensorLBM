@@ -23,11 +23,11 @@ import pytest
 import torch
 
 from tensorlbm.boundaries3d import bounce_back_cells_3d
-from tensorlbm.d3q19 import C as C19
 from tensorlbm.d3q19 import OPPOSITE as OPP19
+from tensorlbm.d3q19 import C as C19
 from tensorlbm.d3q19 import macroscopic3d
-from tensorlbm.d3q27 import C as C27
 from tensorlbm.d3q27 import OPPOSITE as OPP27
+from tensorlbm.d3q27 import C as C27
 from tensorlbm.d3q27 import equilibrium27, macroscopic27
 from tensorlbm.drag_pressure import _macroscopic as dp_macroscopic
 from tensorlbm.general_sim import (
@@ -50,9 +50,7 @@ from tensorlbm.solver3d import stream3d
 DT = torch.float64
 
 # mapping D3Q19 direction index -> D3Q27 direction index (same velocity vector)
-MAP19_TO_27 = [
-    next(q for q in range(27) if C27[q].tolist() == C19[i].tolist()) for i in range(19)
-]
+MAP19_TO_27 = [next(q for q in range(27) if C27[q].tolist() == C19[i].tolist()) for i in range(19)]
 
 
 def _c64():
@@ -114,7 +112,9 @@ def test_equilibrium27_fourth_moment_isotropic():
         for b in range(3):
             for d in range(3):
                 for e in range(3):
-                    lhs = (w * c[:, a : a + 1] * c[:, b : b + 1] * c[:, d : d + 1] * c[:, e : e + 1]).sum()
+                    lhs = (
+                        w * c[:, a : a + 1] * c[:, b : b + 1] * c[:, d : d + 1] * c[:, e : e + 1]
+                    ).sum()
                     rhs = (
                         delta[a, b] * delta[d, e]
                         + delta[a, d] * delta[b, e]
@@ -202,9 +202,7 @@ def test_stream27_matches_stream3d_on_d3q19_subspace():
     s19 = stream3d(f19)
     corners = [q for q in range(27) if q not in MAP19_TO_27]
     corner_res = s27[corners].abs().max().item()
-    err = max(
-        (s27[MAP19_TO_27[i]] - s19[i]).abs().max().item() for i in range(19)
-    )
+    err = max((s27[MAP19_TO_27[i]] - s19[i]).abs().max().item() for i in range(19))
     assert corner_res == 0.0, f"corner pollution {corner_res:.3e}"
     assert err < 1e-10, f"streaming residual {err:.3e}"
 
@@ -227,9 +225,7 @@ def test_bounce_back27_matches_d3q19_embedding():
 
 
 def _small_sphere_solid(nz=8, ny=8, nx=8):
-    z, y, x = torch.meshgrid(
-        torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij"
-    )
+    z, y, x = torch.meshgrid(torch.arange(nz), torch.arange(ny), torch.arange(nx), indexing="ij")
     return ((x - 3.5) ** 2 + (y - 3.5) ** 2 + (z - 3.5) ** 2) < 2.0**2
 
 
@@ -244,9 +240,7 @@ def test_mass_conservation_periodic_200_steps():
     f = equilibrium27(rho, ux, uy, uz)
     m0 = f.sum().item()
     for _ in range(200):
-        f = lbm_step_correct_27(
-            f, collide_bgk27, 0.6, solid, 0.0, far_field_bc_fn=None
-        )
+        f = lbm_step_correct_27(f, collide_bgk27, 0.6, solid, 0.0, far_field_bc_fn=None)
     drift = abs(f.sum().item() - m0) / abs(m0)
     assert drift < 1e-12, f"relative mass drift {drift:.3e}"
 
@@ -364,9 +358,7 @@ def _engine(lattice=LatticeModel.D3Q27, collision=CollisionModel.MRT, resolution
     return GeneralSimEngine(
         GeneralSimConfig(
             name=f"test_{lattice.value}",
-            geometry=GeometryConfig(
-                source=GeometrySource.PARAMETRIC_SPHERE, sphere_radius=0.5
-            ),
+            geometry=GeometryConfig(source=GeometrySource.PARAMETRIC_SPHERE, sphere_radius=0.5),
             physics=PhysicsConfig(
                 density=1000.0,
                 viscosity=1.0e-6,

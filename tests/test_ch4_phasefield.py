@@ -7,11 +7,11 @@ import torch
 
 from tensorlbm.ch4_phasefield import (
     _c_on,
+    central_grad,
     ch4_coupled_step,
     ch4_init,
     ch4_step,
     chemical_potential,
-    central_grad,
     laplacian,
 )
 
@@ -28,9 +28,7 @@ def test_central_grad_constant():
 def test_central_grad_linear():
     """The central gradient of a linear field is the slope (interior)."""
     n = 16
-    z, y, x = torch.meshgrid(
-        torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-    )
+    z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
     f = x.to(torch.float64)
     gx, gy, gz = central_grad(f)
     assert abs(float(gx[4:-4, 4:-4, 4:-4].mean()) - 1.0) < 1e-12
@@ -41,9 +39,7 @@ def test_central_grad_linear():
 def test_laplacian_quadratic():
     """The Laplacian of x^2+y^2+z^2 is 6 (interior)."""
     n = 16
-    z, y, x = torch.meshgrid(
-        torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-    )
+    z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
     f = (x**2 + y**2 + z**2).to(torch.float64)
     lap = laplacian(f)
     assert abs(float(lap[4:-4, 4:-4, 4:-4].mean()) - 6.0) < 1e-12
@@ -66,9 +62,7 @@ def test_ch_step_conservative():
     R = 8.0
     w = 1.5
     phi = torch.zeros(n, n, n)
-    z, y, x = torch.meshgrid(
-        torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-    )
+    z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
     r = ((z - n / 2) ** 2 + (y - n / 2) ** 2 + (x - n / 2) ** 2).sqrt()
     phi = torch.tanh((r - R) / w)
     A, kappa = 1e-5, 1e-5 * w * w
@@ -88,9 +82,7 @@ def test_static_droplet_spurious_flow_small():
     R = 8.0
     w = 1.5
     phi = torch.zeros(n, n, n)
-    z, y, x = torch.meshgrid(
-        torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-    )
+    z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
     r = ((z - n / 2) ** 2 + (y - n / 2) ** 2 + (x - n / 2) ** 2).sqrt()
     phi = torch.tanh((r - R) / w)
     A, kappa = 1e-5, 1e-5 * w * w
@@ -98,9 +90,7 @@ def test_static_droplet_spurious_flow_small():
     f, g = ch4_init(phi, A, kappa, M, 1.0, 100.0)
     c = _c_on(phi.device)
     for _ in range(100):
-        f, g, phi = ch4_coupled_step(
-            f, g, phi, A, kappa, M, tau_g, tau_f, 0.0, 0.01, 1.0, 100.0
-        )
+        f, g, phi = ch4_coupled_step(f, g, phi, A, kappa, M, tau_g, tau_f, 0.0, 0.01, 1.0, 100.0)
     rho_f = f.sum(0)
     mom = (f * c[:, 0].view(19, 1, 1, 1)).sum(0)
     u = mom / rho_f.clamp(min=1e-12)

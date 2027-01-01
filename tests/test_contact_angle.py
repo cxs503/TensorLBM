@@ -60,11 +60,11 @@ def test_young_relation_limits():
 @pytest.mark.parametrize("theta", [45.0, 60.0, 90.0, 120.0])
 def test_sessile_initial_profile_has_the_requested_area(theta):
     ny, nx, wall = 96, 160, 2
-    area = math.pi * 10.0 ** 2
+    area = math.pi * 10.0**2
     rho = sessile_rho(ny, nx, float(wall - 1), theta, area)
     solid = torch.zeros((ny, nx), dtype=torch.bool)
     solid[:wall, :] = True
-    solid[ny - wall:, :] = True
+    solid[ny - wall :, :] = True
     fluid = ~solid
     # the diffuse profile is integrated with the liquid fraction
     frac = torch.clamp((rho - RHO_V) / (RHO_L - RHO_V), 0.0, 1.0)
@@ -77,7 +77,7 @@ def test_contact_angle_operator_on_analytic_caps(theta_true):
     ny, nx, wall, R = 96, 160, 2, 30.0
     solid = torch.zeros((ny, nx), dtype=torch.bool)
     solid[:wall, :] = True
-    solid[ny - wall:, :] = True
+    solid[ny - wall :, :] = True
     y = torch.arange(ny, dtype=torch.float32).view(ny, 1).expand(ny, nx)
     x = torch.arange(nx, dtype=torch.float32).view(1, nx).expand(ny, nx)
     zc = -R * math.cos(math.radians(theta_true))
@@ -94,7 +94,7 @@ def test_angle_moves_the_right_way_with_wall_potential():
     ny, nx, wall = 96, 160, 2
     solid = torch.zeros((ny, nx), dtype=torch.bool)
     solid[:wall, :] = True
-    solid[ny - wall:, :] = True
+    solid[ny - wall :, :] = True
     y = torch.arange(ny, dtype=torch.float32).view(ny, 1).expand(ny, nx)
     x = torch.arange(nx, dtype=torch.float32).view(1, nx).expand(ny, nx)
     angles = []
@@ -111,9 +111,9 @@ def test_short_wall_relaxation_conserves_mass():
     ny, nx, wall = 48, 80, 2
     solid = torch.zeros((ny, nx), dtype=torch.bool)
     solid[:wall, :] = True
-    solid[ny - wall:, :] = True
+    solid[ny - wall :, :] = True
     psi_w = wall_psi_from_contact_angle(60.0)
-    rho0 = sessile_rho(ny, nx, float(wall - 1), 60.0, math.pi * 9.0 ** 2)
+    rho0 = sessile_rho(ny, nx, float(wall - 1), 60.0, math.pi * 9.0**2)
     rho0 = torch.where(solid, torch.full_like(rho0, RHO_L), rho0)
     z = torch.zeros_like(rho0)
     f = equilibrium(rho0, z, z)

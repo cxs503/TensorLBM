@@ -16,10 +16,10 @@ from tensorlbm import (
     run_rotating_cylinder,
 )
 from tensorlbm.boundaries import (
+    apply_simple_channel_boundaries,
     compute_obstacle_forces,
     cylinder_mask,
     make_channel_wall_mask,
-    apply_simple_channel_boundaries,
 )
 from tensorlbm.d2q9 import equilibrium
 from tensorlbm.solver import collide_mrt, stream

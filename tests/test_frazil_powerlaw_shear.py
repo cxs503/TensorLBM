@@ -31,7 +31,6 @@ from tensorlbm.frazil_powerlaw_shear import (
     relative_viscosity,
 )
 
-
 # ---------------------------------------------------------------------------
 # flow-curve fitting
 # ---------------------------------------------------------------------------
@@ -40,7 +39,7 @@ from tensorlbm.frazil_powerlaw_shear import (
 def test_fit_power_law_recovers_exact_parameters():
     g = np.array([5.0e-4, 1.0e-3, 2.0e-3, 4.0e-3])
     K, n = 0.037, 0.71
-    fit = fit_power_law(g, K * g ** n)
+    fit = fit_power_law(g, K * g**n)
     assert fit["n"] == pytest.approx(n, rel=1e-12)
     assert fit["K"] == pytest.approx(K, rel=1e-12)
     assert fit["r2"] == pytest.approx(1.0, abs=1e-12)
@@ -55,13 +54,13 @@ def test_fit_power_law_newtonian_gives_unit_index():
 
 def test_fit_power_law_guards():
     with pytest.raises(FrazilShearError):
-        fit_power_law([1e-3], [1e-4])                      # single point
+        fit_power_law([1e-3], [1e-4])  # single point
     with pytest.raises(FrazilShearError):
-        fit_power_law([1e-3, 2e-3], [1e-4])                # length mismatch
+        fit_power_law([1e-3, 2e-3], [1e-4])  # length mismatch
     with pytest.raises(FrazilShearError):
-        fit_power_law([0.0, 2e-3], [1e-4, 2e-4])           # non-positive rate
+        fit_power_law([0.0, 2e-3], [1e-4, 2e-4])  # non-positive rate
     with pytest.raises(FrazilShearError):
-        fit_power_law([1e-3, 1e-3], [1e-4, 2e-4])          # degenerate range
+        fit_power_law([1e-3, 1e-3], [1e-4, 2e-4])  # degenerate range
 
 
 def test_fit_power_law_stderr_needs_three_points():
@@ -81,11 +80,11 @@ def test_cluster_has_requested_mass_and_no_overlap(n_primary):
     a = 2.5
     cl = fractal_cluster_cca(n_primary, a, seed=4)
     assert cl.n_primary == n_primary
-    assert abs(float(cl.centres.mean(axis=0).sum())) < 1e-9      # centred
+    assert abs(float(cl.centres.mean(axis=0).sum())) < 1e-9  # centred
     if n_primary > 1:
         d = np.linalg.norm(cl.centres[:, None, :] - cl.centres[None, :, :], axis=2)
         d = d + np.eye(n_primary) * 1e9
-        assert d.min() >= 2 * a - 1e-6                            # touching, not overlapping
+        assert d.min() >= 2 * a - 1e-6  # touching, not overlapping
 
 
 def test_cluster_fractal_dimension_is_open():
@@ -122,7 +121,7 @@ def test_bond_force_anchoring_reproduces_reference_size():
 
 def test_equilibrium_floc_size_follows_inverse_sqrt_radius():
     """``R_eq ~ gamma_dot^-1/2`` -- the shear-limited floc-size law."""
-    a, mu, n_cap = 3.0, 0.2, 1.0e9        # no clip, to see the raw scaling
+    a, mu, n_cap = 3.0, 0.2, 1.0e9  # no clip, to see the raw scaling
     fb = bond_force_from_reference(1.0e-3, a, mu, 4, DEFAULT_DF)
     r1 = equilibrium_floc_size(1.0e-3, radius=a, mu=mu, bond_force=fb, n_cap=n_cap)["radius"]
     r4 = equilibrium_floc_size(4.0e-3, radius=a, mu=mu, bond_force=fb, n_cap=n_cap)["radius"]
@@ -131,9 +130,10 @@ def test_equilibrium_floc_size_follows_inverse_sqrt_radius():
 
 def test_equilibrium_floc_size_clips_and_is_monotone():
     fb = bond_force_from_reference(5.0e-4, 3.0, 0.2, 8, 2.0)
-    sizes = [equilibrium_floc_size(g, radius=3.0, mu=0.2, bond_force=fb, df=2.0,
-                                   n_cap=8)["n_primary"]
-             for g in (5.0e-4, 1.0e-3, 2.0e-3, 8.0e-3)]
+    sizes = [
+        equilibrium_floc_size(g, radius=3.0, mu=0.2, bond_force=fb, df=2.0, n_cap=8)["n_primary"]
+        for g in (5.0e-4, 1.0e-3, 2.0e-3, 8.0e-3)
+    ]
     assert sizes == sorted(sizes, reverse=True)
     assert max(sizes) == 8 and min(sizes) == 1
     assert equilibrium_floc_size(8.0e-3, radius=3.0, mu=0.2, bond_force=fb)["regime"] == "dispersed"
@@ -155,11 +155,11 @@ def test_dispersed_placement_hits_target_without_overlap():
     ps, st = build_suspension(24, 24, 25, 0.15, 2.0, n_primary=1, seed=7, wall_margin=3)
     assert st["n_primaries"] > 0
     assert st["phi_lattice"] <= 0.15 + 1e-6
-    assert st["phi_lattice"] > 0.10            # random sequential addition reaches it
+    assert st["phi_lattice"] > 0.10  # random sequential addition reaches it
     centres = np.array([p.meta["primary_centre"] for p in ps])
     d = np.linalg.norm(centres[:, None, :] - centres[None, :, :], axis=2)
     d = d + np.eye(len(centres)) * 1e9
-    assert d.min() >= 2 * 2.0 - 1e-9           # no crystal overlap
+    assert d.min() >= 2 * 2.0 - 1e-9  # no crystal overlap
 
 
 def test_flocculated_aggregates_are_placed_as_rigid_bodies():
@@ -170,7 +170,7 @@ def test_flocculated_aggregates_are_placed_as_rigid_bodies():
     for p in ps:
         by_centre.setdefault(p.centre, []).append(p)
     sizes = sorted(len(v) for v in by_centre.values())
-    assert max(sizes) > 1                      # at least one multi-primary aggregate
+    assert max(sizes) > 1  # at least one multi-primary aggregate
     assert all(s % 1 == 0 for s in sizes)
     # aggregates are internally touching-but-disjoint: primaries share one centre
     for centre, group in by_centre.items():
@@ -179,13 +179,13 @@ def test_flocculated_aggregates_are_placed_as_rigid_bodies():
 
 def test_hydrodynamic_phi_exceeds_solid_phi_for_open_flocs():
     _, st = build_suspension(32, 32, 33, 0.05, 2.0, n_primary=4, seed=2, wall_margin=3)
-    assert st["hydrodynamic_phi"] > st["phi_lattice"]      # trapped water
+    assert st["hydrodynamic_phi"] > st["phi_lattice"]  # trapped water
     assert 1.6 < st["df_implied_mean"] < 2.4
 
 
 def test_build_suspension_guards():
     with pytest.raises(FrazilShearError):
-        build_suspension(16, 16, 6, 0.1, 2.0, wall_margin=3)   # box too small
+        build_suspension(16, 16, 6, 0.1, 2.0, wall_margin=3)  # box too small
     with pytest.raises(FrazilShearError):
         build_suspension(16, 16, 17, 1.2, 2.0)
 
@@ -222,10 +222,10 @@ def test_lattice_to_si_preserves_the_flow_curve():
     dx, rho, nu_si, nu_lat = 3.0e-4, 1000.0, 1.0e-6, 0.2
     si = lattice_to_si(K_lat, n, dx=dx, rho=rho, nu_si=nu_si, nu_lattice=nu_lat)
     g_lat = 1.5e-3
-    tau_lat = K_lat * g_lat ** n
+    tau_lat = K_lat * g_lat**n
     tau_si_direct = tau_lat * si["tau_scale_Pa"]
     g_si = g_lat / si["dt_s"]
-    assert si["K_SI"] * g_si ** n == pytest.approx(tau_si_direct, rel=1e-12)
+    assert si["K_SI"] * g_si**n == pytest.approx(tau_si_direct, rel=1e-12)
 
 
 # ---------------------------------------------------------------------------
@@ -252,17 +252,21 @@ def test_acceptance_all_pass_on_consistent_synthetic_input():
 
 
 def test_acceptance_zero_control_catches_a_bad_negative_control():
-    dispersed = {"0.0": {"n": 1.05, "K": 0.2, "eta_r": 1.0},
-                 "0.05": {"n": 1.0, "K": 0.2, "eta_r": 1.125},
-                 "0.20": {"n": 1.0, "K": 0.2, "eta_r": 1.84, "phi_lattice": 0.20}}
+    dispersed = {
+        "0.0": {"n": 1.05, "K": 0.2, "eta_r": 1.0},
+        "0.05": {"n": 1.0, "K": 0.2, "eta_r": 1.125},
+        "0.20": {"n": 1.0, "K": 0.2, "eta_r": 1.84, "phi_lattice": 0.20},
+    }
     out = _synthetic_acceptance(dispersed=dispersed)
     assert out["criteria"]["c1_zero_control"]["n_passed"] is False
     assert out["criteria"]["c1_zero_control"]["passed"] is False
 
 
 def test_acceptance_einstein_and_krieger_dougherty_windows():
-    dispersed = {"0.05": {"n": 1.0, "K": 0.2, "eta_r": 1.40},          # 24 % high
-                 "0.20": {"n": 1.0, "K": 0.2, "eta_r": 2.40, "phi_lattice": 0.20}}
+    dispersed = {
+        "0.05": {"n": 1.0, "K": 0.2, "eta_r": 1.40},  # 24 % high
+        "0.20": {"n": 1.0, "K": 0.2, "eta_r": 2.40, "phi_lattice": 0.20},
+    }
     out = _synthetic_acceptance(dispersed=dispersed)
     assert out["criteria"]["c2_dilute_einstein"]["passed"] is False
     assert out["criteria"]["c3_krieger_dougherty"]["passed"] is False
@@ -273,7 +277,9 @@ def test_acceptance_shear_thinning_needs_thin_at_high_concentration_only():
     out = _synthetic_acceptance(flocculated=thin)
     assert out["criteria"]["c4_shear_thinning"]["passed"] is True
     thick = {"0.05": {"n": 1.0, "K": 1.0}, "0.10": {"n": 0.99, "K": 1.0}}
-    assert _synthetic_acceptance(flocculated=thick)["criteria"]["c4_shear_thinning"]["passed"] is False
+    assert (
+        _synthetic_acceptance(flocculated=thick)["criteria"]["c4_shear_thinning"]["passed"] is False
+    )
 
 
 def test_acceptance_reports_undefined_criteria_instead_of_passing_them():
@@ -295,8 +301,17 @@ def test_pure_couette_momentum_budget_closes():
     # pin the thread count: torch's default pool spins on a loaded host, which
     # turns a 5 s smoke case into minutes without changing a single digit
     torch.set_num_threads(min(2, torch.get_num_threads()))
-    r = pure_case(nx=12, ny=12, nz=13, nu=0.2, u_wall=0.01, n_steps=400,
-                  n_warmup=250, sample_every=10, wall_band=3)
+    r = pure_case(
+        nx=12,
+        ny=12,
+        nz=13,
+        nu=0.2,
+        u_wall=0.01,
+        n_steps=400,
+        n_warmup=250,
+        sample_every=10,
+        wall_band=3,
+    )
     ref = 1.0 * r["nu"] * r["gamma_dot"]
     assert r["profile_r2"] > 0.99
     assert abs(r["tau"] / ref - 1.0) < 0.05

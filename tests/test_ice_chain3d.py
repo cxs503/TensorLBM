@@ -15,8 +15,13 @@ import numpy as np
 import pytest
 
 from tensorlbm.ice_chain3d import reference as ref
-from tensorlbm.ice_chain3d.floes import (DEMConfig, FloeDEM, FloeFieldConfig,
-                                         generate_floe_field, audit_floe_field)
+from tensorlbm.ice_chain3d.floes import (
+    DEMConfig,
+    FloeDEM,
+    FloeFieldConfig,
+    audit_floe_field,
+    generate_floe_field,
+)
 from tensorlbm.ice_chain3d.flow import FlowConfig, HullFlow
 from tensorlbm.ice_chain3d.hull import ICE_LEVEL_Z, make_hull
 
@@ -37,13 +42,14 @@ def test_kvlcc2_block_coefficient_gate():
 def test_hull_outline_and_entrance_angle():
     hull = make_hull()
     b = hull.outline(np.array([0.0, 50.0, 115.0, 200.0, 230.0]), ICE_LEVEL_Z)
-    assert b[0] < 1e-6 and b[-1] < 1e-6          # closes at AP and FP
-    assert b[2] == pytest.approx(0.5 * hull.B, rel=1e-3)   # parallel midbody
+    assert b[0] < 1e-6 and b[-1] < 1e-6  # closes at AP and FP
+    assert b[2] == pytest.approx(0.5 * hull.B, rel=1e-3)  # parallel midbody
     assert 5.0 < np.degrees(np.arctan(abs((b[3] - b[4]) / 30.0))) < 90.0
 
 
 def test_signed_distance_sign():
     hull = make_hull()
+
     def phi(x, y, z):
         return float(np.asarray(hull.signed_distance(x, y, z)).ravel()[0])
 
@@ -84,9 +90,11 @@ def test_floe_field_keeps_clear_of_hull(small_field):
 
 def test_floe_field_no_large_overlap(small_field):
     from scipy.spatial import cKDTree
+
     field, _ = small_field
     pairs = cKDTree(np.stack([field.x, field.y], 1)).query_pairs(
-        r=float(field.d.max()), output_type="ndarray")
+        r=float(field.d.max()), output_type="ndarray"
+    )
     if pairs.size == 0:
         return
     i, j = pairs[:, 0], pairs[:, 1]
@@ -100,8 +108,15 @@ def test_floe_field_no_large_overlap(small_field):
 # lattice conservation and convergence
 # ---------------------------------------------------------------------------
 def test_empty_channel_conserves_mass_and_converges():
-    cfg = FlowConfig(n_hull=32, ice_concentration=0.0, re_hull=100.0,
-                     up_m=20.0, down_m=30.0, side_m=10.0, below_m=10.0)
+    cfg = FlowConfig(
+        n_hull=32,
+        ice_concentration=0.0,
+        re_hull=100.0,
+        up_m=20.0,
+        down_m=30.0,
+        side_m=10.0,
+        below_m=10.0,
+    )
     flow = HullFlow(cfg, with_hull=False)
     flow.run(400)
     mb = flow.mass_balance()
@@ -117,8 +132,15 @@ def test_empty_channel_conserves_mass_and_converges():
 
 
 def test_hull_bouzidi_links():
-    cfg = FlowConfig(n_hull=32, ice_concentration=0.0, re_hull=100.0,
-                     up_m=20.0, down_m=30.0, side_m=10.0, below_m=10.0)
+    cfg = FlowConfig(
+        n_hull=32,
+        ice_concentration=0.0,
+        re_hull=100.0,
+        up_m=20.0,
+        down_m=30.0,
+        side_m=10.0,
+        below_m=10.0,
+    )
     flow = HullFlow(cfg)
     n_links = int(np.sum([m.sum() for m in flow.link_mask if m is not None]))
     assert n_links > 50
@@ -128,8 +150,7 @@ def test_hull_bouzidi_links():
 
 
 def test_flow_with_ice_layer_is_finite():
-    cfg = FlowConfig(n_hull=32, re_hull=100.0, up_m=20.0, down_m=30.0,
-                     side_m=10.0, below_m=10.0)
+    cfg = FlowConfig(n_hull=32, re_hull=100.0, up_m=20.0, down_m=30.0, side_m=10.0, below_m=10.0)
     flow = HullFlow(cfg, ice_coverage=np.full((cfg.ny, cfg.nx), 0.6))
     flow.run(200)
     assert np.all(np.isfinite(flow.f))
@@ -186,7 +207,7 @@ def test_gci_recovers_known_order():
     # f(h) = f0 + a h^2 sampled at r = 1.5 -> observed order 2
     f0, a = 10.0, 3.0
     hs = [1.0, 1.5, 2.25]
-    f = [f0 + a * h ** 2 for h in hs]
+    f = [f0 + a * h**2 for h in hs]
     out = ref.gci(f[0], f[1], f[2], r=1.5)
     assert out["valid"]
     assert out["p_apparent"] == pytest.approx(2.0, rel=1e-6)
@@ -194,4 +215,4 @@ def test_gci_recovers_known_order():
     # analytic GCI for this sequence: |(f2-f1)/f1| / (r^p - 1)
     # Roache three-grid safety factor Fs = 1.25 is applied since 2026-11-12
     # (docs/GCI_CONVENTION_AUDIT.md); before that the site reported Fs = 1.
-    assert out["GCI_fine"] == pytest.approx(1.25 * (3.75 / 13.0) / (1.5 ** 2 - 1.0), rel=1e-6)
+    assert out["GCI_fine"] == pytest.approx(1.25 * (3.75 / 13.0) / (1.5**2 - 1.0), rel=1e-6)

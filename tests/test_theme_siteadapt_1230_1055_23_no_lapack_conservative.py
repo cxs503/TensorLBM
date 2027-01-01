@@ -14,7 +14,6 @@ import torch
 
 from tensorlbm import gemm_collision
 
-
 LATTICES = [("D2Q9", 9, 2), ("D3Q19", 19, 3), ("D3Q27", 27, 3)]
 MATRIX_RTOL = 1e-12
 OUTPUT_ATOL = 1e-6
@@ -78,14 +77,10 @@ def test_no_lapack_matrix_matches_lapack_reference(lattice, q, d):
 def test_no_lapack_collision_matches_control_and_preserves_input(lattice, q, d):
     f = _population(q, d)
     original = f.clone()
-    control = gemm_collision.collide_bgk_gemm_mixed_conservative(
-        f, 0.8, lattice=lattice
-    )
+    control = gemm_collision.collide_bgk_gemm_mixed_conservative(f, 0.8, lattice=lattice)
     gemm_collision._conservation_matrices.cache_clear()
     with without_lapack():
-        actual = gemm_collision.collide_bgk_gemm_mixed_conservative(
-            f, 0.8, lattice=lattice
-        )
+        actual = gemm_collision.collide_bgk_gemm_mixed_conservative(f, 0.8, lattice=lattice)
     assert torch.isfinite(actual).all()
     assert float((actual - control).abs().max()) <= OUTPUT_ATOL
     assert torch.equal(f, original)
@@ -100,12 +95,8 @@ def test_no_lapack_route_conserves_mass_and_momentum_for_100_steps(lattice, q, d
     with without_lapack():
         for _ in range(100):
             before = p @ f.reshape(q, -1)
-            f = gemm_collision.collide_bgk_gemm_mixed_conservative(
-                f, 0.8, lattice=lattice
-            )
-            torch.testing.assert_close(
-                p @ f.reshape(q, -1), before, rtol=0, atol=CONSERVATION_ATOL
-            )
+            f = gemm_collision.collide_bgk_gemm_mixed_conservative(f, 0.8, lattice=lattice)
+            torch.testing.assert_close(p @ f.reshape(q, -1), before, rtol=0, atol=CONSERVATION_ATOL)
     final = p @ f.reshape(q, -1)
     relative_drift = float((final - initial).abs().max() / scale)
     assert torch.isfinite(f).all()
@@ -130,11 +121,7 @@ def test_runtime_cache_uses_verified_inverse_helper(monkeypatch):
 
 def test_conservation_builder_has_no_direct_lapack_inverse_call():
     tree = ast.parse(inspect.getsource(gemm_collision._conservation_matrices))
-    calls = {
-        ast.unparse(node.func)
-        for node in ast.walk(tree)
-        if isinstance(node, ast.Call)
-    }
+    calls = {ast.unparse(node.func) for node in ast.walk(tree) if isinstance(node, ast.Call)}
     assert "torch.linalg.inv" not in calls
     assert "inverse_f64" in calls
 

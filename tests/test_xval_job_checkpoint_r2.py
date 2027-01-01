@@ -11,9 +11,9 @@ Two things are asserted that round 1 could not assert:
 
 Fast enough for the default suite (32x32, 200 steps, < 5 s per arm).
 """
+
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
@@ -115,12 +115,16 @@ def test_restart_is_bit_exact_and_shifts_no_exponent(tmp_path):
     sim.checkpoints.finish(sim.step_count, status=STATUS_DONE, reason="test")
 
     assert executed == STEPS  # zero recomputation
-    assert torch.equal(sim.f, base.f), "restart must reproduce the continuous populations bit-exactly"
+    assert torch.equal(sim.f, base.f), (
+        "restart must reproduce the continuous populations bit-exactly"
+    )
     assert float((sim.f - base.f).abs().max()) == 0.0
 
     t_seg = np.array(sorted(seg_trace), float)
     lam_seg = fit_lambda(t_seg, np.array([seg_trace[int(s)] for s in t_seg]), *FIT)
-    assert rel_err_pct(lam_seg, lam_ref) == 0.0, "checkpoint must contribute 0% to the decay exponent"
+    assert rel_err_pct(lam_seg, lam_ref) == 0.0, (
+        "checkpoint must contribute 0% to the decay exponent"
+    )
     assert JobStatusFile(case / "job_status.txt").read().status == STATUS_DONE
 
 
@@ -136,16 +140,22 @@ def test_terminal_states_absorb_and_veto_restart(tmp_path):
     status = JobStatusFile(tmp_path / "job_status.txt")
     status.write(JobStatusRecord(status="new", step=0, reason="created"))
     status.write(JobStatusRecord(status="continue", step=5, reason="seg"), previous=status.read())
-    status.write(JobStatusRecord(status=STATUS_DONE, step=10, reason="done"), previous=status.read())
+    status.write(
+        JobStatusRecord(status=STATUS_DONE, step=10, reason="done"), previous=status.read()
+    )
     with pytest.raises(CheckpointError):
-        status.write(JobStatusRecord(status="continue", step=11, reason="illegal"), previous=status.read())
+        status.write(
+            JobStatusRecord(status="continue", step=11, reason="illegal"), previous=status.read()
+        )
     for terminal in (STATUS_DONE, "failed", STATUS_REACHED_MAX_STEP):
         assert LEGAL_TRANSITIONS[terminal] == frozenset({terminal})
 
 
 def test_reached_max_step_blocks_further_steps(tmp_path):
     sim = tg_sim(N, TAU, U0)
-    state = sim.enable_checkpointing(tmp_path / "cap", interval_hours=1e9, max_steps=40, force_restart=True)
+    state = sim.enable_checkpointing(
+        tmp_path / "cap", interval_hours=1e9, max_steps=40, force_restart=True
+    )
     assert not state.finished
     executed = sim.run_with_checkpointing(100)[0]
     assert executed == 40

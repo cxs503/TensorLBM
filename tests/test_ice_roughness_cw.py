@@ -25,10 +25,10 @@ from tensorlbm.ice_roughness import geometry as geom
 from tensorlbm.ice_roughness import regime_law as rl
 from tensorlbm.ice_roughness import sweep
 
-
 # --------------------------------------------------------------------------
 # geometry
 # --------------------------------------------------------------------------
+
 
 def test_keel_roughness_rms_and_spacing():
     depths = [2.0, 3.0, 1.8, 4.0]
@@ -75,6 +75,7 @@ def test_rib_geometry_rejects_unresolved_ks():
 # regime law
 # --------------------------------------------------------------------------
 
+
 def test_delta_u_plus_three_regimes():
     k0 = 4.0
     # hydraulically smooth: dU+ grows linearly with ks+ and vanishes
@@ -103,8 +104,8 @@ def test_nikuradse_calibration():
         got = rl.nikuradse_delta_u_plus(ks)
         errors.append(got - expected)
         assert got >= expected
-    assert errors[0] == pytest.approx(0.0925, abs=5e-3)          # 1.2% at ks+=100
-    assert errors[2] < 5e-3                                       # <0.05% at ks+=1e4
+    assert errors[0] == pytest.approx(0.0925, abs=5e-3)  # 1.2% at ks+=100
+    assert errors[2] < 5e-3  # <0.05% at ks+=1e4
     assert rl.equivalent_sand_grain_ratio(rl.K0_NIKURADSE) == pytest.approx(1.0)
 
 
@@ -168,8 +169,8 @@ def test_interpolate_law_is_monotone_in_log_space():
         k0 = rl.interpolate_law(lam, laws).k0
         assert k0 > prev
         prev = k0
-    assert rl.interpolate_law(1.0, laws).k0 == pytest.approx(2.0)      # clamped low
-    assert rl.interpolate_law(50.0, laws).k0 == pytest.approx(12.0)    # clamped high
+    assert rl.interpolate_law(1.0, laws).k0 == pytest.approx(2.0)  # clamped low
+    assert rl.interpolate_law(50.0, laws).k0 == pytest.approx(12.0)  # clamped high
 
 
 def test_solve_friction_velocity_is_self_consistent():
@@ -179,14 +180,16 @@ def test_solve_friction_velocity_is_self_consistent():
     assert sol["ks_plus"] == pytest.approx(0.35 * u_tau / rl.NU_WATER, rel=1e-12)
     assert sol["C_w"] == pytest.approx((u_tau / 0.1) ** 2, rel=1e-12)
     # the log law it came from
-    rhs = math.log(rl.DEFAULT_REFERENCE_HEIGHT_M * u_tau / rl.NU_WATER) + \
-        rl.KAPPA * (rl.B_SMOOTH - law.delta_u_plus(sol["ks_plus"]))
+    rhs = math.log(rl.DEFAULT_REFERENCE_HEIGHT_M * u_tau / rl.NU_WATER) + rl.KAPPA * (
+        rl.B_SMOOTH - law.delta_u_plus(sol["ks_plus"])
+    )
     assert u_tau == pytest.approx(rl.KAPPA * 0.1 / rhs, rel=1e-8)
 
 
 # --------------------------------------------------------------------------
 # free drift / back-fill
 # --------------------------------------------------------------------------
+
 
 def test_free_drift_balance_and_monotonicity():
     env = fd.DriftEnvironment()
@@ -216,15 +219,23 @@ def test_amplification_backfill_fixed_point():
     sol = fd.drift_with_roughness_amplification(env, 0.35, law)
     assert sol["amplification"] >= 1.0
     # the amplification is the log-law ratio at the matched reference height
-    z_plus = sol["environment"]["z_ref_m"] * math.sqrt(sol["C_w"]) * sol["drift_speed_m_s"] / \
-        sol["environment"]["nu_water"]
-    assert sol["amplification"] == pytest.approx(law.cw_amplification(sol["ks_plus"], z_plus), rel=1e-6)
+    z_plus = (
+        sol["environment"]["z_ref_m"]
+        * math.sqrt(sol["C_w"])
+        * sol["drift_speed_m_s"]
+        / sol["environment"]["nu_water"]
+    )
+    assert sol["amplification"] == pytest.approx(
+        law.cw_amplification(sol["ks_plus"], z_plus), rel=1e-6
+    )
     assert sol["C_w"] == pytest.approx(fd.CW_SMOOTH_REFERENCE * sol["amplification"], rel=1e-6)
     # k_s^+ is consistent with the converged drag and drift speed
     assert sol["ks_plus"] == pytest.approx(
-        0.35 * math.sqrt(sol["C_w"]) * sol["drift_speed_m_s"] / env.nu_water, rel=1e-6)
+        0.35 * math.sqrt(sol["C_w"]) * sol["drift_speed_m_s"] / env.nu_water, rel=1e-6
+    )
     assert sol["angle_error_deg"] == pytest.approx(
-        abs(sol["drift_angle_deg"] - fd.NANSEN_DRIFT_ANGLE_DEG))
+        abs(sol["drift_angle_deg"] - fd.NANSEN_DRIFT_ANGLE_DEG)
+    )
     # rougher underside (smaller k0 = closer to sand) drifts straighter
     rough = fd.drift_with_roughness_amplification(env, 0.35, rl.ThreeZoneLaw(5.0, 1.0))
     assert rough["drift_angle_deg"] < sol["drift_angle_deg"]
@@ -234,13 +245,14 @@ def test_amplification_backfill_fixed_point():
 # campaign table
 # --------------------------------------------------------------------------
 
+
 def test_campaign_table_shape():
     cases = sweep.campaign_cases("campaign")
     rough = [c for c in cases if c.kind == "rough"]
     sand = [c for c in rough if c.morphology == "sand"]
     ribs = [c for c in rough if c.morphology == "ribs"]
-    assert len(ribs) == 15          # 5 ks+ x 3 lambda/ks
-    assert len(sand) == 5           # Nikuradse control group
+    assert len(ribs) == 15  # 5 ks+ x 3 lambda/ks
+    assert len(sand) == 5  # Nikuradse control group
     assert len([c for c in cases if c.kind == "smooth"]) == 5
     assert {c.lambda_over_ks for c in ribs} == set(geom.LAMBDA_OVER_KS_LEVELS)
     # one fixed geometry per group: k_s in lattice nodes does not vary within a group
@@ -273,18 +285,27 @@ def test_run_case_records_are_aggregatable(tmp_path):
 
     def fake(case, cf, ks_plus, d_profile, log_valid=True, b=4.0):
         return {
-            "case": case.to_json(), "cf": cf, "ks_plus": ks_plus, "re_tau": case.re_tau,
-            "u_plus_bulk": math.sqrt(2.0 / cf), "u_tau": 0.012, "h_eff": case.h_eff_estimate,
-            "dy_plus": case.re_tau / case.h_eff_estimate, "ks_nodes": case.ks_nodes,
+            "case": case.to_json(),
+            "cf": cf,
+            "ks_plus": ks_plus,
+            "re_tau": case.re_tau,
+            "u_plus_bulk": math.sqrt(2.0 / cf),
+            "u_tau": 0.012,
+            "h_eff": case.h_eff_estimate,
+            "dy_plus": case.re_tau / case.h_eff_estimate,
+            "ks_nodes": case.ks_nodes,
             "log_fit": {"b": b} if log_valid else None,
             "log_window": {"n_points": 5 if log_valid else 0},
-            "wall_seconds": 1.0, "backend": "fake",
+            "wall_seconds": 1.0,
+            "backend": "fake",
         }
 
     cases = sweep.campaign_cases("campaign")
     for case in cases:
         if case.kind == "smooth":
-            rec = fake(case, rl.cf_channel_smooth_reference(case.re_tau), 0.0, 0.0, log_valid=False, b=5.2)
+            rec = fake(
+                case, rl.cf_channel_smooth_reference(case.re_tau), 0.0, 0.0, log_valid=False, b=5.2
+            )
         else:
             k0 = 4.0 if case.morphology == "ribs" else rl.K0_NIKURADSE
             ks_plus = case.ks_nodes * case.re_tau / case.h_eff_estimate
@@ -308,6 +329,7 @@ def test_run_case_records_are_aggregatable(tmp_path):
 # --------------------------------------------------------------------------
 # engine anchors (native back-end)
 # --------------------------------------------------------------------------
+
 
 def _native_ready() -> bool:
     from tensorlbm.rough_channel3d_native import native_available
@@ -335,9 +357,19 @@ def test_native_laminar_poiseuille_anchor():
     h, u_tau, re_tau = 10, 0.02, 10.0
     steps = 17000
     cfg = RoughChannelConfig(
-        nx=h, ny=h, nz=2 * h + 2, re_tau=re_tau, u_tau=u_tau,
-        steps=steps, warmup=steps // 3, sample_interval=10, threads=2,
-        use_compile=False, init_scale=0.5, noise_amplitude=0.0, smagorinsky_cs=0.0,
+        nx=h,
+        ny=h,
+        nz=2 * h + 2,
+        re_tau=re_tau,
+        u_tau=u_tau,
+        steps=steps,
+        warmup=steps // 3,
+        sample_interval=10,
+        threads=2,
+        use_compile=False,
+        init_scale=0.5,
+        noise_amplitude=0.0,
+        smagorinsky_cs=0.0,
     )
     rec = run_rough_channel_native(cfg, None, smooth_b_reference=5.2)
     # laminar plane-Poiseuille: U_b^+ = Re_tau/3 (u_tau^2 = g h_eff); the

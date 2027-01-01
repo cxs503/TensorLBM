@@ -71,6 +71,7 @@ def test_gci_from_levels_scales_with_coarse_level(mod):
 
 def test_sd_matches_statistics(mod):
     import statistics
+
     v = [1.0, 2.0, 4.0, 8.0, 3.0]
     assert math.isclose(mod._sd(v), statistics.stdev(v), rel_tol=1e-12)
 
@@ -78,12 +79,14 @@ def test_sd_matches_statistics(mod):
 # ------------------------------ artifact tests ----------------------------- #
 def test_geometry_gate_reproduced(payload):
     r = payload["platform_kernel"]["geometry_gate_residual_pct"]
-    assert 2.45 < r < 2.55 and r < 3.0     # reproduces #5200/#5204 (+2.50 %)
+    assert 2.45 < r < 2.55 and r < 3.0  # reproduces #5200/#5204 (+2.50 %)
 
 
 def test_every_uncertainty_is_defensible(payload):
-    for scope, block in (("A", payload["A_timestep_refinement"]["gci"]),
-                         ("C", payload["C_repo_linear_kernel_containment"]["gci"])):
+    for scope, block in (
+        ("A", payload["A_timestep_refinement"]["gci"]),
+        ("C", payload["C_repo_linear_kernel_containment"]["gci"]),
+    ):
         for key, g in block.items():
             if not g.get("applicable"):
                 assert g.get("fallback_reason"), f"{scope}:{key} withheld without reason"

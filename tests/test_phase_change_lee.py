@@ -138,9 +138,7 @@ def test_lee_gas_fraction_increment_signs() -> None:
 @pytest.mark.parametrize("dT", [0.02, 0.05, 0.10])
 @pytest.mark.parametrize("n", [512, 1024])
 def test_planar_growth_follows_stefan_law(dT: float, n: int) -> None:
-    r = run_planar_stefan(
-        n=n, dT=dT, dt_steps=8000, alpha=ALPHA, sample_every=400, seed=0
-    )
+    r = run_planar_stefan(n=n, dT=dT, dt_steps=8000, alpha=ALPHA, sample_every=400, seed=0)
     # sqrt(t) scaling
     assert abs(r.exponent() - 0.5) < 0.05
     # growth coefficient against the exact one-phase planar solution
@@ -159,9 +157,7 @@ def test_planar_growth_follows_stefan_law(dT: float, n: int) -> None:
 def test_planar_grid_convergence() -> None:
     coeffs = []
     for n in (512, 1024):
-        r = run_planar_stefan(
-            n=n, dT=0.05, dt_steps=6000, alpha=ALPHA, sample_every=300, seed=0
-        )
+        r = run_planar_stefan(n=n, dT=0.05, dt_steps=6000, alpha=ALPHA, sample_every=300, seed=0)
         coeffs.append(r.coefficient())
     assert abs(coeffs[1] / coeffs[0] - 1.0) < 0.05
 
@@ -173,8 +169,13 @@ def test_planar_grid_convergence() -> None:
 @pytest.mark.parametrize("n", [64, 96])
 def test_bubble_growth_scaling_and_coefficient(dT: float, n: int) -> None:
     r = run_bubble_growth(
-        n=n, dT=dT, dt_steps=1200, alpha=ALPHA, radius0=4.0,
-        sample_every=60, seed=0,
+        n=n,
+        dT=dT,
+        dt_steps=1200,
+        alpha=ALPHA,
+        radius0=4.0,
+        sample_every=60,
+        seed=0,
     )
     # 2-D bubble: the growth exponent is measured at 0.67-0.76 over the
     # affordable window (finite domain + one-cell front jumps + the slow
@@ -188,9 +189,7 @@ def test_bubble_growth_scaling_and_coefficient(dT: float, n: int) -> None:
 
 def test_planar_interface_saturation_criterion() -> None:
     """C3 in the regime where the 1e-3 criterion is met (planar, small Ja)."""
-    r = run_planar_stefan(
-        n=1024, dT=0.02, dt_steps=12000, alpha=ALPHA, sample_every=400, seed=0
-    )
+    r = run_planar_stefan(n=1024, dT=0.02, dt_steps=12000, alpha=ALPHA, sample_every=400, seed=0)
     assert r.interface_saturation_fraction() >= 0.95
     assert r.interface_saturation_max() < 1e-3
 
@@ -201,9 +200,7 @@ def test_bubble_interface_temperature_is_close_to_saturation() -> None:
     This is the documented honest-FAIL of the node (C3 on the bubble), so the
     test pins the *measured* level instead of a criterion it does not meet.
     """
-    r = run_bubble_growth(
-        n=96, dT=0.2, dt_steps=1200, alpha=ALPHA, sample_every=60, seed=0
-    )
+    r = run_bubble_growth(n=96, dT=0.2, dt_steps=1200, alpha=ALPHA, sample_every=60, seed=0)
     assert 1e-4 < r.interface_saturation_max() < 5e-2
 
 
@@ -223,9 +220,7 @@ def test_negative_control_no_growth_without_source() -> None:
 def test_seed_dispersion_small() -> None:
     coeffs = []
     for seed in (0, 1, 2):
-        r = run_bubble_growth(
-            n=64, dT=0.2, dt_steps=800, alpha=ALPHA, sample_every=40, seed=seed
-        )
+        r = run_bubble_growth(n=64, dT=0.2, dt_steps=800, alpha=ALPHA, sample_every=40, seed=seed)
         coeffs.append(r.coefficient())
     coeffs = np.asarray(coeffs)
     assert coeffs.std(ddof=1) / coeffs.mean() < 0.05
@@ -248,5 +243,5 @@ def test_thermal_lbe_diffusion_matches_erfc() -> None:
     eta = (x - i0) / (2.0 * math.sqrt(ALPHA * 1200))
     ana = 0.5 * erfc(-eta)
     # compare only inside the diffusion window, away from the Dirichlet ends
-    mask = (np.abs(x - i0) < 100.0)
+    mask = np.abs(x - i0) < 100.0
     assert np.max(np.abs(sim.T[mask] - ana[mask])) < 0.02

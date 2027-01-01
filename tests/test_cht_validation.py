@@ -13,7 +13,6 @@ All tests are programmatic (no hand-copied numbers).
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -26,10 +25,14 @@ from tensorlbm.cht_validation import (
     check_flux_closure,
     run_erf_penetration,
 )
-from tensorlbm.conjugate_ht import CHTConfig, CHTState, apply_cht_interface, cht_solid_diffusion_step
+from tensorlbm.conjugate_ht import (
+    CHTConfig,
+    CHTState,
+    apply_cht_interface,
+    cht_solid_diffusion_step,
+)
 from tensorlbm.d2q9 import equilibrium, macroscopic
 from tensorlbm.thermal import equilibrium_thermal, macroscopic_thermal
-
 
 # ---------------------------------------------------------------------------
 # C1: 1D Composite Wall – Series Thermal Resistance
@@ -43,9 +46,15 @@ class TestC1_CompositeWall:
         """Verify analytical composite wall solution is correct."""
         x = torch.arange(30, dtype=torch.float32)
         T = analytical_composite_wall(
-            x, h_water=10.0, t_s=5.0, t_i=15.0,
-            k_f=1.0, k_s=10.0, k_i=0.1,
-            T_hot=1.0, T_cold=0.0,
+            x,
+            h_water=10.0,
+            t_s=5.0,
+            t_i=15.0,
+            k_f=1.0,
+            k_s=10.0,
+            k_i=0.1,
+            T_hot=1.0,
+            T_cold=0.0,
         )
         assert T[0].item() == pytest.approx(1.0, abs=0.01)
         assert T[-1].item() == pytest.approx(0.0, abs=0.01)
@@ -57,8 +66,11 @@ class TestC1_CompositeWall:
 
         # Quick run with small domain
         result = run_1d_composite_wall(
-            N_fluid=5, N_steel=3, N_insul=8,
-            n_steps=2000, device="cpu",
+            N_fluid=5,
+            N_steel=3,
+            N_insul=8,
+            n_steps=2000,
+            device="cpu",
         )
         T = result["T_profile"]
         assert T[0].item() > 0.9  # hot wall
@@ -76,8 +88,12 @@ class TestC2_ErfPenetration:
     @pytest.fixture(scope="class")
     def erf_result(self):
         return run_erf_penetration(
-            N=60, n_steps=2000, alpha_lu=0.1,
-            T_surface=1.0, T_initial=0.0, device="cpu",
+            N=60,
+            n_steps=2000,
+            alpha_lu=0.1,
+            T_surface=1.0,
+            T_initial=0.0,
+            device="cpu",
         )
 
     def test_c2_surface_bc(self, erf_result):
@@ -87,7 +103,7 @@ class TestC2_ErfPenetration:
     def test_c2_far_field(self, erf_result):
         T = erf_result["T_profile"]
         N = len(T)
-        far_field = T[int(0.7 * N):]
+        far_field = T[int(0.7 * N) :]
         assert float(far_field.mean().item()) < 0.05
 
     def test_c2_vs_analytical(self, erf_result):
@@ -114,9 +130,7 @@ class TestC2_ErfPenetration:
         max_error = float((torch.abs(T_sim_p - T_ana_p) / dT_range).max().item())
 
         # Relaxed criterion due to boundary effects in finite domain
-        assert max_error < 0.15, (
-            f"C2: max relative error = {max_error:.4f}"
-        )
+        assert max_error < 0.15, f"C2: max relative error = {max_error:.4f}"
 
 
 # ---------------------------------------------------------------------------
@@ -164,6 +178,7 @@ class TestC5_FluxClosure:
     def test_c5_flux_closure_basic(self):
         """Interface coupling should reduce temperature jump at interface cells."""
         import torch.nn.functional as F
+
         T_fluid = torch.zeros(20, 20)
         T_solid = torch.ones(20, 20)
         mask_solid = torch.zeros(20, 20, dtype=torch.bool)
@@ -172,9 +187,12 @@ class TestC5_FluxClosure:
         # Detect interface fluid cells
         kernel = torch.ones(1, 1, 3, 3, dtype=torch.float32)
         kernel[0, 0, 1, 1] = 0.0
-        neighbour_solid = F.conv2d(
-            mask_solid.float().unsqueeze(0).unsqueeze(0), kernel, padding=1
-        ).squeeze(0).squeeze(0) > 0.0
+        neighbour_solid = (
+            F.conv2d(mask_solid.float().unsqueeze(0).unsqueeze(0), kernel, padding=1)
+            .squeeze(0)
+            .squeeze(0)
+            > 0.0
+        )
         is_interface_fluid = neighbour_solid & ~mask_solid
 
         # Before coupling: interface fluid cells have T=0, solid has T=1
@@ -182,9 +200,11 @@ class TestC5_FluxClosure:
 
         # After coupling: interface temperatures should be closer
         T_f_new, T_s_new = apply_cht_interface(T_fluid, T_solid, mask_solid, k_ratio=5.0)
-        
+
         if is_interface_fluid.any():
-            T_jump_after = float((T_s_new[is_interface_fluid] - T_f_new[is_interface_fluid]).abs().mean().item())
+            T_jump_after = float(
+                (T_s_new[is_interface_fluid] - T_f_new[is_interface_fluid]).abs().mean().item()
+            )
             # With k_ratio=5, interface T = (T_f + 5*T_s)/6 = 5/6 for fluid, 5/6 for solid
             # So jump should be small
             assert T_jump_after < 0.2, f"Interface jump after coupling: {T_jump_after}"
@@ -198,7 +218,9 @@ class TestC5_FluxClosure:
         mask_solid[5:7, 5:7] = True
 
         T_f_low, _ = apply_cht_interface(T_fluid.clone(), T_solid.clone(), mask_solid, k_ratio=1.0)
-        T_f_high, _ = apply_cht_interface(T_fluid.clone(), T_solid.clone(), mask_solid, k_ratio=100.0)
+        T_f_high, _ = apply_cht_interface(
+            T_fluid.clone(), T_solid.clone(), mask_solid, k_ratio=100.0
+        )
 
         assert T_f_high.max().item() > T_f_low.max().item()
 
@@ -242,7 +264,9 @@ class TestC6_NegativeControls:
         mask_solid[5:7, 5:7] = True
 
         T_f_low, _ = apply_cht_interface(T_fluid.clone(), T_solid.clone(), mask_solid, k_ratio=1.0)
-        T_f_high, _ = apply_cht_interface(T_fluid.clone(), T_solid.clone(), mask_solid, k_ratio=100.0)
+        T_f_high, _ = apply_cht_interface(
+            T_fluid.clone(), T_solid.clone(), mask_solid, k_ratio=100.0
+        )
 
         assert T_f_high.max().item() > T_f_low.max().item()
 
@@ -250,8 +274,12 @@ class TestC6_NegativeControls:
         """Pure solid diffusion matches analytical solution."""
         N = 60
         result = run_erf_penetration(
-            N=N, n_steps=2000, alpha_lu=0.1,
-            T_surface=1.0, T_initial=0.0, device="cpu",
+            N=N,
+            n_steps=2000,
+            alpha_lu=0.1,
+            T_surface=1.0,
+            T_initial=0.0,
+            device="cpu",
         )
         T_sim = result["T_profile"]
         x_lu = result["x_lu"]

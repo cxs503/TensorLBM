@@ -10,8 +10,8 @@ Run with ``pytest tests/test_xval_no_mcmp_two_phase.py -q`` (≈20 s, CPU).
 
 from __future__ import annotations
 
-import torch
 import pytest
+import torch
 
 from tensorlbm.multiphase import (
     collide_sc_single_component,

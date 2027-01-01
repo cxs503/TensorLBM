@@ -91,26 +91,56 @@ def test_inversion_is_monotone() -> None:
 
 def test_wall_model_requires_les_branch() -> None:
     with pytest.raises(ValueError, match="wall model needs the LES branch"):
-        LESChannel(LESChannelConfig(
-            nx=16, nz=12, ny=12, re_tau=180.0, u_tau=0.01, steps=10, warmup_steps=5,
-            smagorinsky_cs=0.0, wall_model="spalding",
-        ))
+        LESChannel(
+            LESChannelConfig(
+                nx=16,
+                nz=12,
+                ny=12,
+                re_tau=180.0,
+                u_tau=0.01,
+                steps=10,
+                warmup_steps=5,
+                smagorinsky_cs=0.0,
+                wall_model="spalding",
+            )
+        )
 
 
 def test_unknown_wall_model_rejected() -> None:
     with pytest.raises(ValueError, match="wall_model must be"):
-        LESChannel(LESChannelConfig(
-            nx=16, nz=12, ny=12, re_tau=180.0, u_tau=0.01, steps=10, warmup_steps=5,
-            smagorinsky_cs=0.12, wall_model="k-omega",
-        ))
+        LESChannel(
+            LESChannelConfig(
+                nx=16,
+                nz=12,
+                ny=12,
+                re_tau=180.0,
+                u_tau=0.01,
+                steps=10,
+                warmup_steps=5,
+                smagorinsky_cs=0.12,
+                wall_model="k-omega",
+            )
+        )
 
 
 def _tiny_config(**overrides) -> LESChannelConfig:
     base = dict(
-        nx=16, nz=12, ny=12, re_tau=180.0, u_tau=0.01, steps=120, warmup_steps=40,
-        sample_interval=10, report_interval=10 ** 9, smagorinsky_cs=0.12,
-        perturbation_amplitude=0.35, dtype="float32", wall_origin=0.5,
-        wall_scheme="interpolated", seed=7, label="wm-smoke",
+        nx=16,
+        nz=12,
+        ny=12,
+        re_tau=180.0,
+        u_tau=0.01,
+        steps=120,
+        warmup_steps=40,
+        sample_interval=10,
+        report_interval=10**9,
+        smagorinsky_cs=0.12,
+        perturbation_amplitude=0.35,
+        dtype="float32",
+        wall_origin=0.5,
+        wall_scheme="interpolated",
+        seed=7,
+        label="wm-smoke",
     )
     base.update(overrides)
     return LESChannelConfig(**base)

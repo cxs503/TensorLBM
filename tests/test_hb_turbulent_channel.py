@@ -10,7 +10,6 @@ Tests cover:
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 import pytest
@@ -50,11 +49,12 @@ class TestHBAnalyticalSolutions:
 
         # Newtonian: u(y) = G/(2*mu) * y * (2h - y)
         u_newton = G / (2 * K) * y * (2 * h - y)
-        U_mean_newton = G * h ** 2 / (3 * K)
+        U_mean_newton = G * h**2 / (3 * K)
 
         # Check mean velocity matches
-        assert abs(U_mean - U_mean_newton) / U_mean_newton < 1e-10, \
+        assert abs(U_mean - U_mean_newton) / U_mean_newton < 1e-10, (
             f"U_mean mismatch: {U_mean} vs {U_mean_newton}"
+        )
 
         # Check profile shape (allow for small numerical differences)
         l2_error = np.sqrt(np.mean((u - u_newton) ** 2)) / u_newton.max()
@@ -132,8 +132,7 @@ class TestMetznerReedFramework:
         for n in [0.5, 0.8, 1.0, 1.2]:
             f = dodge_metzner_laminar(n) / Re_MR
             f_Re = f * Re_MR
-            assert abs(f_Re - 24.0) < 1e-10, \
-                f"f*Re_MR = {f_Re} for n={n}, expected 24"
+            assert abs(f_Re - 24.0) < 1e-10, f"f*Re_MR = {f_Re} for n={n}, expected 24"
 
     def test_turbulent_friction_factor_decreases_with_n(self):
         """For fixed Re_MR, f should decrease with n (shear-thinning)."""
@@ -169,7 +168,7 @@ class TestYieldNumberSpace:
         tau_y = 1e-4
         rho = 1.0
         u_tau = 0.006
-        Y = tau_y / (rho * u_tau ** 2)
+        Y = tau_y / (rho * u_tau**2)
         assert Y > 0, "Y should be positive"
         assert abs(Y - 2.78) < 0.1, f"Y = {Y}, expected ~2.78"
 
@@ -188,9 +187,14 @@ class TestViscoplasticChannelSolver:
         from tensorlbm.viscoplastic_channel3d import ViscoplasticChannelConfig
 
         cfg = ViscoplasticChannelConfig(
-            nx=32, ny=16, nz=32,
-            tau_y=1e-5, K=0.02, n=0.8,
-            re_tau=100.0, u_tau=0.005,
+            nx=32,
+            ny=16,
+            nz=32,
+            tau_y=1e-5,
+            K=0.02,
+            n=0.8,
+            re_tau=100.0,
+            u_tau=0.005,
         )
         cfg.validate()  # should not raise
 
@@ -207,10 +211,12 @@ class TestViscoplasticChannelSolver:
         from tensorlbm.viscoplastic_channel3d import ViscoplasticChannelConfig
 
         cfg = ViscoplasticChannelConfig(
-            tau_y=1e-4, rho=1.0, u_tau=0.006,
+            tau_y=1e-4,
+            rho=1.0,
+            u_tau=0.006,
         )
         Y = cfg.yield_number
-        expected = 1e-4 / (1.0 * 0.006 ** 2)
+        expected = 1e-4 / (1.0 * 0.006**2)
         assert abs(Y - expected) < 1e-10
 
 

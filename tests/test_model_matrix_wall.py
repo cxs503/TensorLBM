@@ -152,7 +152,9 @@ def _run_custom(ny: int, wall_fn, steps: int = 3000, g: float = G):
 
 def test_negative_control_free_slip_wall_is_rejected():
     """A free-slip (specular) wall must fail the no-slip gate."""
-    rel_l2, offset = _run_custom(10, lambda f, s: free_slip_cells_3d(f, s, axis=1) if False else free_slip_cells_3d(f, s))
+    rel_l2, offset = _run_custom(
+        10, lambda f, s: free_slip_cells_3d(f, s, axis=1) if False else free_slip_cells_3d(f, s)
+    )
     assert rel_l2 > 3.0 or abs(offset) > 0.15, (rel_l2, offset)
 
 

@@ -16,6 +16,7 @@ import torch
 from tensorlbm.theme_adapp_1229_2117_11_wall_field_ad import (
     differentiable_solve_u_tau_field,
 )
+
 ROOT = Path(__file__).resolve().parents[1]
 PROBE_PATH = ROOT / "tools" / "theme-adapp-1230-1745-27_wall_low_speed_probe.py"
 SPEC = importlib.util.spec_from_file_location("wall_low_speed_probe", PROBE_PATH)
@@ -100,9 +101,7 @@ def test_ordinary_forward_is_bitwise_unchanged(result: dict) -> None:
 def test_zero_velocity_keeps_zero_output_and_gradients() -> None:
     u = torch.zeros(3, dtype=torch.float64, requires_grad=True)
     nu_floor = torch.tensor(2.0e-4, dtype=torch.float64, requires_grad=True)
-    output = differentiable_solve_u_tau_field(
-        u, 2.0, 1.0e-4, nu_floor=nu_floor, law="spalding"
-    )
+    output = differentiable_solve_u_tau_field(u, 2.0, 1.0e-4, nu_floor=nu_floor, law="spalding")
     gradients = torch.autograd.grad(output.sum(), (u, nu_floor))
     assert torch.equal(output, torch.zeros_like(output))
     assert torch.count_nonzero(gradients[0]) == 0

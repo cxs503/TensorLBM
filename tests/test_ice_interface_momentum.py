@@ -16,15 +16,15 @@ import numpy as np
 import pytest
 
 from tensorlbm.ice_interface_momentum import (
+    CS2,
     CX,
     CY,
-    CS2,
-    W,
     ConservationGates,
     Disk,
     HalfPlane,
     IceInterfaceChannel,
     InterfaceSet,
+    W,
     _gates_for,
     run_couette_moving_wall,
     run_disk_momentum_budget,
@@ -49,7 +49,7 @@ def test_wetted_fraction_flat_wall_subgrid_position():
     # total water area = sum of alpha = 8 rows - 3.75 = 4.25 per column
     assert alpha.sum() / 6 == pytest.approx(8 - 3.75, rel=1e-2)
     # chi of the vertical link through the interface must be fractional
-    chi_up = geo["chi"][2]   # direction (0, 1)
+    chi_up = geo["chi"][2]  # direction (0, 1)
     assert 0.0 < chi_up[3, 0] < 1.0
     w = geo["w"]
     assert np.all(w <= 1.0) and np.all(w >= 0.0)
@@ -74,7 +74,7 @@ def test_wetted_fraction_staircase_limit():
     iface = InterfaceSet().add(HalfPlane((0.0, 1.0), (0.0, 3.0)))
     geo = subgrid_wetted_fraction(iface, nx=4, ny=6)
     chi = geo["chi"]
-    for k in (2, 4):                      # (0, 1) and (0, -1)
+    for k in (2, 4):  # (0, 1) and (0, -1)
         vals = chi[k]
         iface_frac = (vals > 0) & (vals < 1)
         # a face-aligned wall cuts the straddling link exactly in half
@@ -136,22 +136,29 @@ def test_corner_links_change_the_force_but_not_the_gate():
     this keeps the negative result in the audit trail: mask completeness must be
     checked against a reference force, not against a conservation identity.
     """
-    iface = InterfaceSet().add(
-        HalfPlane((0.0, 1.0), (0.0, 1.37), u_wall=(0.05, 0.0))
-    ).add(HalfPlane((0.0, -1.0), (0.0, 14.63)))
+    iface = (
+        InterfaceSet()
+        .add(HalfPlane((0.0, 1.0), (0.0, 1.37), u_wall=(0.05, 0.0)))
+        .add(HalfPlane((0.0, -1.0), (0.0, 14.63)))
+    )
     forces = {}
     gates = {}
     for corner in (True, False):
         ch = IceInterfaceChannel(iface, 18, 8, 0.8, corner_links=corner)
-        s0 = (ch.mass(), ch.momentum(), ch.angular_momentum(),
-              ch.kinetic_energy(), ch.lattice_energy())
+        s0 = (
+            ch.mass(),
+            ch.momentum(),
+            ch.angular_momentum(),
+            ch.kinetic_energy(),
+            ch.lattice_energy(),
+        )
         for _ in range(200):
             ch.step()
         forces[corner] = float(ch.force(0)[0])
         gates[corner] = _gates_for(ch, *s0)
     assert gates[True]["c2_momentum"]["rel"] < 1e-9
-    assert gates[False]["c2_momentum"]["rel"] < 1e-9   # identity survives ...
-    assert abs(forces[True] - forces[False]) > 1e-6     # ... the force does not
+    assert gates[False]["c2_momentum"]["rel"] < 1e-9  # identity survives ...
+    assert abs(forces[True] - forces[False]) > 1e-6  # ... the force does not
 
 
 def test_disk_floe_momentum_budget():
@@ -167,9 +174,11 @@ def test_ledger_books_the_moving_interface_mass_flux():
     """The moving-wall mass injection must appear in the ledger (not vanish)."""
     yb, yt, U = 1.37, 14.63, 0.06
     ny = int(np.ceil(yt)) + 3
-    iface = InterfaceSet().add(
-        HalfPlane((0.0, 1.0), (0.0, yb), u_wall=(U, 0.0))
-    ).add(HalfPlane((0.0, -1.0), (0.0, yt)))
+    iface = (
+        InterfaceSet()
+        .add(HalfPlane((0.0, 1.0), (0.0, yb), u_wall=(U, 0.0)))
+        .add(HalfPlane((0.0, -1.0), (0.0, yt)))
+    )
     ch = IceInterfaceChannel(iface, ny, 6, 0.8)
     m0 = ch.mass()
     for _ in range(300):
@@ -188,9 +197,17 @@ def test_gate_thresholds_are_the_contract():
     assert g.tol_momentum == 1e-9
     assert g.tol_angular == 1e-9
     assert g.tol_energy == 1e-2
-    ok = g.evaluate(c1_mass=dict(rel=1e-12), c2_momentum=dict(rel=1e-12),
-                    c3_angular=dict(rel=1e-12), c4_energy=dict(rel=1e-3))
+    ok = g.evaluate(
+        c1_mass=dict(rel=1e-12),
+        c2_momentum=dict(rel=1e-12),
+        c3_angular=dict(rel=1e-12),
+        c4_energy=dict(rel=1e-3),
+    )
     assert ok["all_passed"] is True
-    bad = g.evaluate(c1_mass=dict(rel=1e-4), c2_momentum=dict(rel=1e-12),
-                     c3_angular=dict(rel=1e-12), c4_energy=dict(rel=1e-3))
+    bad = g.evaluate(
+        c1_mass=dict(rel=1e-4),
+        c2_momentum=dict(rel=1e-12),
+        c3_angular=dict(rel=1e-12),
+        c4_energy=dict(rel=1e-3),
+    )
     assert bad["all_passed"] is False

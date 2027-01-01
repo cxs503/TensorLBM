@@ -146,10 +146,20 @@ def _run_from_values(anchor: dict, u: np.ndarray, v: np.ndarray) -> dict:
     x_desc, v_ref = t2["coord"], np.asarray(v, dtype=float)
     y = y_desc[::-1]
     x = x_desc[::-1]
-    return {"nx": len(y), "re": 400.0, "u_lid": 0.1, "tau": 0.5727, "steps": 1,
-            "last_resid": 0.0,
-            "profiles": {"y": y.tolist(), "x": x.tolist(),
-                         "u_cl": u_ref[::-1].tolist(), "v_cl": v_ref[::-1].tolist()}}
+    return {
+        "nx": len(y),
+        "re": 400.0,
+        "u_lid": 0.1,
+        "tau": 0.5727,
+        "steps": 1,
+        "last_resid": 0.0,
+        "profiles": {
+            "y": y.tolist(),
+            "x": x.tolist(),
+            "u_cl": u_ref[::-1].tolist(),
+            "v_cl": v_ref[::-1].tolist(),
+        },
+    }
 
 
 def test_identity_profile_scores_zero() -> None:

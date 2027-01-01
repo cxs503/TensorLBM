@@ -122,8 +122,12 @@ def _gap(delta: float, ta: float, tr: float) -> HysteresisGap:
 
 class TestC4:
     def test_passes_for_monotone_gap(self):
-        gaps = [_gap(0.0, 110.5, 110.0), _gap(0.05, 112.0, 109.0),
-                _gap(0.10, 116.0, 108.0), _gap(0.15, 121.0, 107.0)]
+        gaps = [
+            _gap(0.0, 110.5, 110.0),
+            _gap(0.05, 112.0, 109.0),
+            _gap(0.10, 116.0, 108.0),
+            _gap(0.15, 121.0, 107.0),
+        ]
         verdict = evaluate_c4(gaps)
         assert verdict.passes
         assert verdict.all_positive
@@ -131,15 +135,23 @@ class TestC4:
         assert verdict.control_gap_deg == pytest.approx(0.5)
 
     def test_control_must_close(self):
-        gaps = [_gap(0.0, 120.0, 110.0), _gap(0.05, 122.0, 109.0),
-                _gap(0.10, 126.0, 108.0), _gap(0.15, 131.0, 107.0)]
+        gaps = [
+            _gap(0.0, 120.0, 110.0),
+            _gap(0.05, 122.0, 109.0),
+            _gap(0.10, 126.0, 108.0),
+            _gap(0.15, 131.0, 107.0),
+        ]
         verdict = evaluate_c4(gaps, control_tolerance_deg=3.0)
         assert not verdict.passes
         assert "control" in verdict.note
 
     def test_negative_gap_fails(self):
-        gaps = [_gap(0.0, 110.0, 110.0), _gap(0.05, 108.0, 112.0),
-                _gap(0.10, 106.0, 115.0), _gap(0.15, 104.0, 118.0)]
+        gaps = [
+            _gap(0.0, 110.0, 110.0),
+            _gap(0.05, 108.0, 112.0),
+            _gap(0.10, 106.0, 115.0),
+            _gap(0.15, 104.0, 118.0),
+        ]
         verdict = evaluate_c4(gaps)
         assert not verdict.passes
         assert verdict.all_positive is False

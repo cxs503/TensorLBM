@@ -46,8 +46,7 @@ def test_exact_torque_identity_holds_for_the_profile() -> None:
     for r in (9.0, 12.0, 15.0):
         dut_dr = ex["A"] - ex["B"] / (r * r)
         tau = nu * (dut_dr - (ex["A"] * r + ex["B"] / r) / r)
-        assert abs(-2.0 * math.pi * r * r * tau) == pytest.approx(
-            ex["torque_per_span"], rel=1e-12)
+        assert abs(-2.0 * math.pi * r * r * tau) == pytest.approx(ex["torque_per_span"], rel=1e-12)
 
 
 def test_exact_profile_has_zero_viscous_residual() -> None:
@@ -69,12 +68,17 @@ def test_exact_profile_has_zero_viscous_residual() -> None:
 # ---------------------------------------------------------------------------
 # 2. moving-wall closure: Galileo invariance (regression for the +50% defect)
 # ---------------------------------------------------------------------------
-def _galileo_error(fmt: str, r1: int = 8, r2: int = 16, tau: float = 0.65,
-                   speed: float = 0.01) -> float:
+def _galileo_error(
+    fmt: str, r1: int = 8, r2: int = 16, tau: float = 0.65, speed: float = 0.01
+) -> float:
     torch.set_num_threads(1)
     nx = 2 * r2 + 3
-    spec = {"center": (0.0, (nx - 1) / 2.0, (nx - 1) / 2.0),
-            "radius": float(r1), "radius_outer": float(r2), "omega": 0.0}
+    spec = {
+        "center": (0.0, (nx - 1) / 2.0, (nx - 1) / 2.0),
+        "radius": float(r1),
+        "radius_outer": float(r2),
+        "omega": 0.0,
+    }
     geo = C.build_geometry("annulus", 2, nx, nx, spec, format=fmt)
     cfg = C.FlowConfig(nz=2, ny=nx, nx=nx, tau=tau, format=fmt, collision="regularized")
     solver = C.Solver(cfg, geo)
@@ -82,8 +86,9 @@ def _galileo_error(fmt: str, r1: int = 8, r2: int = 16, tau: float = 0.65,
     uy = torch.full((2, nx, nx), 0.5 * speed, dtype=solver.dt)
     uz = torch.zeros_like(ux)
     solver.f = solver.equilibrium(torch.ones_like(ux), (ux, uy, uz))
-    geo.uw = torch.stack([ux.reshape(-1)[geo.idx], uy.reshape(-1)[geo.idx],
-                          uz.reshape(-1)[geo.idx]], dim=1).to(solver.dt)
+    geo.uw = torch.stack(
+        [ux.reshape(-1)[geo.idx], uy.reshape(-1)[geo.idx], uz.reshape(-1)[geo.idx]], dim=1
+    ).to(solver.dt)
 
     rho, u = solver.moments(solver.f)
     fpost = solver.collide(solver.f, rho, u)
@@ -114,30 +119,36 @@ def test_moving_wall_closure_is_galileo_invariant(fmt: str) -> None:
     finally:
         C.MOVING_WALL_CLOSURE_SHIFT = saved
     assert err_on < 2e-2, err_on
-    if fmt == "halfway":                       # no closure is used at all here
+    if fmt == "halfway":  # no closure is used at all here
         assert err_on < 1e-4
-    else:                                      # at least a 20x defect reduction
+    else:  # at least a 20x defect reduction
         assert err_on < 0.1 * err_off, (err_on, err_off)
 
 
 def test_closure_shift_is_a_no_op_on_a_stationary_wall() -> None:
     """The fix must not touch the stationary case: u_w = 0 leaves the shift exactly 0."""
     assert C.MOVING_WALL_CLOSURE_SHIFT is True
+
     def max_abs_dev() -> float:
         """Absolute (not Ladd-normalised, which is 0/0 at u_w = 0) deviation."""
         torch.set_num_threads(1)
         nx = 35
-        spec = {"center": (0.0, (nx - 1) / 2.0, (nx - 1) / 2.0),
-                "radius": 8.0, "radius_outer": 16.0, "omega": 0.0}
+        spec = {
+            "center": (0.0, (nx - 1) / 2.0, (nx - 1) / 2.0),
+            "radius": 8.0,
+            "radius_outer": 16.0,
+            "omega": 0.0,
+        }
         geo = C.build_geometry("annulus", 2, nx, nx, spec, format="bouzidi_quadratic")
-        cfg = C.FlowConfig(nz=2, ny=nx, nx=nx, tau=0.65,
-                           format="bouzidi_quadratic", collision="regularized")
+        cfg = C.FlowConfig(
+            nz=2, ny=nx, nx=nx, tau=0.65, format="bouzidi_quadratic", collision="regularized"
+        )
         solver = C.Solver(cfg, geo)
         ux = torch.full((2, nx, nx), 0.01, dtype=solver.dt)
         uy = torch.zeros_like(ux)
         uz = torch.zeros_like(ux)
         solver.f = solver.equilibrium(torch.ones_like(ux), (ux, uy, uz))
-        geo.uw = torch.zeros((geo.n_links(), 3), dtype=solver.dt)   # stationary wall
+        geo.uw = torch.zeros((geo.n_links(), 3), dtype=solver.dt)  # stationary wall
         rho, u = solver.moments(solver.f)
         fpost = solver.collide(solver.f, rho, u)
         fnew = solver.stream(fpost)
@@ -162,8 +173,9 @@ def test_closure_shift_is_a_no_op_on_a_stationary_wall() -> None:
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("fmt", ("halfway", "bouzidi_quadratic"))
 def test_annulus_couette_torque_within_band(fmt: str) -> None:
-    res = C.run_annulus_couette(radius_inner=6, radius_outer=12, format=fmt,
-                                steps=1500, avg_fraction=0.3)
+    res = C.run_annulus_couette(
+        radius_inner=6, radius_outer=12, format=fmt, steps=1500, avg_fraction=0.3
+    )
     assert res["torque_rel_err"] < 0.12, res["torque_rel_err"]
     assert res["torque_inner_rel_err"] < 0.12
     # inner and outer wall must see the same torque at steady state (Newton's law)
@@ -174,10 +186,12 @@ def test_annulus_couette_torque_within_band(fmt: str) -> None:
 def test_interpolated_format_does_not_lose_to_halfway_on_a_moving_curved_wall() -> None:
     """Pre-fix the interpolated formats were ~7x worse here; the closure shift must
     restore them to at least halfway accuracy."""
-    h = C.run_annulus_couette(radius_inner=6, radius_outer=12, format="halfway",
-                              steps=1500, avg_fraction=0.3)
-    q = C.run_annulus_couette(radius_inner=6, radius_outer=12,
-                              format="bouzidi_quadratic", steps=1500, avg_fraction=0.3)
+    h = C.run_annulus_couette(
+        radius_inner=6, radius_outer=12, format="halfway", steps=1500, avg_fraction=0.3
+    )
+    q = C.run_annulus_couette(
+        radius_inner=6, radius_outer=12, format="bouzidi_quadratic", steps=1500, avg_fraction=0.3
+    )
     assert q["torque_rel_err"] < 0.5 * h["torque_rel_err"]
 
 

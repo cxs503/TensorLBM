@@ -8,7 +8,6 @@ model's mixed (2-cell) directional stencil needs.
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 import pytest
@@ -28,7 +27,7 @@ WALL_T = 2
 def _channel(ny: int, nx: int, thick: int = WALL_T) -> torch.Tensor:
     solid = torch.zeros((ny, nx), dtype=torch.bool)
     solid[:thick, :] = True
-    solid[ny - thick:, :] = True
+    solid[ny - thick :, :] = True
     return solid
 
 
@@ -78,14 +77,15 @@ def test_layered_profile_limits_and_continuity():
     assert abs(float(same[0])) < 1e-15 and abs(float(same[-1])) < 1e-15
     # two layers: u continuous and the shear flux kappa du/dy continuous at a
     k1, k2 = 0.05, 0.2
-    u = M.layered_poiseuille_profile(torch.linspace(0, H, 30001, dtype=DT), H, a, k1, k2,
-                                     1e-4, 1e-4)
+    u = M.layered_poiseuille_profile(
+        torch.linspace(0, H, 30001, dtype=DT), H, a, k1, k2, 1e-4, 1e-4
+    )
     uu = u.view(-1).numpy()
     yv = np.linspace(0, H, 30001)
     i = int(np.argmin(np.abs(yv - a)))
-    assert abs(uu[i - 1] - uu[i + 1]) < 0.02 * uu.max()          # u continuous
-    g1 = (uu[i - 1] - uu[i - 5]) / (yv[i - 1] - yv[i - 5])       # du/dy below
-    g2 = (uu[i + 5] - uu[i + 1]) / (yv[i + 5] - yv[i + 1])       # du/dy above
+    assert abs(uu[i - 1] - uu[i + 1]) < 0.02 * uu.max()  # u continuous
+    g1 = (uu[i - 1] - uu[i - 5]) / (yv[i - 1] - yv[i - 5])  # du/dy below
+    g2 = (uu[i + 5] - uu[i + 1]) / (yv[i + 5] - yv[i + 1])  # du/dy above
     assert abs(k1 * g1 - k2 * g2) < 0.02 * max(abs(k1 * g1), abs(k2 * g2))
     # heavier viscosity layer carries the smaller curvature
     assert abs(uu[: int(0.2 * len(uu))].max()) < uu.max()
@@ -107,8 +107,9 @@ def test_couette_profile_is_linear():
 def test_wall_bounce_back_is_at_rest_without_moving_wall():
     """A uniform ``phi = 0`` channel at rest must stay exactly at rest."""
     ny, nx = 16, 4
-    sol = M.PFPressureEvolution(shape=(ny, nx), rho_h=1.0, rho_l=1.0, phi_h=0.0,
-                                phi_l=0.0, viscosity_h=0.1, viscosity_l=0.1)
+    sol = M.PFPressureEvolution(
+        shape=(ny, nx), rho_h=1.0, rho_l=1.0, phi_h=0.0, phi_l=0.0, viscosity_h=0.1, viscosity_l=0.1
+    )
     sol.set_walls(_channel(ny, nx))
     sol.initialize(torch.zeros((ny, nx), dtype=DT))
     sol.run(50)
@@ -120,9 +121,16 @@ def test_wall_bounce_back_is_at_rest_without_moving_wall():
 
 def test_wall_phase_mirror_has_zero_normal_gradient():
     ny, nx = 32, 4
-    sol = M.PFPressureEvolution(shape=(ny, nx), rho_h=1.5, rho_l=1.0, sigma=0.05,
-                                width=4.0, mobility=0.05, viscosity_h=0.05,
-                                viscosity_l=0.2)
+    sol = M.PFPressureEvolution(
+        shape=(ny, nx),
+        rho_h=1.5,
+        rho_l=1.0,
+        sigma=0.05,
+        width=4.0,
+        mobility=0.05,
+        viscosity_h=0.05,
+        viscosity_l=0.2,
+    )
     sol.set_walls(_channel(ny, nx))
     sol.initialize(_tanh_layer(ny, nx, 15.5, 4.0))
     sol.run(40)
@@ -139,8 +147,9 @@ def test_wall_phase_mirror_has_zero_normal_gradient():
 
 def test_moving_wall_couette_matches_analytic():
     ny, nx, nu, U = 20, 4, 0.1, 0.01
-    sol = M.PFPressureEvolution(shape=(ny, nx), rho_h=1.0, rho_l=1.0, phi_h=0.0,
-                                phi_l=0.0, viscosity_h=nu, viscosity_l=nu)
+    sol = M.PFPressureEvolution(
+        shape=(ny, nx), rho_h=1.0, rho_l=1.0, phi_h=0.0, phi_l=0.0, viscosity_h=nu, viscosity_l=nu
+    )
     uw = (torch.zeros((ny, nx), dtype=DT), torch.zeros((ny, nx), dtype=DT))
     uw[0][-WALL_T:, :] = U
     sol.set_walls(_channel(ny, nx), uw)
@@ -161,8 +170,9 @@ def test_moving_wall_couette_matches_analytic():
 
 def test_no_slip_poiseuille_matches_analytic():
     ny, nx, nu, F = 24, 4, 0.1, 1e-5
-    sol = M.PFPressureEvolution(shape=(ny, nx), rho_h=1.0, rho_l=1.0, phi_h=0.0,
-                                phi_l=0.0, viscosity_h=nu, viscosity_l=nu)
+    sol = M.PFPressureEvolution(
+        shape=(ny, nx), rho_h=1.0, rho_l=1.0, phi_h=0.0, phi_l=0.0, viscosity_h=nu, viscosity_l=nu
+    )
     sol.set_walls(_channel(ny, nx))
     sl = slice(WALL_T, ny - WALL_T)
     height = float(ny - 2 * WALL_T)
@@ -180,24 +190,33 @@ def test_no_slip_poiseuille_matches_analytic():
 def test_layered_poiseuille_against_diffuse_and_sharp_reference():
     ny, nx, W, F = 32, 4, 4.0, 1e-5
     rho_h, rho_l, nu_h, nu_l = 1.5, 1.0, 0.05, 0.2
-    sol = M.PFPressureEvolution(shape=(ny, nx), rho_h=rho_h, rho_l=rho_l, sigma=0.05,
-                                width=W, mobility=0.05, viscosity_h=nu_h,
-                                viscosity_l=nu_l)
+    sol = M.PFPressureEvolution(
+        shape=(ny, nx),
+        rho_h=rho_h,
+        rho_l=rho_l,
+        sigma=0.05,
+        width=W,
+        mobility=0.05,
+        viscosity_h=nu_h,
+        viscosity_l=nu_l,
+    )
     sol.set_walls(_channel(ny, nx))
     sl = slice(WALL_T, ny - WALL_T)
     height = float(ny - 2 * WALL_T)
     y = _y_eff(ny)
     phi0 = _tanh_layer(ny, nx, height / 2.0 + WALL_T - 0.5, W)
     body = (torch.full((ny, nx), F, dtype=DT), torch.zeros((ny, nx), dtype=DT))
-    sharp = np.array(M.layered_poiseuille_profile(
-        y, height, height / 2.0, rho_h * nu_h, rho_l * nu_l, F, F).tolist())
+    sharp = np.array(
+        M.layered_poiseuille_profile(
+            y, height, height / 2.0, rho_h * nu_h, rho_l * nu_l, F, F
+        ).tolist()
+    )
     ui = torch.zeros((ny, nx), dtype=DT)
     ui[sl, :] = torch.as_tensor(sharp, dtype=DT).view(-1, 1).expand(y.numel(), nx)
     sol.initialize(phi0, u0=(ui, torch.zeros_like(ui)), body=body)
     sol.run(3000, body=body)
     prof = sol.velocity()[0][sl, :].mean(1).numpy()
-    diffuse = _solve_diffuse_reference(sol.phi[sl, :].mean(1).numpy(),
-                                       rho_h, rho_l, nu_h, nu_l, F)
+    diffuse = _solve_diffuse_reference(sol.phi[sl, :].mean(1).numpy(), rho_h, rho_l, nu_h, nu_l, F)
     e_dif = np.abs(prof - diffuse).max() / sharp.max()
     e_sharp = np.abs(prof - sharp).max() / sharp.max()
     assert e_dif < 0.06, e_dif
@@ -224,7 +243,7 @@ def test_mixed_stencil_reads_through_a_one_row_wall():
     def _mirror(thick: int) -> torch.Tensor:
         """Fill ``thick`` wall rows, outward from the fluid (neutral wetting)."""
         out = phi.clone()
-        lo, hi = thick, ny - thick - 1          # first / last fluid rows
+        lo, hi = thick, ny - thick - 1  # first / last fluid rows
         for k in range(thick):
             out[lo - 1 - k] = out[lo - k]
             out[hi + 1 + k] = out[hi + k]
@@ -249,9 +268,16 @@ def test_mixed_stencil_reads_through_a_one_row_wall():
 def test_two_row_wall_band_keeps_the_normal_velocity_small():
     """End-to-end guard: with the two-row band no spurious normal flow develops."""
     ny, nx, F = 32, 4, 1e-5
-    sol = M.PFPressureEvolution(shape=(ny, nx), rho_h=1.5, rho_l=1.0, sigma=0.05,
-                                width=4.0, mobility=0.05, viscosity_h=0.05,
-                                viscosity_l=0.2)
+    sol = M.PFPressureEvolution(
+        shape=(ny, nx),
+        rho_h=1.5,
+        rho_l=1.0,
+        sigma=0.05,
+        width=4.0,
+        mobility=0.05,
+        viscosity_h=0.05,
+        viscosity_l=0.2,
+    )
     sol.set_walls(_channel(ny, nx))
     sl = slice(WALL_T, ny - WALL_T)
     height = float(ny - 2 * WALL_T)

@@ -55,8 +55,11 @@ def test_constant_is_imported_not_redefined() -> None:
     assert rc.C_2D == ref_lock.C_2D
     assert rc.C_2D_ALT == ref_lock.C_2D_ALT
     src = (BENCH / "run_case.py").read_text()
-    offenders = [ln.strip() for ln in src.splitlines()
-                 if ln.lstrip().startswith("C_2D") and "=" in ln and "import" not in ln]
+    offenders = [
+        ln.strip()
+        for ln in src.splitlines()
+        if ln.lstrip().startswith("C_2D") and "=" in ln and "import" not in ln
+    ]
     assert not offenders, f"local re-definition of the reference constant: {offenders}"
     # the back-solve that produced the false PASS in round 2 must not come back
     for fitted in ("C = 0.90", "C = 1.01", "C_2D = 0.9", "C_2D = 1.01"):
@@ -84,8 +87,7 @@ def test_convention_conflict_is_recorded_with_both_sources() -> None:
     assert conflict["status"].startswith("UNRESOLVED")
     assert "no constant is fitted to solver output" in conflict["policy"]
     # the source excerpts both exist on disk, so the disagreement is auditable
-    for name in ("arxiv_1910.03663_fig3_caption_p6.txt",
-                 "arxiv_2009.14655_eq1_p3.txt"):
+    for name in ("arxiv_1910.03663_fig3_caption_p6.txt", "arxiv_2009.14655_eq1_p3.txt"):
         assert (BENCH / "ref" / "sources" / name).is_file()
 
 
@@ -94,12 +96,15 @@ def test_boussinesq_reference_uses_the_locked_constant() -> None:
     for atwood, g, lam in ((1 / 3, 2e-4, 64), (0.5, 2e-4, 128), (0.2, 1e-4, 256)):
         k = 2.0 * math.pi / lam
         assert rc.boussinesq_velocity(atwood, g, lam) == pytest.approx(
-            math.sqrt(2.0 * atwood * g / (3.0 * k)), rel=1e-14)
+            math.sqrt(2.0 * atwood * g / (3.0 * k)), rel=1e-14
+        )
         assert rc.boussinesq_velocity_alt(atwood, g, lam) == pytest.approx(
-            math.sqrt(2.0 * atwood * g / (1.0 * k)), rel=1e-14)
+            math.sqrt(2.0 * atwood * g / (1.0 * k)), rel=1e-14
+        )
         # the convention gap is exactly sqrt(3) on the velocity at every (A, g, lam)
-        assert (rc.boussinesq_velocity_alt(atwood, g, lam)
-                / rc.boussinesq_velocity(atwood, g, lam)) == pytest.approx(math.sqrt(3.0), rel=1e-14)
+        assert (
+            rc.boussinesq_velocity_alt(atwood, g, lam) / rc.boussinesq_velocity(atwood, g, lam)
+        ) == pytest.approx(math.sqrt(3.0), rel=1e-14)
 
 
 def test_two_fluid_branches_split_by_atwood_only() -> None:
@@ -108,7 +113,7 @@ def test_two_fluid_branches_split_by_atwood_only() -> None:
     ub = rc.goncharov_velocity(a, g, lam, "b")
     us = rc.goncharov_velocity(a, g, lam, "s")
     assert us / ub == pytest.approx(math.sqrt((1 + a) / (1 - a)), rel=1e-14)
-    assert us / ub == pytest.approx(math.sqrt(2.0), rel=1e-3)     # 1.414 at A = 1/3
+    assert us / ub == pytest.approx(math.sqrt(2.0), rel=1e-3)  # 1.414 at A = 1/3
 
 
 # ---------------------------------------------------------------------------
@@ -132,12 +137,15 @@ def _initial_state(ny: int, nx: int, lam: int):
     """Deliberately asymmetric, bounded, smooth state (no eigenmode seeding)."""
     y = torch.arange(ny).view(-1, 1).float()
     x = torch.arange(nx).view(1, -1).float()
-    phi = (0.8 * torch.tanh((y - 0.35 * ny) / 2.0)
-           + 0.15 * torch.sin(2 * math.pi * x / nx + 0.3)
-           + 0.12 * (y / ny) ** 2)          # breaks the mirror antisymmetry
+    phi = (
+        0.8 * torch.tanh((y - 0.35 * ny) / 2.0)
+        + 0.15 * torch.sin(2 * math.pi * x / nx + 0.3)
+        + 0.12 * (y / ny) ** 2
+    )  # breaks the mirror antisymmetry
     ux = 0.01 * torch.sin(2 * math.pi * x / nx) * torch.cos(math.pi * y / ny)
-    uy = (0.01 * torch.cos(2 * math.pi * x / nx + 0.7)
-          + 0.004 * torch.sin(math.pi * y / ny) + 0.0 * x)
+    uy = (
+        0.01 * torch.cos(2 * math.pi * x / nx + 0.7) + 0.004 * torch.sin(math.pi * y / ny) + 0.0 * x
+    )
     rho = 1.0 + 0.02 * torch.sin(math.pi * y / ny) + 0.0 * x
     f = equilibrium(rho, ux, uy)
     w = W.to(f.device).view(9, 1, 1)
@@ -156,9 +164,20 @@ def test_boussinesq_rt_is_bubble_spike_symmetric(scheme: str) -> None:
     torch.set_num_threads(2)
     torch.manual_seed(0)
     ny, nx, lam, n_steps = 16, 16, 16, 60
-    cfg = RTConfig(lam=lam, layers=ny / lam, g=2e-4, atwood=1 / 3, tau=0.515,
-                   tau_phi=0.501, n_steps=n_steps, sample_every=1,
-                   phase_scheme=scheme, ac_sigma=3e-4, ac_width=2.0, ac_mobility=20.0)
+    cfg = RTConfig(
+        lam=lam,
+        layers=ny / lam,
+        g=2e-4,
+        atwood=1 / 3,
+        tau=0.515,
+        tau_phi=0.501,
+        n_steps=n_steps,
+        sample_every=1,
+        phase_scheme=scheme,
+        ac_sigma=3e-4,
+        ac_width=2.0,
+        ac_mobility=20.0,
+    )
     cfg.validate()
     f, g, phi = _initial_state(ny, nx, lam)
     fm, gm, phim = _mirror_state(f, phi)
@@ -211,7 +230,7 @@ def test_round3_regrade_reproduces_from_history() -> None:
         pytest.skip("round-3 artifacts not present in this checkout")
     try:
         import postprocess_round3 as pp
-    except ModuleNotFoundError:                       # pragma: no cover
+    except ModuleNotFoundError:  # pragma: no cover
         pytest.skip("postprocess_round3.py not present")
     published = json.loads(regrade_path.read_text())
     rows = published["rows"]
@@ -220,8 +239,14 @@ def test_round3_regrade_reproduces_from_history() -> None:
         case_dir = pp.find_case_dir(row["case"], row.get("source_root"))
         assert case_dir is not None, f"raw run missing for {row['case']}"
         fresh = pp.evaluate(case_dir)
-        for key in ("u_front", "u_ref_primary", "err_primary_pct",
-                    "u_ref_alt", "err_alt_pct", "sigma_sim"):
+        for key in (
+            "u_front",
+            "u_ref_primary",
+            "err_primary_pct",
+            "u_ref_alt",
+            "err_alt_pct",
+            "sigma_sim",
+        ):
             got, want = fresh[key], row[key]
             if isinstance(want, float) and math.isnan(want):
                 assert math.isnan(got)

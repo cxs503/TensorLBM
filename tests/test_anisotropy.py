@@ -42,7 +42,9 @@ def test_stencil_moments_are_isotropic():
     # kappa3 (the Korteweg coefficient ratio) of the two stencils
     assert build_stencil("d2q9")["kappa3"] == pytest.approx(1.0 / 6.0)
     assert build_stencil("shell4")["kappa3"] == pytest.approx(11.0 / 48.0, abs=1e-12)
-    assert build_stencil("shell4")["kappa3"] / build_stencil("d2q9")["kappa3"] == pytest.approx(1.375)
+    assert build_stencil("shell4")["kappa3"] / build_stencil("d2q9")["kappa3"] == pytest.approx(
+        1.375
+    )
 
 
 def test_isotropy_is_a_weighted_sum_property():
@@ -109,11 +111,11 @@ def test_spectral_gradient_is_rotation_covariant():
     y = torch.arange(L, dtype=torch.float32).view(L, 1)
     x = torch.arange(L, dtype=torch.float32).view(1, L)
     r = torch.sqrt((x - 0.5 * (L - 1)) ** 2 + (y - 0.5 * (L - 1)) ** 2)
-    f = torch.exp(-(r / 9.0) ** 2)
+    f = torch.exp(-((r / 9.0) ** 2))
     gx, gy = gradient_spectral(f)
     gx90, gy90 = gradient_spectral(torch.rot90(f, 1).contiguous())
-    mag = torch.sqrt(gx ** 2 + gy ** 2)
-    mag90 = torch.sqrt(gx90 ** 2 + gy90 ** 2)
+    mag = torch.sqrt(gx**2 + gy**2)
+    mag90 = torch.sqrt(gx90**2 + gy90**2)
     err = float((mag90 - torch.rot90(mag, 1)).abs().max())
     assert err < 1e-5, err
 
@@ -131,7 +133,7 @@ def test_spectral_gradient_matches_stencil_for_smooth_fields():
     y = torch.arange(L, dtype=torch.float32).view(L, 1)
     x = torch.arange(L, dtype=torch.float32).view(1, L)
     r = torch.sqrt((x - 31.5) ** 2 + (y - 31.5) ** 2)
-    f = torch.exp(-(r / 9.0) ** 2)
+    f = torch.exp(-((r / 9.0) ** 2))
     gs = gradient_spectral(f)
     for name in ("d2q9", "shell4"):
         g = gradient_stencil(f, build_stencil(name))

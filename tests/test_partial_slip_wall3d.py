@@ -38,10 +38,10 @@ G = 1.0e-5
 def test_mirror_table_is_specular_about_y():
     for q in range(len(p3.C19)):
         m = int(p3.MIRROR_Y[q])
-        assert p3.MIRROR_Y[m] == q                       # involution
-        assert p3.C19[m][0] == p3.C19[q][0]              # c_x kept
-        assert p3.C19[m][2] == p3.C19[q][2]              # c_z kept
-        assert p3.C19[m][1] == -p3.C19[q][1]             # c_y flipped
+        assert p3.MIRROR_Y[m] == q  # involution
+        assert p3.C19[m][0] == p3.C19[q][0]  # c_x kept
+        assert p3.C19[m][2] == p3.C19[q][2]  # c_z kept
+        assert p3.C19[m][1] == -p3.C19[q][1]  # c_y flipped
 
 
 def test_weight_and_opposite_tables_are_consistent():
@@ -60,7 +60,7 @@ def test_mixed_wall_3d_sigma0_is_bounce_back():
     f = _random_post_collision(rng)
     row = p3.mixed_wall_row_3d(f, 0.0, top=False)
     for q in range(19):
-        if p3.C19[q][1] > 0:                             # streams into the fluid
+        if p3.C19[q][1] > 0:  # streams into the fluid
             assert np.allclose(row[q], f[p3.OPP19[q]])
 
 
@@ -97,16 +97,15 @@ def test_sigma_out_of_range_is_rejected():
 def collapse_pair():
     ny, steps = 17, 3000
     r1 = ps.channel_poiseuille(0.5, ny=ny, tau=TAU, g=G, steps=steps, tol=-1.0)
-    r3 = p3.channel_poiseuille_3d(0.5, ny=ny, nx=3, nz=3, tau=TAU, g=G,
-                                  steps=steps, tol=-1.0)
+    r3 = p3.channel_poiseuille_3d(0.5, ny=ny, nx=3, nz=3, tau=TAU, g=G, steps=steps, tol=-1.0)
     return r1, r3
 
 
 def test_reduction_matches_1d_column(collapse_pair):
     r1, r3 = collapse_pair
     err = p3.collapse_error(r3, r1)
-    assert err["rel_profile_deviation"] < 1e-12          # round-off, not modelling
-    assert err["plane_uniformity"] < 1e-14               # x/z invariance of the field
+    assert err["rel_profile_deviation"] < 1e-12  # round-off, not modelling
+    assert err["plane_uniformity"] < 1e-14  # x/z invariance of the field
 
 
 def test_3d_field_is_uniform_across_the_periodic_planes(collapse_pair):
@@ -139,9 +138,17 @@ def test_estimators_recover_analytic_pipe_slip_length(b_true):
     R = nr - 1.5
     r = np.arange(0, nr - 1, dtype=float)
     u = ps.analytic_pipe_profile(r, R, NU, G, b_true)
-    quad = ps.slip_length_from_quadratic_fit(r, u, length=R, nu=NU, g=G,
-                                             center=0.0, geometry="pipe",
-                                             core_fraction=0.6, inner_fraction=0.2)
+    quad = ps.slip_length_from_quadratic_fit(
+        r,
+        u,
+        length=R,
+        nu=NU,
+        g=G,
+        center=0.0,
+        geometry="pipe",
+        core_fraction=0.6,
+        inner_fraction=0.2,
+    )
     model = p3.model_slip_length(r, u, R, NU, G, geometry="pipe", band=(0.55, 1.0))
     um = float(np.sum(r * u) / np.sum(r))
     bulk = p3.bulk_mean_slip_length(u, R, NU, G, geometry="pipe", coord=r, u_mean=um)
@@ -158,8 +165,7 @@ def test_estimators_recover_analytic_pipe_slip_length(b_true):
 # ---------------------------------------------------------------------------
 def test_sigma0_recovers_no_slip_profile_in_3d():
     ny = 17
-    res = p3.channel_poiseuille_3d(0.0, ny=ny, nx=2, nz=2, tau=TAU, g=G,
-                                   steps=20000, tol=1e-9)
+    res = p3.channel_poiseuille_3d(0.0, ny=ny, nx=2, nz=2, tau=TAU, g=G, steps=20000, tol=1e-9)
     assert res.converged
     H = (ny - 2) / 2.0
     y = np.arange(1, ny - 1, dtype=float)
@@ -176,21 +182,24 @@ def test_sigma0_recovers_no_slip_profile_in_3d():
 def test_slip_length_monotone_in_sigma_3d():
     bs = []
     for s in (0.0, 0.4, 0.7):
-        res = p3.channel_poiseuille_3d(s, ny=17, nx=1, nz=1, tau=TAU, g=G,
-                                       steps=20000, tol=1e-9)
-        bs.append(p3.model_slip_length(np.arange(1, 16.0), res.u_profile,
-                                       res.length, NU, G, geometry="plane")["b"])
+        res = p3.channel_poiseuille_3d(s, ny=17, nx=1, nz=1, tau=TAU, g=G, steps=20000, tol=1e-9)
+        bs.append(
+            p3.model_slip_length(
+                np.arange(1, 16.0), res.u_profile, res.length, NU, G, geometry="plane"
+            )["b"]
+        )
     assert all(b2 > b1 for b1, b2 in zip(bs, bs[1:]))
 
 
 def test_sigma1_free_slip_signature_is_recorded_not_crashing():
-    res = p3.channel_poiseuille_3d(1.0, ny=17, nx=1, nz=1, tau=TAU, g=G,
-                                   steps=2000, tol=1e-12, track_momentum=True)
+    res = p3.channel_poiseuille_3d(
+        1.0, ny=17, nx=1, nz=1, tau=TAU, g=G, steps=2000, tol=1e-12, track_momentum=True
+    )
     sig = p3.freeslip_signature(res)
-    assert sig["converged"] is False                     # no steady state exists
-    assert sig["profile_flatness"] < 1e-10               # plug flow
-    assert abs(sig["curvature_ratio"]) < 1e-6            # zero curvature
-    assert sig["momentum_growth_per_1000_steps"] > 0.0   # secular energy input
+    assert sig["converged"] is False  # no steady state exists
+    assert sig["profile_flatness"] < 1e-10  # plug flow
+    assert abs(sig["curvature_ratio"]) < 1e-6  # zero curvature
+    assert sig["momentum_growth_per_1000_steps"] > 0.0  # secular energy input
     assert np.isfinite(res.u_profile).all()
 
 

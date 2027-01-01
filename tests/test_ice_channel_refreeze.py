@@ -55,7 +55,7 @@ def test_neumann_lambda_satisfies_similarity_equation():
 
     for ste in (0.01, 0.05, 0.2, 1.0):
         lam = neumann_lambda(ste)
-        residual = lam * math.exp(lam ** 2) * erf(lam) - ste / math.sqrt(math.pi)
+        residual = lam * math.exp(lam**2) * erf(lam) - ste / math.sqrt(math.pi)
         assert abs(residual) < 1e-12
 
 
@@ -97,9 +97,7 @@ def test_condensed_surface_flux_equivalence():
 
 def test_snow_layer_reduces_effective_coefficient():
     bare = effective_air_temperature(AtmosphericForcing(t_air=-15.0, u_wind=5.0))
-    snowy = effective_air_temperature(
-        AtmosphericForcing(t_air=-15.0, u_wind=5.0, snow_depth=0.05)
-    )
+    snowy = effective_air_temperature(AtmosphericForcing(t_air=-15.0, u_wind=5.0, snow_depth=0.05))
     assert snowy[1] < bare[1]
     r_snow = 0.05 / 0.31
     assert 1.0 / snowy[1] == pytest.approx(1.0 / bare[1] + r_snow, rel=1e-12)
@@ -265,7 +263,7 @@ def test_anchor_digest_is_stable_and_unique():
 
 
 def test_anchor_confidence_and_deviation():
-    from tensorlbm.ice_channel_refreeze import WEEKS_ACKLEY_GROWTH_CONSTANT, LEWIS_1993_WINDOW
+    from tensorlbm.ice_channel_refreeze import LEWIS_1993_WINDOW, WEEKS_ACKLEY_GROWTH_CONSTANT
 
     for a in (WEEKS_ACKLEY_GROWTH_CONSTANT, LEWIS_1993_WINDOW):
         assert a.confidence in {"recalled", "exact"}

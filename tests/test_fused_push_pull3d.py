@@ -15,9 +15,9 @@ Integration point (L3): the main 3-D solver dispatches to this kernel via
 kernel="fused_push_pull")`` (see ``STEP_KERNELS_3D``).  That call site is what
 makes the fused step part of the solver, not a standalone module.
 """
+
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -72,9 +72,7 @@ def test_conservation_over_30_steps():
 
     f0 = _case(10).initial_field()
     mass0 = float(f0.sum())
-    p0 = [
-        float((f0 * C[:, axis].view(19, 1, 1, 1)).sum()) for axis in range(3)
-    ]
+    p0 = [float((f0 * C[:, axis].view(19, 1, 1, 1)).sum()) for axis in range(3)]
     f = f0
     for _ in range(30):
         f = fused_push_pull_step3d(f, TAU)

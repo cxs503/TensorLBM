@@ -20,8 +20,8 @@ from tensorlbm.free_surface import (
     DamBreakMoyce,
     FreeSurfaceVOF2D,
     MassLedger,
-    VOFConfig,
     VariableCoeffPoisson2D,
+    VOFConfig,
     advect_interface_convergence,
     fit_convergence_order,
     laplace_pressure,
@@ -40,6 +40,7 @@ try:
         wigley_hull_2d_mask,
         wigley_wave_elevation_2d,
     )
+
     _HAS_WIGLEY = True
 except Exception:
     _HAS_WIGLEY = False
@@ -48,6 +49,7 @@ except Exception:
 # ===========================================================================
 # Criterion (a): Dam break wave front position vs Martin & Moyce (1952)
 # ===========================================================================
+
 
 class TestDamBreakFrontPosition:
     """Tests for criterion (a): RMSE <= 10% vs Martin & Moyce experiment."""
@@ -93,6 +95,7 @@ class TestDamBreakFrontPosition:
 # Criterion (b): Mass conservation
 # ===========================================================================
 
+
 class TestMassConservation:
     """Tests for criterion (b): |M(t)-M(0)|/M(0) <= 2%."""
 
@@ -132,8 +135,15 @@ class TestMassConservation:
 
     def test_mass_correction_toggle_reported(self):
         """The global volume fix is logged, never silent."""
-        cfg = VOFConfig(nx=32, ny=16, lx=2.0, ly=1.0, mass_correction=True,
-                        max_poisson_cycles=12, poisson_tol=1e-6)
+        cfg = VOFConfig(
+            nx=32,
+            ny=16,
+            lx=2.0,
+            ly=1.0,
+            mass_correction=True,
+            max_poisson_cycles=12,
+            poisson_tol=1e-6,
+        )
         sim = FreeSurfaceVOF2D(cfg)
         sim.set_liquid([(0.0, 0.5, 0.0, 0.6)])
         sim.run(0.15)
@@ -145,6 +155,7 @@ class TestMassConservation:
 # ===========================================================================
 # Criterion (c): Wigley bow wave height error
 # ===========================================================================
+
 
 @pytest.mark.skipif(not _HAS_WIGLEY, reason="free_surface_wigley module not available")
 class TestWigleyBowWave:
@@ -164,8 +175,13 @@ class TestWigleyBowWave:
     def test_wigley_hull_mask_shape(self):
         """The hull mask has the correct shape."""
         mask = wigley_hull_2d_mask(
-            nx=40, ny=20, lx=2.0, ly=1.0,
-            hull_x=1.0, hull_half_beam=0.05, hull_draft=0.05,
+            nx=40,
+            ny=20,
+            lx=2.0,
+            ly=1.0,
+            hull_x=1.0,
+            hull_half_beam=0.05,
+            hull_draft=0.05,
             water_level=0.5,
         )
         assert mask.shape == (20, 40)
@@ -174,8 +190,13 @@ class TestWigleyBowWave:
     def test_wigley_hull_mask_nonempty(self):
         """The hull mask contains some True cells."""
         mask = wigley_hull_2d_mask(
-            nx=40, ny=20, lx=2.0, ly=1.0,
-            hull_x=1.0, hull_half_beam=0.05, hull_draft=0.05,
+            nx=40,
+            ny=20,
+            lx=2.0,
+            ly=1.0,
+            hull_x=1.0,
+            hull_half_beam=0.05,
+            hull_draft=0.05,
             water_level=0.5,
         )
         assert mask.sum() > 0
@@ -197,7 +218,8 @@ class TestWigleyBowWave:
         """The benchmark driver completes without error."""
         result = wigley_bow_wave_benchmark(
             fr_numbers=[0.25],
-            nx=50, ny=25,
+            nx=50,
+            ny=25,
             n_steps=100,
         )
         assert "results" in result
@@ -207,7 +229,11 @@ class TestWigleyBowWave:
     def test_wigley_wave_elevation_2d_returns_dict(self):
         """The VOF simulation returns a dictionary with required keys."""
         cfg = WigleyBowWaveConfig(
-            nx=50, ny=25, fn=0.25, n_steps=100, cfl=0.2,
+            nx=50,
+            ny=25,
+            fn=0.25,
+            n_steps=100,
+            cfl=0.2,
         )
         result = wigley_wave_elevation_2d(cfg)
         assert "x_probe" in result
@@ -221,13 +247,14 @@ class TestWigleyBowWave:
 # Criterion (d): Convergence order
 # ===========================================================================
 
+
 class TestConvergenceOrder:
     """Tests for criterion (d): L2 error convergence order >= 1.5, R2 >= 0.95."""
 
     def test_fit_convergence_order_recovers_known_slope(self):
         """The fit recovers a known power law exactly."""
         h = np.array([1.0 / 20, 1.0 / 40, 1.0 / 80])
-        err = 3.0 * h ** 2
+        err = 3.0 * h**2
         fit = fit_convergence_order(h, err)
         assert fit["order"] == pytest.approx(2.0, abs=1e-8)
         assert fit["r2"] == pytest.approx(1.0, abs=1e-8)
@@ -246,7 +273,10 @@ class TestConvergenceOrder:
     def test_convergence_order_at_least_first(self):
         """The VOF transport achieves at least first-order accuracy."""
         res = advect_interface_convergence(
-            sizes=(40, 80, 160), t_end=0.5, n_rk=400, width_cells=2.0,
+            sizes=(40, 80, 160),
+            t_end=0.5,
+            n_rk=400,
+            width_cells=2.0,
         )
         assert res["order"] >= 1.0, f"Order {res['order']:.2f} below 1.0"
 
@@ -254,6 +284,7 @@ class TestConvergenceOrder:
 # ===========================================================================
 # Additional verification tests
 # ===========================================================================
+
 
 class TestVOFConfig:
     """Configuration validation tests."""
@@ -327,8 +358,9 @@ class TestLakeAtRest:
     """Negative control: hydrostatic basin should stay at rest."""
 
     def test_no_spurious_currents(self):
-        cfg = VOFConfig(nx=24, ny=16, lx=1.5, ly=1.0, cfl=0.2,
-                        max_poisson_cycles=12, poisson_tol=1e-6)
+        cfg = VOFConfig(
+            nx=24, ny=16, lx=1.5, ly=1.0, cfl=0.2, max_poisson_cycles=12, poisson_tol=1e-6
+        )
         sim = FreeSurfaceVOF2D(cfg)
         sim.set_liquid([(0.0, 1.5, 0.0, 0.5)])
         sim.run(0.05)
@@ -340,14 +372,14 @@ class TestProjectionDivergenceFree:
     """The projection step should produce a divergence-free velocity field."""
 
     def test_divergence_free_after_steps(self):
-        cfg = VOFConfig(nx=32, ny=16, lx=2.0, ly=1.0, cfl=0.25,
-                        max_poisson_cycles=12, poisson_tol=1e-6)
+        cfg = VOFConfig(
+            nx=32, ny=16, lx=2.0, ly=1.0, cfl=0.25, max_poisson_cycles=12, poisson_tol=1e-6
+        )
         sim = FreeSurfaceVOF2D(cfg)
         sim.set_liquid([(0.0, 0.5, 0.0, 0.5)])
         for _ in range(5):
             sim.step()
-        div = ((sim.u[:, 1:] - sim.u[:, :-1]) / sim.dx
-               + (sim.v[1:, :] - sim.v[:-1, :]) / sim.dy)
+        div = (sim.u[:, 1:] - sim.u[:, :-1]) / sim.dx + (sim.v[1:, :] - sim.v[:-1, :]) / sim.dy
         scale = np.abs(sim.u).max() / sim.dx + np.abs(sim.v).max() / sim.dy
         assert np.abs(div).max() <= 1e-3 * max(scale, 1e-12)
 

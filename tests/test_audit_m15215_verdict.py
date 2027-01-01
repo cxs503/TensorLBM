@@ -82,8 +82,7 @@ def test_verdict_sql_declares_level_4_with_full_evidence(metrics):
     assert "'TensorLBM'" in sql
     assert "'m15215 XVAL-LBM-TAYLORGREEN'" in sql
     assert "'board-audit'" in sql
-    level = re.search(r"\)\s*VALUES\s*\(\s*'TensorLBM',\s*'[^']+',\s*(\d+),\s*\d+,\s*\$json\$",
-                      sql)
+    level = re.search(r"\)\s*VALUES\s*\(\s*'TensorLBM',\s*'[^']+',\s*(\d+),\s*\d+,\s*\$json\$", sql)
     assert level, "unexpected INSERT shape"
     assert int(level.group(1)) == 15273, "evidence.mission_id must be the audit mission"
     m = re.search(r"\n\s{2}(\d),\n\s{2}\$json\$", sql)
@@ -115,8 +114,14 @@ def test_raw_artifacts_still_reduce_to_the_same_numbers(tmp_path):
     import sys
 
     subprocess.run(
-        [sys.executable, str(AUDIT / "recompute_m15215.py"),
-         "--artifacts", str(base), "--out", str(tmp_path)],
+        [
+            sys.executable,
+            str(AUDIT / "recompute_m15215.py"),
+            "--artifacts",
+            str(base),
+            "--out",
+            str(tmp_path),
+        ],
         check=True,
         capture_output=True,
     )

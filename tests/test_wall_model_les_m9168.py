@@ -11,7 +11,6 @@ Tests the enhanced verification framework:
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -188,9 +187,7 @@ class TestHighReClosure:
         sol = solve_channel_closure(10000.0, closure="mixing_length", n_layers=4000)
         fit = log_layer_fit(sol.y_plus, sol.u_plus, band=(30, 300), h_plus=10000.0)
         kappa_rel_error = abs(fit["kappa"] - 0.41) / 0.41
-        assert kappa_rel_error <= 0.05, (
-            f"Fitted kappa error {kappa_rel_error:.4f} > 5%"
-        )
+        assert kappa_rel_error <= 0.05, f"Fitted kappa error {kappa_rel_error:.4f} > 5%"
 
     def test_closure_stress_identity(self):
         """Closure satisfies the stress identity du+/dy+ + uv+ = 1 - y+/h+."""
@@ -236,14 +233,21 @@ class TestAcceptanceRecord:
     def test_acceptance_m9168_generates(self, tmp_path):
         """The m9168 acceptance script generates a valid JSON record (needs artifacts)."""
         import subprocess
+
         # Use the existing artifacts directory which has apriori.json etc.
         artifacts_dir = REPO_ROOT / "artifacts" / "wall_model_les"
         if not (artifacts_dir / "apriori.json").exists():
             pytest.skip("artifacts/wall_model_les/apriori.json not found")
         result = subprocess.run(
-            [sys.executable, str(REPO_ROOT / "benchmarks" / "wall_model_les" / "acceptance_m9168.py"),
-             "--out", str(artifacts_dir)],
-            capture_output=True, text=True, timeout=120,
+            [
+                sys.executable,
+                str(REPO_ROOT / "benchmarks" / "wall_model_les" / "acceptance_m9168.py"),
+                "--out",
+                str(artifacts_dir),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
             env={**dict(__import__("os").environ), "PYTHONPATH": str(REPO_ROOT / "src")},
         )
         assert result.returncode == 0, f"Acceptance script failed: {result.stderr}"

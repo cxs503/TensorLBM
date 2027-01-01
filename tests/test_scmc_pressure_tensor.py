@@ -28,6 +28,7 @@ import math
 import pytest
 import torch
 
+from tensorlbm.d2q9 import equilibrium
 from tensorlbm.multiphase_benchmarks import StaticDropletConfig, run_static_droplet
 from tensorlbm.scmc_pressure_tensor import (
     CS2,
@@ -40,7 +41,6 @@ from tensorlbm.scmc_pressure_tensor import (
     simulate_flat_interface,
     simulate_scmc_droplet,
 )
-from tensorlbm.d2q9 import equilibrium
 
 
 @pytest.fixture(autouse=True)

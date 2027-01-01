@@ -16,7 +16,6 @@ SUBOFF saved-bytes model.  These tests verify:
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -124,7 +123,10 @@ def test_cross_validation_against_audit() -> None:
 
 
 def test_max_feasible_window_boundary() -> None:
-    rows = [{"window": w, "corrected_rss_gib": 1.0 * w, "below_measured_window": False} for w in (1, 2, 4, 8)]
+    rows = [
+        {"window": w, "corrected_rss_gib": 1.0 * w, "below_measured_window": False}
+        for w in (1, 2, 4, 8)
+    ]
     assert mod.find_max_feasible_window(rows, 4.0) == 4
     assert mod.find_max_feasible_window(rows, 3.9) == 2
     assert mod.find_max_feasible_window(rows, 0.5) is None
@@ -143,12 +145,24 @@ def test_max_feasible_window_exact_cap_hit() -> None:
 
 def test_cheapest_path_selects_minimum_step() -> None:
     analysis = [
-        _group("a|W4|r16|t24|sdffloat32", ad_step_s_median=2.0, ad_fwd_step_s_median=1.0, ad_bwd_step_s_median=1.0),
-        _group("b|W4|r16|t24|sdffloat32", ad_step_s_median=1.0, ad_fwd_step_s_median=0.5, ad_bwd_step_s_median=0.5),
+        _group(
+            "a|W4|r16|t24|sdffloat32",
+            ad_step_s_median=2.0,
+            ad_fwd_step_s_median=1.0,
+            ad_bwd_step_s_median=1.0,
+        ),
+        _group(
+            "b|W4|r16|t24|sdffloat32",
+            ad_step_s_median=1.0,
+            ad_fwd_step_s_median=0.5,
+            ad_bwd_step_s_median=0.5,
+        ),
     ]
     for row in analysis:
         row["ad_step_s_exact"] = row["ad_step_s_median"]
-        row["ad_step_s_split_bf16"] = row["ad_fwd_step_s_median"] + row["ad_bwd_step_s_median"] * 1.1631865477872099
+        row["ad_step_s_split_bf16"] = (
+            row["ad_fwd_step_s_median"] + row["ad_bwd_step_s_median"] * 1.1631865477872099
+        )
         row["measured_per_rank_rss_gib"] = row["per_rank_rss_gib_median"]
         row["corrected_rss_grid"] = [
             {"window": w, "corrected_rss_gib": 1.0 + 0.1 * w, "below_measured_window": w < 4}
@@ -168,7 +182,9 @@ def test_cheapest_path_tie_breaks_toward_lower_rss() -> None:
     ]
     for row in analysis:
         row["ad_step_s_exact"] = row["ad_step_s_median"]
-        row["ad_step_s_split_bf16"] = row["ad_fwd_step_s_median"] + row["ad_bwd_step_s_median"] * 1.1631865477872099
+        row["ad_step_s_split_bf16"] = (
+            row["ad_fwd_step_s_median"] + row["ad_bwd_step_s_median"] * 1.1631865477872099
+        )
         row["measured_per_rank_rss_gib"] = row["per_rank_rss_gib_median"]
         row["corrected_rss_grid"] = [
             {"window": w, "corrected_rss_gib": 1.0 + 0.1 * w, "below_measured_window": w < 4}
@@ -184,7 +200,8 @@ def test_cheapest_path_no_candidates() -> None:
     analysis[0]["ad_step_s_exact"] = analysis[0]["ad_step_s_median"]
     analysis[0]["ad_step_s_split_bf16"] = 2.0
     analysis[0]["corrected_rss_grid"] = [
-        {"window": w, "corrected_rss_gib": 100.0, "below_measured_window": False} for w in mod.WINDOW_GRID
+        {"window": w, "corrected_rss_gib": 100.0, "below_measured_window": False}
+        for w in mod.WINDOW_GRID
     ]
     analysis[0]["max_feasible_window"] = {str(cap): None for cap in mod.MEMORY_CAPS_GIB}
     selected = mod.select_cheapest_path(analysis, 6.0)

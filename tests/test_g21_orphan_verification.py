@@ -64,13 +64,22 @@ def test_shielding_half_switch_is_analytic():
 
 def test_length_scale_is_spalart_eq5():
     """l_DDES = l_RANS - f_d max(0, l_RANS - C_DES dx) exactly."""
-    cases = [(1.0, 0.65, 0.0), (1.0, 0.65, 0.5), (1.0, 0.65, 1.0),
-             (0.30, 0.65, 1.0), (0.30, 0.65, 0.25), (2.0, 0.65, 0.75)]
+    cases = [
+        (1.0, 0.65, 0.0),
+        (1.0, 0.65, 0.5),
+        (1.0, 0.65, 1.0),
+        (0.30, 0.65, 1.0),
+        (0.30, 0.65, 0.25),
+        (2.0, 0.65, 0.75),
+    ]
     for l_rans, l_les, f_d in cases:
         got = float(
             ddes_length_scale(
-                torch.ones((), dtype=DT), torch.tensor(f_d, dtype=DT), l_les / C_DES,
-                torch.tensor(l_rans, dtype=DT), C_DES,
+                torch.ones((), dtype=DT),
+                torch.tensor(f_d, dtype=DT),
+                l_les / C_DES,
+                torch.tensor(l_rans, dtype=DT),
+                C_DES,
             )
         )
         ref = l_rans - f_d * max(0.0, l_rans - l_les)
@@ -84,8 +93,11 @@ def test_length_scale_bounds_and_des_limit():
         for f_d in (0.0, 0.25, 0.5, 0.75, 1.0):
             got = float(
                 ddes_length_scale(
-                    torch.ones((), dtype=DT), torch.tensor(f_d, dtype=DT), 1.0,
-                    torch.tensor(l_rans, dtype=DT), C_DES,
+                    torch.ones((), dtype=DT),
+                    torch.tensor(f_d, dtype=DT),
+                    1.0,
+                    torch.tensor(l_rans, dtype=DT),
+                    C_DES,
                 )
             )
             assert min(l_rans, C_DES) - 1e-12 <= got <= max(l_rans, C_DES) + 1e-12
@@ -99,11 +111,14 @@ def test_length_scale_bounds_and_des_limit():
 def test_old_header_formula_would_be_wrong():
     """D1: the max(l_RANS, C_DES dx / f_d) form is NOT the implementation."""
     l_rans, l_les, f_d = 1.0, C_DES, 0.25
-    old = max(l_rans, l_les / f_d)          # what the header used to claim
+    old = max(l_rans, l_les / f_d)  # what the header used to claim
     got = float(
         ddes_length_scale(
-            torch.ones((), dtype=DT), torch.tensor(f_d, dtype=DT), 1.0,
-            torch.tensor(l_rans, dtype=DT), C_DES,
+            torch.ones((), dtype=DT),
+            torch.tensor(f_d, dtype=DT),
+            1.0,
+            torch.tensor(l_rans, dtype=DT),
+            C_DES,
         )
     )
     assert abs(old - got) > 1.0  # the two forms differ materially
@@ -195,11 +210,13 @@ def test_hybrid_placeholders_are_explicit():
 
     n_layers, n_surf = 4, 3
     prism = PrismLayerData(
-        n_surface=n_surf, n_layers=n_layers,
+        n_surface=n_surf,
+        n_layers=n_layers,
         layer_heights=torch.tensor([0.02 * 1.15**k for k in range(n_layers)], dtype=DT),
         surface_centers=torch.zeros(n_surf, 2, dtype=DT),
         surface_normals=torch.zeros(n_surf, 2, dtype=DT),
-        layer_mask=torch.zeros(2, 4, 4, dtype=torch.bool), band_indices=(),
+        layer_mask=torch.zeros(2, 4, 4, dtype=torch.bool),
+        band_indices=(),
     )
     fdm = FDMBoundaryStep(prism, nu=2.4e-6)
     with pytest.raises(NotImplementedError):
@@ -216,10 +233,13 @@ def test_hybrid_fdm_preserves_a_linear_profile():
     heights = torch.tensor([0.02 * 1.15**k for k in range(n_layers)], dtype=DT)
     y = torch.cumsum(torch.cat([heights[:1] / 2, (heights[:-1] + heights[1:]) / 2]), 0)
     prism = PrismLayerData(
-        n_surface=n_surf, n_layers=n_layers, layer_heights=heights,
+        n_surface=n_surf,
+        n_layers=n_layers,
+        layer_heights=heights,
         surface_centers=torch.zeros(n_surf, 2, dtype=DT),
         surface_normals=torch.zeros(n_surf, 2, dtype=DT),
-        layer_mask=torch.zeros(2, 4, 4, dtype=torch.bool), band_indices=(),
+        layer_mask=torch.zeros(2, 4, 4, dtype=torch.bool),
+        band_indices=(),
     )
     fdm = FDMBoundaryStep(prism, nu=2.4e-6, dt=0.5)
     u = (12.0 * y).view(n_layers, 1, 1).expand(n_layers, n_surf, 2).clone()

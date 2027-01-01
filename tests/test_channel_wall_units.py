@@ -69,9 +69,7 @@ def test_fold_reports_symmetry_and_avoids_clamping():
     assert info["symmetry_index_error"] == 0.0
     folded = cwu.profile_error_vs_reference(y * dx_plus, u, y_plus, u_plus)
     full_y = index[1:-1] - y_w
-    unfolded = cwu.profile_error_vs_reference(
-        full_y * dx_plus, profile[1:-1], y_plus, u_plus
-    )
+    unfolded = cwu.profile_error_vs_reference(full_y * dx_plus, profile[1:-1], y_plus, u_plus)
     assert folded["clamped_fraction"] == 0.0
     assert unfolded["clamped_fraction"] > 0.45
     assert folded["relative_l2"] < 0.02

@@ -7,21 +7,22 @@ Ghia reference within the validated anchor range.
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
 
+from tensorlbm.boundary.boundaries3d import zou_he_moving_lid_3d
+from tensorlbm.d3q19 import OPPOSITE, equilibrium3d, macroscopic3d
 from tensorlbm.d3q27 import (
     OPPOSITE as OPPOSITE27,
+)
+from tensorlbm.d3q27 import (
     collide_mrt27,
     equilibrium27,
     macroscopic27,
     stream27,
 )
-from tensorlbm.d3q19 import equilibrium3d, macroscopic3d, OPPOSITE
 from tensorlbm.solver3d import collide_mrt3d
-from tensorlbm.boundary.boundaries3d import zou_he_moving_lid_3d
 
 
 def _make_wall_mask(nz: int, ny: int, nx: int, device: torch.device) -> torch.Tensor:
@@ -41,8 +42,9 @@ def _bounce_back(f: torch.Tensor, wall: torch.Tensor, opp: torch.Tensor) -> torc
 
 
 def _stream_periodic_z(f: torch.Tensor, Q: int) -> torch.Tensor:
-    from tensorlbm.d3q27 import C as C27
     from tensorlbm.d3q19 import C as C19
+    from tensorlbm.d3q27 import C as C27
+
     C = C27 if Q == 27 else C19
     out = torch.empty_like(f)
     for q in range(Q):
@@ -165,6 +167,4 @@ class TestCavity3DSmall:
         # Both should have similar max velocity magnitudes
         for key in ["ux_max", "uy_max"]:
             ratio = results[27][key] / results[19][key]
-            assert 0.3 < ratio < 3.0, (
-                f"D3Q27/D3Q19 {key} ratio {ratio:.3f} outside [0.5, 2.0]"
-            )
+            assert 0.3 < ratio < 3.0, f"D3Q27/D3Q19 {key} ratio {ratio:.3f} outside [0.5, 2.0]"

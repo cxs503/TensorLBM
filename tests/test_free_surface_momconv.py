@@ -6,6 +6,7 @@ The tests pin the two claims the card makes about the implementation:
   receiver cells receive exactly the momentum the conversion destroys), and
 * ``momconv="off"`` leaves the solver bit-identical to the legacy model.
 """
+
 from __future__ import annotations
 
 import torch
@@ -33,9 +34,7 @@ def _donor_momentum(f_pre: torch.Tensor, donor: torch.Tensor, mass_pre: torch.Te
     from tensorlbm.d3q19 import macroscopic3d
 
     _rho, ux, uy, uz = macroscopic3d(f_pre)
-    momentum = torch.stack(
-        [mass_pre * comp for comp in (ux, uy, uz)], dim=0
-    )
+    momentum = torch.stack([mass_pre * comp for comp in (ux, uy, uz)], dim=0)
     masked = momentum * donor.to(mass_pre.dtype).unsqueeze(0)
     return masked.sum(dim=(1, 2, 3))
 

@@ -13,38 +13,38 @@ Tests cover:
 """
 
 import math
-import pytest
+
 import numpy as np
+import pytest
 import torch
 
-from tensorlbm.view_factor import (
-    vf_parallel_rectangles,
-    vf_perpendicular_rectangles,
-    vf_differential_to_rectangle,
-    vf_parallel_coaxial_disks,
-    vf_infinite_plate_cylinder,
-    normalize_view_factor_matrix,
-    enforce_reciprocity,
-    ViewFactorEnclosure,
-)
 from tensorlbm.thermal_radiation import (
     STEFAN_BOLTZMANN,
-    SurfaceRadiationProps,
-    SolarSettings,
-    SkyRadiationSettings,
     RadiationEnclosureConfig,
-    radiosity_gauss_seidel,
-    radiosity_direct_solve,
-    radiosity_matrix_solve,
+    SkyRadiationSettings,
+    SolarSettings,
+    SurfaceRadiationProps,
     compute_net_radiation_flux,
-    planck_spectral_radiance,
+    compute_sky_radiation_flux,
+    compute_sky_temperature,
     planck_band_radiance,
     planck_band_radiance_vectorized,
-    compute_sky_temperature,
+    planck_spectral_radiance,
+    radiosity_direct_solve,
+    radiosity_gauss_seidel,
+    radiosity_matrix_solve,
     solar_flux_on_surface,
-    compute_sky_radiation_flux,
 )
-
+from tensorlbm.view_factor import (
+    ViewFactorEnclosure,
+    enforce_reciprocity,
+    normalize_view_factor_matrix,
+    vf_differential_to_rectangle,
+    vf_infinite_plate_cylinder,
+    vf_parallel_coaxial_disks,
+    vf_parallel_rectangles,
+    vf_perpendicular_rectangles,
+)
 
 # ============================================================================
 # View Factor Tests

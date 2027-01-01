@@ -105,9 +105,7 @@ def test_adjoint_solve_actually_converged(steady_off_centre, fp):
 def test_objective_is_the_converged_lift(steady_off_centre, fp):
     geom = steady_off_centre.geom
     scale = 0.5 * geom.bulk_velocity() ** 2 * float(geom.diameter)
-    assert steady_lift(steady_off_centre) == pytest.approx(
-        steady_off_centre.lift / scale, rel=1e-8
-    )
+    assert steady_lift(steady_off_centre) == pytest.approx(steady_off_centre.lift / scale, rel=1e-8)
     assert fp["objective"] == pytest.approx(steady_lift(steady_off_centre), rel=1e-8)
 
 
@@ -128,7 +126,9 @@ def test_matches_finite_difference_of_converged_lift(steady_off_centre, fp):
     cl_m = _solve(yc0 - h).lift / scale
     g_fd = (cl_p - cl_m) / (2.0 * h)
     rel = abs(fp["dJ_dy_c"] - g_fd) / abs(g_fd)
-    assert rel < 0.03, f"fixed-point adjoint off FD by {rel:.3%} (fp={fp['dJ_dy_c']:.6e}, fd={g_fd:.6e})"
+    assert rel < 0.03, (
+        f"fixed-point adjoint off FD by {rel:.3%} (fp={fp['dJ_dy_c']:.6e}, fd={g_fd:.6e})"
+    )
 
 
 def test_agrees_with_unrolled_ad_long_horizon(steady_off_centre, fp):
@@ -164,7 +164,10 @@ def test_frozen_surrogate_is_rejected_next_to_the_adjoint(steady_off_centre, fp)
 
     rho, ux, uy = steady_off_centre.fields()
     ship = adjoint_sensitivity(
-        rho.detach(), ux.detach(), uy.detach(), steady_off_centre.geom.hard_mask(),
+        rho.detach(),
+        ux.detach(),
+        uy.detach(),
+        steady_off_centre.geom.hard_mask(),
         objective="lift",
     )
     assert optimization_path_eligible(ship) is False

@@ -99,11 +99,13 @@ def rayleigh_plesset_growth(
     r, v, t = r0, 0.0, 0.0
     while r < r_end:
         k1r, k1v = v, (dp / rho_l - 1.5 * v * v) / r
-        k2r, k2v = v + 0.5 * dt * k1v, (dp / rho_l - 1.5 * (v + 0.5 * dt * k1v) ** 2) / (
-            r + 0.5 * dt * k1r
+        k2r, k2v = (
+            v + 0.5 * dt * k1v,
+            (dp / rho_l - 1.5 * (v + 0.5 * dt * k1v) ** 2) / (r + 0.5 * dt * k1r),
         )
-        k3r, k3v = v + 0.5 * dt * k2v, (dp / rho_l - 1.5 * (v + 0.5 * dt * k2v) ** 2) / (
-            r + 0.5 * dt * k2r
+        k3r, k3v = (
+            v + 0.5 * dt * k2v,
+            (dp / rho_l - 1.5 * (v + 0.5 * dt * k2v) ** 2) / (r + 0.5 * dt * k2r),
         )
         k4r, k4v = v + dt * k3v, (dp / rho_l - 1.5 * (v + dt * k3v) ** 2) / (r + dt * k3r)
         r += dt / 6.0 * (k1r + 2 * k2r + 2 * k3r + k4r)
@@ -142,8 +144,12 @@ def test_source_driving_term_equals_rp_wall_speed() -> None:
     n_nuc = 1.0e-4
     for dp in (1.0e-4, 1.0e-3, 1.0e-2):
         m_dot = schnerr_sauer_source(
-            rho, torch.full((n,), -dp, dtype=torch.float64), p_sat=0.0,
-            n_nuc=n_nuc, c_vap=1.0, c_cond=1.0,
+            rho,
+            torch.full((n,), -dp, dtype=torch.float64),
+            p_sat=0.0,
+            n_nuc=n_nuc,
+            c_vap=1.0,
+            c_cond=1.0,
         )
         r_b = schnerr_sauer_bubble_radius(alpha_v, n_nuc)
         pref = (RHO_L * RHO_V / rho) * (1.0 - alpha_v) * alpha_v * (3.0 / r_b)
@@ -175,7 +181,8 @@ def test_source_vanishes_in_single_phase_limits() -> None:
             m_dot = schnerr_sauer_source(
                 torch.tensor([rho], dtype=torch.float64),
                 torch.tensor([dp_sign * 1e-2], dtype=torch.float64),
-                p_sat=0.0, n_nuc=1e-4,
+                p_sat=0.0,
+                n_nuc=1e-4,
             )
             # α_l α_v / R_b ∝ α_v^{2/3} → 1e-8 档应 ≲ 1e-5 量级的基准值
             assert abs(m_dot.item()) < 1e-3, (
@@ -186,7 +193,8 @@ def test_source_vanishes_in_single_phase_limits() -> None:
         m_dot = schnerr_sauer_source(
             torch.tensor([rho_edge], dtype=torch.float64),
             torch.tensor([-1e-2], dtype=torch.float64),
-            p_sat=0.0, n_nuc=1e-4,
+            p_sat=0.0,
+            n_nuc=1e-4,
         )
         assert m_dot.item() == 0.0, f"ρ={rho_edge} 端点 ṁ={m_dot.item():.3e}"
 
@@ -208,8 +216,9 @@ def test_bubble_radius_mapping_matches_schnerr_sauer() -> None:
     for alpha_v in (0.01, 0.05, 0.2, 0.5, 0.8, 0.95):
         av = torch.tensor([alpha_v], dtype=torch.float64)
         rho = torch.tensor([RHO_L - alpha_v * (RHO_L - RHO_V)], dtype=torch.float64)
-        m_dot = schnerr_sauer_source(rho, torch.tensor([-1e-2], dtype=torch.float64),
-                                     p_sat=0.0, n_nuc=n_nuc)
+        m_dot = schnerr_sauer_source(
+            rho, torch.tensor([-1e-2], dtype=torch.float64), p_sat=0.0, n_nuc=n_nuc
+        )
         pref_no_rb = float((RHO_L * RHO_V / rho) * (1.0 - alpha_v) * alpha_v)
         driving = math.sqrt(2.0 * 1e-2 / (3.0 * RHO_L))
         r_b_measured = 3.0 * pref_no_rb * driving / float(m_dot)
@@ -230,13 +239,20 @@ def test_source_matches_hand_computed_value() -> None:
     n_nuc = 1e-4
     dp = 1e-2
     r_b = ((alpha_v / (1.0 - alpha_v)) * 3.0 / (4.0 * math.pi * n_nuc)) ** (1.0 / 3.0)
-    hand = (RHO_L * RHO_V / rho) * (1.0 - alpha_v) * alpha_v * (3.0 / r_b) * math.sqrt(
-        2.0 * dp / (3.0 * RHO_L)
+    hand = (
+        (RHO_L * RHO_V / rho)
+        * (1.0 - alpha_v)
+        * alpha_v
+        * (3.0 / r_b)
+        * math.sqrt(2.0 * dp / (3.0 * RHO_L))
     )
     got = schnerr_sauer_source(
         torch.tensor([rho], dtype=torch.float64),
         torch.tensor([-dp], dtype=torch.float64),
-        p_sat=0.0, n_nuc=n_nuc, c_vap=1.0, c_cond=1.0,
+        p_sat=0.0,
+        n_nuc=n_nuc,
+        c_vap=1.0,
+        c_cond=1.0,
     )
     assert abs(got.item() - hand) / hand < 1e-12, f"{got.item():.12e} vs 手算 {hand:.12e}"
 
@@ -260,9 +276,7 @@ def test_si_to_lattice_nucleation_conversion() -> None:
     rho = torch.tensor([RHO_MID], dtype=torch.float64)
     p = torch.tensor([-1e-2], dtype=torch.float64)
     a = schnerr_sauer_source(rho, p, p_sat=0.0, n_nuc=1e-4)
-    b = schnerr_sauer_source(
-        rho, p, p_sat=0.0, n_nuc_si=1.0e8, lattice_length_m=1.0e-4
-    )
+    b = schnerr_sauer_source(rho, p, p_sat=0.0, n_nuc_si=1.0e8, lattice_length_m=1.0e-4)
     assert torch.allclose(a, b, rtol=1e-12, atol=0.0)
     with pytest.raises(ValueError, match="lattice_length_m"):
         schnerr_sauer_source(rho, p, p_sat=0.0, n_nuc_si=1.0e8)
@@ -298,8 +312,8 @@ def _legacy_source(  # noqa: PLR0913
     r_b = r_b.clamp(min=1e-6, max=0.5 if r_b_clamp is None else r_b_clamp)
     dp = p - p_sat
     dp_mag = dp.abs().clamp(min=1e-12)
-    base = (rho_l * rho_v / rho.clamp(min=1e-4)) * (3.0 / r_b) * torch.sqrt(
-        2.0 / 3.0 * dp_mag / rho_l
+    base = (
+        (rho_l * rho_v / rho.clamp(min=1e-4)) * (3.0 / r_b) * torch.sqrt(2.0 / 3.0 * dp_mag / rho_l)
     )
     alpha_factor = alpha_l if single_alpha else alpha_l * alpha_v
     return torch.where(dp < 0, 1.0 * alpha_factor * base, -0.2 * alpha_v * base)

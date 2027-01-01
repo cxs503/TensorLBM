@@ -10,7 +10,6 @@ Plus drag reduction quantification.
 
 import sys
 import os
-import math
 import json
 import numpy as np
 import pytest
@@ -45,6 +44,7 @@ from tensorlbm.superhydrophobic.drag_reduction import (
 # ============================================================================
 # Path 1: Philip (1972) Analytical Anchor
 # ============================================================================
+
 
 class TestPhilip1972:
     """Tests for Philip (1972) analytical solution."""
@@ -122,6 +122,7 @@ class TestPhilip1972:
 # Path 2: LBM Explicit Microstructure
 # ============================================================================
 
+
 class TestExplicitMicrostructure:
     """Tests for LBM explicit microstructure simulation."""
 
@@ -140,9 +141,13 @@ class TestExplicitMicrostructure:
     def test_explicit_runs_without_error(self):
         """Basic simulation runs to completion."""
         config = MicrostructureConfig(
-            nx=16, ny=9, nz=8,
-            a_lu=4, b_lu=4,
-            tau=0.6, u_lid=0.05,
+            nx=16,
+            ny=9,
+            nz=8,
+            a_lu=4,
+            b_lu=4,
+            tau=0.6,
+            u_lid=0.05,
             n_steps=100,
         )
         result = run_explicit_microstructure(config, verbose=False)
@@ -173,15 +178,20 @@ class TestExplicitMicrostructure:
 # Path 3: Navier Slip Equivalent
 # ============================================================================
 
+
 class TestNavierSlipEquivalent:
     """Tests for Navier slip BC equivalent path."""
 
     def test_navier_runs_without_error(self):
         """Basic Navier slip simulation runs."""
         config = NavierSlipConfig(
-            nx=16, ny=9, nz=8,
-            a_lu=4, b_lu=4,
-            tau=0.6, u_lid=0.05,
+            nx=16,
+            ny=9,
+            nz=8,
+            a_lu=4,
+            b_lu=4,
+            tau=0.6,
+            u_lid=0.05,
             n_steps=100,
         )
         result = run_navier_slip_equivalent(config, verbose=False)
@@ -200,6 +210,7 @@ class TestNavierSlipEquivalent:
 # ============================================================================
 # Drag Reduction
 # ============================================================================
+
 
 class TestDragReduction:
     """Tests for drag reduction quantification."""
@@ -250,6 +261,7 @@ class TestDragReduction:
 # Integration: Three-Path Cross-Validation (small grids for speed)
 # ============================================================================
 
+
 class TestThreePathCrossValidation:
     """Cross-validate all three paths against each other."""
 
@@ -259,9 +271,13 @@ class TestThreePathCrossValidation:
         b_philip = philip_slip_length_lattice(a_lu, b_lu)
 
         config = MicrostructureConfig(
-            nx=16, ny=9, nz=8,
-            a_lu=a_lu, b_lu=b_lu,
-            tau=0.6, u_lid=0.05,
+            nx=16,
+            ny=9,
+            nz=8,
+            a_lu=a_lu,
+            b_lu=b_lu,
+            tau=0.6,
+            u_lid=0.05,
             n_steps=1000,
         )
         result = run_explicit_microstructure(config)
@@ -270,9 +286,7 @@ class TestThreePathCrossValidation:
         assert b_lbm >= 0, "LBM should measure non-negative slip"
         if b_philip > 0 and b_lbm > 0:
             ratio = b_lbm / b_philip
-            assert 0.01 < ratio < 100.0, (
-                f"LBM/Philip ratio = {ratio:.2f}, expected O(1)"
-            )
+            assert 0.01 < ratio < 100.0, f"LBM/Philip ratio = {ratio:.2f}, expected O(1)"
 
     def test_philip_vs_navier_consistency(self):
         """Philip analytical vs Navier slip BC: should match closely."""
@@ -280,9 +294,13 @@ class TestThreePathCrossValidation:
         b_philip = philip_slip_length_lattice(a_lu, b_lu)
 
         config = NavierSlipConfig(
-            nx=16, ny=9, nz=8,
-            a_lu=a_lu, b_lu=b_lu,
-            tau=0.6, u_lid=0.05,
+            nx=16,
+            ny=9,
+            nz=8,
+            a_lu=a_lu,
+            b_lu=b_lu,
+            tau=0.6,
+            u_lid=0.05,
             n_steps=1000,
         )
         result = run_navier_slip_equivalent(config)
@@ -291,14 +309,13 @@ class TestThreePathCrossValidation:
         assert b_navier >= 0, "Navier should measure non-negative slip"
         if b_philip > 0 and b_navier > 0:
             ratio = b_navier / b_philip
-            assert 0.1 < ratio < 10.0, (
-                f"Navier/Philip ratio = {ratio:.2f}, expected O(1)"
-            )
+            assert 0.1 < ratio < 10.0, f"Navier/Philip ratio = {ratio:.2f}, expected O(1)"
 
 
 # ============================================================================
 # Run all and generate report JSON
 # ============================================================================
+
 
 def run_all_and_report():
     """Run all tests and generate a comprehensive report."""
@@ -315,13 +332,15 @@ def run_all_and_report():
         a = phi * 16.0
         b = (1 - phi) * 16.0
         b_eff = philip_slip_length(a, b)
-        philip_results.append({
-            "phi": phi,
-            "a": a,
-            "b": b,
-            "b_eff": b_eff,
-            "b_eff_over_a": b_eff / a if a > 0 else 0.0,
-        })
+        philip_results.append(
+            {
+                "phi": phi,
+                "a": a,
+                "b": b,
+                "b_eff": b_eff,
+                "b_eff_over_a": b_eff / a if a > 0 else 0.0,
+            }
+        )
     report["paths"]["philip1972"] = {
         "status": "PASS",
         "results": philip_results,
@@ -329,9 +348,13 @@ def run_all_and_report():
 
     # Path 2: LBM explicit
     config_exp = MicrostructureConfig(
-        nx=16, ny=9, nz=8,
-        a_lu=4, b_lu=4,
-        tau=0.6, u_lid=0.05,
+        nx=16,
+        ny=9,
+        nz=8,
+        a_lu=4,
+        b_lu=4,
+        tau=0.6,
+        u_lid=0.05,
         n_steps=1000,
     )
     result_exp = run_explicit_microstructure(config_exp)
@@ -346,9 +369,13 @@ def run_all_and_report():
 
     # Path 3: Navier slip
     config_nav = NavierSlipConfig(
-        nx=16, ny=9, nz=8,
-        a_lu=4, b_lu=4,
-        tau=0.6, u_lid=0.05,
+        nx=16,
+        ny=9,
+        nz=8,
+        a_lu=4,
+        b_lu=4,
+        tau=0.6,
+        u_lid=0.05,
         n_steps=1000,
     )
     result_nav = run_navier_slip_equivalent(config_nav)

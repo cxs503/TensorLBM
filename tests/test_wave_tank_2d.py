@@ -20,21 +20,21 @@ import torch
 
 from tensorlbm.wave_tank_2d import (
     StokesWaveParams,
-    WaveTankConfig,
     WaveTank2D,
-    stokes_second_order_surface,
-    stokes_second_order_velocity,
-    solve_dispersion_relation,
+    WaveTankConfig,
     compute_relaxation_weight,
     extract_wave_elevation,
     harmonic_analysis,
+    solve_dispersion_relation,
+    stokes_second_order_surface,
+    stokes_second_order_velocity,
     two_point_reflection_coefficient,
 )
-
 
 # ---------------------------------------------------------------------------
 # Stokes wave theory tests
 # ---------------------------------------------------------------------------
+
 
 class TestStokesWaveParams:
     """Test Stokes wave parameter calculations."""
@@ -214,8 +214,11 @@ class TestWaveTankStep:
     def test_short_run(self):
         """Short run completes and records data."""
         cfg = WaveTankConfig(
-            nx=100, ny=40, water_depth=20.0,
-            n_steps=20, record_interval=5,
+            nx=100,
+            ny=40,
+            water_depth=20.0,
+            n_steps=20,
+            record_interval=5,
         )
         tank = WaveTank2D(cfg)
         tank.run()
@@ -229,6 +232,7 @@ class TestHarmonicAnalysis:
     def test_pure_sine(self):
         """Pure sine wave: only first harmonic should be non-zero."""
         import numpy as np
+
         n = 200
         dt = 1.0
         omega = 2 * math.pi / 50.0  # period = 50 steps
@@ -240,12 +244,12 @@ class TestHarmonicAnalysis:
     def test_two_harmonics(self):
         """Signal with first and second harmonics."""
         import numpy as np
+
         n = 400
         dt = 1.0
         omega = 2 * math.pi / 80.0
         signal = [
-            3.0 * math.sin(omega * i * dt) + 0.5 * math.sin(2 * omega * i * dt)
-            for i in range(n)
+            3.0 * math.sin(omega * i * dt) + 0.5 * math.sin(2 * omega * i * dt) for i in range(n)
         ]
         result = harmonic_analysis(signal, dt, omega, n_harmonics=3)
         assert abs(result["A1"] - 3.0) < 0.5
@@ -258,6 +262,7 @@ class TestReflectionCoefficient:
     def test_no_reflection(self):
         """Pure incident wave: Kr ≈ 0."""
         import numpy as np
+
         n = 500
         dt = 1.0
         k = 0.05
@@ -274,6 +279,7 @@ class TestReflectionCoefficient:
     def test_full_reflection(self):
         """Standing wave (full reflection): Kr ≈ 1."""
         import numpy as np
+
         n = 500
         dt = 1.0
         k = 0.05
@@ -312,8 +318,11 @@ class TestWaveTankResults:
     def test_get_results_structure(self):
         """Results dictionary has expected keys."""
         cfg = WaveTankConfig(
-            nx=100, ny=40, water_depth=20.0,
-            n_steps=30, record_interval=10,
+            nx=100,
+            ny=40,
+            water_depth=20.0,
+            n_steps=30,
+            record_interval=10,
         )
         tank = WaveTank2D(cfg)
         tank.run()
@@ -328,8 +337,12 @@ class TestWaveTankResults:
     def test_wave_params_in_results(self):
         """Wave params in results match configuration."""
         cfg = WaveTankConfig(
-            nx=200, ny=50, water_depth=20.0,
-            wave_amplitude=1.0, wave_kh=1.5, gravity=1e-4,
+            nx=200,
+            ny=50,
+            water_depth=20.0,
+            wave_amplitude=1.0,
+            wave_kh=1.5,
+            gravity=1e-4,
         )
         tank = WaveTank2D(cfg)
         results = tank.get_results()

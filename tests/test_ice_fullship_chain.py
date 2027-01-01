@@ -9,25 +9,35 @@ Covers the five physics components and the acceptance-criterion helpers:
 * ``riska``      : reference models and the comparison helper
 """
 
-import math
-
 import numpy as np
 import pytest
 
 from tensorlbm.ice_fullship.dem_field import DEMConfig, DEMField
 from tensorlbm.ice_fullship.floe_field import (
-    FloeFieldConfig, generate_floe_field, measure_d50, rasterise_concentration,
-    sample_floe_diameters, validate_floe_field,
+    FloeFieldConfig,
+    generate_floe_field,
+    measure_d50,
+    rasterise_concentration,
+    sample_floe_diameters,
+    validate_floe_field,
 )
 from tensorlbm.ice_fullship.fsi import (
-    coverage_to_porous_coefficients, floe_drag_forces, momentum_exchange_audit,
+    coverage_to_porous_coefficients,
+    floe_drag_forces,
+    momentum_exchange_audit,
     rasterise_coverage,
 )
 from tensorlbm.ice_fullship.lbm_porous import (
-    PorousLBM, PorousLBMConfig, build_hull_mask, residual_decades,
+    PorousLBM,
+    PorousLBMConfig,
+    build_hull_mask,
+    residual_decades,
 )
 from tensorlbm.ice_fullship.riska import (
-    clearing_momentum, compare, riska_campaign_baseline, submersion_lindqvist,
+    clearing_momentum,
+    compare,
+    riska_campaign_baseline,
+    submersion_lindqvist,
 )
 
 
@@ -73,9 +83,16 @@ class TestFloeField:
 # ------------------------------------------------------------------ water phase
 @pytest.fixture(scope="module")
 def small_solver():
-    cfg = PorousLBMConfig(n_hull=20, n_buffer_up=8, n_buffer_down=14,
-                          side_margin_cells=5, depth_margin_cells=4,
-                          ice_layer_cells=2, u_lat=0.05, re_hull=100.0)
+    cfg = PorousLBMConfig(
+        n_hull=20,
+        n_buffer_up=8,
+        n_buffer_down=14,
+        side_margin_cells=5,
+        depth_margin_cells=4,
+        ice_layer_cells=2,
+        u_lat=0.05,
+        re_hull=100.0,
+    )
     return PorousLBM(cfg), cfg
 
 
@@ -102,8 +119,15 @@ class TestWaterPhase:
         assert residual_decades(out["residual_history"]) > 0.5
 
     def test_ice_layer_increases_resistance(self):
-        base = dict(n_hull=20, n_buffer_up=8, n_buffer_down=14, side_margin_cells=5,
-                    depth_margin_cells=4, u_lat=0.05, re_hull=100.0)
+        base = dict(
+            n_hull=20,
+            n_buffer_up=8,
+            n_buffer_down=14,
+            side_margin_cells=5,
+            depth_margin_cells=4,
+            u_lat=0.05,
+            re_hull=100.0,
+        )
         s0 = PorousLBM(PorousLBMConfig(ice_layer_cells=0, **base))
         s1 = PorousLBM(PorousLBMConfig(ice_layer_cells=2, **base))
         s0.run(300, check_every=150)
@@ -120,8 +144,9 @@ class TestWaterPhase:
 # -------------------------------------------------------------------------- FSI
 class TestFSI:
     def test_coverage_bounds_and_closure(self):
-        cfg = PorousLBMConfig(n_hull=20, n_buffer_up=8, n_buffer_down=14,
-                              side_margin_cells=5, depth_margin_cells=4)
+        cfg = PorousLBMConfig(
+            n_hull=20, n_buffer_up=8, n_buffer_down=14, side_margin_cells=5, depth_margin_cells=4
+        )
         length = cfg.nx / cfg.cells_per_metre
         width = 2.0 * (cfg.n_halfbeam + cfg.side_margin_cells) / cfg.cells_per_metre
         fcfg = FloeFieldConfig(length=length, width=width, concentration=0.6, d50=1.0)
@@ -134,9 +159,16 @@ class TestFSI:
         assert beta.max() > 0.0
 
     def test_momentum_exchange_residual_is_tiny(self):
-        cfg = PorousLBMConfig(n_hull=20, n_buffer_up=8, n_buffer_down=14,
-                              side_margin_cells=5, depth_margin_cells=4, ice_layer_cells=2,
-                              u_lat=0.05, re_hull=100.0)
+        cfg = PorousLBMConfig(
+            n_hull=20,
+            n_buffer_up=8,
+            n_buffer_down=14,
+            side_margin_cells=5,
+            depth_margin_cells=4,
+            ice_layer_cells=2,
+            u_lat=0.05,
+            re_hull=100.0,
+        )
         length = cfg.nx / cfg.cells_per_metre
         width = 2.0 * (cfg.n_halfbeam + cfg.side_margin_cells) / cfg.cells_per_metre
         fcfg = FloeFieldConfig(length=length, width=width, concentration=0.6, d50=1.0, seed=3)
@@ -155,9 +187,16 @@ class TestFSI:
         assert np.isfinite(fine["residual_rel"])
 
     def test_drag_forces_finite(self):
-        cfg = PorousLBMConfig(n_hull=20, n_buffer_up=8, n_buffer_down=14,
-                              side_margin_cells=5, depth_margin_cells=4, ice_layer_cells=2,
-                              u_lat=0.05, re_hull=100.0)
+        cfg = PorousLBMConfig(
+            n_hull=20,
+            n_buffer_up=8,
+            n_buffer_down=14,
+            side_margin_cells=5,
+            depth_margin_cells=4,
+            ice_layer_cells=2,
+            u_lat=0.05,
+            re_hull=100.0,
+        )
         solver = PorousLBM(cfg)
         solver.run(150, check_every=150)
         length = cfg.nx / cfg.cells_per_metre
@@ -171,9 +210,19 @@ class TestFSI:
 # -------------------------------------------------------------------------- DEM
 @pytest.fixture(scope="module")
 def small_dem():
-    cfg = DEMConfig(L_pp=40.0, B=12.0, T=6.0, channel_width=30.0, buffer_upstream=12.0,
-                    buffer_downstream=12.0, concentration=0.55, d50=0.5,
-                    ship_speed=1.0, dt=2.0e-3, n_steps=300)
+    cfg = DEMConfig(
+        L_pp=40.0,
+        B=12.0,
+        T=6.0,
+        channel_width=30.0,
+        buffer_upstream=12.0,
+        buffer_downstream=12.0,
+        concentration=0.55,
+        d50=0.5,
+        ship_speed=1.0,
+        dt=2.0e-3,
+        n_steps=300,
+    )
     return DEMField(cfg), cfg
 
 
@@ -188,8 +237,9 @@ class TestDEM:
         dem, cfg = small_dem
         xh = dem.x - dem.hull_x0
         inside = (xh > 0.0) & (xh < cfg.L_pp)
-        b, _, _ = dem.hull.sample(np.clip(xh[inside], 0.0, cfg.L_pp),
-                                 np.full(int(inside.sum()), 0.999 * cfg.T))
+        b, _, _ = dem.hull.sample(
+            np.clip(xh[inside], 0.0, cfg.L_pp), np.full(int(inside.sum()), 0.999 * cfg.T)
+        )
         assert np.all(np.abs(dem.y[inside]) > b - 1e-9)
 
     def test_forces_finite_and_positive_resistance(self, small_dem):
@@ -204,8 +254,15 @@ class TestDEM:
         dem, cfg = small_dem
         dem.run(150, warmup_fraction=0.5)
         audit = dem.energy_audit()
-        for key in ("P_resistance", "P_balance", "D_contacts", "P_water",
-                    "P_hull_slip", "P_hull_perp", "energy_residual_rel"):
+        for key in (
+            "P_resistance",
+            "P_balance",
+            "D_contacts",
+            "P_water",
+            "P_hull_slip",
+            "P_hull_perp",
+            "energy_residual_rel",
+        ):
             assert key in audit
             assert np.isfinite(audit[key])
 
@@ -214,8 +271,9 @@ class TestDEM:
         dem.run(150, warmup_fraction=0.5)
         xh = dem.x - dem.hull_x0
         inside = (xh > 0.0) & (xh < cfg.L_pp)
-        b, _, _ = dem.hull.sample(np.clip(xh[inside], 0.0, cfg.L_pp),
-                                 np.clip(cfg.T + dem.z[inside], 1e-3, 0.999 * cfg.T))
+        b, _, _ = dem.hull.sample(
+            np.clip(xh[inside], 0.0, cfg.L_pp), np.clip(cfg.T + dem.z[inside], 1e-3, 0.999 * cfg.T)
+        )
         gap = np.abs(dem.y[inside]) - b
         # The impulse-based hull contact projects a penetrating floe back onto the
         # surface, but a floe can still be forced in laterally by its neighbours
@@ -245,7 +303,7 @@ class TestReferenceModels:
         assert s > 0.0
         assert submersion_lindqvist(0.30, 32.29, 14.5) == pytest.approx(2.0 * s)
         c = clearing_momentum(0.15, 32.29, 1.5, 0.6)
-        assert c == pytest.approx(917.0 * 0.6 * 0.15 * 32.29 * 1.5 ** 2)
+        assert c == pytest.approx(917.0 * 0.6 * 0.15 * 32.29 * 1.5**2)
 
     def test_compare_helper(self):
         ref = {"R_ice": 100.0}

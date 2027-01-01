@@ -114,7 +114,7 @@ def test_certified_estimator_gives_zero_drag_without_ice():
 # ---------------------------------------------------------------------------
 def test_observed_order_recovers_a_synthetic_second_order_law():
     D = np.array([9.0, 12.0, 15.0, 30.0, 60.0])
-    f = 10.0 + 3.0 / D ** 2
+    f = 10.0 + 3.0 / D**2
     fit = observed_order_ls(1.0 / D, f)
     assert abs(fit["p"] - 2.0) < 0.02
     assert abs(fit["f_ext"] - 10.0) < 1e-6
@@ -130,7 +130,7 @@ def test_observed_order_recovers_a_synthetic_first_order_law():
 
 def test_richardson_triple_uniform_ratio():
     h = 1.0 / np.array([40.0, 20.0, 10.0])
-    f = 5.0 + 0.8 * h ** 2
+    f = 5.0 + 0.8 * h**2
     out = richardson_triple(f[0], f[1], f[2], 2.0, 2.0)
     assert out["certifiable"] is True
     assert abs(out["p"] - 2.0) < 1e-6
@@ -178,7 +178,11 @@ def _write_fake_raw(tmp_path: Path) -> Path:
         }
         (raw / f"O1_sbb_halfway_D{D}.json").write_text(json.dumps(rec))
         if D in (12, 30, 60):
-            for name, off in (("O2_dirichlet_node", 0.01), ("O3_ibm_diffuse", 0.02), ("O4_sbb_eroded", 0.04)):
+            for name, off in (
+                ("O2_dirichlet_node", 0.01),
+                ("O3_ibm_diffuse", 0.02),
+                ("O4_sbb_eroded", 0.04),
+            ):
                 spec = OPERATORS[name]
                 r = dict(rec)
                 r.update(

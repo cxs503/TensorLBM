@@ -13,16 +13,15 @@ from __future__ import annotations
 
 import copy
 import itertools
-import math
 
 import pytest
 import torch
 
 from tensorlbm import C27, OPPOSITE27, W27
 from tensorlbm.d3q27 import (
-    W_EXACT64,
     _C_DATA,
     _W_DATA,
+    W_EXACT64,
     _build_opposite,
     _w_corner,
     _w_edge,
@@ -31,7 +30,6 @@ from tensorlbm.d3q27 import (
     equilibrium27,
     macroscopic27,
 )
-
 
 # ---------------------------------------------------------------------------
 # 1. Symmetry self-check: c_q and -c_q pairing
@@ -77,9 +75,7 @@ class TestD3Q27Completeness:
         """Every (cx,cy,cz) in {-1,0,1}^3 must appear exactly once."""
         expected = set(itertools.product([-1, 0, 1], repeat=3))
         actual = {tuple(row) for row in _C_DATA}
-        assert actual == expected, (
-            f"Missing: {expected - actual}; Extra: {actual - expected}"
-        )
+        assert actual == expected, f"Missing: {expected - actual}; Extra: {actual - expected}"
 
     def test_no_duplicate_velocities(self) -> None:
         """All 27 velocity vectors must be unique."""

@@ -30,9 +30,7 @@ def test_huge_finite_tau_has_finite_nonzero_tangent(tau: float) -> None:
 
 @pytest.mark.parametrize("tau", [0.5, -2.0, 1e3])
 def test_ordinary_tau_is_bitwise_identical_to_historical_expression(tau: float) -> None:
-    historical = math.copysign(1.0, tau) / (
-        abs(tau) + math.sqrt(1.0 + tau * tau)
-    )
+    historical = math.copysign(1.0, tau) / (abs(tau) + math.sqrt(1.0 + tau * tau))
     assert _float64_bits(_jacobi_rotation_tangent(tau)) == _float64_bits(historical)
 
 

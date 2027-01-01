@@ -39,17 +39,20 @@ def test_collision_and_forcing_match_production_torch():
     for field in (ux, uy, uz):
         field[solid] = 0.0
 
-    f_ref = equilibrium3d(
-        torch.tensor(rho), torch.tensor(ux), torch.tensor(uy), torch.tensor(uz)
-    )
+    f_ref = equilibrium3d(torch.tensor(rho), torch.tensor(ux), torch.tensor(uy), torch.tensor(uz))
     collided = collide_bgk3d(f_ref, tau)
     mask = torch.tensor(solid)
     post = torch.where(mask.unsqueeze(0), f_ref, collided)
-    _, ux_t, uy_t, uz_t = torch.cat(
-        [
-            torch.zeros(1),
-        ]
-    ), None, None, None  # placeholder removed below
+    _, ux_t, uy_t, uz_t = (
+        torch.cat(
+            [
+                torch.zeros(1),
+            ]
+        ),
+        None,
+        None,
+        None,
+    )  # placeholder removed below
     rho_t, ux_t, uy_t, uz_t = __import__(
         "tensorlbm.d3q19", fromlist=["macroscopic3d_low_memory"]
     ).macroscopic3d_low_memory(post)
@@ -88,9 +91,7 @@ def test_streaming_is_a_mass_preserving_permutation():
     wall_normal = float((kernel.C[:, 1, None, None, None] * bounced).sum())
     interior = np.zeros_like(solid)
     interior[:, 1:-1, :] = True
-    wall_normal_interior = float(
-        (kernel.C[:, 1, None, None, None] * bounced[:, interior]).sum()
-    )
+    wall_normal_interior = float((kernel.C[:, 1, None, None, None] * bounced[:, interior]).sum())
     assert abs(wall_normal - wall_normal_interior) > 0.0
 
 
@@ -224,8 +225,8 @@ def test_spectral_perturbation_vanishes_at_the_walls():
     assert np.allclose(px[:, 0, :], 0.0)
     assert np.allclose(px[:, -1, :], 0.0)
     # Divergence of the interior field is small compared with the gradients.
-    div = (
-        np.gradient(px, axis=0) + np.gradient(py, axis=1) + np.gradient(pz, axis=2)
-    )[1:-1, 1:-1, 1:-1]
+    div = (np.gradient(px, axis=0) + np.gradient(py, axis=1) + np.gradient(pz, axis=2))[
+        1:-1, 1:-1, 1:-1
+    ]
     grad = np.sqrt(np.mean(np.gradient(px, axis=0) ** 2))
     assert np.sqrt(np.mean(div**2)) < 2.0 * grad

@@ -62,9 +62,13 @@ def _artifact(case: str, directory: Path = ART_DIR) -> dict:
 def test_dam_break_analytic_front_and_shock_strength():
     """Front position and post-shock depth vs the closed-form Stoker solution."""
     p = _payload("dam_break_sc")
-    for name in ("front_position_theta0", "shock_strength_theta0",
-                 "front_position_oblique", "shock_strength_oblique",
-                 "rarefaction_head_theta0"):
+    for name in (
+        "front_position_theta0",
+        "shock_strength_theta0",
+        "front_position_oblique",
+        "shock_strength_oblique",
+        "rarefaction_head_theta0",
+    ):
         row = _check(p, name)
         assert row["pass"], (name, row["rel_err"])
         assert row["rel_err"] < 0.03, (name, row["rel_err"])
@@ -117,8 +121,7 @@ def test_dam_break_conservation_and_artifact():
 def test_forchheimer_curve_fit_coefficients():
     """Fitted quadratic coefficient and permeability interpolation vs analysis."""
     p = _payload("forchheimer")
-    for name in ("quadratic_coefficient", "permeability_from_intercept",
-                 "bulk_velocity_agreement"):
+    for name in ("quadratic_coefficient", "permeability_from_intercept", "bulk_velocity_agreement"):
         row = _check(p, name)
         assert row["pass"], (name, row["rel_err"], row)
         assert row["rel_err"] < 0.03
@@ -129,8 +132,12 @@ def test_forchheimer_curve_fit_coefficients():
 def test_forchheimer_darcy_degeneration():
     """Switching the inertial term off must collapse onto Darcy / Brinkman."""
     p = _payload("forchheimer")
-    for name in ("darcy_velocity_exact", "darcy_degeneration_slope",
-                 "darcy_degeneration_K", "darcy_degeneration_closed_form"):
+    for name in (
+        "darcy_velocity_exact",
+        "darcy_degeneration_slope",
+        "darcy_degeneration_K",
+        "darcy_degeneration_closed_form",
+    ):
         row = _check(p, name)
         assert row["pass"], (name, row["rel_err"], row)
     d = p["darcy"]
@@ -181,9 +188,13 @@ def test_kh_spectral_convergence():
 def test_kh_degenerate_branches():
     """sigma=0 branch, equal-density limit, surface-tension cutoff, k_max."""
     p = _payload("kelvin_helmholtz")
-    for name in ("sigma_zero_branch", "equal_density_limit",
-                 "surface_tension_cutoff", "most_unstable_wavenumber",
-                 "far_field_truncation"):
+    for name in (
+        "sigma_zero_branch",
+        "equal_density_limit",
+        "surface_tension_cutoff",
+        "most_unstable_wavenumber",
+        "far_field_truncation",
+    ):
         row = _check(p, name)
         assert row["pass"], (name, row["rel_err"], row)
     d = p["dispersion"]
@@ -209,8 +220,7 @@ def test_artifact_schema_and_summary_verdicts(isolated_guide_examples):
 
     for case in ("dam_break_sc", "forchheimer", "kelvin_helmholtz"):
         art = _artifact(case)
-        for key in ("case", "quantity", "computed", "reference", "rel_err",
-                    "evidence_grade"):
+        for key in ("case", "quantity", "computed", "reference", "rel_err", "evidence_grade"):
             assert key in art, (case, key)
         assert art["evidence_grade"] in ("REAL", "WITHHELD")
         if art["evidence_grade"] == "WITHHELD":
@@ -263,8 +273,14 @@ def test_report_present_with_figures():
     """REPORT.md has the six mandated sections and at least one generated png."""
     assert DOC.exists(), DOC
     text = DOC.read_text(encoding="utf-8")
-    for marker in ("## 1. 案例介绍", "## 2. 怎么做的", "## 3. 计算结果",
-                   "## 4. 注意点", "## 5. 误差判定", "## 6. 未完成"):
+    for marker in (
+        "## 1. 案例介绍",
+        "## 2. 怎么做的",
+        "## 3. 计算结果",
+        "## 4. 注意点",
+        "## 5. 误差判定",
+        "## 6. 未完成",
+    ):
         assert marker in text, marker
     assert "是否 < 3 %" in text
     figs = sorted((ART_DIR / "figures").glob("*.png"))

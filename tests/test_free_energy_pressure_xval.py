@@ -132,7 +132,7 @@ def test_equilibrium_closes_to_pressure_tensor_at_machine_precision():
     target = (rho * ux * ux + Pa[0], rho * uy * uy + Pa[1], rho * ux * uy + Pa[2])
     scale = max(float(t.abs().max()) for t in target)
     resid = max(float((Pm[i] - target[i]).abs().max()) for i in range(3))
-    assert resid / scale < 1e-12, f"closure residual {resid/scale:.3e}"
+    assert resid / scale < 1e-12, f"closure residual {resid / scale:.3e}"
 
 
 def test_equilibrium_conserves_rho_and_phi():
@@ -180,7 +180,8 @@ def test_flat_band_surface_tension_inside_owner_band():
     Pxx, Pyy, _ = pressure_tensor_measured(f)
     sigma_band = float((Pxx - Pyy).mean(dim=0).sum()) / 2.0  # two interfaces
     assert abs(sigma_band - p.sigma) / p.sigma < 0.15, (
-        f"sigma_band={sigma_band:.5f} analytic={p.sigma:.5f}")
+        f"sigma_band={sigma_band:.5f} analytic={p.sigma:.5f}"
+    )
 
 
 def test_droplet_laplace_jump_inside_owner_band():
@@ -201,5 +202,4 @@ def test_droplet_laplace_jump_inside_owner_band():
     p_in = float(pr[r <= R - 3 * p.xi].mean())
     p_out = float(pr[r >= R + 3 * p.xi].mean())
     dp = p_in - p_out
-    assert abs(dp - p.sigma / R) / (p.sigma / R) < 0.15, (
-        f"dp={dp:.6e} analytic={p.sigma / R:.6e}")
+    assert abs(dp - p.sigma / R) / (p.sigma / R) < 0.15, f"dp={dp:.6e} analytic={p.sigma / R:.6e}"

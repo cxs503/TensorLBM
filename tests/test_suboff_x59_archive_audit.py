@@ -5,7 +5,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = Path("tools/suboff_accuracy/x59_archive_audit.py")
 INPUTS = (

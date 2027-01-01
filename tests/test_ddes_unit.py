@@ -26,7 +26,6 @@ All computations: CPU, float64, no GPU required.
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -53,7 +52,9 @@ def _make_field(ny: int = 32, nx: int = 64, val: float = 0.0) -> torch.Tensor:
     return torch.full((ny, nx), val, dtype=DTYPE)
 
 
-def _make_shear_flow(ny: int = 32, nx: int = 64, shear: float = 0.01) -> tuple[torch.Tensor, torch.Tensor]:
+def _make_shear_flow(
+    ny: int = 32, nx: int = 64, shear: float = 0.01
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Linear shear: u = shear * y, v = 0."""
     y = torch.arange(ny, dtype=DTYPE).unsqueeze(1)
     ux = shear * y.expand(ny, nx)
@@ -61,7 +62,9 @@ def _make_shear_flow(ny: int = 32, nx: int = 64, shear: float = 0.01) -> tuple[t
     return ux, uy
 
 
-def _make_parabolic(ny: int = 32, nx: int = 64, u_max: float = 0.1) -> tuple[torch.Tensor, torch.Tensor]:
+def _make_parabolic(
+    ny: int = 32, nx: int = 64, u_max: float = 0.1
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Parabolic profile: u = 4*u_max*y*(1-y), v = 0."""
     y = torch.arange(ny, dtype=DTYPE).unsqueeze(1) / (ny - 1)
     ux = 4.0 * u_max * y * (1.0 - y)

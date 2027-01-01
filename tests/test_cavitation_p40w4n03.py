@@ -54,8 +54,10 @@ def test_mixed_poisson_solves_the_masked_operator():
     free = ~fixed
     assert info["mode"] == "mixed"
     assert info["iters"] > 1
-    residual = (torch.where(free, _lap_neumann(phi, h), phi)
-                - torch.where(free, rhs, torch.full_like(rhs, p_v))).abs()
+    residual = (
+        torch.where(free, _lap_neumann(phi, h), phi)
+        - torch.where(free, rhs, torch.full_like(rhs, p_v))
+    ).abs()
     assert float(residual[free].max()) < 1e-10
     # the Dirichlet rows are honoured exactly
     assert float((phi[fixed] - p_v).abs().max()) < 1e-14
@@ -177,7 +179,7 @@ def test_nuclei_bc_restores_a_wiped_inflow_seed():
     liquid = ~s.solid[:cols, :]
     assert float(s.alpha[:cols, :][liquid].min()) >= s.cfg.alpha_nuclei
     # columns downstream of the boundary condition are untouched
-    assert float(s.alpha[cols + 2:, :].abs().max()) == 0.0
+    assert float(s.alpha[cols + 2 :, :].abs().max()) == 0.0
 
 
 def test_nuclei_bc_is_off_by_default():
@@ -196,8 +198,13 @@ def test_nuclei_bc_is_off_by_default():
 
 def test_cavity_metrics_recovers_a_known_attached_cavity():
     cfg = CavitationFlowConfig(
-        airfoil="NACA0015", sigma=1.0, cells_per_chord=100,
-        domain_x_chords=4.0, domain_y_chords=2.0, le_x_chords=1.0, le_y_chords=1.0,
+        airfoil="NACA0015",
+        sigma=1.0,
+        cells_per_chord=100,
+        domain_x_chords=4.0,
+        domain_y_chords=2.0,
+        le_x_chords=1.0,
+        le_y_chords=1.0,
     )
     geo = airfoil_surface("NACA0015")
     h = cfg.h
@@ -208,6 +215,7 @@ def test_cavity_metrics_recovers_a_known_attached_cavity():
     chord = X.clamp(0.0, 1.0)
     yt = torch.zeros_like(chord)
     from tensorlbm.cavitation_airfoil import _interp1, naca4_half_thickness
+
     yt = _interp1(geo.xc.double(), geo.half_thickness.double(), chord)
     x0, x1, thick = 0.05, 0.30, 0.04
     alpha = torch.zeros(nx, ny, dtype=torch.float64)

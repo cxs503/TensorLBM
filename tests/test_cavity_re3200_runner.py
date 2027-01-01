@@ -49,16 +49,16 @@ def test_reference_is_admitted_and_self_consistent(ref: dict) -> None:
     assert len(ref["u_re3200"]) == 16 and len(ref["v_re3200"]) == 17
     u = {float(a): float(b) for a, b in ref["u_re3200"]}
     v = {float(a): float(b) for a, b in ref["v_re3200"]}
-    assert u[1.0] == pytest.approx(1.0)      # lid
-    assert u[0.0] == pytest.approx(0.0)      # bottom wall
-    assert v[0.0] == pytest.approx(0.0)      # left wall
-    assert v[1.0] == pytest.approx(0.0)      # right wall
+    assert u[1.0] == pytest.approx(1.0)  # lid
+    assert u[0.0] == pytest.approx(0.0)  # bottom wall
+    assert v[0.0] == pytest.approx(0.0)  # left wall
+    assert v[1.0] == pytest.approx(0.0)  # right wall
 
 
 def test_tampered_reference_is_refused(tmp_path: Path, ref: dict) -> None:
     """A mutated table must raise, not score against a silently different value."""
     body = {k: v for k, v in ref.items() if not k.startswith("_")}
-    body["u_re3200"][1][1] = 0.9            # 0.53236 -> 0.9
+    body["u_re3200"][1][1] = 0.9  # 0.53236 -> 0.9
     path = tmp_path / "tampered.json"
     path.write_text(json.dumps(body), encoding="utf-8")
     with pytest.raises(refmod.ReferenceError, match="hash mismatch"):
@@ -93,16 +93,16 @@ def _linear_reference() -> dict:
     }
 
 
-def _synthetic_linear_run(n: int = 65, convention: str = "wall",
-                          offset: float = 0.0) -> dict:
+def _synthetic_linear_run(n: int = 65, convention: str = "wall", offset: float = 0.0) -> dict:
     x = scoring.coords(n, convention)
-    return {"n": n,
-            "u_centerline": (1.0 - 2.0 * x + offset).tolist(),
-            "v_centerline": (0.5 - 1.0 * x + offset).tolist()}
+    return {
+        "n": n,
+        "u_centerline": (1.0 - 2.0 * x + offset).tolist(),
+        "v_centerline": (0.5 - 1.0 * x + offset).tolist(),
+    }
 
 
-def _synthetic_run(ref: dict, n: int = 65, convention: str = "wall",
-                   offset: float = 0.0) -> dict:
+def _synthetic_run(ref: dict, n: int = 65, convention: str = "wall", offset: float = 0.0) -> dict:
     """A run whose centreline follows the reference profile (optionally shifted)."""
     x = scoring.coords(n, convention)
     # the table rows are stored top-down (y = 1 first), np.interp wants ascending xp
@@ -194,12 +194,14 @@ def test_grid_convergence_needs_two_grids(ref: dict) -> None:
 def test_runner_drives_the_library_solver_not_a_stub() -> None:
     """The record must equal an independent direct solver run of the same length."""
     import torch
+
     from tensorlbm.verification.lid_driven_cavity.solver import CavityConfig, CavitySolver
 
     torch.set_num_threads(1)
     rec = runner.run_grid(25, max_steps=60, monitor_every=30, threads=1)
-    cfg = CavityConfig(n=25, re=runner.RE, u_lid=runner.U_LID, use_rlbm=True,
-                       ramp_steps=1000)   # runner.run_grid's default ramp
+    cfg = CavityConfig(
+        n=25, re=runner.RE, u_lid=runner.U_LID, use_rlbm=True, ramp_steps=1000
+    )  # runner.run_grid's default ramp
     solver = CavitySolver(cfg)
     for _ in range(60):
         solver.step()
@@ -214,7 +216,7 @@ def test_runner_record_schema_without_reference() -> None:
     rec = runner.run_grid(33, max_steps=120, monitor_every=40, threads=1)
     assert rec["run_status"] == "ok"
     assert rec["steps"] == 120
-    assert rec["converged"] is False            # no resid_tol => not a steady claim
+    assert rec["converged"] is False  # no resid_tol => not a steady claim
     assert rec["comparison"]["status"] == "WITHHELD"
     assert len(rec["u_centerline"]) == 33 and len(rec["v_centerline"]) == 33
     assert len(rec["y_centerline_wall"]) == 33
@@ -224,10 +226,9 @@ def test_runner_record_schema_without_reference() -> None:
 
 
 def test_runner_resid_tol_stops_and_flags_convergence() -> None:
-    rec = runner.run_grid(25, max_steps=600, monitor_every=100, resid_tol=1e3,
-                          threads=1)
+    rec = runner.run_grid(25, max_steps=600, monitor_every=100, resid_tol=1e3, threads=1)
     assert rec["converged"] is True
-    assert rec["steps"] == 100                  # stopped at the first monitor
+    assert rec["steps"] == 100  # stopped at the first monitor
     assert rec["run_status"] == "ok"
 
 
@@ -258,6 +259,7 @@ def test_write_record_names_and_hashes(tmp_path: Path) -> None:
     assert payload["n"] == 25 and payload["anchor"] == runner.ANCHOR
     side = (tmp_path / "re3200_n25.sha256").read_text().split()
     import hashlib
+
     assert side[0] == hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -266,9 +268,21 @@ def test_write_record_names_and_hashes(tmp_path: Path) -> None:
 # --------------------------------------------------------------------------- #
 def test_benchmark_entry_writes_records_and_manifest(tmp_path: Path) -> None:
     proc = subprocess.run(
-        [sys.executable, str(BENCH / "run.py"), "--n", "25", "--steps", "60",
-         "--monitor-every", "30", "--out-dir", str(tmp_path)],
-        capture_output=True, text=True, timeout=600,
+        [
+            sys.executable,
+            str(BENCH / "run.py"),
+            "--n",
+            "25",
+            "--steps",
+            "60",
+            "--monitor-every",
+            "30",
+            "--out-dir",
+            str(tmp_path),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=600,
     )
     assert proc.returncode == 0, proc.stderr[-2000:]
     rec = json.loads((tmp_path / "re3200_n25.json").read_text())
@@ -280,6 +294,7 @@ def test_benchmark_entry_writes_records_and_manifest(tmp_path: Path) -> None:
     grid = manifest["grids"][0]
     assert "--n 25" in grid["repro_cmd"]
     import hashlib
+
     on_disk = hashlib.sha256((tmp_path / "re3200_n25.json").read_bytes()).hexdigest()
     assert grid["sha256"] == on_disk
     assert (tmp_path / "re3200_n25.sha256").read_text().split()[0] == on_disk
@@ -287,9 +302,22 @@ def test_benchmark_entry_writes_records_and_manifest(tmp_path: Path) -> None:
 
 def test_benchmark_entry_without_reference_is_withheld(tmp_path: Path) -> None:
     proc = subprocess.run(
-        [sys.executable, str(BENCH / "run.py"), "--n", "25", "--steps", "40",
-         "--monitor-every", "20", "--no-ref", "--out-dir", str(tmp_path)],
-        capture_output=True, text=True, timeout=600,
+        [
+            sys.executable,
+            str(BENCH / "run.py"),
+            "--n",
+            "25",
+            "--steps",
+            "40",
+            "--monitor-every",
+            "20",
+            "--no-ref",
+            "--out-dir",
+            str(tmp_path),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=600,
     )
     assert proc.returncode == 0, proc.stderr[-2000:]
     rec = json.loads((tmp_path / "re3200_n25.json").read_text())
@@ -319,6 +347,8 @@ def test_committed_run_artifacts_are_wellformed(n: int) -> None:
         assert block["max_abs_err_pct"] == pytest.approx(recomputed)
         assert block["pass"] == (recomputed <= block["tolerance_pct"])
     assert "repro_cmd" in rec and "--n" in rec["repro_cmd"]
+
+
 def test_cavity_modules_and_bundled_reference_use_the_installed_package():
     import tensorlbm
     from tensorlbm.verification.lid_driven_cavity import solver

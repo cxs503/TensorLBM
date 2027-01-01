@@ -56,8 +56,9 @@ def test_modular_equals_literal_oss_form():
     """The port must reproduce ``feq(b) - feq(1) + f(1)`` bit for bit (float64)."""
     f = _random_state()
     spec = EquilibriumExtrapolationSpec(order=1, rho_mode="copy")
-    got = apply_equilibrium_extrapolation(f, PLANES["dst"], PLANES["src1"], PLANES["src2"],
-                                          0.0, 0.0, spec)[:, 1, :]
+    got = apply_equilibrium_extrapolation(
+        f, PLANES["dst"], PLANES["src1"], PLANES["src2"], 0.0, 0.0, spec
+    )[:, 1, :]
     ref = oss_equilibrium_difference(f, PLANES["dst"], PLANES["src1"], 0.0, 0.0)[:, 0, :]
     assert torch.allclose(got, ref, atol=1e-14, rtol=0.0)
 
@@ -65,10 +66,24 @@ def test_modular_equals_literal_oss_form():
 def test_order_two_is_not_inert():
     """``order=2`` (Guo 2002) must differ from ``order=1`` on a non-uniform state."""
     f = _random_state()
-    a = apply_equilibrium_extrapolation(f, PLANES["dst"], PLANES["src1"], PLANES["src2"], 0.0, 0.0,
-                                        EquilibriumExtrapolationSpec(order=1, rho_mode="copy"))[:, 1, :]
-    b = apply_equilibrium_extrapolation(f, PLANES["dst"], PLANES["src1"], PLANES["src2"], 0.0, 0.0,
-                                        EquilibriumExtrapolationSpec(order=2, rho_mode="extrapolate"))[:, 1, :]
+    a = apply_equilibrium_extrapolation(
+        f,
+        PLANES["dst"],
+        PLANES["src1"],
+        PLANES["src2"],
+        0.0,
+        0.0,
+        EquilibriumExtrapolationSpec(order=1, rho_mode="copy"),
+    )[:, 1, :]
+    b = apply_equilibrium_extrapolation(
+        f,
+        PLANES["dst"],
+        PLANES["src1"],
+        PLANES["src2"],
+        0.0,
+        0.0,
+        EquilibriumExtrapolationSpec(order=2, rho_mode="extrapolate"),
+    )[:, 1, :]
     assert not torch.allclose(a, b)
     assert float((a - b).abs().max()) > 1e-6
 
@@ -81,8 +96,10 @@ def test_uniform_state_is_preserved():
     ux = torch.full((ny, nx), U, dtype=DTYPE)
     uy = torch.zeros((ny, nx), dtype=DTYPE)
     f = equilibrium(rho, ux, uy)
-    for arm in (EquilibriumExtrapolationSpec(order=1, rho_mode="copy"),
-                EquilibriumExtrapolationSpec(order=2, rho_mode="extrapolate")):
+    for arm in (
+        EquilibriumExtrapolationSpec(order=1, rho_mode="copy"),
+        EquilibriumExtrapolationSpec(order=2, rho_mode="extrapolate"),
+    ):
         out = apply_channel_extrapolation(f, U, U, arm)
         assert torch.allclose(out, f, atol=1e-15)
 
@@ -109,10 +126,10 @@ def test_cavity_walls_and_corner_convention():
     out = apply_cavity_extrapolation(f, u_lid)
     _, ux, uy = macroscopic(out)
     # top row minus the two corners, which follow the documented side-wall rule
-    assert abs(float(ux[-1, 1:-1].mean()) - u_lid) < 1e-12      # moving lid (top row)
-    assert float(ux[0].abs().max()) < 1e-12                    # bottom wall at rest
-    assert float(ux[1:-1, 0].abs().max()) < 1e-12              # left wall at rest
-    assert float(ux[1:-1, -1].abs().max()) < 1e-12             # right wall at rest
+    assert abs(float(ux[-1, 1:-1].mean()) - u_lid) < 1e-12  # moving lid (top row)
+    assert float(ux[0].abs().max()) < 1e-12  # bottom wall at rest
+    assert float(ux[1:-1, 0].abs().max()) < 1e-12  # left wall at rest
+    assert float(ux[1:-1, -1].abs().max()) < 1e-12  # right wall at rest
     # documented corner rule: the side-wall prescription is applied last (u = 0)
     assert abs(float(ux[-1, 0])) < 1e-12 and abs(float(ux[-1, -1])) < 1e-12
     assert torch.equal(out[:, 1:-1, 1:-1], f[:, 1:-1, 1:-1])

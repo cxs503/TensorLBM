@@ -37,8 +37,8 @@ import torch
 
 from tensorlbm.d3q19 import W_EXACT64 as W19
 from tensorlbm.d3q19 import macroscopic3d
-from tensorlbm.d3q27 import C as C27
 from tensorlbm.d3q27 import W_EXACT64 as W27
+from tensorlbm.d3q27 import C as C27
 from tensorlbm.d3q27 import macroscopic27, stream27_roll
 from tensorlbm.elbm import (
     ALPHA_CAP,
@@ -253,7 +253,9 @@ def test_d3q19_elbm_collision_is_entropy_stable() -> None:
     )
     r, ux19, uy19, uz19 = macroscopic3d(feq19)
     assert float((r - rho).abs().max()) < 1e-12
-    f = torch.clamp(feq19 * (1.0 + 0.2 * torch.randn(feq19.shape, generator=g, dtype=F64)), min=1e-9)
+    f = torch.clamp(
+        feq19 * (1.0 + 0.2 * torch.randn(feq19.shape, generator=g, dtype=F64)), min=1e-9
+    )
     f_post, info = collide_elbm_d3q19(f, 0.51, n_iter=20, return_info=True)
     dh = gauss_entropy(f_post, _w19()) - gauss_entropy(f, _w19())
     assert float(dh.max()) <= 1e-9
@@ -286,7 +288,10 @@ def _channel_state(nx: int, ny: int, nz: int) -> tuple[torch.Tensor, torch.Tenso
     f = entropic_equilibrium_gauss_d3q27(rho, ux, uy, uz)
     f = torch.clamp(f * (1.0 + 0.08 * torch.randn(f.shape, generator=g)), min=1e-6)
     quiet = entropic_equilibrium_gauss_d3q27(
-        torch.ones(nz, 1, nx), torch.zeros(nz, 1, nx), torch.zeros(nz, 1, nx), torch.zeros(nz, 1, nx)
+        torch.ones(nz, 1, nx),
+        torch.zeros(nz, 1, nx),
+        torch.zeros(nz, 1, nx),
+        torch.zeros(nz, 1, nx),
     )
     f[:, :, 0] = quiet[:, :, 0]
     f[:, :, ny - 1] = quiet[:, :, 0]
@@ -304,7 +309,11 @@ def test_native_kernel_matches_torch_reference_step(native_lib) -> None:
     tau, force = 0.504, 3e-6
     rho, ux, uy, uz = macroscopic27(f)
     f_post, info = collide_elbm_d3q27(
-        f, tau, alpha_init=alpha0, n_iter=24, return_info=True,
+        f,
+        tau,
+        alpha_init=alpha0,
+        n_iter=24,
+        return_info=True,
         velocity_shift=(0.5 * force, 0.0, 0.0),
     )
     f_post = _guo_force(f_post, rho, ux, uy, uz, force, tau)
@@ -357,8 +366,17 @@ def test_laminar_channel_matches_poiseuille(native_lib) -> None:
     nx, ny, nz = 4, 21, 4
     re_tau, u_tau = 4.0, 0.01
     res = native_channel_run(
-        nx=nx, ny=ny, nz=nz, steps=40000, warmup=20000, sample_every=200,
-        re_tau=re_tau, u_tau=u_tau, n_iter=4, noise_amplitude=1e-8, log_every=20000,
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        steps=40000,
+        warmup=20000,
+        sample_every=200,
+        re_tau=re_tau,
+        u_tau=u_tau,
+        n_iter=4,
+        noise_amplitude=1e-8,
+        log_every=20000,
     )
     height = ny - 2
     half = 0.5 * height
@@ -386,9 +404,16 @@ def _synthetic_profile_from_mkm(mkm) -> tuple[dict[str, list[float]], dict[str, 
         "u_prime_v_prime": (mkm.uv_plus * 1.0).tolist(),
         "u_prime_u_prime": (mkm.u_rms_plus**2).tolist(),
     }
-    scalars = {"half_height": 1.0, "u_tau": 1.0, "re_tau_nominal": mkm.re_tau,
-               "delta_plus": mkm.re_tau, "finite": True, "steps": 100000,
-               "min_population": 1e-3, "entropy_drop_max_collision": 0.0}
+    scalars = {
+        "half_height": 1.0,
+        "u_tau": 1.0,
+        "re_tau_nominal": mkm.re_tau,
+        "delta_plus": mkm.re_tau,
+        "finite": True,
+        "steps": 100000,
+        "min_population": 1e-3,
+        "entropy_drop_max_collision": 0.0,
+    }
     return profiles, scalars
 
 

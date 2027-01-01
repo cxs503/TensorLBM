@@ -38,8 +38,8 @@ from tensorlbm import (
     Spinodal3DConfig,
     SpinodaleConfig,
     collide_sc_single_component,
-    collide_sc_single_component_27,
     collide_sc_single_component_3d,
+    collide_sc_single_component_27,
 )
 from tensorlbm.d2q9 import equilibrium
 from tensorlbm.multiphase import psi_exp

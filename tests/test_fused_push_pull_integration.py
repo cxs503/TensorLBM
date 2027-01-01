@@ -125,17 +125,18 @@ def test_fused_converges_to_the_same_analytic_solution():
 
 def test_verified_benchmark_quick_mode_passes(tmp_path):
     """The registered referee (run.py --quick + verify.py) must exit 0."""
+    import os
     import subprocess
     import sys
-
-    import os
 
     repo = pathlib.Path(__file__).resolve().parents[1]
     run = repo / "benchmarks" / "verified" / "fused_push_pull_aa_pattern"
     # The subprocess must resolve *this* worktree's `src/` (an editable install of
     # another checkout may be on site-packages), so pin PYTHONPATH explicitly.
     env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join([str(repo / "src"), env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
+    env["PYTHONPATH"] = os.pathsep.join([str(repo / "src"), env.get("PYTHONPATH", "")]).rstrip(
+        os.pathsep
+    )
     subprocess.run(
         [sys.executable, str(run / "run.py"), "--quick", "--out", str(tmp_path / "result.json")],
         check=True,

@@ -24,6 +24,7 @@ from tensorlbm.surface_tension_dynamics.capillary_wave import (
     WaveConfig,
     extrema_half_period,
     interface_sharpness,
+    run_standing_wave,
     standing_wave_phi,
     zero_crossing_period,
 )
@@ -37,7 +38,6 @@ from tensorlbm.surface_tension_dynamics.marangoni import (
     analytic_couette_profile,
     run_marangoni_channel,
 )
-from tensorlbm.surface_tension_dynamics.capillary_wave import run_standing_wave
 
 
 # --------------------------------------------------------------------------- #
@@ -53,7 +53,6 @@ def test_finite_depth_theory_reduces_to_deep_water():
     assert finite / deep == pytest.approx(math.sqrt(math.tanh(math.pi / 2)), rel=1e-12)
     deep_box = WaveConfig(nx=64, ny=512, mode=1, sigma=0.05)  # kH = 25 -> tanh = 1
     assert deep_box.omega_theory() / deep_box.omega_theory_deep() == pytest.approx(1.0, rel=1e-6)
-
 
 
 @pytest.mark.unit
@@ -225,8 +224,9 @@ def test_capillary_wave_oscillates_with_the_analytic_period():
     ``kH = 3.14``, so the finite-depth factor is negligible and the oscillation
     must be visible within one analytic period.
     """
-    cfg = WaveConfig(nx=32, ny=32, mode=1, amplitude=0.2, sigma=0.1, width=2.0, tau=0.55,
-                     steps=420, sample=2)
+    cfg = WaveConfig(
+        nx=32, ny=32, mode=1, amplitude=0.2, sigma=0.1, width=2.0, tau=0.55, steps=420, sample=2
+    )
     res = run_standing_wave(cfg)
     theory = res["theory"]["omega"]
     ext = res["extrema"]

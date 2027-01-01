@@ -68,9 +68,19 @@ def test_station_tables_recover_a_linear_wall_profile():
     for j in range(ny):
         ux[j, :] = slope * j
     rho = np.ones((ny, nx))
-    tab = station_tables(rho, ux, np.zeros_like(ux), solid, cx_cells=30.0,
-                         length_cells=20.0, u_in=u_in, nu_lb=nu_lb, dx=dx,
-                         x_stations_norm=np.array([0.5]), n_profile=5)
+    tab = station_tables(
+        rho,
+        ux,
+        np.zeros_like(ux),
+        solid,
+        cx_cells=30.0,
+        length_cells=20.0,
+        u_in=u_in,
+        nu_lb=nu_lb,
+        dx=dx,
+        x_stations_norm=np.array([0.5]),
+        n_profile=5,
+    )
     # upper surface cell j=24 -> u2 = slope*25 ; lower surface cell j=15 -> u2 = slope*14;
     # du/dn = u2/(1.5 dx) on each side, then the two sides are averaged.
     cf_up = 2.0 * nu_lb * (slope * 25.0 / (1.5 * dx)) / u_in**2
@@ -101,15 +111,27 @@ def test_gci_helper_flags_non_asymptotic_sequences():
 # --------------------------------------------------------------------------- #
 # 2. artefacts (skipped if the field run is absent)
 # --------------------------------------------------------------------------- #
-pytestmark_art = pytest.mark.skipif(not (ART / "field_cloud.json").exists(),
-                                    reason="field-cloud artefacts not produced in this tree")
+pytestmark_art = pytest.mark.skipif(
+    not (ART / "field_cloud.json").exists(),
+    reason="field-cloud artefacts not produced in this tree",
+)
 
 
 @pytestmark_art
 def test_field_cloud_spec_is_machine_readable():
     spec = json.loads((ART / "field_cloud.json").read_text())
-    for key in ("schema", "topic", "coordinates", "colour_scale", "tables", "figures",
-                "checks", "provenance", "gci", "honest_notes"):
+    for key in (
+        "schema",
+        "topic",
+        "coordinates",
+        "colour_scale",
+        "tables",
+        "figures",
+        "checks",
+        "provenance",
+        "gci",
+        "honest_notes",
+    ):
         assert key in spec, key
     assert spec["topic"] == "lbm-suboff-tau"
     assert "CLOUD" in spec["six_flags"]
@@ -168,17 +190,25 @@ def test_table_arithmetic_reproduces_from_source_data():
     assert len(rows) == len(spec["grid_levels"])
     for row in rows:
         L = int(row["resolution_cells_per_L"])
-        cd, cd_ref, cd_err = (float(row["Cd_total_last100"]), float(row["Cd_ref_blasius"]),
-                              float(row["Cd_err_pct"]))
+        cd, cd_ref, cd_err = (
+            float(row["Cd_total_last100"]),
+            float(row["Cd_ref_blasius"]),
+            float(row["Cd_err_pct"]),
+        )
         assert abs((cd - cd_ref) / cd_ref * 100.0 - cd_err) < 1e-6
-        cf, cf_ref, cf_err = (float(row["Cf_local_xL0.5"]), float(row["Cf_local_blasius_xL0.5"]),
-                             float(row["Cf_local_err_pct"]))
+        cf, cf_ref, cf_err = (
+            float(row["Cf_local_xL0.5"]),
+            float(row["Cf_local_blasius_xL0.5"]),
+            float(row["Cf_local_err_pct"]),
+        )
         assert abs((cf - cf_ref) / cf_ref * 100.0 - cf_err) < 1e-6
         # the CSV value must equal the value stored in the level summary
         summary = json.loads((ART / f"summary_L{L}.json").read_text())
         assert abs(summary["drag"]["cd_window_last100_samples"] - cd) < 1e-12
-        assert abs(summary["field_checks"]["Cp_stagnation_final"]
-                   - float(row["Cp_stagnation"])) < 1e-12
+        assert (
+            abs(summary["field_checks"]["Cp_stagnation_final"] - float(row["Cp_stagnation"]))
+            < 1e-12
+        )
 
     with open(ART / "table2_stations.csv") as fh:
         st_rows = list(csv.DictReader(fh))

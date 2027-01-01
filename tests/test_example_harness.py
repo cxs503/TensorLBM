@@ -60,7 +60,7 @@ def test_wall_height_matches_half_way_bounce_back():
 def test_no_force_step_equals_library_kernels():
     """The runtime must not re-implement what the solver already provides."""
     spec = _spec(body_force=0.0, kind="taylor_green_2d", ny=16, nx=16, steps=1, u0=0.05)
-    from tensorlbm.example_harness import _step, _inward_masks, _initial_state
+    from tensorlbm.example_harness import _initial_state, _inward_masks, _step
 
     f0 = _initial_state(spec)
     got = _step(f0, spec, *_inward_masks(spec))
@@ -118,7 +118,9 @@ def test_registry_override_does_not_leak():
     assert a.digest() != b.digest()
     assert available_cases() == ["channel_poiseuille", "taylor_green_2d"]
     # the label is not part of the physical identity
-    assert a.digest() == _spec(ny=48, nx=8, steps=12000, steady_window=200, sample_every=500).digest()
+    assert (
+        a.digest() == _spec(ny=48, nx=8, steps=12000, steady_window=200, sample_every=500).digest()
+    )
 
 
 def test_record_is_json_serialisable_and_carries_provenance():

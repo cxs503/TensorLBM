@@ -55,8 +55,12 @@ def test_pool_contract_matches_ledger_tolerance() -> None:
     assert refs["primary_reference"]["label_zh"] == "级数精确解"
     tol = refs["adopted_numeric_reference"]["tolerance_pct"]
     assert tol == rc.TOL_PCT == 8.0
-    for qid in ("Q1_energy_ratio_rel_err_pct", "Q2_enstrophy_ratio_rel_err_pct",
-                "Q3_velocity_l2_rel_err_pct", "Q4_vorticity_l2_rel_err_pct"):
+    for qid in (
+        "Q1_energy_ratio_rel_err_pct",
+        "Q2_enstrophy_ratio_rel_err_pct",
+        "Q3_velocity_l2_rel_err_pct",
+        "Q4_vorticity_l2_rel_err_pct",
+    ):
         assert rc.THRESHOLDS[qid][0] == tol, qid
     assert all(v[1] in ("le", "ge") for v in rc.THRESHOLDS.values())
 
@@ -107,8 +111,8 @@ def test_classic_field_needs_a_series_reference() -> None:
     a = 0.05
     classic = convective_acceleration(taylor_green_classic(a), box=32.0, n=32)
     extruded = convective_acceleration(taylor_green_extruded(a), box=32.0, n=32)
-    assert classic["curl_over_adv"] > 0.1          # rotational -> no closed form
-    assert extruded["curl_over_adv"] < 1e-10       # gradient -> closed form exists
+    assert classic["curl_over_adv"] > 0.1  # rotational -> no closed form
+    assert extruded["curl_over_adv"] < 1e-10  # gradient -> closed form exists
     # ... while the Beltrami (ABC) companion is 3-D and z-dependent yet still exact,
     # because curl u = k u makes (u.grad)u a pure gradient as well
     abc = convective_acceleration(abc_flow(a), box=32.0, n=32)
@@ -123,13 +127,17 @@ def test_classic_field_needs_a_series_reference() -> None:
 @pytest.mark.physics
 def test_case_meets_pool_tolerance() -> None:
     """Coarse-grid acceptance run: every predeclared quantity inside its band."""
-    s = rc.build_verdict(grid=rc.SMOKE_GRID, with_grid=False, with_ref_conv=False,
-                         save_field=False)
+    s = rc.build_verdict(grid=rc.SMOKE_GRID, with_grid=False, with_ref_conv=False, save_field=False)
     got = {q["id"]: q for q in s["quantities"]}
-    assert set(got) == {"Q0_series_vs_closed_form_rel", "Q1_energy_ratio_rel_err_pct",
-                        "Q2_enstrophy_ratio_rel_err_pct", "Q3_velocity_l2_rel_err_pct",
-                        "Q4_vorticity_l2_rel_err_pct", "Q5_series_truncation_rel",
-                        "Q6_rho_deviation"}
+    assert set(got) == {
+        "Q0_series_vs_closed_form_rel",
+        "Q1_energy_ratio_rel_err_pct",
+        "Q2_enstrophy_ratio_rel_err_pct",
+        "Q3_velocity_l2_rel_err_pct",
+        "Q4_vorticity_l2_rel_err_pct",
+        "Q5_series_truncation_rel",
+        "Q6_rho_deviation",
+    }
     failed = [q for q in s["quantities"] if not q["pass"]]
     assert not failed, [(q["id"], q["got"], q["tolerance"]) for q in failed]
     # the run must be a real 3-D one: w != 0 in the IC, enstrophy decaying too
@@ -171,14 +179,17 @@ def test_committed_artifact_is_evidence() -> None:
     assert s["protocol"]["thresholds"], "thresholds must be recorded in the artifact"
 
     qs = {q["id"]: q for q in s["quantities"]}
-    assert {"Q1_energy_ratio_rel_err_pct", "Q2_enstrophy_ratio_rel_err_pct",
-            "Q3_velocity_l2_rel_err_pct", "Q4_vorticity_l2_rel_err_pct"} <= set(qs)
+    assert {
+        "Q1_energy_ratio_rel_err_pct",
+        "Q2_enstrophy_ratio_rel_err_pct",
+        "Q3_velocity_l2_rel_err_pct",
+        "Q4_vorticity_l2_rel_err_pct",
+    } <= set(qs)
     for q in qs.values():
         # every quantity must bind a reference number to a measured number
         assert isinstance(q["ref"], (int, float)) and isinstance(q["got"], (int, float))
         assert q["tolerance"] > 0 and q["direction"] in ("le", "ge")
-        bound = q["got"] <= q["tolerance"] if q["direction"] == "le" \
-            else q["got"] >= q["tolerance"]
+        bound = q["got"] <= q["tolerance"] if q["direction"] == "le" else q["got"] >= q["tolerance"]
         assert q["pass"] is bound, q["id"]
 
     if s["verdict"]["pass"]:
@@ -192,6 +203,7 @@ def test_committed_artifact_is_evidence() -> None:
     else:
         # an honest FAIL must name the failing quantities (no silent pass)
         assert s["verdict"]["failed"]
+
 
 # --------------------------------------------------------------------------- #
 # layer 1b: the *field-level* reference must be reproducible, and the series

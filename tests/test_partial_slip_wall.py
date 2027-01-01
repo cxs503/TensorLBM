@@ -15,8 +15,6 @@ Covers the four claims the module makes:
 All tolerances are the report criteria (C1..C6).
 """
 
-import math
-
 import numpy as np
 import pytest
 
@@ -34,8 +32,8 @@ def test_mirror_table_is_involution_and_keeps_cx():
     for q in range(9):
         m = ps.MIRROR_Y[q]
         assert ps.MIRROR_Y[m] == q
-        assert ps.C2[m][0] == ps.C2[q][0]      # tangential velocity kept
-        assert ps.C2[m][1] == -ps.C2[q][1]     # normal velocity flipped
+        assert ps.C2[m][0] == ps.C2[q][0]  # tangential velocity kept
+        assert ps.C2[m][1] == -ps.C2[q][1]  # normal velocity flipped
 
 
 def test_mixed_wall_sigma0_is_bounce_back():
@@ -44,7 +42,7 @@ def test_mixed_wall_sigma0_is_bounce_back():
     row = ps.mixed_wall_row(f, 0.0, 1, top=False)
     opp = np.array(ps.OPP2)
     for q in range(9):
-        if ps.C2[q][1] > 0:                     # points back into the fluid
+        if ps.C2[q][1] > 0:  # points back into the fluid
             assert row[q] == pytest.approx(f[opp[q], 1])
 
 
@@ -135,12 +133,13 @@ def test_planar_closed_loop_inversion():
 
 def test_sigma1_is_plug_flow_and_has_no_steady_state():
     """C5: sigma=1 is free slip -> plug flow, body force never balances."""
-    res = ps.channel_poiseuille(1.0, ny=17, tau=TAU, g=G, steps=4000,
-                                tol=1e-14, track_momentum=True)
+    res = ps.channel_poiseuille(
+        1.0, ny=17, tau=TAU, g=G, steps=4000, tol=1e-14, track_momentum=True
+    )
     spread = (res.u.max() - res.u.min()) / res.u.max()
-    assert spread < 1e-3                    # plug flow
-    assert not res.converged                # no steady state under forcing
-    assert res.momentum_growth > 0.0        # momentum keeps growing
+    assert spread < 1e-3  # plug flow
+    assert not res.converged  # no steady state under forcing
+    assert res.momentum_growth > 0.0  # momentum keeps growing
 
 
 # ---------------------------------------------------------------------------
@@ -154,7 +153,7 @@ def no_slip_pipe():
 def test_pipe_sigma0_matches_hagen_poiseuille(no_slip_pipe):
     res = no_slip_pipe
     assert res.converged
-    u_max = G * res.length ** 2 / (4.0 * NU)
+    u_max = G * res.length**2 / (4.0 * NU)
     assert abs(res.u[0] - u_max) / u_max <= 0.01
     ana = ps.analytic_pipe_profile(res.coord, res.length, NU, G, 0.0)
     assert float(np.max(np.abs(res.u - ana)) / ana.max()) <= 0.01
@@ -179,8 +178,8 @@ def test_pipe_slip_inversion_closed_loop(no_slip_pipe):
 # turbulent flat plate + ledger
 # ---------------------------------------------------------------------------
 def test_plate_anchors_are_textbook():
-    assert ps.plate_local_cf_noslip(1e6) == pytest.approx(0.0592 * 1e6 ** -0.2)
-    assert ps.plate_average_cf_noslip(1e7) == pytest.approx(0.074 * 1e7 ** -0.2)
+    assert ps.plate_local_cf_noslip(1e6) == pytest.approx(0.0592 * 1e6**-0.2)
+    assert ps.plate_average_cf_noslip(1e7) == pytest.approx(0.074 * 1e7**-0.2)
     # delta+ for a 5 m model at 3 m/s and for a ship must bracket the DNS range
     assert 1e2 < ps.delta_plus(6.5e6) < 1e4
     assert ps.delta_plus(1.3e9) > 1e4
@@ -205,12 +204,12 @@ def test_drag_reduction_zero_at_bplus_zero():
 def test_virtual_wall_model_is_negligible():
     """The mean-profile virtual-wall model cannot explain DNS drag reduction."""
     out = ps.virtual_wall_drag_reduction(b_plus_values=(10.0,), re_theta=1.0e4)
-    assert out["rows"][0]["dCf_rel"] < 1e-2      # < 1% at b+=10
+    assert out["rows"][0]["dCf_rel"] < 1e-2  # < 1% at b+=10
 
 
 def test_loglaw_closure_is_consistent():
     rows = ps.validate_loglaw_closure()["rows"]
-    for r in rows[:2]:                            # low-Re_theta end: within 10%
+    for r in rows[:2]:  # low-Re_theta end: within 10%
         assert abs(r["rel_err_vs_powerlaw"]) < 0.10
 
 

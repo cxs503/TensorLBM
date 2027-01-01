@@ -32,14 +32,12 @@ import numpy as np
 import torch
 
 from tensorlbm import gemm_collision, gemm_step
-from tensorlbm.d3q19 import C, W_EXACT64
+from tensorlbm.d3q19 import W_EXACT64, C
 
 TASK_KEY = "theme-siteadapt-1230-1842-71"
 REL_TOL = 1e-10
 EVIDENCE_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "docs"
-    / f"{TASK_KEY}_gemm_path_consistency_evidence.json"
+    Path(__file__).resolve().parents[1] / "docs" / f"{TASK_KEY}_gemm_path_consistency_evidence.json"
 )
 
 _TAU_SWEEP = (0.6, 1.0, 2.0, 5.0)
@@ -81,9 +79,7 @@ def _initial_field(
     u = u.view(3, n)
     feq = _feq_d3q19(rho, u).view(19, nz, ny, nx)
     generator = torch.Generator().manual_seed(_SEED)
-    noise = torch.randn(
-        19, nz, ny, nx, generator=generator, dtype=torch.float64
-    )
+    noise = torch.randn(19, nz, ny, nx, generator=generator, dtype=torch.float64)
     return feq * (1.0 + amp * noise)
 
 

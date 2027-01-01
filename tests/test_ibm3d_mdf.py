@@ -22,6 +22,7 @@ import torch
 from tensorlbm import ibm3d_mdf as mdf
 from tensorlbm.ibm import ibm_delta_4pt
 
+
 @pytest.fixture(autouse=True)
 def _no_grad():
     with torch.no_grad():
@@ -54,7 +55,9 @@ def test_stencil_weights_sum_to_one_and_are_in_range():
     shape = (20, 20, 20)
     weights, indices = mdf.build_stencil(verts, shape, kernel="peskin4pt")
     assert weights.shape[1] == 64  # 4x4x4 tensor-product stencil
-    assert torch.allclose(weights.sum(dim=1), torch.ones(verts.shape[0], dtype=weights.dtype), atol=1e-12)
+    assert torch.allclose(
+        weights.sum(dim=1), torch.ones(verts.shape[0], dtype=weights.dtype), atol=1e-12
+    )
     assert int(indices.min()) >= 0
     assert int(indices.max()) <= 20 * 20 * 20 - 1
 
@@ -68,7 +71,7 @@ def test_surface_weights_sum_to_polyhedral_area():
     poly = float(mdf.surface_area(verts, faces))
     assert abs(float(ds.sum()) - poly) < 1e-10 * poly
     # an inscribed polyhedron underestimates the analytic area slightly
-    analytic = 4.0 * math.pi * radius ** 2
+    analytic = 4.0 * math.pi * radius**2
     assert 0.9 * analytic < poly < analytic
 
 
@@ -80,8 +83,8 @@ def test_interpolate_spread_adjoint_and_momentum_conserving():
     u = torch.randn(3, *shape, dtype=torch.float64)
     g = torch.randn(verts.shape[0], 3, dtype=torch.float64)
 
-    interp = mdf.interpolate(u, weights, indices)          # (N, 3)
-    spread = mdf.spread(g, weights, indices, shape)        # (3, nz, ny, nx)
+    interp = mdf.interpolate(u, weights, indices)  # (N, 3)
+    spread = mdf.spread(g, weights, indices, shape)  # (3, nz, ny, nx)
     lhs = float((spread * u).sum())
     rhs = float((g * interp).sum())
     assert abs(lhs - rhs) < 1e-10 * max(abs(lhs), 1.0)
@@ -101,7 +104,7 @@ def test_single_iteration_equals_explicit_direct_forcing():
     target = torch.zeros((verts.shape[0], 3), dtype=torch.float64)
 
     res = mdf.multi_direct_forcing(u, weights, indices, target, ds, n_iter=1)
-    slip = target - mdf.interpolate(u, weights, indices)     # u_t − u_m
+    slip = target - mdf.interpolate(u, weights, indices)  # u_t − u_m
     expected = mdf.spread(2.0 * ds.reshape(-1, 1) * slip, weights, indices, shape)
     assert torch.allclose(res.grid_force, expected, atol=1e-12)
     assert torch.allclose(res.marker_reaction, -2.0 * ds.reshape(-1, 1) * slip, atol=1e-12)
@@ -113,8 +116,12 @@ def test_slip_residual_decreases_with_iterations():
     weights, indices = mdf.build_stencil(verts, shape)
     u = torch.zeros(3, *shape, dtype=torch.float64)
     u[0] = 0.2
-    ds = torch.full((verts.shape[0],), 1.0 / verts.shape[0] * 4 * math.pi * 9.0, dtype=torch.float64)
-    res = mdf.multi_direct_forcing(u, weights, indices, torch.zeros((verts.shape[0], 3), dtype=torch.float64), ds, n_iter=8)
+    ds = torch.full(
+        (verts.shape[0],), 1.0 / verts.shape[0] * 4 * math.pi * 9.0, dtype=torch.float64
+    )
+    res = mdf.multi_direct_forcing(
+        u, weights, indices, torch.zeros((verts.shape[0], 3), dtype=torch.float64), ds, n_iter=8
+    )
     residuals = res.residuals
     assert residuals[0] > residuals[-1]
     # monotone (allowing round-off) and a real reduction
@@ -142,7 +149,7 @@ def test_drag_coefficient_formula():
     area = math.pi * D * D / 4.0
     force = torch.tensor([0.5 * 1.0 * U * U * area * cd, 0.0, 0.0], dtype=torch.float64)
     got = mdf.drag_coefficient(force, 1.0, U, D)
-    assert abs(got - cd) < 1e-12, f"Cd round-trip: expected {cd}, got {got}" 
+    assert abs(got - cd) < 1e-12, f"Cd round-trip: expected {cd}, got {got}"
 
 
 def test_spread_drops_out_of_domain_markers_like_oss():

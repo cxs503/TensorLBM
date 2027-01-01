@@ -21,7 +21,7 @@ import math
 import pytest
 import torch
 
-from tensorlbm.d2q9 import C, OPPOSITE, W, equilibrium, macroscopic
+from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
 from tensorlbm.solver import collide_bgk, stream
 from tensorlbm.step_hooks import (
     BoundaryLayer,

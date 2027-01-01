@@ -3,33 +3,39 @@
 from __future__ import annotations
 
 import math
+
 import pytest
 
 # --------------------------------------------------------------------------- #
 # Schiller–Naumann reference
 # --------------------------------------------------------------------------- #
 
+
 def _schiller_naumann(re: float) -> float:
-    return 24.0 / re * (1.0 + 0.15 * re ** 0.687) + 0.42 / (1.0 + 42500.0 / re ** 1.16)
+    return 24.0 / re * (1.0 + 0.15 * re**0.687) + 0.42 / (1.0 + 42500.0 / re**1.16)
 
 
 # --------------------------------------------------------------------------- #
 # Test: Schiller–Naumann correlation values
 # --------------------------------------------------------------------------- #
 
+
 class TestSchillerNaumann:
     """Verify Schiller–Naumann reference values."""
 
-    @pytest.mark.parametrize("re,expected", [
-        (0.1, pytest.approx(247.4, rel=0.01)),   # Stokes regime: Cd ≈ 24/Re + correction
-        (1.0, pytest.approx(27.6, rel=0.05)),
-        (10.0, pytest.approx(4.15, rel=0.05)),
-        (50.0, pytest.approx(1.54, rel=0.05)),
-        (100.0, pytest.approx(1.09, rel=0.05)),
-        (200.0, pytest.approx(0.81, rel=0.05)),
-        (500.0, pytest.approx(0.576, rel=0.05)),
-        (1000.0, pytest.approx(0.466, rel=0.05)),
-    ])
+    @pytest.mark.parametrize(
+        "re,expected",
+        [
+            (0.1, pytest.approx(247.4, rel=0.01)),  # Stokes regime: Cd ≈ 24/Re + correction
+            (1.0, pytest.approx(27.6, rel=0.05)),
+            (10.0, pytest.approx(4.15, rel=0.05)),
+            (50.0, pytest.approx(1.54, rel=0.05)),
+            (100.0, pytest.approx(1.09, rel=0.05)),
+            (200.0, pytest.approx(0.81, rel=0.05)),
+            (500.0, pytest.approx(0.576, rel=0.05)),
+            (1000.0, pytest.approx(0.466, rel=0.05)),
+        ],
+    )
     def test_cd_values(self, re: float, expected: float) -> None:
         cd = _schiller_naumann(re)
         assert cd == expected, f"Cd(Re={re}) = {cd:.4f}, expected {expected}"
@@ -48,6 +54,7 @@ class TestSchillerNaumann:
 # Test: Grid convergence criterion
 # --------------------------------------------------------------------------- #
 
+
 class TestGridConvergence:
     """Verify grid convergence acceptance criterion."""
 
@@ -60,6 +67,7 @@ class TestGridConvergence:
 # --------------------------------------------------------------------------- #
 # Test: Acceptance criteria by Re regime
 # --------------------------------------------------------------------------- #
+
 
 class TestAcceptanceCriteria:
     """Verify acceptance criteria are correctly defined."""
@@ -80,6 +88,7 @@ class TestAcceptanceCriteria:
 # --------------------------------------------------------------------------- #
 # Test: Configuration validation
 # --------------------------------------------------------------------------- #
+
 
 class TestConfigValidation:
     """Verify configuration validation."""

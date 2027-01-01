@@ -187,8 +187,8 @@ def test_mixed_cv_observer_backend_rejects_convergence(records):
     result = assess_cylinder_domain_convergence(records)
     assert not result["admitted"]
 
+
 def test_mixed_sponge_backend_rejects_convergence(records):
     records[0]["configuration"]["sponge_backend"] = "prepared_sparse"
     result = assess_cylinder_domain_convergence(records)
     assert not result["admitted"]
-

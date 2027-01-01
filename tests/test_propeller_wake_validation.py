@@ -29,8 +29,6 @@ from tensorlbm.propeller_wake_validation import (
     WakeValidationConfig,
     _average_profiles,
     _sample_wake_stations,
-
-
     run_body_force_wake,
     run_sliding_mesh_wake,
     run_wake_validation,
@@ -240,7 +238,9 @@ def test_negative_control_uniformity():
     ux0 = torch.full_like(rho0, u_in)
     f = equilibrium3d(rho0, ux0, torch.zeros_like(rho0), torch.zeros_like(rho0))
 
-    wall_mask = make_channel_wall_mask_3d(nz, ny, nx, torch.zeros_like(rho0, dtype=torch.bool), device=device)
+    wall_mask = make_channel_wall_mask_3d(
+        nz, ny, nx, torch.zeros_like(rho0, dtype=torch.bool), device=device
+    )
 
     for _ in range(n_steps):
         f = collide_bgk3d(f, tau)
@@ -281,15 +281,23 @@ def test_wake_profile_sampling():
     ux[:, :, 48:53] *= 0.8
 
     config = WakeValidationConfig(
-        nx=nx, ny=ny, nz=nz,
+        nx=nx,
+        ny=ny,
+        nz=nz,
         diameter=16.0,
         inflow_velocity=0.04,
         rpm_lu=0.001,
     )
 
     profiles = _sample_wake_stations(
-        ux, uy, uz, 0.04, config,
-        cx=30.0, cy=20.0, cz=20.0,
+        ux,
+        uy,
+        uz,
+        0.04,
+        config,
+        cx=30.0,
+        cy=20.0,
+        cz=20.0,
         device=torch.device(device),
     )
     assert len(profiles) > 0
@@ -305,14 +313,16 @@ def test_average_profiles():
     profiles = []
     for i in range(5):
         noise = torch.randn_like(rr) * 0.01
-        profiles.append(WakeProfile(
-            x_over_D=1.0,
-            r_over_R=rr,
-            theta=tt,
-            u_axial=torch.ones_like(rr) * 0.9 + noise,
-            u_tangential=torch.zeros_like(rr),
-            u_radial=torch.zeros_like(rr),
-        ))
+        profiles.append(
+            WakeProfile(
+                x_over_D=1.0,
+                r_over_R=rr,
+                theta=tt,
+                u_axial=torch.ones_like(rr) * 0.9 + noise,
+                u_tangential=torch.zeros_like(rr),
+                u_radial=torch.zeros_like(rr),
+            )
+        )
 
     avg = _average_profiles(profiles, torch.device(device))
     assert len(avg) == 1
@@ -336,8 +346,12 @@ def test_body_force_conservation():
     uz = torch.zeros(nz, ny, nx, dtype=torch.float32)
 
     fx, fy, fz = apply_actuator_disk(
-        ux, uy, uz,
-        cx=20.0, cy=20.0, cz=20.0,
+        ux,
+        uy,
+        uz,
+        cx=20.0,
+        cy=20.0,
+        cz=20.0,
         diameter=16.0,
         hub_diameter_ratio=0.18,
         rpm=0.0015,
@@ -366,6 +380,7 @@ def test_body_force_conservation():
 def test_full_validation_runner(small_config):
     """T16: Full validation runner completes without error."""
     import tempfile
+
     cfg = WakeValidationConfig(
         nx=small_config.nx,
         ny=small_config.ny,

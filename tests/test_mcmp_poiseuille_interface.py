@@ -71,7 +71,9 @@ def _first_crossing(alpha_profile: torch.Tensor) -> float:
 def test_interface_preserved_with_fixed_coupling():
     """With G_12=-1.5 the interface stays within 10% of its initial position."""
     # H=64, f=0.5, M=1 (tau_upper = 0.5 + 1/6)
-    alpha, phi_contrast = _run_cell(ny=66, half=32, tau_upper=0.5 + 1.0 / 6.0, steps=2000, G_12=-1.5)
+    alpha, phi_contrast = _run_cell(
+        ny=66, half=32, tau_upper=0.5 + 1.0 / 6.0, steps=2000, G_12=-1.5
+    )
     frac = (_interface_crossing(alpha) - 0.5) / 64.0
     # Interface should be near 0.5 (within 10%)
     assert abs(frac - 0.5) < 0.05, f"interface drifted to {frac:.4f} (expected ~0.5)"
@@ -80,7 +82,9 @@ def test_interface_preserved_with_fixed_coupling():
 
 
 def test_first_crossing_mistakes_wall_layer_for_bulk_interface():
-    alpha, phi_contrast = _run_cell(ny=66, half=32, tau_upper=0.5 + 1.0 / 6.0, steps=2000, G_12=-2.5)
+    alpha, phi_contrast = _run_cell(
+        ny=66, half=32, tau_upper=0.5 + 1.0 / 6.0, steps=2000, G_12=-2.5
+    )
     historical_frac = (_first_crossing(alpha) - 0.5) / 64.0
     bulk_frac = (_interface_crossing(alpha) - 0.5) / 64.0
     assert historical_frac < 0.1

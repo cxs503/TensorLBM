@@ -1,6 +1,6 @@
 """Pytest tests for IN99-N03: LBM turbulent channel flow validation."""
+
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -38,7 +38,9 @@ class TestTurbulentChannel3DConfig:
     def test_smagorinsky_config_valid(self):
         """Smagorinsky config should be valid for TurbulentChannel3D."""
         cfg = TurbulentChannel3DConfig(
-            re_tau=180, u_tau=0.01, ny=64,
+            re_tau=180,
+            u_tau=0.01,
+            ny=64,
             smagorinsky_cs=0.1,
         )
         assert cfg.smagorinsky_cs == 0.1
@@ -46,7 +48,9 @@ class TestTurbulentChannel3DConfig:
     def test_smagorinsky_zero(self):
         """Zero Smagorinsky should be valid (molecular only)."""
         cfg = TurbulentChannel3DConfig(
-            re_tau=180, u_tau=0.01, ny=64,
+            re_tau=180,
+            u_tau=0.01,
+            ny=64,
             smagorinsky_cs=0.0,
         )
         assert cfg.smagorinsky_cs == 0.0
@@ -67,7 +71,7 @@ class TestAnalyticReferences:
         """Reichardt law should be smooth and positive."""
         y_plus = np.linspace(1, 1000, 100)
         u_plus = reichardt_u_plus(y_plus)
-        u_plus_np = np.array(u_plus) if hasattr(u_plus, 'numpy') else np.asarray(u_plus)
+        u_plus_np = np.array(u_plus) if hasattr(u_plus, "numpy") else np.asarray(u_plus)
         assert (u_plus_np > 0).all()
         assert (np.diff(u_plus_np) > 0).all()  # Monotonically increasing
 
@@ -78,12 +82,23 @@ class TestTurbulentChannel3DSmoke:
     @pytest.fixture
     def small_config(self):
         return TurbulentChannel3DConfig(
-            nx=32, nz=16, ny=20, re_tau=180, u_tau=0.01,
-            steps=200, warmup_steps=100, sample_interval=5,
-            perturbation_amplitude=0.35, perturbation_modes=4,
-            seed=42, device="cpu", dtype="float32",
-            smagorinsky_cs=0.0, wall_scheme="interpolated",
-            force_scheme="trt_split", label="smoke_test",
+            nx=32,
+            nz=16,
+            ny=20,
+            re_tau=180,
+            u_tau=0.01,
+            steps=200,
+            warmup_steps=100,
+            sample_interval=5,
+            perturbation_amplitude=0.35,
+            perturbation_modes=4,
+            seed=42,
+            device="cpu",
+            dtype="float32",
+            smagorinsky_cs=0.0,
+            wall_scheme="interpolated",
+            force_scheme="trt_split",
+            label="smoke_test",
         )
 
     def test_solver_runs(self, small_config):
@@ -118,12 +133,23 @@ class TestTurbulentChannel3DSmoke:
     def test_smagorinsky_runs(self):
         """Solver with Smagorinsky should complete."""
         cfg = TurbulentChannel3DConfig(
-            nx=32, nz=16, ny=20, re_tau=180, u_tau=0.01,
-            steps=200, warmup_steps=100, sample_interval=5,
-            perturbation_amplitude=0.35, perturbation_modes=4,
-            seed=42, device="cpu", dtype="float32",
-            smagorinsky_cs=0.1, wall_scheme="interpolated",
-            force_scheme="trt_split", label="smag_smoke",
+            nx=32,
+            nz=16,
+            ny=20,
+            re_tau=180,
+            u_tau=0.01,
+            steps=200,
+            warmup_steps=100,
+            sample_interval=5,
+            perturbation_amplitude=0.35,
+            perturbation_modes=4,
+            seed=42,
+            device="cpu",
+            dtype="float32",
+            smagorinsky_cs=0.1,
+            wall_scheme="interpolated",
+            force_scheme="trt_split",
+            label="smag_smoke",
             collision_model="cumulant",
         )
         sim = TurbulentChannel3D(cfg)
@@ -148,6 +174,7 @@ class TestDNSReference:
 
     def test_mkm180_format(self):
         import csv
+
         dns_dir = Path(__file__).parent.parent / "benchmarks" / "in99_n03_channel_turb" / "dns_ref"
         with open(dns_dir / "mkm180.csv") as f:
             reader = csv.DictReader(f)

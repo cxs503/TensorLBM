@@ -130,7 +130,6 @@ def test_protocol_rejects_missing_emission_and_bad_tau():
         ComponentSpec.make("x", "TRT", tau=0.6).validate()  # TRT requires 'magic'
 
 
-
 def test_registry_shape():
     assert {"BGK", "TRT"} <= set(available_components())
     assert get_component("BGK") is BGKComponent
@@ -183,7 +182,8 @@ def test_equilibrium_matches_reference():
 
 
 @pytest.mark.parametrize(
-    "build,family", [(lambda: BGKComponent(tau=0.56), "BGK"), (lambda: TRTComponent(tau=0.56), "TRT")]
+    "build,family",
+    [(lambda: BGKComponent(tau=0.56), "BGK"), (lambda: TRTComponent(tau=0.56), "TRT")],
 )
 def test_generated_kernel_equals_independent_reference(build, family):
     k = generate_kernel(build())
@@ -214,7 +214,9 @@ def test_taylor_green_decay_matches_analytic_viscosity(family):
     """Generated kernel reproduces the declared viscosity on the analytic case."""
     from benchmarks.cross_validation.component_protocol_codegen import run_arm
 
-    build = (lambda: BGKComponent(tau=0.56)) if family == "BGK" else (lambda: TRTComponent(tau=0.56))
+    build = (
+        (lambda: BGKComponent(tau=0.56)) if family == "BGK" else (lambda: TRTComponent(tau=0.56))
+    )
     component = build()
     kernel = generate_kernel(component)
     n, u0 = 32, 0.02

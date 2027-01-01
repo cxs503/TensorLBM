@@ -14,6 +14,7 @@ Analytic relations (steady, fully developed, no-slip, continuous ellipse):
     Q      = pi a_e b_e U_c / 2
     G      = 2 nu U_c (a_e^2 + b_e^2) / (a_e^2 b_e^2)
 """
+
 from __future__ import annotations
 
 import math
@@ -23,7 +24,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "pending" / "poiseuille_3d_ellipse"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "pending" / "poiseuille_3d_ellipse")
+)
 
 from run_hydraulic import digital_M, invert_two_observable  # noqa: E402
 
@@ -38,7 +41,7 @@ def test_inversion_roundtrip_exact():
     """Analytic (a,b) -> (Q,G) -> invert -> (a,b) must recover (a,b) to fp noise."""
     nu = 0.1
     U_c = 0.04
-    for (a, b) in [(20.0, 10.0), (40.0, 20.0), (21.18, 9.85), (30.0, 12.0)]:
+    for a, b in [(20.0, 10.0), (40.0, 20.0), (21.18, 9.85), (30.0, 12.0)]:
         Q, G = _analytic_QG(a, b, U_c, nu)
         inv = invert_two_observable(Q, G, U_c, nu)
         assert inv["ok"]
@@ -51,7 +54,7 @@ def test_inversion_aspect_preserved():
     for a true ellipse the recovered ratio equals the input ratio."""
     nu = 0.1
     U_c = 0.04
-    for (a, b) in [(20.0, 10.0), (40.0, 20.0), (25.0, 10.0)]:
+    for a, b in [(20.0, 10.0), (40.0, 20.0), (25.0, 10.0)]:
         Q, G = _analytic_QG(a, b, U_c, nu)
         inv = invert_two_observable(Q, G, U_c, nu)
         assert inv["ok"]
@@ -85,11 +88,13 @@ def test_digital_M_continuous_limit():
     continuous value pi*a_e*b_e/2 (the parabola's area integral) as the
     staircase is refined; the boundary-layer error is O(perimeter) so the
     RELATIVE error scales as 1/R."""
+
     def M_for(R, n):
         y = np.arange(n) - n // 2
         yy, zz = np.meshgrid(y, y, indexing="xy")
         fluid = (yy / R) ** 2 + (zz / R) ** 2 <= 1.0
         return digital_M(fluid, R, R, n // 2, n // 2)
+
     M1 = M_for(200.0, 2001)
     M2 = M_for(400.0, 4001)
     M1c = math.pi * 200.0 * 200.0 / 2.0

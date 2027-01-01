@@ -12,6 +12,7 @@ These tests pin the contract on synthetic artefacts only (they need no cluster r
 the tolerance must come from ``refs.json`` and a point that fails the registered gate
 must be reported as failing.
 """
+
 from __future__ import annotations
 
 import importlib
@@ -29,23 +30,34 @@ sys.path.insert(0, str(CASE))
 verdict = importlib.import_module("verdict")
 
 
-def _run(x1: float, *, re: float = 100.0, steady: bool = True, mass: float = 1e-4,
-         drift_pct: float = 0.0) -> dict:
+def _run(
+    x1: float, *, re: float = 100.0, steady: bool = True, mass: float = 1e-4, drift_pct: float = 0.0
+) -> dict:
     """Minimal synthetic result.json payload accepted by verdict.judge_run."""
     hi = 26
     s = 25
     return {
         "config": {"re": re, "hi": hi, "s": s, "u_bar": 0.1},
-        "derived": {"tau": 0.656, "mach_inlet": 0.0173,
-                    "expansion_ratio": (hi + s) / hi,
-                    "expansion_ratio_deviation_pct": 0.99},
-        "result": {"x1_over_s": x1, "x1_over_s_reverse_extent": x1 - 0.2,
-                   "x1_over_s_row1": x1, "mass_flux_rel_error": mass,
-                   "steps_run": 88000, "steady_at_step": 88000 if steady else None,
-                   "average_window_steps": 40000, "n_averaged_samples": 200},
-        "convergence_history": [{"step": 88000 - 200 * (2 - i),
-                                 "x1_over_s_instant": x1 * (1.0 + drift_pct / 100.0 * i)}
-                                for i in range(3)],
+        "derived": {
+            "tau": 0.656,
+            "mach_inlet": 0.0173,
+            "expansion_ratio": (hi + s) / hi,
+            "expansion_ratio_deviation_pct": 0.99,
+        },
+        "result": {
+            "x1_over_s": x1,
+            "x1_over_s_reverse_extent": x1 - 0.2,
+            "x1_over_s_row1": x1,
+            "mass_flux_rel_error": mass,
+            "steps_run": 88000,
+            "steady_at_step": 88000 if steady else None,
+            "average_window_steps": 40000,
+            "n_averaged_samples": 200,
+        },
+        "convergence_history": [
+            {"step": 88000 - 200 * (2 - i), "x1_over_s_instant": x1 * (1.0 + drift_pct / 100.0 * i)}
+            for i in range(3)
+        ],
     }
 
 
@@ -78,15 +90,14 @@ def test_cross_check_anchor_is_enforced_independently():
 
     # 3.05 (the Armaly anchor itself) is +5.98 % from the 2-D numerical anchor -> cross-check FAIL
     exp = verdict.judge_run("synthetic_armaly_exact", _run(3.05), REFS)
-    assert exp["checks"]["error"] is True           # 0 % from the experimental anchor
-    assert exp["checks"]["cross_check"] is False    # but the 2-D anchor disagrees by ~6 %
+    assert exp["checks"]["error"] is True  # 0 % from the experimental anchor
+    assert exp["checks"]["cross_check"] is False  # but the 2-D anchor disagrees by ~6 %
     assert "cross_check" in exp["note_missing"]
 
 
 def test_transient_point_never_passes():
     # not self-stopped and still drifting 5 % over the last three checks -> transient
-    row = verdict.judge_run("synthetic_transient",
-                            _run(2.920, steady=False, drift_pct=5.0), REFS)
+    row = verdict.judge_run("synthetic_transient", _run(2.920, steady=False, drift_pct=5.0), REFS)
     assert row["checks"]["steady"] is False
     assert row["pass"] is False
 

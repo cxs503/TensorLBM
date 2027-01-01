@@ -26,7 +26,6 @@ from tensorlbm.wave_tank.gauges import (
 )
 from tensorlbm.wave_tank.stokes2 import Stokes2Wave, dispersion_solve
 
-
 # ---------------------------------------------------------------------------
 # theory
 # ---------------------------------------------------------------------------
@@ -65,7 +64,7 @@ def test_second_harmonic_ratio_matches_analytic() -> None:
     """eta2 / a = (ka/4)(3 - tanh^2 kh)/tanh^3 kh  (closed form cross-check)."""
     w = Stokes2Wave.from_kh(1.5, 0.08, h=24.0, g=6.5e-3)
     s = math.tanh(w.kh)
-    expected = 0.25 * w.eps * (3.0 - s * s) / s ** 3
+    expected = 0.25 * w.eps * (3.0 - s * s) / s**3
     assert abs(w.eta2 / w.a - expected) < 1e-12
 
 
@@ -80,8 +79,9 @@ def test_velocity_bottom_no_penetration(kh: float) -> None:
         assert abs(float(wv)) < 1e-9 * scale
 
 
-@pytest.mark.parametrize("kh,eps", [(0.7, 0.02), (0.7, 0.08), (1.5, 0.02),
-                                     (1.5, 0.08), (3.0, 0.02), (3.0, 0.08)])
+@pytest.mark.parametrize(
+    "kh,eps", [(0.7, 0.02), (0.7, 0.08), (1.5, 0.02), (1.5, 0.08), (3.0, 0.02), (3.0, 0.08)]
+)
 def test_kinematic_free_surface_condition(kh: float, eps: float) -> None:
     """w = eta_t + u eta_x at the actual surface must hold to O(a^3).
 
@@ -93,7 +93,7 @@ def test_kinematic_free_surface_condition(kh: float, eps: float) -> None:
     magnitude for every case tested.
     """
     w = Stokes2Wave.from_kh(kh, eps, h=12.0 * kh, g=6.5e-3)
-    tol = 3.5 * w.eps ** 2 / w.sigma ** 3
+    tol = 3.5 * w.eps**2 / w.sigma**3
     for frac in (0.0, 0.2, 0.37, 0.5, 0.75):
         t = frac * w.period
         resid = w.kinematic_residual(x=0.0, t=t)

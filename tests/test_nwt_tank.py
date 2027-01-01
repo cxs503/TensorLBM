@@ -65,7 +65,11 @@ def test_geometry_respects_zone_lengths():
     lam = cfg.wavelength
     assert geom["x_generator_end"] - 1 >= lam  # generation zone >= 1 wavelength
     assert geom["sponge_len"] >= lam
-    probes = [1 + int(round(cfg.generator_wavelengths * lam)) + int(round(cfg.probe_start_wavelengths * lam))]
+    probes = [
+        1
+        + int(round(cfg.generator_wavelengths * lam))
+        + int(round(cfg.probe_start_wavelengths * lam))
+    ]
     assert min(geom_note(cfg)) > geom["x_generator_end"]
     assert max(geom_note(cfg)) < geom["x_sponge_start"]
 
@@ -95,7 +99,14 @@ def test_wave_travels_downstream_with_correct_period(small_run):
 
 def test_inventory_conserved_without_sources():
     cfg = nwt.NWTConfig(
-        **{**SMALL, "generator_enabled": False, "sponge_enabled": False, "ramp_periods": 0.0, "n_periods": 1.0, "analysis_periods": 0.5}
+        **{
+            **SMALL,
+            "generator_enabled": False,
+            "sponge_enabled": False,
+            "ramp_periods": 0.0,
+            "n_periods": 1.0,
+            "analysis_periods": 0.5,
+        }
     )
     res = nwt.run_nwt(cfg)
     drift = nwt.inventory_drift(res.inventory, cfg.steps_per_period)
@@ -116,7 +127,11 @@ def test_snapshots_and_diagnostics_present(small_run):
     assert res.eta_snapshots.shape[0] == SMALL["n_snapshots"]
     assert res.eta_snapshots.shape[1] == res.geometry["nx"]
     diag = res.diagnostics
-    for key in ("hydrostatic_compressibility_gh_cs2", "max_surface_velocity_ma", "second_harmonic_ratio"):
+    for key in (
+        "hydrostatic_compressibility_gh_cs2",
+        "max_surface_velocity_ma",
+        "second_harmonic_ratio",
+    ):
         assert math.isfinite(diag[key])
     assert diag["hydrostatic_compressibility_gh_cs2"] < 0.1
     assert diag["max_surface_velocity_ma"] < 0.05

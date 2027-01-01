@@ -49,7 +49,9 @@ from tensorlbm.d2q9 import macroscopic as macro2  # noqa: E402
 DTYPE = torch.float64
 
 
-def _stream_local_2d(f: torch.Tensor, *, specular_walls: torch.Tensor | None = None) -> torch.Tensor:
+def _stream_local_2d(
+    f: torch.Tensor, *, specular_walls: torch.Tensor | None = None
+) -> torch.Tensor:
     """Stream periodically in x and refill incoming y populations at the walls.
 
     Mirrors the audit harness (artifacts/moving_wall_audit_20261108): the
@@ -57,7 +59,9 @@ def _stream_local_2d(f: torch.Tensor, *, specular_walls: torch.Tensor | None = N
     swapped populations leak into the near wall and shifts the profile by
     ~2.3 cells (harness artefact, not an operator defect).
     """
-    reflected = f[OPP2] if specular_walls is None else specular_reflection(f, specular_walls, axis="y")
+    reflected = (
+        f[OPP2] if specular_walls is None else specular_reflection(f, specular_walls, axis="y")
+    )
     out = torch.empty_like(f)
     for q in range(9):
         cx, cy = int(C2[q, 0]), int(C2[q, 1])
@@ -215,8 +219,10 @@ def test_stokes_first_problem() -> None:
     Cfit, Dfit = torch.linalg.lstsq(A, ux[1:, 0]).solution
     resid = float((ux[1:, 0] - (Cfit * stokes_profile + Dfit)).abs().max()) / U
     amp_err = abs(float(Cfit) - U) / U
-    print(f"[stokes1] C={float(Cfit):.6f} (U={U}) D={float(Dfit):.6f} "
-          f"amp_err={amp_err:.3%} shape_resid={resid:.3%}")
+    print(
+        f"[stokes1] C={float(Cfit):.6f} (U={U}) D={float(Dfit):.6f} "
+        f"amp_err={amp_err:.3%} shape_resid={resid:.3%}"
+    )
     assert amp_err < 0.03, f"Stokes amplitude error {amp_err:.3%} >= 3%"
     assert resid < 0.03, f"Stokes shape residual {resid:.3%} >= 3%"
 

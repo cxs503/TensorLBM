@@ -9,7 +9,6 @@ ship-platform coefficient-table contract.
 from __future__ import annotations
 
 import json
-import math
 
 import numpy as np
 import pytest
@@ -41,7 +40,6 @@ from tensorlbm.wind_load_table import (
     to_platform_payload,
     validate_table,
 )
-
 
 # ---------------------------------------------------------------------------
 # geometry

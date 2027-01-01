@@ -6,10 +6,11 @@ Includes verification against analytical solutions:
 """
 
 import math
+
 import pytest
 import torch
 
-from tensorlbm.dem import DEMSolver, DEMConfig, IceParticle
+from tensorlbm.dem import DEMConfig, DEMSolver, IceParticle
 from tensorlbm.ice_particle_ibm import (
     LBMDemCoupling,
     LBMDemCouplingConfig,

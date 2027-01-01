@@ -27,10 +27,10 @@ from tensorlbm.sphere_drag_bfl import (
     REFERENCE_CD_CGW,
     SphereBFLConfig,
     SphereBFLSolver,
-    sphere_links,
     reference_cd,
     reference_source,
     schiller_naumann_cd,
+    sphere_links,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,16 +38,31 @@ RESULTS = ROOT / "benchmarks" / "verified" / "sphere_drag_bfl" / "results.json"
 
 D3Q19 = [
     (0, 0, 0),
-    (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1),
-    (1, 1, 0), (-1, -1, 0), (1, -1, 0), (-1, 1, 0),
-    (1, 0, 1), (-1, 0, -1), (1, 0, -1), (-1, 0, 1),
-    (0, 1, 1), (0, -1, -1), (0, 1, -1), (0, -1, 1),
+    (1, 0, 0),
+    (-1, 0, 0),
+    (0, 1, 0),
+    (0, -1, 0),
+    (0, 0, 1),
+    (0, 0, -1),
+    (1, 1, 0),
+    (-1, -1, 0),
+    (1, -1, 0),
+    (-1, 1, 0),
+    (1, 0, 1),
+    (-1, 0, -1),
+    (1, 0, -1),
+    (-1, 0, 1),
+    (0, 1, 1),
+    (0, -1, -1),
+    (0, 1, -1),
+    (0, -1, 1),
 ]
 
 
 # --------------------------------------------------------------------------- #
 # 1. geometry
 # --------------------------------------------------------------------------- #
+
 
 class TestCutLinkGeometry:
     @pytest.fixture(scope="class")
@@ -86,16 +101,13 @@ class TestCutLinkGeometry:
     def test_link_moment_directions_balance(self, links):
         """A centred sphere has no spurious net force direction in the link set."""
         for comp in range(3):
-            s = sum(
-                D3Q19[int(d)][comp] for d in links.dirs.tolist()
-            )
+            s = sum(D3Q19[int(d)][comp] for d in links.dirs.tolist())
             assert s == 0, f"net link direction along axis {comp} = {s}"
 
     def test_no_duplicate_node_direction_pairs(self, links):
         n = links.n_links
         key = (
-            (links.bx.to(torch.int64) * 10_000
-             + links.by.to(torch.int64)) * 10_000
+            (links.bx.to(torch.int64) * 10_000 + links.by.to(torch.int64)) * 10_000
             + links.bz.to(torch.int64)
         ) * 19 + links.dirs.to(torch.int64)
         assert len(set(key.tolist())) == n
@@ -111,6 +123,7 @@ class TestCutLinkGeometry:
 # --------------------------------------------------------------------------- #
 # 2. reference data
 # --------------------------------------------------------------------------- #
+
 
 class TestReferenceAnchor:
     def test_table_is_monotone_decreasing(self):
@@ -151,11 +164,13 @@ class TestReferenceAnchor:
 # 3. solver invariants (time-boxed short run)
 # --------------------------------------------------------------------------- #
 
+
 @pytest.fixture(scope="module")
 def short_run():
     torch.set_num_threads(max(1, min(8, torch.get_num_threads())))
-    cfg = SphereBFLConfig(re=20.0, diameter=8, u_lb=0.1, threads=4,
-                          max_steps=300, window=100, tol=10.0)
+    cfg = SphereBFLConfig(
+        re=20.0, diameter=8, u_lb=0.1, threads=4, max_steps=300, window=100, tol=10.0
+    )
     solver = SphereBFLSolver(cfg)
     m0 = solver.mass()
     t0 = time.time()
@@ -168,8 +183,12 @@ def short_run():
         if step % 25 == 0:
             cd_hist.append(solver.drag_coefficient)
     return {
-        "cfg": cfg, "solver": solver, "m0": m0, "steps": step,
-        "cd_hist": cd_hist, "wall": time.time() - t0,
+        "cfg": cfg,
+        "solver": solver,
+        "m0": m0,
+        "steps": step,
+        "cd_hist": cd_hist,
+        "wall": time.time() - t0,
     }
 
 
@@ -221,6 +240,7 @@ class TestSolverInvariants:
 # 4. committed benchmark artifact
 # --------------------------------------------------------------------------- #
 
+
 @pytest.fixture(scope="module")
 def artifact():
     if not RESULTS.exists():
@@ -245,7 +265,8 @@ class TestBenchmarkArtifact:
 
     def test_laminar_accuracy_band(self, artifact):
         bad = [
-            row for row in artifact["summary"]
+            row
+            for row in artifact["summary"]
             if row["diameter"] == 12 and row["re"] <= 200.0 and row["cd_err_pct"] > 10.0
         ]
         assert not bad, f"laminar Cd outside 10% band: {bad}"
@@ -253,10 +274,7 @@ class TestBenchmarkArtifact:
     def test_transitional_accuracy_band(self, artifact):
         """Transitional points must either hit the 10 % band or be honestly
         reported as divergent (finite=False) -- never silently dropped."""
-        rows = [
-            row for row in artifact["summary"]
-            if row["diameter"] == 12 and row["re"] > 200.0
-        ]
+        rows = [row for row in artifact["summary"] if row["diameter"] == 12 and row["re"] > 200.0]
         assert rows, "no transitional cases in the artifact"
         for row in rows:
             if row["finite"]:
@@ -266,7 +284,8 @@ class TestBenchmarkArtifact:
 
     def test_scan_has_five_finite_points(self, artifact):
         finite = [
-            row for row in artifact["summary"]
+            row
+            for row in artifact["summary"]
             if row["diameter"] == 12 and row["finite"] and math.isfinite(row["cd"])
         ]
         assert len(finite) >= 5, [r["key"] for r in finite]

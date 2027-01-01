@@ -313,7 +313,13 @@ def test_shear_wave_recovers_viscosity():
     """Exact shear-wave decay recovers ν on both lattices within 10 %."""
     for q in (19, 27):
         res = run_shear_wave_case(
-            q, n=16, nu=0.05, amplitude=0.01, wave_vector=(1.0, 0.0, 0.0), direction=(0.0, 1.0, 0.0), periods=1
+            q,
+            n=16,
+            nu=0.05,
+            amplitude=0.01,
+            wave_vector=(1.0, 0.0, 0.0),
+            direction=(0.0, 1.0, 0.0),
+            periods=1,
         )
         assert abs(res["nu_err_pct"]) < 10.0, (q, res["nu_err_pct"])
         assert res["l2_rel_err"] < 0.05
@@ -372,6 +378,7 @@ def test_api_rejects_out_of_range_request(tmp_path):
         json={"resolution": 64, "steps": 12, "out_dir": str(tmp_path)},
     )
     assert resp.status_code == 422
+
 
 def test_sphere_case_config_applies_reynolds_number():
     """The sphere validation config must actually encode the requested Re.

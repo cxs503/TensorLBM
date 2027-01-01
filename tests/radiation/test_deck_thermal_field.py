@@ -41,9 +41,7 @@ GATE = 0.03  # criterion (d): 3 %
 
 
 def make_case(tilt_deg: float = 0.0) -> tuple[DeckPanel, SkySeaEnvironment]:
-    panel = DeckPanel(
-        tilt_deg=tilt_deg, emissivity=0.9, solar_absorptance=0.6, h_conv=12.0
-    )
+    panel = DeckPanel(tilt_deg=tilt_deg, emissivity=0.9, solar_absorptance=0.6, h_conv=12.0)
     sun = SunState(
         beam_irradiance=800.0, elevation_deg=60.0, azimuth_deg=180.0, diffuse_horizontal=120.0
     )
@@ -63,9 +61,9 @@ def test_solar_components_sum_to_established_aggregate(tilt: float) -> None:
     comp = solar_flux_components(panel, env.sun)
     ref = absorbed_solar_flux(panel, env.sun)
     assert abs(comp["total"] - ref) <= 1e-12 * max(abs(ref), 1.0)
-    assert abs(
-        comp["direct"] + comp["diffuse"] + comp["ground_reflected"] - ref
-    ) <= 1e-12 * max(abs(ref), 1.0)
+    assert abs(comp["direct"] + comp["diffuse"] + comp["ground_reflected"] - ref) <= 1e-12 * max(
+        abs(ref), 1.0
+    )
 
 
 def test_solar_three_components_are_physically_distinct() -> None:
@@ -128,7 +126,9 @@ def test_cosine_coefficients_exact() -> None:
     edges = [0.0, 0.07, 0.15, width]
     values = [72.0, 487.7, 0.0]
     coef = cosine_coefficients(edges, values, width, 600)
-    assert coef[0] == pytest.approx(sum(v * (b - a) for a, b, v in zip(edges, edges[1:], values)) / width)
+    assert coef[0] == pytest.approx(
+        sum(v * (b - a) for a, b, v in zip(edges, edges[1:], values)) / width
+    )
     xs = np.linspace(0.0, width, 200_001)
     recon = np.full_like(xs, coef[0])
     for n in range(1, len(coef)):
@@ -162,8 +162,12 @@ def test_fourier_series_truncation_converges() -> None:
     q_shade = solar_flux_components(panel, env.sun)["diffuse"]
     width, Tm = 0.2, 304.0
     kw = dict(solar_edges=[0.0, width / 2, width], solar_values=[q_shade, q_full], width=width)
-    a = analytic_steady_2d_fourier(panel, env, mat, 300.0, 100.0, T_linearisation=Tm, n_modes=200, **kw)
-    b = analytic_steady_2d_fourier(panel, env, mat, 300.0, 100.0, T_linearisation=Tm, n_modes=800, **kw)
+    a = analytic_steady_2d_fourier(
+        panel, env, mat, 300.0, 100.0, T_linearisation=Tm, n_modes=200, **kw
+    )
+    b = analytic_steady_2d_fourier(
+        panel, env, mat, 300.0, 100.0, T_linearisation=Tm, n_modes=800, **kw
+    )
     x = np.linspace(0.005, width - 0.005, 40)
     z = np.linspace(0.001, mat.thickness - 0.001, 8)
     assert np.max(np.abs(a["evaluate"](x, z) - b["evaluate"](x, z))) < 1e-5
@@ -196,8 +200,18 @@ def test_lbm_1d_field_vs_analytic() -> None:
     q_full = absorbed_solar_flux(panel, env.sun)
     ana = analytic_steady_field_1d(panel, env, mat, 300.0, 100.0, q_solar_abs=q_full)
     sol = solve_deck_field(
-        panel, env, mat, 300.0, 100.0, solar_profile=q_full, nx=1, ny=6,
-        tau=1.0, tol=1e-7, check_every=200, max_steps=200_000,
+        panel,
+        env,
+        mat,
+        300.0,
+        100.0,
+        solar_profile=q_full,
+        nx=1,
+        ny=6,
+        tau=1.0,
+        tol=1e-7,
+        check_every=200,
+        max_steps=200_000,
     )
     assert sol.converged
     T_ana = np.interp(sol.z, np.array(ana["z"]), np.array(ana["T_profile"]))
@@ -217,13 +231,32 @@ def test_lbm_2d_shadow_patch_vs_fourier() -> None:
     ana1 = analytic_steady_field_1d(panel, env, mat, 300.0, 100.0, q_solar_abs=q_full)
     Tm, width, nx, ny = ana1["T_surface"], 0.2, 32, 4
     fourier = analytic_steady_2d_fourier(
-        panel, env, mat, 300.0, 100.0, [0.0, width / 2, width], [q_shade, q_full], width, Tm,
+        panel,
+        env,
+        mat,
+        300.0,
+        100.0,
+        [0.0, width / 2, width],
+        [q_shade, q_full],
+        width,
+        Tm,
         n_modes=400,
     )
     x = (np.arange(nx) + 0.5) * width / nx
     sol = solve_deck_field(
-        panel, env, mat, 300.0, 100.0, solar_profile=np.where(x < width / 2, q_shade, q_full),
-        nx=nx, ny=ny, tau=1.0, linearise_at=Tm, tol=1e-7, check_every=200, max_steps=200_000,
+        panel,
+        env,
+        mat,
+        300.0,
+        100.0,
+        solar_profile=np.where(x < width / 2, q_shade, q_full),
+        nx=nx,
+        ny=ny,
+        tau=1.0,
+        linearise_at=Tm,
+        tol=1e-7,
+        check_every=200,
+        max_steps=200_000,
     )
     assert sol.converged
     T_ana = fourier["evaluate"](sol.x, sol.z)

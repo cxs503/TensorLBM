@@ -57,13 +57,13 @@ def test_retention_threshold_is_lambda_over_twenty() -> None:
 def test_coalescence_probability_above_threshold() -> None:
     for frac in (1 / 19.0, 1 / 18.0, 1 / 15.0, 1 / 12.0, 1 / 8.0):
         p = pi.retention_probability(frac * WAVE.wavelength, WAVE)
-        assert p > 0.5, f"D/lambda=1/{1/frac:.0f} gave p={p:.4f}"
+        assert p > 0.5, f"D/lambda=1/{1 / frac:.0f} gave p={p:.4f}"
 
 
 def test_coalescence_probability_below_threshold() -> None:
     for frac in (1 / 22.0, 1 / 25.0, 1 / 30.0, 1 / 50.0, 1 / 100.0):
         p = pi.retention_probability(frac * WAVE.wavelength, WAVE)
-        assert p < 0.2, f"D/lambda=1/{1/frac:.0f} gave p={p:.4f}"
+        assert p < 0.2, f"D/lambda=1/{1 / frac:.0f} gave p={p:.4f}"
 
 
 def test_retention_probability_is_monotone_in_size() -> None:
@@ -256,9 +256,13 @@ def test_mechanism_shares_low_and_high_concentration() -> None:
 
 
 def test_resistance_monotone_in_concentration_and_speed() -> None:
-    r_c = [pi.pancake_resistance(c, 1.0, 0.1, 3.0)["resistance_N"] for c in np.linspace(0.05, 0.95, 12)]
+    r_c = [
+        pi.pancake_resistance(c, 1.0, 0.1, 3.0)["resistance_N"] for c in np.linspace(0.05, 0.95, 12)
+    ]
     assert np.all(np.diff(r_c) > 0.0)
-    r_v = [pi.pancake_resistance(0.5, 1.0, 0.1, v)["resistance_N"] for v in (1.0, 2.0, 3.0, 4.0, 5.0)]
+    r_v = [
+        pi.pancake_resistance(0.5, 1.0, 0.1, v)["resistance_N"] for v in (1.0, 2.0, 3.0, 4.0, 5.0)
+    ]
     assert np.all(np.diff(r_v) > 0.0)
 
 
@@ -292,7 +296,9 @@ def test_sweep_resistance_grid_shape_and_scaling() -> None:
 # ------------------------------------------------------- geometry generators
 def test_pancake_field_mask_coverage() -> None:
     for c in (0.2, 0.5, 0.8):
-        mask = pi.pancake_field_mask(160, 160, concentration=c, diameter=1.0, cell_size=0.05, seed=3)
+        mask = pi.pancake_field_mask(
+            160, 160, concentration=c, diameter=1.0, cell_size=0.05, seed=3
+        )
         assert mask.dtype == bool
         assert 0.85 * c <= mask.mean() <= 1.05 * c + 0.01
 

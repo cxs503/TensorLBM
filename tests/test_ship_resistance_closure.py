@@ -9,7 +9,6 @@ coefficient.  No experimental agreement is asserted here: that lives in
 
 from __future__ import annotations
 
-import math
 from dataclasses import replace
 from pathlib import Path
 

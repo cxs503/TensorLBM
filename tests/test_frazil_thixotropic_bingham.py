@@ -15,13 +15,13 @@ import pytest
 from tensorlbm.frazil_thixotropic_bingham import (
     ThixotropicBinghamConfig,
     ThixotropicBinghamHB,
+    run_all_verifications,
     verify_criterion_c1,
     verify_criterion_c2,
     verify_criterion_c3,
     verify_criterion_c4,
     verify_criterion_c5,
     verify_criterion_c6,
-    run_all_verifications,
 )
 
 

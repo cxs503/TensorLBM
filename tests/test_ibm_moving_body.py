@@ -15,8 +15,8 @@ import torch
 
 from tensorlbm.ibm_moving_body import (
     C9,
-    W9,
     IBM2D,
+    W9,
     IBM2DConfig,
     MarkerStencil,
     circle_body,
@@ -39,9 +39,7 @@ torch.set_num_threads(1)
 def test_delta4_partition_of_unity() -> None:
     """The 4-point Peskin kernel must sum to unity over its 4-node support."""
     for shift in np.linspace(0.0, 1.0, 9):
-        total = float(
-            np.sum([delta4(np.array([shift - j])).item() for j in (-1, 0, 1, 2)])
-        )
+        total = float(np.sum([delta4(np.array([shift - j])).item() for j in (-1, 0, 1, 2)]))
         assert abs(total - 1.0) < 1e-14
 
 
@@ -157,9 +155,7 @@ def test_symmetric_translation_has_no_transverse_force() -> None:
 
 def test_rotating_body_feels_opposing_torque() -> None:
     """A body spun up in quiescent fluid must feel a resistive (negative) torque."""
-    body = circle_body(
-        (40.0, 32.0), 6.0, omega=0.01, interior_fill=True, name="rotor"
-    )
+    body = circle_body((40.0, 32.0), 6.0, omega=0.01, interior_fill=True, name="rotor")
     solver = IBM2D(IBM2DConfig(nx=80, ny=64, u_in=0.0, nu=0.05, periodic_x=True))
     for _ in range(80):
         loads = solver.step([body])

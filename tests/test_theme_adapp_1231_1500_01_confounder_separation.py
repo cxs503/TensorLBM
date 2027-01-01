@@ -3,9 +3,11 @@
 Reads the JSON artifacts from a pre-run of the confounder separation script
 and verifies gates A1-A4.
 """
+
 import json
-import pytest
 from pathlib import Path
+
+import pytest
 
 WORK_DIR = Path("/tmp/m37511_test")
 

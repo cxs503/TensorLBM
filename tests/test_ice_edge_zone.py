@@ -9,10 +9,10 @@ Verifies:
 
 from __future__ import annotations
 
-import pytest
-import numpy as np
 from pathlib import Path
 
+import numpy as np
+import pytest
 import torch
 
 
@@ -34,8 +34,8 @@ def test_config_validation():
 
 def test_mirror_tables():
     """Test that mirror tables are correctly constructed."""
-    from tensorlbm.ice_edge_zone import MIRROR_Y, MIRROR_Z
     from tensorlbm.d3q19 import C
+    from tensorlbm.ice_edge_zone import MIRROR_Y, MIRROR_Z
 
     # Mirror Y should flip cy sign
     for i in range(19):
@@ -58,8 +58,8 @@ def test_mirror_tables():
 
 def test_equilibrium_conservation():
     """Test that equilibrium conserves mass and momentum."""
-    from tensorlbm.ice_edge_zone import _equilibrium_d3q19
     from tensorlbm.d3q19 import C
+    from tensorlbm.ice_edge_zone import _equilibrium_d3q19
 
     device = torch.device("cpu")
     nz, ny, nx = 4, 8, 16
@@ -77,9 +77,9 @@ def test_equilibrium_conservation():
 
     # Check momentum conservation
     c = C.to(device).float()
-    jx = (feq * c[:, 0].view(19,1,1,1)).sum(dim=0)
-    jy = (feq * c[:, 1].view(19,1,1,1)).sum(dim=0)
-    jz = (feq * c[:, 2].view(19,1,1,1)).sum(dim=0)
+    jx = (feq * c[:, 0].view(19, 1, 1, 1)).sum(dim=0)
+    jy = (feq * c[:, 1].view(19, 1, 1, 1)).sum(dim=0)
+    jz = (feq * c[:, 2].view(19, 1, 1, 1)).sum(dim=0)
 
     assert torch.allclose(jx, rho0 * ux0, atol=1e-5), "x-momentum not conserved"
     assert torch.allclose(jy, rho0 * uy0, atol=1e-5), "y-momentum not conserved"
@@ -114,10 +114,15 @@ def test_small_simulation_no_nan():
     from tensorlbm.ice_edge_zone import IceEdgeZoneConfig, run_ice_edge_zone
 
     config = IceEdgeZoneConfig(
-        nx=30, ny=10, nz=4,
-        u0=0.02, re=50.0,  # Low Re for stability
-        ice_edge_frac=0.5, ls_ice=1.0,
-        n_steps=50, output_interval=25,
+        nx=30,
+        ny=10,
+        nz=4,
+        u0=0.02,
+        re=50.0,  # Low Re for stability
+        ice_edge_frac=0.5,
+        ls_ice=1.0,
+        n_steps=50,
+        output_interval=25,
         stats_start=25,
         output_root=Path("runs/ice_edge_zone/pytest"),
         run_name="test_no_nan",
@@ -142,10 +147,15 @@ def test_slip_length_effect():
     results = []
     for ls in [0.0, 2.0, 5.0]:
         config = IceEdgeZoneConfig(
-            nx=40, ny=12, nz=4,
-            u0=0.02, re=50.0,
-            ice_edge_frac=0.5, ls_ice=ls,
-            n_steps=100, output_interval=50,
+            nx=40,
+            ny=12,
+            nz=4,
+            u0=0.02,
+            re=50.0,
+            ice_edge_frac=0.5,
+            ls_ice=ls,
+            n_steps=100,
+            output_interval=50,
             stats_start=50,
             output_root=Path("runs/ice_edge_zone/pytest"),
             run_name=f"test_ls_{ls}",
@@ -156,7 +166,7 @@ def test_slip_length_effect():
     # Drag under ice should decrease with increasing slip length
     # (at least the trend should be non-increasing)
     for i in range(1, len(results)):
-        ls_prev, cd_prev = results[i-1]
+        ls_prev, cd_prev = results[i - 1]
         ls_curr, cd_curr = results[i]
         # Allow some numerical noise
         assert cd_curr <= cd_prev * 1.5, (

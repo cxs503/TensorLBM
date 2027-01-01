@@ -49,8 +49,9 @@ def test_dissipation_rate_matches_analytic_taylor_green():
     phi_num = dissipation_rate(nu, ux, uy)
     # analytic strain of the TG field, summed on the same interior sub-grid the
     # estimator uses: S:S = 2 (u0 k cos x cos y)^2  (sxy = 0, divergence-free)
-    X, Y = np.meshgrid(2.0 * math.pi * np.arange(n) / n, 2.0 * math.pi * np.arange(n) / n,
-                       indexing="xy")
+    X, Y = np.meshgrid(
+        2.0 * math.pi * np.arange(n) / n, 2.0 * math.pi * np.arange(n) / n, indexing="xy"
+    )
     s_sq = 2.0 * (u0 * k * np.cos(X) * np.cos(Y)) ** 2
     phi_exact = 2.0 * nu * float(np.sum(s_sq[2:-2, 2:-2]))
     assert phi_num == pytest.approx(phi_exact, rel=0.02)
@@ -64,9 +65,17 @@ def _tg_closure(n: int, n_steps: int = 300) -> dict:
     """Run the periodic Taylor-Green decay and return the ledger closure data."""
     chord = n
     cfg = OscillatingFoilConfig(
-        chord=chord, U=0.02, re=128.0, k=1.0, mode="locked",
-        periodic_x=True, periodic_y=True,
-        domain_x_over_c=1.0, domain_y_over_c=1.0, n_cycles=1, warmup_cycles=0,
+        chord=chord,
+        U=0.02,
+        re=128.0,
+        k=1.0,
+        mode="locked",
+        periodic_x=True,
+        periodic_y=True,
+        domain_x_over_c=1.0,
+        domain_y_over_c=1.0,
+        n_cycles=1,
+        warmup_cycles=0,
     )
     solver = OscillatingFoil2D(cfg)
     solver._bx = np.zeros(0)

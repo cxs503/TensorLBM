@@ -138,6 +138,7 @@ def test_color_gradient_step_backward_compatible() -> None:
     assert not torch.allclose(wet_r, ref_r)
     assert torch.equal(wet_r[:, solid], ref_r[:, solid])
 
+
 # ---------------------------------------------------------------------------
 # Bounce-back direction table (regression for the leaky-wall defect)
 # ---------------------------------------------------------------------------

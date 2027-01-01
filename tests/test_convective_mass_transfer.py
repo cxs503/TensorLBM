@@ -136,9 +136,9 @@ def test_wall_flux_stencil_is_exact_for_linear_profile():
     g = np.linspace(1.0, 0.0, 9)
     profile = [np.array([g[k]]) for k in range(4)]
     for order in (2, 3, 4):
-        assert float(wall_flux_from_profile(profile, spacing=0.125, order=order)[0]) == pytest.approx(
-            1.0, rel=1e-12
-        )
+        assert float(
+            wall_flux_from_profile(profile, spacing=0.125, order=order)[0]
+        ) == pytest.approx(1.0, rel=1e-12)
 
 
 def test_fit_power_law_recovers_known_exponent():
@@ -181,8 +181,14 @@ def test_leveque_lattice_solution_exponent_and_level():
     """
     shear, d, nx, ny = 0.008, 7.5e-5, 96, 12
     res = solve_shear_channel_ad(
-        nx=nx, ny=ny, shear=shear, diffusivity=d, steps=4000, check_every=250,
-        tol=1e-5, init="leveque",
+        nx=nx,
+        ny=ny,
+        shear=shear,
+        diffusivity=d,
+        steps=4000,
+        check_every=250,
+        tol=1e-5,
+        init="leveque",
     )
     x = res.x
     delta_c = (9.0 * d * x / shear) ** (1.0 / 3.0)
@@ -203,8 +209,15 @@ def test_leveque_lattice_solution_exponent_and_level():
 def test_cylinder_mass_transfer_short_run():
     """Short cylinder run: positive transfer rate, ``Sh`` in the physical range."""
     res = run_cylinder_mass_transfer(
-        140, 72, 6.0, u_in=0.05, reynolds=40.0, scalar_sc=(1.0,), n_steps=400,
-        average_from=0.5, diagnostic_every=200,
+        140,
+        72,
+        6.0,
+        u_in=0.05,
+        reynolds=40.0,
+        scalar_sc=(1.0,),
+        n_steps=400,
+        average_from=0.5,
+        diagnostic_every=200,
     )
     s = res["scalars"][0]
     assert s["mdot"] > 0.0

@@ -63,8 +63,7 @@ def test_sphere_link_fractions_are_analytic() -> None:
 
 
 def test_plane_wall_fractions_match_offset() -> None:
-    geo = build_geometry("plane", 2, 12, 2, {"y_bottom": 0.7, "y_top": 10.5,
-                                             "wall_speed": 0.05})
+    geo = build_geometry("plane", 2, 12, 2, {"y_bottom": 0.7, "y_top": 10.5, "wall_speed": 0.05})
     qs = sorted({round(float(v), 6) for v in geo.q.tolist()})
     assert qs == [0.3, 0.5], qs
 
@@ -72,8 +71,7 @@ def test_plane_wall_fractions_match_offset() -> None:
 @pytest.mark.parametrize("fmt", BOUNDARY_FORMATS)
 def test_halfway_degeneration_is_exact(fmt: str) -> None:
     """At q = 1/2 every format must reproduce half-way bounce-back exactly."""
-    res = run_plane_couette(wall_speed=0.05, tau=0.65, format=fmt,
-                            ny=12, nx=2, nz=2, steps=400)
+    res = run_plane_couette(wall_speed=0.05, tau=0.65, format=fmt, ny=12, nx=2, nz=2, steps=400)
     assert res["q_bottom"] == 0.5 and res["q_top"] == 0.5
     assert math.isfinite(res["force_top_x"])
 
@@ -81,8 +79,9 @@ def test_halfway_degeneration_is_exact(fmt: str) -> None:
 def test_formats_coincide_at_halfway_wall() -> None:
     out = {}
     for fmt in BOUNDARY_FORMATS:
-        out[fmt] = run_plane_couette(wall_speed=0.05, tau=0.65, format=fmt,
-                                     ny=12, nx=2, nz=2, steps=600)
+        out[fmt] = run_plane_couette(
+            wall_speed=0.05, tau=0.65, format=fmt, ny=12, nx=2, nz=2, steps=600
+        )
     ref = out["halfway"]["force_top_x"]
     for fmt in BOUNDARY_FORMATS:
         assert out[fmt]["force_top_x"] == pytest.approx(ref, rel=1e-6)
@@ -96,8 +95,7 @@ def test_formats_coincide_at_halfway_wall() -> None:
 @pytest.mark.parametrize("fmt", BOUNDARY_FORMATS)
 def test_c6_plane_couette_degenerate_force(fmt: str) -> None:
     """C6: straight-wall / q=1/2 wall shear error must stay below 0.1 %."""
-    res = run_plane_couette(wall_speed=0.05, tau=0.65, format=fmt,
-                            ny=14, nx=2, nz=2, steps=1500)
+    res = run_plane_couette(wall_speed=0.05, tau=0.65, format=fmt, ny=14, nx=2, nz=2, steps=1500)
     assert res["force_rel_err"] < 1e-3
     assert res["cv_rel_err"] < 1e-3
     assert res["profile_max_rel_err"] < 1e-3
@@ -106,8 +104,9 @@ def test_c6_plane_couette_degenerate_force(fmt: str) -> None:
 @pytest.mark.parametrize("fmt", BOUNDARY_FORMATS)
 def test_c1_stokes_second_amplitude_and_phase(fmt: str) -> None:
     """C1: Stokes layer amplitude and phase within 2 % of the analytic solution."""
-    res = run_stokes_second(u0=0.05, delta=4.0, tau=0.65, format=fmt,
-                            periods=1, warmup_periods=1, samples_per_period=16)
+    res = run_stokes_second(
+        u0=0.05, delta=4.0, tau=0.65, format=fmt, periods=1, warmup_periods=1, samples_per_period=16
+    )
     assert res["max_amp_rel_err"] <= 0.02
     assert res["max_phase_err_rad"] <= 0.02
     assert res["max_complex_rel_err"] <= 0.02
@@ -118,17 +117,18 @@ def test_c1_stokes_second_amplitude_and_phase(fmt: str) -> None:
 
 def test_c4_stress_integral_matches_exact_annulus_flux() -> None:
     """Stress-integral route: viscous flux at the mid-radius vs the exact value."""
-    res = run_annulus_poiseuille(radius_inner=6, radius_outer=12,
-                                 format="bouzidi_quadratic", steps=400)
+    res = run_annulus_poiseuille(
+        radius_inner=6, radius_outer=12, format="bouzidi_quadratic", steps=400
+    )
     assert res["torque_cv_rel_err"] < 0.01
 
 
 def test_interpolated_format_beats_halfway_on_curved_wall() -> None:
     """Velocity-profile error on a curved wall: interpolated < half-way."""
-    res_h = run_annulus_poiseuille(radius_inner=8, radius_outer=16,
-                                   format="halfway", steps=400)
-    res_b = run_annulus_poiseuille(radius_inner=8, radius_outer=16,
-                                   format="bouzidi_quadratic", steps=400)
+    res_h = run_annulus_poiseuille(radius_inner=8, radius_outer=16, format="halfway", steps=400)
+    res_b = run_annulus_poiseuille(
+        radius_inner=8, radius_outer=16, format="bouzidi_quadratic", steps=400
+    )
     assert res_b["profile_max_rel_err"] < res_h["profile_max_rel_err"]
 
 
@@ -170,8 +170,11 @@ def test_c3_quadratic_order_from_artifact() -> None:
         pytest.skip("no annulus sweep artifact committed")
     data = json.loads(path.read_text())
     ladder = sorted(
-        (r for r in data["annulus"]
-         if r.get("group") == "size_ladder" and r["format"] == "bouzidi_quadratic"),
+        (
+            r
+            for r in data["annulus"]
+            if r.get("group") == "size_ladder" and r["format"] == "bouzidi_quadratic"
+        ),
         key=lambda r: r["radius_inner"],
     )
     if len(ladder) < 3:

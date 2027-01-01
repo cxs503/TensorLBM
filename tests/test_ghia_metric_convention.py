@@ -39,7 +39,9 @@ REPO = Path(__file__).resolve().parents[1]
 TABLES = {"Re100": GHIA_RE100, "Re400": GHIA_RE400, "Re1000": GHIA_RE1000}
 
 
-def _field_from_table(reference: dict, n: int, wall_offset: float = 0.5) -> tuple[torch.Tensor, torch.Tensor]:
+def _field_from_table(
+    reference: dict, n: int, wall_offset: float = 0.5
+) -> tuple[torch.Tensor, torch.Tensor]:
     """A 'perfect solver' field: node j holds the reference value at y_j."""
     from scipy.interpolate import PchipInterpolator
 
@@ -102,13 +104,13 @@ def test_perfect_field_scores_zero_only_under_its_own_convention(name: str) -> N
     # legacy-consistent field: node j holds the tabulated value at y = j/(n-1)
     ux, uy = _field_from_table(ref, n, wall_offset=0.0)
     own = compare_ghia(ux, uy, 1.0, ref, wall_offset=0.0)
-    assert own["rmse_u"] < 2e-3, own          # interpolation error only
+    assert own["rmse_u"] < 2e-3, own  # interpolation error only
     assert own["rmse_v"] < 2e-3, own
 
     other = compare_ghia(ux, uy, 1.0, ref, wall_offset=0.5)
     predicted = ghia_coordinate_sensitivity(ref, n)["+0.0"]["bias_u"]
     assert other["rmse_u"] > 5.0 * own["rmse_u"]
-    assert other["rmse_u"] > predicted         # convention bias + endpoint clamping
+    assert other["rmse_u"] > predicted  # convention bias + endpoint clamping
 
 
 @pytest.mark.unit
@@ -125,7 +127,7 @@ def test_cell_centred_field_interior_rows_are_exact(name: str) -> None:
     ref_y = np.asarray(ref["y"])
     ref_u = np.asarray(ref["u"])
     residual = np.abs(ref_u - np.interp(ref_y, coords, u_field))
-    interior = np.abs(ref_y - 0.5) < 0.499           # drop the y=0 and y=1 rows
+    interior = np.abs(ref_y - 0.5) < 0.499  # drop the y=0 and y=1 rows
     interior_max = float(np.max(residual[interior]))
     wall_max = float(np.max(residual[~interior]))
     # interior residual = linear-interpolation error of the metric only
@@ -177,9 +179,9 @@ def test_invalid_inputs_raise() -> None:
     ref = GHIA_RE100
     ux, uy = _field_from_table(ref, 32)
     with pytest.raises(ValueError):
-        compare_ghia(ux, uy, 0.0, ref)            # normalising by zero
+        compare_ghia(ux, uy, 0.0, ref)  # normalising by zero
     with pytest.raises(ValueError):
-        compare_ghia(ux[0], uy[0], 1.0, ref)      # 1-D field
+        compare_ghia(ux[0], uy[0], 1.0, ref)  # 1-D field
     with pytest.raises(ValueError):
         compare_ghia(torch.zeros((32, 16)), torch.zeros((16, 32)), 1.0, ref)  # shape mismatch
     with pytest.raises(ValueError):
@@ -189,8 +191,10 @@ def test_invalid_inputs_raise() -> None:
 @pytest.mark.unit
 def test_all_compare_ghia_call_sites_pass_four_arguments() -> None:
     """m16339 defect: ``/benchmarks/ghia`` called compare_ghia(ux, uy, ref)."""
-    targets = list((REPO / "app").rglob("*.py")) + list((REPO / "src").rglob("*.py")) + list(
-        (REPO / "scripts").rglob("*.py")
+    targets = (
+        list((REPO / "app").rglob("*.py"))
+        + list((REPO / "src").rglob("*.py"))
+        + list((REPO / "scripts").rglob("*.py"))
     )
     checked = 0
     for path in targets:
@@ -212,5 +216,7 @@ def test_all_compare_ghia_call_sites_pass_four_arguments() -> None:
             n_kw = len(node.keywords)
             # first arg is the function itself when it is a bare Name call
             checked += 1
-            assert n_pos + n_kw >= 4, f"{path}:{node.lineno} compare_ghia called with {n_pos} positional + {n_kw} keyword args"
+            assert n_pos + n_kw >= 4, (
+                f"{path}:{node.lineno} compare_ghia called with {n_pos} positional + {n_kw} keyword args"
+            )
     assert checked >= 2, f"expected at least two compare_ghia call sites, found {checked}"

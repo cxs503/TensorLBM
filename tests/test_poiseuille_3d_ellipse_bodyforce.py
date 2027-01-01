@@ -123,8 +123,16 @@ def test_guo_source_moments():
 
 def test_smoke_run_accelerates_from_rest():
     r = run_case(
-        a=6, b=3, tau=0.8, g=1.25e-5, nx=4, max_steps=900, out_path=None,
-        device=torch.device("cpu"), chunk=300, tol=0.0,
+        a=6,
+        b=3,
+        tau=0.8,
+        g=1.25e-5,
+        nx=4,
+        max_steps=900,
+        out_path=None,
+        device=torch.device("cpu"),
+        chunk=300,
+        tol=0.0,
     )
     assert r["finite"] and r["u_center"] > 0.0
     tail = [h["u_center"] for h in r["steady_hist_tail"]]

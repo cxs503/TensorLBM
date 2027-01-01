@@ -1,12 +1,13 @@
 """Tests for DEM contact mechanics and solver."""
 
 import math
+
 import pytest
 import torch
 
 from tensorlbm.dem import (
-    DEMSolver,
     DEMConfig,
+    DEMSolver,
     IceParticle,
     LinearSpringDashpot,
 )

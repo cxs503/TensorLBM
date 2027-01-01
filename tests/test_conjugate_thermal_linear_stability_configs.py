@@ -53,13 +53,13 @@ def test_benard_critical_rayleigh_converges_to_chandrasekhar():
     coarse = S.benard_critical_rayleigh(n=16, a=A_REF)
     fine = S.benard_critical_rayleigh(n=32, a=A_REF)
     assert coarse["status"] == "ok" and fine["status"] == "ok"
-    assert abs(coarse["deviation_rel"]) < 0.04      # measured -2.9e-2
-    assert abs(fine["deviation_rel"]) < 0.01        # measured -7.6e-3
+    assert abs(coarse["deviation_rel"]) < 0.04  # measured -2.9e-2
+    assert abs(fine["deviation_rel"]) < 0.01  # measured -7.6e-3
     # refinement must reduce the error, not wander
     assert abs(fine["deviation_rel"]) < abs(coarse["deviation_rel"])
     # second-order Richardson on the two grids lands on the literature value
     extrap = S.richardson([coarse["ra_c"], fine["ra_c"]])
-    assert abs(extrap / RA_REF - 1.0) < 5e-3        # measured -3e-4
+    assert abs(extrap / RA_REF - 1.0) < 5e-3  # measured -3e-4
     # the marginal growth rate at the reported Ra_c is ~0 by construction
     assert abs(fine["sigma_marginal"]) < 0.05
 
@@ -80,8 +80,7 @@ def test_benard_wavenumber_minimum_is_near_3_116():
 
 def test_benard_continuous_extrapolation_is_within_3_percent():
     """End-to-end path: wavenumber scan + grid extrapolation, judged vs ref."""
-    out = S.benard_critical_rayleigh_continuous(pr=0.71, n_list=(16, 32), n_a=5,
-                                                refine_iter=4)
+    out = S.benard_critical_rayleigh_continuous(pr=0.71, n_list=(16, 32), n_a=5, refine_iter=4)
     assert abs(out["rel_err_by_grid"][-1]) < 0.02
     assert abs(out["rel_err_extrapolated"]) < 0.03
     assert abs(out["a_by_grid"][-1] - A_REF) < 0.25
@@ -101,7 +100,7 @@ def test_benard_growth_rate_agrees_with_rb_continuum_module():
         here = S.benard_growth_rate(ra, n=64, a=A_REF, pr=pr)
         there = rb.growth(a=A_REF, Ra=ra, Pr=pr, M=100)["sigma"]
         assert here < 0.0 if ra < RA_REF else here > 0.0
-        assert pr * there == pytest.approx(here, rel=0.03)   # measured <= 0.9 %
+        assert pr * there == pytest.approx(here, rel=0.03)  # measured <= 0.9 %
         # naive (unconverted) comparison would be off by ~1/Pr
         assert abs(there / here - 1.0) > 0.3
 
@@ -118,7 +117,7 @@ def test_benard_unbracketed_is_reported_not_invented():
 def test_side_heated_cavity_is_stable_at_the_benard_anchor():
     """sigma(Ra=1707.76) << 0: the classical anchor is the wrong configuration."""
     sigma = S.growth_rate(RA_REF, n=12)
-    assert sigma < -5.0            # measured -9.75 at n = 12, -9.1 at n = 16
+    assert sigma < -5.0  # measured -9.75 at n = 12, -9.1 at n = 16
     # and unstable far above it, so the neutral point is a factor ~8 above
     assert S.growth_rate(3.0e4, n=12) > 5.0
 

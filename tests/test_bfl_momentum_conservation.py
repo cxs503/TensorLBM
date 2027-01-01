@@ -29,8 +29,12 @@ import math
 import pytest
 import torch
 
-from tensorlbm.d2q9 import C as C2D, OPPOSITE as OPP2D, equilibrium
-from tensorlbm.d3q19 import C as C3D, OPPOSITE as OPP3D, equilibrium3d
+from tensorlbm.d2q9 import OPPOSITE as OPP2D
+from tensorlbm.d2q9 import C as C2D
+from tensorlbm.d2q9 import equilibrium
+from tensorlbm.d3q19 import OPPOSITE as OPP3D
+from tensorlbm.d3q19 import C as C3D
+from tensorlbm.d3q19 import equilibrium3d
 from tensorlbm.interpolated_bc import (
     bouzidi_bounce_back,
     bouzidi_bounce_back_3d,
@@ -38,10 +42,10 @@ from tensorlbm.interpolated_bc import (
     compute_q_sphere,
 )
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _momentum_change_2d(f_out: torch.Tensor, f_in: torch.Tensor) -> torch.Tensor:
     """Compute momentum change (2, ny, nx) from population change."""
@@ -67,6 +71,7 @@ def _momentum_change_3d(f_out: torch.Tensor, f_in: torch.Tensor) -> torch.Tensor
 # ---------------------------------------------------------------------------
 # 2-D BFL momentum conservation
 # ---------------------------------------------------------------------------
+
 
 class TestBFL2DMomentumConservation:
     """Momentum conservation tests for 2-D BFL bounce-back."""
@@ -161,12 +166,15 @@ class TestBFL2DMomentumConservation:
 
         # Direction 1 has c=(1,0), so only x-momentum should change
         assert abs(dp[0, 4, 4].item()) > 1e-8, "No x-momentum injection"
-        assert abs(dp[1, 4, 4].item()) < 1e-5, f"Unexpected y-momentum injection: {dp[1, 4, 4].item()}"
+        assert abs(dp[1, 4, 4].item()) < 1e-5, (
+            f"Unexpected y-momentum injection: {dp[1, 4, 4].item()}"
+        )
 
 
 # ---------------------------------------------------------------------------
 # 3-D BFL momentum conservation
 # ---------------------------------------------------------------------------
+
 
 class TestBFL3DMomentumConservation:
     """Momentum conservation tests for 3-D BFL bounce-back (D3Q19)."""
@@ -257,6 +265,7 @@ class TestBFL3DMomentumConservation:
 # ---------------------------------------------------------------------------
 # compute_q_circle / compute_q_sphere analytical verification
 # ---------------------------------------------------------------------------
+
 
 class TestQFieldAnalytical:
     """Verify q-field computation against known analytical values."""

@@ -14,7 +14,11 @@ import math
 import pytest
 import torch
 
-from tensorlbm.nwt.reflection import complex_amplitude, least_squares_reflection, two_point_reflection
+from tensorlbm.nwt.reflection import (
+    complex_amplitude,
+    least_squares_reflection,
+    two_point_reflection,
+)
 
 DT = 1.0
 OMEGA = 2.0 * math.pi / 400.0

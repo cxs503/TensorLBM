@@ -17,7 +17,6 @@ import pytest
 import tensorlbm.frazil_powerlaw_mature as face
 from tensorlbm.ice_suspension_rheology import closures
 
-
 # ---------------------------------------------------------------------------
 # Microgeometry
 # ---------------------------------------------------------------------------
@@ -29,8 +28,10 @@ def test_physical_suspension_reaches_dense_concentrations():
         susp = face.physical_suspension(phi, seed=1)
         assert susp.n_crystals > 0
         assert abs(susp.solid_volume_fraction - phi) < 0.01, (phi, susp.solid_volume_fraction)
-    assert face.physical_suspension(0.30, seed=1).n_crystals > \
-        face.physical_suspension(0.20, seed=1).n_crystals
+    assert (
+        face.physical_suspension(0.30, seed=1).n_crystals
+        > face.physical_suspension(0.20, seed=1).n_crystals
+    )
 
 
 def test_physical_suspension_is_deterministic_in_the_seed():
@@ -68,8 +69,7 @@ def test_voxelise_preserves_fraction_across_resolutions():
         assert info["n_particles"] == susp.n_crystals
         phis.append(info["phi_lattice"])
         # the lattice radius must scale with the resolution
-        assert info["radius_cells"] == pytest.approx(
-            face.RADIUS_FRACTION * n_xy, rel=1e-6)
+        assert info["radius_cells"] == pytest.approx(face.RADIUS_FRACTION * n_xy, rel=1e-6)
     assert abs(phis[0] - phis[1]) < 0.02
     assert abs(phis[0] - 0.20) < 0.02
 
@@ -99,8 +99,7 @@ def test_flocculated_structure_is_open():
     """Aggregates trap water: the hydrodynamic fraction must exceed the solids one."""
     susp = face.physical_suspension(0.10, family="flocculated", n_primary=8, seed=4)
     assert susp.n_clusters < susp.n_crystals
-    phi_h = face.hydrodynamic_volume_fraction(susp.solid_volume_fraction,
-                                              n_primary=8, df=susp.df)
+    phi_h = face.hydrodynamic_volume_fraction(susp.solid_volume_fraction, n_primary=8, df=susp.df)
     assert phi_h > 2.0 * susp.solid_volume_fraction
 
 
@@ -127,8 +126,9 @@ def test_krieger_dougherty_diverges_at_maximum_packing():
 
 def test_hydrodynamic_volume_fraction_limits():
     assert face.hydrodynamic_volume_fraction(0.1, n_primary=1) == pytest.approx(0.1)
-    assert face.hydrodynamic_volume_fraction(0.1, n_primary=8, df=2.0) == \
-        pytest.approx(0.1 * math.sqrt(8))
+    assert face.hydrodynamic_volume_fraction(0.1, n_primary=8, df=2.0) == pytest.approx(
+        0.1 * math.sqrt(8)
+    )
     assert face.hydrodynamic_volume_fraction(0.1, n_primary=8, df=3.0) == pytest.approx(0.1)
 
 
@@ -140,7 +140,7 @@ def test_hydrodynamic_volume_fraction_limits():
 def test_fit_power_law_recovers_a_synthetic_curve():
     K, n = 0.31, 0.82
     g = np.array([2.8e-5, 5.6e-5, 1.1e-4])
-    tau = K * g ** n
+    tau = K * g**n
     fit = face.fit_power_law(g, tau)
     assert fit["n"] == pytest.approx(n, rel=1e-10)
     assert fit["K"] == pytest.approx(K, rel=1e-10)
@@ -159,7 +159,7 @@ def test_bootstrap_flags_shear_thinning():
     g = np.array([2.8e-5, 5.6e-5, 1.1e-4])
     samples = []
     for _ in range(4):
-        tau = 0.3 * g ** 0.8 * (1 + 0.01 * rng.standard_normal(g.size))
+        tau = 0.3 * g**0.8 * (1 + 0.01 * rng.standard_normal(g.size))
         samples.append({"gamma_dot": g, "tau": tau})
     boot = face.bootstrap_power_law(samples, n_boot=800)
     assert boot["n"] < 0.95
@@ -200,8 +200,9 @@ def test_grid_convergence_pair_flags_a_five_percent_gate():
 
 @pytest.fixture(scope="module")
 def pure_small():
-    return face.pure_reference(n_xy=12, n_z=16, nu=0.2, gamma_dot=2e-3,
-                               steps=260, warmup=140, sample_every=10)
+    return face.pure_reference(
+        n_xy=12, n_z=16, nu=0.2, gamma_dot=2e-3, steps=260, warmup=140, sample_every=10
+    )
 
 
 def test_pure_couette_is_reproduced_by_both_estimators(pure_small):
@@ -213,6 +214,7 @@ def test_pure_couette_is_reproduced_by_both_estimators(pure_small):
 def test_per_wall_estimator_separates_the_two_walls():
     """The in-tree accumulator cancels to zero; the per-wall helper must not."""
     from tensorlbm.ice_suspension_rheology.couette import ShearCell, ShearCellConfig
+
     cfg = ShearCellConfig(nx=12, ny=12, nz=16, nu=0.2, u_wall=1e-2)
     cell = ShearCell(cfg, [])
     for _ in range(40):
@@ -226,8 +228,17 @@ def test_per_wall_estimator_separates_the_two_walls():
 
 def test_self_consistent_point_reports_the_correction(pure_small):
     """A pure fluid must need no kinematic correction (scale stays 1)."""
-    rec = face.self_consistent_point([], n_xy=12, n_z=16, nu=0.2, gamma_dot=2e-3,
-                                     steps=260, warmup=140, sample_every=10, max_iter=2)
+    rec = face.self_consistent_point(
+        [],
+        n_xy=12,
+        n_z=16,
+        nu=0.2,
+        gamma_dot=2e-3,
+        steps=260,
+        warmup=140,
+        sample_every=10,
+        max_iter=2,
+    )
     assert rec["scale"] == pytest.approx(1.0, abs=0.02)
     assert rec["eta_r"] == pytest.approx(1.0, abs=0.02)
 
@@ -241,8 +252,14 @@ def _fits(**over):
     base = {
         ("dispersed", 0.05): {"eta_r": 1.12, "phi_lattice": 0.050, "n": 1.0, "K": 0.2},
         ("dispersed", 0.20): {"eta_r": 1.70, "phi_lattice": 0.200, "n": 1.0, "K": 0.22},
-        ("flocculated", 0.10): {"eta_r": 1.9, "phi_lattice": 0.10, "n": 0.85, "K": 0.3,
-                                "n_ci": (0.83, 0.87), "n_ci_excludes_one": True},
+        ("flocculated", 0.10): {
+            "eta_r": 1.9,
+            "phi_lattice": 0.10,
+            "n": 0.85,
+            "K": 0.3,
+            "n_ci": (0.83, 0.87),
+            "n_ci_excludes_one": True,
+        },
     }
     base.update(over)
     return base
@@ -251,9 +268,11 @@ def _fits(**over):
 def test_acceptance_passes_on_consistent_numbers():
     pure = [{"tau_flux": 0.2 * 1e-3, "nu_gamma_dot": 0.2 * 1e-3, "n": 1.0}]
     acc = face.evaluate_acceptance(
-        pure_cases=pure, ladder_fits=_fits(),
+        pure_cases=pure,
+        ladder_fits=_fits(),
         convergence={"x": {"both_below_5pct": True, "n_rel_diff": 0.01, "K_rel_diff": 0.01}},
-        pytest_result={"n_tests": 12, "n_passed": 12})
+        pytest_result={"n_tests": 12, "n_passed": 12},
+    )
     assert acc["all_pass"] is True, acc
 
 
@@ -261,12 +280,20 @@ def test_acceptance_flags_each_failure_mode():
     pure = [{"tau_flux": 0.2 * 1e-3, "nu_gamma_dot": 0.2 * 1e-3, "n": 1.02}]
     fits = _fits()
     fits[("dispersed", 0.05)] = {"eta_r": 1.5, "phi_lattice": 0.05, "n": 1.0, "K": 0.2}
-    fits[("flocculated", 0.10)] = {"eta_r": 1.9, "phi_lattice": 0.10, "n": 1.0, "K": 0.3,
-                                   "n_ci": (0.95, 1.05), "n_ci_excludes_one": False}
+    fits[("flocculated", 0.10)] = {
+        "eta_r": 1.9,
+        "phi_lattice": 0.10,
+        "n": 1.0,
+        "K": 0.3,
+        "n_ci": (0.95, 1.05),
+        "n_ci_excludes_one": False,
+    }
     acc = face.evaluate_acceptance(
-        pure_cases=pure, ladder_fits=fits,
+        pure_cases=pure,
+        ladder_fits=fits,
         convergence={"x": {"both_below_5pct": False, "n_rel_diff": 0.1, "K_rel_diff": 0.2}},
-        pytest_result={"n_tests": 3, "n_passed": 3})
+        pytest_result={"n_tests": 3, "n_passed": 3},
+    )
     crit = acc["criteria"]
     assert crit["c1_zero_control"]["passed"] is False
     assert crit["c2_dilute_einstein"]["passed"] is False
@@ -277,8 +304,9 @@ def test_acceptance_flags_each_failure_mode():
 
 
 def test_acceptance_reports_missing_cases_instead_of_passing_them():
-    acc = face.evaluate_acceptance(pure_cases=[], ladder_fits={}, convergence={},
-                                   pytest_result=None)
+    acc = face.evaluate_acceptance(
+        pure_cases=[], ladder_fits={}, convergence={}, pytest_result=None
+    )
     assert acc["n_pass"] == 0
     for v in acc["criteria"].values():
         assert v["passed"] is False

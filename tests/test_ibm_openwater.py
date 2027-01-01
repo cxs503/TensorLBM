@@ -13,7 +13,6 @@ Two families:
 from __future__ import annotations
 
 import math
-
 import os
 
 import pytest
@@ -43,7 +42,6 @@ from tensorlbm.ibm_openwater import (
     rotor_target_velocity,
     run_open_water_point,
 )
-
 
 # --------------------------------------------------------------------------- #
 # reference data (AC2 audit chain)
@@ -91,9 +89,7 @@ def test_expanded_area_ratio_is_reproduced():
     geom = PropellerGeometry(diameter=24.0, n_blades=5, blade_area_ratio=0.65)
     n = 2000
     r0, r1 = geom.hub_radius, geom.radius
-    area = sum(
-        geom.chord(r0 + (r1 - r0) * (i + 0.5) / n) * (r1 - r0) / n for i in range(n)
-    )
+    area = sum(geom.chord(r0 + (r1 - r0) * (i + 0.5) / n) * (r1 - r0) / n for i in range(n))
     target = math.pi * geom.diameter**2 / 4.0 * geom.blade_area_ratio / geom.n_blades
     assert area == pytest.approx(target, rel=2e-3)
 

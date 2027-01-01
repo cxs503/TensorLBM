@@ -21,7 +21,6 @@ import torch
 
 from tensorlbm.non_newtonian.cavity import CavityConfig, CavityNonNewtonian
 from tensorlbm.non_newtonian.pipe import PipeConfig, PipeNonNewtonian
-from tensorlbm.non_newtonian.verify_n07 import _reference_profile
 from tensorlbm.non_newtonian.rheology import (
     apparent_viscosity_carreau_yasuda,
     apparent_viscosity_power_law,
@@ -33,6 +32,7 @@ from tensorlbm.non_newtonian.rheology import (
     solve_body_force_for_target_umax_cy,
     strain_rate_magnitude_2d,
 )
+from tensorlbm.non_newtonian.verify_n07 import _reference_profile
 
 torch.set_num_threads(1)
 
@@ -41,10 +41,12 @@ torch.set_num_threads(1)
 # 1-3: Carreau-Yasuda model limits
 # ---------------------------------------------------------------------------
 
+
 def test_cy_zero_shear_plateau():
     g = torch.tensor([1e-12, 1e-10], dtype=torch.float64)
     nu = apparent_viscosity_carreau_yasuda(
-        g, nu_0=0.1, nu_inf=0.005, relaxation_time=1000.0, flow_index=0.5)
+        g, nu_0=0.1, nu_inf=0.005, relaxation_time=1000.0, flow_index=0.5
+    )
     assert torch.allclose(nu, torch.full_like(g, 0.1), rtol=1e-6)
 
 
@@ -52,7 +54,8 @@ def test_cy_high_shear_plateau():
     # lambda*gamma_dot >> 1 and (nu_0-nu_inf)*(lambda*gamma_dot)^(n-1) << nu_inf
     g = torch.tensor([1e12, 1e14], dtype=torch.float64)
     nu = apparent_viscosity_carreau_yasuda(
-        g, nu_0=0.1, nu_inf=0.005, relaxation_time=1e-6, flow_index=0.5)
+        g, nu_0=0.1, nu_inf=0.005, relaxation_time=1e-6, flow_index=0.5
+    )
     assert torch.allclose(nu, torch.full_like(g, 0.005), rtol=2e-2)
 
 
@@ -60,14 +63,16 @@ def test_cy_newtonian_degeneration_constant():
     """mu_0 == mu_inf  =>  nu = const (Newtonian), independent of shear rate."""
     g = torch.logspace(-8, 8, 33, dtype=torch.float64)
     nu = apparent_viscosity_carreau_yasuda(
-        g, nu_0=0.032, nu_inf=0.032, relaxation_time=1.0, flow_index=0.5)
+        g, nu_0=0.032, nu_inf=0.032, relaxation_time=1.0, flow_index=0.5
+    )
     assert torch.allclose(nu, torch.full_like(g, 0.032), rtol=1e-12)
 
 
 def test_cy_shear_thinning_monotone():
     g = torch.logspace(-6, 6, 200, dtype=torch.float64)
     nu = apparent_viscosity_carreau_yasuda(
-        g, nu_0=0.1, nu_inf=0.005, relaxation_time=1000.0, flow_index=0.5)
+        g, nu_0=0.1, nu_inf=0.005, relaxation_time=1000.0, flow_index=0.5
+    )
     d = (nu[1:] - nu[:-1]).max()
     assert d <= 0.0
 
@@ -75,6 +80,7 @@ def test_cy_shear_thinning_monotone():
 # ---------------------------------------------------------------------------
 # 4-6: exact Carreau-Yasuda channel reference (stress inversion + quadrature)
 # ---------------------------------------------------------------------------
+
 
 def test_cy_exact_channel_reduces_to_poiseuille():
     H, G, nu = 32.0, 3.125e-6, 0.032
@@ -90,8 +96,8 @@ def test_cy_stress_inversion_consistency():
     G, nu_0, nu_inf, lam, n = 5e-6, 0.1, 0.005, 1000.0, 0.5
     g = carreau_yasuda_shear_rate(s, G, nu_0, nu_inf, lam, n)
     nu = apparent_viscosity_carreau_yasuda(
-        g, nu_0=nu_0, nu_inf=nu_inf, relaxation_time=lam,
-        flow_index=n, shear_rate_floor=1e-300)
+        g, nu_0=nu_0, nu_inf=nu_inf, relaxation_time=lam, flow_index=n, shear_rate_floor=1e-300
+    )
     stress = g * nu
     assert float((stress - G * s).abs().max() / (G * 30.0)) < 1e-8
 
@@ -107,6 +113,7 @@ def test_cy_body_force_solver_roundtrip():
 # ---------------------------------------------------------------------------
 # 7: strain-rate magnitude
 # ---------------------------------------------------------------------------
+
 
 def test_strain_rate_magnitude_linear_shear():
     """u = a*y => gamma_dot = |a| exactly (interior nodes)."""
@@ -131,10 +138,19 @@ def test_power_law_newtonian_equals_constant():
 # 8: wall boundary condition puts zero velocity on the wall nodes
 # ---------------------------------------------------------------------------
 
+
 def test_bounce_back_zero_wall_velocity():
-    cfg = PipeConfig(nx=4, ny=33, n_power=1.0, picard_max_iter=1,
-                     lbm_steps_per_picard=400, max_steps=400, flow_tol=1e-12,
-                     u_init_amplitude=0.04, u_init_shape="flat")
+    cfg = PipeConfig(
+        nx=4,
+        ny=33,
+        n_power=1.0,
+        picard_max_iter=1,
+        lbm_steps_per_picard=400,
+        max_steps=400,
+        flow_tol=1e-12,
+        u_init_amplitude=0.04,
+        u_init_shape="flat",
+    )
     solver = PipeNonNewtonian(cfg)
     solver.solve()
     wall_u = torch.cat([solver.ux[0, :], solver.ux[-1, :]]).abs().max().item()
@@ -145,16 +161,26 @@ def test_bounce_back_zero_wall_velocity():
 # 9: Newtonian limit -- power-law n=1 and CY with mu0=muinf give the same field
 # ---------------------------------------------------------------------------
 
+
 def test_newtonian_limit_power_law_matches_cy():
-    base = dict(nx=33, ny=33, re=100.0, u_lid=0.1, n_power=1.0,
-                picard_max_iter=6, picard_tol=1e-8, lbm_steps_per_picard=400,
-                flow_tol=1e-12, max_steps=2400)
+    base = dict(
+        nx=33,
+        ny=33,
+        re=100.0,
+        u_lid=0.1,
+        n_power=1.0,
+        picard_max_iter=6,
+        picard_tol=1e-8,
+        lbm_steps_per_picard=400,
+        flow_tol=1e-12,
+        max_steps=2400,
+    )
     a = CavityNonNewtonian(CavityConfig(rheology="power_law", **base))
     a.solve()
     nu_ref = a._consistency_K
-    b = CavityNonNewtonian(CavityConfig(rheology="carreau_yasuda",
-                                        nu_0=nu_ref, nu_inf=nu_ref,
-                                        lambda_cy=1.0, **base))
+    b = CavityNonNewtonian(
+        CavityConfig(rheology="carreau_yasuda", nu_0=nu_ref, nu_inf=nu_ref, lambda_cy=1.0, **base)
+    )
     b.solve()
     diff = (a.ux - b.ux).abs().max().item()
     assert diff < 1e-10 * 0.1
@@ -184,17 +210,26 @@ def test_channel_benchmark_artifacts_below_2pct(npz, limit):
         pytest.skip(f"{npz} not generated in this checkout")
     d = np.load(p)
     u = d["u"]
-    ua = _reference_profile(d)          # same convention as verify_n07
+    ua = _reference_profile(d)  # same convention as verify_n07
     l2 = float(np.linalg.norm(u - ua) / np.linalg.norm(ua))
     assert l2 < limit, (npz, l2)
 
 
 def test_channel_newtonian_smoke_short_run():
     """Fast end-to-end check: Newtonian channel reaches ~parabolic shape."""
-    cfg = PipeConfig(nx=4, ny=17, n_power=1.0, picard_max_iter=6,
-                     picard_tol=1e-6, lbm_steps_per_picard=500,
-                     flow_tol=1e-4, max_steps=3000, u_max_target=0.05,
-                     u_init_amplitude=0.05, u_init_shape="parabolic")
+    cfg = PipeConfig(
+        nx=4,
+        ny=17,
+        n_power=1.0,
+        picard_max_iter=6,
+        picard_tol=1e-6,
+        lbm_steps_per_picard=500,
+        flow_tol=1e-4,
+        max_steps=3000,
+        u_max_target=0.05,
+        u_init_amplitude=0.05,
+        u_init_shape="parabolic",
+    )
     solver = PipeNonNewtonian(cfg)
     info = solver.solve()
     y, u = solver.get_velocity_profile()
@@ -208,6 +243,7 @@ def test_channel_newtonian_smoke_short_run():
 # 11-12: Picard iteration accounting (C4)
 # ---------------------------------------------------------------------------
 
+
 def test_picard_iterations_under_50_cavity_benchmarks():
     """C4: the stored cavity benchmark runs must converge in < 50 Picard blocks."""
     f = RUNS_N07 / "result_cavity_n1.5.json"
@@ -219,20 +255,37 @@ def test_picard_iterations_under_50_cavity_benchmarks():
 
 
 def test_picard_accounting_fields():
-    cfg = CavityConfig(nx=17, ny=17, re=100.0, u_lid=0.1, n_power=1.5,
-                       picard_max_iter=4, picard_tol=1e-6,
-                       lbm_steps_per_picard=200, flow_tol=1e-8, max_steps=800)
+    cfg = CavityConfig(
+        nx=17,
+        ny=17,
+        re=100.0,
+        u_lid=0.1,
+        n_power=1.5,
+        picard_max_iter=4,
+        picard_tol=1e-6,
+        lbm_steps_per_picard=200,
+        flow_tol=1e-8,
+        max_steps=800,
+    )
     info = CavityNonNewtonian(cfg).solve()
     assert info["picard_iterations"] <= 4
     assert len(info["picard_history"]) == len(info["flow_history"])
-    assert info["converged"] is False        # flow not steady in 800 steps
+    assert info["converged"] is False  # flow not steady in 800 steps
 
 
 def test_solve_requires_both_flow_and_rheology_convergence():
     """A run that is cut off before the flow is steady must not report converged."""
-    cfg = PipeConfig(nx=4, ny=33, n_power=0.5, picard_max_iter=2,
-                     picard_tol=1e-6, lbm_steps_per_picard=100,
-                     flow_tol=1e-10, max_steps=200, tau_max=5.0)
+    cfg = PipeConfig(
+        nx=4,
+        ny=33,
+        n_power=0.5,
+        picard_max_iter=2,
+        picard_tol=1e-6,
+        lbm_steps_per_picard=100,
+        flow_tol=1e-10,
+        max_steps=200,
+        tau_max=5.0,
+    )
     info = PipeNonNewtonian(cfg).solve()
     assert info["converged"] is False
     assert info["flow_residual"] > 1e-10

@@ -47,8 +47,10 @@ def test_unknown_directions_follow_the_face_normal():
 
 def test_invalid_face_rejected():
     f = _uniform()
-    for call in (lambda: inamuro_wetnode_scalar(f, "sideways", 1.0),
-                 lambda: inamuro_zero_gradient(f, "sideways")):
+    for call in (
+        lambda: inamuro_wetnode_scalar(f, "sideways", 1.0),
+        lambda: inamuro_zero_gradient(f, "sideways"),
+    ):
         try:
             call()
         except ValueError as exc:
@@ -73,8 +75,12 @@ def test_scalar_dirichlet_is_mass_consistent():
     f = _uniform(rho=1.4)
     for face in ("left", "right", "bottom", "top"):
         g = inamuro_wetnode_scalar(f, face, 0.25)
-        sl = {"left": (slice(None), 0), "right": (slice(None), -1),
-              "bottom": (0, slice(None)), "top": (-1, slice(None))}[face]
+        sl = {
+            "left": (slice(None), 0),
+            "right": (slice(None), -1),
+            "bottom": (0, slice(None)),
+            "top": (-1, slice(None)),
+        }[face]
         vals = g[:, sl[0], sl[1]].sum(dim=0)
         assert torch.allclose(vals, torch.full_like(vals, 0.25), atol=1e-14)
 
@@ -118,7 +124,7 @@ def test_abb_leaves_a_wall_consistent_equilibrium_unchanged():
     """
     ny, nx = 5, 6
     for face in ("left", "right", "bottom", "top"):
-        for (uxw, uyw) in ((0.0, 0.0), (0.1, 0.0), (0.0, 0.07), (0.03, -0.02)):
+        for uxw, uyw in ((0.0, 0.0), (0.1, 0.0), (0.0, 0.07), (0.03, -0.02)):
             for eq in ("quadratic", "linear"):
                 r = torch.ones(ny, nx, dtype=DT)
                 ux = torch.full((ny, nx), uxw, dtype=DT)
@@ -126,12 +132,11 @@ def test_abb_leaves_a_wall_consistent_equilibrium_unchanged():
                 if eq == "quadratic":
                     f = _feq(r, ux, uy)
                 else:  # the OSS MATLAB scripts' linear incompressible equilibrium
-                    cu = (C2Q9[:, 0].to(DT).view(-1, 1, 1) * ux.unsqueeze(0)
-                          + C2Q9[:, 1].to(DT).view(-1, 1, 1) * uy.unsqueeze(0))
+                    cu = C2Q9[:, 0].to(DT).view(-1, 1, 1) * ux.unsqueeze(0) + C2Q9[:, 1].to(
+                        DT
+                    ).view(-1, 1, 1) * uy.unsqueeze(0)
                     f = W2Q9.to(DT).view(-1, 1, 1) * r.unsqueeze(0) * (1.0 + 3.0 * cu)
-                g = inamuro_wetnode_velocity(
-                    f, face, (uxw, uyw), rho_w=1.0, equilibrium=eq
-                )
+                g = inamuro_wetnode_velocity(f, face, (uxw, uyw), rho_w=1.0, equilibrium=eq)
                 assert torch.allclose(g, f, atol=1e-12), (face, uxw, uyw, eq)
 
 

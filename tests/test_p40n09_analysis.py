@@ -18,7 +18,6 @@ test feeds it three hand-built campaign directories with a known answer:
 from __future__ import annotations
 
 import json
-import math
 import subprocess
 import sys
 from pathlib import Path
@@ -98,8 +97,12 @@ def _write_arm(root: Path, case: str, *, scale: float, n_batches: int, turns: fl
             "profile_batch_counts": [10] * n_batches,
             "profile_batch_moment_means": batches,
         },
-        "wall_exchange": {"block_means": [1e-4] * 8, "block_range_fraction": 0.02,
-                          "shear_series_stride": 5, "shear_series": [1e-4] * 8},
+        "wall_exchange": {
+            "block_means": [1e-4] * 8,
+            "block_range_fraction": 0.02,
+            "shear_series_stride": 5,
+            "shear_series": [1e-4] * 8,
+        },
         "reports": [],
         "collision_execution": {},
         "acceptance": {},
@@ -186,9 +189,7 @@ def test_clean_campaign_passes_and_attributes_to_statistics(tmp_path):
     assert _gate(gates, "G_C_domain_length")["status"] == "pass"
     verdict_gate = _gate(gates, "G_D_attribution")
     assert verdict_gate["status"] == "pass"
-    attribution = json.loads((tmp_path / "out" / "p40n09_numbers.json").read_text())[
-        "attribution"
-    ]
+    attribution = json.loads((tmp_path / "out" / "p40n09_numbers.json").read_text())["attribution"]
     assert attribution["verdict"] == "statistics_dominated"
     assert _gate(gates, "G_E_negative_control")["status"] == "pass"
     assert _gate(gates, "G_F_budget")["status"] == "pass"

@@ -21,7 +21,6 @@ Predeclared thresholds (fixed before any result inspection):
 from __future__ import annotations
 
 import importlib.util
-import math
 import sys
 from pathlib import Path
 
@@ -35,8 +34,7 @@ from tensorlbm.kernels import sme_bf16_gemm as sme  # noqa: E402
 
 # Load portable BF16→FP64 accumulation module directly
 PORTABLE_PATH = (
-    ROOT / "src" / "tensorlbm" / "kernels"
-    / "theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py"
+    ROOT / "src" / "tensorlbm" / "kernels" / "theme_siteadapt_1229_1646_02_bf16_fp64_gemm.py"
 )
 PORT_SPEC = importlib.util.spec_from_file_location(
     "theme_siteadapt_1231_0441_14_portable", PORTABLE_PATH
@@ -52,13 +50,13 @@ GATE_FP64_VS_FSUM = 1e-12
 
 # Shape set: includes production-common 19×K shapes
 _SHAPE_SET = [
-    (19, 19, 19),       # MRT moment transform (smallest production)
-    (19, 19, 64),       # MRT + spatial batch
-    (64, 19, 19),       # reverse
-    (37, 518, 4096),    # large (from existing test)
-    (8, 13, 17),        # small primes
-    (100, 256, 128),    # medium
-    (1, 1, 1),          # degenerate
+    (19, 19, 19),  # MRT moment transform (smallest production)
+    (19, 19, 64),  # MRT + spatial batch
+    (64, 19, 19),  # reverse
+    (37, 518, 4096),  # large (from existing test)
+    (8, 13, 17),  # small primes
+    (100, 256, 128),  # medium
+    (1, 1, 1),  # degenerate
 ]
 
 
@@ -73,9 +71,7 @@ def _relative_max_error(got: torch.Tensor, ref: torch.Tensor) -> float:
         raise ValueError("shape mismatch")
     got64 = got.to(dtype=torch.float64)
     ref64 = ref.to(dtype=torch.float64)
-    if not bool(torch.isfinite(got64).all()) or not bool(
-        torch.isfinite(ref64).all()
-    ):
+    if not bool(torch.isfinite(got64).all()) or not bool(torch.isfinite(ref64).all()):
         raise ValueError("non-finite values")
     denominator = ref64.abs().max().clamp_min(1e-300)
     return float((got64 - ref64).abs().max() / denominator)
@@ -126,8 +122,7 @@ def test_portable_fp64_matches_fsum_reference(shape):
 
     rel_err = _relative_max_error(portable_out, fsum_ref)
     assert rel_err <= GATE_FP64_VS_FSUM, (
-        f"shape {shape}: portable vs fsum rel_max_error={rel_err:.2e} > "
-        f"{GATE_FP64_VS_FSUM}"
+        f"shape {shape}: portable vs fsum rel_max_error={rel_err:.2e} > {GATE_FP64_VS_FSUM}"
     )
 
 
@@ -142,8 +137,7 @@ def test_sme_vs_fsum_reference(shape):
 
     rel_err = _relative_max_error(native_out, fsum_ref.to(torch.float32))
     assert rel_err <= GATE_REL_MAX_ERROR, (
-        f"shape {shape}: SME vs fsum rel_max_error={rel_err:.2e} > "
-        f"{GATE_REL_MAX_ERROR}"
+        f"shape {shape}: SME vs fsum rel_max_error={rel_err:.2e} > {GATE_REL_MAX_ERROR}"
     )
 
 

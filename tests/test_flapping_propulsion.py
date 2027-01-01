@@ -4,6 +4,7 @@ Fast unit tests: the analytic Theodorsen/Garrick anchors, the GCI helper and a
 tiny LBM smoke test (chord 8, a few cycles) that checks sign conventions,
 bit-wise reproducibility and the IBM-off control.
 """
+
 from __future__ import annotations
 
 import math
@@ -45,9 +46,9 @@ def test_theodorsen_sign_and_smoothness():
     ks = [0.01, 0.05, 0.1, 0.3, 0.5, 1.0, 2.0, 5.0]
     F = [theodorsen_C(k).real for k in ks]
     G = [theodorsen_C(k).imag for k in ks]
-    assert all(f > 0.0 for f in F)          # F stays positive
-    assert all(g < 0.0 for g in G)          # G strictly negative (phase lag)
-    assert F == sorted(F, reverse=True)     # F decreases with k
+    assert all(f > 0.0 for f in F)  # F stays positive
+    assert all(g < 0.0 for g in G)  # G strictly negative (phase lag)
+    assert F == sorted(F, reverse=True)  # F decreases with k
     assert all(abs(g) < abs(f) for f, g in zip(F, G))
 
 
@@ -61,7 +62,14 @@ def test_theodorsen_two_independent_routes_agree():
 def test_theodorsen_table_schema():
     rows = theodorsen_table([0.1, 1.0])
     assert set(rows[0]) == {
-        "k", "F", "G", "absC", "absC2", "bessel_re", "bessel_im", "hankel_minus_bessel"
+        "k",
+        "F",
+        "G",
+        "absC",
+        "absC2",
+        "bessel_re",
+        "bessel_im",
+        "hankel_minus_bessel",
     }
     for r in rows:
         assert abs(r["absC"] ** 2 - r["absC2"]) < 1e-15
@@ -106,8 +114,7 @@ def test_garrick_pure_heave_matches_textbook_closed_form():
 
 def test_garrick_phasor_equals_quadrature():
     for k in (0.3, 1.0, 2.5):
-        kin = FlappingKinematics(U=1.0, c=1.0, h0=0.05, alpha0=0.1,
-                                 phi=math.radians(70), a=-0.5)
+        kin = FlappingKinematics(U=1.0, c=1.0, h0=0.05, alpha0=0.1, phi=math.radians(70), a=-0.5)
         a = garrick_coefficients(kin, k)
         b = garrick_coefficients(kin, k, n_samples=8192)
         assert abs(a.C_T - b.C_T) < 1e-12 + 1e-9 * abs(a.C_T)
@@ -117,11 +124,15 @@ def test_garrick_phasor_equals_quadrature():
 def test_efficiency_is_physical():
     """0 <= eta <= 1 for every tested harmonic motion (energy conservation)."""
     for k in (0.2, 0.5, 1.0, 2.0, 4.0):
-        for h0c, a0, phi in ((0.02, 2.0, 90.0), (0.1, 5.0, 45.0),
-                             (0.15, 10.0, 90.0), (0.05, 0.0, 0.0)):
-            kin = FlappingKinematics(U=1.0, c=1.0, h0=h0c,
-                                     alpha0=math.radians(a0),
-                                     phi=math.radians(phi), a=-0.5)
+        for h0c, a0, phi in (
+            (0.02, 2.0, 90.0),
+            (0.1, 5.0, 45.0),
+            (0.15, 10.0, 90.0),
+            (0.05, 0.0, 0.0),
+        ):
+            kin = FlappingKinematics(
+                U=1.0, c=1.0, h0=h0c, alpha0=math.radians(a0), phi=math.radians(phi), a=-0.5
+            )
             g = garrick_coefficients(kin, k)
             if g.C_T > 0:
                 assert 0.0 < g.eta <= 1.0 + 1e-9, (k, h0c, a0, phi, g.eta)
@@ -182,7 +193,7 @@ def test_thrust_reversal_bisection():
 def test_gci_second_order():
     h = np.array([4.0, 2.0, 1.0])
     exact = 3.14159265358979
-    f = exact + 0.5 * h**2            # pure second-order error
+    f = exact + 0.5 * h**2  # pure second-order error
     g = gci(f_fine=f[2], f_medium=f[1], f_coarse=f[0], r=2.0)
     assert abs(g.p_observed - 2.0) < 1e-10
     assert abs(g.error_ratio - 4.0) < 1e-10
@@ -212,9 +223,18 @@ def test_energy_ledger_closure():
 # LBM smoke tests (chord 8, a couple of cycles: fast)
 # ---------------------------------------------------------------------------
 def _tiny_cfg(**kw):
-    base = dict(chord=8, re=200.0, U=0.15, h0_over_c=0.05, alpha0_deg=2.0,
-                k=2.0, phi_deg=90.0, n_cycles=2, warmup_cycles=1,
-                n_samples_per_cycle=16)
+    base = dict(
+        chord=8,
+        re=200.0,
+        U=0.15,
+        h0_over_c=0.05,
+        alpha0_deg=2.0,
+        k=2.0,
+        phi_deg=90.0,
+        n_cycles=2,
+        warmup_cycles=1,
+        n_samples_per_cycle=16,
+    )
     base.update(kw)
     return M.LBMConfig(**base)
 
@@ -239,8 +259,8 @@ def test_lbm_locked_plate_produces_drag():
     res = s.run()
     avg = M.cycle_average(res, cfg.U, cfg.chord)
     assert math.isfinite(avg["C_T"])
-    assert avg["C_T"] < 0.0            # drag, i.e. negative thrust
-    assert avg["C_P"] == 0.0           # a motionless body injects no work
+    assert avg["C_T"] < 0.0  # drag, i.e. negative thrust
+    assert avg["C_P"] == 0.0  # a motionless body injects no work
 
 
 def test_lbm_ibm_off_gives_zero_force():
@@ -286,7 +306,7 @@ def test_lbm_energy_budget_terms_are_finite():
     phi = sum(r["phi"] for r in rows)
     flux = sum(r["flux"] for r in rows)
     assert math.isfinite(W) and math.isfinite(phi) and math.isfinite(flux)
-    assert phi > 0.0                     # dissipation is positive
+    assert phi > 0.0  # dissipation is positive
     rel = abs(W - dKE - phi - flux) / max(abs(W), 1e-30)
     # The open-domain budget is *not* closed: the velocity inlet and the sponge
     # outlet are not energy-conserving, so the boundary pressure work dominates.

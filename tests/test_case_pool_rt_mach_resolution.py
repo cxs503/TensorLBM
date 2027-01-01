@@ -35,7 +35,7 @@ def test_matrix_is_unique_and_every_arm_is_valid() -> None:
     names = [s.name for s in specs]
     assert len(names) == len(set(names)), "duplicate arm names"
     for s in specs:
-        cfg = s.cfg()                     # raises on an invalid configuration
+        cfg = s.cfg()  # raises on an invalid configuration
         cfg.validate()
         assert s.tau > 0.5 and s.tau_phi > 0.5
         assert s.n_steps() > 0 and s.sample_every >= 1
@@ -72,8 +72,9 @@ def test_resolution_axis_holds_mach_viscosity_and_capillarity() -> None:
         assert g["ma_scale"] == pytest.approx(ref["ma_scale"], rel=1e-6), s.name
         assert g["viscous_group_G"] == pytest.approx(ref["viscous_group_G"], rel=1e-6), s.name
         if s.name.endswith("kd"):
-            assert g["capillary_group_Pi"] == pytest.approx(
-                ref["capillary_group_Pi"], rel=1e-6), s.name
+            assert g["capillary_group_Pi"] == pytest.approx(ref["capillary_group_Pi"], rel=1e-6), (
+                s.name
+            )
             assert g["kdelta"] == pytest.approx(ref["kdelta"], rel=1e-6), s.name
     lams = sorted({s.lam for s in arms})
     assert lams == [96, 128], "resolution axis must span more than one wavelength"
@@ -99,39 +100,54 @@ def test_archived_ladder_design_is_recorded_as_confounded() -> None:
 
 def _synthetic(m_axis_pts, r_axis_pts, legacy_pts=()):
     """Build case dicts in the shape ``analyse`` consumes."""
+
     def mk(name, lam, g, nu, ma, err, axis, ac_width=2.0):
         spec = probe.ProbeSpec(name=name, lam=lam, g=g, nu=nu, ac_width=ac_width, axis=axis)
-        return {"name": name, "lam": lam, "g": g, "nu": nu, "axis": axis,
-                "ac_width": ac_width, "ma_peak": ma, "sigma_sim": 1.0,
-                "sigma_viscous": 1.0, "err_vs_viscous_pct": err,
-                "err_vs_inviscid_pct": err, "err_flow_uy_vs_viscous_pct": err,
-                "groups": spec.groups()}
+        return {
+            "name": name,
+            "lam": lam,
+            "g": g,
+            "nu": nu,
+            "axis": axis,
+            "ac_width": ac_width,
+            "ma_peak": ma,
+            "sigma_sim": 1.0,
+            "sigma_viscous": 1.0,
+            "err_vs_viscous_pct": err,
+            "err_vs_inviscid_pct": err,
+            "err_flow_uy_vs_viscous_pct": err,
+            "groups": spec.groups(),
+        }
+
     cases = []
     for axis, pts in (("M", m_axis_pts), ("R", r_axis_pts), ("L", legacy_pts)):
         for name, lam, g, nu, ma, err, *extra in pts:
-            cases.append(mk(name, lam, g, nu, ma, err, axis,
-                            extra[0] if extra else 2.0))
+            cases.append(mk(name, lam, g, nu, ma, err, axis, extra[0] if extra else 2.0))
     return cases
 
 
 def test_analysis_recovers_a_known_quadratic_mach_trend() -> None:
     """Feed ``err = -2 - 400 Ma^2``: the fit must return e0 = -2, c = -400."""
-    pts = [("m1", 64, 5e-5, 0.0025, 0.03, -2.0 - 400 * 0.03 ** 2),
-           ("m2", 64, 2e-4, 0.005, 0.25, -2.0 - 400 * 0.25 ** 2),
-           ("m3", 64, 8e-4, 0.01, 0.70, -2.0 - 400 * 0.70 ** 2)]
+    pts = [
+        ("m1", 64, 5e-5, 0.0025, 0.03, -2.0 - 400 * 0.03**2),
+        ("m2", 64, 2e-4, 0.005, 0.25, -2.0 - 400 * 0.25**2),
+        ("m3", 64, 8e-4, 0.01, 0.70, -2.0 - 400 * 0.70**2),
+    ]
     res = probe.analyse(_synthetic(pts, []), legacy=[])
     fit = res["h1_mach_fit"]
     assert fit["intercept_e0_pct"] == pytest.approx(-2.0, abs=1e-9)
     assert fit["slope_c"] == pytest.approx(-400.0, rel=1e-9)
     assert fit["r2"] == pytest.approx(1.0, abs=1e-12)
-    assert fit["h1_supported"] is True              # |c| Ma^2 > 50 % of the deficit
+    assert fit["h1_supported"] is True  # |c| Ma^2 > 50 % of the deficit
 
 
 def test_analysis_flags_a_mach_independent_bias() -> None:
     """A flat-in-Ma residual must NOT be attributed to compressibility."""
-    pts = [("m1", 64, 5e-5, 0.0025, 0.03, -10.0),
-           ("m2", 64, 2e-4, 0.005, 0.25, -10.1),
-           ("m3", 64, 8e-4, 0.01, 0.70, -9.9)]
+    pts = [
+        ("m1", 64, 5e-5, 0.0025, 0.03, -10.0),
+        ("m2", 64, 2e-4, 0.005, 0.25, -10.1),
+        ("m3", 64, 8e-4, 0.01, 0.70, -9.9),
+    ]
     res = probe.analyse(_synthetic(pts, []), legacy=[])
     fit = res["h1_mach_fit"]
     assert abs(fit["slope_c"]) < 1.0
@@ -140,10 +156,12 @@ def test_analysis_flags_a_mach_independent_bias() -> None:
 
 
 def test_analysis_reports_resolution_spread_per_variant() -> None:
-    r = [("R_l096_kd", 96, 1.333e-4, 0.0075, 0.25, -3.0),
-         ("R_l128_kd", 128, 1.0e-4, 0.010, 0.25, -1.0),
-         ("R_l096_kd0", 96, 1.333e-4, 0.0075, 0.25, -5.0, 2.0),
-         ("R_l128_kd0", 128, 1.0e-4, 0.010, 0.25, -9.0, 2.0)]
+    r = [
+        ("R_l096_kd", 96, 1.333e-4, 0.0075, 0.25, -3.0),
+        ("R_l128_kd", 128, 1.0e-4, 0.010, 0.25, -1.0),
+        ("R_l096_kd0", 96, 1.333e-4, 0.0075, 0.25, -5.0, 2.0),
+        ("R_l128_kd0", 128, 1.0e-4, 0.010, 0.25, -9.0, 2.0),
+    ]
     res = probe.analyse(_synthetic([], r), legacy=[])
     h2 = res["h2_resolution"]
     assert h2["kd"]["spread_pct_points"] == pytest.approx(2.0)

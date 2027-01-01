@@ -28,8 +28,7 @@ def test_d3q19_guo_source_fp64_moments(tau, uv, fv):
     k = 1 - 0.5 / tau
     expected_first = k * force.flatten()
     expected_second = k * (
-        torch.outer(u.flatten(), force.flatten())
-        + torch.outer(force.flatten(), u.flatten())
+        torch.outer(u.flatten(), force.flatten()) + torch.outer(force.flatten(), u.flatten())
     )
     assert source.dtype == torch.float64
     assert source.sum().abs().item() < 1e-16

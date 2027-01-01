@@ -144,8 +144,14 @@ def test_driver_reproduces_closed_form_poiseuille():
     assert err["max_rel_global"] < 1e-10, err
     assert abs(res.wall_velocity_corrected) < 1e-12
     assert abs(res.mass_drift) < 1e-10
-    assert abs(res.effective_wall_offset() if hasattr(res, "effective_wall_offset") else
-               nb.effective_wall_offset(res.profile, 1e-3, 0.2)) < 0.02
+    assert (
+        abs(
+            res.effective_wall_offset()
+            if hasattr(res, "effective_wall_offset")
+            else nb.effective_wall_offset(res.profile, 1e-3, 0.2)
+        )
+        < 0.02
+    )
     assert res.steps_used < 200_000
 
 
@@ -166,8 +172,13 @@ def test_wall_models_are_distinguishable():
     ).run()
     bb = nb.BodyForceChannel(
         nb.ChannelConfig(
-            nx=4, ny=10, nu=0.2, gx=1e-3, scheme="guo",
-            wall="halfway_bounce_back", steps=200_000,
+            nx=4,
+            ny=10,
+            nu=0.2,
+            gx=1e-3,
+            scheme="guo",
+            wall="halfway_bounce_back",
+            steps=200_000,
         )
     ).run()
     o_nebb = nb.effective_wall_offset(nebb.profile, 1e-3, 0.2)
@@ -208,10 +219,23 @@ def test_nebb_row_works_on_torch_tensors():
 def test_cli_entry_writes_artifact(tmp_path):
     out = tmp_path / "nebb.json"
     proc = subprocess.run(
-        [sys.executable, "-m", "tensorlbm.nebb_bodyforce",
-         "--ny", "10", "--scheme", "guo", "--steps", "20000", "--out", str(out)],
-        cwd=REPO, env={"PYTHONPATH": str(REPO / "src"), "PATH": "/usr/bin:/bin"},
-        capture_output=True, text=True,
+        [
+            sys.executable,
+            "-m",
+            "tensorlbm.nebb_bodyforce",
+            "--ny",
+            "10",
+            "--scheme",
+            "guo",
+            "--steps",
+            "20000",
+            "--out",
+            str(out),
+        ],
+        cwd=REPO,
+        env={"PYTHONPATH": str(REPO / "src"), "PATH": "/usr/bin:/bin"},
+        capture_output=True,
+        text=True,
     )
     assert proc.returncode == 0, proc.stderr
     data = json.loads(out.read_text())
@@ -232,8 +256,15 @@ def test_channel_benchmark_uses_force_corrected_nebb():
         run_channel,
     )
 
-    setup = ChannelSetup(ny=17, nx=3, tau=0.8, force=1e-4, steps=40_000,
-                         wall_mode="force_corrected_nebb", steady_tol=1e-13)
+    setup = ChannelSetup(
+        ny=17,
+        nx=3,
+        tau=0.8,
+        force=1e-4,
+        steps=40_000,
+        wall_mode="force_corrected_nebb",
+        steady_tol=1e-13,
+    )
     res = run_channel(setup)
     err = l2_relative_error(res.ux[:, 0], poiseuille_profile(setup))
     assert err < 5e-3, err

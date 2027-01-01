@@ -93,9 +93,7 @@ def test_active_mask_matches_boxes():
 
 def test_refinement_follows_the_free_surface():
     solver = _solver(levels=2)
-    band = interface_band_mask(
-        solver.levels[0].fill, solver.levels[0].flags, 1e-3, pad=1
-    )
+    band = interface_band_mask(solver.levels[0].fill, solver.levels[0].flags, 1e-3, pad=1)
     assert bool(band.any())
     # every box must overlap the interface band (no refinement far from the surface)
     up = band.repeat_interleave(2, dim=0).repeat_interleave(2, dim=1)
@@ -195,16 +193,18 @@ def test_kernel_conserves_mass_exactly_in_a_closed_box():
     envelope[1:7, 1:7] = True
     flags[(flags == GAS) & envelope & ~solid] = INTERFACE
     flags[solid] = 3
-    mass = torch.where(flags == LIQUID, torch.ones_like(flags, dtype=torch.float32),
-                       torch.zeros((ny, nx), dtype=torch.float32))
+    mass = torch.where(
+        flags == LIQUID,
+        torch.ones_like(flags, dtype=torch.float32),
+        torch.zeros((ny, nx), dtype=torch.float32),
+    )
     rho0 = torch.where(flags == 1, torch.ones((ny, nx)), torch.zeros((ny, nx)))
-    f = torch.stack([w * rho0 for w in
-                     [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36]])
+    f = torch.stack(
+        [w * rho0 for w in [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36]]
+    )
     m0 = float(mass.sum())
     for _ in range(30):
-        f, mass, flags = free_surface_vof_step(
-            f, mass, flags, solid, tau=0.6, gravity=(0.0, -5e-4)
-        )
+        f, mass, flags = free_surface_vof_step(f, mass, flags, solid, tau=0.6, gravity=(0.0, -5e-4))
     assert abs(float(mass.sum()) - m0) / m0 < 1e-6
 
 

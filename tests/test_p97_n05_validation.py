@@ -13,7 +13,6 @@ These tests pin the *measurement* layer rather than the physics:
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -157,8 +156,14 @@ def fake_runs(tmp_path, monkeypatch):
         _write_fake(
             tmp_path,
             name,
-            {"nx": int(name[-2:]), "tau": 0.6, "steps": 1000, "nu": nu,
-             "u_max_star": 18.0, "nu_tail_drift": 1e-4},
+            {
+                "nx": int(name[-2:]),
+                "tau": 0.6,
+                "steps": 1000,
+                "nu": nu,
+                "u_max_star": 18.0,
+                "nu_tail_drift": 1e-4,
+            },
         )
     for name, pe, d, deff, rel in (
         ("ta_pe1", 1.0, 0.18, 0.1834, 0.01),
@@ -173,10 +178,20 @@ def fake_runs(tmp_path, monkeypatch):
         _write_fake(
             tmp_path,
             name,
-            {"pe": pe, "d_molecular": d, "d_eff": deff * (1 + rel),
-             "d_eff_discrete": deff, "d_eff_analytic": deff, "rel_err_vs_discrete": rel,
-             "rel_err_vs_analytic": rel, "r2": 1.0, "fit_t0": 1.0, "fit_t1": 2.0,
-             "half_width": 4.5, "u_mean_profile": 0.04},
+            {
+                "pe": pe,
+                "d_molecular": d,
+                "d_eff": deff * (1 + rel),
+                "d_eff_discrete": deff,
+                "d_eff_analytic": deff,
+                "rel_err_vs_discrete": rel,
+                "rel_err_vs_analytic": rel,
+                "r2": 1.0,
+                "fit_t0": 1.0,
+                "fit_t1": 2.0,
+                "half_width": 4.5,
+                "u_mean_profile": 0.04,
+            },
         )
     for name, d, meas, rel in (
         ("ta_ctrl_zero", 0.02, 0.0199, -0.005),
@@ -204,28 +219,50 @@ def test_gate_passes_on_consistent_numbers(fake_runs):
 
 
 def test_gate_flags_a_bad_cavity_number(fake_runs):
-    _write_fake(fake_runs, "cav_n64", {"nx": 64, "tau": 0.6, "steps": 1000, "nu": 2.6,
-                                       "u_max_star": 18.0, "nu_tail_drift": 1e-4})
-    _write_fake(fake_runs, "cav_n96", {"nx": 96, "tau": 0.6, "steps": 1000, "nu": 2.7,
-                                       "u_max_star": 18.0, "nu_tail_drift": 1e-4})
+    _write_fake(
+        fake_runs,
+        "cav_n64",
+        {"nx": 64, "tau": 0.6, "steps": 1000, "nu": 2.6, "u_max_star": 18.0, "nu_tail_drift": 1e-4},
+    )
+    _write_fake(
+        fake_runs,
+        "cav_n96",
+        {"nx": 96, "tau": 0.6, "steps": 1000, "nu": 2.7, "u_max_star": 18.0, "nu_tail_drift": 1e-4},
+    )
     res = campaign.evaluate()
     assert res["criteria"]["C3_cavity_dvd"]["pass"] is False
     assert res["all_pass"] is False
 
 
 def test_gate_flags_a_bad_critical_rayleigh_number(fake_runs):
-    _write_fake(fake_runs, "critical_rb", {
-        "continuum": {"Ra_c_extrapolated": 1800.0, "Ra_c_by_grid": []}, "lattice": []})
+    _write_fake(
+        fake_runs,
+        "critical_rb",
+        {"continuum": {"Ra_c_extrapolated": 1800.0, "Ra_c_by_grid": []}, "lattice": []},
+    )
     res = campaign.evaluate()
     assert res["criteria"]["C1_rac"]["pass"] is False
 
 
 def test_gate_flags_a_bad_dispersion_number(fake_runs):
-    _write_fake(fake_runs, "ta_pe10_nx128", {
-        "pe": 10.0, "d_molecular": 0.018, "d_eff": 0.09, "d_eff_discrete": 0.0522,
-        "d_eff_analytic": 0.0522, "rel_err_vs_discrete": 0.72,
-        "rel_err_vs_analytic": 0.72, "r2": 1.0, "fit_t0": 1.0, "fit_t1": 2.0,
-        "half_width": 4.5, "u_mean_profile": 0.04})
+    _write_fake(
+        fake_runs,
+        "ta_pe10_nx128",
+        {
+            "pe": 10.0,
+            "d_molecular": 0.018,
+            "d_eff": 0.09,
+            "d_eff_discrete": 0.0522,
+            "d_eff_analytic": 0.0522,
+            "rel_err_vs_discrete": 0.72,
+            "rel_err_vs_analytic": 0.72,
+            "r2": 1.0,
+            "fit_t0": 1.0,
+            "fit_t1": 2.0,
+            "half_width": 4.5,
+            "u_mean_profile": 0.04,
+        },
+    )
     res = campaign.evaluate()
     assert res["criteria"]["C4_taylor_aris"]["pass"] is False
 
@@ -246,11 +283,17 @@ def test_gate_reports_missing_cases(fake_runs):
 
 def test_fitted_exponent_is_recovered_from_a_known_power_law(fake_runs):
     """Nu = 2.16 (Ra/1e4)^0.29 must be fitted back to 0.29 by the collector."""
-    for name, ra in (("rb_ra1e4", 1e4), ("rb_ra3e4", 3e4), ("rb_ra1e5", 1e5),
-                     ("rb_ra3e5", 3e5), ("rb_ra1e6", 1e6)):
+    for name, ra in (
+        ("rb_ra1e4", 1e4),
+        ("rb_ra3e4", 3e4),
+        ("rb_ra1e5", 1e5),
+        ("rb_ra3e5", 3e5),
+        ("rb_ra1e6", 1e6),
+    ):
         nu = 2.16 * (ra / 1e4) ** 0.29
-        _write_fake(fake_runs, name, {"ra": ra, "nu_wall": nu, "nu_wall_gap": 0.004,
-                                      "regime": "steady"})
+        _write_fake(
+            fake_runs, name, {"ra": ra, "nu_wall": nu, "nu_wall_gap": 0.004, "regime": "steady"}
+        )
     res = campaign.evaluate()
     assert res["criteria"]["C2_nu_ra"]["fitted_exponent"] == pytest.approx(0.29, abs=1e-6)
 
@@ -258,9 +301,24 @@ def test_fitted_exponent_is_recovered_from_a_known_power_law(fake_runs):
 def test_case_list_contains_every_name_the_gate_needs():
     names = {c["name"] for c in campaign.CASES}
     needed = {
-        "critical_rb", "rb_ra1e4", "rb_ra1e5", "rb_ra3e4", "rb_ra3e5", "rb_ra1e6",
-        "cav_n64", "cav_n96", "cav_n128", "ta_pe1", "ta_pe3", "ta_pe10", "ta_pe30",
-        "ta_ctrl_zero", "ta_ctrl_zero_lowD", "ta_ctrl_plug", "rb_ra100", "rb_ra1000",
+        "critical_rb",
+        "rb_ra1e4",
+        "rb_ra1e5",
+        "rb_ra3e4",
+        "rb_ra3e5",
+        "rb_ra1e6",
+        "cav_n64",
+        "cav_n96",
+        "cav_n128",
+        "ta_pe1",
+        "ta_pe3",
+        "ta_pe10",
+        "ta_pe30",
+        "ta_ctrl_zero",
+        "ta_ctrl_zero_lowD",
+        "ta_ctrl_plug",
+        "rb_ra100",
+        "rb_ra1000",
     }
     assert needed <= names
     # every primary C4 rung has a resolved (ny=17) companion run

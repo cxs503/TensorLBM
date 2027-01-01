@@ -94,8 +94,12 @@ def couette(lattice, axis, steps=650):
         cu = (cv * u).sum(dim=1)
         feq = wv * rho * (1.0 + 3 * cu + 4.5 * cu**2 - 1.5 * (u**2).sum(dim=0))
         previous = f + (feq - f) / tau
-        streamed = torch.stack([torch.roll(p, shift, (0, 1, 2)) for p, shift in zip(previous, shifts)])
-        f = bfl_bounce_back_common(streamed, previous, mask, q, lattice=lattice, wall_correction=correction)
+        streamed = torch.stack(
+            [torch.roll(p, shift, (0, 1, 2)) for p, shift in zip(previous, shifts)]
+        )
+        f = bfl_bounce_back_common(
+            streamed, previous, mask, q, lattice=lattice, wall_correction=correction
+        )
         # The solid planes are not part of the fluid. Reset them so that
         # leakage through missing boundary links cannot masquerade as flow.
         f[:, ~fluid] = wv[:, 0, 0, 0].unsqueeze(1)
@@ -105,9 +109,13 @@ def couette(lattice, axis, steps=650):
     u = (f.unsqueeze(1) * cv).sum(dim=0) / rho
     profile = torch.stack([u[tangent][s == k].mean() for k in range(1, dimensions[a] - 1)])
     reference = speed * (torch.arange(1, h + 1, dtype=torch.float64) - 0.5) / h
-    rel_l2 = float(torch.linalg.vector_norm(profile-reference) / torch.linalg.vector_norm(reference))
+    rel_l2 = float(
+        torch.linalg.vector_norm(profile - reference) / torch.linalg.vector_norm(reference)
+    )
     return {
-        "profile": profile.tolist(), "reference": reference.tolist(), "relative_l2": rel_l2,
+        "profile": profile.tolist(),
+        "reference": reference.tolist(),
+        "relative_l2": rel_l2,
         "max_relative_mass_drift": max_mass_drift,
         "max_normal_velocity": float(u[a][fluid].abs().max()),
     }
@@ -121,6 +129,9 @@ def test_rotated_couette(lattice):
         assert result["max_relative_mass_drift"] < 1e-10
         assert result["max_normal_velocity"] < 1e-10
     for result in results[1:]:
-        torch.testing.assert_close(torch.tensor(result["profile"], dtype=torch.float64),
-                                   torch.tensor(results[0]["profile"], dtype=torch.float64),
-                                   atol=1e-10, rtol=0.0)
+        torch.testing.assert_close(
+            torch.tensor(result["profile"], dtype=torch.float64),
+            torch.tensor(results[0]["profile"], dtype=torch.float64),
+            atol=1e-10,
+            rtol=0.0,
+        )

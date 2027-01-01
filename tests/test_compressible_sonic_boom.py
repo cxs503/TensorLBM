@@ -8,7 +8,6 @@ Tests cover:
 """
 
 import math
-import os
 import sys
 from pathlib import Path
 
@@ -34,6 +33,7 @@ from tensorlbm.compressible.naca0012 import GAMMA, CS2
 # Wedge geometry tests
 # ============================================================================
 
+
 class TestWedgeGeometry:
     """Test supersonic wedge geometry generation."""
 
@@ -56,8 +56,9 @@ class TestWedgeGeometry:
         for j in range(min(y_center, ny - y_center)):
             row_above = mask[y_center - j, :]
             row_below = mask[y_center + j, :]
-            assert torch.allclose(row_above.float(), row_below.float()), \
+            assert torch.allclose(row_above.float(), row_below.float()), (
                 f"Row {y_center - j} and {y_center + j} should be symmetric"
+            )
 
     def test_wedge_angle_affects_size(self):
         """Larger wedge angle should produce larger wedge."""
@@ -69,6 +70,7 @@ class TestWedgeGeometry:
 # ============================================================================
 # Oblique shock theory tests
 # ============================================================================
+
 
 class TestObliqueShockTheory:
     """Test oblique shock relations."""
@@ -112,25 +114,26 @@ class TestObliqueShockTheory:
 # Ackeret theory tests
 # ============================================================================
 
+
 class TestAckeretTheory:
     """Test Ackeret sonic boom theory."""
 
     def test_ackeret_overpressure_positive(self):
         """Overpressure should be positive."""
-        dp = _ackeret_overpressure(2.0, 10.0, rho=1.0, U=2.0 * math.sqrt(1.4/3.0))
+        dp = _ackeret_overpressure(2.0, 10.0, rho=1.0, U=2.0 * math.sqrt(1.4 / 3.0))
         assert dp > 0, "Overpressure should be positive"
 
     def test_ackeret_overpressure_increases_with_Ma(self):
         """Overpressure should increase with Mach number."""
-        U1 = 2.0 * math.sqrt(1.4/3.0)
-        U2 = 3.0 * math.sqrt(1.4/3.0)
+        U1 = 2.0 * math.sqrt(1.4 / 3.0)
+        U2 = 3.0 * math.sqrt(1.4 / 3.0)
         dp1 = _ackeret_overpressure(2.0, 10.0, rho=1.0, U=U1)
         dp2 = _ackeret_overpressure(3.0, 10.0, rho=1.0, U=U2)
         assert dp2 > dp1, f"Overpressure should increase: {dp2:.4f} vs {dp1:.4f}"
 
     def test_ackeret_overpressure_increases_with_theta(self):
         """Overpressure should increase with wedge angle."""
-        U = 2.0 * math.sqrt(1.4/3.0)
+        U = 2.0 * math.sqrt(1.4 / 3.0)
         dp1 = _ackeret_overpressure(2.0, 5.0, rho=1.0, U=U)
         dp2 = _ackeret_overpressure(2.0, 15.0, rho=1.0, U=U)
         assert dp2 > dp1, f"Overpressure should increase: {dp2:.4f} vs {dp1:.4f}"
@@ -140,6 +143,7 @@ class TestAckeretTheory:
 # LBM sonic boom simulation tests
 # ============================================================================
 
+
 class TestSonicBoomLBM:
     """Test sonic boom LBM simulation."""
 
@@ -147,10 +151,7 @@ class TestSonicBoomLBM:
     def test_sonic_boom_structure(self):
         """Sonic boom simulation should return valid structure."""
         result = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
         assert isinstance(result, SonicBoomResult)
         assert result.Ma == 2.0
@@ -162,10 +163,7 @@ class TestSonicBoomLBM:
     def test_sonic_boom_overpressure_positive(self):
         """Simulated overpressure should be positive."""
         result = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
         assert result.dp_sim > 0, f"Overpressure should be positive: {result.dp_sim:.4f}"
 
@@ -178,10 +176,7 @@ class TestSonicBoomLBM:
         We verify the trend and order of magnitude.
         """
         result = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=3000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=3000, report_interval=500
         )
 
         # Ackeret theory
@@ -191,8 +186,9 @@ class TestSonicBoomLBM:
 
         # Check order of magnitude (within factor of 3 for coarse grid)
         ratio = result.dp_sim / dp_ackeret if dp_ackeret > 0 else 0
-        assert 0.1 < ratio < 10.0, \
+        assert 0.1 < ratio < 10.0, (
             f"Overpressure ratio {ratio:.3f} should be within order of magnitude"
+        )
 
         # Store for report
         result.dp_ackeret = dp_ackeret
@@ -202,10 +198,7 @@ class TestSonicBoomLBM:
     def test_sonic_boom_shock_structure(self):
         """Pressure field should show shock structure."""
         result = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
 
         p_field = result.pressure_field
@@ -218,25 +211,21 @@ class TestSonicBoomLBM:
     def test_sonic_boom_higher_Ma(self):
         """Higher Mach should produce stronger shock."""
         result_Ma2 = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
         result_Ma3 = simulate_sonic_boom(
-            Ma=3.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=3.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
         # Higher Mach should have stronger pressure rise
-        assert result_Ma3.dp_sim > result_Ma2.dp_sim * 0.5, \
+        assert result_Ma3.dp_sim > result_Ma2.dp_sim * 0.5, (
             f"Higher Ma should have stronger shock: {result_Ma3.dp_sim:.4f} vs {result_Ma2.dp_sim:.4f}"
+        )
 
 
 # ============================================================================
 # N-wave signature tests
 # ============================================================================
+
 
 class TestNWaveSignature:
     """Test N-wave pressure signature."""
@@ -245,10 +234,7 @@ class TestNWaveSignature:
     def test_n_wave_profile_exists(self):
         """N-wave profile should be extracted."""
         result = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
         assert result.n_wave_profile is not None
         assert len(result.n_wave_profile) == 200
@@ -257,10 +243,7 @@ class TestNWaveSignature:
     def test_n_wave_has_shock_rise(self):
         """N-wave should show pressure rise at shock."""
         result = simulate_sonic_boom(
-            Ma=2.0, wedge_angle_deg=10.0,
-            nx=200, ny=100,
-            n_steps=2000,
-            report_interval=500
+            Ma=2.0, wedge_angle_deg=10.0, nx=200, ny=100, n_steps=2000, report_interval=500
         )
         profile = result.n_wave_profile
         # Find maximum pressure

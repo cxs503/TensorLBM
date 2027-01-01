@@ -19,7 +19,6 @@ Physics assertions (not just shape checks):
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -29,10 +28,10 @@ from tensorlbm import multiphase_edm as edm
 from tensorlbm.d2q9 import equilibrium, macroscopic
 from tensorlbm.solver import stream
 
-
 # ---------------------------------------------------------------------------
 # equivalence with the existing library
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.parametrize("stencil_shape", [(24, 32), (16, 16)])
 def test_product_matches_library_standard(stencil_shape):
@@ -53,8 +52,7 @@ def test_psi2_matches_library_pressure_tensor():
     rho = 0.2 + 1.5 * torch.rand(24, 32)
     psi = mp.psi_exp(rho)
     G_lib = 5.0
-    Fx_lib, Fy_lib = mp.sc_single_component_force(rho, G_lib, mp.psi_exp,
-                                                  scheme="pressure_tensor")
+    Fx_lib, Fy_lib = mp.sc_single_component_force(rho, G_lib, mp.psi_exp, scheme="pressure_tensor")
     Fx, Fy = edm.sc_interaction_force(psi, edm.physical_coupling(G_lib), "d2q9", "psi2")
     scale = max(float(Fx_lib.abs().max()), 1e-6)
     assert torch.allclose(Fx, Fx_lib, atol=1e-6 * scale, rtol=0)
@@ -72,6 +70,7 @@ def test_gravity_term_added():
 # ---------------------------------------------------------------------------
 # the exact-difference identity
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.parametrize("name", ["d2q9", "iso6", "iso6_25"])
 def test_exact_difference_equals_product_on_symmetric_stencil(name):
@@ -98,6 +97,7 @@ def test_weight_sum_vanishes():
 # ---------------------------------------------------------------------------
 # stencil / isotropy algebra
 # ---------------------------------------------------------------------------
+
 
 def _moments(name):
     st = edm.stencil(name)
@@ -154,11 +154,13 @@ def test_unknown_stencil_raises():
 # gradient exactness / anisotropy
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.parametrize("name", ["d2q9", "iso6", "iso6_25"])
 def test_gradient_of_linear_field_is_exact(name):
     ny = nx = 16
-    y, x = torch.meshgrid(torch.arange(ny, dtype=torch.float32),
-                          torch.arange(nx, dtype=torch.float32), indexing="ij")
+    y, x = torch.meshgrid(
+        torch.arange(ny, dtype=torch.float32), torch.arange(nx, dtype=torch.float32), indexing="ij"
+    )
     gx, gy = edm.psi_gradient(x, name, "difference", periodic=True)
     # ψ = x is not periodic: exclude the 3-cell wrap band at each edge
     inner = (slice(3, -3), slice(3, -3))
@@ -176,8 +178,9 @@ def test_uniform_field_gives_zero_force():
 
 
 def _circular_aniso(name, form="difference", L=96, R=20.0, w=2.0):
-    y, x = torch.meshgrid(torch.arange(L, dtype=torch.float32),
-                          torch.arange(L, dtype=torch.float32), indexing="ij")
+    y, x = torch.meshgrid(
+        torch.arange(L, dtype=torch.float32), torch.arange(L, dtype=torch.float32), indexing="ij"
+    )
     c = 0.5 * (L - 1)
     dx, dy = x - c, y - c
     r = torch.sqrt(dx * dx + dy * dy).clamp(min=1e-9)
@@ -192,13 +195,14 @@ def _circular_aniso(name, form="difference", L=96, R=20.0, w=2.0):
 def test_iso6_reduces_interface_anisotropy():
     a_d2q9 = _circular_aniso("d2q9")
     a_iso6 = _circular_aniso("iso6")
-    assert a_d2q9 > 5e-4, a_d2q9            # ~1e-3: measurable anisotropy
-    assert a_iso6 < a_d2q9 / 3.0, (a_d2q9, a_iso6)   # benchmark: 5.2x better
+    assert a_d2q9 > 5e-4, a_d2q9  # ~1e-3: measurable anisotropy
+    assert a_iso6 < a_d2q9 / 3.0, (a_d2q9, a_iso6)  # benchmark: 5.2x better
 
 
 # ---------------------------------------------------------------------------
 # collision / forcing
 # ---------------------------------------------------------------------------
+
 
 def test_collide_matches_library_edm_forcing():
     torch.manual_seed(3)
@@ -228,10 +232,11 @@ def test_kupershtokh_forcing_adds_exactly_the_force():
     mom_x_pre = (f * torch.tensor(edm._D2Q9_C[:, 0]).view(9, 1, 1)).sum(0)
     mom_x_post = (f_out * torch.tensor(edm._D2Q9_C[:, 0]).view(9, 1, 1)).sum(0)
     assert torch.allclose(mom_x_post - mom_x_pre, Fx, atol=1e-7)
-    mom_y = (f_out * torch.tensor(edm._D2Q9_C[:, 1]).view(9, 1, 1)).sum(0) - \
-            (f * torch.tensor(edm._D2Q9_C[:, 1]).view(9, 1, 1)).sum(0)
+    mom_y = (f_out * torch.tensor(edm._D2Q9_C[:, 1]).view(9, 1, 1)).sum(0) - (
+        f * torch.tensor(edm._D2Q9_C[:, 1]).view(9, 1, 1)
+    ).sum(0)
     assert torch.allclose(mom_y, Fy, atol=1e-7)
-    assert torch.allclose(rho2, rho, atol=1e-6)      # mass conserving
+    assert torch.allclose(rho2, rho, atol=1e-6)  # mass conserving
 
 
 def test_all_forcings_add_exactly_F_momentum_but_differ_in_stress():
@@ -262,7 +267,7 @@ def test_solid_mask_is_preserved():
     # non-equilibrium state so that collision actually changes the interior
     torch.manual_seed(7)
     f = equilibrium(rho, torch.full_like(rho, 0.05), torch.full_like(rho, -0.03))
-    f = f + 0.01 * torch.randn_like(f)   # non-equilibrium so collision acts
+    f = f + 0.01 * torch.randn_like(f)  # non-equilibrium so collision acts
     mask = torch.zeros(10, 10, dtype=torch.bool)
     mask[0, :] = True
     Fx = torch.zeros_like(rho)
@@ -284,13 +289,16 @@ def test_pressure_mech_matches_verified_formula():
 # time marching smoke test
 # ---------------------------------------------------------------------------
 
-@pytest.mark.parametrize("name,form", [("d2q9", "product"), ("iso6", "difference"),
-                                       ("iso6", "psi2")])
+
+@pytest.mark.parametrize(
+    "name,form", [("d2q9", "product"), ("iso6", "difference"), ("iso6", "psi2")]
+)
 def test_droplet_march_is_stable_and_mass_conserving(name, form):
     torch.set_num_threads(2)
     L, R = 48, 9.0
-    y, x = torch.meshgrid(torch.arange(L, dtype=torch.float32),
-                          torch.arange(L, dtype=torch.float32), indexing="ij")
+    y, x = torch.meshgrid(
+        torch.arange(L, dtype=torch.float32), torch.arange(L, dtype=torch.float32), indexing="ij"
+    )
     c = 0.5 * (L - 1)
     r = torch.sqrt((x - c) ** 2 + (y - c) ** 2)
     phi = 0.5 * (1.0 - torch.tanh((r - R) / 1.0))
@@ -316,10 +324,21 @@ def test_stream_step_matches_solver_stream():
 
 
 def test_public_api_complete():
-    for name in ("Stencil", "stencil", "stencil_names", "isotropic_weights",
-                 "psi_gradient", "sc_interaction_force", "collide_sc_force",
-                 "stream_step", "pressure_mech", "library_coupling",
-                 "physical_coupling", "FORMS", "FORCINGS"):
+    for name in (
+        "Stencil",
+        "stencil",
+        "stencil_names",
+        "isotropic_weights",
+        "psi_gradient",
+        "sc_interaction_force",
+        "collide_sc_force",
+        "stream_step",
+        "pressure_mech",
+        "library_coupling",
+        "physical_coupling",
+        "FORMS",
+        "FORCINGS",
+    ):
         assert hasattr(edm, name)
         assert name in edm.__all__
     assert edm.library_coupling(-5.0) == 5.0

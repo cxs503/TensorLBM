@@ -12,6 +12,7 @@ unconverged, which is exactly why a single caliper must be graded).
 These tests pin the round-3 contract: ``run.py`` is a thin shim over
 ``tensorlbm.bfs_armaly`` and whatever it writes is machine-judgeable as-is.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -42,8 +43,18 @@ REFS = json.loads((CASE / "refs.json").read_text())
 
 
 def _ns(**kw):
-    base = dict(re=100.0, m=16, u=0.1, steps=1200, avg_frac=0.25, avg_stride=200,
-                l_over_h=12.0, collision="trt", er2=False, tag=None)
+    base = dict(
+        re=100.0,
+        m=16,
+        u=0.1,
+        steps=1200,
+        avg_frac=0.25,
+        avg_stride=200,
+        l_over_h=12.0,
+        collision="trt",
+        er2=False,
+        tag=None,
+    )
     base.update(kw)
     return argparse.Namespace(**base)
 
@@ -73,9 +84,24 @@ def test_rlbm_collision_name_is_still_accepted_as_trt():
 def test_cli_artefact_is_machine_judgeable(tmp_path):
     """Whatever the historical CLI writes must be gradable by verdict.py with no adapter."""
     out = tmp_path / "legacy_flat.json"
-    rc = RUN.main(["--re", "100", "--m", "9", "--steps", "1200", "--u", "0.1",
-                   "--threads", "2", "--artifacts-dir", str(tmp_path / "art"),
-                   "--out", str(out)])
+    rc = RUN.main(
+        [
+            "--re",
+            "100",
+            "--m",
+            "9",
+            "--steps",
+            "1200",
+            "--u",
+            "0.1",
+            "--threads",
+            "2",
+            "--artifacts-dir",
+            str(tmp_path / "art"),
+            "--out",
+            str(out),
+        ]
+    )
     assert rc == 0
 
     tag_dir = tmp_path / "art" / "cli_re100_m9"
@@ -97,9 +123,9 @@ def test_cli_artefact_is_machine_judgeable(tmp_path):
     assert "x1_over_s_instant" in payload["convergence_history"][-1]
 
     row = V.judge_run("cli_re100_m9", payload, REFS)
-    assert row["checks"]["lattice"] is True          # tau >= 0.55 and mach <= 0.3
-    assert row["checks"]["error"] is True            # |X1/s - anchor| within 15 %
-    assert row["checks"]["caliper"] is True          # reverse extent <= X1/s + 0.5
+    assert row["checks"]["lattice"] is True  # tau >= 0.55 and mach <= 0.3
+    assert row["checks"]["error"] is True  # |X1/s - anchor| within 15 %
+    assert row["checks"]["caliper"] is True  # reverse extent <= X1/s + 0.5
     assert row["steadiness"]["n_checks"] >= 1
     # a 1200-step spin-up is *not* converged: the gate must say so, not pass it
     assert row["checks"]["steady"] is False
@@ -112,6 +138,7 @@ def test_run_py_holds_no_solver_loop_of_its_own():
     for banned in ("first_upcrossing", "collide_bgk", "eq_rho_u", "for step in range"):
         assert banned not in src, f"{banned!r} re-introduces the round-1 duplicate solver"
     assert "run_armaly_case" in src
+
 
 EVIDENCE = REPO / "benchmarks/case_pool/backward_step_armaly/evidence/cli_re100_m16"
 

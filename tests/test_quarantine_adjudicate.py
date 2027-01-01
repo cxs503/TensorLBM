@@ -133,7 +133,9 @@ def test_summarise_counts_per_batch_and_lists_candidates() -> None:
     rows = [
         qa.Verdict("tests/a.py::t1", "tests/a.py", "batch 5", qa.PASS_NOW, 0, "ok", 1.0, False),
         qa.Verdict("tests/a.py::t2", "tests/a.py", "batch 5", qa.NUMERIC, 1, "bad", 2.0, False),
-        qa.Verdict("tests/b.py::t3", "tests/b.py", "batch 6", qa.TIMEOUT, None, "slow", 300.0, True),
+        qa.Verdict(
+            "tests/b.py::t3", "tests/b.py", "batch 6", qa.TIMEOUT, None, "slow", 300.0, True
+        ),
     ]
     summary = qa.summarise(rows)
 

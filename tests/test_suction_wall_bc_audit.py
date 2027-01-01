@@ -8,19 +8,19 @@ Evidence table (measured in this audit) is in
 ``docs/AUDIT_m16154_SUCTION_ASBL.md``.
 """
 
-import torch
 import pytest
+import torch
 
-from tensorlbm.boundary.suction import (
-    SuctionWallBC,
-    SuctionWallBCUnverifiedError,
-    apply_suction_wall,
-)
 from tensorlbm.boundary.solver2d import (
     collide_bgk2d,
     equilibrium2d,
     macroscopic2d,
     stream2d,
+)
+from tensorlbm.boundary.suction import (
+    SuctionWallBC,
+    SuctionWallBCUnverifiedError,
+    apply_suction_wall,
 )
 from tensorlbm.verification.asbl.simulation import ASBLSimulation
 
@@ -98,6 +98,5 @@ def test_repaired_scheme_still_fails_couette_sanity_check():
 
 def test_asbl_driver_opts_in_explicitly():
     """The withdrawn ASBL driver must not silently pretend to be verified."""
-    sim = ASBLSimulation(nx=8, ny=16, U_inf=0.05, V_suction=1e-3, nu=0.02,
-                         max_steps=1)
+    sim = ASBLSimulation(nx=8, ny=16, U_inf=0.05, V_suction=1e-3, nu=0.02, max_steps=1)
     assert sim.wall_bc.u_wall == 0.0

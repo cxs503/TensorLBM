@@ -23,11 +23,11 @@ import numpy as np
 import pytest
 
 from tensorlbm.periodic_channel_dpdx import (
-    DpdxChannel,
     FORCE_GUO_HALF_FROZEN,
     FORCE_SPLIT_GUO,
     WALL_HALFWAY_BB,
     WALL_REGULARISED,
+    DpdxChannel,
     observed_order,
     poiseuille_analytic,
     poiseuille_transient,
@@ -53,7 +53,7 @@ def g_for(ny: int, wall: str, u_target: float = 0.01) -> float:
 @pytest.mark.parametrize("wall", [WALL_HALFWAY_BB, WALL_REGULARISED])
 def test_transient_reduces_to_the_steady_parabola(wall):
     h = h_for(33, wall)
-    t_late = 5.0 * h * h / NU          # tau = 5: first mode damped by e^-49
+    t_late = 5.0 * h * h / NU  # tau = 5: first mode damped by e^-49
     _, u, y_w, H, n_modes = poiseuille_transient(33, NU, G, t_late, wall=wall)
     _, u_ss, y_w_ss, H_ss = poiseuille_analytic(33, NU, G, wall=wall)
     assert (y_w, H) == (y_w_ss, H_ss)
@@ -110,8 +110,7 @@ def test_transient_series_converges_and_guards_bad_input():
     for tau in (0.02, 0.05, 0.2, 1.0):
         t = tau * h * h / NU
         _, u_adapt, _, _, n_modes = poiseuille_transient(ny, NU, G, t, wall=wall)
-        _, u_fixed, _, _, n_fixed = poiseuille_transient(
-            ny, NU, G, t, wall=wall, n_modes=41)
+        _, u_fixed, _, _, n_fixed = poiseuille_transient(ny, NU, G, t, wall=wall, n_modes=41)
         assert n_fixed == 41 and n_modes <= 41
         assert np.linalg.norm(u_adapt - u_fixed) <= 1e-12 * np.linalg.norm(u_adapt)
     with pytest.raises(ValueError):
@@ -124,8 +123,9 @@ def test_transient_series_converges_and_guards_bad_input():
 # ---------------------------------------------------------------------------
 # the solver against the start-up history
 # ---------------------------------------------------------------------------
-@pytest.mark.parametrize("wall,scheme", [(WALL_REGULARISED, FORCE_GUO_HALF_FROZEN),
-                                         (WALL_HALFWAY_BB, FORCE_SPLIT_GUO)])
+@pytest.mark.parametrize(
+    "wall,scheme", [(WALL_REGULARISED, FORCE_GUO_HALF_FROZEN), (WALL_HALFWAY_BB, FORCE_SPLIT_GUO)]
+)
 def test_solver_follows_the_exact_start_up(wall, scheme):
     ny = 17
     h = h_for(ny, wall)
@@ -179,10 +179,11 @@ def test_reported_velocity_offset_matches_the_force_convention(tau_relax):
     nu = (tau_relax - 0.5) / 3.0
     omega = 1.0 / tau_relax
     for wall, scheme, expected in (
-            (WALL_REGULARISED, FORCE_GUO_HALF_FROZEN, 0.5 * (1.0 - omega)),
-            (WALL_HALFWAY_BB, FORCE_SPLIT_GUO, 0.0)):
+        (WALL_REGULARISED, FORCE_GUO_HALF_FROZEN, 0.5 * (1.0 - omega)),
+        (WALL_HALFWAY_BB, FORCE_SPLIT_GUO, 0.0),
+    ):
         h = h_for(ny, wall)
-        force = 8.0 * nu * 0.01 / h ** 2
+        force = 8.0 * nu * 0.01 / h**2
         ch = DpdxChannel(2, ny, tau_relax, force, wall=wall, force_scheme=scheme)
         for _ in range(6):
             ch.step()

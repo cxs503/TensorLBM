@@ -20,8 +20,8 @@ import pytest
 from tensorlbm.contact_angle_inversion import (
     CalibrationResult,
     forward,
-    invert,
     inversion_branches,
+    invert,
     is_monotone,
     young_prediction,
 )
@@ -31,8 +31,9 @@ XVAL = REPO / "benchmarks" / "xval_huang2007_contact_angle_inversion" / "holdout
 
 
 def _cal(fw, cos, psi_l=0.8587, psi_v=0.1475) -> CalibrationResult:
-    cal = CalibrationResult(nx=64, ny=32, radius=8.0, steps=1, wall_rows=2,
-                            psi_l=psi_l, psi_v=psi_v)
+    cal = CalibrationResult(
+        nx=64, ny=32, radius=8.0, steps=1, wall_rows=2, psi_l=psi_l, psi_v=psi_v
+    )
     cal.fw_values = list(fw)
     cal.cos_values = list(cos)
     cal.valid_range = (min(fw), max(fw))
@@ -63,10 +64,10 @@ def test_non_monotone_table_yields_several_branches():
     assert len(br) == 3, br
     assert br[0] < br[1] < br[2]
 
-    assert invert(cal, theta) == pytest.approx(br[0])                 # historical default
+    assert invert(cal, theta) == pytest.approx(br[0])  # historical default
     assert invert(cal, theta, on_ambiguous="last") == pytest.approx(br[-1])
     assert invert(cal, theta, on_ambiguous="mean") == pytest.approx(0.5 * (br[0] + br[-1]))
-    assert math.isnan(invert(cal, theta, on_ambiguous="nan"))         # refuse to guess
+    assert math.isnan(invert(cal, theta, on_ambiguous="nan"))  # refuse to guess
 
 
 def test_ambiguity_selector_rejects_unknown_value():
@@ -104,6 +105,7 @@ def test_committed_coarse_sweep_is_non_monotone():
     assert d["cos_values"][i65] < d["cos_values"][i60]
     theta_dip = math.degrees(math.acos(d["cos_values"][i60])) + 0.3
     assert len(inversion_branches(cal, theta_dip)) >= 2
+
 
 def test_committed_evidence_holds_the_gate():
     summary_path = XVAL / "summary.json"

@@ -6,10 +6,10 @@ import copy
 import importlib.util
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import warnings
+from pathlib import Path
 
 import pytest
 import torch
@@ -26,9 +26,7 @@ SPEC.loader.exec_module(contract)
 
 BEFORE = contract.BEFORE
 AFTER = contract.AFTER
-VALID_BASELINE = {
-    (row["collision"], row["key"], row["dtype"]): row for row in AFTER["valid"]
-}
+VALID_BASELINE = {(row["collision"], row["key"], row["dtype"]): row for row in AFTER["valid"]}
 
 
 def _state() -> tuple[torch.Tensor, torch.Tensor]:
@@ -123,7 +121,9 @@ def test_active_rate_gradient_matches_centered_difference(collision, key) -> Non
         f, tau=contract.TAU, collision=collision, collision_rates={key: 1.0 - eps}
     )
     fd = ((plus - minus) * probe).sum() / (2.0 * eps)
-    relative = abs(float(grad.detach()) - float(fd.detach())) / max(abs(float(fd.detach())), 1.0e-30)
+    relative = abs(float(grad.detach()) - float(fd.detach())) / max(
+        abs(float(fd.detach())), 1.0e-30
+    )
     assert abs(float(grad.detach())) > 0.0
     assert relative <= 1.0e-6
 
@@ -171,13 +171,18 @@ def test_archived_before_and_after_evidence_pass_verifiers() -> None:
 def test_verifier_rejects_tampered_after_summary() -> None:
     payload = copy.deepcopy(AFTER)
     payload["summary"]["value_errors"] = 20
-    assert any("value_errors mismatch" in problem for problem in contract.verify_after(payload, BEFORE))
+    assert any(
+        "value_errors mismatch" in problem for problem in contract.verify_after(payload, BEFORE)
+    )
 
 
 def test_verifier_rejects_tampered_after_acceptance() -> None:
     payload = copy.deepcopy(AFTER)
     payload["invalid"][0]["raised"] = None
-    assert any("not rejected with ValueError" in problem for problem in contract.verify_after(payload, BEFORE))
+    assert any(
+        "not rejected with ValueError" in problem
+        for problem in contract.verify_after(payload, BEFORE)
+    )
 
 
 def test_verifier_rejects_tampered_after_warning() -> None:
@@ -189,7 +194,9 @@ def test_verifier_rejects_tampered_after_warning() -> None:
 def test_verifier_rejects_tampered_valid_forward_hash() -> None:
     payload = copy.deepcopy(AFTER)
     payload["valid"][0]["output_sha256"] = "0" * 64
-    assert any("forward hash changed" in problem for problem in contract.verify_after(payload, BEFORE))
+    assert any(
+        "forward hash changed" in problem for problem in contract.verify_after(payload, BEFORE)
+    )
 
 
 def test_archived_gradient_fd_evidence_passes() -> None:
@@ -201,13 +208,18 @@ def test_archived_gradient_fd_evidence_passes() -> None:
 def test_verifier_rejects_tampered_gradient_fd() -> None:
     payload = copy.deepcopy(AFTER)
     payload["gradient_fd"][0]["pass"] = False
-    assert any("finite-difference gate failed" in problem for problem in contract.verify_after(payload, BEFORE))
+    assert any(
+        "finite-difference gate failed" in problem
+        for problem in contract.verify_after(payload, BEFORE)
+    )
 
 
 def test_verifier_rejects_tampered_before_summary() -> None:
     payload = copy.deepcopy(BEFORE)
     payload["summary"]["accepted_invalid"] = 18
-    assert any("accepted_invalid mismatch" in problem for problem in contract.verify_before(payload))
+    assert any(
+        "accepted_invalid mismatch" in problem for problem in contract.verify_before(payload)
+    )
 
 
 def test_verifier_does_not_mutate_inputs() -> None:

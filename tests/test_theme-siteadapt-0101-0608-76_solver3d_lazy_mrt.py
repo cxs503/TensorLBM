@@ -34,7 +34,6 @@ import json
 import os
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 import pytest
@@ -42,7 +41,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE_DIR = REPO_ROOT / "docs"
 
-_ARM_SCRIPT = r'''
+_ARM_SCRIPT = r"""
 import importlib
 import json
 import sys
@@ -166,7 +165,7 @@ if payload["import_ok"]:
 
 with open(out_path, "w", encoding="utf-8") as handle:
     json.dump(payload, handle)
-'''
+"""
 
 
 def _run_arm(tmp_path: Path, mode: str) -> dict:
@@ -195,9 +194,7 @@ def test_import_performs_no_mrt_build(tmp_path: Path) -> None:
     assert payload["cache_empty_after_import"] is True, (
         "the import built the MRT matrices; the build must stay lazy"
     )
-    assert payload["broken_build_raises"] is True, (
-        "first access with a broken build did not raise"
-    )
+    assert payload["broken_build_raises"] is True, "first access with a broken build did not raise"
     assert payload["cache_empty_after_failure"] is True, (
         "a failed build poisoned the cache; the next access must retry"
     )
@@ -221,13 +218,16 @@ def test_no_lapack_lazy_build_matches_baseline(tmp_path: Path) -> None:
     assert counters.get("torch.linalg.inv", 0) >= 1, "torch inverse was never attempted"
     assert counters.get("np.linalg.inv", 0) >= 1, "numpy inverse was never attempted"
     assert counters.get("torch.linalg.svdvals", 0) >= 1, "rank backend was never attempted"
-    assert counters.get(
-        "fallback.tensorlbm.linalg_safe._inverse_f64_pure_torch", 0
-    ) >= 1, "pure-torch Gaussian elimination was never reached"
-    assert counters.get(
-        "fallback.tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
-        0,
-    ) >= 1, "pure-torch singular values were never reached"
+    assert counters.get("fallback.tensorlbm.linalg_safe._inverse_f64_pure_torch", 0) >= 1, (
+        "pure-torch Gaussian elimination was never reached"
+    )
+    assert (
+        counters.get(
+            "fallback.tensorlbm.theme_siteadapt_1230_0753_29_rank._singular_values_f64_pure_torch",
+            0,
+        )
+        >= 1
+    ), "pure-torch singular values were never reached"
 
     import numpy as np
 

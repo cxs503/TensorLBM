@@ -251,12 +251,10 @@ def test_stokes_torque_coefficient_matches_analytic() -> None:
     re_o = 2.0
     a, omega, rho = 2.0, 0.3, 1.0
     tip = omega * a
-    nu = tip * (2 * a) / re_o          # Re_omega = U_tip D / nu
+    nu = tip * (2 * a) / re_o  # Re_omega = U_tip D / nu
     mu = rho * nu
     torque = 8.0 * math.pi * mu * omega * a**3
-    cm = torque_coefficient(
-        torch.tensor([0.0, 0.0, torque], dtype=torch.float64), rho, tip, 2 * a
-    )
+    cm = torque_coefficient(torch.tensor([0.0, 0.0, torque], dtype=torch.float64), rho, tip, 2 * a)
     assert abs(cm - stokes_torque_coefficient(re_o)) < 1e-12
 
 

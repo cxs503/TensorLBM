@@ -38,9 +38,15 @@ from tensorlbm.host_staged_halo import (
 
 def abc_velocity(n: int, u0: float = 0.05) -> torch.Tensor:
     k = 2 * math.pi / n
-    z, y, x = torch.meshgrid(torch.arange(n) * k, torch.arange(n) * k, torch.arange(n) * k, indexing="ij")
+    z, y, x = torch.meshgrid(
+        torch.arange(n) * k, torch.arange(n) * k, torch.arange(n) * k, indexing="ij"
+    )
     return torch.stack(
-        [u0 * torch.sin(y) * torch.cos(z), u0 * torch.sin(z) * torch.cos(x), u0 * torch.sin(x) * torch.cos(y)]
+        [
+            u0 * torch.sin(y) * torch.cos(z),
+            u0 * torch.sin(z) * torch.cos(x),
+            u0 * torch.sin(x) * torch.cos(y),
+        ]
     )
 
 
@@ -56,12 +62,12 @@ def test_reference_transfer_table_is_the_crossing_set(axis: int, side: str) -> N
     sign = +1 if side == "p" else -1
     ref_indices = FLUIDX3D_D3Q19_INDEX_TRANSFER[(axis, side)]
     assert len(ref_indices) == REF_TRANSFERS_PER_FACE == 5
-    geometric = {
-        q for q, c in enumerate(FLUIDX3D_D3Q19_VELOCITY_SET) if c[axis] == sign
-    }
+    geometric = {q for q, c in enumerate(FLUIDX3D_D3Q19_VELOCITY_SET) if c[axis] == sign}
     assert set(ref_indices) == geometric
     # and the same geometric set in the TensorLBM ordering used by the port
-    assert set(crossing_indices(axis, sign)) == {q for q, c in enumerate(D3Q19_C) if c[axis] == sign}
+    assert set(crossing_indices(axis, sign)) == {
+        q for q, c in enumerate(D3Q19_C) if c[axis] == sign
+    }
 
 
 def test_crossing_sets_partition_the_velocity_set() -> None:
@@ -206,7 +212,11 @@ def _tg_velocity(n: int, u0: float = 0.05) -> torch.Tensor:
         indexing="ij",
     )
     return torch.stack(
-        [u0 * torch.sin(k * x) * torch.cos(k * y), -u0 * torch.cos(k * x) * torch.sin(k * y), torch.zeros_like(x)]
+        [
+            u0 * torch.sin(k * x) * torch.cos(k * y),
+            -u0 * torch.cos(k * x) * torch.sin(k * y),
+            torch.zeros_like(x),
+        ]
     )
 
 
@@ -362,12 +372,19 @@ def test_shear_arm_reproduces_the_linear_reference() -> None:
     import importlib.util
     from pathlib import Path
 
-    driver_path = Path(__file__).resolve().parents[1] / "tools" / "xval_host_staged_halo" / "run_xval_host_staged_halo.py"
+    driver_path = (
+        Path(__file__).resolve().parents[1]
+        / "tools"
+        / "xval_host_staged_halo"
+        / "run_xval_host_staged_halo.py"
+    )
     spec = importlib.util.spec_from_file_location("xval_host_staged_halo_driver", driver_path)
     driver = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(driver)
 
-    rows = driver.table_shear_discrete(grids=(16,), nus=(0.02, 0.10), device_grids=((1, 1, 1), (2, 2, 2)))
+    rows = driver.table_shear_discrete(
+        grids=(16,), nus=(0.02, 0.10), device_grids=((1, 1, 1), (2, 2, 2))
+    )
     assert rows
     worst_eigen = max(r["rel_err"] for r in rows)
     worst_modal = max(r["rel_err_vs_modal"] for r in rows)
