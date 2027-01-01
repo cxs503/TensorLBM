@@ -1,0 +1,27 @@
+{
+  "schema": "tensorlbm.siteadapt.ledger-denom-blindspot/1",
+  "task_key": "theme-siteadapt-1231-2305-57",
+  "generated_utc": "2026-12-31T23:43:20.325760+00:00",
+  "harness": "benchmarks/suboff_fast_cpu_node.py",
+  "record": {
+    "cpu_user_s": 60.0,
+    "cpu_sys_s": 40.0,
+    "cpu_total_s": 100.0,
+    "wall_external_s": 50.0,
+    "n_cpus_allowed": 16,
+    "true_cpu_util": 0.125,
+    "cpu_util": 0.25,
+    "effective_efficiency": 0.25,
+    "waste": 0.75,
+    "utilization": 0.8,
+    "sres_wall_s": 45.0,
+    "sres_setup_s": 5.0
+  },
+  "closure_eff_plus_waste": 1.0,
+  "gate_flags_before_fix": [],
+  "gate_passed_bad_record": true,
+  "true_cpu_util": 0.125,
+  "stored_cpu_util": 0.25,
+  "relative_error_of_stored_cpu_util": 1.0,
+  "conclusion": "the current ledger_violations gate returns [] for a record whose cpu_util is systematically wrong (stored 0.2500 vs true 0.1250, rel err 1.0) because effective_efficiency and waste are exact complements; an independent denominator re-derivation is required to close the gate"
+}
