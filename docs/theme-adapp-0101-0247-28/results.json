@@ -1,0 +1,448 @@
+{
+  "schema": "tensorlbm-suboff-ad-checkpoint-peak-rss-rootcause-v1",
+  "config": {
+    "path": "tensorlbm.suboff_ad (single process, GEMM solver, soft SDF weight)",
+    "L": 16.0,
+    "steps": 48,
+    "dtype": "float64",
+    "threads": 1,
+    "measurement": "fresh-child-process VmHWM (peak RSS, KiB) + perf_counter wall",
+    "modes": {
+      "default": "inherited allocator environment",
+      "pinned": "MALLOC_MMAP_THRESHOLD_=131072, MALLOC_TRIM_THRESHOLD_=0 (freed large blocks return to the OS)"
+    },
+    "arms": {
+      "plain": "library suboff_bare_hull_rollout + suboff_drag_loss, checkpoint=False",
+      "checkpoint": "library path, checkpoint=True (per-step torch.utils.checkpoint)",
+      "fused_plain": "fused_force_drag_loss, checkpoint=False (force scalar per step)",
+      "fused_ckpt": "fused_force_drag_loss, checkpoint=True (no probe retention)"
+    },
+    "grid": {
+      "nx": 96,
+      "ny": 34,
+      "nz": 34
+    },
+    "field_bytes": 16868352,
+    "gradient_rtol": 1e-12,
+    "python_version": "3.11.6",
+    "torch_version": "2.7.1"
+  },
+  "runs": {
+    "default": {
+      "baseline": {
+        "n": 1,
+        "vmhwm_kb": {
+          "n": 1,
+          "median": 864704.0,
+          "min": 864704.0,
+          "max": 864704.0
+        },
+        "wall_s": {
+          "n": 1,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "wall_s_values": [
+          0.0
+        ],
+        "spawn_wall_s": {
+          "n": 1,
+          "median": 4.767783720046282,
+          "min": 4.767783720046282,
+          "max": 4.767783720046282
+        },
+        "loss": null,
+        "grad": null,
+        "mmap_threshold_env": ""
+      },
+      "plain": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 7656592.0,
+          "min": 7631872.0,
+          "max": 8543952.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 22.634340059012175,
+          "min": 16.35038647055626,
+          "max": 25.829471241682768
+        },
+        "wall_s_values": [
+          25.829471241682768,
+          16.35038647055626,
+          22.634340059012175
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 28.927623350173235,
+          "min": 21.071270748972893,
+          "max": 32.6948517896235
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438334,
+        "mmap_threshold_env": ""
+      },
+      "checkpoint": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 11745504.0,
+          "min": 11252560.0,
+          "max": 11977136.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 20.341215390712023,
+          "min": 18.976851541548967,
+          "max": 21.268088199198246
+        },
+        "wall_s_values": [
+          21.268088199198246,
+          18.976851541548967,
+          20.341215390712023
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 25.0844634398818,
+          "min": 23.59989582002163,
+          "max": 25.98392942175269
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438334,
+        "mmap_threshold_env": ""
+      },
+      "fused_plain": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 6962672.0,
+          "min": 6945536.0,
+          "max": 7010880.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 17.050819158554077,
+          "min": 15.668290749192238,
+          "max": 20.182328019291162
+        },
+        "wall_s_values": [
+          15.668290749192238,
+          17.050819158554077,
+          20.182328019291162
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 22.207173481583595,
+          "min": 20.26702156290412,
+          "max": 27.045869071036577
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438343,
+        "mmap_threshold_env": ""
+      },
+      "fused_ckpt": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 6689440.0,
+          "min": 5328928.0,
+          "max": 6706112.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 26.885446682572365,
+          "min": 20.9078953191638,
+          "max": 37.96971321105957
+        },
+        "wall_s_values": [
+          37.96971321105957,
+          20.9078953191638,
+          26.885446682572365
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 32.7541086897254,
+          "min": 26.586247760802507,
+          "max": 44.36596605181694
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438343,
+        "mmap_threshold_env": ""
+      }
+    },
+    "pinned": {
+      "baseline": {
+        "n": 1,
+        "vmhwm_kb": {
+          "n": 1,
+          "median": 677840.0,
+          "min": 677840.0,
+          "max": 677840.0
+        },
+        "wall_s": {
+          "n": 1,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "wall_s_values": [
+          0.0
+        ],
+        "spawn_wall_s": {
+          "n": 1,
+          "median": 4.790489360690117,
+          "min": 4.790489360690117,
+          "max": 4.790489360690117
+        },
+        "loss": null,
+        "grad": null,
+        "mmap_threshold_env": "131072"
+      },
+      "plain": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 4620320.0,
+          "min": 4599408.0,
+          "max": 4622864.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 18.757434766739607,
+          "min": 18.327707272022963,
+          "max": 18.97756851091981
+        },
+        "wall_s_values": [
+          18.327707272022963,
+          18.757434766739607,
+          18.97756851091981
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 24.01686216890812,
+          "min": 23.238104421645403,
+          "max": 24.670695148408413
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438334,
+        "mmap_threshold_env": "131072"
+      },
+      "checkpoint": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 4677152.0,
+          "min": 4676224.0,
+          "max": 4677328.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 25.140164479613304,
+          "min": 25.070193741470575,
+          "max": 25.43059702962637
+        },
+        "wall_s_values": [
+          25.070193741470575,
+          25.140164479613304,
+          25.43059702962637
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 29.697473470121622,
+          "min": 29.69623164087534,
+          "max": 30.34446331858635
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438334,
+        "mmap_threshold_env": "131072"
+      },
+      "fused_plain": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 3826736.0,
+          "min": 3820848.0,
+          "max": 3829968.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 18.680139679461718,
+          "min": 18.658847972750664,
+          "max": 20.740016389638186
+        },
+        "wall_s_values": [
+          18.658847972750664,
+          18.680139679461718,
+          20.740016389638186
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 23.213804736733437,
+          "min": 23.162312768399715,
+          "max": 27.157332111150026
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438343,
+        "mmap_threshold_env": "131072"
+      },
+      "fused_ckpt": {
+        "n": 3,
+        "vmhwm_kb": {
+          "n": 3,
+          "median": 1495008.0,
+          "min": 1493168.0,
+          "max": 1495664.0
+        },
+        "wall_s": {
+          "n": 3,
+          "median": 27.832447692751884,
+          "min": 24.93858613818884,
+          "max": 28.637355100363493
+        },
+        "wall_s_values": [
+          28.637355100363493,
+          27.832447692751884,
+          24.93858613818884
+        ],
+        "spawn_wall_s": {
+          "n": 3,
+          "median": 34.23831094056368,
+          "min": 29.392728939652443,
+          "max": 35.11053016781807
+        },
+        "loss": 5.622750213874485,
+        "grad": -2.3352873212438343,
+        "mmap_threshold_env": "131072"
+      }
+    }
+  },
+  "checks": {
+    "default": {
+      "peak_increment_field_equivalents_per_step": {
+        "plain": 8.589671988506444,
+        "checkpoint": 13.760901677492463,
+        "fused_plain": 7.712074303405573,
+        "fused_ckpt": 7.36651895020134
+      },
+      "peak_ratio": {
+        "checkpoint_over_plain": {
+          "median": 1.4744167617066952,
+          "min": 1.4018262274881694,
+          "max": 1.53403812035433,
+          "values": [
+            1.4018262274881694,
+            1.4744167617066952,
+            1.53403812035433
+          ]
+        },
+        "fused_plain_over_plain": {
+          "median": 0.9100697705621897,
+          "min": 0.8149240538804525,
+          "max": 0.9156658732762566,
+          "values": [
+            0.8149240538804525,
+            0.9100697705621897,
+            0.9156658732762566
+          ]
+        },
+        "fused_ckpt_over_plain": {
+          "median": 0.7829444734708247,
+          "min": 0.6959921594359475,
+          "max": 0.8786981752314504,
+          "values": [
+            0.7829444734708247,
+            0.8786981752314504,
+            0.6959921594359475
+          ]
+        }
+      },
+      "wall_ratio": {
+        "checkpoint_over_plain": 0.8986882470475602,
+        "fused_plain_over_plain": 0.7533163818383588,
+        "fused_ckpt_over_plain": 1.1878166808697193
+      },
+      "loss_relative_error_vs_plain": {
+        "checkpoint": 0.0,
+        "fused_plain": 0.0,
+        "fused_ckpt": 0.0
+      },
+      "gradient_relative_error_vs_plain": {
+        "checkpoint": 0.0,
+        "fused_plain": 3.803293974238077e-16,
+        "fused_ckpt": 3.803293974238077e-16
+      },
+      "max_gradient_relative_error": 3.803293974238077e-16,
+      "loss_consistent": true,
+      "gradient_consistent": true
+    },
+    "pinned": {
+      "peak_increment_field_equivalents_per_step": {
+        "plain": 4.986037758756753,
+        "checkpoint": 5.0579129484611185,
+        "fused_plain": 3.9823954349541673,
+        "fused_ckpt": 1.0334689087193185
+      },
+      "peak_ratio": {
+        "checkpoint_over_plain": {
+          "median": 1.0123385393219517,
+          "min": 1.0117433694783147,
+          "max": 1.0167012798168809,
+          "values": [
+            1.0117433694783147,
+            1.0123385393219517,
+            1.0167012798168809
+          ]
+        },
+        "fused_plain_over_plain": {
+          "median": 0.8289399868407383,
+          "min": 0.8277846806654923,
+          "max": 0.8307260412644409,
+          "values": [
+            0.8277846806654923,
+            0.8289399868407383,
+            0.8307260412644409
+          ]
+        },
+        "fused_ckpt_over_plain": {
+          "median": 0.3235723932541469,
+          "min": 0.3229963070512133,
+          "max": 0.32518619787590053,
+          "values": [
+            0.3229963070512133,
+            0.3235723932541469,
+            0.32518619787590053
+          ]
+        }
+      },
+      "wall_ratio": {
+        "checkpoint_over_plain": 1.340277324284846,
+        "fused_plain_over_plain": 0.9958792293168495,
+        "fused_ckpt_over_plain": 1.4838088490705537
+      },
+      "loss_relative_error_vs_plain": {
+        "checkpoint": 0.0,
+        "fused_plain": 0.0,
+        "fused_ckpt": 0.0
+      },
+      "gradient_relative_error_vs_plain": {
+        "checkpoint": 0.0,
+        "fused_plain": 3.803293974238077e-16,
+        "fused_ckpt": 3.803293974238077e-16
+      },
+      "max_gradient_relative_error": 3.803293974238077e-16,
+      "loss_consistent": true,
+      "gradient_consistent": true
+    }
+  },
+  "verdicts": {
+    "default_checkpoint_inflates_peak_rss": true,
+    "pinned_checkpoint_ratio_near_one": true,
+    "pinned_checkpoint_ratio_below_default": true,
+    "default_allocator_retention_fraction_plain": 0.3965565881008156,
+    "fused_ckpt_peak_fraction_of_pinned_plain": 0.3235723932541469,
+    "fused_ckpt_reduces_pinned_peak": true
+  }
+}
