@@ -21,7 +21,8 @@ import os
 import json
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+sys.path.insert(0, os.path.join(REPO_ROOT, 'src'))
 
 from tensorlbm.von_neumann.d2q9_bgk import D2Q9BGKAmplification
 from tensorlbm.von_neumann.d2q9_mrt import D2Q9MRTAmplification
@@ -30,7 +31,7 @@ from tensorlbm.von_neumann.equivalent_equations import EquivalentEquationsD2Q9
 from tensorlbm.von_neumann.amplification import compute_spectral_radius
 
 # Output directories
-ARTIFACTS_DIR = os.path.join(os.path.dirname(__file__), '..', 'artifacts', 'P174_N07')
+ARTIFACTS_DIR = os.path.join(REPO_ROOT, 'artifacts', 'P174_N07')
 os.makedirs(ARTIFACTS_DIR, exist_ok=True)
 
 
