@@ -169,6 +169,7 @@ RETIRED_FILES = {
     "scripts/run_suboff_v30_then_sphere_v9_r12.sh",
     "scripts/run_nested_amr_multidevice_probe.sh",
     "scripts/run_suboff_v37_then_re2m.sh",
+    "scripts/run_lbm_fluctuating_campaign.py",
     "scripts/_launch_pipe.sh",
     "scripts/launch_sweep.sh",
     "scripts/theme-siteadapt-1231-2214-43_render_guide_table.py",

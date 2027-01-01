@@ -1,0 +1,7 @@
+{
+  "task_key": "theme-siteadapt-0101-0608-76",
+  "note": "wall times of a fresh interpreter: import of tensorlbm.solver3d (no MRT build) and the first-access MRT build; the build cost moved out of the import",
+  "t_import_s": 0.005116388201713562,
+  "t_first_access_s": 0.016517221927642822,
+  "cache_empty_after_import": true
+}

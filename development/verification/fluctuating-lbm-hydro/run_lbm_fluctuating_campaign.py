@@ -36,7 +36,7 @@ from tensorlbm.fluctuating_lbm import (
     traceless_stress,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "artifacts" / "lbm_fluc"
 CACHE = OUT / "cache"
 FIG = OUT / "figures"
