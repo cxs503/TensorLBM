@@ -1,7 +1,7 @@
 # p367seed-n08 — 冰区推进器冰切削的 LBM 瞬态直接求解（从经验脉冲到格子 Boltzmann）
 
 **仓**：TensorLBM · **节点**：`p367seed-n08-propeller-ice-lbm` · **域**：ice_navigation
-**模块**：`src/tensorlbm/propeller_ice_milling.py` · **用例**：`tests/test_propeller_ice_milling.py` · **跑批脚本**：`scripts/p367seed_n08_propeller_ice_milling.py`
+**模块**：`src/tensorlbm/propeller_ice_milling.py` · **用例**：`tests/test_propeller_ice_milling.py` · **跑批脚本**：[p367seed_n08_propeller_ice_milling.py](../development/verification/p367seed-n08/p367seed_n08_propeller_ice_milling.py)
 **产物**：`artifacts/p367seed_n08/`（`metrics.json`、每例 `case_*.json` + `case_*.npz`、`figures/*.png`）
 
 ---

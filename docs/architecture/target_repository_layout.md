@@ -1075,6 +1075,10 @@ The [SDAA script ledger](migrations/sdaa-script-directory-retirement-2026-11-24.
 preserves the hardware scripts alongside their verification records and
 identifies the maintained baseline launcher.
 
+The [SDAA sweep launcher ledger](migrations/sdaa-sweep-launcher-placement-2027-01-01.json)
+places the pipe and cavity natural-convection launchers beside their sweep
+drivers and updates the active reproduction commands at the published URLs.
+
 The [zero-solver audit handoff ledger](migrations/zero-solver-audit-handoff-2026-11-28.json) records two historical offline audit scripts, their preserved report URLs, actual input provenance and pre/post generated-output parity. No solver was rerun or scientific acceptance assigned.
 
 The [boundary-gradient report-tools ledger](migrations/diff-boundary-report-tools-handoff-2026-11-29.json) archives two offline report tools, preserves the stable published report and frozen original data, and records exact before/after rendering parity without a new scientific evaluation.
@@ -1530,6 +1534,11 @@ with their historical Benchmark. The four cross-case queue commands retain
 their paths and target the relocated V9 launcher. Published evidence and
 numerical settings retain their original scope.
 
+The [sphere V9 cross-case queue ledger](migrations/sphere-v9-cross-case-launcher-placement-2027-01-01.json)
+moves the four follow-up launchers from `scripts/` into development
+verification. Their dependencies on cylinder, channel, SUBOFF, and sphere
+case commands are recorded with their original launch paths.
+
 The [m36052 report migration ledger](migrations/m36052-tmp-root-retirement-2026-12-30.json)
 records the retirement of the tracked `tmp/` tree reintroduced by #4064.
 The [archived payload](../../development/evidence/m36052/report.json) retains the original bytes.
@@ -1540,6 +1549,60 @@ The [T08 and engineering evidence ledger](migrations/concurrent-t08-and-engineer
 The [concurrent Benchmark intake ledger](migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json) maps the SUBOFF sensitivity, SME GEMM, T07 and semantic-audit evidence to their case records. The published evidence paths and recorded verdicts retain their original scope.
 
 The [concurrent GEMM and node evidence ledger](migrations/concurrent-gemm-stability-and-node-evidence-2026-12-30.json) records verified source objects and case ownership for archived audit and stability assets. The linked fluid-weight audit preserves both pre-fix and post-fix receipts.
+
+The [T12 thread guide placement ledger](migrations/t12-thread-guide-placement-2027-01-01.json)
+places the guide renderer with the existing Benchmark, indexes the untouched
+measurement receipt and reconciles four newly registered cumulant artifacts.
+
+
+The [L=120 SUBOFF audit intake ledger](migrations/suboff-l120-mean-cd-audit-intake-2027-01-01.json)
+indexes the later force-window audit under the existing shape optimization
+Benchmark and records its offline replay against the original force samples.
+
+The [SUBOFF viscosity certificate launcher ledger](migrations/suboff-viscosity-certificate-launchers-2027-01-01.json)
+places both chained certificate commands beside their existing Benchmark,
+records the original paths and checksums, and documents the predecessor
+process requirements.
+
+The [fluctuating LBM campaign driver ledger](migrations/fluctuating-lbm-campaign-launcher-placement-2027-01-01.json)
+places the historical NumPy run script under development verification
+and retains the published report and cache paths. The ledger links the
+new command and records the shell and task-plan parity checks.
+
+The [P174-N07 verification launcher ledger](migrations/p174-n07-verification-launcher-placement-2027-01-01.json)
+places the D2Q9 stability driver under development and links it from the published
+report. The ledger records the original objects, canonical imports and existing
+output directory.
+
+The [historical air and ice campaign launcher ledger](migrations/air-lubrication-and-ice-channel-launcher-placement-2027-01-01.json)
+places the air-lubrication frontier and P381W1-N06 channel refreezing drivers
+under development. Their reports use the relocated commands, and the ledger
+records the original source objects and the verified import and output paths.
+
+The [cavitation and Wigley launcher and SUBOFF intake ledger](migrations/cavitation-wigley-and-suboff-intake-2027-01-01.json)
+places the two historical drivers under development. It indexes the original
+SUBOFF gradient gate failure and partial X37 cost-row replay with their case
+owners. The Wigley report keeps its published path.
+
+The [two-level AMR, VIV and SUBOFF intake ledger](migrations/amr-viv-and-normalization-intake-2027-01-01.json)
+records the published CLI moves, original assets and the separate X335/X340
+normalization proposal and audit. The original case verdicts stay in their reports.
+
+The [nested AMR launcher and T03 claim ledger](migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
+places the general multi-device launcher in development verification, links
+the V37-to-Re2M queue to its existing Benchmark, and archives the T03 task
+claim with its mission. It records original paths, driver dependencies and
+the verified shell compatibility scope.
+
+The [concurrent claim and evidence intake ledger](migrations/concurrent-claim-and-evidence-intake-2027-01-01.json)
+archives the X327 draft in its mission and indexes the L=120 collector
+correction and installed-wheel GEMM dispatch receipts with their existing
+Benchmarks. Published evidence links remain available.
+
+The [development audit evidence ledger](migrations/development-audit-evidence-intake-2027-01-01.json)
+indexes the repository artifact audit and the historical SUBOFF resource-ledger
+counterexample under `development/verification/`. It records the original
+objects, relocated commands and audit dependencies.
 
 The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and-t12-evidence-2026-12-30.json) records both X11 tool revisions, the preserved X56 caller and CLI contracts, and the original T12 replication evidence.
 
@@ -1577,3 +1640,13 @@ records the byte-identical move of the X277 soft-mix mission claim to developmen
 The [m37518 T09 claim ledger](migrations/m37518-t09-claim-placement-2027-01-01.json)
 records the byte-identical move from docs claims to the development
 mission archive, including the original Git permalink.
+
+The [propeller launcher and linalg evidence ledger](migrations/propeller-and-linalg-intake-2027-01-01.json)
+records the retired launcher path, artifact gaps, archived mission claims, and the
+ownership of the D3Q19 fallback and SUBOFF X341 records. It also records the
+near-singular matrix test failure on the current CPU checkout.
+
+The [M4 driver and PPN=4 evidence ledger](migrations/m4-driver-and-ppn4-intake-2027-01-01.json)
+records the M4 command under development, its CPU harness receipt and the
+separate SUBOFF container launcher evidence. It also lists the missing Gallium
+dependency that blocks retiring the corresponding legacy script.

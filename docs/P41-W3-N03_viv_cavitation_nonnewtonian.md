@@ -59,7 +59,7 @@ u_mean/u_max = (n+1)/(2n+1)
 
 Carreau-Yasuda 与 Cross 在 γ̇→0 与 γ̇→∞ 极限退化为 Newtonian，可用 Newtonian Poiseuille 验证。
 
-工具链：`scripts/p41_w3_n03_campaign.py` 驱动全部算例，逐例 JSON 落盘，matplotlib 生成图表。
+工具链：[`development/verification/p41-w3-n03/p41_w3_n03_campaign.py`](../development/verification/p41-w3-n03/p41_w3_n03_campaign.py) 驱动全部算例，逐例 JSON 落盘，matplotlib 生成图表。
 
 ## ③ 计算结果（数字表）
 
@@ -142,7 +142,7 @@ Carreau-Yasuda 与 Cross 在 γ̇→0 与 γ̇→∞ 极限退化为 Newtonian�
 | 代码 | `src/tensorlbm/viv_lockin.py` | VIV 尾迹振子模型（301 行） |
 | 代码 | `src/tensorlbm/non_newtonian.py` | 非牛顿流变（扩展至 5 模型，450 行） |
 | 测试 | `tests/test_viv_cavitation_nonnewtonian.py` | 30 个新测试 |
-| 脚本 | `scripts/p41_w3_n03_campaign.py` | 验证战役驱动 |
+| 脚本 | [`development/verification/p41-w3-n03/p41_w3_n03_campaign.py`](../development/verification/p41-w3-n03/p41_w3_n03_campaign.py) | 验证战役驱动 |
 | 数据 | `artifacts/p41_w3_n03/viv_lockin_scan.json` | VIV 扫描结果 |
 | 数据 | `artifacts/p41_w3_n03/nonnewtonian_poiseuille.json` | 非牛顿验证数据 |
 | 数据 | `artifacts/p41_w3_n03/summary.json` | 汇总 JSON |

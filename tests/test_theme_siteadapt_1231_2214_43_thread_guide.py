@@ -26,7 +26,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs" / "evidence" / "theme-siteadapt-1231-2214-43_thread_scale_container.json"
 GUIDE = ROOT / "docs" / "theme-siteadapt-1231-2214-43_thread_numa_perf_guide.md"
-RENDERER = ROOT / "scripts" / "theme-siteadapt-1231-2214-43_render_guide_table.py"
+RENDERER = ROOT / "benchmarks/t12_cpu_thread_effect_history/render_guide_table.py"
 BENCH = ROOT / "benchmarks" / "theme_siteadapt_t12_thread_scale.py"
 SCHEMA = "tensorlbm.siteadapt.t12.thread_scale.v1"
 BEGIN = "<!-- T12-TABLE:BEGIN -->"
@@ -101,7 +101,7 @@ def test_guide_table_consistency() -> None:
         regenerated = _table_section(tmp_guide.read_text(encoding="utf-8"))
         assert regenerated == committed, (
             "guide table section is stale relative to the evidence JSON; "
-            "re-run scripts/theme-siteadapt-1231-2214-43_render_guide_table.py"
+            "re-run benchmarks/t12_cpu_thread_effect_history/render_guide_table.py"
         )
 
 

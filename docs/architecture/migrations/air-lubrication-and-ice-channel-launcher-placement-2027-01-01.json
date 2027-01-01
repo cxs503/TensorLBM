@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "observed_main": "3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a",
+  "observed_main_tree": "b2bdea5829c68ebef86121eed57a6bab19fa37ee",
+  "preceding_draft_head": "72a78c4811ade15dc8d2a85de6eac82c932cfb26",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "preceding_draft_scripts_count": 60,
+  "candidate_scripts_count": 58,
+  "entries": [
+    {
+      "old_path": "scripts/run_air_lubrication_frontier.py",
+      "new_path": "development/verification/air-lubrication-frontier/run_air_lubrication_frontier.py",
+      "original": {
+        "path": "scripts/run_air_lubrication_frontier.py",
+        "git_mode": "100644",
+        "git_blob": "fa07f326387a72bce2f1900b34b30992486d9f43",
+        "bytes": 14905,
+        "sha256": "9355f1a5b40919aedab5b583e71dca2c070ef6ef42175e26b7aaf0b7976733a7",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/scripts/run_air_lubrication_frontier.py"
+      },
+      "new_sha256": "b469966d66408b1cde2245bfa28995f05b559b640c1a3385b3fac8406e166490",
+      "new_git_blob": "bc72c7dfbb93e4a7bb5d05c1e7866a8212639413",
+      "source_dependencies": [
+        {
+          "path": "src/tensorlbm/_version.py",
+          "git_mode": "100644",
+          "git_blob": "493f7415d73d5d2a0875222a1c7296000935cccc",
+          "bytes": 22,
+          "sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/_version.py"
+        },
+        {
+          "path": "src/tensorlbm/air_lubrication.py",
+          "git_mode": "100644",
+          "git_blob": "0cc898fc42a969822087671f133bb3257dc7191d",
+          "bytes": 37101,
+          "sha256": "5177ad4bf4acb2e253376dd2290dc17aa30691024cc1bc208653d8ecbba0353d",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/air_lubrication.py"
+        },
+        {
+          "path": "src/tensorlbm/air_lubrication_turbulent.py",
+          "git_mode": "100644",
+          "git_blob": "ee864f92fc59840ab22bf1190ee631aa8bbd83a5",
+          "bytes": 36501,
+          "sha256": "97f37a266b3638cc9ea43eebbc6742d6711d228865a3b4fc5c8e8936d192a337",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/air_lubrication_turbulent.py"
+        },
+        {
+          "path": "src/tensorlbm/two_phase_viscosity.py",
+          "git_mode": "100644",
+          "git_blob": "863f1cadbe07a905ad67b550b1f1a3aad48d066f",
+          "bytes": 9762,
+          "sha256": "ad4316b196219367b82d3c2e62c1cfb878ce94037b424046f77b5e1121640e72",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/two_phase_viscosity.py"
+        }
+      ],
+      "outputs": {
+        "OUT": "artifacts/air_lubrication",
+        "FIG": "artifacts/air_lubrication/figures"
+      },
+      "published_report": {
+        "path": "docs/AIR_LUBRICATION_FRONTIER.md",
+        "git_mode": "100644",
+        "git_blob": "272870a6a165c6e675d6e1ff17480f260fcbf74c",
+        "bytes": 2833,
+        "sha256": "b65d51c803db23c8f326dde834e36ef8585215e1c8eeabfb2995449e591f7b95",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/docs/AIR_LUBRICATION_FRONTIER.md"
+      },
+      "compatibility_command": "python development/verification/air-lubrication-frontier/run_air_lubrication_frontier.py"
+    },
+    {
+      "old_path": "scripts/run_p381w1_n06_refreeze.py",
+      "new_path": "development/verification/ice-channel-refreeze/run_p381w1_n06_refreeze.py",
+      "original": {
+        "path": "scripts/run_p381w1_n06_refreeze.py",
+        "git_mode": "100644",
+        "git_blob": "9e40991f4da2c436f45397474b4ff47d7f462a67",
+        "bytes": 36698,
+        "sha256": "6dee1e4a73dfa0aeafee1db12ee4a0165b3254aa12e2274bf42beaa2ec701d2a",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/scripts/run_p381w1_n06_refreeze.py"
+      },
+      "new_sha256": "0984f94b524d2c4548bfa708e2d8d26532e890629ed16974a8b2ef48a749f805",
+      "new_git_blob": "982db2bc76c6a095728c6f4be57789ee7f44ea11",
+      "source_dependencies": [
+        {
+          "path": "src/tensorlbm/_version.py",
+          "git_mode": "100644",
+          "git_blob": "493f7415d73d5d2a0875222a1c7296000935cccc",
+          "bytes": 22,
+          "sha256": "56b5e91c3bb77ab933c25fd65eba883419bdc5691cc94cb9dc840e8f4e3674eb",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/_version.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/__init__.py",
+          "git_mode": "100644",
+          "git_blob": "7a1112257eafb9f5e5910c065661c545344bfece",
+          "bytes": 3102,
+          "sha256": "81f71ba76ac8672ac048a0eeece49176685dfb1f0f42dca7c31aaf7c3989b30b",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/__init__.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/anchors.py",
+          "git_mode": "100644",
+          "git_blob": "fe62321a849141b25af0d292ad9bcd6df192463f",
+          "bytes": 6513,
+          "sha256": "72dc0b1a023bc1f8e59adfa0a5fd121936c353b79b70561ab1a4f634158bd22e",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/anchors.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/channel_flow.py",
+          "git_mode": "100644",
+          "git_blob": "9629f96538a5aa5c39d8ecfc8eeeafb1775dc9b6",
+          "bytes": 11631,
+          "sha256": "c28197297b19a39f473c53de0985a34554f84906a102eb8449552a4cb796f3bc",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/channel_flow.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/column.py",
+          "git_mode": "100644",
+          "git_blob": "f5138ccd7f5178e21b342e481bd38521b0354a8f",
+          "bytes": 10579,
+          "sha256": "fa7a11f29c907214a57712d059e4f2aa277adade2f23d8f53359c481f13d9636",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/column.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/constants.py",
+          "git_mode": "100644",
+          "git_blob": "71d5b927d006d640d901df66941863a991c1aafe",
+          "bytes": 3900,
+          "sha256": "a9271bad97bb26573ff7842fcb5a133c310cef6937cc5c908528b53c69e51983",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/constants.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/stefan.py",
+          "git_mode": "100644",
+          "git_blob": "4f31f4913f209df34fbdd9c705e86938cfb3310a",
+          "bytes": 7214,
+          "sha256": "3e90bd108a57d33e7a2974243539911b3398070114c5f261b6402728bcb44551",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/stefan.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/surface.py",
+          "git_mode": "100644",
+          "git_blob": "011d4f3e822e176eeb354115f27e938da04b6d08",
+          "bytes": 5273,
+          "sha256": "ce892e82fd1a2dfe7ac8c871235173570d4e3d2676b2327d0d65c4741046119d",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/surface.py"
+        },
+        {
+          "path": "src/tensorlbm/ice_channel_refreeze/window.py",
+          "git_mode": "100644",
+          "git_blob": "f19ed64a6a9633c2256d9838e3ac4aff7eaf70f9",
+          "bytes": 10719,
+          "sha256": "7b352b20aa859c32cde2989acab85d7ce574a523b2ebc87c5b96abc0f95c84b9",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/ice_channel_refreeze/window.py"
+        }
+      ],
+      "outputs": {
+        "OUT": "artifacts/p381w1_n06_refreeze",
+        "FIGS": "artifacts/p381w1_n06_refreeze/figures",
+        "DOCS": "docs"
+      },
+      "published_report": {
+        "path": "docs/P381W1_N06_ICE_CHANNEL_REFREEZE.md",
+        "git_mode": "100644",
+        "git_blob": "e265c93dd9b269c89d3b1dc7bbdba8ec5426dd2a",
+        "bytes": 8807,
+        "sha256": "b0953ba54bc35b68a6296cf878905c37e71b1bf97db640e3098e3cfe55d76a92",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/docs/P381W1_N06_ICE_CHANNEL_REFREEZE.md"
+      },
+      "compatibility_command": "python development/verification/ice-channel-refreeze/run_p381w1_n06_refreeze.py"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/docs/architecture/target_repository_layout.md"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/tools/check_repository_layout.py"
+    }
+  ],
+  "verification": {
+    "byte_parity": true,
+    "outside_checkout_import_parity": true,
+    "output_directory_parity": true,
+    "published_report_path_preserved": true,
+    "scientific_rerun": "Deferred during directory migration. Historical report verdicts retain their original scope."
+  },
+  "deferred_roots": [
+    "scripts/",
+    "models/"
+  ],
+  "concurrent_ci_collection_repair": {
+    "failing_draft_head": "72a78c4811ade15dc8d2a85de6eac82c932cfb26",
+    "failing_job": "https://github.com/cxs503/TensorLBM/actions/runs/53115859224/job/164479850584",
+    "originals": [
+      {
+        "path": "tests/test_theme-siteadapt-1231-0757-77_t11_wall_model_baseline.py",
+        "git_mode": "100644",
+        "git_blob": "67d1b439944c07d4b29631e22f0dc4e4e0803a6a",
+        "bytes": 3616,
+        "sha256": "511110dd32efd27be134089d2a7318facd51a8ccd38bf931bf65b41acb35abf0",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/tests/test_theme-siteadapt-1231-0757-77_t11_wall_model_baseline.py"
+      },
+      {
+        "path": "tests/test_theme_siteadapt_1230_0640_93_waste_closure.py",
+        "git_mode": "100644",
+        "git_blob": "36fc7b0a272453b929e08ef4374cdbeb32472ca7",
+        "bytes": 6661,
+        "sha256": "4631903322706795deba99fe2ca9d3955cffa449a8d412d75b1bb288f2e9ba43",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/tests/test_theme_siteadapt_1230_0640_93_waste_closure.py"
+      },
+      {
+        "path": "tools/suboff_accuracy/h2_run_case.py",
+        "git_mode": "100644",
+        "git_blob": "9dff0063a7d766b703782b6630b6d6f392264464",
+        "bytes": 5558,
+        "sha256": "3643500135d5696951a1fc4eb9e3cbcefc80b77ef5430bc5e8aa1e42a5fa342a",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/tools/suboff_accuracy/h2_run_case.py"
+      }
+    ],
+    "changes": [
+      "Load the real T11 tool by its tracked filename and resolve the analyzer both as a package and as a script.",
+      "Generate a stable pytest ID for each archived record from its repository-relative source and round."
+    ],
+    "tests_collected": 27,
+    "waste_closure_tests_passed": 23,
+    "remaining_failure": "T11 executed the existing command and failed before timestepping: No module named tensorlbm.suboff_wallmodel_cpu. No replacement executor or changed test threshold."
+  },
+  "cpu_compatibility": {
+    "torch": "2.15.0+cpu",
+    "installed_wheel_head": "72a78c4811ade15dc8d2a85de6eac82c932cfb26",
+    "legacy_modules": {
+      "lbm.collision.d3q27": "tensorlbm.verification.d3q27_spherical.collision.d3q27",
+      "lbm.boundary.spherical_force": "tensorlbm.verification.d3q27_spherical.boundary.spherical_force"
+    },
+    "legacy_import_test": "Both former names resolved to the exact same runtime modules as their canonical names. Wheel source bytes matched the candidate.",
+    "suboff_checkpoint": {
+      "path": "models/suboff_v0.3.pt",
+      "git_mode": "100644",
+      "git_blob": "63a422f55f4b3de519b3be8ac72409a1bf01db63",
+      "bytes": 15901363,
+      "sha256": "61292065f3878fcd6a98c4f7a73256c3e4542717646ae3f4027a6bda0f4c06d5",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/models/suboff_v0.3.pt"
+    },
+    "suboff_checkpoint_test": "Loaded weights only on CPU, strictly matched all 62 encoder and 35 decoder tensors, and checked tensor finiteness.",
+    "suboff_original_inference": "Not run because the original suboff8 pressure and three velocity snapshot sets are unavailable."
+  }
+}

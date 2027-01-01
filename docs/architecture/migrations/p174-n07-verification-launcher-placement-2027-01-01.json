@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "observed_main": "3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a",
+  "observed_main_tree": "b2bdea5829c68ebef86121eed57a6bab19fa37ee",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 60,
+  "entries": [
+    {
+      "old_path": "scripts/p174_n07_verification.py",
+      "new_path": "development/verification/p174-n07-von-neumann/p174_n07_verification.py",
+      "original": {
+        "path": "scripts/p174_n07_verification.py",
+        "git_mode": "100644",
+        "git_blob": "2bc70dea2de0203ac64e9805dda40e0736f43976",
+        "bytes": 23343,
+        "sha256": "a25a118df01a7fd9fd206b43a4027f7a0c21cbbdf98619cabb58a822c1e7fefe",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/scripts/p174_n07_verification.py"
+      },
+      "new_git_blob": "3b1c159292a869cdf6f1538cb936b241623a74fe",
+      "new_sha256": "345656edcfd7bcf7c18898c9d92027f6faa58fd9bb9edad3aa355179d8ca7566",
+      "compatibility_command": "python3 development/verification/p174-n07-von-neumann/p174_n07_verification.py",
+      "tracked_dependencies": [
+        {
+          "path": "src/tensorlbm/von_neumann/d2q9_bgk.py",
+          "git_mode": "100644",
+          "git_blob": "75af4bc1f0d0ec172c6ff070751766e85c14a1d2",
+          "bytes": 7542,
+          "sha256": "8f0954a1b4331a2996997c011bcd5fe012654c2bd4c3075867cda591f6b049c7",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/von_neumann/d2q9_bgk.py"
+        },
+        {
+          "path": "src/tensorlbm/von_neumann/d2q9_mrt.py",
+          "git_mode": "100644",
+          "git_blob": "df4e185b38f3cca56018f181d9f191d373d51a12",
+          "bytes": 12781,
+          "sha256": "2d6c8ef12b8b079cef3a237c13757f61dab1e644423125c1e4b7cccbdec1c81f",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/von_neumann/d2q9_mrt.py"
+        },
+        {
+          "path": "src/tensorlbm/von_neumann/experimental.py",
+          "git_mode": "100644",
+          "git_blob": "5f9b8500e890ea156980d47d0eab7bcf86358909",
+          "bytes": 11620,
+          "sha256": "e5af242d2decf4152a125918b9d1f9e0b77384fee4ca986f161a51e451158e35",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/von_neumann/experimental.py"
+        },
+        {
+          "path": "src/tensorlbm/von_neumann/equivalent_equations.py",
+          "git_mode": "100644",
+          "git_blob": "eb772fa27d07dacb534bef6772cd2b969face47e",
+          "bytes": 6601,
+          "sha256": "c0f9f0f4710891933e5874f931775f592b915930a7b0d2d535d757ce7cd58f77",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/von_neumann/equivalent_equations.py"
+        },
+        {
+          "path": "src/tensorlbm/von_neumann/amplification.py",
+          "git_mode": "100644",
+          "git_blob": "a2e79b3dd37ee2f1313c4951fc0396c2f9afb896",
+          "bytes": 7269,
+          "sha256": "74fafd8a2493c2e1169521c4859120f407900d64365953cbd7a67cc52282825a",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/von_neumann/amplification.py"
+        },
+        {
+          "path": "src/tensorlbm/von_neumann/__init__.py",
+          "git_mode": "100644",
+          "git_blob": "f302ffe07417e26cb4b5dfea2d946fbbbf3291df",
+          "bytes": 1202,
+          "sha256": "f760cb8b822b613dfc750ed7995bf8fe064b8ccc0e15d61f6fab1b94650dd85f",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/src/tensorlbm/von_neumann/__init__.py"
+        }
+      ],
+      "runtime_dependencies": {
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "matplotlib": "3.10.8"
+      },
+      "output_directory": "artifacts/P174_N07/",
+      "published_report": "docs/P174_N07_stability_report.md"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/P174_N07_stability_report.md",
+      "git_mode": "100644",
+      "git_blob": "90a65b6ffb82f174ee35dcfedbd961d4bf9a08fc",
+      "bytes": 12353,
+      "sha256": "dca75d983f1cf973bc37c44a5b0698a9f94949d35073d126d9b2be2621d4165b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/docs/P174_N07_stability_report.md"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/docs/architecture/target_repository_layout.md"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/tools/check_repository_layout.py"
+    }
+  ],
+  "verification": {
+    "source_parity": "Reversing the two repository-relative path substitutions recovers the original source bytes and AST.",
+    "real_imports": "Both entry points ran through runpy from outside the checkout without invoking main. The five solver imports resolved to the same files under src/tensorlbm. NumPy, SciPy and matplotlib.pyplot were imported.",
+    "output_path": "Both entry points resolved and created the same ignored repository-relative directory. There are no tracked files under artifacts/P174_N07 in this tree.",
+    "published_links": "The report's new relative link resolves. The old link pins the original tracked launcher by commit.",
+    "scientific_rerun": "Not run in this directory migration. The historical report status remains historical.",
+    "original_machine_readable_results": "No original P174-N07 JSON or figures were found in the tracked output directory. Recovery is pending."
+  },
+  "deferred": {
+    "scripts/": "Remaining hardware, publication and campaign interfaces require individual dependency and compatibility checks.",
+    "models/": "The original SUBOFF weights and their strict-load runtime still need verification before retirement."
+  }
+}

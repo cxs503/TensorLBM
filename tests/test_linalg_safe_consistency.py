@@ -25,7 +25,6 @@ from tensorlbm.linalg_safe import (
     _inverse_f64_pure_torch,
     _rank_f64_pure_torch,
     _residual,
-    _singular_values_f64_pure_torch,
     inverse_f64,
     rank_f64,
 )
@@ -34,10 +33,9 @@ from tensorlbm.linalg_safe import (
 # Helpers
 # ---------------------------------------------------------------------------
 
-_EVIDENCE_DIR = Path(__file__).resolve().parents[2] / "evidence" / "theme-siteadapt-0101-0919-18"
-_EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
-
-_RESULTS_FILE = _EVIDENCE_DIR / "results.json"
+_RESULTS_FILE = (
+    Path(__file__).resolve().parents[1] / "docs/evidence/theme-siteadapt-0101-0919-18/results.json"
+)
 
 
 def _symmetric_relative_error(a: np.ndarray, b: np.ndarray) -> float:
@@ -69,6 +67,7 @@ def _generate_random_matrix(
 # D3Q19 MRT matrix tests
 # ---------------------------------------------------------------------------
 
+
 @pytest.fixture(scope="module")
 def mrt_matrix() -> np.ndarray:
     """Load the production D3Q19 MRT moment matrix."""
@@ -99,15 +98,9 @@ def test_inverse_pure_torch_vs_lapack_mrt(mrt_matrix: np.ndarray) -> None:
     residual_pure = _residual(mrt_matrix, pure)
     residual_torch = _residual(mrt_matrix, torch_inv)
 
-    assert rel_torch < 1e-12, (
-        f"pure-torch vs torch.linalg.inv sym_rel_err={rel_torch:.3e} > 1e-12"
-    )
-    assert rel_np < 1e-12, (
-        f"pure-torch vs np.linalg.inv sym_rel_err={rel_np:.3e} > 1e-12"
-    )
-    assert residual_pure < 1e-10, (
-        f"pure-torch identity residual={residual_pure:.3e} > 1e-10"
-    )
+    assert rel_torch < 1e-12, f"pure-torch vs torch.linalg.inv sym_rel_err={rel_torch:.3e} > 1e-12"
+    assert rel_np < 1e-12, f"pure-torch vs np.linalg.inv sym_rel_err={rel_np:.3e} > 1e-12"
+    assert residual_pure < 1e-10, f"pure-torch identity residual={residual_pure:.3e} > 1e-10"
     # LAPACK should be at least as good
     assert residual_torch <= residual_pure * 10, (
         f"LAPACK residual {residual_torch:.3e} unexpectedly worse than pure {residual_pure:.3e}"
@@ -125,9 +118,7 @@ def test_inverse_f64_returns_lapack_path_for_mrt(mrt_matrix: np.ndarray) -> None
 def test_rank_pure_torch_vs_lapack_mrt(mrt_matrix: np.ndarray) -> None:
     """Pure-torch rank of the D3Q19 MRT matrix vs LAPACK path."""
     pure_rank = _rank_f64_pure_torch(mrt_matrix)
-    torch_rank = int(
-        torch.linalg.matrix_rank(torch.tensor(mrt_matrix, dtype=torch.float64)).item()
-    )
+    torch_rank = int(torch.linalg.matrix_rank(torch.tensor(mrt_matrix, dtype=torch.float64)).item())
 
     assert pure_rank == torch_rank, (
         f"pure-torch rank={pure_rank} != torch.linalg.matrix_rank={torch_rank}"
@@ -137,9 +128,7 @@ def test_rank_pure_torch_vs_lapack_mrt(mrt_matrix: np.ndarray) -> None:
 def test_rank_f64_consistent_with_lapack_mrt(mrt_matrix: np.ndarray) -> None:
     """rank_f64 should return the same rank as torch.linalg.matrix_rank."""
     result = rank_f64(mrt_matrix)
-    expected = int(
-        torch.linalg.matrix_rank(torch.tensor(mrt_matrix, dtype=torch.float64)).item()
-    )
+    expected = int(torch.linalg.matrix_rank(torch.tensor(mrt_matrix, dtype=torch.float64)).item())
     assert result == expected, f"rank_f64={result} != expected={expected}"
 
 
@@ -149,8 +138,8 @@ def test_rank_f64_consistent_with_lapack_mrt(mrt_matrix: np.ndarray) -> None:
 
 # (n, cond_target, seed) for each arm
 _RANDOM_CASES = [
-    (19, 1e2, 100),   # well-conditioned
-    (19, 1e6, 101),   # moderate
+    (19, 1e2, 100),  # well-conditioned
+    (19, 1e6, 101),  # moderate
     (19, 1e10, 102),  # ill-conditioned
     (19, 1e14, 103),  # very ill-conditioned
     (19, 1e16, 104),  # near-singular
@@ -215,7 +204,8 @@ def test_inverse_pure_torch_vs_lapack_random(n: int, cond: float, seed: int) -> 
         f"sym_rel_err={rel_np:.3e} > {rel_threshold:.1e}"
     )
     assert residual_pure < res_threshold, (
-        f"cond={cond:.0e}: pure-torch identity residual={residual_pure:.3e} > {res_threshold:.1e}"
+        f"cond={cond:.0e}: pure-torch identity residual={residual_pure:.3e} > {res_threshold:.1e} "
+        f"(LAPACK residual={residual_torch:.3e})"
     )
 
 
@@ -224,9 +214,7 @@ def test_rank_pure_torch_vs_lapack_random(n: int, cond: float, seed: int) -> Non
     """Pure-torch rank vs LAPACK for random matrices at various condition numbers."""
     matrix = _generate_random_matrix(n, cond, seed)
     pure_rank = _rank_f64_pure_torch(matrix)
-    torch_rank = int(
-        torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64)).item()
-    )
+    torch_rank = int(torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64)).item())
 
     assert pure_rank == torch_rank, (
         f"cond={cond:.0e}: pure-torch rank={pure_rank} != torch.linalg.matrix_rank={torch_rank}"
@@ -238,30 +226,50 @@ def test_rank_f64_consistent_random(n: int, cond: float, seed: int) -> None:
     """rank_f64 should match torch.linalg.matrix_rank for random matrices."""
     matrix = _generate_random_matrix(n, cond, seed)
     result = rank_f64(matrix)
-    expected = int(
-        torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64)).item()
-    )
-    assert result == expected, (
-        f"cond={cond:.0e}: rank_f64={result} != expected={expected}"
-    )
+    expected = int(torch.linalg.matrix_rank(torch.tensor(matrix, dtype=torch.float64)).item())
+    assert result == expected, f"cond={cond:.0e}: rank_f64={result} != expected={expected}"
 
 
 # ---------------------------------------------------------------------------
 # Additional edge cases
 # ---------------------------------------------------------------------------
 
+
 def test_inverse_pure_torch_identity_matrix() -> None:
     """Pure-torch inverse of identity should be identity."""
-    I = np.eye(19, dtype=np.float64)
-    result = _inverse_f64_pure_torch(I)
-    np.testing.assert_allclose(result, I, rtol=1e-14, atol=0.0)
+    identity = np.eye(19, dtype=np.float64)
+    result = _inverse_f64_pure_torch(identity)
+    np.testing.assert_allclose(result, identity, rtol=1e-14, atol=0.0)
 
 
 def test_inverse_pure_torch_diagonal_matrix() -> None:
     """Pure-torch inverse of diagonal matrix should be element-wise reciprocal."""
-    diag = np.diag(np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0,
-                              11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0],
-                             dtype=np.float64))
+    diag = np.diag(
+        np.array(
+            [
+                1.0,
+                2.0,
+                3.0,
+                4.0,
+                5.0,
+                6.0,
+                7.0,
+                8.0,
+                9.0,
+                10.0,
+                11.0,
+                12.0,
+                13.0,
+                14.0,
+                15.0,
+                16.0,
+                17.0,
+                18.0,
+                19.0,
+            ],
+            dtype=np.float64,
+        )
+    )
     expected = np.diag(1.0 / np.diag(diag))
     result = _inverse_f64_pure_torch(diag)
     np.testing.assert_allclose(result, expected, rtol=1e-14, atol=0.0)
@@ -284,12 +292,16 @@ def test_rank_pure_torch_full_rank() -> None:
 # Results summary
 # ---------------------------------------------------------------------------
 
-def test_results_json_is_writable() -> None:
-    """Smoke test: the results JSON file can be written."""
-    sample = {
-        "task_key": "theme-siteadapt-0101-0919-18",
-        "test_count": 24,
-        "pass_count": 24,
-    }
-    _RESULTS_FILE.write_text(json.dumps(sample, indent=2))
-    assert _RESULTS_FILE.exists()
+
+def test_archived_results_are_readable_and_copyable(tmp_path: Path) -> None:
+    """Keep the original evidence read-only while testing a local copy."""
+    archived = _RESULTS_FILE.read_bytes()
+    destination = tmp_path / "results.json"
+    destination.write_bytes(archived)
+    receipt = json.loads(destination.read_bytes())
+
+    assert receipt["task_key"] == "theme-siteadapt-0101-0919-18"
+    assert receipt["mission"] == "m37845"
+    assert receipt["tests"]["mrt_inverse"]["rank_pure"] == 19
+    assert receipt["tests"]["mrt_inverse"]["rank_torch"] == 19
+    assert destination.read_bytes() == _RESULTS_FILE.read_bytes() == archived

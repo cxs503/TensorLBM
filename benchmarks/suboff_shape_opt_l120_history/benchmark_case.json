@@ -1,19 +1,25 @@
 {
-  "scope": "Archived SUBOFF shape optimization, force-history and timing results. The L=120 optimization and stable forward comparison completed. L=240 repeats are partial and do not establish a two-grid drag reduction.",
+  "scope": "Archived SUBOFF shape optimization, force-history and timing results. On the recorded L=120 samples, two later tail-window analyses reversed the original all-step drag-reduction direction. The archived L=240 repeats are partial, and current acceptance is not evaluated.",
   "criteria": {
     "recorded_l120_drag_reduction_percent": 0.307929,
     "l240_comparison": "blocked_incomplete_and_unstable",
-    "current_acceptance": "not_evaluated"
+    "current_acceptance": "not_evaluated",
+    "l120_offline_audit": "reported_all_step_mean_and_last_flow_through_mean_give_opposite_directions",
+    "l120_collector_correction": "uses_last_20_percent_tail_from_archived_force_history"
   },
   "source": [
     "examples/suboff_shape_opt_L120.sh",
     "tools/opt120_collect.py",
     "src/tensorlbm/suboff_ad.py",
-    "src/tensorlbm/suboff_fast_dist.py"
+    "src/tensorlbm/suboff_fast_dist.py",
+    "tools/theme-adapp-1231-2357-79_mean_cd_audit.py",
+    "tests/test_theme_adapp_1231_2347_74_mean_cd_fix.py"
   ],
   "config": [],
   "documentation": [
-    "docs/suboff_shape_opt_L120.md"
+    "docs/suboff_shape_opt_L120.md",
+    "docs/evidence/adapp_1231_2357_79/REPORT.md",
+    "docs/evidence/theme_adapp_1231_2347_74/REPORT.md"
   ],
   "reference_files": [],
   "results": [
@@ -32,6 +38,10 @@
     "docs/evidence/ad_opt120/eval_part_L240_baseline_r1.json",
     "docs/evidence/ad_opt120/eval_part_L240_baseline_r2.json",
     "docs/evidence/ad_opt120/jobs.json",
-    "docs/architecture/migrations/concurrent-ad-benchmark-evidence-2026-12-29.json"
+    "docs/architecture/migrations/concurrent-ad-benchmark-evidence-2026-12-29.json",
+    "docs/evidence/adapp_1231_2357_79/mean_cd_audit.json",
+    "docs/architecture/migrations/suboff-l120-mean-cd-audit-intake-2027-01-01.json",
+    "docs/evidence/theme_adapp_1231_2347_74/mean_cd_fix.json",
+    "docs/architecture/migrations/concurrent-claim-and-evidence-intake-2027-01-01.json"
   ]
 }

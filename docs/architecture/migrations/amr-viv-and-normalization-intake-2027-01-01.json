@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "observed_main": "ceab3510e6de63b41ea162064f96a1e336bdce34",
+  "observed_main_tree": "5f81f410e31f5cbce5d0bb8de4a0bd8e5bfe8f99",
+  "preceding_draft_head": "f54cbc687f02b13b2112dcb9a1e0395cb8231bfa",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_counts": {
+    "main": 73,
+    "previous_draft": 56,
+    "candidate": 54
+  },
+  "launchers": [
+    {
+      "original": {
+        "path": "scripts/p387w2_n05_two_level_gates.py",
+        "git_mode": "100644",
+        "git_blob": "1b0a5210caac44ed338f613faf4d94f90383c47e",
+        "bytes": 9758,
+        "sha256": "0fafb65fa901f479be4ab3e232fd9df937250212e9f5322f217e4181e59f73a9",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/scripts/p387w2_n05_two_level_gates.py"
+      },
+      "new_path": "benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py",
+      "new_git_blob": "da9a91e80bdc32d99c7b98c7afc6845fb6c3a629",
+      "new_sha256": "d2ce24fcade42e7b86434324af62dd4af5ed10baaf4db36a57ee3f887f914a1d",
+      "original_output_paths": [
+        "artifacts/p387w2_n05_gates.json",
+        "figures/p387w2_n05/"
+      ],
+      "canonical_dependencies": [
+        {
+          "path": "src/tensorlbm/two_level_gates.py",
+          "git_mode": "100644",
+          "git_blob": "ca2cead98834ac1ee5bd9c5778e424c3d791062d",
+          "bytes": 25267,
+          "sha256": "2f6b6983cc21494df0aed8ecf0e7b258939fc99cd777b18b7e5d3ef490e65031",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/src/tensorlbm/two_level_gates.py"
+        },
+        {
+          "path": "src/tensorlbm/two_level_amr2d.py",
+          "git_mode": "100644",
+          "git_blob": "39071498e01cc3e6536d9ee55140ad0f500137f9",
+          "bytes": 31792,
+          "sha256": "46e73cc3e6347698faa72d4c227ec5663906f48662282fda44a854b6ea846f93",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/src/tensorlbm/two_level_amr2d.py"
+        }
+      ],
+      "compatibility_command": "python benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py --help"
+    },
+    {
+      "original": {
+        "path": "scripts/p41_w3_n03_campaign.py",
+        "git_mode": "100644",
+        "git_blob": "2afc0a7a8567d40d874aad9c5f62c887da6a1c5f",
+        "bytes": 10428,
+        "sha256": "ce9436790d38bbf03fb2211be8d725b60a9768f02060db3f919b25c2564fc153",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/scripts/p41_w3_n03_campaign.py"
+      },
+      "new_path": "development/verification/p41-w3-n03/p41_w3_n03_campaign.py",
+      "new_git_blob": "4be36381e770f3f2b2bc10531f3c57fa7c8ef1a1",
+      "new_sha256": "d7d7748f4a6156be24a210c5a887578a9746ce332373c9d83d0bc120e7dad07f",
+      "original_output_paths": [
+        "artifacts/p41_w3_n03/",
+        "docs/figures/"
+      ],
+      "canonical_dependencies": [
+        {
+          "path": "src/tensorlbm/non_newtonian/__init__.py",
+          "git_mode": "100644",
+          "git_blob": "c69a7d842ae6583f50cc97588f386febf349f988",
+          "bytes": 2225,
+          "sha256": "c72555563e1e268909a381e349d11edefc3efbb8401e57d1398730b8c5064ec1",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/src/tensorlbm/non_newtonian/__init__.py"
+        },
+        {
+          "path": "src/tensorlbm/viv_lockin.py",
+          "git_mode": "100644",
+          "git_blob": "da04224c2edea78cfd14b895e254d7b377f6ee23",
+          "bytes": 11489,
+          "sha256": "9b1eddfc84de63f5fc3ff841c64b94defb03109ec83350dc5b8768dd971e8f01",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/src/tensorlbm/viv_lockin.py"
+        }
+      ],
+      "compatibility_command": "python development/verification/p41-w3-n03/p41_w3_n03_campaign.py"
+    }
+  ],
+  "historical_evidence": [
+    {
+      "kind": "proposal",
+      "original": {
+        "path": "docs/suboff_accuracy/X335_fastpath_ct_fix.json",
+        "git_mode": "100644",
+        "git_blob": "dec23360c7fafa953144e2be992e616bab96d86d",
+        "bytes": 981,
+        "sha256": "b93d13644bc0e172cccd5691dc1b103a5ea92f493ed72da6f9f14d177b1ee1cd",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/docs/suboff_accuracy/X335_fastpath_ct_fix.json"
+      },
+      "report": {
+        "path": "docs/suboff_accuracy/X335_fastpath_ct_fix.md",
+        "git_mode": "100644",
+        "git_blob": "cda8f5542766e6165627d88165034ded3742ea19",
+        "bytes": 4729,
+        "sha256": "0aae8c7b874e152d37a287062b421bb8cc5a3523f688b3900388c26f89b8457d",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/docs/suboff_accuracy/X335_fastpath_ct_fix.md"
+      },
+      "owner_manifest": "benchmarks/suboff_drag_normalization_ad_history/benchmark_case.json",
+      "recorded_solver_steps": 0,
+      "recorded_patch_applicability": "not_asserted"
+    },
+    {
+      "kind": "audit",
+      "original": {
+        "path": "docs/suboff_accuracy/X340_verify_x335.json",
+        "git_mode": "100644",
+        "git_blob": "6aa24f704044bb68ffc49d4101ec568a344c6cf8",
+        "bytes": 5472,
+        "sha256": "d536f67b62ae44e5b402a857032d6991928feca5ae03032cafe0ebbd453c9026",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/docs/suboff_accuracy/X340_verify_x335.json"
+      },
+      "report": {
+        "path": "docs/suboff_accuracy/X340_verify_x335.md",
+        "git_mode": "100644",
+        "git_blob": "8ccf1b62c8d5542d05dffcaccc9c6eb04adf1666",
+        "bytes": 4377,
+        "sha256": "ab1d0396be2b9448d960cdb846e01c822303b93436757b2d7597fc7427b1d87c",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/docs/suboff_accuracy/X340_verify_x335.md"
+      },
+      "owner_manifest": "benchmarks/suboff_drag_normalization_ad_history/benchmark_case.json",
+      "recorded_solver_steps": 0,
+      "recorded_patch_applicability": "both_unapplicable"
+    }
+  ],
+  "existing_root_repair": {
+    "original": {
+      "path": "CLAIMS_DRAFT.md",
+      "git_mode": "100644",
+      "git_blob": "8513882b54b64cbf816501c45e645581d02c8df8",
+      "bytes": 650,
+      "sha256": "13579e6e0ba8bf7d5681ed431a968acdf8003839d275adf29840680b906ef1c6",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/CLAIMS_DRAFT.md"
+    },
+    "draft_path": "development/missions/m37747/claims/CLAIMS_DRAFT.md",
+    "original_bytes_match": true,
+    "failing_governance_job": "https://github.com/cxs503/TensorLBM/actions/runs/53129314574/job/164521949168"
+  },
+  "preserved_figures": [
+    {
+      "path": "docs/figures/p41_w3_n03_viv_lockin.png",
+      "git_mode": "100644",
+      "git_blob": "62700f14206a89b237ac697b3dc0f6999012f474",
+      "bytes": 92816,
+      "sha256": "4e79044e4de5c2580cbfb5537cfb223b31aee229e990240b72be0abe87e06762",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/docs/figures/p41_w3_n03_viv_lockin.png"
+    },
+    {
+      "path": "docs/figures/p41_w3_n03_nonnewtonian.png",
+      "git_mode": "100644",
+      "git_blob": "ab9c5e32f64e8d3b4e5ac761fc15a391d3fbc672",
+      "bytes": 190939,
+      "sha256": "dabdb97a0c400348ab65555991cc174bab9fffc81a91c20905ebe8a2190df3c9",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/ceab3510e6de63b41ea162064f96a1e336bdce34/docs/figures/p41_w3_n03_nonnewtonian.png"
+    }
+  ],
+  "current_source_replay": "No solver timesteps or scientific rerun were performed.",
+  "scientific_acceptance": "not_evaluated",
+  "retained_roots": {
+    "models/": "Original SUBOFF inference snapshots are still required.",
+    "scripts/": "Existing drivers such as S0 retain current paths while their active inventory and report callers are reviewed."
+  }
+}

@@ -43,3 +43,14 @@ GPU campaigns require their original local inputs and runtime environment.
 The [Re1M pilot](tools/run_suboff_mixed_precision_re1m_pilot.sh) and the V40–V44
 queue commands live with the case. The [queue migration ledger](../../docs/architecture/migrations/suboff-mixed-precision-queue-placement-2026-12-29.json)
 lists the old commands, required admission inputs and destination paths.
+
+The [Re2M–Re4M certificate launcher](tools/run_suboff_exact_weight_viscosity_certificates.sh)
+takes the predecessor audit PID. The [Re8M–physical Reynolds launcher](tools/run_suboff_high_re_viscosity_frontier.sh)
+takes the Re4M certificate PID. Both reject an unrelated running process before
+starting the shared viscosity audit. The [launcher placement ledger](../../docs/architecture/migrations/suboff-viscosity-certificate-launchers-2027-01-01.json)
+records the former paths, process dependencies and shell-level checks.
+
+The [V37-to-Re2M launcher](tools/run_suboff_v37_then_re2m.sh) checks the
+predecessor process and published run's health criteria before queueing
+the Re2M run. The [migration ledger](../../docs/architecture/migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
+records the original command, prerequisite results, and runtime limits.

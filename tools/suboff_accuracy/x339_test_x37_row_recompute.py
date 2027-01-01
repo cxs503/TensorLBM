@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from x339_x37_row_recompute import (
+from .x339_x37_row_recompute import (
     ANCHOR_ROW_INDEX,
     CITED_SEG,
     CITED_TOTAL_H,

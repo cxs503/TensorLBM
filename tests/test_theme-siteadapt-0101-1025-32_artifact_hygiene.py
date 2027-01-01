@@ -5,9 +5,9 @@ large-file skipping, unpack md5 verification, tamper detection,
 empty-increment idempotency, removed-file bookkeeping, and the CLI.
 All tests run on container CPU in seconds; no network, no torch.
 """
+
 import importlib.util
 import json
-import os
 import subprocess
 import sys
 import tarfile
@@ -44,15 +44,17 @@ def test_pack_full_then_incremental(tmp_path):
     _write(work / "sub" / "c.txt", "gamma")
 
     man = str(tmp_path / "man.json")
-    rep1 = AH.pack(str(work), man, str(tmp_path / "p1.tar"), str(tmp_path / "r1.json"),
-                    max_file_bytes=1 << 20)
+    rep1 = AH.pack(
+        str(work), man, str(tmp_path / "p1.tar"), str(tmp_path / "r1.json"), max_file_bytes=1 << 20
+    )
     assert rep1["tar_file_count"] == 3
     assert rep1["packed"] == ["a.txt", "b.txt", "sub/c.txt"]
     assert rep1["unchanged_count"] == 0
 
     _write(work / "b.txt", "beta-CHANGED")
-    rep2 = AH.pack(str(work), man, str(tmp_path / "p2.tar"), str(tmp_path / "r2.json"),
-                   max_file_bytes=1 << 20)
+    rep2 = AH.pack(
+        str(work), man, str(tmp_path / "p2.tar"), str(tmp_path / "r2.json"), max_file_bytes=1 << 20
+    )
     assert rep2["tar_file_count"] == 1
     assert rep2["packed"] == ["b.txt"]
     assert rep2["unchanged_count"] == 2
@@ -65,8 +67,9 @@ def test_skip_large_files(tmp_path):
     _write(work / "big.bin", "y" * 500)
 
     man = str(tmp_path / "man.json")
-    rep = AH.pack(str(work), man, str(tmp_path / "p.tar"), str(tmp_path / "r.json"),
-                  max_file_bytes=100)
+    rep = AH.pack(
+        str(work), man, str(tmp_path / "p.tar"), str(tmp_path / "r.json"), max_file_bytes=100
+    )
     assert rep["skipped_large"] == ["big.bin"]
     assert rep["packed"] == ["small.txt"]
     assert _tar_names(str(tmp_path / "p.tar")) == ["small.txt"]
@@ -82,12 +85,14 @@ def test_unpack_verifies_all_files(tmp_path):
     _write(work / "sub" / "c.txt", "gamma")
 
     man = str(tmp_path / "man.json")
-    AH.pack(str(work), man, str(tmp_path / "p.tar"), str(tmp_path / "r.json"),
-            max_file_bytes=1 << 20)
+    AH.pack(
+        str(work), man, str(tmp_path / "p.tar"), str(tmp_path / "r.json"), max_file_bytes=1 << 20
+    )
 
     dest = tmp_path / "dest"
-    res = AH.unpack(str(tmp_path / "p.tar"), str(tmp_path / "r.json"),
-                   str(dest), str(tmp_path / "dman.json"))
+    res = AH.unpack(
+        str(tmp_path / "p.tar"), str(tmp_path / "r.json"), str(dest), str(tmp_path / "dman.json")
+    )
     assert res["ok"] is True
     assert res["mismatch"] == []
     assert res["verified"] == ["a.txt", "sub/c.txt"]
@@ -101,16 +106,18 @@ def test_unpack_detects_tampered_md5(tmp_path):
     _write(work / "b.txt", "beta")
 
     man = str(tmp_path / "man.json")
-    AH.pack(str(work), man, str(tmp_path / "p.tar"), str(tmp_path / "r.json"),
-            max_file_bytes=1 << 20)
+    AH.pack(
+        str(work), man, str(tmp_path / "p.tar"), str(tmp_path / "r.json"), max_file_bytes=1 << 20
+    )
 
     rep_path = Path(tmp_path / "r.json")
     rep = json.loads(rep_path.read_text(encoding="utf-8"))
     rep["packed_md5"]["a.txt"] = "0" * 32  # tamper
     rep_path.write_text(json.dumps(rep), encoding="utf-8")
 
-    res = AH.unpack(str(tmp_path / "p.tar"), str(rep_path),
-                    str(tmp_path / "dest"), str(tmp_path / "dman.json"))
+    res = AH.unpack(
+        str(tmp_path / "p.tar"), str(rep_path), str(tmp_path / "dest"), str(tmp_path / "dman.json")
+    )
     assert res["ok"] is False
     assert res["mismatch"] == ["a.txt"]
     assert res["verified"] == ["b.txt"]
@@ -121,10 +128,12 @@ def test_empty_increment_is_idempotent(tmp_path):
     _write(work / "a.txt", "alpha")
 
     man = str(tmp_path / "man.json")
-    AH.pack(str(work), man, str(tmp_path / "p1.tar"), str(tmp_path / "r1.json"),
-            max_file_bytes=1 << 20)
-    rep2 = AH.pack(str(work), man, str(tmp_path / "p2.tar"), str(tmp_path / "r2.json"),
-                   max_file_bytes=1 << 20)
+    AH.pack(
+        str(work), man, str(tmp_path / "p1.tar"), str(tmp_path / "r1.json"), max_file_bytes=1 << 20
+    )
+    rep2 = AH.pack(
+        str(work), man, str(tmp_path / "p2.tar"), str(tmp_path / "r2.json"), max_file_bytes=1 << 20
+    )
     assert rep2["tar_file_count"] == 0
     assert rep2["packed"] == []
     assert rep2["unchanged_count"] == 1
@@ -138,11 +147,13 @@ def test_removed_files_tracked(tmp_path):
     _write(work / "gone.txt", "temp")
 
     man = str(tmp_path / "man.json")
-    AH.pack(str(work), man, str(tmp_path / "p1.tar"), str(tmp_path / "r1.json"),
-            max_file_bytes=1 << 20)
+    AH.pack(
+        str(work), man, str(tmp_path / "p1.tar"), str(tmp_path / "r1.json"), max_file_bytes=1 << 20
+    )
     (work / "gone.txt").unlink()
-    rep2 = AH.pack(str(work), man, str(tmp_path / "p2.tar"), str(tmp_path / "r2.json"),
-                   max_file_bytes=1 << 20)
+    rep2 = AH.pack(
+        str(work), man, str(tmp_path / "p2.tar"), str(tmp_path / "r2.json"), max_file_bytes=1 << 20
+    )
     assert rep2["removed"] == ["gone.txt"]
     assert rep2["packed"] == []
     man_data = json.loads(Path(man).read_text(encoding="utf-8"))
@@ -158,19 +169,44 @@ def test_cli_roundtrip(tmp_path):
     rep = tmp_path / "r.json"
 
     r1 = subprocess.run(
-        [sys.executable, str(TOOL), "pack", "--work", str(work),
-         "--manifest", str(man), "--out", str(p_tar), "--report", str(rep)],
-        capture_output=True, text=True)
+        [
+            sys.executable,
+            str(TOOL),
+            "pack",
+            "--work",
+            str(work),
+            "--manifest",
+            str(man),
+            "--out",
+            str(p_tar),
+            "--report",
+            str(rep),
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert r1.returncode == 0, r1.stderr
     out1 = json.loads(r1.stdout)
     assert out1["tar_file_count"] == 1
 
     dest = tmp_path / "dest"
     r2 = subprocess.run(
-        [sys.executable, str(TOOL), "unpack", "--pack", str(p_tar),
-         "--report", str(rep), "--dest", str(dest),
-         "--manifest", str(tmp_path / "dman.json")],
-        capture_output=True, text=True)
+        [
+            sys.executable,
+            str(TOOL),
+            "unpack",
+            "--pack",
+            str(p_tar),
+            "--report",
+            str(rep),
+            "--dest",
+            str(dest),
+            "--manifest",
+            str(tmp_path / "dman.json"),
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert r2.returncode == 0, r2.stderr
     out2 = json.loads(r2.stdout)
     assert out2["ok"] is True
@@ -185,17 +221,43 @@ def test_cli_unpack_tamper_exit_code(tmp_path):
     rep_path = tmp_path / "r.json"
 
     subprocess.run(
-        [sys.executable, str(TOOL), "pack", "--work", str(work),
-         "--manifest", str(man), "--out", str(p_tar), "--report", str(rep_path)],
-        capture_output=True, text=True, check=True)
+        [
+            sys.executable,
+            str(TOOL),
+            "pack",
+            "--work",
+            str(work),
+            "--manifest",
+            str(man),
+            "--out",
+            str(p_tar),
+            "--report",
+            str(rep_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     rep = json.loads(rep_path.read_text(encoding="utf-8"))
     rep["packed_md5"]["a.txt"] = "f" * 32
     rep_path.write_text(json.dumps(rep), encoding="utf-8")
 
     r = subprocess.run(
-        [sys.executable, str(TOOL), "unpack", "--pack", str(p_tar),
-         "--report", str(rep_path), "--dest", str(tmp_path / "dest"),
-         "--manifest", str(tmp_path / "dman.json")],
-        capture_output=True, text=True)
+        [
+            sys.executable,
+            str(TOOL),
+            "unpack",
+            "--pack",
+            str(p_tar),
+            "--report",
+            str(rep_path),
+            "--dest",
+            str(tmp_path / "dest"),
+            "--manifest",
+            str(tmp_path / "dman.json"),
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert r.returncode == 3
     assert json.loads(r.stdout)["ok"] is False

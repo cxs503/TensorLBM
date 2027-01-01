@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "observed_main": "e822b46d8916a684373782dd3d8b17d1b9e3bf60",
+  "observed_main_tree": "7cb89e4dd78d1e8453159b16c611a18c4ad9e2e5",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 52,
+  "m4_driver": {
+    "original": {
+      "path": "scripts/m4_dd_validation.py",
+      "git_mode": "100644",
+      "git_blob": "97c2cdf602fa587f00d586c1a6bc33f18e41f15f",
+      "bytes": 13407,
+      "sha256": "0475bcccb2e495c825278e5391ecd59640d57df77297ea5228f011e633176fab",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/scripts/m4_dd_validation.py"
+    },
+    "destination": {
+      "path": "development/verification/sdaa-hardware/domain-decomposition/m4_dd_validation.py",
+      "git_mode": "100644",
+      "git_blob": "eef523c651a0aecc5d40f6a2a32f211f290f66a6",
+      "bytes": 13462,
+      "sha256": "2c20adf64aa908ff0bf71df9a55ff65e93c722c7657cdbec7306741111749cc1"
+    },
+    "entry_point": "python development/verification/sdaa-hardware/domain-decomposition/m4_dd_validation.py --help",
+    "dependencies": [
+      "PyTorch",
+      "src/tensorlbm/domain_decomposition.py",
+      "src/tensorlbm/d3q19.py"
+    ],
+    "default_output": "outputs/sdaa/hardware/domain-decomposition/m4_dd.json",
+    "public_manual": "docs/domain_decomposition.md",
+    "case_id": "campaign:m4_domain_decomposition_cpu_history",
+    "historical_cpu_result": {
+      "path": "development/verification/sdaa-hardware/domain-decomposition/m4_dd.json",
+      "git_mode": "100644",
+      "git_blob": "74200ef8ce53479ad9198d8e237465118e2ed2a6",
+      "bytes": 2123,
+      "sha256": "ff433b6ed0360c9999172615d90fdc98f83a5b1768d8e0f6e1dda0afe8fe1400",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/development/verification/sdaa-hardware/domain-decomposition/m4_dd.json"
+    },
+    "local_compatibility": "Original and relocated normalized AST, imports, D3Q19 constants and --help output match. No M4 solver steps or timing runs were executed."
+  },
+  "ppn4_intake": {
+    "pr": 4767,
+    "case_id": "campaign:suboff_multinode_ppn4_container_history",
+    "archived_assets": [
+      {
+        "path": "benchmarks/theme-siteadapt-0101-1234-60_ladder_ppn4_smoke.py",
+        "git_mode": "100644",
+        "git_blob": "7c9f6eb836b7e10a61087e41ad1d557b8271a396",
+        "bytes": 9870,
+        "sha256": "d5f8d2cf4d350a897d0f1230d7700215dc751f7f35bd3dc1a24a5b94863c52f7",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/benchmarks/theme-siteadapt-0101-1234-60_ladder_ppn4_smoke.py"
+      },
+      {
+        "path": "tests/test_theme-siteadapt-0101-1234-60_ladder_ppn4.py",
+        "git_mode": "100644",
+        "git_blob": "db80bb15cc2c9fc1568cac781d31ed66f7a2f36e",
+        "bytes": 4452,
+        "sha256": "453bb5ea969f1eb6c9fd96d0834e26faabf4790e267972ef9c646a28cb2fb014",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/tests/test_theme-siteadapt-0101-1234-60_ladder_ppn4.py"
+      },
+      {
+        "path": "docs/evidence/theme-siteadapt-0101-1234-60/README.md",
+        "git_mode": "100644",
+        "git_blob": "8d2c8c99831602b654dd023951d37b3fabeccf10",
+        "bytes": 2883,
+        "sha256": "034d07229c96084cddfecb638ea39c0911c114b6344eae92e68215ba94e4c433",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/docs/evidence/theme-siteadapt-0101-1234-60/README.md"
+      },
+      {
+        "path": "docs/evidence/theme-siteadapt-0101-1234-60/results.json",
+        "git_mode": "100644",
+        "git_blob": "edd0e5e540dac74627a15c5d556f4ea4d3c82525",
+        "bytes": 2471,
+        "sha256": "50749939da929163282e29ae09b807eded6c41a02de88daae4c9e2db500a5893",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/docs/evidence/theme-siteadapt-0101-1234-60/results.json"
+      }
+    ],
+    "scope": "Original local L=12 receipt, eight steps at PPN=1 and PPN=4. The archived relative fx difference is 7.322533519152584e-07. No new solver run or cluster acceptance."
+  },
+  "root_claim": {
+    "original": {
+      "path": "CLAIMS_DRAFT.md",
+      "git_mode": "100644",
+      "git_blob": "8513882b54b64cbf816501c45e645581d02c8df8",
+      "bytes": 650,
+      "sha256": "13579e6e0ba8bf7d5681ed431a968acdf8003839d275adf29840680b906ef1c6",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/e822b46d8916a684373782dd3d8b17d1b9e3bf60/CLAIMS_DRAFT.md"
+    },
+    "destination": "development/missions/m37747/claims/CLAIMS_DRAFT.md",
+    "failed_main_check": "https://github.com/cxs503/TensorLBM/actions/runs/53147400306/job/164578661028"
+  },
+  "retained_roots_and_paths": {
+    "scripts": "Remaining callers require compatibility checks. Gallium diagnostic and its public example both import examples/benchmark_gallium_melting.py, absent from observed main; no substitute was introduced.",
+    "models": "Original SUBOFF input snapshots remain unavailable for the published inference example."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

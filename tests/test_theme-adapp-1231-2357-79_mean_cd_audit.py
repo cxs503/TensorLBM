@@ -17,16 +17,13 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import statistics
 import sys
 from pathlib import Path
 
 import pytest
 
-TOOL = (
-    Path(__file__).resolve().parents[1]
-    / "tools"
-    / "theme-adapp-1231-2357-79_mean_cd_audit.py"
-)
+TOOL = Path(__file__).resolve().parents[1] / "tools" / "theme-adapp-1231-2357-79_mean_cd_audit.py"
 SPEC = importlib.util.spec_from_file_location("theme_adapp_1231_2357_79_tool", TOOL)
 assert SPEC is not None and SPEC.loader is not None
 MOD = importlib.util.module_from_spec(SPEC)
@@ -97,7 +94,9 @@ def test_negative_control_tail_window_perturbation_changes_converged_cd() -> Non
 
 def test_schema_and_evidence_are_written() -> None:
     """The audit writes its evidence JSON (zero hand-copied numbers)."""
-    out = Path(__file__).resolve().parents[1] / "docs/evidence/adapp_1231_2357_79/mean_cd_audit.json"
+    out = (
+        Path(__file__).resolve().parents[1] / "docs/evidence/adapp_1231_2357_79/mean_cd_audit.json"
+    )
     assert out.exists()
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["L"] == 120

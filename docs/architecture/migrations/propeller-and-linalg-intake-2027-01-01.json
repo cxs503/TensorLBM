@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "observed_main": "cf973eb0183d6772ac06d758ae6ea63d9ba25d67",
+  "observed_main_tree": "e1990bf31c93be478a1ef72a88feddc0db14c605",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 53,
+  "propeller_launcher": {
+    "original": {
+      "path": "scripts/p367seed_n08_propeller_ice_milling.py",
+      "git_mode": "100644",
+      "git_blob": "749ca1d8ff206fc104bb3c4b1d688b6200d7c6e3",
+      "bytes": 25802,
+      "sha256": "a04f8c873de90bb82f35144f036280dce9651e7873c924161ce4e7b1ac228ce4",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/scripts/p367seed_n08_propeller_ice_milling.py"
+    },
+    "destination": {
+      "path": "development/verification/p367seed-n08/p367seed_n08_propeller_ice_milling.py",
+      "git_mode": "100644",
+      "git_blob": "df74500be29630054df8c60d4b61fd164ee4842c",
+      "bytes": 25892,
+      "sha256": "1fc833c2a639b4b5667310823113e3378762a2d59007825990993925f6016c7f"
+    },
+    "changes_to_launcher": "Only the two usage lines in the module docstring changed.",
+    "public_report": "docs/P367SEED_N08_PROPELLER_ICE_MILLING.md",
+    "entry_point": "PYTHONPATH=src python development/verification/p367seed-n08/p367seed_n08_propeller_ice_milling.py <case|assemble>",
+    "dependencies": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "Matplotlib for assemble",
+      "tensorlbm.propeller_ice_milling"
+    ],
+    "compatibility": "Both paths use the same CPU module, case settings and working-directory-relative artifacts/p367seed_n08/ output. Both were imported in a temporary directory without running any case.",
+    "missing_original_artifacts": "No tracked metrics.json, case histories or figure PNGs under artifacts/p367seed_n08/ on the observed main."
+  },
+  "claim_archives": [
+    {
+      "original": {
+        "path": "CLAIMS_DRAFT.md",
+        "git_mode": "100644",
+        "git_blob": "8513882b54b64cbf816501c45e645581d02c8df8",
+        "bytes": 650,
+        "sha256": "13579e6e0ba8bf7d5681ed431a968acdf8003839d275adf29840680b906ef1c6",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/CLAIMS_DRAFT.md"
+      },
+      "destination": "development/missions/m37747/claims/CLAIMS_DRAFT.md",
+      "byte_identical": true,
+      "main_layout_failure": "https://github.com/cxs503/TensorLBM/actions/runs/53140675172/job/164557487384"
+    },
+    {
+      "original": {
+        "path": "docs/evidence/theme-siteadapt-0101-0919-18/claims.md",
+        "git_mode": "100644",
+        "git_blob": "6b8a4cba14ce90142dea6f3577ec5223dd593eb6",
+        "bytes": 1865,
+        "sha256": "fb86a59d12eda15444702a382d80ae2c6953933b4b0290ff7b29a78f2d833f6f",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/docs/evidence/theme-siteadapt-0101-0919-18/claims.md"
+      },
+      "destination": "development/missions/m37845/claims/claims.md",
+      "byte_identical": true
+    }
+  ],
+  "published_assets": [
+    {
+      "original": {
+        "path": "docs/evidence/theme-siteadapt-0101-0919-18/README.md",
+        "git_mode": "100644",
+        "git_blob": "6509225d64f40f7b1753b1282d41773febd2a720",
+        "bytes": 1596,
+        "sha256": "1587f3d2513250e85f3ae6dffab0da405a1594dcba10e3b8f8374f22acd6e776",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/docs/evidence/theme-siteadapt-0101-0919-18/README.md"
+      },
+      "destination": "docs/evidence/theme-siteadapt-0101-0919-18/README.md",
+      "byte_identical": true,
+      "case_id": "campaign:d3q19_linalg_fallback_history",
+      "role": "documentation"
+    },
+    {
+      "original": {
+        "path": "docs/evidence/theme-siteadapt-0101-0919-18/results.json",
+        "git_mode": "100644",
+        "git_blob": "a775f4aeb77787d7e7b7ceab9738205dd2a1a1dc",
+        "bytes": 2524,
+        "sha256": "66c1dbf3701b55325e1d52f8c5dbfb8bd4bc562d9e7b8a09d2117e6dced238f2",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/docs/evidence/theme-siteadapt-0101-0919-18/results.json"
+      },
+      "destination": "docs/evidence/theme-siteadapt-0101-0919-18/results.json",
+      "byte_identical": true,
+      "case_id": "campaign:d3q19_linalg_fallback_history",
+      "role": "results"
+    },
+    {
+      "original": {
+        "path": "docs/suboff_accuracy/X341_fd_perturbation_rootcause.md",
+        "git_mode": "100644",
+        "git_blob": "4ce6cd75feb6f4a1f66685cb9ba46f5cf7ca3d91",
+        "bytes": 4220,
+        "sha256": "9d29449682b8b334091fc19c6cd50ef4941e9c2d72a2a6cdc4ee08d37dbadd81",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/docs/suboff_accuracy/X341_fd_perturbation_rootcause.md"
+      },
+      "destination": "docs/suboff_accuracy/X341_fd_perturbation_rootcause.md",
+      "byte_identical": true,
+      "case_id": "campaign:suboff_shape_optimization_history",
+      "role": "documentation"
+    },
+    {
+      "original": {
+        "path": "docs/suboff_accuracy/X341_fd_perturbation_rootcause.json",
+        "git_mode": "100644",
+        "git_blob": "a954b13c356ebded9bb3b17da0fa10154ae310da",
+        "bytes": 10297,
+        "sha256": "cc3c04bc61e01e4e4e7c3620a543781278bd38030d502ae3295a985902aa7a7e",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/docs/suboff_accuracy/X341_fd_perturbation_rootcause.json"
+      },
+      "destination": "docs/suboff_accuracy/X341_fd_perturbation_rootcause.json",
+      "byte_identical": true,
+      "case_id": "campaign:suboff_shape_optimization_history",
+      "role": "results"
+    },
+    {
+      "original": {
+        "path": "tools/suboff_accuracy/x341_fd_perturbation_rootcause.py",
+        "git_mode": "100644",
+        "git_blob": "9be6455fae316f0afbe3ffd978fe0e196b8d554c",
+        "bytes": 8994,
+        "sha256": "fa54c940208b9933e246d73a27a81e812beb1e5ea9115d0d1735a26835795729",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/tools/suboff_accuracy/x341_fd_perturbation_rootcause.py"
+      },
+      "destination": "tools/suboff_accuracy/x341_fd_perturbation_rootcause.py",
+      "byte_identical": true,
+      "case_id": "campaign:suboff_shape_optimization_history",
+      "role": "source"
+    },
+    {
+      "original": {
+        "path": "tools/suboff_accuracy/x341_test_fd_perturbation_rootcause.py",
+        "git_mode": "100644",
+        "git_blob": "4bfc73dfdd17a7aeb5031db39796c4314f6df241",
+        "bytes": 5100,
+        "sha256": "038f14bba07e1e12d17172199fff02a50ad245022dff4a44cf54d7090305e6e5",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/tools/suboff_accuracy/x341_test_fd_perturbation_rootcause.py"
+      },
+      "destination": "tools/suboff_accuracy/x341_test_fd_perturbation_rootcause.py",
+      "byte_identical": true,
+      "case_id": "campaign:suboff_shape_optimization_history",
+      "role": "source"
+    }
+  ],
+  "linalg_test": {
+    "original": {
+      "path": "tests/test_linalg_safe_consistency.py",
+      "git_mode": "100644",
+      "git_blob": "f9dce2fb6c6c7e86a3457002c3311b60c304734f",
+      "bytes": 11059,
+      "sha256": "2a1a6dc612290b446397d67a177a8c6970ef19502ac990411d2453f29c1128f5",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/cf973eb0183d6772ac06d758ae6ea63d9ba25d67/tests/test_linalg_safe_consistency.py"
+    },
+    "current": {
+      "path": "tests/test_linalg_safe_consistency.py",
+      "git_mode": "100644",
+      "git_blob": "0ade9762411952a2f58e1e35aa4e118cca8c5f10",
+      "bytes": 11524,
+      "sha256": "03b81b2b5b6bbd5f785609bcbb76c63d417510dce28b41d36408b7f03a34bb24"
+    },
+    "change": "Test reads the real archived receipt and copies it in pytest's temporary directory.",
+    "cpu_result": "23 passed, 1 failed. The near-singular matrix at condition 1e16, seed 104, exceeded the existing pure-torch identity residual threshold of 1.0 (observed 1.13427734375).",
+    "historical_pass_count": 24,
+    "current_acceptance": "not_evaluated"
+  },
+  "x341": {
+    "historical_result": "The archived audit attributes the m37853 AD/FD discrepancy to the FD perturbation center. For r_over_l, the archived finest-step relative error is 4.0484646960032913e-11 at the matching center 0.058343057176196034.",
+    "current_acceptance": "not_evaluated"
+  },
+  "retained_roots": {
+    "models": "Original inference inputs and acoustic replay evidence remain incomplete.",
+    "scripts": "Remaining live consumers require compatibility checks. The N01 wetting launcher resolves output through a checkout-relative parent and needs a separate path audit."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

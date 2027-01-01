@@ -109,7 +109,7 @@ halo.exchange_nccl(f_local, rank)
 4 卡 vs 单卡 L2 误差 < 1e-6：
 
 ```bash
-python scripts/m4_dd_validation.py --grid 32 16 16 --steps 20 --n-devices 4
+python development/verification/sdaa-hardware/domain-decomposition/m4_dd_validation.py --grid 32 16 16 --steps 20 --n-devices 4
 ```
 
 结果：
@@ -141,7 +141,7 @@ pytest tests/test_domain_decomposition.py -v
 - [历史 M4 记录](../development/verification/sdaa-hardware/domain-decomposition/m4_dd.json)：包含每卡设备证据和计时
 - 新运行输出：`outputs/sdaa/hardware/domain-decomposition/m4_dd.json`
 - `src/tensorlbm/domain_decomposition.py`: 核心实现
-- `scripts/m4_dd_validation.py`: 验证脚本
+- `development/verification/sdaa-hardware/domain-decomposition/m4_dd_validation.py`: 验证脚本
 - `tests/test_domain_decomposition.py`: 单元测试
 
 ## 限制

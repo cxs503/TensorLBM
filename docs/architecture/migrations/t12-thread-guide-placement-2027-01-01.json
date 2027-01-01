@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "observed_main": "797b29c0101956e41b4f900a2e77b20023185cc8",
+  "observed_main_tree": "95dfb98e227529973125d54aec7cdf65c71c12b1",
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 72,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "entries": [
+    {
+      "old_path": "scripts/theme-siteadapt-1231-2214-43_render_guide_table.py",
+      "new_path": "benchmarks/t12_cpu_thread_effect_history/render_guide_table.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "1e0886f2d3947cf2321a6c2f18676489c8ea53c1",
+        "bytes": 8085,
+        "sha256": "a67bca769e3c603f4f53865d51316057289c19fbeec4a9ead7eff6c07592aae0"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/797b29c0101956e41b4f900a2e77b20023185cc8/scripts/theme-siteadapt-1231-2214-43_render_guide_table.py",
+      "new_sha256": "230c25dc625656a77666a08b3a6a61fd0c4c244d7bfb160b50a3e80033b8771f",
+      "change_scope": "Only the help example path changes.",
+      "compatibility_command": "python3 benchmarks/t12_cpu_thread_effect_history/render_guide_table.py --json docs/evidence/theme-siteadapt-1231-2214-43_thread_scale_container.json --guide docs/theme-siteadapt-1231-2214-43_thread_numa_perf_guide.md"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/theme-siteadapt-1231-2214-43_thread_numa_perf_guide.md",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "c92e0a31894b4b4ea0ec2bf3230d9f11c5386882",
+        "bytes": 5233,
+        "sha256": "d822618fac4a21d0553cb47dc677a7428382bcff87abb51365d70a99fce2c99a"
+      }
+    },
+    {
+      "path": "tests/test_theme_siteadapt_1231_2214_43_thread_guide.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "1982c2635c88b6e97dacfee972840442f93721ad",
+        "bytes": 5327,
+        "sha256": "2f2286d0ca34bcc03c4fe4c92dcf899dfd548f44c8da07b1c794d684d4993b5d"
+      }
+    },
+    {
+      "path": "docs/architecture/migrations/benchmark-registry-unassigned-intake-2027-01-01.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "4e23f41b6c12fad26e3ec0d2ba99f0ea955c474c",
+        "bytes": 9903,
+        "sha256": "c80ab9e4c529f43c80795285558aaa7c9c9f446a96a77d47a4c7bb82eece904a"
+      }
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+        "bytes": 126690,
+        "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73"
+      }
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+        "bytes": 21221,
+        "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1"
+      }
+    },
+    {
+      "path": "benchmarks/t12_cpu_thread_effect_history/benchmark_case.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "882ffece5f0c4a75b1217de7f94c7dc71535ed66",
+        "bytes": 2673,
+        "sha256": "619e1176b17e623679f1bf1b0aa8945421be8215c3a3e0a048f1e00d419e6434"
+      }
+    }
+  ],
+  "archived_receipt": {
+    "path": "docs/evidence/theme-siteadapt-1231-2214-43_thread_scale_container.json",
+    "git_mode": "100644",
+    "git_blob": "0b08ef2c13053f6d96fcca867aa833e3c0b5e8f5",
+    "bytes": 18873,
+    "sha256": "0720055141ea90c8309fda4e06225ae3cff8e7823ef35e7c8784067322b53b27",
+    "case_id": "campaign:t12_cpu_thread_effect_history",
+    "role": "results"
+  },
+  "concurrent_cumulant_ownership_reconciled": [
+    {
+      "path": "docs/evidence/adapp_1231_1521_12/AUDIT_REPORT.md",
+      "git_blob": "096909cd744a0acabefc94712e93897451ad72c1",
+      "sha256": "b2bbd027d40b2c4a5c00e408c9f0b909a58455c97c435b919d3ab64c0e0ccafb",
+      "case_id": "campaign:gemm_collision_gradient_parity",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1521_12/audit_evidence.json",
+      "git_blob": "1307d5ff0676b32768bf5c137239bbc271c37294",
+      "sha256": "e61720dbacc933a5dc743a9c8584978b1d5f5b623ca94089bce69932458b7b0a",
+      "case_id": "campaign:gemm_collision_gradient_parity",
+      "role": "evidence"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1750_57/README.md",
+      "git_blob": "3d4844dbd1c732a709337a00b49351e2e8a6e7bf",
+      "sha256": "f10046dc6edcde7586b22685e8096fe75d6555ce5b0b5a34a7b7d7961ba3282d",
+      "case_id": "campaign:gemm_collision_gradient_parity",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_1750_57/reference_adjudication.json",
+      "git_blob": "2e98d319048fa967293cc102b8bb6a0783667b16",
+      "sha256": "b69bbbae75f6633e32ad91fbe156c45b2a514847b02cd8e85b5333f1e9910ecb",
+      "case_id": "campaign:gemm_collision_gradient_parity",
+      "role": "evidence"
+    }
+  ],
+  "remaining_unassigned_evidence_count_excluding_ci_quarantine": 35,
+  "directory_guard": {
+    "path": "tools/check_repository_layout.py",
+    "retired_entries": [
+      "scripts/run_suboff_nested_compiled_reynolds_pilot.sh",
+      "scripts/run_suboff_nested_l90_gradient_sgs_pilot.sh",
+      "scripts/run_suboff_nested_v10_scaled_level.sh",
+      "scripts/run_suboff_nested_v11_scaled_wall_level.sh",
+      "scripts/run_suboff_nested_v13_mass_conservative_l90.sh",
+      "scripts/run_suboff_nested_v16_aff8_allocation_probe.sh",
+      "scripts/run_suboff_nested_v17_chunked_allocation_probe.sh",
+      "scripts/run_suboff_nested_v20_l120_multigpu_allocation_probe.sh",
+      "scripts/run_suboff_nested_v21_aff8_bounded_allocation_probe.sh",
+      "scripts/run_suboff_nested_v22_compiled_allocation_probe.sh",
+      "scripts/run_suboff_nested_v23_re200k_compiled_l90.sh",
+      "scripts/run_suboff_nested_v24_compiled_long_l90.sh",
+      "scripts/run_suboff_nested_v28_scaled_wall_allocation_probe.sh",
+      "scripts/run_suboff_nested_v29_re200k_scaled_wall_l90.sh",
+      "scripts/run_suboff_v6_equivalent_level.sh",
+      "scripts/run_suboff_v7_equivalent_level.sh",
+      "scripts/run_suboff_v8_equivalent_level.sh",
+      "scripts/run_suboff_v9_equivalent_level.sh",
+      "scripts/theme-siteadapt-1231-2214-43_render_guide_table.py"
+    ]
+  },
+  "retained_roots": {
+    "scripts": "Other entry points still require owner-by-owner compatibility; V30 requires the original V23 restart checkpoint.",
+    "models": "Original SUBOFF inference snapshots remain unavailable for checkpoint consumer compatibility."
+  },
+  "validation": {
+    "scientific_replay": "not_run",
+    "scientific_acceptance": "not_evaluated",
+    "focused_tests_passed": 26,
+    "layout_and_registry_subtests_passed": 460,
+    "guide_table": "Byte-identical table regeneration from the archived receipt on actual Python.",
+    "archive_receipt": "Original bytes and owner verified at exact path.",
+    "layout_source_authority_and_manual_catalogue": "Passed locally."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_main": "16b6d43f2d90903d462a0849fef6d2a188c641c0",
+  "observed_main_tree": "5ece95849b2b1cfcb099dc76c7947c15af16aff9",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 61,
+  "entries": [
+    {
+      "old_path": "scripts/run_lbm_fluctuating_campaign.py",
+      "new_path": "development/verification/fluctuating-lbm-hydro/run_lbm_fluctuating_campaign.py",
+      "original": {
+        "path": "scripts/run_lbm_fluctuating_campaign.py",
+        "git_mode": "100644",
+        "git_blob": "9919c1849923507c8da71deef6dbde6f1e4dd969",
+        "bytes": 23079,
+        "sha256": "753dd1beeee7fe9441824b90a06cee83f3bae5663bed6968420e1af3c6b1cb76",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/16b6d43f2d90903d462a0849fef6d2a188c641c0/scripts/run_lbm_fluctuating_campaign.py"
+      },
+      "new_sha256": "a51611aa377bc3afa0f5684db488778c4f6ffd31f5dc0cd13a787d39485bd9e1",
+      "new_git_blob": "ab1ca5f06c230a359e5f6f636aa75e57cbe8209e",
+      "compatibility_command": "PYTHONPATH=src python development/verification/fluctuating-lbm-hydro/run_lbm_fluctuating_campaign.py --help",
+      "tracked_dependency": {
+        "path": "src/tensorlbm/fluctuating_lbm.py",
+        "git_mode": "100644",
+        "git_blob": "0a6990458c866d91b25b2893023cb91a86153838",
+        "bytes": 28659,
+        "sha256": "38f16d684d3b611095115aae36ec07000578ea927691858e62a50188e1f330ef",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/16b6d43f2d90903d462a0849fef6d2a188c641c0/src/tensorlbm/fluctuating_lbm.py"
+      },
+      "outputs": [
+        "artifacts/lbm_fluc/result.json",
+        "artifacts/lbm_fluc/figures/",
+        "artifacts/lbm_fluc/cache/"
+      ]
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/LBM_FLUCTUATING_HYDRO.md",
+      "git_mode": "100644",
+      "git_blob": "651c0ddbda89f2a8227188832d856beed757c570",
+      "bytes": 13906,
+      "sha256": "d8b91f4143094b92cf918e346b91186079a979052f29c6729e687bee4bf2d20a",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/16b6d43f2d90903d462a0849fef6d2a188c641c0/docs/LBM_FLUCTUATING_HYDRO.md"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/16b6d43f2d90903d462a0849fef6d2a188c641c0/docs/architecture/target_repository_layout.md"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/16b6d43f2d90903d462a0849fef6d2a188c641c0/tools/check_repository_layout.py"
+    }
+  ],
+  "verification": {
+    "real_cli_help_sha256": "e8853cf4ebe4f04b611d5ad17a1de173fa71d8ddbd4d21d2f0f942282d95851f",
+    "published_campaign_settings": {
+      "seeds": 40,
+      "steps": 3500
+    },
+    "task_plan": {
+      "tasks": 67,
+      "sha256": "0ec078b314fadef5ff2da216d467a97de5f9f9c53d2e878c824a0d157fcdf091"
+    },
+    "runtime_import_and_generated_paths": "matching_before_after_from_external_working_directory",
+    "solver_rerun": "not_run",
+    "historical_cache": "not_replayed"
+  },
+  "retained_legacy": {
+    "acoustic_sdaa": "The Rossiter driver, original logs and SDAA hardware are missing; retain the campaign launcher.",
+    "other_scientific_drivers": "Cavitation chain and Wigley seakeeping baseline imports require PyTorch, absent in this checkout environment.",
+    "models": "Original SUBOFF inference snapshots are required for the published checkpoint consumers."
+  }
+}

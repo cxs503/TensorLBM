@@ -234,7 +234,7 @@ $$\epsilon = \frac{|\text{RAO}_{TD} - \text{RAO}_{FD}|}{\text{RAO}_{FD}}$$
 | `src/tensorlbm/seakeeping/lbm_body_coupling.py` | 2D 流固耦合 |
 | `src/tensorlbm/seakeeping/rao_campaign.py` | 战役驱动 |
 | `tests/test_seakeeping_wigley_rao.py` | 24 个测试用例（全部通过） |
-| `scripts/run_seakeeping_campaign.py` | 战役运行脚本 |
+| [`development/verification/wigley-seakeeping/run_seakeeping_campaign.py`](../development/verification/wigley-seakeeping/run_seakeeping_campaign.py) | 战役运行脚本 |
 | `artifacts/seakeeping_campaign_report.json` | JSON 报告 |
 | `artifacts/heave_rao_comparison.png` | 垂荡 RAO 对比图 |
 | `artifacts/pitch_rao_comparison.png` | 纵摇 RAO 对比图 |

@@ -3,7 +3,7 @@
 **战役节点**：`p254w1-n06-lbm-fluctuating-hydro`
 **模块**：`src/tensorlbm/fluctuating_lbm.py`
 **用例**：`tests/test_fluctuating_lbm.py`（18 项，31 s 全绿）
-**驱动**：`scripts/run_lbm_fluctuating_campaign.py`
+**驱动**：`development/verification/fluctuating-lbm-hydro/run_lbm_fluctuating_campaign.py`
 **产物**：`artifacts/lbm_fluc/result.json`、`artifacts/lbm_fluc/figures/*.png`
 
 ---
@@ -234,10 +234,12 @@ Einstein 关系检验而非绝对 S–E 检验）。另外速度自相关积分�
 
 ### 5.7 复现
 
+旧路径、原始校验和及验证范围见[迁移台账](architecture/migrations/fluctuating-lbm-campaign-launcher-placement-2027-01-01.json)。
+
 ```bash
-PYTHONPATH=src python scripts/run_lbm_fluctuating_campaign.py \
+PYTHONPATH=src python development/verification/fluctuating-lbm-hydro/run_lbm_fluctuating_campaign.py \
     --stage tasks --seeds 40 --steps 3500 --workers 60      # 可断点续跑（cache/）
-PYTHONPATH=src python scripts/run_lbm_fluctuating_campaign.py --stage aggregate
+PYTHONPATH=src python development/verification/fluctuating-lbm-hydro/run_lbm_fluctuating_campaign.py --stage aggregate
 PYTHONPATH=src pytest tests/test_fluctuating_lbm.py -q      # 18 passed, ~31 s
 ```
 

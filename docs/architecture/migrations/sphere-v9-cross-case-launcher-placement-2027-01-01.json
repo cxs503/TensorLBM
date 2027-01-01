@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "observed_main": "1311a04611e1a87a07d2b19653e3a36d644ea08d",
+  "observed_main_tree": "3bcf627f43258be5f21756651b533143bf92597d",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 64,
+  "entries": [
+    {
+      "old_path": "scripts/run_channel_r3_then_sphere_v9_r15.sh",
+      "new_path": "development/verification/sphere-v9-cross-case/run_channel_r3_then_sphere_v9_r15.sh",
+      "original": {
+        "path": "scripts/run_channel_r3_then_sphere_v9_r15.sh",
+        "git_mode": "100755",
+        "git_blob": "34d9b887e778551ca52f1b524a0914074409bd62",
+        "bytes": 1380,
+        "sha256": "a1fb3e25a018337cd59416144228147e643f95441fa74e4d31f78c60f43f8733"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1311a04611e1a87a07d2b19653e3a36d644ea08d/scripts/run_channel_r3_then_sphere_v9_r15.sh",
+      "new_git_blob": "6c41d7cfcd5d94f30f5c687607ad59511df995db",
+      "new_sha256": "506db9016a24bf267fe8c2769e3b7f7ac9513a5f0f39de47d54ac467e56382a3",
+      "compatibility_entry": "bash development/verification/sphere-v9-cross-case/run_channel_r3_then_sphere_v9_r15.sh <predecessor-pid> <physical-gpu-uuid> <sphere-result-dir>",
+      "predecessor_command_marker": "channel3d-retau180-cumulant-spectral-fullbox-r3-120k",
+      "tracked_dependencies": [
+        {
+          "path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh",
+          "git_mode": "100755",
+          "git_blob": "de329e0a2096c28a3d029ecea8fd73390600cd8e",
+          "bytes": 617,
+          "sha256": "8b723fb6b5da8ae99e8fb1839c08c2ad09895ea658cf42ed471baa04abb1528a"
+        },
+        {
+          "path": "benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py",
+          "git_mode": "100644",
+          "git_blob": "bcfe8b97d2dbd1c7af4f0cb10bfeec6217810dd5",
+          "bytes": 10843,
+          "sha256": "f43b54c3b07bf1c71437a84a364f24a98a771dd53ebadbaa7b0cad5a7931d3f6"
+        }
+      ],
+      "external_result_dependencies": [
+        "results/canonical_wall/channel3d-retau180-cumulant-spectral-fullbox-r3-120k.json",
+        "results/reference/mkm-chan180.means",
+        "results/reference/mkm-chan180.reystress"
+      ],
+      "verification": {
+        "shell_syntax": true,
+        "repository_anchor_from_external_cwd": true,
+        "guard_checks": [
+          {
+            "check": "missing_arguments",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_gpu_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "unrelated_live_pid",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          },
+          {
+            "check": "exited_pid_and_missing_required_results",
+            "before_exit": 4,
+            "after_exit": 4,
+            "matching_output": true
+          }
+        ]
+      }
+    },
+    {
+      "old_path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+      "new_path": "development/verification/sphere-v9-cross-case/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+      "original": {
+        "path": "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+        "git_mode": "100755",
+        "git_blob": "1b004e9dd333c1d8a9960869c30f87efb3f58535",
+        "bytes": 1706,
+        "sha256": "c50dc7864008330766e16fb59d6c28ee905b5cb5ceaf138ffa04df08efc8a134"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1311a04611e1a87a07d2b19653e3a36d644ea08d/scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
+      "new_git_blob": "bc5b6d504c9907f920cd1374eab1821e2d6b9e32",
+      "new_sha256": "ac56787d7335d5e69f6aa55082f9558ccb1ebed7fd87aba6e6e04ee48496f9b3",
+      "compatibility_entry": "bash development/verification/sphere-v9-cross-case/run_channel_then_mixed_pilot_then_sphere_r15.sh <predecessor-pid> <physical-gpu-uuid> <sphere-result-dir>",
+      "predecessor_command_marker": "channel3d-retau180-cumulant-spectral-fullbox-r3-120k",
+      "tracked_dependencies": [
+        {
+          "path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh",
+          "git_mode": "100755",
+          "git_blob": "de329e0a2096c28a3d029ecea8fd73390600cd8e",
+          "bytes": 617,
+          "sha256": "8b723fb6b5da8ae99e8fb1839c08c2ad09895ea658cf42ed471baa04abb1528a"
+        },
+        {
+          "path": "benchmarks/channel3d_transition_history/tools/assess_wall_resolved_channel3d_dns.py",
+          "git_mode": "100644",
+          "git_blob": "bcfe8b97d2dbd1c7af4f0cb10bfeec6217810dd5",
+          "bytes": 10843,
+          "sha256": "f43b54c3b07bf1c71437a84a364f24a98a771dd53ebadbaa7b0cad5a7931d3f6"
+        },
+        {
+          "path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_mixed_precision_re1m_pilot.sh",
+          "git_mode": "100755",
+          "git_blob": "071ee260049e4b57b4971a200ab6f9cdbd60a443",
+          "bytes": 2354,
+          "sha256": "7a58405e22736d4e2f86d8884dc21269656b3a680a120ba525ae60fe75f8e36c"
+        }
+      ],
+      "external_result_dependencies": [
+        "results/canonical_wall/channel3d-retau180-cumulant-spectral-fullbox-r3-120k.json",
+        "results/reference/mkm-chan180.means",
+        "results/reference/mkm-chan180.reystress"
+      ],
+      "verification": {
+        "shell_syntax": true,
+        "repository_anchor_from_external_cwd": true,
+        "guard_checks": [
+          {
+            "check": "missing_arguments",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_gpu_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "unrelated_live_pid",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          },
+          {
+            "check": "exited_pid_and_missing_required_results",
+            "before_exit": 4,
+            "after_exit": 4,
+            "matching_output": true
+          }
+        ]
+      }
+    },
+    {
+      "old_path": "scripts/run_cylinder_v7_then_sphere_v9_r9.sh",
+      "new_path": "development/verification/sphere-v9-cross-case/run_cylinder_v7_then_sphere_v9_r9.sh",
+      "original": {
+        "path": "scripts/run_cylinder_v7_then_sphere_v9_r9.sh",
+        "git_mode": "100755",
+        "git_blob": "6d10699d713d58037da5acc8487469853caa5935",
+        "bytes": 1471,
+        "sha256": "3d087ca1bee24b6c6821b818bd9d4867ffff98480c0268fa1d92601bb35416e1"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1311a04611e1a87a07d2b19653e3a36d644ea08d/scripts/run_cylinder_v7_then_sphere_v9_r9.sh",
+      "new_git_blob": "57baef376ff32845885e73ab4a49bd6737931c28",
+      "new_sha256": "eb2d2510fee1e984da5d6dc37993284f1bd7f306fbd9de8f32e9f61b40b43b73",
+      "compatibility_entry": "bash development/verification/sphere-v9-cross-case/run_cylinder_v7_then_sphere_v9_r9.sh <predecessor-pid> <physical-gpu-uuid> <sphere-result-dir>",
+      "predecessor_command_marker": "cylinder-v7-planar-mach003-r9-108000",
+      "tracked_dependencies": [
+        {
+          "path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh",
+          "git_mode": "100755",
+          "git_blob": "de329e0a2096c28a3d029ecea8fd73390600cd8e",
+          "bytes": 617,
+          "sha256": "8b723fb6b5da8ae99e8fb1839c08c2ad09895ea658cf42ed471baa04abb1528a"
+        },
+        {
+          "path": "benchmarks/cylinder_drag_geometry_history/tools/assess_cylinder_causal_pair.py",
+          "git_mode": "100644",
+          "git_blob": "a410bbe2f73a94042fd7c787a1f3ef204a08acc1",
+          "bytes": 8118,
+          "sha256": "5229dfaf4965025454faca5b2a4aba8562abd94cec1f8336dfc90d1b063e38fa"
+        }
+      ],
+      "external_result_dependencies": [
+        "results/cylinder_collision_sensitivity/cylinder-v6-natural-kbc-mach003-r9-108000.json",
+        "results/cylinder_collision_sensitivity/cylinder-v7-planar-mach003-r9-108000.json"
+      ],
+      "verification": {
+        "shell_syntax": true,
+        "repository_anchor_from_external_cwd": true,
+        "guard_checks": [
+          {
+            "check": "missing_arguments",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_gpu_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "unrelated_live_pid",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          },
+          {
+            "check": "exited_pid_and_missing_required_results",
+            "before_exit": 4,
+            "after_exit": 4,
+            "matching_output": true
+          }
+        ]
+      }
+    },
+    {
+      "old_path": "scripts/run_suboff_v30_then_sphere_v9_r12.sh",
+      "new_path": "development/verification/sphere-v9-cross-case/run_suboff_v30_then_sphere_v9_r12.sh",
+      "original": {
+        "path": "scripts/run_suboff_v30_then_sphere_v9_r12.sh",
+        "git_mode": "100755",
+        "git_blob": "f533056d3b03d955be5550a5b9db3544c8b63868",
+        "bytes": 1374,
+        "sha256": "eda276e1d5bf4a9017085131977fe6f9e8a0f49377d993d1dbbdafb4feb08a0e"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1311a04611e1a87a07d2b19653e3a36d644ea08d/scripts/run_suboff_v30_then_sphere_v9_r12.sh",
+      "new_git_blob": "5e11f5e5bdac624722439cd3d9ffecfbaae15143",
+      "new_sha256": "72e0cf96afaaa05ab7da26348da04889d7e867fd447aedf9d26671ccfd024068",
+      "compatibility_entry": "bash development/verification/sphere-v9-cross-case/run_suboff_v30_then_sphere_v9_r12.sh <predecessor-pid> <physical-gpu-uuid> <sphere-result-dir>",
+      "predecessor_command_marker": "suboff-nested-v30-equivalent-l90-12k",
+      "tracked_dependencies": [
+        {
+          "path": "benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_family_level.sh",
+          "git_mode": "100755",
+          "git_blob": "de329e0a2096c28a3d029ecea8fd73390600cd8e",
+          "bytes": 617,
+          "sha256": "8b723fb6b5da8ae99e8fb1839c08c2ad09895ea658cf42ed471baa04abb1528a"
+        }
+      ],
+      "external_result_dependencies": [
+        "results/amr_campaign_20260801/suboff-nested-v30-equivalent-l90-12k.json"
+      ],
+      "verification": {
+        "shell_syntax": true,
+        "repository_anchor_from_external_cwd": true,
+        "guard_checks": [
+          {
+            "check": "missing_arguments",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_gpu_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "unrelated_live_pid",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          },
+          {
+            "check": "exited_pid_and_missing_required_results",
+            "before_exit": 4,
+            "after_exit": 4,
+            "matching_output": true
+          }
+        ]
+      }
+    }
+  ],
+  "previous_ledger": "docs/architecture/migrations/sphere-v3-v9-launcher-placement-2026-12-28.json",
+  "updated_consumers": [
+    {
+      "path": "benchmarks/sphere_drag_geometry_history/README.md",
+      "git_mode": "100644",
+      "git_blob": "c1ab22974ab37704b5aa0fda9d04dc5514c76ef7",
+      "bytes": 4355,
+      "sha256": "f4724c5bde324195ff43ada621cfbf76ff43c3344eb743dd42a75ec48765405d"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1"
+    }
+  ],
+  "remaining_dependencies": {
+    "scripts": "Remaining legacy commands require path compatibility verification.",
+    "models": "The original SUBOFF inference snapshots are required for model consumer checks."
+  },
+  "runtime_scope": "Linux /proc, prerequisite result files, an appropriate Python environment and the original GPU workflow remain required for complete execution. No GPU launch or scientific replay was performed."
+}

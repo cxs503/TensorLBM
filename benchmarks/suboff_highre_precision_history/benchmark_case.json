@@ -33,7 +33,10 @@
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_v40_then_v41_re2m.sh",
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_v41_then_v42_re4m.sh",
     "benchmarks/suboff_highre_precision_history/tools/run_suboff_v42_then_v43_re8m.sh",
-    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh"
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v43_then_v44_physical_re.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_exact_weight_viscosity_certificates.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_high_re_viscosity_frontier.sh",
+    "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_then_re2m.sh"
   ],
   "config": [],
   "documentation": [

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_main": "7f99aefbcb58972df574be40e328731e8ac303c1",
+  "observed_main_tree": "889a1c38cd512d949519014009fccad61da93207",
+  "intake_pr": 4735,
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 70,
+  "case_id": "campaign:suboff_shape_opt_l120_history",
+  "preserved_originals": [
+    {
+      "path": "docs/evidence/adapp_1231_2357_79/REPORT.md",
+      "git_mode": "100644",
+      "git_blob": "db6453b4fa871cb55b198eef61f5cac10c08998b",
+      "bytes": 3112,
+      "sha256": "012b4ad9df274a78aa0bce70dbcfb149c2a0fb8ccc8ffbb5520d24a1822f1d0e",
+      "case_role": "documentation",
+      "published_path": "docs/evidence/adapp_1231_2357_79/REPORT.md",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7f99aefbcb58972df574be40e328731e8ac303c1/docs/evidence/adapp_1231_2357_79/REPORT.md"
+    },
+    {
+      "path": "docs/evidence/adapp_1231_2357_79/mean_cd_audit.json",
+      "git_mode": "100644",
+      "git_blob": "30ae96a50da61bd4a436a0fe62d5f79b6b2169b5",
+      "bytes": 2228,
+      "sha256": "87c11eb9cd3b02a0bd31ad330fd483ed13946921ab58f20ee13389afafdc8370",
+      "case_role": "evidence",
+      "published_path": "docs/evidence/adapp_1231_2357_79/mean_cd_audit.json",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7f99aefbcb58972df574be40e328731e8ac303c1/docs/evidence/adapp_1231_2357_79/mean_cd_audit.json"
+    },
+    {
+      "path": "tools/theme-adapp-1231-2357-79_mean_cd_audit.py",
+      "git_mode": "100644",
+      "git_blob": "4c3bb652210fc741d6cefbbe7b5b87352199aa24",
+      "bytes": 6466,
+      "sha256": "b7e3d01b2b7fff4db4dbc0db9a8883394c6ee75f1df23b2f9a022311f7be62bc",
+      "case_role": "source",
+      "published_path": "tools/theme-adapp-1231-2357-79_mean_cd_audit.py",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7f99aefbcb58972df574be40e328731e8ac303c1/tools/theme-adapp-1231-2357-79_mean_cd_audit.py"
+    },
+    {
+      "path": "docs/evidence/ad_opt120/eval_L120.json",
+      "git_mode": "100644",
+      "git_blob": "659c323b57d65bbd4b30a08967d71cc045125d72",
+      "bytes": 95454,
+      "sha256": "a5ef94c0abe3bb9887fc4d0e5a0f0d95c14fe6d8c17d899ccbfa6875155f0e4f",
+      "case_role": "results",
+      "published_path": "docs/evidence/ad_opt120/eval_L120.json",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7f99aefbcb58972df574be40e328731e8ac303c1/docs/evidence/ad_opt120/eval_L120.json"
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "benchmarks/suboff_shape_opt_l120_history/benchmark_case.json",
+      "git_mode": "100644",
+      "git_blob": "dd40f4466a6dae3cb04cfef9b5e84485ec84054a",
+      "bytes": 1478,
+      "sha256": "1b7ce865020e58e889897780c498162584cf3b7daa640956d06e0f85f5dd60a6"
+    },
+    {
+      "path": "docs/suboff_shape_opt_L120.md",
+      "git_mode": "100644",
+      "git_blob": "c787f0558e8083f0640982aae89c2db2bbc4ad10",
+      "bytes": 20175,
+      "sha256": "000bf6eb104e4a401c9ae7ed2e6b16a5173ea61de34c344d9f3b06c76a8b0a50"
+    },
+    {
+      "path": "tests/test_theme-adapp-1231-2357-79_mean_cd_audit.py",
+      "git_mode": "100644",
+      "git_blob": "b536f8893d426a14ee9aa510a74abe50eeb6132e",
+      "bytes": 4307,
+      "sha256": "9f4eabd02698756f7f1cbfacf2fed9f2c494909fca9dde19173efa22cbe93f4b"
+    }
+  ],
+  "verification": {
+    "command": "python tools/theme-adapp-1231-2357-79_mean_cd_audit.py --eval docs/evidence/ad_opt120/eval_L120.json --out <scratch-path>",
+    "input": "Existing report and archived force samples, including four baseline/optimized repeats.",
+    "receipt_matches_original_bytes": true,
+    "audit_tests_passed": 5,
+    "reported_all_steps_improvement_rel": 0.0030792943129527377,
+    "last_flow_through_improvement_rel": -0.0061878861059535386,
+    "scientific_rerun": "not_run",
+    "current_acceptance": "not_evaluated"
+  }
+}

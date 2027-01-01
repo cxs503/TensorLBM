@@ -19,6 +19,11 @@ their presence is not a scientific acceptance record. The full cylinder arm
 and all five unmodified thresholds must pass in a dependency-complete current
 run before the campaign can be accepted.
 
-The older p387w2-n05 launcher remains under `scripts/` pending its separate
-published-command and evidence compatibility review; it is not silently
-retired by this intake.
+The [p387w2-n05 launcher](p387w2_n05_two_level_gates.py) retains its separate
+[historical report](../../docs/P387W2_N05_TWO_LEVEL_REFINEMENT.md), six criteria
+and CLI options. Run from the repository root:
+
+```bash
+python benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py \
+  --out artifacts/p387w2_n05_gates.json
+```

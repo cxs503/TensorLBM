@@ -280,7 +280,8 @@ The P174-N07 verification campaign successfully demonstrates:
 
 ### 5.2 Verification Script
 
-- `scripts/p174_n07_verification.py` - Comprehensive verification campaign
+- [Comprehensive verification campaign](../development/verification/p174-n07-von-neumann/p174_n07_verification.py)
+- [Original launcher at the pre-migration commit](https://github.com/cxs503/TensorLBM/blob/3ae1f40da3c02fa8214d3f19f0f8fa64a2dcc58a/scripts/p174_n07_verification.py)
 
 ### 5.3 Data & Figures
 
@@ -299,10 +300,9 @@ All artifacts are in `artifacts/P174_N07/`:
 
 ### 5.4 Reproduction
 
-To reproduce the results:
+Run from the repository root with NumPy, SciPy and Matplotlib installed:
 ```bash
-cd /srv/tensor/agent/work/m6780
-python3 scripts/p174_n07_verification.py
+python3 development/verification/p174-n07-von-neumann/p174_n07_verification.py
 ```
 
 Expected runtime: ~2 minutes on a single CPU core.
