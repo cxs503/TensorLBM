@@ -1,0 +1,125 @@
+{
+  "lane": "X331",
+  "kind": "hypothesis",
+  "target": null,
+  "hypothesis": "边界条件变体对 L=20/Re=1000 的 C_T 影响 < 2%",
+  "L": 15.0,
+  "steps": 100,
+  "dtype": "fp64",
+  "arms": {
+    "A1_baseline": {
+      "L": 15.0,
+      "steps": 100,
+      "dtype": "float64",
+      "grid": [
+        90,
+        32,
+        32
+      ],
+      "tau": 0.5027,
+      "t_wall_s": 17.3227,
+      "mean_cd": 40.78666055,
+      "cd_std": 1.42351385,
+      "cd_min": 37.89345365,
+      "cd_max": 43.45718533,
+      "n_probes": 100,
+      "stationarity": {
+        "split_pct": 6.2392,
+        "trend_pct": 12.2775,
+        "n_blocks": 0,
+        "ci95_pct": null,
+        "stationary": false,
+        "mean_cd": 40.78666055
+      },
+      "description": "equilibrium inlet + copy outlet + free-slip walls"
+    },
+    "A2_zero_grad_outlet": {
+      "L": 15.0,
+      "steps": 100,
+      "dtype": "float64",
+      "grid": [
+        90,
+        32,
+        32
+      ],
+      "tau": 0.5027,
+      "t_wall_s": 17.1649,
+      "mean_cd": 40.78666055,
+      "cd_std": 1.42351385,
+      "cd_min": 37.89345365,
+      "cd_max": 43.45718533,
+      "n_probes": 100,
+      "stationarity": {
+        "split_pct": 6.2392,
+        "trend_pct": 12.2775,
+        "n_blocks": 0,
+        "ci95_pct": null,
+        "stationary": false,
+        "mean_cd": 40.78666055
+      },
+      "description": "equilibrium inlet + convective outlet + free-slip walls"
+    },
+    "A3_freestream_sides": {
+      "L": 15.0,
+      "steps": 100,
+      "dtype": "float64",
+      "grid": [
+        90,
+        32,
+        32
+      ],
+      "tau": 0.5027,
+      "t_wall_s": 14.344,
+      "mean_cd": 40.76550613,
+      "cd_std": 1.41040497,
+      "cd_min": 37.89345365,
+      "cd_max": 43.41458824,
+      "n_probes": 100,
+      "stationarity": {
+        "split_pct": 6.1337,
+        "trend_pct": 12.1636,
+        "n_blocks": 0,
+        "ci95_pct": null,
+        "stationary": false,
+        "mean_cd": 40.76550613
+      },
+      "description": "equilibrium inlet + copy outlet + freestream walls"
+    },
+    "A4_mixed": {
+      "L": 15.0,
+      "steps": 100,
+      "dtype": "float64",
+      "grid": [
+        90,
+        32,
+        32
+      ],
+      "tau": 0.5027,
+      "t_wall_s": 15.9424,
+      "mean_cd": 40.76550613,
+      "cd_std": 1.41040497,
+      "cd_min": 37.89345365,
+      "cd_max": 43.41458824,
+      "n_probes": 100,
+      "stationarity": {
+        "split_pct": 6.1337,
+        "trend_pct": 12.1636,
+        "n_blocks": 0,
+        "ci95_pct": null,
+        "stationary": false,
+        "mean_cd": 40.76550613
+      },
+      "description": "equilibrium inlet + convective outlet + freestream walls"
+    }
+  },
+  "sensitivities_vs_A1_pct": {
+    "A1_baseline": 0.0,
+    "A2_zero_grad_outlet": 0.0,
+    "A3_freestream_sides": -0.051866,
+    "A4_mixed": -0.051866
+  },
+  "max_sensitivity_pct": 0.051866,
+  "all_stationary": false,
+  "prereg": "prereg/X331.json",
+  "date": "2027-01-01T08:00:00Z"
+}
