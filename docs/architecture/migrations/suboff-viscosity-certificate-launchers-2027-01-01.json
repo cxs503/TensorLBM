@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "observed_main": "07ab342673cdf723fc00ab260b35586397c3cd50",
+  "observed_main_tree": "639e4be80e976c0f928d21529de6df6cd06d8715",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 70,
+  "entries": [
+    {
+      "old_path": "scripts/run_suboff_exact_weight_viscosity_certificates.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_exact_weight_viscosity_certificates.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "e32fa280b221aa76452313bb03870fc93c6fbd37",
+        "bytes": 1710,
+        "sha256": "d3b299b8f2c3d06e5321db87f1152a94a22407eedbd3ab869fb2d13f540f3d4a"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/07ab342673cdf723fc00ab260b35586397c3cd50/scripts/run_suboff_exact_weight_viscosity_certificates.sh",
+      "new_git_blob": "8d630d4ffde7a98edebaf8f3b3ff3253b96c5fc8",
+      "new_sha256": "4d2adcff069001be49d24e219da40c3ff98f4c3bd03eb9b344f4877970311e79",
+      "compatibility_entry": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_exact_weight_viscosity_certificates.sh <predecessor-pid>",
+      "predecessor_command_marker": "collision-viscosity-natural-kbc-suboff-re2m-mixed-exactweights-r1",
+      "shared_tool": "tools/assess_collision_viscosity_schedule.py",
+      "generated_outputs": [
+        "results/collision-viscosity-natural-kbc-suboff-re2m-mixed-exactweights-r2.json",
+        "results/collision-viscosity-natural-kbc-suboff-re4m-mixed-exactweights-r2.json"
+      ],
+      "verification": {
+        "bash_syntax": true,
+        "repository_root_from_non_checkout_directory": true,
+        "entrypoint_checks": [
+          {
+            "check": "missing_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "actual_unrelated_live_process",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          }
+        ]
+      }
+    },
+    {
+      "old_path": "scripts/run_suboff_high_re_viscosity_frontier.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_high_re_viscosity_frontier.sh",
+      "original": {
+        "git_mode": "100755",
+        "git_blob": "314fbafc6e109b429419e872d38011e33f0f6b39",
+        "bytes": 1896,
+        "sha256": "6be2376d0cbe209602968b97128d765e9b9344cecbaf78bccc5e0db0b9ad7229"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/07ab342673cdf723fc00ab260b35586397c3cd50/scripts/run_suboff_high_re_viscosity_frontier.sh",
+      "new_git_blob": "665d8f2adfdac6acf2f97659478a17961c51d15a",
+      "new_sha256": "ad0a170921ee86229e418f2f0e22d8123947e11cb47e9440579351d87b66f595",
+      "compatibility_entry": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_high_re_viscosity_frontier.sh <predecessor-pid>",
+      "predecessor_command_marker": "collision-viscosity-natural-kbc-suboff-re4m-mixed-exactweights-r2",
+      "shared_tool": "tools/assess_collision_viscosity_schedule.py",
+      "generated_outputs": [
+        "results/collision-viscosity-natural-kbc-suboff-re8m-mixed-exactweights-r1.json",
+        "results/collision-viscosity-natural-kbc-suboff-re13p213m-mixed-exactweights-r1.json"
+      ],
+      "verification": {
+        "bash_syntax": true,
+        "repository_root_from_non_checkout_directory": true,
+        "entrypoint_checks": [
+          {
+            "check": "missing_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "actual_unrelated_live_process",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          }
+        ]
+      }
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "benchmarks/suboff_highre_precision_history/README.md",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "affe0ffa890d3b7d92c7db0ef0897032d5491d4d",
+        "bytes": 4656,
+        "sha256": "b4c430c3cbdda1192dc44559c5885c741e65a428ec1c4a2a2b8797353df3bfaa"
+      }
+    },
+    {
+      "path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "35093a05c55935d99f93da8e9e7a14af15ecbde8",
+        "bytes": 5776,
+        "sha256": "427ffdaac7fc9cd7d03aa487103b9e01c9bfe50f6d4e63616deaac1f598910b0"
+      }
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+        "bytes": 126690,
+        "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73"
+      }
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+        "bytes": 21221,
+        "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1"
+      }
+    }
+  ],
+  "retained_legacy_roots": {
+    "scripts": "The remaining tracked commands require owner and compatibility review, including the previously retained allocation, restart and cross-case dependencies.",
+    "models": "Published model consumers still require the original SUBOFF inference snapshots for runtime verification."
+  },
+  "runtime_dependencies": "Linux /proc and the original predecessor processes. TENSORLBM_PYTHON can select the runtime instead of the historical Linux interpreter path. Both commands use the same versioned assessor and generated output paths.",
+  "validation_scope": "Shell syntax, repository-root resolution, byte parity after restoring the root anchor, real fail-closed exit checks and ignored output paths. No certificate calculation or scientific rerun."
+}

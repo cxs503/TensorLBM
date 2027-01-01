@@ -1546,6 +1546,11 @@ places the guide renderer with the existing Benchmark, indexes the untouched
 measurement receipt and reconciles four newly registered cumulant artifacts.
 
 
+The [SUBOFF viscosity certificate launcher ledger](migrations/suboff-viscosity-certificate-launchers-2027-01-01.json)
+places both chained certificate commands beside their existing Benchmark,
+records the original paths and checksums, and documents the predecessor
+process requirements.
+
 The [development audit evidence ledger](migrations/development-audit-evidence-intake-2027-01-01.json)
 indexes the repository artifact audit and the historical SUBOFF resource-ledger
 counterexample under `development/verification/`. It records the original

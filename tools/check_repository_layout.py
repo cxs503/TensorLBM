@@ -161,6 +161,8 @@ RETIRED_FILES = {
     "scripts/run_suboff_v7_equivalent_level.sh",
     "scripts/run_suboff_v8_equivalent_level.sh",
     "scripts/run_suboff_v9_equivalent_level.sh",
+    "scripts/run_suboff_exact_weight_viscosity_certificates.sh",
+    "scripts/run_suboff_high_re_viscosity_frontier.sh",
     "scripts/theme-siteadapt-1231-2214-43_render_guide_table.py",
 }
 RETIRED_SECOND_LEVEL_DIRECTORIES = {
