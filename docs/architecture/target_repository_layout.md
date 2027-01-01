@@ -1689,3 +1689,9 @@ The [X358 and m37883 intake ledger](migrations/x358-and-m37883-intake-2027-01-02
 indexes the X358 force-history audit and the archived T09 sensitivity
 follow-up. It records the byte-identical migration of the m37883 claim
 and keeps the published result paths available.
+
+The [T03 and X362 intake ledger](migrations/t03-x362-evidence-intake-2027-01-02.json)
+preserves the original collision evidence under `docs/evidence/` and
+links the budget arithmetic to its SUBOFF audit. The T03 regression
+test leaves tracked evidence untouched, and its command accepts an
+explicit destination for a new receipt.

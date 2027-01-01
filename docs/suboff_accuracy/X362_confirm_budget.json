@@ -1,0 +1,415 @@
+{
+ "lane": "X362",
+ "task": "Q1 确认算配置预算表（纯计算）",
+ "generated_at": "2027-01-01T23:27:14.613807+00:00",
+ "requirements": {
+  "warmup_ftt": 2,
+  "sampling_ftt": 5,
+  "base_ftt": 7,
+  "gate_ftt": 10,
+  "stationarity": "协议 §4 定常三件（X59 fail-closed 门为参考实现），确认算运行时执行",
+  "checkpoint_seg_s": 900.0
+ },
+ "readings": [
+  {
+   "id": "cpu_L240_fast_1n",
+   "device": "cpu",
+   "L": 240,
+   "config": "fast path, 1 node, P=16",
+   "batch": "fast",
+   "nodes": 1,
+   "s_per_step": 0.244847,
+   "s_per_step_range": [
+    0.245,
+    0.34
+   ],
+   "steps_per_ftt": 24000,
+   "u_in": 0.01,
+   "lattice": "D3Q19",
+   "gemm": "GEMM fast path",
+   "cells": "~1e7 [H8]",
+   "vram_gib": null,
+   "source": "SP0 表行1 + H8 快批区间",
+   "secondary": false
+  },
+  {
+   "id": "cpu_L240_slow_1n",
+   "device": "cpu",
+   "L": 240,
+   "config": "fast path, 1 node, P=16",
+   "batch": "slow",
+   "nodes": 1,
+   "s_per_step": 0.628251,
+   "s_per_step_range": [
+    0.585,
+    0.648
+   ],
+   "steps_per_ftt": 24000,
+   "u_in": 0.01,
+   "lattice": "D3Q19",
+   "gemm": "GEMM fast path",
+   "cells": "~1e7 [H8]",
+   "vram_gib": null,
+   "source": "SP0 表行2 + H8 慢批 6 次区间",
+   "secondary": false
+  },
+  {
+   "id": "cpu_L240_slow_2n",
+   "device": "cpu",
+   "L": 240,
+   "config": "fast path, 2 nodes, P=32 (16/node)",
+   "batch": "slow",
+   "nodes": 2,
+   "s_per_step": 0.384829,
+   "s_per_step_range": null,
+   "steps_per_ftt": 24000,
+   "u_in": 0.01,
+   "lattice": "D3Q19",
+   "gemm": "GEMM fast path",
+   "cells": "~1e7 [H8]",
+   "vram_gib": null,
+   "source": "SP0 表行3（2 节点整机形态；X111 已定谳该形态在队列限额内不派发，仅作账）",
+   "secondary": false
+  },
+  {
+   "id": "cpu_L120_board",
+   "device": "cpu",
+   "L": 120,
+   "config": "P=16（批次未记录）",
+   "batch": "未记录",
+   "nodes": 1,
+   "s_per_step": 0.42,
+   "s_per_step_range": null,
+   "steps_per_ftt": 12000,
+   "u_in": 0.01,
+   "lattice": "D3Q19",
+   "gemm": "GEMM fast path",
+   "cells": "未记录",
+   "vram_gib": null,
+   "source": "BOARD 已知事实行（u_in=0.01 由 H8 L=240 锚外推，L=120 流经定义仓内未直接记录）",
+   "secondary": true
+  },
+  {
+   "id": "gpu_L60_nested_1card",
+   "device": "gpu",
+   "L": 60,
+   "config": "nested, coarse 300x60x60, 3 levels, 1 card exclusive",
+   "batch": "未记录",
+   "nodes": 1,
+   "s_per_step": 0.5138,
+   "s_per_step_range": null,
+   "steps_per_ftt": 5000,
+   "u_in": 0.06,
+   "lattice": "D3Q19",
+   "gemm": "nested runner",
+   "cells": "1,952,448",
+   "vram_gib": 5.26,
+   "source": "H8 GPU 单卡读数（2026-12-29T16:45Z；1 FTT=5000 root steps, u_in=0.06）",
+   "secondary": false
+  },
+  {
+   "id": "gpu_L120_4lvl_3dev",
+   "device": "gpu",
+   "L": 120,
+   "config": "AFF-1 four-level, finest L960, 3 devices",
+   "batch": "未记录",
+   "nodes": 1,
+   "s_per_step": 27.157058,
+   "s_per_step_range": null,
+   "steps_per_ftt": null,
+   "u_in": null,
+   "lattice": "D3Q19",
+   "gemm": "4-level AMR",
+   "cells": "未记录",
+   "vram_gib": null,
+   "source": "SP0 表行4（流经定义未记录 => 无法折算 FTT 成本）",
+   "secondary": false
+  },
+  {
+   "id": "gpu_L90_4lvl_1dev",
+   "device": "gpu",
+   "L": 90,
+   "config": "AFF-1 four-level mixed precision, Re=1e6",
+   "batch": "未记录",
+   "nodes": 1,
+   "s_per_step": 4.438118,
+   "s_per_step_range": null,
+   "steps_per_ftt": null,
+   "u_in": null,
+   "lattice": "D3Q19",
+   "gemm": "4-level AMR mixed",
+   "cells": "未记录",
+   "vram_gib": null,
+   "source": "SP0 表行5（流经定义未记录 => 无法折算 FTT 成本）",
+   "secondary": false
+  },
+  {
+   "id": "gpu_L80_tournament_1dev",
+   "device": "gpu",
+   "L": 80,
+   "config": "tournament cumulant, Re=1000, 1 device",
+   "batch": "未记录",
+   "nodes": 1,
+   "s_per_step": 0.396615,
+   "s_per_step_range": null,
+   "steps_per_ftt": null,
+   "u_in": null,
+   "lattice": "D3Q19",
+   "gemm": "cumulant",
+   "cells": "未记录",
+   "vram_gib": null,
+   "source": "SP0 表行6（流经定义未记录 => 无法折算 FTT 成本）",
+   "secondary": false
+  }
+ ],
+ "rows": [
+  {
+   "reading": "cpu_L240_fast_1n",
+   "n_ftt": 7,
+   "total_steps": 168000,
+   "wall_s": 41134.296,
+   "cost": 11.426,
+   "unit": "node_h",
+   "segments": 46,
+   "steps_per_segment": 3675,
+   "note": null,
+   "cost_range": [
+    11.433,
+    15.867
+   ]
+  },
+  {
+   "reading": "cpu_L240_fast_1n",
+   "n_ftt": 10,
+   "total_steps": 240000,
+   "wall_s": 58763.28,
+   "cost": 16.323,
+   "unit": "node_h",
+   "segments": 66,
+   "steps_per_segment": 3675,
+   "note": null,
+   "cost_range": [
+    16.333,
+    22.667
+   ]
+  },
+  {
+   "reading": "cpu_L240_slow_1n",
+   "n_ftt": 7,
+   "total_steps": 168000,
+   "wall_s": 105546.168,
+   "cost": 29.318,
+   "unit": "node_h",
+   "segments": 118,
+   "steps_per_segment": 1432,
+   "note": null,
+   "cost_range": [
+    27.3,
+    30.24
+   ]
+  },
+  {
+   "reading": "cpu_L240_slow_1n",
+   "n_ftt": 10,
+   "total_steps": 240000,
+   "wall_s": 150780.24,
+   "cost": 41.883,
+   "unit": "node_h",
+   "segments": 168,
+   "steps_per_segment": 1432,
+   "note": null,
+   "cost_range": [
+    39.0,
+    43.2
+   ]
+  },
+  {
+   "reading": "cpu_L240_slow_2n",
+   "n_ftt": 7,
+   "total_steps": 168000,
+   "wall_s": 64651.272,
+   "cost": 35.917,
+   "unit": "node_h",
+   "segments": 72,
+   "steps_per_segment": 2338,
+   "note": null
+  },
+  {
+   "reading": "cpu_L240_slow_2n",
+   "n_ftt": 10,
+   "total_steps": 240000,
+   "wall_s": 92358.96,
+   "cost": 51.311,
+   "unit": "node_h",
+   "segments": 103,
+   "steps_per_segment": 2338,
+   "note": null
+  },
+  {
+   "reading": "cpu_L120_board",
+   "n_ftt": 7,
+   "total_steps": 84000,
+   "wall_s": 35280.0,
+   "cost": 9.8,
+   "unit": "node_h",
+   "segments": 40,
+   "steps_per_segment": 2142,
+   "note": null
+  },
+  {
+   "reading": "cpu_L120_board",
+   "n_ftt": 10,
+   "total_steps": 120000,
+   "wall_s": 50400.0,
+   "cost": 14.0,
+   "unit": "node_h",
+   "segments": 57,
+   "steps_per_segment": 2142,
+   "note": null
+  },
+  {
+   "reading": "gpu_L60_nested_1card",
+   "n_ftt": 7,
+   "total_steps": 35000,
+   "wall_s": 17983.0,
+   "cost": 4.995,
+   "unit": "h_per_card",
+   "segments": 20,
+   "steps_per_segment": 1751,
+   "note": null
+  },
+  {
+   "reading": "gpu_L60_nested_1card",
+   "n_ftt": 10,
+   "total_steps": 50000,
+   "wall_s": 25690.0,
+   "cost": 7.136,
+   "unit": "h_per_card",
+   "segments": 29,
+   "steps_per_segment": 1751,
+   "note": null
+  },
+  {
+   "reading": "gpu_L120_4lvl_3dev",
+   "n_ftt": 7,
+   "total_steps": null,
+   "wall_s": null,
+   "cost": null,
+   "unit": null,
+   "segments": null,
+   "note": "流经定义未记录，无法折算 FTT 成本"
+  },
+  {
+   "reading": "gpu_L120_4lvl_3dev",
+   "n_ftt": 10,
+   "total_steps": null,
+   "wall_s": null,
+   "cost": null,
+   "unit": null,
+   "segments": null,
+   "note": "流经定义未记录，无法折算 FTT 成本"
+  },
+  {
+   "reading": "gpu_L90_4lvl_1dev",
+   "n_ftt": 7,
+   "total_steps": null,
+   "wall_s": null,
+   "cost": null,
+   "unit": null,
+   "segments": null,
+   "note": "流经定义未记录，无法折算 FTT 成本"
+  },
+  {
+   "reading": "gpu_L90_4lvl_1dev",
+   "n_ftt": 10,
+   "total_steps": null,
+   "wall_s": null,
+   "cost": null,
+   "unit": null,
+   "segments": null,
+   "note": "流经定义未记录，无法折算 FTT 成本"
+  },
+  {
+   "reading": "gpu_L80_tournament_1dev",
+   "n_ftt": 7,
+   "total_steps": null,
+   "wall_s": null,
+   "cost": null,
+   "unit": null,
+   "segments": null,
+   "note": "流经定义未记录，无法折算 FTT 成本"
+  },
+  {
+   "reading": "gpu_L80_tournament_1dev",
+   "n_ftt": 10,
+   "total_steps": null,
+   "wall_s": null,
+   "cost": null,
+   "unit": null,
+   "segments": null,
+   "note": "流经定义未记录，无法折算 FTT 成本"
+  }
+ ],
+ "verdict": {
+  "cheapest_cpu_7ftt": {
+   "reading": "cpu_L240_fast_1n",
+   "n_ftt": 7,
+   "total_steps": 168000,
+   "wall_s": 41134.296,
+   "cost": 11.426,
+   "unit": "node_h",
+   "segments": 46,
+   "steps_per_segment": 3675,
+   "note": null,
+   "cost_range": [
+    11.433,
+    15.867
+   ]
+  },
+  "cheapest_gpu_7ftt": {
+   "reading": "gpu_L60_nested_1card",
+   "n_ftt": 7,
+   "total_steps": 35000,
+   "wall_s": 17983.0,
+   "cost": 4.995,
+   "unit": "h_per_card",
+   "segments": 20,
+   "steps_per_segment": 1751,
+   "note": null
+  },
+  "note": "GPU L=60 嵌套（1.95M cells）墙钟最便宜但分辨率约为 L=240（~1e7 cells）的 1/5，按 H8 口径属成本指示、非精度等价；基准分辨率裁决以 CPU 行为准。D3Q27 无仓内吞吐读数，不可预算（缺口，留给 SP1 前补测）。"
+ },
+ "prereg_check": [
+  {
+   "reading": "cpu_L240_fast_1n",
+   "predicted": [
+    11.0,
+    16.0
+   ],
+   "unit": "node_h",
+   "actual": 11.426,
+   "inside": true
+  },
+  {
+   "reading": "cpu_L240_slow_2n",
+   "predicted": [
+    34.0,
+    38.0
+   ],
+   "unit": "node_h",
+   "actual": 35.917,
+   "inside": true
+  },
+  {
+   "reading": "gpu_L60_nested_1card",
+   "predicted": [
+    4.5,
+    5.5
+   ],
+   "unit": "h_per_card",
+   "actual": 4.995,
+   "inside": true
+  }
+ ],
+ "prereg_all_inside": true
+}
