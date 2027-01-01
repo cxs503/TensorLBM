@@ -1,0 +1,14 @@
+{
+  "root": ".",
+  "size_threshold_bytes": 10485760,
+  "files_scanned": 27444,
+  "ignored_files": 8,
+  "gap_count": 1,
+  "gaps": [
+    {
+      "path": "models/suboff_v0.3.pt",
+      "size_bytes": 15901363,
+      "size_mb": 15.165
+    }
+  ]
+}
