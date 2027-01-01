@@ -69,7 +69,33 @@ def _build_d3q19_mrt_matrices() -> tuple[list[list[float]], list[list[float]]]:
     return matrix.tolist(), matrix_inv.tolist()
 
 
-_M_D3Q19_DATA, _M_D3Q19_INV_DATA = _build_d3q19_mrt_matrices()
+_MRT3D_CACHE: tuple[list[list[float]], list[list[float]]] | None = None
+
+
+def _get_d3q19_mrt_data() -> tuple[list[list[float]], list[list[float]]]:
+    """Lazily build (and cache) the D3Q19 MRT ``(M, M_inv)`` data.
+
+    The build is deferred from import time to first use so that importing
+    ``tensorlbm.solver3d`` cannot fail on wheels whose LAPACK-backed
+    ``torch.linalg`` is missing: only code paths that actually need the MRT
+    matrices pay for (or fail on) the build.  The build itself keeps the
+    no-numpy-LAPACK contract of ``linalg_safe`` / the robust rank helper.
+    A failed build leaves the cache empty, so the next access retries.
+    """
+    global _MRT3D_CACHE
+    if _MRT3D_CACHE is None:
+        _MRT3D_CACHE = _build_d3q19_mrt_matrices()
+    return _MRT3D_CACHE
+
+
+def __getattr__(name: str) -> Any:
+    # PEP 562: keep ``solver3d._M_D3Q19_DATA`` / ``solver3d._M_D3Q19_INV_DATA``
+    # working for existing consumers while the build itself stays lazy.
+    if name == "_M_D3Q19_DATA":
+        return _get_d3q19_mrt_data()[0]
+    if name == "_M_D3Q19_INV_DATA":
+        return _get_d3q19_mrt_data()[1]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 Rate = Union[float, torch.Tensor]
@@ -119,8 +145,9 @@ def _get_d3q19_mrt_matrices(
     calibration path — do not crash on ``matrix @ f``.
     """
     _dtype = torch.float32 if dtype is None else dtype
-    matrix = torch.tensor(_M_D3Q19_DATA, dtype=_dtype, device=device)
-    matrix_inv = torch.tensor(_M_D3Q19_INV_DATA, dtype=_dtype, device=device)
+    data, inv = _get_d3q19_mrt_data()
+    matrix = torch.tensor(data, dtype=_dtype, device=device)
+    matrix_inv = torch.tensor(inv, dtype=_dtype, device=device)
     return matrix, matrix_inv
 
 
