@@ -1,0 +1,29 @@
+{
+  "task_key": "theme-siteadapt-0101-1952-00",
+  "torch_version": "2.7.1",
+  "gemm": {
+    "shape": [
+      19,
+      19,
+      257
+    ],
+    "small_k_rel_inf": 4.459838730883633e-17,
+    "small_k_ok": true,
+    "portable_rel_inf": 4.459838730883633e-17,
+    "portable_ok": true,
+    "tol": 1e-12
+  },
+  "inverse": {
+    "residual": 6.661338147750939e-16,
+    "ok": true,
+    "tol": 1e-10
+  },
+  "bgk_mass": {
+    "grid": 16,
+    "mass_rel_change": 2.2204460492503136e-16,
+    "finite": true,
+    "ok": true,
+    "tol": 1e-12
+  },
+  "all_ok": true
+}
