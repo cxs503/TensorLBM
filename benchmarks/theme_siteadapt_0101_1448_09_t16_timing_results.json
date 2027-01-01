@@ -1,0 +1,18 @@
+{
+  "task": "T16 micro timing",
+  "scenario": "infra-for:suboff",
+  "lattice": "D3Q19",
+  "n_cells": 1000,
+  "n_repeats": 100,
+  "torch": {
+    "p_mm_us": 80.23,
+    "m_mm_us": 2524.15,
+    "total_us": 2604.38
+  },
+  "sme": {
+    "p_mm_us": 88.21,
+    "m_mm_us": 2635.19,
+    "total_us": 2723.4
+  },
+  "sme_available": false
+}
