@@ -1534,6 +1534,11 @@ with their historical Benchmark. The four cross-case queue commands retain
 their paths and target the relocated V9 launcher. Published evidence and
 numerical settings retain their original scope.
 
+The [sphere V9 cross-case queue ledger](migrations/sphere-v9-cross-case-launcher-placement-2027-01-01.json)
+moves the four follow-up launchers from `scripts/` into development
+verification. Their dependencies on cylinder, channel, SUBOFF, and sphere
+case commands are recorded with their original launch paths.
+
 The [m36052 report migration ledger](migrations/m36052-tmp-root-retirement-2026-12-30.json)
 records the retirement of the tracked `tmp/` tree reintroduced by #4064.
 The [archived payload](../../development/evidence/m36052/report.json) retains the original bytes.

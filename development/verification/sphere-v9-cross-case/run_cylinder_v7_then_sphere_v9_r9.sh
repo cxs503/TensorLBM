@@ -11,7 +11,7 @@ sphere_result_dir=$3
 [[ $cylinder_pid =~ ^[1-9][0-9]*$ ]] || exit 2
 [[ $gpu == GPU-* ]] || exit 2
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 while [[ -r /proc/$cylinder_pid/cmdline ]]; do
   command_line=$(tr '\0' ' ' < "/proc/$cylinder_pid/cmdline")

@@ -1,0 +1,245 @@
+{
+  "schema": "tensorlbm.suboff.x328-denom-audit-independent/1",
+  "lane": "X328",
+  "target": "merged m37673 (PR #4725): ledger_denominator_audit + blindspot_demo.json",
+  "generated_utc": "2027-01-01T03:55:56.854495+00:00",
+  "demo_evidence": "docs/evidence/theme-siteadapt-1231-2305-57/blindspot_demo.json",
+  "harness": "benchmarks/suboff_fast_cpu_node.py",
+  "recompute_tol": 1e-12,
+  "A_recompute": {
+    "recomputed": {
+      "true_cpu_util": 0.125,
+      "stored_cpu_util": 0.25,
+      "relative_error_of_stored_cpu_util": 1.0,
+      "closure_eff_plus_waste": 1.0,
+      "component_sum_user_plus_sys": 100.0,
+      "eff_equals_stored_util": 0.25,
+      "waste_equals_one_minus_util": 0.75
+    },
+    "max_abs_deviation": 0.0,
+    "all_within_1e-12": true
+  },
+  "B_old_gate_on_bad_record": {
+    "flags": [],
+    "blind_spot_reproduced": true
+  },
+  "C_closure_sweep": {
+    "n_points": 1001,
+    "closure_broken_fired": 0,
+    "points_with_any_old_gate_flag": 0,
+    "blind_spot_confirmed": true
+  },
+  "D_mutation_matrix": {
+    "rows": [
+      {
+        "name": "m1_core_count_factor2",
+        "kind": "mutation",
+        "expected": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m2_wall_factor2",
+        "kind": "mutation",
+        "expected": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m3_component_double_count",
+        "kind": "mutation",
+        "expected": [
+          "CPU_TOTAL_COMPONENT_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_TOTAL_COMPONENT_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m4_component_dropped",
+        "kind": "mutation",
+        "expected": [
+          "CPU_TOTAL_COMPONENT_MISMATCH",
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_TOTAL_COMPONENT_MISMATCH",
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m5_tol_boundary_exact",
+        "kind": "mutation",
+        "expected": [],
+        "new_audit_flags": [],
+        "old_gate_flags": [],
+        "killed_by_new_audit": false,
+        "match_expected": true
+      },
+      {
+        "name": "m6_tol_boundary_plus_1e-9",
+        "kind": "mutation",
+        "expected": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m7_util_zero",
+        "kind": "mutation",
+        "expected": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m8_util_one",
+        "kind": "mutation",
+        "expected": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m9_negative_total",
+        "kind": "mutation",
+        "expected": [
+          "CPU_TOTAL_COMPONENT_MISMATCH",
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_TOTAL_COMPONENT_MISMATCH",
+          "CPU_UTIL_DENOMINATOR_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "m10_numerator_double",
+        "kind": "mutation",
+        "expected": [
+          "CPU_TOTAL_COMPONENT_MISMATCH"
+        ],
+        "new_audit_flags": [
+          "CPU_TOTAL_COMPONENT_MISMATCH"
+        ],
+        "old_gate_flags": [],
+        "killed_by_new_audit": true,
+        "match_expected": true
+      },
+      {
+        "name": "c1_correct",
+        "kind": "control",
+        "expected": [],
+        "new_audit_flags": [],
+        "old_gate_flags": null,
+        "killed_by_new_audit": null,
+        "match_expected": true
+      },
+      {
+        "name": "c2_scale_10x",
+        "kind": "control",
+        "expected": [],
+        "new_audit_flags": [],
+        "old_gate_flags": null,
+        "killed_by_new_audit": null,
+        "match_expected": true
+      },
+      {
+        "name": "c3_rounding_3dec",
+        "kind": "control",
+        "expected": [],
+        "new_audit_flags": [],
+        "old_gate_flags": null,
+        "killed_by_new_audit": null,
+        "match_expected": true
+      },
+      {
+        "name": "c4_within_tol",
+        "kind": "control",
+        "expected": [],
+        "new_audit_flags": [],
+        "old_gate_flags": null,
+        "killed_by_new_audit": null,
+        "match_expected": true
+      }
+    ],
+    "mutations_total": 10,
+    "mutations_requiring_flag": 9,
+    "mutations_killed": 9,
+    "controls_total": 4,
+    "control_false_positives": 0,
+    "all_match_expected": true
+  },
+  "E_tol_calibration": {
+    "max_rounding_deviation": 0.0009422110552763929,
+    "worst_case": {
+      "wall": 0.1,
+      "dw": -0.0005,
+      "dt": 0.0005
+    },
+    "default_tol_float_boundary": {
+      "deviation_of_0.125_plus_2e-3": 0.0020000000000000018,
+      "flagged_by_strict_gt": true,
+      "note": "gray zone, not a defect: exact-tol boundary is not representable"
+    },
+    "tol": 0.002,
+    "rounding_absorbed": true,
+    "worst_record_audit_flags": [],
+    "worst_record_clean": true
+  },
+  "F_integration": {
+    "run_repeat_calls_audit": true,
+    "run_repeat_merges_flags": true,
+    "dedup_expression_behavior": [
+      "A",
+      "B",
+      "C"
+    ],
+    "dedup_ok": true,
+    "integration_ok": true
+  },
+  "verdicts": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true
+  },
+  "all_pass": true
+}

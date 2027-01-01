@@ -38,3 +38,9 @@ the original launch paths, required inputs and cross-case callers. For
 example, use `bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v3_equivalent_level.sh R9 GPU [RESULT_DIR]`
 for the V3 grid family or `bash benchmarks/sphere_drag_geometry_history/tools/run_sphere_v9_corrected_bfl_convergence_assess.sh RESULT_DIR`
 to assess the three existing V9 receipts. The historical result scope applies.
+
+The cross-case queues that launch sphere V9 after a cylinder, channel, or SUBOFF
+run are archived under [development verification](../../development/verification/sphere-v9-cross-case/).
+The [queue migration ledger](../../docs/architecture/migrations/sphere-v9-cross-case-launcher-placement-2027-01-01.json)
+records their original paths and compound dependencies. These queues require
+the original prerequisite results and a suitable GPU runtime.
