@@ -184,6 +184,7 @@ RETIRED_FILES = {
     "scripts/theme-siteadapt-1231-2214-43_render_guide_table.py",
 }
 RETIRED_SECOND_LEVEL_DIRECTORIES = {
+    ("docs", "claims"),
     ("docs", "audit_m18748"),
     ("docs", "audit_m17677"),
     ("xval", "XVAL-LBM-PESKIN-TENSOR-PRODUCT-STENCIL-MDF"),

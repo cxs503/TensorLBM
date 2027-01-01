@@ -1,0 +1,20 @@
+{
+  "scope": "Historical X337 container audit of soft-geometry band widths at L=20 and Re=1000. All three force histories missed the stationarity gate. Only aggregate evidence is tracked, with original force histories and preregistration unavailable in the tracked tree.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "historical_stationary_arms": 0
+  },
+  "source": [
+    "tools/suboff_accuracy/x337_eps_sensitivity.py",
+    "tools/suboff_accuracy/test_x337_eps_sensitivity.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/X337_eps_sensitivity.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "tools/suboff_accuracy/x337_eps_sensitivity_results.json"
+  ],
+  "evidence": []
+}

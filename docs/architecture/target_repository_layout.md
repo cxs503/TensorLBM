@@ -1650,3 +1650,8 @@ The [M4 driver and PPN=4 evidence ledger](migrations/m4-driver-and-ppn4-intake-2
 records the M4 command under development, its CPU harness receipt and the
 separate SUBOFF container launcher evidence. It also lists the missing Gallium
 dependency that blocks retiring the corresponding legacy script.
+
+The [mission claims and X337 evidence ledger](migrations/mission-claims-and-x337-intake-2027-01-01.json)
+records the byte-identical retirement of `docs/claims/` and the X337 case
+index. The original X337 report URL and aggregate results stay available.
+The case records the historical stationarity failures and missing raw histories.
