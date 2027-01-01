@@ -1,0 +1,1935 @@
+{
+ "gaps": [
+  {
+   "note": "without a 3D solid-geometry representation (SDF/voxel/immersed/body-fitted) the AFF-1 hull cannot be represented; partial = 3D flow solver present but no hull geometry representation",
+   "repo": "TensorFDM",
+   "requirement": "req_3d_geometry",
+   "verdict": "partial"
+  },
+  {
+   "note": "without a wall model the anchor Re=1.1647e7 boundary layer is unresolvable on affordable grids",
+   "repo": "TensorFDM",
+   "requirement": "req_wall_model",
+   "verdict": "missing"
+  },
+  {
+   "note": "without a wall model the anchor Re=1.1647e7 boundary layer is unresolvable on affordable grids",
+   "repo": "TensorDG",
+   "requirement": "req_wall_model",
+   "verdict": "missing"
+  },
+  {
+   "note": "without a force observer no C_T can be extracted",
+   "repo": "TensorFDM",
+   "requirement": "req_force",
+   "verdict": "missing"
+  },
+  {
+   "note": "without AMR the resolution ladder needed for the anchor Re is cost-prohibitive",
+   "repo": "TensorFDM",
+   "requirement": "req_amr",
+   "verdict": "missing"
+  },
+  {
+   "note": "without AMR the resolution ladder needed for the anchor Re is cost-prohibitive",
+   "repo": "TensorDG",
+   "requirement": "req_amr",
+   "verdict": "missing"
+  },
+  {
+   "note": "without AMR the resolution ladder needed for the anchor Re is cost-prohibitive",
+   "repo": "TensorSPH",
+   "requirement": "req_amr",
+   "verdict": "missing"
+  }
+ ],
+ "lane": "X327",
+ "quality_notes": {
+  "TensorDG.req_3d_geometry": "body-fitted evidence is a 2D cylinder O-grid; no 3D hull geometry representation found",
+  "TensorDG.req_amr": "keyword-level hits are prose about refinement invariance and convergence ladders, not an AMR implementation",
+  "TensorDG.req_force": "the drag-observer evidence is a compressible forward-facing-step benchmark (step_drag_force/step_drag_coefficient), not an incompressible hull force observer",
+  "TensorDG.req_wall_model": "the only keyword hit is a docstring question, not a wall model",
+  "TensorFDM.req_3d_geometry": "3D NS on a structured grid is present, but no SDF/voxel/immersed/body-fitted hull representation found",
+  "TensorSPH.req_3d_geometry": "level-set hit is a literature mention; the boundary-particle solid representation is the operative SPH mechanism"
+ },
+ "repos": {
+  "TensorDG": {
+   "commit": "ea4802e1c4e0e6c798f678a9aaea0e01037e7f66",
+   "package": "tensordg",
+   "probes": {
+    "amr": {
+     "description": "adaptive mesh / particle refinement",
+     "hits": [
+      {
+       "file": "tensordg/limiter_ao.py",
+       "line": 31,
+       "snippet": "beta_k``, so an amplitude rescaling or a mesh refinement never pushes the"
+      },
+      {
+       "file": "tensordg/stepping.py",
+       "line": 13,
+       "snippet": "or mesh refinement (it is bounded above by the remainder, which is essentially"
+      },
+      {
+       "file": "tensordg/tvb.py",
+       "line": 37,
+       "snippet": "dimensionally consistent, so ``M`` keeps its meaning under mesh refinement"
+      },
+      {
+       "file": "tests/_conservation_tools.py",
+       "line": 95,
+       "snippet": "survives mesh refinement."
+      },
+      {
+       "file": "tests/_conservation_tools.py",
+       "line": 237,
+       "snippet": "Used for both mesh refinement (``parameter = h``) and time refinement"
+      },
+      {
+       "file": "tests/test_case_euler_vortex_errconserve.py",
+       "line": 145,
+       "snippet": "the *degree* and the *mesh refinement* of a DG family, so a synthetic error"
+      },
+      {
+       "file": "tests/test_case_euler_vortex_errconserve.py",
+       "line": 372,
+       "snippet": "# only the degree-2 refined mesh: the p = 1 pair is a different family"
+      },
+      {
+       "file": "tests/test_case_euler_vortex_errconserve.py",
+       "line": 432,
+       "snippet": "# same numbers on both meshes -> the refined mesh amplifies *more* -> falsified"
+      }
+     ]
+    },
+    "amr_strict": {
+     "description": "AMR implementation (code-context level)",
+     "hits": []
+    },
+    "core_compressible": {
+     "description": "compressible / Euler solver",
+     "hits": [
+      {
+       "file": "tensordg/euler_1d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/euler_2d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/euler_curved.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/euler_dg_1d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/euler_dg_2d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/euler_linearization.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "core_ns": {
+     "description": "incompressible Navier-Stokes solver",
+     "hits": [
+      {
+       "file": "tensordg/navier_stokes_2d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/ns_dg_2d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensordg/ns_poiseuille.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "core_ns_content": {
+     "description": "NS step / projection operator",
+     "hits": [
+      {
+       "file": "tensordg/acoustics_1d.py",
+       "line": 435,
+       "snippet": "# L2 projection of initial condition"
+      },
+      {
+       "file": "tensordg/advection_1d.py",
+       "line": 102,
+       "snippet": "# L2 projection of the initial condition into each element's modal space."
+      },
+      {
+       "file": "tensordg/advection_2d.py",
+       "line": 4,
+       "snippet": "mesh, an upwind numerical flux, Gauss--Legendre projection, and classical RK4."
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 255,
+       "snippet": "# -- projection / post-processing -------------------------------------"
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 257,
+       "snippet": "\"\"\"L2 projection of a nodal profile onto the modal space.\"\"\""
+      },
+      {
+       "file": "tensordg/advection_3d.py",
+       "line": 5,
+       "snippet": "Gauss--Legendre projection of the initial condition, and classical RK4 in time."
+      },
+      {
+       "file": "tensordg/advection_3d.py",
+       "line": 181,
+       "snippet": "# The default product of sines only requires three 1-D projections."
+      },
+      {
+       "file": "tensordg/advection_diffusion.py",
+       "line": 146,
+       "snippet": "# projection and diagnostics"
+      }
+     ]
+    },
+    "dim3": {
+     "description": "3D capability",
+     "hits": [
+      {
+       "file": "tensordg/advection_3d.py",
+       "line": 219,
+       "snippet": "name=\"advection-3d\","
+      },
+      {
+       "file": "tensordg/advection_3d.py",
+       "line": 223,
+       "snippet": "description=\"3D advection DG; p-order convergence\","
+      },
+      {
+       "file": "tensordg/advection_3d.py",
+       "line": 224,
+       "snippet": "tags=['advection', '3d', 'dg']"
+      },
+      {
+       "file": "tensordg/cosine_bell_rotation.py",
+       "line": 108,
+       "snippet": "# This requires a 3D tensor integral, which is complex."
+      },
+      {
+       "file": "tests/test_advection_3d_porder_convergence.py",
+       "line": 12,
+       "snippet": "**Known limitation**: P0 in 3D is deeply pre-asymptotic on coarse meshes;"
+      },
+      {
+       "file": "tests/test_advection_3d_porder_convergence.py",
+       "line": 14,
+       "snippet": "DG with smooth initial data on very coarse 3D grids."
+      },
+      {
+       "file": "tests/test_advection_3d_porder_convergence.py",
+       "line": 30,
+       "snippet": "ARTIFACT = ROOT / \"docs\" / \"benchmarks\" / \"results\" / \"linear-advection-3d-porder\" / \"porder_convergence_3d.json\""
+      },
+      {
+       "file": "tests/test_advection_3d_porder_convergence.py",
+       "line": 38,
+       "snippet": "\"\"\"Load the pre-computed 3D convergence study artifact.\"\"\""
+      }
+     ]
+    },
+    "force_observer": {
+     "description": "force / drag / slamming observer",
+     "hits": [
+      {
+       "file": "tensordg/biaxial_shear_band.py",
+       "line": 155,
+       "snippet": "# internal nodal forces f = -B^T sigma (momentum: m a = f_ext - f_int)"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 13,
+       "snippet": "For the compressible DG solver we use a *body-force* formulation that is"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 14,
+       "snippet": "mathematically equivalent: a constant volumetric force ``S = G`` in ``+x``"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 55,
+       "snippet": "def __init__(self, force=0.2, mu=0.1, prandtl=0.71, pressure=1.0,"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 58,
+       "snippet": "force=force, mu=mu, prandtl=prandtl, pressure=pressure,"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 64,
+       "snippet": "def force(self):"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 65,
+       "snippet": "return self._poiseuille.force"
+      },
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 183,
+       "snippet": "p_drop = case.force * case.length"
+      }
+     ]
+    },
+    "force_strict": {
+     "description": "fluid force observer (code-context level)",
+     "hits": [
+      {
+       "file": "benchmarks/forward_facing_step.py",
+       "line": 437,
+       "snippet": "\"step_drag_force\": force, \"step_drag_coefficient\": cd,"
+      }
+     ]
+    },
+    "geometry_solid": {
+     "description": "solid geometry handling (SDF/voxel/immersed/cavity)",
+     "hits": [
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 6,
+       "snippet": "* **solid-body rotation** -- rotating front/bump in a periodic square, exact"
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 169,
+       "snippet": "Cambridge Univ. Press, Ch. 19 (solid-body rotation benchmark)."
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 197,
+       "snippet": "Used for solid-body rotation tests where a smooth but compact profile"
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 390,
+       "snippet": "``center``. This is required for the solid-body rotation case: the"
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 429,
+       "snippet": "solid-body-rotation seam argument is only honest if the excluded share"
+      },
+      {
+       "file": "tensordg/advection_diffusion.py",
+       "line": 9,
+       "snippet": "* **solid-body rotation** in a square, ``u = -omega (y - y_c), v = omega (x - x_c)``"
+      },
+      {
+       "file": "tensordg/advection_diffusion.py",
+       "line": 353,
+       "snippet": "evidence={\"feature_ledger\": \"CASE-DG-SOLID-BODY-ROTATION-2D\"},"
+      },
+      {
+       "file": "tensordg/advection_diffusion.py",
+       "line": 505,
+       "snippet": "used by the solid-body-rotation criterion; for other times it is the exact"
+      }
+     ]
+    },
+    "geometry_strict": {
+     "description": "solid geometry representation (identifier-level)",
+     "hits": [
+      {
+       "file": "tensordg/corotational_beam_2d.py",
+       "line": 17,
+       "snippet": "LBM-FSI literature is ``joconnor22/LIFE`` (Lattice Boltzmann - Immersed"
+      },
+      {
+       "file": "tensordg/euler_curved.py",
+       "line": 109,
+       "snippet": "fluid exerts on the body. ``cylinder_annulus_mesh`` builds the body-fitted"
+      },
+      {
+       "file": "tensordg/euler_curved.py",
+       "line": 368,
+       "snippet": "\"\"\"Body-fitted polar O-grid around a circular cylinder, radially clustered."
+      },
+      {
+       "file": "tensordg/ice_pressure_area_library.py",
+       "line": 42,
+       "snippet": "# normal to the ice load direction). Some sources quote a *wetted* (immersed /"
+      },
+      {
+       "file": "tests/test_euler_curved_boundaries.py",
+       "line": 3,
+       "snippet": "The module adds wall / far-field boundary kinds and a body-fitted cylinder"
+      },
+      {
+       "file": "tests/test_euler_dg_diaphragm.py",
+       "line": 10,
+       "snippet": "def test_cut_cell_initial_conserved_integrals(degree):"
+      },
+      {
+       "file": "tests/test_roll_wave_premise.py",
+       "line": 65,
+       "snippet": "\"\"\"For every c, the level set E(H)=K has at most two positive roots.\"\"\""
+      },
+      {
+       "file": "tests/test_roll_wave_premise.py",
+       "line": 77,
+       "snippet": "SWE travelling wave: at c_ref the level set has exactly 2 roots (a smooth"
+      }
+     ]
+    },
+    "gpu": {
+     "description": "GPU execution path",
+     "hits": [
+      {
+       "file": "tests/test_oblique_shock.py",
+       "line": 80,
+       "snippet": "Parameters tuned for CPU-only execution (no GPU): ncells=30, degree=1,"
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 1,
+       "snippet": "\"\"\"Run: python -m benchmarks.benchmark_gemm_axis --device cpu (or cuda).\"\"\""
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 21,
+       "snippet": "torch.cuda.synchronize(x.device)"
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 41,
+       "snippet": "baseline = torch.cuda.memory_allocated(x.device)"
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 42,
+       "snippet": "torch.cuda.reset_peak_memory_stats(x.device)"
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 55,
+       "snippet": "peaks.append(torch.cuda.max_memory_allocated(x.device) - baseline)"
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 80,
+       "snippet": "gpu_name=torch.cuda.get_device_name(torch.device(args.device))"
+      },
+      {
+       "file": "benchmarks/benchmark_gemm_axis.py",
+       "line": 81,
+       "snippet": "if torch.device(args.device).type == \"cuda\" else None,"
+      }
+     ]
+    },
+    "parallel": {
+     "description": "multi-process / distributed execution",
+     "hits": [
+      {
+       "file": "tensordg/corotational_beam_2d.py",
+       "line": 494,
+       "snippet": "\"\"\"Consistent distributed load from a constant body acceleration.\"\"\""
+      },
+      {
+       "file": "tensordg/stepping.py",
+       "line": 14,
+       "snippet": "uniformly distributed in ``(0, dt_max]``), so any consumer that uses it as a"
+      },
+      {
+       "file": "tests/test_oss_inventory_fvm_wave2.py",
+       "line": 35,
+       "snippet": "\"GAP-FVM-MPI-DECOMP\","
+      }
+     ]
+    },
+    "stationarity": {
+     "description": "stationarity / convergence diagnostics",
+     "hits": [
+      {
+       "file": "tensordg/__init__.py",
+       "line": 4,
+       "snippet": "from .convergence import ("
+      },
+      {
+       "file": "tensordg/__init__.py",
+       "line": 5,
+       "snippet": "convergence_table,"
+      },
+      {
+       "file": "tensordg/__init__.py",
+       "line": 53,
+       "snippet": "\"gci_study\", \"convergence_table\", \"p_decay_diagnostics\","
+      },
+      {
+       "file": "tensordg/acoustics.py",
+       "line": 36,
+       "snippet": "stationary (zero-speed) characteristic whose face flux is identically zero;"
+      },
+      {
+       "file": "tensordg/acoustics.py",
+       "line": 63,
+       "snippet": ":func:`_hankel_quadrature`) so that the residual is < 1e-12. The tests"
+      },
+      {
+       "file": "tensordg/acoustics.py",
+       "line": 335,
+       "snippet": ":func:`_hankel_quadrature`); the residual is < 1e-12 for the parameter"
+      },
+      {
+       "file": "tensordg/ader_stripes.py",
+       "line": 214,
+       "snippet": "residual = gap-float(signed.sum())"
+      },
+      {
+       "file": "tensordg/ader_stripes.py",
+       "line": 215,
+       "snippet": "if not math.isfinite(residual) or abs(residual) > 2e-12:"
+      }
+     ]
+    },
+    "tests_validation": {
+     "description": "validation / benchmark test surface",
+     "hits": [
+      {
+       "file": "tests/_conservation_tools.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/_inverse_tools.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/_limiter_reference.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/conservation_study.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/euler_2d_conservation_report.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/inverse_study.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_acoustic_pulse.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_acoustic_pulse_doc_binding.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "time_integrator": {
+     "description": "time integrator (RK / multistep)",
+     "hits": [
+      {
+       "file": "tensordg/_advection_time.py",
+       "line": 4,
+       "snippet": "from .runge_kutta import rk_step"
+      },
+      {
+       "file": "tensordg/_advection_time.py",
+       "line": 94,
+       "snippet": "elif tableau.name == \"rk4\":"
+      },
+      {
+       "file": "tensordg/advection_1d.py",
+       "line": 3,
+       "snippet": "Modal Legendre basis, upwind numerical flux, and classical RK4 time stepping."
+      },
+      {
+       "file": "tensordg/advection_2d.py",
+       "line": 4,
+       "snippet": "mesh, an upwind numerical flux, Gauss--Legendre projection, and classical RK4."
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 15,
+       "snippet": "flux chosen node-wise from the sign of the face-normal velocity, classical RK4."
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 324,
+       "snippet": "\"\"\"Advance with RK4 using a spatial CFL bound and optional time-resolution cap."
+      },
+      {
+       "file": "tensordg/advection_2d_var.py",
+       "line": 564,
+       "snippet": "Used for the RK4 stability bound ``dt <= cfl / ((2p+1)(|a_x|/h_x + |a_y|/h_y))``;"
+      },
+      {
+       "file": "tensordg/advection_3d.py",
+       "line": 5,
+       "snippet": "Gauss--Legendre projection of the initial condition, and classical RK4 in time."
+      }
+     ]
+    },
+    "wall_model": {
+     "description": "wall model / subgrid closure",
+     "hits": [
+      {
+       "file": "benchmarks/g3_ladder.py",
+       "line": 7,
+       "snippet": "\"resolution or interior-wall modelling?\" was left open (see"
+      }
+     ]
+    },
+    "wall_model_strict": {
+     "description": "wall model implementation (code-context level)",
+     "hits": []
+    },
+    "wall_noslip": {
+     "description": "no-slip wall treatment",
+     "hits": [
+      {
+       "file": "tensordg/channel_inlet_outlet.py",
+       "line": 15,
+       "snippet": "replaces the pressure gradient, and the walls are no-slip isothermal. The"
+      },
+      {
+       "file": "tensordg/navier_stokes_2d.py",
+       "line": 6,
+       "snippet": "the no-slip walls supply the linear shear profile and the viscous momentum"
+      },
+      {
+       "file": "tensordg/navier_stokes_2d.py",
+       "line": 13,
+       "snippet": "``DG-NS-COUETTE-PLANAR-2D`` therefore measures how well the discrete no-slip"
+      },
+      {
+       "file": "tensordg/navier_stokes_2d.py",
+       "line": 73,
+       "snippet": "with no-slip isothermal walls at ``y = 0`` (``u = 0``) and ``y = H``"
+      },
+      {
+       "file": "tensordg/ns_dg_2d.py",
+       "line": 985,
+       "snippet": "or ``{\"velocity\": (u, v), \"temperature\": T}`` (no-slip isothermal wall)."
+      },
+      {
+       "file": "tensordg/ns_dg_2d.py",
+       "line": 1010,
+       "snippet": "2. viscous Couette flow with isothermal no-slip walls, analytic"
+      },
+      {
+       "file": "tensordg/ns_dg_2d.py",
+       "line": 1179,
+       "snippet": "\"\"\"Analytic steady viscous Couette flow with isothermal no-slip walls."
+      },
+      {
+       "file": "tensordg/ns_poiseuille.py",
+       "line": 13,
+       "snippet": "no-slip isothermal walls at ``T_w``, and let the source be a constant force ``S``"
+      }
+     ]
+    }
+   }
+  },
+  "TensorFDM": {
+   "commit": "0fe3e33315205da01e00712a5970815d97486448",
+   "package": "tensorfdm",
+   "probes": {
+    "amr": {
+     "description": "adaptive mesh / particle refinement",
+     "hits": []
+    },
+    "amr_strict": {
+     "description": "AMR implementation (code-context level)",
+     "hits": []
+    },
+    "core_compressible": {
+     "description": "compressible / Euler solver",
+     "hits": [
+      {
+       "file": "tensorfdm/euler.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensorfdm/euler_nd.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensorfdm/euler_outflow.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tensorfdm/compressible_ns.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "core_ns": {
+     "description": "incompressible Navier-Stokes solver",
+     "hits": [
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "core_ns_content": {
+     "description": "NS step / projection operator",
+     "hits": [
+      {
+       "file": "tensorfdm/cavity.py",
+       "line": 1,
+       "snippet": "\"\"\"2D closed-box MAC Navier-Stokes, explicit Euler projection."
+      },
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": 1,
+       "snippet": "\"\"\"Second-order periodic 2D/3D MAC incompressible Navier-Stokes."
+      },
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": 11,
+       "snippet": "from .projection import project"
+      },
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": 21,
+       "snippet": "def ns_step(velocity,spacings,viscosity,dt,backend=\"stencil\",*,plan=None):"
+      },
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": 87,
+       "snippet": "velocity=ns_step(velocity,spacings,viscosity,dt,backend,plan=plan)"
+      },
+      {
+       "file": "tensorfdm/projection.py",
+       "line": 1,
+       "snippet": "\"\"\"Periodic MAC-grid projection. Face i lies between cells i and i+1.\"\"\""
+      },
+      {
+       "file": "tests/test_navier_stokes.py",
+       "line": 4,
+       "snippet": "from tensorfdm.navier_stokes import ns_step"
+      },
+      {
+       "file": "tests/test_navier_stokes.py",
+       "line": 5,
+       "snippet": "from tensorfdm.projection import divergence"
+      }
+     ]
+    },
+    "dim3": {
+     "description": "3D capability",
+     "hits": [
+      {
+       "file": "tensorfdm/euler_nd.py",
+       "line": 1,
+       "snippet": "\"\"\"Cartesian 1D/2D/3D ideal-gas Euler, state layout (dim+2,*grid).\"\"\""
+      },
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": 1,
+       "snippet": "\"\"\"Second-order periodic 2D/3D MAC incompressible Navier-Stokes."
+      },
+      {
+       "file": "tensorfdm/navier_stokes.py",
+       "line": 24,
+       "snippet": "raise ValueError(\"expected 2D or 3D MAC state\")"
+      },
+      {
+       "file": "benchmarks/entropy_wave_nd.py",
+       "line": 1,
+       "snippet": "\"\"\"Exact oblique entropy wave, periodic cell averages, 2D/3D Euler.\"\"\""
+      },
+      {
+       "file": "benchmarks/taylor_green.py",
+       "line": 1,
+       "snippet": "\"\"\"3D periodic Taylor-Green vortex on staggered MAC faces."
+      },
+      {
+       "file": "benchmarks/taylor_green.py",
+       "line": 2,
+       "snippet": "No analytic transient reference is assumed for the 3D nonlinear flow."
+      }
+     ]
+    },
+    "force_observer": {
+     "description": "force / drag / slamming observer",
+     "hits": []
+    },
+    "force_strict": {
+     "description": "fluid force observer (code-context level)",
+     "hits": []
+    },
+    "geometry_solid": {
+     "description": "solid geometry handling (SDF/voxel/immersed/cavity)",
+     "hits": [
+      {
+       "file": "tensorfdm/cavity.py",
+       "line": 14,
+       "snippet": "def cavity_step(u,v,hx,hy,nu,dt,lid=1.):"
+      },
+      {
+       "file": "tests/test_cavity.py",
+       "line": 2,
+       "snippet": "from tensorfdm.cavity import cavity_step"
+      },
+      {
+       "file": "tests/test_cavity.py",
+       "line": 8,
+       "snippet": "a,b=cavity_step(u,v,0.125,0.125,0.01,0.001,lid=0.)"
+      },
+      {
+       "file": "tests/test_cavity.py",
+       "line": 17,
+       "snippet": "u,v=cavity_step(u,v,1/n,1/n,0.01,0.001)"
+      },
+      {
+       "file": "tests/test_cavity_convergence.py",
+       "line": 1,
+       "snippet": "from benchmarks.cavity_convergence import run"
+      },
+      {
+       "file": "tests/test_cavity_reference_gate.py",
+       "line": 2,
+       "snippet": "from benchmarks.cavity_reference_gate import compare"
+      },
+      {
+       "file": "tests/test_centerline_evaluator.py",
+       "line": 1,
+       "snippet": "\"\"\"Synthetic unit fixtures test the evaluator, not physical cavity accuracy.\"\"\""
+      },
+      {
+       "file": "tests/test_compressible_cavity_backends.py",
+       "line": 1,
+       "snippet": "from benchmarks.compressible_cavity_backends import run"
+      }
+     ]
+    },
+    "geometry_strict": {
+     "description": "solid geometry representation (identifier-level)",
+     "hits": []
+    },
+    "gpu": {
+     "description": "GPU execution path",
+     "hits": [
+      {
+       "file": "tests/test_operators.py",
+       "line": 28,
+       "snippet": "@pytest.mark.skipif(not torch.cuda.is_available(),reason=\"CUDA unavailable\")"
+      },
+      {
+       "file": "tests/test_operators.py",
+       "line": 31,
+       "snippet": "torch.testing.assert_close(laplacian(u.cuda(),[0.1,0.1],order=4).cpu(),laplacian(u,[0.1,0.1],order=4))"
+      },
+      {
+       "file": "benchmarks/compressible_cavity_backends.py",
+       "line": 25,
+       "snippet": "if q.is_cuda: torch.cuda.synchronize(q.device)"
+      },
+      {
+       "file": "benchmarks/compressible_tgv_backends.py",
+       "line": 25,
+       "snippet": "if q.is_cuda: torch.cuda.synchronize(q.device)"
+      },
+      {
+       "file": "benchmarks/compressible_tgv_backends.py",
+       "line": 42,
+       "snippet": "if q.is_cuda: torch.cuda.reset_peak_memory_stats(q.device)"
+      },
+      {
+       "file": "benchmarks/compressible_tgv_backends.py",
+       "line": 59,
+       "snippet": "peak_cuda_bytes=torch.cuda.max_memory_allocated(q.device) if q.is_cuda else None)"
+      },
+      {
+       "file": "benchmarks/couette_thermal.py",
+       "line": 26,
+       "snippet": "if q.is_cuda: torch.cuda.synchronize(q.device)"
+      },
+      {
+       "file": "benchmarks/couette_thermal.py",
+       "line": 29,
+       "snippet": "if q.is_cuda: torch.cuda.synchronize(q.device)"
+      }
+     ]
+    },
+    "parallel": {
+     "description": "multi-process / distributed execution",
+     "hits": []
+    },
+    "stationarity": {
+     "description": "stationarity / convergence diagnostics",
+     "hits": [
+      {
+       "file": "tensorfdm/mixed_precision.py",
+       "line": 1,
+       "snippet": "\"\"\"Explicit mixed-precision matmul with optional high-precision residual correction.\"\"\""
+      },
+      {
+       "file": "tensorfdm/wall.py",
+       "line": 1,
+       "snippet": "\"\"\"Stationary or moving no-slip walls; adiabatic or prescribed temperature.\"\"\""
+      },
+      {
+       "file": "tests/test_cavity_convergence.py",
+       "line": 1,
+       "snippet": "from benchmarks.cavity_convergence import run"
+      },
+      {
+       "file": "tests/test_centerline_evaluator.py",
+       "line": 9,
+       "snippet": "result={\"re\":100,\"n\":5,\"coordinates\":xs,\"u_vertical_centerline\":xs,\"v_horizontal_centerline\":[0.]*5,\"converged\":True,\"steady_residual\":1e-9,\"divergence_max\":1e-"
+      },
+      {
+       "file": "tests/test_centerline_evaluator.py",
+       "line": 22,
+       "snippet": "@pytest.mark.parametrize(\"key,value\",[(\"converged\",False),(\"steady_residual\",1e-3),(\"divergence_max\",1e-4),(\"divergence_max\",float(\"nan\"))])"
+      },
+      {
+       "file": "tests/test_couette_thermal.py",
+       "line": 7,
+       "snippet": "assert r[\"momentum_residual\"]<1e-10"
+      },
+      {
+       "file": "tests/test_heat.py",
+       "line": 24,
+       "snippet": "def test_heat_convergence():"
+      },
+      {
+       "file": "tests/test_nonuniform.py",
+       "line": 11,
+       "snippet": "def test_convergence():"
+      }
+     ]
+    },
+    "tests_validation": {
+     "description": "validation / benchmark test surface",
+     "hits": [
+      {
+       "file": "tests/test_advection_diffusion.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_backend.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_backend_selection.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_banded.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_block_gemm.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_burgers.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_cavity.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_cavity_convergence.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "time_integrator": {
+     "description": "time integrator (RK / multistep)",
+     "hits": [
+      {
+       "file": "tensorfdm/advection_diffusion.py",
+       "line": 2,
+       "snippet": "Centered advection, positive diffusion; explicit RK4 on uniform tensor grids."
+      },
+      {
+       "file": "tensorfdm/advection_diffusion.py",
+       "line": 7,
+       "snippet": "from .integrators import rk4"
+      },
+      {
+       "file": "tensorfdm/advection_diffusion.py",
+       "line": 44,
+       "snippet": "u=boundary(rk4(rhs,i*dt,u,dt))"
+      },
+      {
+       "file": "tensorfdm/burgers.py",
+       "line": 6,
+       "snippet": "from .integrators import rk4"
+      },
+      {
+       "file": "tensorfdm/burgers.py",
+       "line": 31,
+       "snippet": "u=boundary(rk4(rhs,i*dt,u,dt))"
+      },
+      {
+       "file": "tensorfdm/compressible_ns.py",
+       "line": 1,
+       "snippet": "\"\"\"Periodic compressible Navier-Stokes using the common Euler integrator.\"\"\""
+      },
+      {
+       "file": "tensorfdm/diffusion.py",
+       "line": 4,
+       "snippet": "from .integrators import rk4"
+      },
+      {
+       "file": "tensorfdm/diffusion.py",
+       "line": 13,
+       "snippet": "return rk4(rhs,t,interior,dt)"
+      }
+     ]
+    },
+    "wall_model": {
+     "description": "wall model / subgrid closure",
+     "hits": []
+    },
+    "wall_model_strict": {
+     "description": "wall model implementation (code-context level)",
+     "hits": []
+    },
+    "wall_noslip": {
+     "description": "no-slip wall treatment",
+     "hits": [
+      {
+       "file": "tensorfdm/viscous.py",
+       "line": 47,
+       "snippet": "# Matrix uses replicated edges; add affine no-slip ghost correction."
+      },
+      {
+       "file": "tensorfdm/wall.py",
+       "line": 1,
+       "snippet": "\"\"\"Stationary or moving no-slip walls; adiabatic or prescribed temperature.\"\"\""
+      }
+     ]
+    }
+   }
+  },
+  "TensorSPH": {
+   "commit": "5bd9b11a866dd7651b1a5f90852da3cfd5a552af",
+   "package": "src/tensorsph",
+   "probes": {
+    "amr": {
+     "description": "adaptive mesh / particle refinement",
+     "hits": [
+      {
+       "file": "src/tensorsph/registry.py",
+       "line": 6,
+       "snippet": "surface, acoustics, icing, AMR, backends, force sampling, differentiable"
+      },
+      {
+       "file": "src/tensorsph/registry.py",
+       "line": 123,
+       "snippet": "\"amr\","
+      },
+      {
+       "file": "benchmarks/kleefsman_obstacle/viscosity_sweep.py",
+       "line": 10,
+       "snippet": "survives mesh refinement (GCI 1.3 %) and is not acoustic (c0 ladder: 2 %)."
+      },
+      {
+       "file": "benchmarks/threed_kernel/run.py",
+       "line": 18,
+       "snippet": "on a cubic lattice the raw operator is 17 % too strong and no mesh refinement"
+      }
+     ]
+    },
+    "amr_strict": {
+     "description": "AMR implementation (code-context level)",
+     "hits": []
+    },
+    "core_compressible": {
+     "description": "compressible / Euler solver",
+     "hits": []
+    },
+    "core_ns": {
+     "description": "incompressible Navier-Stokes solver",
+     "hits": []
+    },
+    "core_ns_content": {
+     "description": "NS step / projection operator",
+     "hits": [
+      {
+       "file": "src/tensorsph/case_hydrostatic.py",
+       "line": 11,
+       "snippet": "Hydrostatic equilibrium of an incompressible fluid at rest integrates"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_morris.py",
+       "line": 5,
+       "snippet": "An incompressible fluid of density ``rho0`` and dynamic viscosity ``mu`` fills a"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_morris.py",
+       "line": 118,
+       "snippet": "\"title\": \"Modeling Low Reynolds Number Incompressible Flows Using SPH\","
+      },
+      {
+       "file": "src/tensorsph/eos_hydrostatics.py",
+       "line": 10,
+       "snippet": "barotropic balance ``dp/dy = -rho(p) g``. The incompressible reference"
+      },
+      {
+       "file": "src/tensorsph/eos_hydrostatics.py",
+       "line": 43,
+       "snippet": "That helper inverts the EOS *at the incompressible pressure*:"
+      },
+      {
+       "file": "src/tensorsph/eos_hydrostatics.py",
+       "line": 51,
+       "snippet": "incompressible ``rho0 g h`` -- the inversion and the EOS cancel exactly. So"
+      },
+      {
+       "file": "src/tensorsph/eos_hydrostatics.py",
+       "line": 136,
+       "snippet": "(incompressible limit) and is exact for any finite ``c0``."
+      },
+      {
+       "file": "src/tensorsph/eos_hydrostatics.py",
+       "line": 143,
+       "snippet": "# incompressible limit is the *only* regime where the two differ, so this"
+      }
+     ]
+    },
+    "dim3": {
+     "description": "3D capability",
+     "hits": [
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 1,
+       "snippet": "\"\"\"CASE-DUCT-POISEUILLE-3D -- pressure-driven flow in a rectangular duct."
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 7,
+       "snippet": "(``benchmarks/threed_shear``, no wall), the hydrostatic column"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 8,
+       "snippet": "(``benchmarks/threed_hydrostatic``, static wall pressure) and the kernel/operator"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 9,
+       "snippet": "sweep (``benchmarks/threed_kernel``). **No 3-D shear flow with no-slip walls has"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 60,
+       "snippet": "from .threed.kernel3 import calibrated_particle_mass"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 61,
+       "snippet": "from .threed.neighbors3 import box_pairs"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 62,
+       "snippet": "from .threed.operators3 import accelerations"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 63,
+       "snippet": "from .threed.solver import cubic_lattice"
+      }
+     ]
+    },
+    "force_observer": {
+     "description": "force / drag / slamming observer",
+     "hits": [
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 6,
+       "snippet": "a virtual force plate is integrated into an impulse ``J`` and turned into a"
+      },
+      {
+       "file": "src/tensorsph/capillary_oscillation.py",
+       "line": 9,
+       "snippet": "None of those readings can tell whether the force that is actually *integrated"
+      },
+      {
+       "file": "src/tensorsph/capillary_oscillation.py",
+       "line": 10,
+       "snippet": "in time* converts surface energy into kinetic energy at the right rate: a force"
+      },
+      {
+       "file": "src/tensorsph/capillary_oscillation.py",
+       "line": 36,
+       "snippet": "CSF force (:func:`tensorsph.surface_tension.compute_surface_tension_force`),"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 11,
+       "snippet": "smallest geometry that closes that gap: four no-slip planes, one body force, a"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 18,
+       "snippet": "Duct ``0 <= y <= H``, ``0 <= z <= W``, periodic in ``x``, uniform body force"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 639,
+       "snippet": "\"force `g0`, no-slip on all four walls:\", \"\","
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_morris.py",
+       "line": 7,
+       "snippet": "periodic in ``x``, driven by a uniform body force per unit mass ``g`` along"
+      }
+     ]
+    },
+    "force_strict": {
+     "description": "fluid force observer (code-context level)",
+     "hits": [
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 212,
+       "snippet": "force_density: torch.Tensor # (N,d) CSF force per unit volume [N/m^3]"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 271,
+       "snippet": "force_density = (-sigma * kappa * delta_s)[:, None] * normal"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 274,
+       "snippet": "force_density=force_density)"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 285,
+       "snippet": "``acceleration = force_density / rho`` with the **local** density, while the"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 296,
+       "snippet": "return state.force_density / rho[:, None], state"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 299,
+       "snippet": "def net_force(force_density: torch.Tensor, vol: torch.Tensor) -> torch.Tensor:"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 301,
+       "snippet": "return (force_density * vol[:, None]).sum(dim=0)"
+      },
+      {
+       "file": "src/tensorsph/csf_mixture.py",
+       "line": 304,
+       "snippet": "def laplace_force_ratio(force_density: torch.Tensor, vol: torch.Tensor,"
+      }
+     ]
+    },
+    "geometry_solid": {
+     "description": "solid geometry handling (SDF/voxel/immersed/cavity)",
+     "hits": [
+      {
+       "file": "src/tensorsph/delta_plus.py",
+       "line": 80,
+       "snippet": "\"\"\"Impose the nearest solid tangent, including immersed thin walls."
+      },
+      {
+       "file": "src/tensorsph/delta_plus.py",
+       "line": 190,
+       "snippet": "# of an immersed strip. The linear acoustic wall pressure damps normal"
+      },
+      {
+       "file": "src/tensorsph/force_from_fluid.py",
+       "line": 13,
+       "snippet": "third law makes this the exact discrete load; it is what a coupled solid"
+      },
+      {
+       "file": "src/tensorsph/fsi2_similarity.py",
+       "line": 21,
+       "snippet": "``nu_s`` solid Poisson ratio 0.4"
+      },
+      {
+       "file": "src/tensorsph/fsi2_similarity.py",
+       "line": 35,
+       "snippet": "give E = 1.4 MPa, solid density = 10000 kg/m³ and fluid density = 1000 kg/m³."
+      },
+      {
+       "file": "src/tensorsph/fsi2_similarity.py",
+       "line": 86,
+       "snippet": "#: Groups that the discrete elastic-rod solid of this repository does not"
+      },
+      {
+       "file": "src/tensorsph/fsi2_turek_hron.py",
+       "line": 26,
+       "snippet": "The SPHinXsys ``test_2d_fsi2`` implements this case with TLSPH for the solid"
+      },
+      {
+       "file": "src/tensorsph/fsi2_turek_hron.py",
+       "line": 42,
+       "snippet": "| Solid density | 10000 kg/m³ |"
+      }
+     ]
+    },
+    "geometry_strict": {
+     "description": "solid geometry representation (identifier-level)",
+     "hits": [
+      {
+       "file": "src/tensorsph/csf_curvature.py",
+       "line": 17,
+       "snippet": "the level-set / front-tracking literature and is second-order accurate for a"
+      },
+      {
+       "file": "src/tensorsph/csf_curvature.py",
+       "line": 57,
+       "snippet": "interface fits in particle level-set methods)."
+      },
+      {
+       "file": "src/tensorsph/delta_plus.py",
+       "line": 80,
+       "snippet": "\"\"\"Impose the nearest solid tangent, including immersed thin walls."
+      },
+      {
+       "file": "src/tensorsph/delta_plus.py",
+       "line": 190,
+       "snippet": "# of an immersed strip. The linear acoustic wall pressure damps normal"
+      },
+      {
+       "file": "src/tensorsph/force_from_fluid.py",
+       "line": 1,
+       "snippet": "\"\"\"Force from fluid: per-boundary-particle reaction loads and the momentum budget."
+      },
+      {
+       "file": "src/tensorsph/fsi2_strong_coupling.py",
+       "line": 32,
+       "snippet": "The fixed-point map is ``x -> S(F(x))``: place the beam boundary particles at"
+      },
+      {
+       "file": "src/tensorsph/fsi2_turek_hron.py",
+       "line": 406,
+       "snippet": "\"\"\"Boundary particles on the cylinder surface.\"\"\""
+      },
+      {
+       "file": "src/tensorsph/fsi2_turek_hron.py",
+       "line": 486,
+       "snippet": "\"\"\"Inlet boundary particles (left side of channel).\"\"\""
+      }
+     ]
+    },
+    "gpu": {
+     "description": "GPU execution path",
+     "hits": [
+      {
+       "file": "src/tensorsph/droplet_impact.py",
+       "line": 1519,
+       "snippet": "return torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")"
+      },
+      {
+       "file": "src/tensorsph/execution_policy.py",
+       "line": 227,
+       "snippet": "work-group concept; the cap uses ``max_threads_per_block`` on CUDA and"
+      },
+      {
+       "file": "src/tensorsph/execution_policy.py",
+       "line": 231,
+       "snippet": "if torch.cuda.is_available(): # pragma: no cover - no GPU in CI"
+      },
+      {
+       "file": "src/tensorsph/execution_policy.py",
+       "line": 232,
+       "snippet": "self._device = torch.device(\"cuda\")"
+      },
+      {
+       "file": "src/tensorsph/execution_policy.py",
+       "line": 233,
+       "snippet": "cap = int(torch.cuda.get_device_properties(0).max_threads_per_block)"
+      },
+      {
+       "file": "src/tensorsph/neighbor_search.py",
+       "line": 49,
+       "snippet": "input device: there is no host round-trip, so the search is usable on CUDA."
+      },
+      {
+       "file": "src/tensorsph/neighbor_search.py",
+       "line": 52,
+       "snippet": "CPU/CUDA tensors. Returns unique unordered pairs ``(i, j)`` with ``i < j``"
+      },
+      {
+       "file": "src/tensorsph/registry.py",
+       "line": 562,
+       "snippet": "CUDA. Every pointer (module / entry / test) is resolved against the working"
+      }
+     ]
+    },
+    "parallel": {
+     "description": "multi-process / distributed execution",
+     "hits": [
+      {
+       "file": "src/tensorsph/capillary_oscillation.py",
+       "line": 168,
+       "snippet": "plane there, so the interface is redistributed rather than pushed."
+      },
+      {
+       "file": "src/tensorsph/capillary_oscillation.py",
+       "line": 242,
+       "snippet": "# projected onto the tangent plane, so the interface is redistributed"
+      },
+      {
+       "file": "src/tensorsph/fsi_elastic_gate.py",
+       "line": 607,
+       "snippet": "def eb_tip_distributed(load_per_length, height: float, EI: float,"
+      },
+      {
+       "file": "src/tensorsph/fsi_elastic_gate.py",
+       "line": 612,
+       "snippet": "the distributed load is integrated with the trapezoidal rule. Independent"
+      },
+      {
+       "file": "src/tensorsph/fsi_elastic_gate.py",
+       "line": 763,
+       "snippet": "A1 small deflection, hydrostatic-like distributed load, Green's function"
+      },
+      {
+       "file": "src/tensorsph/fsi_elastic_gate.py",
+       "line": 798,
+       "snippet": "# A1: distributed hydrostatic load, small deflection (scaled by 1e-6)"
+      },
+      {
+       "file": "src/tensorsph/fsi_elastic_gate.py",
+       "line": 803,
+       "snippet": "exact = eb_tip_distributed(q, H, EI)"
+      },
+      {
+       "file": "src/tensorsph/fsi_elastic_gate.py",
+       "line": 804,
+       "snippet": "out[\"A1_distributed\"] = {\"load_scale\": scale, \"tip_rod\": got,"
+      }
+     ]
+    },
+    "stationarity": {
+     "description": "stationarity / convergence diagnostics",
+     "hits": [
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 81,
+       "snippet": "residual: float"
+      },
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 94,
+       "snippet": "\"residual\": self.residual,"
+      },
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 253,
+       "snippet": "residual = float(\"inf\")"
+      },
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 270,
+       "snippet": "residual = float(lap.reshape(-1)[free].abs().max())"
+      },
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 271,
+       "snippet": "if residual < tolerance:"
+      },
+      {
+       "file": "src/tensorsph/added_mass.py",
+       "line": 330,
+       "snippet": "residual=float(residual),"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 256,
+       "snippet": "\"\"\"Convergence of the double series at the duct centre.\"\"\""
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 684,
+       "snippet": "\"residual error in the tables above and is not extrapolated away.\", \"\"]"
+      }
+     ]
+    },
+    "tests_validation": {
+     "description": "validation / benchmark test surface",
+     "hits": [
+      {
+       "file": "tests/conftest.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/gradcheck_kit.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_academy_direct_hessian.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_academy_pair_gradient_jacobian.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_acoustic_resonance_2d.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_acoustic_wave_tube.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_adaptive_dt.py",
+       "line": null,
+       "snippet": null
+      },
+      {
+       "file": "tests/test_aeration.py",
+       "line": null,
+       "snippet": null
+      }
+     ]
+    },
+    "time_integrator": {
+     "description": "time integrator (RK / multistep)",
+     "hits": [
+      {
+       "file": "src/tensorsph/fluctuating_hydro.py",
+       "line": 351,
+       "snippet": "This is a second-order integrator with excellent configurational sampling."
+      },
+      {
+       "file": "src/tensorsph/fsi2_modal.py",
+       "line": 21,
+       "snippet": "Method 2 -- free decay of the nonlinear time integrator"
+      },
+      {
+       "file": "src/tensorsph/fsi2_modal.py",
+       "line": 139,
+       "snippet": "\"\"\"Period of the shipped time integrator in free decay of mode 1 [s]."
+      },
+      {
+       "file": "src/tensorsph/heat_conduction_2d.py",
+       "line": 1412,
+       "snippet": "immediately after each jump. The default integrator is Crank–Nicolson."
+      },
+      {
+       "file": "src/tensorsph/heat_conduction_2d.py",
+       "line": 2692,
+       "snippet": "integrator: str = \"rk4\" # \"rk4\" (time error negligible) | \"euler\" (shipped style)"
+      },
+      {
+       "file": "src/tensorsph/heat_conduction_2d.py",
+       "line": 2706,
+       "snippet": "integrator: str = \"rk4\""
+      },
+      {
+       "file": "src/tensorsph/heat_conduction_2d.py",
+       "line": 2762,
+       "snippet": "calibration=cfg.calibration, integrator=cfg.integrator, factor=factor,"
+      },
+      {
+       "file": "src/tensorsph/heat_conduction_2d.py",
+       "line": 2776,
+       "snippet": "if cfg.integrator == \"euler\":"
+      }
+     ]
+    },
+    "wall_model": {
+     "description": "wall model / subgrid closure",
+     "hits": [
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 385,
+       "snippet": "wall_model=\"adami\", viscous_order=2, density_diffusion=cfg.delta,"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_morris.py",
+       "line": 156,
+       "snippet": "wall_model: str = \"mirror_no_slip\""
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_morris.py",
+       "line": 895,
+       "snippet": "\"wall_model\": cfg.wall_model,"
+      },
+      {
+       "file": "src/tensorsph/droplet_impact.py",
+       "line": 1007,
+       "snippet": "non-zero return value means the wall model was bypassed. The normal"
+      },
+      {
+       "file": "src/tensorsph/isph_channel.py",
+       "line": 817,
+       "snippet": "therefore does not fail the wall model for a post-processing reason. The"
+      },
+      {
+       "file": "src/tensorsph/lake_at_rest.py",
+       "line": 773,
+       "snippet": "\"wall_model\": wall_symmetry_report(cfg),"
+      },
+      {
+       "file": "src/tensorsph/particle_shifting.py",
+       "line": 10,
+       "snippet": "the wall model: with ``density_diffusion = 0`` and ``viscosity = 0.01`` the same"
+      },
+      {
+       "file": "src/tensorsph/slamming.py",
+       "line": 340,
+       "snippet": "a wall pressure can be fed in the same way the Adami wall model does)."
+      }
+     ]
+    },
+    "wall_model_strict": {
+     "description": "wall model implementation (code-context level)",
+     "hits": [
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 385,
+       "snippet": "wall_model=\"adami\", viscous_order=2, density_diffusion=cfg.delta,"
+      },
+      {
+       "file": "src/tensorsph/threed/operators3.py",
+       "line": 222,
+       "snippet": "if n_fluid < n and wall_model == \"adami\":"
+      },
+      {
+       "file": "src/tensorsph/threed/solver.py",
+       "line": 400,
+       "snippet": "wall_model=wall_model)"
+      },
+      {
+       "file": "tests/test_conduction_2d.py",
+       "line": 369,
+       "snippet": "def test_varying_local_film_preserves_wall_law_and_refines():"
+      },
+      {
+       "file": "tests/test_riemann_dissipation.py",
+       "line": 242,
+       "snippet": "nu_floor = floor[\"nu_measured\"]"
+      },
+      {
+       "file": "tests/test_riemann_dissipation.py",
+       "line": 246,
+       "snippet": "assert nu_lim < 5.0 * nu_floor, f\"nu_lim={nu_lim:.3e} nu_floor={nu_floor:.3e}\""
+      },
+      {
+       "file": "tests/test_threed_density_diffusion.py",
+       "line": 103,
+       "snippet": "n_fluid=n_fluid, wall_model=\"adami\")"
+      },
+      {
+       "file": "benchmarks/hydrostatic_consistency/lid_experiment.py",
+       "line": 59,
+       "snippet": "viscosity=viscosity, wall_model=wall_model,"
+      }
+     ]
+    },
+    "wall_noslip": {
+     "description": "no-slip wall treatment",
+     "hits": [
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 9,
+       "snippet": "sweep (``benchmarks/threed_kernel``). **No 3-D shear flow with no-slip walls has"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 11,
+       "snippet": "smallest geometry that closes that gap: four no-slip planes, one body force, a"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 19,
+       "snippet": "``g0`` along ``x``, no-slip on all four walls::"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 35,
+       "snippet": "current fluid state with the *negated* velocity (``no_slip``): the antisymmetric"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 92,
+       "snippet": "slip: str = \"no_slip\""
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 285,
+       "snippet": "\"\"\"Four no-slip planes as ``(coordinate, side, plane_vel, axis)``.\"\"\""
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 385,
+       "snippet": "wall_model=\"adami\", viscous_order=2, density_diffusion=cfg.delta,"
+      },
+      {
+       "file": "src/tensorsph/case_poiseuille_duct.py",
+       "line": 511,
+       "snippet": "gate(\"D9\", \"free-slip control: no steady state (centre > 2x no-slip)\","
+      }
+     ]
+    }
+   }
+  }
+ },
+ "requirements": {
+  "req_3d_geometry": {
+   "description": "3D solid geometry handling (AFF-1 hull)",
+   "evidence_probes": {
+    "TensorDG": [
+     "dim3",
+     "geometry_strict"
+    ],
+    "TensorFDM": [
+     "dim3"
+    ],
+    "TensorSPH": [
+     "dim3",
+     "geometry_strict"
+    ]
+   },
+   "mode": "all",
+   "probes": [
+    "dim3",
+    "geometry_strict"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "partial",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_amr": {
+   "description": "AMR / nested refinement",
+   "evidence_probes": {
+    "TensorDG": [],
+    "TensorFDM": [],
+    "TensorSPH": []
+   },
+   "mode": "any",
+   "probes": [
+    "amr_strict"
+   ],
+   "verdicts": {
+    "TensorDG": "missing",
+    "TensorFDM": "missing",
+    "TensorSPH": "missing"
+   }
+  },
+  "req_force": {
+   "description": "total force (drag) observation",
+   "evidence_probes": {
+    "TensorDG": [
+     "force_strict"
+    ],
+    "TensorFDM": [],
+    "TensorSPH": [
+     "force_strict"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "force_strict"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "missing",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_ns": {
+   "description": "incompressible NS solver",
+   "evidence_probes": {
+    "TensorDG": [
+     "core_ns",
+     "core_ns_content"
+    ],
+    "TensorFDM": [
+     "core_ns",
+     "core_ns_content"
+    ],
+    "TensorSPH": [
+     "core_ns_content"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "core_ns",
+    "core_ns_content"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "supported",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_parallel": {
+   "description": "multi-node / GPU scaling",
+   "evidence_probes": {
+    "TensorDG": [
+     "parallel",
+     "gpu"
+    ],
+    "TensorFDM": [
+     "gpu"
+    ],
+    "TensorSPH": [
+     "parallel",
+     "gpu"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "parallel",
+    "gpu"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "supported",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_stationarity": {
+   "description": "stationarity / convergence diagnostics",
+   "evidence_probes": {
+    "TensorDG": [
+     "stationarity"
+    ],
+    "TensorFDM": [
+     "stationarity"
+    ],
+    "TensorSPH": [
+     "stationarity"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "stationarity"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "supported",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_validation": {
+   "description": "validation / benchmark evidence",
+   "evidence_probes": {
+    "TensorDG": [
+     "tests_validation"
+    ],
+    "TensorFDM": [
+     "tests_validation"
+    ],
+    "TensorSPH": [
+     "tests_validation"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "tests_validation"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "supported",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_wall_model": {
+   "description": "high-Re wall model / subgrid closure",
+   "evidence_probes": {
+    "TensorDG": [],
+    "TensorFDM": [],
+    "TensorSPH": [
+     "wall_model_strict"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "wall_model_strict"
+   ],
+   "verdicts": {
+    "TensorDG": "missing",
+    "TensorFDM": "missing",
+    "TensorSPH": "supported"
+   }
+  },
+  "req_wall_noslip": {
+   "description": "no-slip wall treatment",
+   "evidence_probes": {
+    "TensorDG": [
+     "wall_noslip"
+    ],
+    "TensorFDM": [
+     "wall_noslip"
+    ],
+    "TensorSPH": [
+     "wall_noslip"
+    ]
+   },
+   "mode": "any",
+   "probes": [
+    "wall_noslip"
+   ],
+   "verdicts": {
+    "TensorDG": "supported",
+    "TensorFDM": "supported",
+    "TensorSPH": "supported"
+   }
+  }
+ },
+ "scope": "static file-level capability inventory; 0 solver steps, 0 remote jobs; verdicts are evidence-of-presence, not engineering acceptance",
+ "task_key": "theme-suboff-0101-0242-25"
+}
