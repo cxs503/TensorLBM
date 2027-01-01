@@ -675,7 +675,7 @@ def _subprocess_pytest(args: list[str], cwd: Path, extra_path: Path) -> dict:
     src = str(REPO / "src")
     env["PYTHONPATH"] = os.pathsep.join([src, str(extra_path)])
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", *args],
+        [sys.executable, "-m", "pytest", "-q", "--override-ini", "pythonpath=", *args],
         cwd=str(cwd),
         env=env,
         capture_output=True,
