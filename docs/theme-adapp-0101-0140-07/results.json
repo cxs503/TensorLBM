@@ -1,0 +1,51 @@
+{
+  "schema": "tensorlbm-suboff-ad-cpu-peak-rss-ledger-v1",
+  "config": {
+    "path": "tensorlbm.suboff_ad (single process, GEMM solver, soft SDF weight)",
+    "L": 16.0,
+    "steps": 48,
+    "dtype": "float64",
+    "threads": 1,
+    "measurement": "fresh-child-process VmHWM (peak RSS, KiB) + perf_counter wall",
+    "gradient_rtol": 1e-12,
+    "python_version": "3.11.6",
+    "torch_version": "2.7.1"
+  },
+  "arms": {
+    "baseline": {
+      "arm": "baseline",
+      "loss": null,
+      "grad": null,
+      "wall_s": 0.0,
+      "vmhwm_kb": 851456,
+      "spawn_wall_s": 5.736179310828447
+    },
+    "plain": {
+      "arm": "plain",
+      "loss": 5.622750213874485,
+      "grad": -2.3352873212438334,
+      "wall_s": 17.435962181538343,
+      "vmhwm_kb": 8455488,
+      "spawn_wall_s": 22.8412647806108
+    },
+    "checkpoint": {
+      "arm": "checkpoint",
+      "loss": 5.622750213874485,
+      "grad": -2.3352873212438334,
+      "wall_s": 20.51793923228979,
+      "vmhwm_kb": 11376512,
+      "spawn_wall_s": 26.834340911358595
+    }
+  },
+  "checks": {
+    "loss_relative_error": 0.0,
+    "gradient_relative_error": 0.0,
+    "gradient_equivalent": true,
+    "peak_rss_ratio_ckpt_over_plain": 1.345458949264667,
+    "peak_rss_increment_over_baseline_kb": {
+      "plain": 7604032,
+      "checkpoint": 10525056
+    },
+    "wall_ratio_ckpt_over_plain": 1.1767597921274873
+  }
+}
