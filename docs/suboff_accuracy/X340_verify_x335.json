@@ -1,0 +1,190 @@
+{
+  "lane": "X340",
+  "kind": "audit",
+  "target": "X335 (m37821 fast-path C_T normalisation repair proposal)",
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0.0,
+  "V1_identity": {
+    "S_analytic_m2": 5.991554683620843,
+    "L_m": 4.356,
+    "L_over_D": 8.57,
+    "S_analytic_over_L2": 0.31576485088492634,
+    "r_over_l": 0.058343057176196034,
+    "S_pidl_over_L2": 0.3665802396254134,
+    "correction_ratio_S_pidl_over_S_analytic": 1.1609279455838029,
+    "ct_old_pidl_basis": 116.93665406097604,
+    "ct_new_analytic_basis": 135.7550295624528,
+    "new_over_old_measured": 1.160927945583803,
+    "new_over_old_expected": 1.1609279455838029,
+    "new_over_old_rel_diff": 1.912647600307101e-16,
+    "old_basis_bias_pct": -13.862009799658681,
+    "gate_rel_1e-12": true,
+    "gate_old_bias_matches_minus_13_862": true
+  },
+  "V2_diff_applicability": {
+    "DIFF_SUBOFF_FAST_CPU": {
+      "present": true,
+      "bytes": 1138,
+      "git_apply_check_rc": 128,
+      "git_apply_check_ok": false,
+      "stderr_head": "error: No valid patches in input (allow with \"--allow-empty\")"
+    },
+    "DIFF_SUBOFF_AD": {
+      "present": true,
+      "bytes": 1344,
+      "git_apply_check_rc": 128,
+      "git_apply_check_ok": false,
+      "stderr_head": "error: No valid patches in input (allow with \"--allow-empty\")"
+    }
+  },
+  "V3_semantic_repair": {
+    "rows": [
+      {
+        "L": 20.0,
+        "rho0": 1.0,
+        "ct_repaired": 4344.187336945138,
+        "ct_independent_reference": 4344.187336945137,
+        "repaired_vs_reference_rel_diff": 2.0935899656953821e-16,
+        "old_basis_bias_pct": -13.862009799658681
+      },
+      {
+        "L": 20.0,
+        "rho0": 1.225,
+        "ct_repaired": 3546.2753770980717,
+        "ct_independent_reference": 3546.275377098071,
+        "repaired_vs_reference_rel_diff": 1.2823238539884214e-16,
+        "old_basis_bias_pct": -13.862009799658692
+      },
+      {
+        "L": 40.0,
+        "rho0": 1.0,
+        "ct_repaired": 1086.0468342362844,
+        "ct_independent_reference": 1086.0468342362842,
+        "repaired_vs_reference_rel_diff": 2.0935899656953821e-16,
+        "old_basis_bias_pct": -13.862009799658681
+      },
+      {
+        "L": 40.0,
+        "rho0": 1.225,
+        "ct_repaired": 886.5688442745179,
+        "ct_independent_reference": 886.5688442745178,
+        "repaired_vs_reference_rel_diff": 1.2823238539884214e-16,
+        "old_basis_bias_pct": -13.862009799658692
+      },
+      {
+        "L": 60.0,
+        "rho0": 1.0,
+        "ct_repaired": 482.6874818827931,
+        "ct_independent_reference": 482.6874818827931,
+        "repaired_vs_reference_rel_diff": 0.0,
+        "old_basis_bias_pct": -13.862009799658692
+      },
+      {
+        "L": 60.0,
+        "rho0": 1.225,
+        "ct_repaired": 394.0305974553413,
+        "ct_independent_reference": 394.0305974553413,
+        "repaired_vs_reference_rel_diff": 0.0,
+        "old_basis_bias_pct": -13.86200979965867
+      },
+      {
+        "L": 120.0,
+        "rho0": 1.0,
+        "ct_repaired": 120.67187047069828,
+        "ct_independent_reference": 120.67187047069828,
+        "repaired_vs_reference_rel_diff": 0.0,
+        "old_basis_bias_pct": -13.862009799658692
+      },
+      {
+        "L": 120.0,
+        "rho0": 1.225,
+        "ct_repaired": 98.50764936383533,
+        "ct_independent_reference": 98.50764936383533,
+        "repaired_vs_reference_rel_diff": 0.0,
+        "old_basis_bias_pct": -13.86200979965867
+      }
+    ],
+    "max_repaired_vs_reference_rel_diff": 2.0935899656953821e-16,
+    "gate_rel_1e-12": true,
+    "L_scaling_invariant": true
+  },
+  "V4_rerun_x335_tests": {
+    "rc": 0,
+    "summary_line": "11 passed, 1 warning in 3.45s",
+    "all_passed": true
+  },
+  "V5_ad_path": {
+    "torch_available": true,
+    "dC_T_dfx_measured": 1.0996227770416407,
+    "dC_T_dfx_expected": 1.0996227770416405,
+    "dC_T_dfx_rel_diff": 2.019279789041901e-16,
+    "dC_T_dr_over_l_normalisation": 0.0,
+    "r_over_l_graph_unused": true,
+    "force_path_graph_connected": true,
+    "gate_dC_T_dfx_rel_1e-12": true,
+    "gate_dr_zero": true
+  },
+  "V6_new_probes": {
+    "probes": [
+      {
+        "name": "P1_ad_r_over_l_inf",
+        "raised": true,
+        "expected_raise": true,
+        "captured": true,
+        "value": null
+      },
+      {
+        "name": "P2_ad_L_zero",
+        "raised": true,
+        "expected_raise": true,
+        "captured": true,
+        "value": null
+      },
+      {
+        "name": "P3_ad_u_in_negative",
+        "raised": true,
+        "expected_raise": true,
+        "captured": true,
+        "value": null
+      },
+      {
+        "name": "P4_fx_zero_legal",
+        "raised": false,
+        "expected_raise": false,
+        "captured": true,
+        "value": 0.0
+      },
+      {
+        "name": "P5_rho0_zero",
+        "raised": true,
+        "expected_raise": true,
+        "captured": true,
+        "value": null
+      },
+      {
+        "name": "P6_correction_ratio_L_invariant",
+        "captured": true,
+        "rel_diff": 0.0
+      },
+      {
+        "name": "P7_fx_negative_legal",
+        "raised": false,
+        "expected_raise": false,
+        "captured": true,
+        "value": -5.498113885208204
+      },
+      {
+        "name": "P8_fx_bool_rejected",
+        "raised": true,
+        "expected_raise": true,
+        "captured": true,
+        "value": null
+      }
+    ],
+    "n_probes": 8,
+    "n_captured": 8,
+    "gate_ge5_captured": true
+  }
+}
