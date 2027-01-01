@@ -1,0 +1,137 @@
+{
+  "schema": "suboff-accuracy-x353-x351-wall-yplus-audit/v1",
+  "kind": "audit",
+  "target": "X351 (m37977, PR #4776)",
+  "zero_shared": true,
+  "solver_runs_performed": 0,
+  "code_gate": {
+    "producer": "src/tensorlbm/boundary/wall_exchange_yplus.py (admitted= at line 165)",
+    "guo_forcing_gate": "src/tensorlbm/boundary/wall_model.py (if apply_wall_stress: at line 1370)",
+    "admitted_condition_lines_in_wall_model": [],
+    "admitted_gate_before_guo_forcing": false,
+    "fail_open": true
+  },
+  "archived_runs": [
+    {
+      "run_id": "S0-A1",
+      "status": "ok",
+      "y_plus_bounds": [
+        30.0,
+        5000.0
+      ],
+      "y_plus_min": 5.885012626647949,
+      "y_plus_mean": 5519.162679036458,
+      "y_plus_max": 15064.630859375,
+      "maximum_rejected_fraction": 0.0,
+      "below_lower": true,
+      "above_upper": true,
+      "out_of_bounds": true,
+      "fail_open_signature": true
+    },
+    {
+      "run_id": "S0-A1-G0",
+      "status": "ok",
+      "y_plus_bounds": [
+        30.0,
+        5000.0
+      ],
+      "y_plus_min": 10.722296714782715,
+      "y_plus_mean": 7692.3642578125,
+      "y_plus_max": 23145.720703125,
+      "maximum_rejected_fraction": 0.0,
+      "below_lower": true,
+      "above_upper": true,
+      "out_of_bounds": true,
+      "fail_open_signature": true
+    },
+    {
+      "run_id": "S0-A3",
+      "status": "ok",
+      "y_plus_bounds": [
+        30.0,
+        5000.0
+      ],
+      "y_plus_min": 10.117176055908203,
+      "y_plus_mean": 10526.6611328125,
+      "y_plus_max": 25823.328125,
+      "maximum_rejected_fraction": 0.0,
+      "below_lower": true,
+      "above_upper": true,
+      "out_of_bounds": true,
+      "fail_open_signature": true
+    },
+    {
+      "run_id": "S0-A5",
+      "status": "ok",
+      "y_plus_bounds": [
+        30.0,
+        5000.0
+      ],
+      "y_plus_min": 8.889209747314453,
+      "y_plus_mean": 13410.455322265625,
+      "y_plus_max": 16762.486328125,
+      "maximum_rejected_fraction": 0.0,
+      "below_lower": true,
+      "above_upper": true,
+      "out_of_bounds": true,
+      "fail_open_signature": true
+    }
+  ],
+  "n_fail_open_signature": 4,
+  "fix_diff_placement": {
+    "status": "ok",
+    "function": "bfl_wall_function_3d",
+    "raise_line": 1510,
+    "enclosing_if_blocks": [
+      {
+        "line": 1401,
+        "end": 1620,
+        "test": "return_wall_diagnostics"
+      },
+      {
+        "line": 1508,
+        "end": 1510,
+        "test": "y_plus_summary is not None and not y_plus_summary.get(\"admitted\", True)"
+      }
+    ],
+    "gate_inside_return_wall_diagnostics_block": true,
+    "return_wall_diagnostics_default": "False",
+    "default_path_stays_fail_open": true,
+    "interpretation": "The FIX_DIFF gate is reachable only when return_wall_diagnostics=True. With the default (False) the y+ applicability check is never computed and the Guo forcing is applied unconditionally -> the default path remains fail-open. The fix is INCOMPLETE."
+  },
+  "x351_tests_rerun": {
+    "status": "ok",
+    "rc": 0,
+    "passed": 8,
+    "failed": 0,
+    "summary_line": "8 passed, 1 warning"
+  },
+  "claims": {
+    "a_code_gate_fail_open": {
+      "x351_claim": true,
+      "x353_independent": true,
+      "confirmed": true
+    },
+    "b_archived_4_of_4_signature": {
+      "x351_claim": true,
+      "x353_independent": true,
+      "confirmed": true
+    },
+    "c_tests_8_of_8_green": {
+      "x351_claim": true,
+      "x353_independent": true,
+      "confirmed": true
+    }
+  },
+  "x353_key_finding": {
+    "fix_proposal_incomplete": true,
+    "detail": "X351's FIX_DIFF inserts the fail-closed gate inside the `if return_wall_diagnostics:` block; return_wall_diagnostics defaults to False, so on the default path the y+ applicability check is never computed and the Guo forcing is applied unconditionally. The default (common) path remains fail-open. The fix only closes the gate when diagnostics are explicitly requested."
+  },
+  "verdict": "CONFIRMED_WITH_DEFECT",
+  "interpretation_limits": [
+    "Static + AST audit; no solver was run, so no new C_T is produced.",
+    "The y+ values are read verbatim from the archived records.",
+    "The FIX_DIFF was applied to a temp copy only; the production source tree is unmodified.",
+    "A complete fix would need to compute the y+ applicability check on the default path too (or document the check as opt-in)."
+  ]
+}
