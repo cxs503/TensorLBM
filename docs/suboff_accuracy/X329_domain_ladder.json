@@ -1,0 +1,125 @@
+{
+  "lane": "X329",
+  "target": "H4 (BLOCKED domain ladder) / SP1 error budget R10 (domain size / blockage / far-field)",
+  "schema": "x329-domain-size-ladder-r1",
+  "config": {
+    "ny": 42,
+    "nz": 42,
+    "n_steps": 100,
+    "warmup": 30,
+    "u_in": 0.06,
+    "re": 1000.0,
+    "eps": 0.5,
+    "rho0": 1.0,
+    "hull_length": 20.0,
+    "seed": 42,
+    "bc": "zouhe inlet + zouhe outlet + bounce-back walls (production baseline)",
+    "arms": {
+      "arm4L": 80,
+      "arm6L": 120,
+      "arm8L": 160
+    }
+  },
+  "per_arm": {
+    "arm4L": {
+      "arm": "arm4L",
+      "nx": 80,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 13.378813758502488,
+      "trend_pct": 1.398815907223124,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 17.313446521759033
+    },
+    "arm6L": {
+      "arm": "arm6L",
+      "nx": 120,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 11.584933705115136,
+      "trend_pct": 1.2210372760116281,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 19.034374713897705
+    },
+    "arm8L": {
+      "arm": "arm8L",
+      "nx": 160,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 11.572890629816035,
+      "trend_pct": 1.220070731763962,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 21.759190559387207
+    }
+  },
+  "tail_window_ct": {
+    "arm4L": 0.11786256811618438,
+    "arm6L": 0.11902181829210605,
+    "arm8L": 0.11904534922117886
+  },
+  "comparison_vs_baseline_arm6L": {
+    "arm4L": {
+      "arm_tail_mean_fx": 0.043703440257481165,
+      "arm_tail_mean_ct": 0.11786256811618438,
+      "baseline_tail_mean_fx": 0.04413329022271292,
+      "baseline_tail_mean_ct": 0.11902181829210606,
+      "rel_diff_pct": 0.9739812351686823,
+      "stationary": false,
+      "split_diff_pct": 13.378813758502488,
+      "trend_pct": 1.398815907223124,
+      "ci95_pct": Infinity
+    },
+    "arm8L": {
+      "arm_tail_mean_fx": 0.04414201549121312,
+      "arm_tail_mean_ct": 0.11904534922117886,
+      "baseline_tail_mean_fx": 0.04413329022271292,
+      "baseline_tail_mean_ct": 0.11902181829210606,
+      "rel_diff_pct": 0.019770265158487975,
+      "stationary": false,
+      "split_diff_pct": 11.572890629816035,
+      "trend_pct": 1.220070731763962,
+      "ci95_pct": Infinity
+    }
+  },
+  "monotonicity": {
+    "ct_arm4L": 0.11786256811618438,
+    "ct_arm6L": 0.11902181829210605,
+    "ct_arm8L": 0.11904534922117886,
+    "monotonic_decreasing": false,
+    "monotonic_increasing": true,
+    "ct_range_rel_to_mean": 0.009969224146749407
+  },
+  "falsification": {
+    "falsified": false,
+    "condition": "no monotonic trend AND (max-min)/mean < 0.5% => domain size is NOT an error source"
+  },
+  "total_wall_s": 58.107011795043945,
+  "stationarity_note": "L=20/100 steps << 2*FTT; all arms expected non-stationary. C_T is a diagnostic value for inter-arm relative sensitivity only, NOT a valid drag, NOT compared to the main anchor 0.003142."
+}
