@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "observed_main": "9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a",
+  "observed_main_tree": "a43f5fc3701da83793f8db56de99edf483bc268e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "concurrent_pull_requests": [
+    4776,
+    4777,
+    4778
+  ],
+  "t15_repository_hygiene": {
+    "scope": "Development audit only. Proposed ignore patterns were not applied to repository policy. The existing SUBOFF model remains at its public path pending original-input inference.",
+    "original_files": [
+      {
+        "original": {
+          "path": "docs/evidence/theme-siteadapt-0101-1621-51/t15_artifact_hygiene.md",
+          "git_mode": "100644",
+          "git_blob": "afc6211fd067e5c8b390691153af20507e440704",
+          "bytes": 3526,
+          "sha256": "bd3afbe27e7d76526090106c56142cf8faf2cbb9dd52bee636449c7ff641da0c",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/docs/evidence/theme-siteadapt-0101-1621-51/t15_artifact_hygiene.md"
+        },
+        "destination": "development/audit/m37982/artifact-hygiene/t15_artifact_hygiene.md",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "docs/evidence/theme-siteadapt-0101-1621-51/scan_repo_10mb.json",
+          "git_mode": "100644",
+          "git_blob": "261f90596425be5c0b75ae7ba06807149ed20732",
+          "bytes": 242,
+          "sha256": "9dcae6197b8f25c65135a08ad6d4003c00bc30b919c86b423a054129ac8ebe50",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/docs/evidence/theme-siteadapt-0101-1621-51/scan_repo_10mb.json"
+        },
+        "destination": "development/audit/m37982/artifact-hygiene/scan_repo_10mb.json",
+        "byte_identical": true
+      }
+    ],
+    "tool": "tools/theme-siteadapt-0101-1621-51_artifact_hygiene.py",
+    "test": "tests/test_theme-siteadapt-0101-1621-51_artifact_hygiene.py"
+  },
+  "t09_shape_sensitivity": {
+    "case_id": "campaign:suboff_shape_optimization_history",
+    "result": {
+      "original": {
+        "path": "docs/evidence/theme-adapp-0101-1708-59/sensitivity.json",
+        "git_mode": "100644",
+        "git_blob": "deefdb1950c84a4698a4bbeba7935700ee8752ec",
+        "bytes": 1934,
+        "sha256": "8c4ed33f48418e720cd66bb76896ecafc27e0a258f0bbabca0771283d529c5b7",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/docs/evidence/theme-adapp-0101-1708-59/sensitivity.json"
+      },
+      "destination": "docs/evidence/theme-adapp-0101-1708-59/sensitivity.json",
+      "byte_identical": true
+    },
+    "source": "examples/theme-adapp-0101-1708-59_shape_param_sensitivity.py",
+    "test": "tests/test-theme-adapp-0101-1708-59_shape_sens.py",
+    "scope": "Historical four-parameter L=12 AD/FD sensitivity, 40 steps. No current physical evaluation."
+  },
+  "x351_wall_yplus": {
+    "case_id": "campaign:suboff_x351_wall_yplus_audit_history",
+    "scope": "Static analysis of archived runs only. Standalone proposal is not a production solver change.",
+    "published_assets": [
+      {
+        "original": {
+          "path": "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.md",
+          "git_mode": "100644",
+          "git_blob": "7052e3146c04e479f07c26f04fcc17555a972311",
+          "bytes": 4562,
+          "sha256": "b769d6b8b50bce185c4575081f39408249b5cf28d5bd8cdf93733b20333e9361",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/docs/suboff_accuracy/X351_wall_yplus_applicability_audit.md"
+        },
+        "destination": "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.md",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.json",
+          "git_mode": "100644",
+          "git_blob": "de66e703ea14dbdb4919f61d51189a95d4571e28",
+          "bytes": 3019,
+          "sha256": "04dbf14e57492577fdd1dba31c23eea6564ff6cf9ed08f95dfb4bc6a9e2f5f09",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/docs/suboff_accuracy/X351_wall_yplus_applicability_audit.json"
+        },
+        "destination": "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.json",
+        "byte_identical": true
+      }
+    ],
+    "source": [
+      {
+        "original": {
+          "path": "tools/suboff_accuracy/x351_wall_yplus_applicability_audit.py",
+          "git_mode": "100644",
+          "git_blob": "e43803f714dd7ce17894155e66e424eb0c56f231",
+          "bytes": 8585,
+          "sha256": "dfe50769e30e97baf22265812f593182d39a46457cb36925f66dc2dfd7c39fb9",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/tools/suboff_accuracy/x351_wall_yplus_applicability_audit.py"
+        },
+        "destination": "tools/suboff_accuracy/x351_wall_yplus_applicability_audit.py",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py",
+          "git_mode": "100644",
+          "git_blob": "68130e7ba4f265a00f72d3ea1e268e80d9d8c350",
+          "bytes": 4923,
+          "sha256": "ec135ad5b9c14e62326f31ff86e87ae156d70e2b92aec78fd8788bfca163482e",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py"
+        },
+        "destination": "tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "tools/suboff_accuracy/x351_test_wall_yplus_applicability_fix.py",
+          "git_mode": "100644",
+          "git_blob": "06199c94e8d25b7ff66e4a2300376fee326311e8",
+          "bytes": 7386,
+          "sha256": "3b8d1b006009fef16c6988995eeb8dc01d7be7589ac8c735370bf16421998a2b",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/tools/suboff_accuracy/x351_test_wall_yplus_applicability_fix.py"
+        },
+        "destination": "tools/suboff_accuracy/x351_test_wall_yplus_applicability_fix.py",
+        "byte_identical": true
+      }
+    ],
+    "audited_archive_inputs": [
+      {
+        "original": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+          "git_mode": "100644",
+          "git_blob": "96bd6fb0d6f9b615222027b36b0a04972537bead",
+          "bytes": 388500,
+          "sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json"
+        },
+        "destination": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+          "git_mode": "100644",
+          "git_blob": "6bf494dd9481697e670d164532b03a1f45800816",
+          "bytes": 345118,
+          "sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json"
+        },
+        "destination": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+          "git_mode": "100644",
+          "git_blob": "b4cc8b8f3d490e144730a1f2e4dfdb1f54fa43d0",
+          "bytes": 389093,
+          "sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json"
+        },
+        "destination": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "byte_identical": true
+      },
+      {
+        "original": {
+          "path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+          "git_mode": "100644",
+          "git_blob": "674a29f3b92b88bfe76a9a58f0579b2679babd3a",
+          "bytes": 390072,
+          "sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+        },
+        "destination": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+        "byte_identical": true
+      }
+    ]
+  },
+  "incoming_lint_compatibility": [
+    {
+      "original": {
+        "path": "examples/theme-adapp-0101-1708-59_shape_param_sensitivity.py",
+        "git_mode": "100644",
+        "git_blob": "e54789bc919c0c6ef8944ac78b3bfadfa87c04ce",
+        "bytes": 5163,
+        "sha256": "1b548c2b175c06de449f113e7b6a6023d5dfecdf60aeda41af288279ce36192e",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/examples/theme-adapp-0101-1708-59_shape_param_sensitivity.py"
+      },
+      "candidate": {
+        "path": "examples/theme-adapp-0101-1708-59_shape_param_sensitivity.py",
+        "git_mode": "100644",
+        "git_blob": "962803b4dc8377a04d4d4b23460cc161ad382c77",
+        "bytes": 5250,
+        "sha256": "9e5221fe5cc537de10598a020fe4a901016b1d8b6b8604e58edfbc5c9055f3c2"
+      },
+      "change": "Ruff formatting and removal of unused dataclasses import"
+    },
+    {
+      "original": {
+        "path": "tests/test-theme-adapp-0101-1708-59_shape_sens.py",
+        "git_mode": "100644",
+        "git_blob": "9f64f61300bca70d2c303f541283f22693d50374",
+        "bytes": 1679,
+        "sha256": "1ba8c3d4e1d819dcdc8c1442b166f0c63fdff1836ad6c526740d10e21a17bc5b",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/tests/test-theme-adapp-0101-1708-59_shape_sens.py"
+      },
+      "candidate": {
+        "path": "tests/test-theme-adapp-0101-1708-59_shape_sens.py",
+        "git_mode": "100644",
+        "git_blob": "2443b7f1e41b0b9ee7a6d3ea8f772742daf1fe3f",
+        "bytes": 1673,
+        "sha256": "1c117d77c0fc8701d39189f52e40a518ab363e0919222cd67f24ab0a3814b161"
+      },
+      "change": "Ruff formatting"
+    },
+    {
+      "original": {
+        "path": "tests/test_theme-siteadapt-0101-1621-51_artifact_hygiene.py",
+        "git_mode": "100644",
+        "git_blob": "9f6417f4b1b2277eca205ad0efbd020bf7f4ba5b",
+        "bytes": 6524,
+        "sha256": "49aab58bd8a8d2dc1df9a96220deba5d7c41fe906726d7873809665c01ab43fc",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/9bc1e7bd3bd61a26c07abf51ece3d42309aadd5a/tests/test_theme-siteadapt-0101-1621-51_artifact_hygiene.py"
+      },
+      "candidate": {
+        "path": "tests/test_theme-siteadapt-0101-1621-51_artifact_hygiene.py",
+        "git_mode": "100644",
+        "git_blob": "d33be825857c6cb87f5016f283296212c79c5f2b",
+        "bytes": 6530,
+        "sha256": "a90439259fbb1df36572ee29e7a087b95e987eed430572cc2114c4eede22d690"
+      },
+      "change": "Ruff formatting and moving the importlib import into the standard-library imports"
+    }
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

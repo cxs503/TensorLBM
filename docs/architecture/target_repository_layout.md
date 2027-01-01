@@ -1657,3 +1657,7 @@ index. The original X337 report URL and aggregate results stay available.
 The case records the historical stationarity failures and missing raw histories.
 After #4773 reintroduced the top-level `claims/` directory, the same batch
 moves its sole tracked file byte for byte to the m37887 mission archive.
+
+The [T15 and SUBOFF evidence intake ledger](migrations/concurrent-t15-and-suboff-evidence-intake-2027-01-02.json)
+records the repository-only T15 audit under development and the benchmark
+owners for the original T09 sensitivity result and X351 static audit.
