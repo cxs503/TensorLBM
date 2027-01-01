@@ -1,0 +1,125 @@
+{
+ "audit_lane": "X323",
+ "audit_target": "X316 (m37604, PR #4724, commit f4e0c2c79)",
+ "static_analysis": {
+  "audited_file": "tools/suboff_accuracy/x316_fastpath_gemm.py",
+  "imports": [
+   "__future__.annotations",
+   "argparse",
+   "time",
+   "torch",
+   "numpy",
+   "tensorlbm.autograd_path.differentiable_step",
+   "tensorlbm.gemm_step.differentiable_step_gemm",
+   "tensorlbm.d3q19.equilibrium3d"
+  ],
+  "suboff_fast_cpu_refs": 0,
+  "suboff_fast_cpu_string_mentions": [],
+  "differentiable_call_sites": [
+   {
+    "func": "differentiable_step",
+    "kwargs": [
+     "tau"
+    ]
+   },
+   {
+    "func": "differentiable_step_gemm",
+    "kwargs": [
+     "tau"
+    ]
+   },
+   {
+    "func": "differentiable_step",
+    "kwargs": [
+     "tau"
+    ]
+   },
+   {
+    "func": "differentiable_step_gemm",
+    "kwargs": [
+     "tau"
+    ]
+   }
+  ],
+  "suboff_geometry_kwarg_uses": {},
+  "suboff_geometry_kwarg_total": 0
+ },
+ "rerun": {
+  "ok": true,
+  "exit_code": 0,
+  "cmd": "/usr/bin/python3 tools/suboff_accuracy/x316_fastpath_gemm.py --L 12 --steps 50",
+  "L": 12,
+  "steps": 50,
+  "torch.float64": {
+   "max_rel_diff": 2.18e-14,
+   "force_rel_diff": 4.74e-15,
+   "t_eager_s": 4.8872,
+   "t_gemm_s": 2.9785
+  },
+  "torch.float32": {
+   "max_rel_diff": 1.21e-05,
+   "force_rel_diff": 2.45e-06,
+   "t_eager_s": 3.9741,
+   "t_gemm_s": 2.2271
+  },
+  "raw_stdout_tail": "=== torch.float64 ===\n  t_eager: 4.8872s, t_gemm: 2.9785s\n  max_rel_diff: 2.18e-14\n  force_rel_diff: 4.74e-15\n=== torch.float32 ===\n  t_eager: 3.9741s, t_gemm: 2.2271s\n  max_rel_diff: 1.21e-05\n  force_rel_diff: 2.45e-06\n\nfp64 equivalence: PASS\nfp32 timing only (info): max_rel_diff=1.21e-05\n"
+ },
+ "reproduction_vs_registered": {
+  "max_rel_diff": {
+   "got": 2.18e-14,
+   "registered": 2.18e-14,
+   "ratio": 1.0,
+   "same_order": true
+  },
+  "force_rel_diff": {
+   "got": 4.74e-15,
+   "registered": 4.74e-15,
+   "ratio": 1.0,
+   "same_order": true
+  }
+ },
+ "production_chain_coverage": {
+  "production_chain_8_operators": [
+   "bgk_collision",
+   "soft_nodynamics_mix",
+   "streaming",
+   "free_slip_walls",
+   "equilibrium_inlet",
+   "copy_outlet",
+   "probe",
+   "soft_bounce_back"
+  ],
+  "covered_by_x316_evidence": [
+   "bgk_collision",
+   "streaming"
+  ],
+  "not_covered_by_x316_evidence": [
+   "soft_nodynamics_mix",
+   "free_slip_walls",
+   "equilibrium_inlet",
+   "copy_outlet",
+   "probe",
+   "soft_bounce_back"
+  ],
+  "coverage_fraction": 0.25
+ },
+ "verdict": {
+  "claim_audited": "X316/m37604: production fast-path GEMM equivalent wrapper, fp64 max_rel_diff 2.18e-14, force_rel_diff 4.74e-15 (<=1e-6 gate)",
+  "x316_tests_production_fastpath_suboff_fast_cpu": false,
+  "x316_uses_suboff_geometry_or_boundary": false,
+  "evidence_covers": "plain periodic chain (BGK collision + periodic streaming), GEMM form vs eager form, no SUBOFF geometry / boundaries",
+  "evidence_does_not_cover": [
+   "soft_nodynamics_mix",
+   "free_slip_walls",
+   "equilibrium_inlet",
+   "copy_outlet",
+   "probe",
+   "soft_bounce_back"
+  ],
+  "production_chain_coverage_fraction": 0.25,
+  "prereg_hypothesis_names_suboff_fast_cpu": true,
+  "implementation_matches_prereg_scope": false,
+  "disposition": "The registered equivalence readings (2.18e-14 / 4.74e-15) are valid ONLY for the plain periodic chain (collision + streaming). They do NOT verify GEMM-vs-eager equivalence for the production SUBOFF configuration, which is defined by the soft geometry (SuboffAdGeometry) + free-slip walls + equilibrium inlet + copy outlet + probe + soft bounce-back (6 of 8 production-chain operators). The claim 'production fast-path GEMM equivalence' is therefore NOT verified for the production configuration by this evidence."
+ },
+ "note": "Executor does not self-approve; pending independent review."
+}
