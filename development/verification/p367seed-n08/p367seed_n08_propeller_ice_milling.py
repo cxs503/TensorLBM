@@ -3,8 +3,8 @@
 
 Usage
 -----
-    python scripts/p367seed_n08_propeller_ice_milling.py <case>
-    python scripts/p367seed_n08_propeller_ice_milling.py assemble
+    PYTHONPATH=src python development/verification/p367seed-n08/p367seed_n08_propeller_ice_milling.py <case>
+    PYTHONPATH=src python development/verification/p367seed-n08/p367seed_n08_propeller_ice_milling.py assemble
 
 ``<case>`` runs one simulation and stores ``artifacts/p367seed_n08/case_<name>.npz``
 (raw torque/energy histories + field snapshots) plus ``case_<name>.json``

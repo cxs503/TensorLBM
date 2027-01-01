@@ -1,0 +1,53 @@
+{
+ "lane": "X342",
+ "kind": "audit",
+ "target": "X21",
+ "run_id": "x342_re1000",
+ "config": {
+  "L": 20.0,
+  "r_over_l": 0.11668,
+  "u_in": 0.06,
+  "rho0": 1.0,
+  "re_declared": 1000.0,
+  "re_actual": 1000.0,
+  "viscosity_ladder": false,
+  "collision": "D3Q19 BGK",
+  "chain": "hard-mask GEMM (equilibrium inlet + copy outlet + free-slip walls, init=rest)",
+  "nx": 80,
+  "ny": 42,
+  "nz": 42,
+  "tau": 0.5036,
+  "warmup_steps": 1333,
+  "sample_steps": 2733,
+  "hull_ftt_steps": 333.33333333333337,
+  "n_blocks": 8
+ },
+ "ct_normalization": "SP0-frozen analytic wetted area S=126.30594035397053 lu^2; C_T=F_x/(0.5*rho*u^2*S)",
+ "wetted_area_lu2": 126.30594035397053,
+ "dynamic_pressure": 0.22735069263714694,
+ "tail_mean_fx": 0.0449016729559185,
+ "C_T": 0.19749960923841053,
+ "ittc1957_cf": 0.075,
+ "form_factor": 1.075,
+ "line": 0.08062499999999999,
+ "ratio_ct_over_line": 2.4496075564454025,
+ "frozen_decision_rule": {
+  "sound_band": [
+   0.5,
+   2.0
+  ],
+  "suspect": ">=5.0",
+  "tiebreak": "2.0<ratio<5.0 -> Re=1e4 arm"
+ },
+ "verdict": "inconclusive_trigger_tiebreak_re1e4",
+ "stationary": true,
+ "stationary_label": "stationary",
+ "split_diff_pct": 0.061132459621110836,
+ "trend_pct": 0.1434391910814437,
+ "ci95_pct": 0.04798944475888133,
+ "first_fx": 7.799999018510189,
+ "last_fx": 0.044888519725596154,
+ "hardware": "container CPU (single process)",
+ "batch": "container",
+ "note": "X21 frozen low-Re control completed at container scale; declared Re == actual Re (no ladder); ITTC line used below its validity range as a diagnostic, per the X21 prereg"
+}

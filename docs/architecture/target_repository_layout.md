@@ -1640,3 +1640,8 @@ records the byte-identical move of the X277 soft-mix mission claim to developmen
 The [m37518 T09 claim ledger](migrations/m37518-t09-claim-placement-2027-01-01.json)
 records the byte-identical move from docs claims to the development
 mission archive, including the original Git permalink.
+
+The [propeller launcher and linalg evidence ledger](migrations/propeller-and-linalg-intake-2027-01-01.json)
+records the retired launcher path, artifact gaps, archived mission claims, and the
+ownership of the D3Q19 fallback and SUBOFF X341 records. It also records the
+near-singular matrix test failure on the current CPU checkout.

@@ -1,0 +1,18 @@
+{
+ "lane": "X342",
+ "kind": "audit",
+ "target": "X21",
+ "run_id": "x342_re10000",
+ "C_T": null,
+ "ratio_ct_over_line": null,
+ "verdict": "diverged",
+ "stationary": false,
+ "stationary_label": "diverged (NaN at step 1114)",
+ "divergence": {
+  "first_nan_step": 1114,
+  "last_finite_fx": 2.6415683340127737e+143,
+  "last_finite_step": 1113
+ },
+ "hardware": "container CPU (single process)",
+ "batch": "container"
+}
