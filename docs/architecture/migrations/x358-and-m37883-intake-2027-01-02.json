@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "observed_main": "d0e73dd5a6baf64d3a6f1828250298442a9a617d",
+  "observed_main_tree": "d834549462a29629234b61f0b9e9e6065fe61419",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "scientific_acceptance": "not_evaluated",
+  "compatibility": "The mission claim has no tracked consumers and moves to its mission archive. The existing report and structured evidence paths remain available.",
+  "deferred": {
+    "prereg/X358.json": "Mentioned in the report but absent from the observed Git tree; unavailable for verification.",
+    "docs/report_m37883.json": "Retained at the published path pending verification of external reporting consumers."
+  },
+  "batches": [
+    {
+      "pr": 4789,
+      "mission": "m38051",
+      "case": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+      "scope": "X358 independently checks the four historical force histories. None is admissible. The X124 counts match negative ct_cv component samples, while the total-wall-force counts differ.",
+      "assets": [
+        {
+          "old_path": "tools/suboff_accuracy/x358_archive_stationarity_audit.py",
+          "new_path": "tools/suboff_accuracy/x358_archive_stationarity_audit.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "7716ecc516f1e210f419a0153e9be5b015f04240",
+          "original_sha256": "cd45b349858583f19cb424ed9c2453b778c663f9434994302c932d24a12b787d",
+          "candidate_sha256": "cd45b349858583f19cb424ed9c2453b778c663f9434994302c932d24a12b787d",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/tools/suboff_accuracy/x358_archive_stationarity_audit.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X358_archive_stationarity_audit.md",
+          "new_path": "docs/suboff_accuracy/X358_archive_stationarity_audit.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "99e27c9c06e74da1446401ba7b6e5600f5acc970",
+          "original_sha256": "b41493d0330aa357339cf210364894a53eea7a8036122851d9877161812e2a69",
+          "candidate_sha256": "b41493d0330aa357339cf210364894a53eea7a8036122851d9877161812e2a69",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/docs/suboff_accuracy/X358_archive_stationarity_audit.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X124_archive_stationarity_extension.md",
+          "new_path": "docs/suboff_accuracy/X124_archive_stationarity_extension.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "940b82602e8e0c3c9c2d5b291654fda9c2c9f7b1",
+          "original_sha256": "566157806f3485fba6d8c1a9122534eab8c6e9317e69ed96f584bc8b4f9cd75c",
+          "candidate_sha256": "566157806f3485fba6d8c1a9122534eab8c6e9317e69ed96f584bc8b4f9cd75c",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/docs/suboff_accuracy/X124_archive_stationarity_extension.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X358_archive_stationarity_audit.json",
+          "new_path": "docs/suboff_accuracy/X358_archive_stationarity_audit.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "d3f2ffe1c159f8ff0dd94a42029c4e4d879fabd3",
+          "original_sha256": "c2c896006fe9e3bf26aed49fe5283ced2b9413166cce8fac30ccc285ed08efad",
+          "candidate_sha256": "c2c896006fe9e3bf26aed49fe5283ced2b9413166cce8fac30ccc285ed08efad",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/docs/suboff_accuracy/X358_archive_stationarity_audit.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+          "new_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+          "role": "reference_files",
+          "git_mode": "100644",
+          "original_blob": "96bd6fb0d6f9b615222027b36b0a04972537bead",
+          "original_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+          "candidate_sha256": "d02f0dc63861dd593a38205ac514d8fb1979f4fb59adfbd22c0aec389a5bfb70",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+          "new_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+          "role": "reference_files",
+          "git_mode": "100644",
+          "original_blob": "b4cc8b8f3d490e144730a1f2e4dfdb1f54fa43d0",
+          "original_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+          "candidate_sha256": "232288dbd4357660418c066c0f4702999ec8ad13ee762677792e71e332f0f191",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+          "new_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+          "role": "reference_files",
+          "git_mode": "100644",
+          "original_blob": "674a29f3b92b88bfe76a9a58f0579b2679babd3a",
+          "original_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+          "candidate_sha256": "7606f6d151bff591551e8685b29eb7fb02da970e588cb0eff0ff6c02351f9a63",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+          "new_path": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+          "role": "reference_files",
+          "git_mode": "100644",
+          "original_blob": "6bf494dd9481697e670d164532b03a1f45800816",
+          "original_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+          "candidate_sha256": "ec24955b6c4d1fa9995203c021bd0d3f682f6f6aa4445d6d3f269ed0cf0c6b19",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "docs/suboff_accuracy/X124_archive_stationarity_extension.json"
+      ]
+    },
+    {
+      "pr": 4790,
+      "mission": "m37883",
+      "case": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+      "scope": "The m37883 50-step AD/FD receipt reproduces the archived m36124 gradient values. This is bounded sensitivity evidence, with no production drag acceptance.",
+      "assets": [
+        {
+          "old_path": "tests/test-theme-adapp-0101-1224-54_sensitivity.py",
+          "new_path": "tests/test-theme-adapp-0101-1224-54_sensitivity.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "98a19bbf3b0ee6cee7268c8b32bad0baf8a3e246",
+          "original_sha256": "aa212db7bbee97f5654a7a74543bcb1986988f08c0197773f5b75f24b3ff95a4",
+          "candidate_sha256": "99d7422b6d93188cb8c56dc05cd6874cb33c18d7222176231e3f9eb0ae149451",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/tests/test-theme-adapp-0101-1224-54_sensitivity.py",
+          "change": "Rename unused local without changing evaluation."
+        },
+        {
+          "old_path": "docs/evidence/ad_opt1/m37883_sensitivity.json",
+          "new_path": "docs/evidence/ad_opt1/m37883_sensitivity.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "adbac41650f2c41784417e9eb29866fb488037a5",
+          "original_sha256": "b36f4f4aa9a669d3c756cb217ee741ead190deaa6f65fcf8dcc0c80f1cccb670",
+          "candidate_sha256": "b36f4f4aa9a669d3c756cb217ee741ead190deaa6f65fcf8dcc0c80f1cccb670",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/docs/evidence/ad_opt1/m37883_sensitivity.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/claims/theme-adapp-0101-1224-54.md",
+          "new_path": "development/missions/m37883/claims/theme-adapp-0101-1224-54.md",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "5f258e19022a0718bd0332a0a2e39087bd7792b7",
+          "original_sha256": "33597a661835d126db9f24e0f53409e349465075287c8e0c109a008ca5b5c125",
+          "candidate_sha256": "33597a661835d126db9f24e0f53409e349465075287c8e0c109a008ca5b5c125",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/docs/claims/theme-adapp-0101-1224-54.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/report_m37883.json",
+          "new_path": "docs/report_m37883.json",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "568675064714204d09c316489a500db525df1b82",
+          "original_sha256": "b08fc447f7cd5efcc0a67bbf6365607ea6eac5e85ad8a0e87ff0962a4256e74a",
+          "candidate_sha256": "b08fc447f7cd5efcc0a67bbf6365607ea6eac5e85ad8a0e87ff0962a4256e74a",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d0e73dd5a6baf64d3a6f1828250298442a9a617d/docs/report_m37883.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "docs/evidence/ad_opt1/m36124_sensitivity.json",
+        "examples/m36124_suboff_ad_sensitivity.py"
+      ]
+    }
+  ]
+}

@@ -1684,3 +1684,8 @@ The [T13 and T16 independent replay ledger](migrations/t13-t16-independent-repla
 keeps the original wheel and GEMM evidence at their published paths. The
 current GEMM verifier resolves the archived backup and checks that
 the obsolete copy is absent from the production source tree.
+
+The [X358 and m37883 intake ledger](migrations/x358-and-m37883-intake-2027-01-02.json)
+indexes the X358 force-history audit and the archived T09 sensitivity
+follow-up. It records the byte-identical migration of the m37883 claim
+and keeps the published result paths available.
