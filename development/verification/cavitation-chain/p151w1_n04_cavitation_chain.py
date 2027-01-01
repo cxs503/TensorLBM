@@ -6,7 +6,7 @@ Runs :func:`tensorlbm.cavitation_chain.validation.run_validation` (all numbers i
 ``artifacts/p151w1_n04/``.  Nothing is typed in by hand: every plotted point comes
 from the JSON written by the same run.
 
-    PYTHONPATH=src python scripts/p151w1_n04_cavitation_chain.py
+    PYTHONPATH=src python development/verification/cavitation-chain/p151w1_n04_cavitation_chain.py
 """
 
 from __future__ import annotations

@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "observed_main": "494ddc70de54eadf5804cb7bd3a4db26f79b9771",
+  "observed_main_tree": "5f7676fb8ca230ebf8f2e4423ef8d0015413203c",
+  "preceding_draft_head": "2a8aa5e999127ae410e52640a6cb7993b59db9d0",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_counts": {
+    "main": 73,
+    "previous_draft": 58,
+    "proposed": 56
+  },
+  "launcher_moves": [
+    {
+      "original": {
+        "path": "scripts/p151w1_n04_cavitation_chain.py",
+        "git_mode": "100644",
+        "git_blob": "867bb5873e91eff45fe90222d5ea60faf9a680e3",
+        "bytes": 8702,
+        "sha256": "03f97c846bec2d6530904e8df15ea839f299ac7e3f8a8a5b2706f279b2bb747e",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/scripts/p151w1_n04_cavitation_chain.py"
+      },
+      "new_path": "development/verification/cavitation-chain/p151w1_n04_cavitation_chain.py",
+      "new_git_blob": "228139af8142b07d17734300a9e82822b41c8fea",
+      "new_sha256": "cb2833b4b6fd60c557cbba07add1b47ff2ee959388d0095c19a46730acb9bd29",
+      "dependencies": [
+        {
+          "path": "src/tensorlbm/cavitation_chain/kunz.py",
+          "git_mode": "100644",
+          "git_blob": "de94eedddfc06315ec87b4281d89a58416d313dd",
+          "bytes": 10777,
+          "sha256": "b70766d18f159aead2dc47c71ea249b6e758bbfad0a55e1fbaacf09cf3c89b4e",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/cavitation_chain/kunz.py"
+        },
+        {
+          "path": "src/tensorlbm/cavitation_chain/section.py",
+          "git_mode": "100644",
+          "git_blob": "9a6cce9b129781544a6c932bf709056ff0001c99",
+          "bytes": 9741,
+          "sha256": "1ab005881ce1dbebb14cba177230d020d6e06890d2c14b89d9a581997e8dadc9",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/cavitation_chain/section.py"
+        },
+        {
+          "path": "src/tensorlbm/cavitation_chain/thrust.py",
+          "git_mode": "100644",
+          "git_blob": "553a9683e47ef6eafe256dbe24ffdebe0413b5a9",
+          "bytes": 12710,
+          "sha256": "66eb951b988e5c516bb17c46ed04fa30698edc833bc1a8702aa1749879bf278f",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/cavitation_chain/thrust.py"
+        },
+        {
+          "path": "src/tensorlbm/cavitation_chain/validation.py",
+          "git_mode": "100644",
+          "git_blob": "30abb4afbfff0a204b71add93e93695d21f608b9",
+          "bytes": 21761,
+          "sha256": "a039fc0b9109bd8b9a817af363aa7ce91a2ac9ab276cb75e1a21847a6f000cdc",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/cavitation_chain/validation.py"
+        }
+      ],
+      "compatibility_command": "PYTHONPATH=src python development/verification/cavitation-chain/p151w1_n04_cavitation_chain.py",
+      "original_output_directory": "artifacts/p151w1_n04",
+      "compatibility_check": "Identical real --help from outside both checkouts."
+    },
+    {
+      "original": {
+        "path": "scripts/run_seakeeping_campaign.py",
+        "git_mode": "100644",
+        "git_blob": "6146cc9657573da983ff107c07a5b8668b540dbf",
+        "bytes": 7586,
+        "sha256": "c23f1ca1e066ac56953944f3212a62265bfaaf3c98b837d48f6da2269cf1237d",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/scripts/run_seakeeping_campaign.py"
+      },
+      "new_path": "development/verification/wigley-seakeeping/run_seakeeping_campaign.py",
+      "new_git_blob": "043326012c2a01fc8492ff34a920e8048c5e3f49",
+      "new_sha256": "4e0d54b3dffcfa5225b632d224cd0a915766b2d58acd78b1069d5bd2dfbdaead",
+      "dependencies": [
+        {
+          "path": "src/tensorlbm/seakeeping/wigley_hull.py",
+          "git_mode": "100644",
+          "git_blob": "ec7a0186e20e762ad2473d3cf5d7a12c61ed7302",
+          "bytes": 10815,
+          "sha256": "0861e8a8d99b3ba435a3ab0e9538ddfc8c2c93805dc0b99db05b0c94e5ce0df7",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/seakeeping/wigley_hull.py"
+        },
+        {
+          "path": "src/tensorlbm/seakeeping/strip_theory.py",
+          "git_mode": "100644",
+          "git_blob": "1710dd1a6f92c7afc3ba187cd19da05c6f2aaecc",
+          "bytes": 12354,
+          "sha256": "e5515916146cb07fb6750aaad45df8b9d049874c1886592d853bed02dde6adf1",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/seakeeping/strip_theory.py"
+        },
+        {
+          "path": "src/tensorlbm/seakeeping/rao_campaign.py",
+          "git_mode": "100644",
+          "git_blob": "363fe7940b7747822873f8c3fa5746af5e1de357",
+          "bytes": 9840,
+          "sha256": "188d96997bd8db48da1c03d5f9356b14a5e4b8199a499e77d2723c1484f7a995",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/src/tensorlbm/seakeeping/rao_campaign.py"
+        }
+      ],
+      "compatibility_command": "python development/verification/wigley-seakeeping/run_seakeeping_campaign.py",
+      "original_output_directory": "artifacts",
+      "compatibility_check": "Real runpy imports resolved to the same canonical modules. Output directory verified by reversible anchor comparison."
+    }
+  ],
+  "changed_consumers": [
+    {
+      "path": "docs/seakeeping_wigley_rao_report.md",
+      "git_mode": "100644",
+      "git_blob": "512ee5bc82e154e5c71bf4b4ea566cf85338fb61",
+      "bytes": 9885,
+      "sha256": "82fac67801859030ebf35f6ca46df24a364a5db3be3e46fd1875f830032224e5",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/docs/seakeeping_wigley_rao_report.md"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/tools/check_repository_layout.py"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/docs/architecture/target_repository_layout.md"
+    },
+    {
+      "path": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+      "git_mode": "100644",
+      "git_blob": "addc04e73d41fb8e60a5d0a194a249369b5606e6",
+      "bytes": 1263,
+      "sha256": "34f8724ce3b5f3b5e973dfbf9219635a815b673cf02e07e91e9df8ecb7fe1119",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/benchmarks/suboff_shape_optimization_history/benchmark_case.json"
+    },
+    {
+      "path": "benchmarks/suboff_x119_confirmation_budget/benchmark_case.json",
+      "git_mode": "100644",
+      "git_blob": "ba98214de5c449e1fa9d8e630ffa323518cc2697",
+      "bytes": 1732,
+      "sha256": "fa305a3087e47b70156c46a56d3d69feeba6f10e06b4c04070f6f63c55590686",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/benchmarks/suboff_x119_confirmation_budget/benchmark_case.json"
+    },
+    {
+      "path": "tools/suboff_accuracy/x339_test_x37_row_recompute.py",
+      "git_mode": "100644",
+      "git_blob": "dfae514b91f400b788e3c8cda2b258e09048c958",
+      "bytes": 4640,
+      "sha256": "79202a7f52205c615be2399ba342bed2f5794f7fa6593cd0831e42185561b6ba",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/tools/suboff_accuracy/x339_test_x37_row_recompute.py"
+    },
+    {
+      "path": "tests/test_theme-adapp-1231-2357-79_mean_cd_audit.py",
+      "git_mode": "100644",
+      "git_blob": "b536f8893d426a14ee9aa510a74abe50eeb6132e",
+      "bytes": 4307,
+      "sha256": "9f4eabd02698756f7f1cbfacf2fed9f2c494909fca9dde19173efa22cbe93f4b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/tests/test_theme-adapp-1231-2357-79_mean_cd_audit.py"
+    },
+    {
+      "path": "tests/test_theme-siteadapt-1231-0757-77_t11_wall_model_baseline.py",
+      "git_mode": "100644",
+      "git_blob": "67d1b439944c07d4b29631e22f0dc4e4e0803a6a",
+      "bytes": 3616,
+      "sha256": "511110dd32efd27be134089d2a7318facd51a8ccd38bf931bf65b41acb35abf0",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/tests/test_theme-siteadapt-1231-0757-77_t11_wall_model_baseline.py"
+    },
+    {
+      "path": "tests/test_theme-siteadapt-1231-1633-31_repo_artifact_hygiene.py",
+      "git_mode": "100644",
+      "git_blob": "39e49e87b521034618f0225f4f9d0f697137733f",
+      "bytes": 5406,
+      "sha256": "198583e2a20a8ea02af6b73959934c045529def523c9225611aea19993f323e3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/tests/test_theme-siteadapt-1231-1633-31_repo_artifact_hygiene.py"
+    }
+  ],
+  "historical_evidence": [
+    {
+      "original": {
+        "path": "docs/evidence/theme-adapp-0101-0944-26/results.json",
+        "git_mode": "100644",
+        "git_blob": "b2fb4629516e7863de67625d3b77bee9f78843ef",
+        "bytes": 5678,
+        "sha256": "6383b17b8f061ea17c0cd7ec4248023570c6c0dd6ac2fe5192251ed988338533",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/docs/evidence/theme-adapp-0101-0944-26/results.json"
+      },
+      "owner_manifest": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+      "recorded_gate": "failed",
+      "recorded_finest_relative_error": 0.9657385613428953
+    },
+    {
+      "original": {
+        "path": "docs/suboff_accuracy/X339_x37_row_recompute.json",
+        "git_mode": "100644",
+        "git_blob": "c966eb8461410e09b6603563f58e44a9f3ec58ed",
+        "bytes": 1633,
+        "sha256": "1317c477c3adce924a193d6675450f182dcf68914314b7c500e49647dd075b20",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/docs/suboff_accuracy/X339_x37_row_recompute.json"
+      },
+      "report": {
+        "path": "docs/suboff_accuracy/X339_x37_row_recompute.md",
+        "git_mode": "100644",
+        "git_blob": "64b7b587e5307fb996a49bc667a632bcbc2f922d",
+        "bytes": 4257,
+        "sha256": "b05d768c54a3ec5b391ec0d02772ff9c42e3c85b306a6761419d4072870f588a",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/494ddc70de54eadf5804cb7bd3a4db26f79b9771/docs/suboff_accuracy/X339_x37_row_recompute.md"
+      },
+      "owner_manifest": "benchmarks/suboff_x119_confirmation_budget/benchmark_case.json",
+      "recorded_verdict": "PARTIALLY_REPRODUCIBLE",
+      "offline_replay": "current-tree recomputation matched the partial recorded verdict"
+    }
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "scientific_rerun": "not_run",
+  "retained_roots": {
+    "scripts/": "Other legacy entries still have independent dependencies or public callers.",
+    "models/": "Original SUBOFF inference snapshots remain unavailable."
+  },
+  "ci_followup": {
+    "failed_job": "https://github.com/cxs503/TensorLBM/actions/runs/53122445257/job/164500580578",
+    "ruff_version": "0.15.0",
+    "checked_in_limits": {
+      "lint_findings": 3007,
+      "unformatted_files": 2183
+    },
+    "main": {
+      "lint_findings": 3228,
+      "unformatted_files": 2534
+    },
+    "candidate": {
+      "lint_findings": 3222,
+      "unformatted_files": 2530
+    },
+    "disposition": "Main and draft both exceed the existing ratchet limits. Three touched tests were formatted, one unused f-string prefix was removed, and the baseline stays fixed.",
+    "x339_test_import": "The test imports its sibling through the package so the published pytest command can locate it."
+  }
+}

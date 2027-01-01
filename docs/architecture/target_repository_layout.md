@@ -1579,6 +1579,11 @@ places the air-lubrication frontier and P381W1-N06 channel refreezing drivers
 under development. Their reports use the relocated commands, and the ledger
 records the original source objects and the verified import and output paths.
 
+The [cavitation and Wigley launcher and SUBOFF intake ledger](migrations/cavitation-wigley-and-suboff-intake-2027-01-01.json)
+places the two historical drivers under development. It indexes the original
+SUBOFF gradient gate failure and partial X37 cost-row replay with their case
+owners. The Wigley report keeps its published path.
+
 The [nested AMR launcher and T03 claim ledger](migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
 places the general multi-device launcher in development verification, links
 the V37-to-Re2M queue to its existing Benchmark, and archives the T03 task

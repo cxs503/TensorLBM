@@ -1,0 +1,65 @@
+{
+ "lane": "X339",
+ "kind": "audit",
+ "target": "X289 x37_provenance block / X37 missing source script",
+ "status": "PASS",
+ "row_status": "PARTIALLY_REPRODUCIBLE",
+ "anchor": {
+  "source": "docs/suboff_accuracy/X119_confirm_budget.json",
+  "row_index": 2,
+  "L": 240.0,
+  "budget_grade": "C",
+  "s_per_step": 0.244847,
+  "steps": 240000,
+  "committed_wall_h": 16.323133333333335,
+  "committed_wall_s": 58763.28
+ },
+ "recomputed": {
+  "wall_h": 16.323133333333335,
+  "wall_s": 58763.28,
+  "seg": 66,
+  "segment_s": 900.0,
+  "steps": 240000,
+  "s_per_step": 0.244847
+ },
+ "cited": {
+  "source": "docs/suboff_accuracy/X289_confirm_budget_rerun.md",
+  "total_h": 16.49,
+  "seg": 66
+ },
+ "field_verdicts": {
+  "seg": {
+   "recomputed": 66,
+   "cited": 66,
+   "exact_match": true,
+   "criterion": "ceil(wall_s/900) per sp1_build_budget.py"
+  },
+  "total_h": {
+   "recomputed": 16.323133333333335,
+   "cited": 16.49,
+   "rel_diff": 0.0101192642005254,
+   "rel_diff_band": [
+    0.005,
+    0.02
+   ],
+   "rel_diff_in_band": true,
+   "gap_s": 600.7199999999898,
+   "per_segment_overhead_s": 9.101818181818027,
+   "per_segment_band_s": [
+    5.0,
+    15.0
+   ],
+   "per_segment_in_band": true
+  },
+  "source_script": {
+   "claimed_path": "tools/suboff_accuracy/x37_confirm_budget.py",
+   "exists_in_repo": false,
+   "consistent_with_x289": true
+  }
+ },
+ "sp1_citation": {
+  "cite": "wall_h=16.323133333333335 (X119 evidence_rows[2], grade C, in-repo)",
+  "do_not_cite": "total_h=16.49h (X37; source script absent, per-segment overhead undocumented)"
+ },
+ "reason": "seg exact; total_h gap consistent with undocumented per-segment overhead"
+}

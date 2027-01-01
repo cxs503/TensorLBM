@@ -10,21 +10,25 @@
     "tools/suboff_accuracy/x119_confirm_budget.py",
     "tools/suboff_accuracy/x119_test_confirm_budget.py",
     "tools/suboff_accuracy/x296_x119_evidence_regen.py",
-    "tools/suboff_accuracy/x296_test_x119_evidence_regen.py"
+    "tools/suboff_accuracy/x296_test_x119_evidence_regen.py",
+    "tools/suboff_accuracy/x339_x37_row_recompute.py",
+    "tools/suboff_accuracy/x339_test_x37_row_recompute.py"
   ],
   "config": [],
   "documentation": [
     "benchmarks/suboff_x119_confirmation_budget/README.md",
     "docs/suboff_accuracy/X119_confirm_budget.md",
     "docs/suboff_accuracy/X296_x119_regen.md",
-    "docs/suboff_accuracy/X296_x119_evidence_regen.md"
+    "docs/suboff_accuracy/X296_x119_evidence_regen.md",
+    "docs/suboff_accuracy/X339_x37_row_recompute.md"
   ],
   "reference_files": [
     "benchmarks/LBM-SUBOFF-BENCH/case.json"
   ],
   "results": [
     "docs/suboff_accuracy/X296_x119_regen.json",
-    "benchmarks/suboff_x119_confirmation_budget/static-replay.json"
+    "benchmarks/suboff_x119_confirmation_budget/static-replay.json",
+    "docs/suboff_accuracy/X339_x37_row_recompute.json"
   ],
   "evidence": [
     "docs/suboff_accuracy/X119_confirm_budget.json",

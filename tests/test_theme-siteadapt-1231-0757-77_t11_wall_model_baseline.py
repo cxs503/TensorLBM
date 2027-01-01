@@ -103,12 +103,18 @@ def test_script_output_json(tmp_out_dir):
     cmd = [
         sys.executable,
         str(BASELINE_TOOL),
-        "--out-dir", str(tmp_out_dir),
-        "--L", "12",
-        "--P", "2",
-        "--threads", "4",
-        "--warm", "100",
-        "--steps", "500",
+        "--out-dir",
+        str(tmp_out_dir),
+        "--L",
+        "12",
+        "--P",
+        "2",
+        "--threads",
+        "4",
+        "--warm",
+        "100",
+        "--steps",
+        "500",
     ]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     assert result.returncode == 0, f"Script failed: {result.stderr}"

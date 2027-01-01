@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # Add src to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "src"))
 
 from tensorlbm.seakeeping.wigley_hull import WigleyIII
 from tensorlbm.seakeeping.strip_theory import compute_strip_theory_rao
@@ -111,7 +111,7 @@ def main():
 
     # Generate figures
     print("\nGenerating figures...")
-    fig_dir = os.path.join(os.path.dirname(__file__), "..", "artifacts")
+    fig_dir = os.path.join(os.path.dirname(__file__), "..", "..", "..", "artifacts")
     os.makedirs(fig_dir, exist_ok=True)
 
     # Figure 1: Heave RAO comparison

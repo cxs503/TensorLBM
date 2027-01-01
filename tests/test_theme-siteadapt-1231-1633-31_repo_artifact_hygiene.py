@@ -86,9 +86,7 @@ def test_exactly_two_oversized_files() -> None:
     assert paths == GRANDFATHERED, (
         f"Oversized files {paths} don't match grandfathered {GRANDFATHERED}"
     )
-    assert report["grandfathered_count"] == 2, (
-        "All oversized files should be grandfathered"
-    )
+    assert report["grandfathered_count"] == 2, "All oversized files should be grandfathered"
 
 
 # ── Test 2: git check-ignore hits all pre-registered bad paths ───────────────
@@ -99,8 +97,7 @@ def test_git_check_ignore_hits_all_bad_paths() -> None:
     hits = _run_git_check_ignore(BAD_PATHS)
     failed = [p for p, hit in hits.items() if not hit]
     assert not failed, (
-        f"{len(failed)} bad paths NOT ignored: {failed}\n"
-        f"Full results: {json.dumps(hits, indent=2)}"
+        f"{len(failed)} bad paths NOT ignored: {failed}\nFull results: {json.dumps(hits, indent=2)}"
     )
     # Verify 12/12
     assert len(hits) == 12, f"Expected 12 paths, got {len(hits)}"
@@ -128,7 +125,7 @@ def test_audit_reproducible() -> None:
         f["path"] for f in saved["oversized_files"]
     ), "oversized file paths must match"
     assert report["grandfathered_count"] == saved["grandfathered_count"], (
-        f"grandfathered_count mismatch"
+        "grandfathered_count mismatch"
     )
 
 
@@ -148,7 +145,6 @@ def test_site_gate_no_sensitive_info() -> None:
             # Import site_gate from the tp-agent package
             sys.path.insert(0, "/root/tp-agent")
             import site_gate as sg  # noqa: E402
+
             result = sg.scan_strict(content)
-            assert result == [], (
-                f"site_gate failed for {filepath}: {result}"
-            )
+            assert result == [], f"site_gate failed for {filepath}: {result}"
