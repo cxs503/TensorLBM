@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "observed_main": "8a74c287bea2e6e8953df2eb6ae046e9ab8fe806",
+  "observed_main_tree": "983421236e0e7e1c0f7bc161ee217218821f4d42",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 64,
+  "claim_archive": {
+    "old_path": "CLAIMS_DRAFT.md",
+    "new_path": "development/missions/m37747/claims/CLAIMS_DRAFT.md",
+    "original": {
+      "path": "CLAIMS_DRAFT.md",
+      "git_mode": "100644",
+      "git_blob": "8513882b54b64cbf816501c45e645581d02c8df8",
+      "bytes": 650,
+      "sha256": "13579e6e0ba8bf7d5681ed431a968acdf8003839d275adf29840680b906ef1c6",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/CLAIMS_DRAFT.md"
+    },
+    "byte_identical": true,
+    "pr": 4743
+  },
+  "published_assets": [
+    {
+      "path": "docs/evidence/theme_adapp_1231_2347_74/REPORT.md",
+      "git_mode": "100644",
+      "git_blob": "1544f35dc17611d5e4b5ed4539ab661cc3e1ea69",
+      "bytes": 3695,
+      "sha256": "c1f021f13ec480ca86a94087ababc04b785715355dc0b883741a7a71250b638c",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/theme_adapp_1231_2347_74/REPORT.md",
+      "case_id": "campaign:suboff_shape_opt_l120_history",
+      "role": "documentation",
+      "pr": 4744
+    },
+    {
+      "path": "docs/evidence/theme_adapp_1231_2347_74/mean_cd_fix.json",
+      "git_mode": "100644",
+      "git_blob": "8bf454fd8e5d488f95bc54cc6ef8af12f72efd9f",
+      "bytes": 1812,
+      "sha256": "82ef8b17ac6c92017c411ba9aa882157437ee20cbe647d660c2ed4e6415bb8d3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/theme_adapp_1231_2347_74/mean_cd_fix.json",
+      "case_id": "campaign:suboff_shape_opt_l120_history",
+      "role": "evidence",
+      "pr": 4744
+    },
+    {
+      "path": "tools/opt120_collect.py",
+      "git_mode": "100644",
+      "git_blob": "a9eca724a3821408b18c0cf47338da34d7f0553d",
+      "bytes": 23017,
+      "sha256": "0d599c2eeb6b5075a97e83f4f81667983b186794d2165e55adfc27a9723c03d3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/tools/opt120_collect.py",
+      "case_id": "campaign:suboff_shape_opt_l120_history",
+      "role": "source",
+      "pr": 4744
+    },
+    {
+      "path": "tests/test_theme_adapp_1231_2347_74_mean_cd_fix.py",
+      "git_mode": "100644",
+      "git_blob": "f0ed8813b07180f56e1a9c30a815774eb856d1e0",
+      "bytes": 7200,
+      "sha256": "871e9aacc1ead5e77c7c39ebe2bcd1b10ced5cac09b5f709263771c85bda0c4b",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/tests/test_theme_adapp_1231_2347_74_mean_cd_fix.py",
+      "case_id": "campaign:suboff_shape_opt_l120_history",
+      "role": "source",
+      "pr": 4744
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-0101-0451-55/dispatch_check.json",
+      "git_mode": "100644",
+      "git_blob": "3ae69c890e58246cf50ef92cf2fa86cef83843ea",
+      "bytes": 1924,
+      "sha256": "cd43c1423fb80931866915ce510af4f27da04ac5cffb1fa63df36dfbb92b99dc",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/theme-siteadapt-0101-0451-55/dispatch_check.json",
+      "case_id": "campaign:generic_torch_wheel_smoke_history",
+      "role": "results",
+      "pr": 4746
+    },
+    {
+      "path": "docs/evidence/theme-siteadapt-0101-0451-55/pytest_summary.txt",
+      "git_mode": "100644",
+      "git_blob": "6d8baab96c986b81c31e5125b9e577a65f508181",
+      "bytes": 87,
+      "sha256": "541b411e4a07a7194ebd4b1bbb9884b5db1726d27cd57e914a7b27079f2a9fbb",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/theme-siteadapt-0101-0451-55/pytest_summary.txt",
+      "case_id": "campaign:generic_torch_wheel_smoke_history",
+      "role": "evidence",
+      "pr": 4746
+    },
+    {
+      "path": "tools/theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
+      "git_mode": "100644",
+      "git_blob": "e940c00653e0e3a71c9a79ddc5d466e0e59f8ea5",
+      "bytes": 12753,
+      "sha256": "d06f4271453ad9215ebe2462e1ba7f9b64877d403860025e0247eb13001478da",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/tools/theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
+      "case_id": "campaign:generic_torch_wheel_smoke_history",
+      "role": "source",
+      "pr": 4746
+    },
+    {
+      "path": "tests/test_theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
+      "git_mode": "100644",
+      "git_blob": "ee14b4114b15cde8aa7f1a77b846a13c139461e1",
+      "bytes": 5889,
+      "sha256": "d905cb177538f9c6916099e0804f903f4f2905a7fe5442257c8bd4a886c31b54",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/tests/test_theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
+      "case_id": "campaign:generic_torch_wheel_smoke_history",
+      "role": "source",
+      "pr": 4746
+    }
+  ],
+  "offline_reanalysis": {
+    "commands": [
+      "python tools/opt120_collect.py reanalyze-eval --in <original-eval-part> --out <scratch-eval-part>",
+      "python tools/opt120_collect.py aggregate --out-dir <scratch-dir>"
+    ],
+    "original_inputs": [
+      {
+        "path": "docs/evidence/ad_opt120/eval_part_L120_baseline_r1.json",
+        "git_mode": "100644",
+        "git_blob": "d5a3491ce3ba22ad648e5402504347ed80671441",
+        "bytes": 20631,
+        "sha256": "11000537722e34223340f7b69c08a0b7d1d89f8145bdb7a2921094b8e4b632ce",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/ad_opt120/eval_part_L120_baseline_r1.json"
+      },
+      {
+        "path": "docs/evidence/ad_opt120/eval_part_L120_baseline_r2.json",
+        "git_mode": "100644",
+        "git_blob": "39de40bdbe4f6419cc58c37df594eacd65ad261b",
+        "bytes": 20632,
+        "sha256": "e7f0f9ef6976fd0228fc29f870cf04d3ce6f7efe84ed7206b0321420583d2529",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/ad_opt120/eval_part_L120_baseline_r2.json"
+      },
+      {
+        "path": "docs/evidence/ad_opt120/eval_part_L120_optimized_r1.json",
+        "git_mode": "100644",
+        "git_blob": "ce2b0d241b8942b57c57664ede4c7bfe6d7a9555",
+        "bytes": 21407,
+        "sha256": "b9f124a7a32c4db513fa4bca60904669cd2e17640c26abfebee612e2238d5a2d",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/ad_opt120/eval_part_L120_optimized_r1.json"
+      },
+      {
+        "path": "docs/evidence/ad_opt120/eval_part_L120_optimized_r2.json",
+        "git_mode": "100644",
+        "git_blob": "d3c2e0126b30fa3460bc0777e64d320aa6010421",
+        "bytes": 21406,
+        "sha256": "5180504a2005577cbd1bba9ecd46da9866d3f7a21ec9cddd7de119e8637c46f7",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/evidence/ad_opt120/eval_part_L120_optimized_r2.json"
+      }
+    ],
+    "aggregate_matches_archive": true,
+    "relative_tolerance": 1e-12,
+    "real_archived_tests_passed": 2,
+    "prior_compatibility_tests_passed": 5,
+    "aggregate_direction": "increase",
+    "aggregate_improvement_rel": -0.01013841610197213
+  },
+  "wheel_receipt_check": {
+    "scope": "Static reconciliation of the original four arm witness fields and error bound.",
+    "runtime_platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "wheel_rerun": "not_run",
+    "max_relative_error": 7.148214913969184e-17
+  },
+  "updated_consumers": [
+    {
+      "path": "benchmarks/suboff_shape_opt_l120_history/benchmark_case.json",
+      "git_mode": "100644",
+      "git_blob": "dd40f4466a6dae3cb04cfef9b5e84485ec84054a",
+      "bytes": 1478,
+      "sha256": "1b7ce865020e58e889897780c498162584cf3b7daa640956d06e0f85f5dd60a6",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/benchmarks/suboff_shape_opt_l120_history/benchmark_case.json"
+    },
+    {
+      "path": "benchmarks/generic_torch_wheel_smoke_history/benchmark_case.json",
+      "git_mode": "100644",
+      "git_blob": "d6953414f67dd9dc18f94d66f98b75d07ebb8e74",
+      "bytes": 587,
+      "sha256": "945c102d7cf75c15068077387dc6fabd74185c1cd0cfeaa0ab149be6b3484064",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/benchmarks/generic_torch_wheel_smoke_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/suboff_shape_opt_L120.md",
+      "git_mode": "100644",
+      "git_blob": "c787f0558e8083f0640982aae89c2db2bbc4ad10",
+      "bytes": 20175,
+      "sha256": "000bf6eb104e4a401c9ae7ed2e6b16a5173ea61de34c344d9f3b06c76a8b0a50",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/suboff_shape_opt_L120.md"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/8a74c287bea2e6e8953df2eb6ae046e9ab8fe806/docs/architecture/target_repository_layout.md"
+    }
+  ],
+  "scientific_acceptance": "not_evaluated"
+}

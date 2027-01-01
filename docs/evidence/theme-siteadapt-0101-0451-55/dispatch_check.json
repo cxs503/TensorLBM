@@ -1,0 +1,76 @@
+{
+  "arms": [
+    {
+      "actual_backend": "torch",
+      "elapsed_s": 0.0016699396073818207,
+      "kernel_calls": 0,
+      "kernel_hits": 0,
+      "name": "arm_default",
+      "relative_max_error": 0.0,
+      "requested": "torch",
+      "result_sha256": "9889d2ccb9defa1598f27cb0ecf3ebcef6ee432b4ca4a8bc2ea5fc839f12dc8c",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual_backend": "smallk",
+      "elapsed_s": 0.0017901398241519928,
+      "kernel_calls": 1,
+      "kernel_hits": 1,
+      "name": "arm_smallk",
+      "relative_max_error": 7.148214913969184e-17,
+      "requested": "smallk",
+      "result_sha256": "20e5090365d52525b21ef3aa7a025f32cce2c28c160d20ca1c1d835a8b75149d",
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual_backend": "torch_fallback",
+      "elapsed_s": 0.00019147992134094238,
+      "kernel_calls": 0,
+      "kernel_hits": 0,
+      "name": "arm_smallk_unsupported",
+      "relative_max_error": 0.0,
+      "requested": "smallk",
+      "result_sha256": "e041e02605c42a7965c6e9b8d8d909bc83b1f42764ed1665b45aabd97f9c8bf6",
+      "shape": [
+        19,
+        64,
+        257
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual_backend": null,
+      "elapsed_s": 3.5312026739120483e-05,
+      "kernel_calls": 0,
+      "kernel_hits": 0,
+      "name": "arm_unknown",
+      "raised": "ValueError",
+      "relative_max_error": null,
+      "requested": "bogus-backend",
+      "result_sha256": null,
+      "shape": [
+        19,
+        19,
+        257
+      ],
+      "status": "PASS"
+    }
+  ],
+  "elapsed_s": 0.04443836957216263,
+  "max_relative_error": 7.148214913969184e-17,
+  "overall": "PASS",
+  "platform": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+  "schema": "gemm-dispatch-wheel-check/v1",
+  "tolerance": 1e-12,
+  "torch_version": "2.7.1"
+}

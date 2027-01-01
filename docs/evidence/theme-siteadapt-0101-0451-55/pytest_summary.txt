@@ -1,0 +1,2 @@
+none (every test file under tests/ is collectable here)
+11 passed, 1 warning in 11.73s

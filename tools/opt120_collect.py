@@ -130,6 +130,7 @@ def force_stability(
     last = steps[-1]
     start = (1.0 - TAIL_FRACTION) * last
     tail = [(s, v) for s, v in zip(steps, vals) if s > start]
+    tail_vals = [v for _, v in tail]
     q = 0.5 * rho0 * u_in * u_in
     out: dict[str, Any] = {
         "criterion": {
@@ -145,8 +146,9 @@ def force_stability(
             "n_samples": len(tail),
         },
         "mean_fx": statistics.fmean(vals),
+        "tail_mean_fx": statistics.fmean(tail_vals) if tail_vals else None,
         "last_fx": vals[-1],
-        "mean_cd": statistics.fmean(vals) / (q * s_ref) if s_ref else None,
+        "mean_cd": statistics.fmean(tail_vals) / (q * s_ref) if s_ref else None,
         "stable": None,
         "status": "not_assessed",
     }

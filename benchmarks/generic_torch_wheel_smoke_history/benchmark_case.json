@@ -5,7 +5,9 @@
   },
   "source": [
     "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py",
-    "tests/test_theme_siteadapt_1229_1625_80_wheel_smoke.py"
+    "tests/test_theme_siteadapt_1229_1625_80_wheel_smoke.py",
+    "tools/theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
+    "tests/test_theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py"
   ],
   "config": [],
   "documentation": [
@@ -13,9 +15,12 @@
   ],
   "reference_files": [],
   "results": [
-    "docs/theme_siteadapt_1229_1625_80_wheel_smoke_evidence.json"
+    "docs/theme_siteadapt_1229_1625_80_wheel_smoke_evidence.json",
+    "docs/evidence/theme-siteadapt-0101-0451-55/dispatch_check.json"
   ],
   "evidence": [
-    "docs/theme_siteadapt_1229_1625_80_wheel_smoke_test_evidence.json"
+    "docs/theme_siteadapt_1229_1625_80_wheel_smoke_test_evidence.json",
+    "docs/evidence/theme-siteadapt-0101-0451-55/pytest_summary.txt",
+    "docs/architecture/migrations/concurrent-claim-and-evidence-intake-2027-01-01.json"
   ]
 }

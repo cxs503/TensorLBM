@@ -5,8 +5,11 @@
 recomputed the original L=120 force samples. The historical 0.31% reduction
 below uses the full run, including the initial transient. The last
 flow-through yields a 0.62% increase under the audit's analysis window.
-The two-grid result remains unresolved. The original report and result rows
-are retained for provenance.
+The [collector correction](evidence/theme_adapp_1231_2347_74/REPORT.md)
+uses the final 20% of steps and yields a 1.01% increase on the same archived
+samples. The two tail windows answer different averaging questions and
+agree on the direction. The two-grid result remains unresolved. The original
+report and result rows are retained for provenance.
 
 ## 1. Case, decision and repository boundary
 
