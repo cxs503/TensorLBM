@@ -1,0 +1,12 @@
+{
+  "lane": "X346",
+  "kind": "audit",
+  "target": "X52",
+  "hypothesis": "X52 的 4/4 bare-hull 工件 ct_reference=0.003667 (AFF-8) 发现可零共享独立复现：4 个 solver_runs JSON 文件 (S0-A1/A1-G0/A3/A5) 的 result.ct_reference 全部等于 0.003667；solver_run.py 代码路径中 ct_reference 计算逻辑已从硬编码 AFF-8 默认值改为从 anchor registry (P1) 动态计算，但已归档工件未更新；X52-F1 缺陷在工件层面仍存在，在代码层面已修复。",
+  "predicted_sign": "confirm",
+  "predicted_magnitude": "4/4 artifacts have ct_reference=0.003667 (AFF-8), code path computes correct AFF-1 values",
+  "distinguishing_experiment": "Read 4 solver_runs JSON files directly (no shared code), extract result.ct_reference, compare to 0.003667; read solver_run.py source, trace ct_reference assignment path",
+  "falsification_condition": "If any of the 4 artifacts has ct_reference != 0.003667, or if solver_run.py still uses hardcoded 0.003667 for BARE_HULL, X52's finding is incorrect",
+  "planned_runs": "container_static_audit: read 4 JSON files + 1 Python source, 0 solver steps",
+  "created_at": "2027-01-01T14:15:00Z"
+}
