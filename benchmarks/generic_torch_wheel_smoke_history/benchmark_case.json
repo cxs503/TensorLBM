@@ -1,5 +1,5 @@
 {
-  "scope": "Archived wheel/runtime interoperability smoke and unit-test receipts. T13 records a LoongArch wheel smoke with eleven passes and one SME skip. This validates the reported smoke configuration only.",
+  "scope": "Archived wheel/runtime interoperability smoke and unit-test receipts. T13 records a LoongArch wheel smoke with eleven passes and one SME skip. This validates the reported smoke configuration only. Archived clean wheel run and independent numeric recomputation. The injected exit-code driver is supporting software test evidence only.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
@@ -9,21 +9,28 @@
     "tools/theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
     "tests/test_theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
     "benchmarks/theme-siteadapt-0101-1820-79_wheel_smoke.py",
-    "tests/test_theme_siteadapt_0101_1820_79_wheel_smoke.py"
+    "tests/test_theme_siteadapt_0101_1820_79_wheel_smoke.py",
+    "tools/theme-siteadapt-0101-1952-00_independent_recompute.py",
+    "tests/test_theme-siteadapt-0101-1952-00_t13_recompute.py"
   ],
   "config": [],
   "documentation": [
-    "docs/theme_siteadapt_1229_1625_80_wheel_smoke.md"
+    "docs/theme_siteadapt_1229_1625_80_wheel_smoke.md",
+    "docs/evidence/theme-siteadapt-0101-1952-00/report.md"
   ],
   "reference_files": [],
   "results": [
     "docs/theme_siteadapt_1229_1625_80_wheel_smoke_evidence.json",
     "docs/evidence/theme-siteadapt-0101-0451-55/dispatch_check.json",
-    "docs/evidence/theme-siteadapt-0101-1820-79_wheel_smoke_container.json"
+    "docs/evidence/theme-siteadapt-0101-1820-79_wheel_smoke_container.json",
+    "docs/evidence/theme-siteadapt-0101-1952-00/independent_recompute.json",
+    "docs/evidence/theme-siteadapt-0101-1952-00/rerun_container.json"
   ],
   "evidence": [
     "docs/theme_siteadapt_1229_1625_80_wheel_smoke_test_evidence.json",
     "docs/evidence/theme-siteadapt-0101-0451-55/pytest_summary.txt",
-    "docs/architecture/migrations/concurrent-claim-and-evidence-intake-2027-01-01.json"
+    "docs/architecture/migrations/concurrent-claim-and-evidence-intake-2027-01-01.json",
+    "tools/theme-siteadapt-0101-1952-00_exitcode_driver.py",
+    "tests/test_theme-siteadapt-0101-1952-00_t13_exitcode.py"
   ]
 }

@@ -1,0 +1,131 @@
+{
+  "torch_version": "2.7.1",
+  "machine": "loongarch64",
+  "sme_feature_status": {
+    "machine": "loongarch64",
+    "cpuinfo_sve": false,
+    "cpuinfo_sme": false,
+    "auxv_sve": false,
+    "auxv_sme": false,
+    "auxv_error": null,
+    "available": false,
+    "reasons": [
+      "not arm64",
+      "SVE absent from /proc/cpuinfo",
+      "SME absent from /proc/cpuinfo",
+      "SVE absent from getauxval",
+      "SME absent from getauxval"
+    ]
+  },
+  "sme_build_info": {
+    "enabled": false,
+    "available": false,
+    "vector_lanes": null,
+    "native_info": null,
+    "features": {
+      "machine": "loongarch64",
+      "cpuinfo_sve": false,
+      "cpuinfo_sme": false,
+      "auxv_sve": false,
+      "auxv_sme": false,
+      "auxv_error": null,
+      "available": false,
+      "reasons": [
+        "not arm64",
+        "SVE absent from /proc/cpuinfo",
+        "SME absent from /proc/cpuinfo",
+        "SVE absent from getauxval",
+        "SME absent from getauxval"
+      ]
+    },
+    "error": "disabled by TENSORLBM_SME_F64_GEMM"
+  },
+  "shapes": [
+    {
+      "shape": [
+        19,
+        19,
+        19
+      ],
+      "default_bitwise_equal_torch_mm": true,
+      "default_max_abs_diff": 0.0,
+      "optin_sme_try_return": false,
+      "optin_bitwise_equal_torch_mm": true,
+      "optin_max_abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "shape": [
+        512,
+        19,
+        256
+      ],
+      "default_bitwise_equal_torch_mm": true,
+      "default_max_abs_diff": 0.0,
+      "optin_sme_try_return": false,
+      "optin_bitwise_equal_torch_mm": true,
+      "optin_max_abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "shape": [
+        19,
+        512,
+        19
+      ],
+      "default_bitwise_equal_torch_mm": true,
+      "default_max_abs_diff": 0.0,
+      "optin_sme_try_return": false,
+      "optin_bitwise_equal_torch_mm": true,
+      "optin_max_abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "shape": [
+        1024,
+        32,
+        1024
+      ],
+      "default_bitwise_equal_torch_mm": true,
+      "default_max_abs_diff": 0.0,
+      "optin_sme_try_return": false,
+      "optin_bitwise_equal_torch_mm": true,
+      "optin_max_abs_diff": 0.0,
+      "pass": true
+    },
+    {
+      "shape": [
+        26244,
+        19,
+        64
+      ],
+      "default_bitwise_equal_torch_mm": true,
+      "default_max_abs_diff": 0.0,
+      "optin_sme_try_return": false,
+      "optin_bitwise_equal_torch_mm": true,
+      "optin_max_abs_diff": 0.0,
+      "pass": true
+    }
+  ],
+  "guards": {
+    "out_overlaps_a": "ValueError",
+    "out_overlaps_x": "ValueError",
+    "out_partial_overlap_a": "ValueError",
+    "out_wrong_shape": "RuntimeError",
+    "nonoverlap_control_bitwise": true,
+    "pass": true
+  },
+  "bak_audit": {
+    "bak_rel": "src/tensorlbm/gemm_step.py.bak-m37940",
+    "bak_exists": true,
+    "bak_lines": 1457,
+    "bak_git_hash": "7e351f10aa719d343953553a465edbb54bfaf780",
+    "pre_merge_blob": "7e351f10a",
+    "post_merge_blob": "97d477f5c",
+    "current_gemm_step_git_hash": "97d477f5c9c7aea17bd4d6c0ed3c6cd4c7c7cc09",
+    "bak_equals_pre_merge": true,
+    "bak_equals_post_merge": false,
+    "stale_backup_defect": true
+  },
+  "all_pass": true
+}

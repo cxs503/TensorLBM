@@ -1679,3 +1679,8 @@ records the byte-identical relocation of the m37940 source backup from
 `src/` to the mission archive, the matching layout check, and the existing
 Benchmark owners for the T11 follow-up and T16 fallback timings. The active
 GEMM source keeps its published path and contents.
+
+The [T13 and T16 independent replay ledger](migrations/t13-t16-independent-replay-intake-2027-01-02.json)
+keeps the original wheel and GEMM evidence at their published paths. The
+current GEMM verifier resolves the archived backup and checks that
+the obsolete copy is absent from the production source tree.

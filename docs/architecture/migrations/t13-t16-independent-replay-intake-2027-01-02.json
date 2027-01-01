@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "observed_main": "6971388ef85c9343e22a73729cbe9f2ce1235a90",
+  "observed_main_tree": "c3af5e5324ded892b4b2db86398857914259589e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "scientific_acceptance": "not_evaluated",
+  "compatibility": "Published records and historical scripts retain their paths. The GEMM verifier audits the development snapshot on the current layout. Its original evidence records the old violation.",
+  "batches": [
+    {
+      "pr": 4787,
+      "mission": "m38032",
+      "case": "benchmarks/generic_torch_wheel_smoke_history/benchmark_case.json",
+      "scope": "Archived clean wheel run and independent numeric recomputation. The injected exit-code driver is supporting software test evidence only.",
+      "assets": [
+        {
+          "old_path": "tools/theme-siteadapt-0101-1952-00_independent_recompute.py",
+          "new_path": "tools/theme-siteadapt-0101-1952-00_independent_recompute.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "f1e4f4b468da3b8977c9778f86d444761b97c006",
+          "original_sha256": "7761bc17385ffad5f0dceacc9c4dcedb062366e45a7bbf2d57ccd5003c19cc5c",
+          "candidate_sha256": "7761bc17385ffad5f0dceacc9c4dcedb062366e45a7bbf2d57ccd5003c19cc5c",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/tools/theme-siteadapt-0101-1952-00_independent_recompute.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-1952-00_t13_recompute.py",
+          "new_path": "tests/test_theme-siteadapt-0101-1952-00_t13_recompute.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "ae7045467812b4b10ede87dea0012c3a78ca21f0",
+          "original_sha256": "eddba1503732392c3dfcc201d7f91ad4dd97cbcb801bbe0515c221330c3870f1",
+          "candidate_sha256": "eddba1503732392c3dfcc201d7f91ad4dd97cbcb801bbe0515c221330c3870f1",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/tests/test_theme-siteadapt-0101-1952-00_t13_recompute.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/evidence/theme-siteadapt-0101-1952-00/report.md",
+          "new_path": "docs/evidence/theme-siteadapt-0101-1952-00/report.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "e628b83fb41170ff331a3ac93544a214b6724d5e",
+          "original_sha256": "c4324cda213d5dcc2533e7fade9cff15a40f9022c3d496c9efb7a6e1079da0bb",
+          "candidate_sha256": "c4324cda213d5dcc2533e7fade9cff15a40f9022c3d496c9efb7a6e1079da0bb",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/docs/evidence/theme-siteadapt-0101-1952-00/report.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/evidence/theme-siteadapt-0101-1952-00/independent_recompute.json",
+          "new_path": "docs/evidence/theme-siteadapt-0101-1952-00/independent_recompute.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "823d01752eca86c6ac1e3612b492c450600403fb",
+          "original_sha256": "7636ae2a8164a0a553c4aef38aab84826b9e1b52e1d40c2351db7714350a2090",
+          "candidate_sha256": "7636ae2a8164a0a553c4aef38aab84826b9e1b52e1d40c2351db7714350a2090",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/docs/evidence/theme-siteadapt-0101-1952-00/independent_recompute.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/evidence/theme-siteadapt-0101-1952-00/rerun_container.json",
+          "new_path": "docs/evidence/theme-siteadapt-0101-1952-00/rerun_container.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "8d88e87e61587d283e7e738de1e72f560ed7df3b",
+          "original_sha256": "5462eb3da4f4d670276276235052efdfd8e1f51fb87816f2bc7bc4bdd6bbd011",
+          "candidate_sha256": "5462eb3da4f4d670276276235052efdfd8e1f51fb87816f2bc7bc4bdd6bbd011",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/docs/evidence/theme-siteadapt-0101-1952-00/rerun_container.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/theme-siteadapt-0101-1952-00_exitcode_driver.py",
+          "new_path": "tools/theme-siteadapt-0101-1952-00_exitcode_driver.py",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "41c5287bf3d3ea8ce6fa6759eb24ec4469532c94",
+          "original_sha256": "5e8330ecb108c2ab7ae730ab5653ebd05662f42e9fbb0ac9b14e102f723ebd8f",
+          "candidate_sha256": "5e8330ecb108c2ab7ae730ab5653ebd05662f42e9fbb0ac9b14e102f723ebd8f",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/tools/theme-siteadapt-0101-1952-00_exitcode_driver.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-1952-00_t13_exitcode.py",
+          "new_path": "tests/test_theme-siteadapt-0101-1952-00_t13_exitcode.py",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "76d3457c4e8312eebdbc3835c81308a42838875f",
+          "original_sha256": "f22e7c9c7899f52e7c1ac5fbf8816bb70a65bdabe054d5b18a4bba1513efafef",
+          "candidate_sha256": "fc78b115424b538b09ff295e731c34c2a76e8d4867412b17b9cd0b3ea4e9eeab",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/tests/test_theme-siteadapt-0101-1952-00_t13_exitcode.py",
+          "change": "Remove an unused import, normalize import grouping, and apply the existing formatter."
+        }
+      ],
+      "dependencies": [
+        "benchmarks/theme-siteadapt-0101-1820-79_wheel_smoke.py"
+      ]
+    },
+    {
+      "pr": 4788,
+      "mission": "m38044",
+      "case": "benchmarks/suboff_common_gemm_dispatch_history/benchmark_case.json",
+      "scope": "Historical fallback result and source-backup finding. Current replay verifies the archived original instead of requiring the old source-path violation.",
+      "assets": [
+        {
+          "old_path": "tools/theme_suboff_0101_2039_12_m37940_sme_f64_verify.py",
+          "new_path": "tools/theme_suboff_0101_2039_12_m37940_sme_f64_verify.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "418fd04ad52e3103fbee80376258a707cb7e9d34",
+          "original_sha256": "db4d1f81ebfb123538cbf0f6c94684030dde5bb61d413b28367a605820170562",
+          "candidate_sha256": "1035922c51ac658e609c3ac94730f1cf1ba5ca34a762e21f77768165c069636b",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/tools/theme_suboff_0101_2039_12_m37940_sme_f64_verify.py",
+          "change": "Read the mission archive and report its full Git blob verification. Keep the old path readable on historical checkouts and report any source-tree copy separately."
+        },
+        {
+          "old_path": "tests/test_theme_suboff_0101_2039_12_m37940_sme_f64.py",
+          "new_path": "tests/test_theme_suboff_0101_2039_12_m37940_sme_f64.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "562f09dd9219d509306761bfa3b4f97e201a47a6",
+          "original_sha256": "6479263fb44f0faf69980ccef1e731faf5dc63ed35aa1acf1f2d0260cde51b68",
+          "candidate_sha256": "9a0078a172751013b557f1da1c5bdb0dfaa2b2ebf2e39dc9738f9a6bf4b8b038",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/tests/test_theme_suboff_0101_2039_12_m37940_sme_f64.py",
+          "change": "Assert the fixed layout and exact archival provenance. Remove an unused import. Keep tensor checks and tolerances."
+        },
+        {
+          "old_path": "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.md",
+          "new_path": "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "3a5ea354214521c020dedf61f46d32ce82a0c294",
+          "original_sha256": "02e853f1cd4c6493c60a6bcdcd09485fc74a40c4a59621a11d484157d4912dc3",
+          "candidate_sha256": "02e853f1cd4c6493c60a6bcdcd09485fc74a40c4a59621a11d484157d4912dc3",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.json",
+          "new_path": "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "480b02def6298be71d818fda724a347beb67cea5",
+          "original_sha256": "b75cbf33b320435483c56907ab6845a8b65a47e75dde28dadf96b69b7d9561d1",
+          "candidate_sha256": "b75cbf33b320435483c56907ab6845a8b65a47e75dde28dadf96b69b7d9561d1",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/6971388ef85c9343e22a73729cbe9f2ce1235a90/docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940",
+        "src/tensorlbm/gemm_step.py",
+        "src/tensorlbm/kernels/sme_f64_gemm.py"
+      ]
+    }
+  ]
+}
