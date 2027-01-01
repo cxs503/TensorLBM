@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AD vs FD cross-validation harness for the differentiable collision paths.
 
-For each of five differentiable paths, compute the gradient of the scalar loss
+For each of six differentiable paths, compute the gradient of the scalar loss
 ``L = sum(f_col * probe)`` with respect to the input populations ``f`` and the
 scalar relaxation parameter ``tau``.  Autograd (AD) is compared against an
 independent FP64 centred-finite-difference reference.  FP32 finite differences
@@ -37,7 +37,7 @@ from tensorlbm.cumulant import collide_cumulant_d3q19
 from tensorlbm.d3q19 import equilibrium3d
 from tensorlbm.gemm_collision import collide_cumulant_gemm, collide_mrt_gemm
 from tensorlbm.gemm_step import differentiable_step_gemm
-from tensorlbm.solver3d import collide_mrt3d
+from tensorlbm.solver3d import collide_bgk3d, collide_mrt3d
 
 TASK_KEY = "theme-adapp-1230-1152-55"
 SEED = 20261230
@@ -46,7 +46,7 @@ FD_REFERENCE_STEP = 1e-6
 FD_STEPS = {"float64": FD_REFERENCE_STEP, "float32": 1e-3}
 TOLERANCES = {"float64": 1e-6, "float32": 1e-3}
 ROUNDOFF_SAFETY = 16.0
-PATHS = ("mrt_eager", "mrt_gemm", "cumulant_eager", "cumulant_gemm", "gemm_bgk_step")
+PATHS = ("mrt_eager", "mrt_gemm", "cumulant_eager", "cumulant_gemm", "gemm_bgk_step", "bgk_eager")
 DTYPES = ("float64", "float32")
 
 
@@ -72,6 +72,8 @@ def path_fn(path_id):
         return lambda f, t: collide_cumulant_gemm(f, t)
     if path_id == "gemm_bgk_step":
         return lambda f, t: differentiable_step_gemm(f, t, collision="bgk")
+    if path_id == "bgk_eager":
+        return lambda f, t: collide_bgk3d(f, t)
     raise KeyError(path_id)
 
 

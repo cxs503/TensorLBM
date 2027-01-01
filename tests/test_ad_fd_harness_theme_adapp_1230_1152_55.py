@@ -1,4 +1,4 @@
-"""AD vs FD cross-validation gates for the five differentiable collision paths (AD_APP T04).
+"""AD vs FD cross-validation gates for the six differentiable collision paths (AD_APP T04).
 
 Predeclared acceptance (see ``examples/theme-adapp-1230-1152-55_ad_fd_harness.py``):
 
@@ -26,7 +26,7 @@ _spec = importlib.util.spec_from_file_location("ad_fd_harness", _HARNESS)
 H = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(H)
 
-PATHS = ("mrt_eager", "mrt_gemm", "cumulant_eager", "cumulant_gemm", "gemm_bgk_step")
+PATHS = ("mrt_eager", "mrt_gemm", "cumulant_eager", "cumulant_gemm", "gemm_bgk_step", "bgk_eager")
 DTYPES = ("float64", "float32")
 GRID = (3, 3, 3)
 
