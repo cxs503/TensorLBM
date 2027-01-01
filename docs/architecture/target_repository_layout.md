@@ -1584,6 +1584,10 @@ places the two historical drivers under development. It indexes the original
 SUBOFF gradient gate failure and partial X37 cost-row replay with their case
 owners. The Wigley report keeps its published path.
 
+The [two-level AMR, VIV and SUBOFF intake ledger](migrations/amr-viv-and-normalization-intake-2027-01-01.json)
+records the published CLI moves, original assets and the separate X335/X340
+normalization proposal and audit. The original case verdicts stay in their reports.
+
 The [nested AMR launcher and T03 claim ledger](migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
 places the general multi-device launcher in development verification, links
 the V37-to-Re2M queue to its existing Benchmark, and archives the T03 task

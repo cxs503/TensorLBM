@@ -3,8 +3,8 @@
 
 Usage
 -----
-    python scripts/p387w2_n05_two_level_gates.py --out artifacts/p387w2_n05_gates.json
-    python scripts/p387w2_n05_two_level_gates.py --cylinder-only --out artifacts/p387w2_n05_cylinder.json
+    python benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py --out artifacts/p387w2_n05_gates.json
+    python benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py --cylinder-only --out artifacts/p387w2_n05_cylinder.json
 
 The script writes a JSON artifact (all gate numbers, programmatically
 injected, no hand copying) and, unless ``--no-figures`` is given, the figures
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 

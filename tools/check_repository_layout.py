@@ -173,6 +173,8 @@ RETIRED_FILES = {
     "scripts/p174_n07_verification.py",
     "scripts/p151w1_n04_cavitation_chain.py",
     "scripts/run_seakeeping_campaign.py",
+    "scripts/p387w2_n05_two_level_gates.py",
+    "scripts/p41_w3_n03_campaign.py",
     "scripts/run_air_lubrication_frontier.py",
     "scripts/run_p381w1_n06_refreeze.py",
     "scripts/_launch_pipe.sh",

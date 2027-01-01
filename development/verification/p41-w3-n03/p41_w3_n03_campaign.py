@@ -23,7 +23,7 @@ import numpy as np
 import torch
 
 # Add src to path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent / "src"))
 
 from tensorlbm.non_newtonian import (
     apparent_viscosity_carreau_yasuda,
@@ -40,8 +40,8 @@ from tensorlbm.viv_lockin import (
     trim2005_reference,
 )
 
-ARTIFACT_DIR = Path(__file__).parent.parent / "artifacts" / "p41_w3_n03"
-FIGURE_DIR = Path(__file__).parent.parent / "docs" / "figures"
+ARTIFACT_DIR = Path(__file__).parent.parent.parent.parent / "artifacts" / "p41_w3_n03"
+FIGURE_DIR = Path(__file__).parent.parent.parent.parent / "docs" / "figures"
 ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
 FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 

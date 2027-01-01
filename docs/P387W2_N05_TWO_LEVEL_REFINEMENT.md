@@ -2,7 +2,7 @@
 
 **节点**: p387w2-n05（战役 DAG｜物理域） · **仓**: TensorLBM · **分支**: `agent/m13855`
 **产物**: `src/tensorlbm/two_level_amr2d.py`（方案）、`src/tensorlbm/two_level_gates.py`（能力门）、
-`scripts/p387w2_n05_two_level_gates.py`（运行器）、`tests/test_two_level_amr2d.py`（11 个用例）、
+[`benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py`](../benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py)（运行器）、`tests/test_two_level_amr2d.py`（11 个用例）、
 `artifacts/p387w2_n05_gates.json`（全部判据数字，程序化注入零手抄）、`figures/p387w2_n05/*.png`
 
 > 诚实声明（先说结论）：**六条判据中 (a) 守恒、(f) 负控通过；(b) Poiseuille、(c) 伪声反射差一点未过；
@@ -51,7 +51,7 @@
    粗通道 $\tau_c=0.65$ / 细通道 $\tau_f=0.80$、同一 $u_{max}$ 收敛后，$f^{neq}_{(1,1)}$ 之比
    **实测 0.615 = $\tau_f/(2\tau_c)$**（见 §⑤ 定标表），据此定粗→细因子。
 3. **能力门** `two_level_gates.py`：六个独立可机器裁的判据，各自返回数字+阈值+`passed`，
-   `run_gate_suite()` 汇总为 JSON 工件；运行器 `scripts/p387w2_n05_two_level_gates.py` 可分门单独跑
+   `run_gate_suite()` 汇总为 JSON 工件；运行器 [`benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py`](../benchmarks/two_level_static_refinement/p387w2_n05_two_level_gates.py) 可分门单独跑
    （会话 shell 有 115 s 上限，故按门分块执行并把结果合并进同一工件）。
 4. **负控先行**：每条"合格"判据都要有对应的"坏算子必须挂"的证据（断回流、错标度），否则判据无效。
 5. **单测**：`tests/test_two_level_amr2d.py` 11 例（标度互逆、往返一致、均匀流保持、守恒、回流负控、
