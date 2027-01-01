@@ -21,7 +21,7 @@ for wait_pid in "${wait_pids[@]}"; do
   done
 done
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 mkdir -p "$(dirname "$output")"
 python=${TENSORLBM_PYTHON:-/srv/tensor/operator-a/anaconda3/envs/ftw-env/bin/python}

@@ -167,6 +167,8 @@ RETIRED_FILES = {
     "scripts/run_channel_then_mixed_pilot_then_sphere_r15.sh",
     "scripts/run_cylinder_v7_then_sphere_v9_r9.sh",
     "scripts/run_suboff_v30_then_sphere_v9_r12.sh",
+    "scripts/run_nested_amr_multidevice_probe.sh",
+    "scripts/run_suboff_v37_then_re2m.sh",
     "scripts/_launch_pipe.sh",
     "scripts/launch_sweep.sh",
     "scripts/theme-siteadapt-1231-2214-43_render_guide_table.py",

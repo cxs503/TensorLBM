@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "observed_main": "752e8792ee60e5a02aa238b358c225d7bb349656",
+  "observed_main_tree": "70fbd04064cbb0463b69ca74e5b2b1a86a8e5ee4",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 62,
+  "entries": [
+    {
+      "old_path": "scripts/run_nested_amr_multidevice_probe.sh",
+      "new_path": "development/verification/nested-amr-multidevice/run_nested_amr_multidevice_probe.sh",
+      "original": {
+        "path": "scripts/run_nested_amr_multidevice_probe.sh",
+        "git_mode": "100755",
+        "git_blob": "2dec1daf6b94a01f7b0850e7c47717242760cfbd",
+        "bytes": 941,
+        "sha256": "2d16f532e42913c81713d361765e39ca3839352fa428060d1db2b44bd820bcef",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/scripts/run_nested_amr_multidevice_probe.sh"
+      },
+      "new_sha256": "d959efa72129f9f3731d6624c0e6a0dce338101c0669dcaf0d84648cb74ca9a5",
+      "new_git_blob": "e5ac2c624f9d3ede0c3f0c129dbdd1e50877ce29",
+      "compatibility_command": "bash development/verification/nested-amr-multidevice/run_nested_amr_multidevice_probe.sh <gpu-uuid-list> <output-json> [wait-pid-list]",
+      "tracked_dependencies": [
+        {
+          "path": "examples/nested_amr_multidevice_validate.py",
+          "git_mode": "100644",
+          "git_blob": "af8b34ed3831cfae381c22284eb7611c0fafec73",
+          "bytes": 6435,
+          "sha256": "ff4cd6ce3be2b029cc6eee6f63dd3ec80808be3c33b630d846ae6fb2a55cfc63",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/examples/nested_amr_multidevice_validate.py"
+        }
+      ],
+      "prerequisite_result_paths": [],
+      "verification": {
+        "bash_syntax": true,
+        "external_workdir_anchor": true,
+        "guard_checks": [
+          {
+            "check": "missing_arguments",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_wait_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          }
+        ]
+      }
+    },
+    {
+      "old_path": "scripts/run_suboff_v37_then_re2m.sh",
+      "new_path": "benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_then_re2m.sh",
+      "original": {
+        "path": "scripts/run_suboff_v37_then_re2m.sh",
+        "git_mode": "100755",
+        "git_blob": "9648624c22d6fb17df7bbd209aa4e5185d70871f",
+        "bytes": 3761,
+        "sha256": "5e3868700c7de2e869376baf738c8703b7ec1bc7820a8bc981175111cef65124",
+        "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/scripts/run_suboff_v37_then_re2m.sh"
+      },
+      "new_sha256": "b522252e9a4e85dc44af71ece05b35d390ded73dafcc271312ee64969c1fe06f",
+      "new_git_blob": "288bcee9b62af9b259d593249d64f4d100a7d542",
+      "compatibility_command": "bash benchmarks/suboff_highre_precision_history/tools/run_suboff_v37_then_re2m.sh <v37-pid> <physical-gpu-uuid>",
+      "tracked_dependencies": [
+        {
+          "path": "benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py",
+          "git_mode": "100644",
+          "git_blob": "cf0d43dbf6c77f6b7f7083fd829b0f2065485c0c",
+          "bytes": 10011,
+          "sha256": "2dbd1592ee7bda38fccdcfebf6924613961fb61c7c0138688e0f7e9c41a09a62",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/benchmarks/suboff_highre_precision_history/assess_suboff_resolved_reynolds_sensitivity.py"
+        },
+        {
+          "path": "examples/suboff_nested_static_amr_smoke.py",
+          "git_mode": "100644",
+          "git_blob": "0a91b98b75df08e844cd0bb2798b1262475afbd2",
+          "bytes": 122541,
+          "sha256": "00be00ac3ae42037144326805ebeffe38f116ff7ae7cb52558551da66c7c3f10",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/examples/suboff_nested_static_amr_smoke.py"
+        }
+      ],
+      "prerequisite_result_paths": [
+        "results/amr_campaign_20260801/suboff-nested-v37-re1m-l90-3k.json",
+        "results/amr_campaign_20260801/suboff-nested-v23-equivalent-l90-3k.json",
+        "results/amr_campaign_20260801/suboff-nested-v25-equivalent-l90-3k.json"
+      ],
+      "verification": {
+        "bash_syntax": true,
+        "external_workdir_anchor": true,
+        "guard_checks": [
+          {
+            "check": "missing_arguments",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_pid",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "invalid_gpu_argument",
+            "before_exit": 2,
+            "after_exit": 2,
+            "matching_output": true
+          },
+          {
+            "check": "unrelated_live_pid",
+            "before_exit": 3,
+            "after_exit": 3,
+            "matching_output": true
+          },
+          {
+            "check": "exited_pid_missing_original_results",
+            "before_exit": 4,
+            "after_exit": 4,
+            "matching_output": true
+          }
+        ]
+      }
+    }
+  ],
+  "claim": {
+    "original": {
+      "path": "docs/theme-adapp-1231-2245-51/CLAIMS.md",
+      "git_mode": "100644",
+      "git_blob": "551ed2ea9d09192e7d9468c0d0e2f3305e6ed278",
+      "bytes": 1269,
+      "sha256": "25775591996ac3f4448c5c482ee0f06104489f8ba7c9560decad4f45c91645ae",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/docs/theme-adapp-1231-2245-51/CLAIMS.md"
+    },
+    "new_path": "development/missions/m37667/claims/CLAIMS.md",
+    "byte_identical": true,
+    "pr": 4750,
+    "retained_report": {
+      "path": "docs/theme-adapp-1231-2245-51/REPORT.md",
+      "git_mode": "100644",
+      "git_blob": "731910661ad348f72f414a4910869a9f6f8d4ad3",
+      "bytes": 2384,
+      "sha256": "dda0be3ff318fd9f70a1aea394579f90615332c5a969b7a392ac14edb80b1a14",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/docs/theme-adapp-1231-2245-51/REPORT.md"
+    }
+  },
+  "updated_consumers": [
+    {
+      "path": "benchmarks/suboff_highre_precision_history/README.md",
+      "git_mode": "100644",
+      "git_blob": "affe0ffa890d3b7d92c7db0ef0897032d5491d4d",
+      "bytes": 4656,
+      "sha256": "b4c430c3cbdda1192dc44559c5885c741e65a428ec1c4a2a2b8797353df3bfaa",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/benchmarks/suboff_highre_precision_history/README.md"
+    },
+    {
+      "path": "benchmarks/suboff_highre_precision_history/benchmark_case.json",
+      "git_mode": "100644",
+      "git_blob": "35093a05c55935d99f93da8e9e7a14af15ecbde8",
+      "bytes": 5776,
+      "sha256": "427ffdaac7fc9cd7d03aa487103b9e01c9bfe50f6d4e63616deaac1f598910b0",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/benchmarks/suboff_highre_precision_history/benchmark_case.json"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/docs/architecture/target_repository_layout.md"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/752e8792ee60e5a02aa238b358c225d7bb349656/tools/check_repository_layout.py"
+    }
+  ],
+  "runtime_scope": "The general probe requires two actual CUDA devices and PyTorch. The continuation requires original V23/V25/V37 results, the registered V37 predecessor, and a supported GPU runtime. No solver rerun or hardware acceptance was performed.",
+  "pending_roots": {
+    "scripts": "Remaining launchers need owner and compatibility review.",
+    "models": "Original SUBOFF inference snapshots still required."
+  }
+}

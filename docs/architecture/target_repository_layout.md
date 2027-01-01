@@ -1564,6 +1564,12 @@ places both chained certificate commands beside their existing Benchmark,
 records the original paths and checksums, and documents the predecessor
 process requirements.
 
+The [nested AMR launcher and T03 claim ledger](migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
+places the general multi-device launcher in development verification, links
+the V37-to-Re2M queue to its existing Benchmark, and archives the T03 task
+claim with its mission. It records original paths, driver dependencies and
+the verified shell compatibility scope.
+
 The [concurrent claim and evidence intake ledger](migrations/concurrent-claim-and-evidence-intake-2027-01-01.json)
 archives the X327 draft in its mission and indexes the L=120 collector
 correction and installed-wheel GEMM dispatch receipts with their existing

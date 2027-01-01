@@ -10,7 +10,7 @@ gpu=$2
 [[ $v37_pid =~ ^[1-9][0-9]*$ ]] || exit 2
 [[ $gpu == GPU-* ]] || exit 2
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 cd "$root"
 while [[ -r /proc/$v37_pid/cmdline ]]; do
   command_line=$(tr '\0' ' ' < "/proc/$v37_pid/cmdline")

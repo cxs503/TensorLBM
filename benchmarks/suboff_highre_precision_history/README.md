@@ -49,3 +49,8 @@ takes the predecessor audit PID. The [Re8M–physical Reynolds launcher](tools/r
 takes the Re4M certificate PID. Both reject an unrelated running process before
 starting the shared viscosity audit. The [launcher placement ledger](../../docs/architecture/migrations/suboff-viscosity-certificate-launchers-2027-01-01.json)
 records the former paths, process dependencies and shell-level checks.
+
+The [V37-to-Re2M launcher](tools/run_suboff_v37_then_re2m.sh) checks the
+predecessor process and published run's health criteria before queueing
+the Re2M run. The [migration ledger](../../docs/architecture/migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
+records the original command, prerequisite results, and runtime limits.
