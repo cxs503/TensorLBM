@@ -1,0 +1,3597 @@
+{
+  "by_status": {
+    "complete": 19,
+    "incomplete": 85
+  },
+  "cases": [
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "reference_check",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-2D-CYL-RE20",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-ACOUSTIC-SPEED-OF-SOUND",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "friction",
+        "gate",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "pass_rule",
+        "pass_rule_note",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-ADDED-MASS-CA1-LOWFREQ",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-ADDED-MASS-PBOX-R16",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-ADDED-MASS-PBOX-R8",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "failure_mode",
+        "got",
+        "mission_id",
+        "notes",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-ADDED-MASS-PBOX-R8-STOKES",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-BACKWARD-STEP-ARMALY",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-BLACK-FORCE-POISEUILLE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CAPILLARY-RISE-JURIN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CAVITY-RE1000-GHIA",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "arithmetic_audit",
+        "artifacts",
+        "checks",
+        "error_summary",
+        "fine_grid",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CH-DISPERSION-SINGLE-MODE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "code",
+        "got",
+        "mission_id",
+        "notes",
+        "params",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "title",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CONSERVATION-PERIODIC-TGV",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CONTACT-ANGLE-WALL-ORDER",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "case",
+        "compute",
+        "got",
+        "got_cap_crosscheck",
+        "got_mean_of_estimators",
+        "headline",
+        "mission_id",
+        "notes",
+        "pass_all_six_points",
+        "pass_window",
+        "ref",
+        "rel_error",
+        "rel_error_cap_crosscheck",
+        "rel_error_mean_crosscheck",
+        "repro_cmd",
+        "round",
+        "solver",
+        "tolerance",
+        "verdict",
+        "wall_plane_sensitivity"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CONTACT-ANGLE-XI-SWEEP",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "case",
+        "got",
+        "got_cap_crosscheck",
+        "headline",
+        "mission_id",
+        "notes",
+        "pass",
+        "ref",
+        "rel_error",
+        "rel_error_cap_crosscheck",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "ref_audit",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-COUPETTE-LINEAR",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "convergence_sensitivity",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "params",
+        "physics",
+        "ref",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CYL-ADDED-MASS",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "box_size_sweep",
+        "code",
+        "fix_reason",
+        "fix_stage",
+        "got",
+        "headline",
+        "mission_id",
+        "next_round_suggestions",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "ruled_out_this_round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CYL-DRAG-RE100",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "analysis",
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "ref_verification",
+        "reused_chain",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CYL-RE200-VIVSIM-DOI",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "no_post_hoc_tuning",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "reuse",
+        "round",
+        "stability_rule",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-CYLINDER-HARMONIC-FORCE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "design_notes",
+        "params",
+        "physics",
+        "ref",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-DHC-RA1E5-PR071-NUMEAN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "code",
+        "friction",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "title",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "design_notes",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-DHC-RA1E5-PR071-UMAX",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "code",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "title",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-DHC-RA1E5-UMAX",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-FRAZIL-KD-CLOSURE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "einstein_cross_check",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-FRAZIL-KD-PHI-SWEEP",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-FRAZIL-KD-VERIFIED",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "supporting_checks",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-FRAZIL-KD-VISCOSITY-SWEEP",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "einstein_limit_check",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "artifacts",
+        "benchmark",
+        "campaign_node",
+        "criteria",
+        "mission_id",
+        "model_chain",
+        "parameters",
+        "physical_question",
+        "repro_cmd",
+        "title"
+      ],
+      "dir": "LBM-FRAZIL-POWERLAW-CHAIN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "benchmark",
+        "campaign_node",
+        "criteria",
+        "mission_id",
+        "repro_cmd",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-HEAT-COND-SQUARE-TCENTER",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "grid_convergence",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "root_cause_round1",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "notes",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-IB3D-MDF-SPH-RE100",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "r3_fix_note",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-IB3D-MDF-SPH-RE200-D12",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "cluster_job",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "regression_test",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": null,
+      "dir": "LBM-IB3D-MDF-SPHERE-RE100",
+      "missing": [
+        "case.json",
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "case",
+        "evidence",
+        "headline",
+        "mission_id",
+        "notes",
+        "params",
+        "results",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-IBBB-WALLOFFSET-SWEEP",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "reference_config",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-INCLINED-POISEUILLE-BFL",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-KARMAN-CYL-RE100",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "analysis",
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-LES-BPTT-TERMINAL-FIELD",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "quantity",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "implementation",
+        "mission_id",
+        "params",
+        "physics",
+        "predeclared",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-LINEAR-INTERPOLATED-BB-ALPHA",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "design_notes",
+        "params",
+        "physics",
+        "ref",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-2LAYER-POISEUILLE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "sweep",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "got",
+        "mission_id",
+        "next_round_suggestions",
+        "notes",
+        "r2_fixes",
+        "ref",
+        "regression_test",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-2LAYER",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "friction",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "mission_id",
+        "model",
+        "params",
+        "physics",
+        "reference",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-2LAYER-REF",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "gates",
+        "model",
+        "params",
+        "physics",
+        "predeclared_exclusion",
+        "ref",
+        "repro_cmd",
+        "sweep",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-ANALYTIC",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "conditions_required",
+        "fail_stage",
+        "failure_reason",
+        "gates",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "repro_cmd",
+        "root_cause",
+        "round",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "diagnostics_available",
+        "implementation",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "round",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-COARSE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "diagnostics",
+        "fail_stage",
+        "failure_reason",
+        "gates",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "ref_verification",
+        "rel_error",
+        "repro_cmd",
+        "repro_full_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "ref_correction_note",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-F05",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "gates",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "steps",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-KRIGER-DOUGHERTY",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "ref_verification",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-M2",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "gates",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "force_scheme_note",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-M2-MIX",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "gates",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref_design",
+        "ref_verified",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-M5",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "case",
+        "gate",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "ref_design_as_delivered",
+        "rel_error",
+        "repro_cmd",
+        "required_condition_for_pass",
+        "root_cause",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "model_notes",
+        "params",
+        "physics",
+        "ref",
+        "ref_verification",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-QREF",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "gates",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "design_source",
+        "gates",
+        "mission_id",
+        "model",
+        "novelty",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "suggested_command",
+        "sweep_command",
+        "title",
+        "tolerance",
+        "verdict_rule"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-REFINED",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "fail_stage",
+        "failure_reason",
+        "friction",
+        "gates",
+        "got",
+        "headline",
+        "mission_id",
+        "next_steps",
+        "notes",
+        "probe_cross_check",
+        "ref",
+        "ref_audit_summary",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "sensitivity",
+        "sweep_cmd",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "gates",
+        "model",
+        "params",
+        "physics",
+        "predeclared_exclusion",
+        "ref",
+        "repro_cmd",
+        "sweep",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-SYM",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "benchmark",
+        "got",
+        "mission_id",
+        "notes",
+        "per_cell",
+        "ref",
+        "rel_error",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "gates",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-POISEUILLE-SYM-PROFILE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "all_finite",
+        "all_stratified",
+        "anchor",
+        "benchmark",
+        "cells",
+        "gate",
+        "max_l2_err",
+        "mission_id",
+        "model",
+        "n_cells",
+        "n_interrupted",
+        "notes",
+        "round",
+        "tol",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-MCMP-STRATIFIED-POISEUILLE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "friction",
+        "gates",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict",
+        "what_changed"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "arms",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "pass_rule",
+        "physics",
+        "reference",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-NEBB-POISEUILLE-2D",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "artifacts",
+        "case_code",
+        "control_arms",
+        "entry",
+        "gated_tracks",
+        "impl_module",
+        "metric",
+        "mission_id",
+        "quick_cmd",
+        "reference",
+        "repo",
+        "repro_cmd",
+        "seeds",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OPTLOOP-TAU-RE",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "all_converged",
+        "anchor",
+        "case_code",
+        "failing_items",
+        "gated_runs",
+        "impl_module",
+        "items",
+        "mode",
+        "pass",
+        "schema",
+        "seeds",
+        "tolerance_pct",
+        "tracks",
+        "wall_s",
+        "worst_abs_rel_err_pct",
+        "worst_under_gate"
+      ],
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "no_post_hoc_tuning",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "reuse",
+        "stability_rule",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-ADDED-MASS-CA1",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "pass_count",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-ADDED-MASS-CA1-R2",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "no_post_hoc_tuning",
+        "params",
+        "physics",
+        "ref",
+        "reuse",
+        "round",
+        "stability_rule",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-ADDED-MASS-CA2",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "bias_budget",
+        "got",
+        "mission_id",
+        "notes",
+        "pass_rule",
+        "ref",
+        "reference_crosscheck",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-CM",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "no_post_hoc_tuning",
+        "params",
+        "pass_rule",
+        "physics",
+        "primary_metric",
+        "ref",
+        "reuse",
+        "stability_rule",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-CM-STOKES-BETA100",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "excluded_root_causes",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "next_recommendation",
+        "notes",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "no_post_hoc_tuning",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "reuse",
+        "stability_rule",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-INERTIA-CM2",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "pass_count",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "reuse",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSC-CYL-INERTIA-CM3",
+      "missing": [
+        "results.json",
+        "verdict.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": null,
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "param_audit",
+        "params",
+        "pass_rule",
+        "physics",
+        "ref",
+        "reuse",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-OSCILLATORY-CYLINDER-INERTIA",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "headline",
+        "mission_id",
+        "next_steps",
+        "notes",
+        "pass_rule",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict",
+        "what_was_excluded_this_round"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "convergence_gate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-PBOX-R16-ADDED-MASS-R2",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "convergence_gate",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-POISEUILLE-FORCE-CORRECTED",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "gates",
+        "params",
+        "physics",
+        "ref",
+        "reproduce",
+        "title"
+      ],
+      "dir": "LBM-POISSON-MMS-2D",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "benchmark",
+        "gates",
+        "mission_id",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-PORTER-B2-LAYERED-STOKES",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "friction",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "r2_notes",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-PYLBM-H5-CAVITY-ARM-B",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "code",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "scored_metric",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-ROTCYL-RE200-MAGNUS",
+      "missing": [
+        "results.json",
+        "verdict.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": null,
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "reference_scope",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SC-MCMP-PSI-FIELD",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SCALAR-DIFFUSION-GAUSSIAN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SHAN-CHEN-PSI",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SHAN-CHEN-TAU-MIX",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "arm_summary",
+        "artifacts",
+        "benchmark",
+        "cases",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "runtime_s",
+        "sensitivity",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "ref_note",
+        "repro_commands",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-CREEP-OSEEN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "cluster_jobs",
+        "fix",
+        "gates",
+        "got",
+        "headline",
+        "mission_id",
+        "per_arm",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "stability",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "ref_note",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "cluster_jobs",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": null,
+      "dir": "LBM-SPHERE-DRAG-CG",
+      "missing": [
+        "case.json",
+        "results.json",
+        "verdict.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": null,
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "negative_control",
+        "params",
+        "physics",
+        "ref",
+        "ref_note",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-COMPREHENSIVE",
+      "missing": [
+        "results.json",
+        "verdict.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": null,
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-RE10",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "param_note",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "evidence",
+        "fix",
+        "got",
+        "headline",
+        "mission_id",
+        "next_round",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "root_cause",
+        "round",
+        "ruled_out_this_round",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": null,
+      "dir": "LBM-SPHERE-DRAG-SN-CLOSURE",
+      "missing": [
+        "case.json",
+        "results.json",
+        "verdict.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": null,
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "param_audit_m30774",
+        "params",
+        "physics",
+        "ref",
+        "ref_audit_m30774",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-LADDER",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "cluster_jobs",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "headline",
+        "mission_id",
+        "next_steps",
+        "r2_fix_applied",
+        "ref",
+        "rel_error",
+        "rel_error_pct",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "param_audit_m32542",
+        "params",
+        "physics",
+        "ref",
+        "ref_audit_m32542",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-LADDER2",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "headline",
+        "mission_id",
+        "next_steps",
+        "notes",
+        "ref",
+        "rel_error",
+        "rel_error_pct",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "fix_r3_1",
+        "params",
+        "physics",
+        "r3_context",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-R3",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "evidence",
+        "fix_this_round",
+        "got",
+        "headline",
+        "mission_id",
+        "next_round",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "root_cause_r3_failure",
+        "round",
+        "ruled_out_this_round",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "mission_id",
+        "param_audit",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE100",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fresh_run_note",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "rel_error_pct",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE1000",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "param_note",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE200",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "arms",
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "mission_id",
+        "param_audit",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "title",
+        "tolerance",
+        "verdict_rule"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE25",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "spec_corrections",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE400",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fix_proposal",
+        "got",
+        "headline",
+        "mission_id",
+        "next_round",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "root_cause",
+        "round",
+        "ruled_out_this_round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "mission_id",
+        "param_audit",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE50",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifacts",
+        "benchmark",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "param_audit",
+        "params",
+        "physics",
+        "r2_fix",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-RE50-D32",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "analysis",
+        "anchor",
+        "benchmark",
+        "case",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "output_dir",
+        "ref",
+        "round",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-REFINED",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "rel_error_pct",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "design_notes",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "ref_audit",
+        "round",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-DRAG-SN-SWEEP",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "cluster_jobs",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "mission_id",
+        "params",
+        "physics",
+        "ref",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-RE1000-SN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "ref_audit",
+        "rel_error",
+        "repro_cmd",
+        "reproducibility",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "consistency_findings",
+        "mission_id",
+        "params",
+        "physics",
+        "ref_spec",
+        "ref_verified",
+        "round",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SPHERE-SETTLING-STOKES",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "fail_stage",
+        "failure_reason",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SQUARE-CYL-RE100",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "scored_quantity",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SQUARE-CYL-RE100-NORBERG",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_acceptance",
+        "mission_id",
+        "notes",
+        "pass",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "anchor",
+        "artifact_sha256",
+        "artifacts",
+        "artifacts_not_committed",
+        "case_code",
+        "cd_uncertainty",
+        "cross_device_repeatability",
+        "got",
+        "integrity_checks",
+        "mission_id",
+        "notes",
+        "pass",
+        "positive_control",
+        "prior_evidence",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "run",
+        "tolerance",
+        "verdict",
+        "window_sensitivity"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "reference_audit",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SQUARE-CYL-RE150-NORBERG",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "headline",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict",
+        "within_tol"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "alternatives_considered",
+        "analysis_plan",
+        "anchor_selection_rationale",
+        "anchor_slug",
+        "anchors",
+        "case_id",
+        "case_status_at_declaration",
+        "confounders_and_controls",
+        "decision",
+        "declared_limits",
+        "declared_utc",
+        "deliverables",
+        "environment",
+        "execution",
+        "geometry_inputs",
+        "grids",
+        "hull_configuration",
+        "hypotheses",
+        "interpretation_limits",
+        "metrics",
+        "mission_id",
+        "predeclared_thresholds",
+        "reference_recomputation_paths",
+        "repo",
+        "resource_limits",
+        "run_config_overrides",
+        "runs",
+        "schema",
+        "shard_plan",
+        "shard_plan_note",
+        "solver_config",
+        "task_key",
+        "title"
+      ],
+      "dir": "LBM-SUBOFF-BENCH",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "anchor_slug",
+        "case_id",
+        "criteria",
+        "decision_rule",
+        "explicit_answers",
+        "generated_utc",
+        "honest_flags",
+        "mission_id",
+        "overall",
+        "schema"
+      ],
+      "verdict_value": null
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SUSP-VISC-KD",
+      "missing": [],
+      "parse_errors": {},
+      "status": "complete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-SUSPENSION-VISCOSITY-EINSTEIN",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "sensitivity",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "repro_cmd",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-TWO-CONSERVATION-ZOUHE-CH",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "FAIL"
+    },
+    {
+      "case_json_keys": [
+        "code",
+        "compute_estimate",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-WALL-SHEAR-H32",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-WALL-SHEAR-MOMENTUM-EXCHANGE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    },
+    {
+      "case_json_keys": [
+        "anchor",
+        "code",
+        "compute_estimate",
+        "domain",
+        "model",
+        "params",
+        "physics",
+        "ref",
+        "suggested_command",
+        "title",
+        "tolerance"
+      ],
+      "dir": "LBM-WALL-SHEAR-POISEUILLE",
+      "missing": [
+        "results.json"
+      ],
+      "parse_errors": {},
+      "status": "incomplete",
+      "verdict_json_keys": [
+        "artifacts",
+        "got",
+        "mission_id",
+        "notes",
+        "ref",
+        "rel_error",
+        "repro_cmd",
+        "round",
+        "tolerance",
+        "verdict"
+      ],
+      "verdict_value": "PASS"
+    }
+  ],
+  "contract": [
+    "case.json",
+    "run.py",
+    "results.json",
+    "verdict.json"
+  ],
+  "missing_file_counts": {
+    "case.json": 3,
+    "results.json": 85,
+    "verdict.json": 5
+  },
+  "n_cases": 104,
+  "n_complete": 19,
+  "root": "benchmarks",
+  "schema_version": 1
+}

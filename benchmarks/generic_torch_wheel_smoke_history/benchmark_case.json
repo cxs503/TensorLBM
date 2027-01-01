@@ -1,5 +1,5 @@
 {
-  "scope": "Archived wheel/runtime interoperability smoke and unit-test receipts.",
+  "scope": "Archived wheel/runtime interoperability smoke and unit-test receipts. T13 records a LoongArch wheel smoke with eleven passes and one SME skip. This validates the reported smoke configuration only.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
@@ -7,7 +7,9 @@
     "tools/theme_siteadapt_1229_1625_80_wheel_smoke.py",
     "tests/test_theme_siteadapt_1229_1625_80_wheel_smoke.py",
     "tools/theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
-    "tests/test_theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py"
+    "tests/test_theme-siteadapt-0101-0451-55_gemm_dispatch_wheel_check.py",
+    "benchmarks/theme-siteadapt-0101-1820-79_wheel_smoke.py",
+    "tests/test_theme_siteadapt_0101_1820_79_wheel_smoke.py"
   ],
   "config": [],
   "documentation": [
@@ -16,7 +18,8 @@
   "reference_files": [],
   "results": [
     "docs/theme_siteadapt_1229_1625_80_wheel_smoke_evidence.json",
-    "docs/evidence/theme-siteadapt-0101-0451-55/dispatch_check.json"
+    "docs/evidence/theme-siteadapt-0101-0451-55/dispatch_check.json",
+    "docs/evidence/theme-siteadapt-0101-1820-79_wheel_smoke_container.json"
   ],
   "evidence": [
     "docs/theme_siteadapt_1229_1625_80_wheel_smoke_test_evidence.json",

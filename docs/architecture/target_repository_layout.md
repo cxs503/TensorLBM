@@ -1666,3 +1666,10 @@ The [T11, T04 and X353 evidence intake ledger](migrations/suboff-t11-t04-x353-in
 records the force histories behind the confounded T11 drag ratio, the T04
 gradient audit and X353's finding that X351's proposed gate misses the
 default wall-model path. Their published reports retain their original URLs.
+
+The [X354, wheel and case-contract intake ledger](migrations/x354-wheel-and-case-contract-intake-2027-01-02.json)
+links the unapplied Reynolds-number disclosure patch and the T13 wheel
+smoke to their existing Benchmark owners. It also records the m38018
+file-presence audit for the LBM-prefixed case directories and preserves its
+published report paths. The audit records missing files and leaves case
+acceptance to the evidence and gates for each case.
