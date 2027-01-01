@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "observed_main": "b1ae53d65b0f46f0f9a2313e872660a04a342239",
+  "observed_main_tree": "58d1640bcb3a37643b6b64d2bb977649956f16e9",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "compatibility": "The incoming audit and runner paths and published report URLs stay stable. The m37401 claim path was migrated by the preceding ledger.",
+  "scientific_acceptance": "not_evaluated",
+  "batches": [
+    {
+      "pr": 4779,
+      "mission": "m37990",
+      "case": "benchmarks/suboff_t11_wall_ratio_diagnostic_history/benchmark_case.json",
+      "scope": "Archived sphere proxy, four force histories; historical drag ratio confounded and no converged physical ratio.",
+      "assets": [
+        {
+          "old_path": "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.md",
+          "new_path": "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.md",
+          "git_mode": "100644",
+          "original_blob": "becc18c0dbe69f70d36cffa247562ee96fe57cd3",
+          "original_sha256": "a253d7bf10c2bb34e4df38f4174eb91d23ca2b3fb41abc5a3d96b7b9a7ea1868",
+          "candidate_sha256": "a253d7bf10c2bb34e4df38f4174eb91d23ca2b3fb41abc5a3d96b7b9a7ea1868",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.md",
+          "change": "byte_identical",
+          "role": "documentation"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json",
+          "new_path": "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json",
+          "git_mode": "100644",
+          "original_blob": "636bb038311c1d4a7948d1f55ea0c07a6bdc85d9",
+          "original_sha256": "f37859016b92a90e3b064a58afec09e68cf834acfb4ec33d9c25cbeade4f3d5a",
+          "candidate_sha256": "f37859016b92a90e3b064a58afec09e68cf834acfb4ec33d9c25cbeade4f3d5a",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json",
+          "change": "byte_identical",
+          "role": "results"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
+          "new_path": "tools/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
+          "git_mode": "100644",
+          "original_blob": "576c7101703d01e77faaeeb1b87b606d193cee71",
+          "original_sha256": "db28e67a86e632262ace231a5243a289e4a7c11d683527081f4e2f4d6149a52d",
+          "candidate_sha256": "db28e67a86e632262ace231a5243a289e4a7c11d683527081f4e2f4d6149a52d",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/tools/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
+          "change": "byte_identical",
+          "role": "source"
+        },
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
+          "new_path": "tests/test_theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
+          "git_mode": "100644",
+          "original_blob": "011def9092a07f866c8d5cb4f97325c5d57e040d",
+          "original_sha256": "29cfb6b5ea81a475359feae59a9540230e36ddb53bdc837daf53d773b33314ed",
+          "candidate_sha256": "63a0550f3c78b651698bbfa4d5553020a07961c4f2d48031adc220c01b65ba3b",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/tests/test_theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
+          "change": "format_only_ast_identical",
+          "role": "source"
+        }
+      ],
+      "dependencies": [
+        "benchmarks/theme-siteadapt-1231-0909-98_wall_model_baseline.py",
+        "benchmarks/theme-siteadapt-1231-0909-98_wall_model_baseline/results.json",
+        "docs/suboff_accuracy/X330_soft_hard_gap.md",
+        "development/missions/m37401/claims/theme-siteadapt-1231-0909-98.md"
+      ]
+    },
+    {
+      "pr": 4780,
+      "mission": "m37879",
+      "case": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+      "scope": "Historical four-step AD/FD perturbation-centre check, not an experimental drag comparison.",
+      "assets": [
+        {
+          "old_path": "docs/evidence/theme-adapp-0101-1213-50/audit_table.md",
+          "new_path": "docs/evidence/theme-adapp-0101-1213-50/audit_table.md",
+          "git_mode": "100644",
+          "original_blob": "286024a3855441643668fd3c697f428fadd0ee20",
+          "original_sha256": "542e74f818d6b3fa91b7fd10c51f8bb801d745b796469b40f89a05a0dfefb2d5",
+          "candidate_sha256": "542e74f818d6b3fa91b7fd10c51f8bb801d745b796469b40f89a05a0dfefb2d5",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/docs/evidence/theme-adapp-0101-1213-50/audit_table.md",
+          "change": "byte_identical",
+          "role": "documentation"
+        },
+        {
+          "old_path": "docs/evidence/theme-adapp-0101-1213-50/results.json",
+          "new_path": "docs/evidence/theme-adapp-0101-1213-50/results.json",
+          "git_mode": "100644",
+          "original_blob": "e113e0ec4e5ae4e518c49fcefd9b30f5060b9b50",
+          "original_sha256": "201ddba35a1b1f4b9908ade450c57c3d865b180eb15798f02d688bd0ea52e72f",
+          "candidate_sha256": "201ddba35a1b1f4b9908ade450c57c3d865b180eb15798f02d688bd0ea52e72f",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/docs/evidence/theme-adapp-0101-1213-50/results.json",
+          "change": "byte_identical",
+          "role": "results"
+        },
+        {
+          "old_path": "tools/theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+          "new_path": "tools/theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+          "git_mode": "100644",
+          "original_blob": "16e6e2691b2a76f2ac6675864ec1b79376a94aae",
+          "original_sha256": "c7185538c534fdc067c236d2bc5c67d8c232013496b2b4b5bb497fab477fe378",
+          "candidate_sha256": "c7185538c534fdc067c236d2bc5c67d8c232013496b2b4b5bb497fab477fe378",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/tools/theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+          "change": "byte_identical",
+          "role": "source"
+        },
+        {
+          "old_path": "tests/test_theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+          "new_path": "tests/test_theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+          "git_mode": "100644",
+          "original_blob": "e64cf551f04c945b9c0ccd24425d2311b7714ea8",
+          "original_sha256": "2e3ebefb40f18aaa7f53a7ea9fe94b2b9831c9afcac33757b76e3bc3733c34c3",
+          "candidate_sha256": "5759a4739759e9234b515b3012c7c8070b8dac47eba620d094e0542602230c14",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/tests/test_theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+          "change": "format_only_ast_identical",
+          "role": "source"
+        }
+      ],
+      "dependencies": [
+        "tools/suboff_accuracy/x341_fd_perturbation_rootcause.py",
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "pr": 4781,
+      "mission": "m37999",
+      "case": "benchmarks/suboff_x351_wall_yplus_audit_history/benchmark_case.json",
+      "scope": "Independent static confirmation and incomplete proposed fix on the default diagnostics-off path.",
+      "assets": [
+        {
+          "old_path": "docs/suboff_accuracy/X353_x351_wall_yplus_audit.md",
+          "new_path": "docs/suboff_accuracy/X353_x351_wall_yplus_audit.md",
+          "git_mode": "100644",
+          "original_blob": "d7f9ebe272ca18f12344818fafa92f1540799e0e",
+          "original_sha256": "7dc987eceaaa4cf3c0c45c6652a9795863196ab9c5d2f4d0ad495f4a12d35478",
+          "candidate_sha256": "7dc987eceaaa4cf3c0c45c6652a9795863196ab9c5d2f4d0ad495f4a12d35478",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/docs/suboff_accuracy/X353_x351_wall_yplus_audit.md",
+          "change": "byte_identical",
+          "role": "documentation"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X353_x351_wall_yplus_audit.json",
+          "new_path": "docs/suboff_accuracy/X353_x351_wall_yplus_audit.json",
+          "git_mode": "100644",
+          "original_blob": "aa2d1064653fccfc5a76118dfb0e6a98d8738e7b",
+          "original_sha256": "8e9e7a014678ac0aee37af301b87cebff10531cc24a9ad5cdbc70d26189282cd",
+          "candidate_sha256": "8e9e7a014678ac0aee37af301b87cebff10531cc24a9ad5cdbc70d26189282cd",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/docs/suboff_accuracy/X353_x351_wall_yplus_audit.json",
+          "change": "byte_identical",
+          "role": "results"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/x353_audit_x351_wall_yplus_fix.py",
+          "new_path": "tools/suboff_accuracy/x353_audit_x351_wall_yplus_fix.py",
+          "git_mode": "100644",
+          "original_blob": "6cf80af22768140fcfd2d56b588200112969c96f",
+          "original_sha256": "70fec9d036124373abfce5b28a5f2889cd97dbb0c27f2c8825cb7209bf355c63",
+          "candidate_sha256": "70fec9d036124373abfce5b28a5f2889cd97dbb0c27f2c8825cb7209bf355c63",
+          "published_path_unchanged": true,
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/b1ae53d65b0f46f0f9a2313e872660a04a342239/tools/suboff_accuracy/x353_audit_x351_wall_yplus_fix.py",
+          "change": "byte_identical",
+          "role": "source"
+        }
+      ],
+      "dependencies": [
+        "tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py",
+        "tools/suboff_accuracy/x351_test_wall_yplus_applicability_fix.py",
+        "src/tensorlbm/boundary/wall_model.py"
+      ]
+    }
+  ]
+}

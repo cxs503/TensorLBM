@@ -1,0 +1,637 @@
+{
+ "schema": "tensorlbm.suboff-fd-perturbation-guard/v1",
+ "task_key": "theme-adapp-0101-1213-50",
+ "config": {
+  "L": 12.0,
+  "n_steps": 4,
+  "dtype": "float64",
+  "solver": "gemm",
+  "rel_steps": [
+   0.01,
+   0.001,
+   0.0001,
+   1e-05
+  ],
+  "finest_gate": 0.001,
+  "torch": "2.7.1"
+ },
+ "defaults": {
+  "r_over_l": 0.058343057176196034,
+  "sail_scale": 1.0,
+  "fin_scale": 1.0,
+  "l_over_d_mult": 1.0,
+  "nose_len_mult": 1.0,
+  "stern_len_mult": 1.0,
+  "sail_x_mult": 1.0
+ },
+ "audit": {
+  "rows": [
+   {
+    "path": "tools/theme-adapp-0101-0944-26_suboff_fd_h2.py",
+    "kind": "tool",
+    "params": [
+     "r_over_l",
+     "l_over_d_mult",
+     "nose_len_mult",
+     "stern_len_mult"
+    ],
+    "fd_mode": "relative",
+    "pattern": "1.0 * (1.0 + h)",
+    "pattern_present_in_source": true,
+    "note": "m37853 harness: perturbs every active param by 1.0*(1\u00b1h).  Correct for the three 1.0-default multipliers (l_over_d_mult / nose_len_mult / stern_len_mult), wrong for r_over_l whose default is 0.05834 \u2014 the FD lands at r_over_l~1.0 while the AD is at r_over_l~0.0583 (the 29x / 96.6% gap).",
+    "per_param": {
+     "r_over_l": {
+      "param": "r_over_l",
+      "pass": false,
+      "ad_point": 0.058343057176196034,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 0.058343057176196034,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(r_over_l*(1+h)) - f(r_over_l*(1-h))) / (2*r_over_l*h)  with r_over_l = ad_point",
+      "message": "FD is evaluated at 1 but the AD is at 0.058343057176196034 (the default); the two are derivatives at different points.  Use the corrected perturbation: fd = (f(r_over_l*(1+h)) - f(r_over_l*(1-h))) / (2*r_over_l*h)  with r_over_l = ad_point"
+     },
+     "l_over_d_mult": {
+      "param": "l_over_d_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 1.0,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(l_over_d_mult*(1+h)) - f(l_over_d_mult*(1-h))) / (2*l_over_d_mult*h)  with l_over_d_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "nose_len_mult": {
+      "param": "nose_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 1.0,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(nose_len_mult*(1+h)) - f(nose_len_mult*(1-h))) / (2*nose_len_mult*h)  with nose_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "stern_len_mult": {
+      "param": "stern_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 1.0,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(stern_len_mult*(1+h)) - f(stern_len_mult*(1-h))) / (2*stern_len_mult*h)  with stern_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     }
+    },
+    "all_pass": false
+   },
+   {
+    "path": "tools/theme-adapp-1229-2159-47_ad_fd_xval.py",
+    "kind": "tool",
+    "params": [
+     "tau",
+     "s_e",
+     "omega_even"
+    ],
+    "fd_mode": "absolute",
+    "pattern": "value + step",
+    "pattern_present_in_source": true,
+    "note": "T04 AD/FD cross-validation harness (6 paths x 2 dtypes): FD is taken as value\u00b1step around case.initial, i.e. at the same point as the AD leaf.  Collision/flow parameters, not bare-hull shape parameters; convention correct.",
+    "per_param": {
+     "tau": {
+      "param": "tau",
+      "pass": null,
+      "ad_point": null,
+      "fd_center": null,
+      "fd_mode": "absolute",
+      "message": "ad_point/fd_center resolved by the tool's own case table"
+     },
+     "s_e": {
+      "param": "s_e",
+      "pass": null,
+      "ad_point": null,
+      "fd_center": null,
+      "fd_mode": "absolute",
+      "message": "ad_point/fd_center resolved by the tool's own case table"
+     },
+     "omega_even": {
+      "param": "omega_even",
+      "pass": null,
+      "ad_point": null,
+      "fd_center": null,
+      "fd_mode": "absolute",
+      "message": "ad_point/fd_center resolved by the tool's own case table"
+     }
+    },
+    "all_pass": true
+   },
+   {
+    "path": "tools/theme-adapp-1230-1259-83_ckpt_first_order_ad_fd.py",
+    "kind": "tool",
+    "params": [
+     "r_over_l",
+     "l_over_d_mult",
+     "nose_len_mult",
+     "stern_len_mult"
+    ],
+    "fd_mode": "absolute",
+    "pattern": "b + FD_H",
+    "pattern_present_in_source": true,
+    "note": "First-order AD/FD of the default checkpointed bare-hull path: FD is taken as b\u00b1FD_H around the parameter default b (from SuboffConfig).  Correct.",
+    "per_param": {
+     "r_over_l": {
+      "param": "r_over_l",
+      "pass": true,
+      "ad_point": 0.058343057176196034,
+      "fd_center": 0.058343057176196034,
+      "fd_mode": "absolute",
+      "correct_center": 0.058343057176196034,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(r_over_l+h) - f(r_over_l-h)) / (2*h)  with r_over_l = ad_point",
+      "message": "FD is evaluated at the same point as the AD (0.058343057176196034); the comparison is meaningful"
+     },
+     "l_over_d_mult": {
+      "param": "l_over_d_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(l_over_d_mult+h) - f(l_over_d_mult-h)) / (2*h)  with l_over_d_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "nose_len_mult": {
+      "param": "nose_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(nose_len_mult+h) - f(nose_len_mult-h)) / (2*h)  with nose_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "stern_len_mult": {
+      "param": "stern_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(stern_len_mult+h) - f(stern_len_mult-h)) / (2*h)  with stern_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     }
+    },
+    "all_pass": true
+   },
+   {
+    "path": "tools/theme-adapp-1230-0512-58_epsilon_hessian_probe.py",
+    "kind": "tool",
+    "params": [
+     "epsilon"
+    ],
+    "fd_mode": "absolute",
+    "pattern": "epsilon + FD_H",
+    "pattern_present_in_source": true,
+    "note": "Hessian probe of the drag objective w.r.t. the soft-geometry epsilon: FD of the first-order AD gradient at epsilon\u00b1FD_H (same point as the AD).  Not a bare-hull shape parameter; convention correct.",
+    "per_param": {
+     "epsilon": {
+      "param": "epsilon",
+      "pass": true,
+      "ad_point": 0.5,
+      "fd_center": 0.5,
+      "fd_mode": "absolute",
+      "correct_center": 0.5,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(epsilon+h) - f(epsilon-h)) / (2*h)  with epsilon = ad_point",
+      "message": "FD is evaluated at the same point as the AD (0.5); the comparison is meaningful"
+     }
+    },
+    "all_pass": true
+   },
+   {
+    "path": "tools/theme-adapp-1230-0523-63_checkpoint_hessian_probe.py",
+    "kind": "tool",
+    "params": [
+     "epsilon",
+     "r_over_l",
+     "l_over_d_mult",
+     "nose_len_mult",
+     "stern_len_mult"
+    ],
+    "fd_mode": "absolute",
+    "pattern": "base + h",
+    "pattern_present_in_source": true,
+    "note": "Richardson second-difference probe: loss is evaluated at base\u00b1h / base\u00b12h with base = 0.5 for epsilon and 1.0 for the shape multipliers \u2014 the same point as the AD.  Correct.",
+    "per_param": {
+     "epsilon": {
+      "param": "epsilon",
+      "pass": true,
+      "ad_point": 0.5,
+      "fd_center": 0.5,
+      "fd_mode": "absolute",
+      "correct_center": 0.5,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(epsilon+h) - f(epsilon-h)) / (2*h)  with epsilon = ad_point",
+      "message": "FD is evaluated at the same point as the AD (0.5); the comparison is meaningful"
+     },
+     "r_over_l": {
+      "param": "r_over_l",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(r_over_l+h) - f(r_over_l-h)) / (2*h)  with r_over_l = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "l_over_d_mult": {
+      "param": "l_over_d_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(l_over_d_mult+h) - f(l_over_d_mult-h)) / (2*h)  with l_over_d_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "nose_len_mult": {
+      "param": "nose_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(nose_len_mult+h) - f(nose_len_mult-h)) / (2*h)  with nose_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "stern_len_mult": {
+      "param": "stern_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(stern_len_mult+h) - f(stern_len_mult-h)) / (2*h)  with stern_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     }
+    },
+    "all_pass": true
+   },
+   {
+    "path": "tests/test_suboff_ad.py",
+    "kind": "test",
+    "params": [
+     "l_over_d_mult",
+     "nose_len_mult"
+    ],
+    "fd_mode": "absolute",
+    "pattern": "cd_at(1.0 + h)",
+    "pattern_present_in_source": true,
+    "note": "test_shape_gradient_matches_eager_and_finite_difference: pins the parameter to 1.0 (both tested params default to 1.0) and takes the FD around 1.0 \u2014 consistent with the AD at 1.0.  Correct, but only covers 2 of the 4 active bare-hull parameters and does not exercise r_over_l.",
+    "per_param": {
+     "l_over_d_mult": {
+      "param": "l_over_d_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(l_over_d_mult+h) - f(l_over_d_mult-h)) / (2*h)  with l_over_d_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "nose_len_mult": {
+      "param": "nose_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "absolute",
+      "correct_center": 1.0,
+      "correct_mode": "absolute",
+      "fd_formula": "fd = (f(nose_len_mult+h) - f(nose_len_mult-h)) / (2*h)  with nose_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     }
+    },
+    "all_pass": true
+   },
+   {
+    "path": "tools/suboff_accuracy/x341_fd_perturbation_rootcause.py",
+    "kind": "tool",
+    "params": [
+     "r_over_l",
+     "l_over_d_mult",
+     "nose_len_mult",
+     "stern_len_mult"
+    ],
+    "fd_mode": "relative",
+    "pattern": "r0 * (1.0 + h)",
+    "pattern_present_in_source": true,
+    "note": "X341 root-cause lane: computes BOTH the original (1.0*(1\u00b1h)) and the corrected (r0*(1\u00b1h), r0 = default) FD; the corrected FD is the reference that h^2-converges to the AD.  This registry entry records the corrected convention as the guard's PASS reference.",
+    "per_param": {
+     "r_over_l": {
+      "param": "r_over_l",
+      "pass": true,
+      "ad_point": 0.058343057176196034,
+      "fd_center": 0.058343057176196034,
+      "fd_mode": "relative",
+      "correct_center": 0.058343057176196034,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(r_over_l*(1+h)) - f(r_over_l*(1-h))) / (2*r_over_l*h)  with r_over_l = ad_point",
+      "message": "FD is evaluated at the same point as the AD (0.058343057176196034); the comparison is meaningful"
+     },
+     "l_over_d_mult": {
+      "param": "l_over_d_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 1.0,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(l_over_d_mult*(1+h)) - f(l_over_d_mult*(1-h))) / (2*l_over_d_mult*h)  with l_over_d_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "nose_len_mult": {
+      "param": "nose_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 1.0,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(nose_len_mult*(1+h)) - f(nose_len_mult*(1-h))) / (2*nose_len_mult*h)  with nose_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     },
+     "stern_len_mult": {
+      "param": "stern_len_mult",
+      "pass": true,
+      "ad_point": 1.0,
+      "fd_center": 1.0,
+      "fd_mode": "relative",
+      "correct_center": 1.0,
+      "correct_mode": "relative",
+      "fd_formula": "fd = (f(stern_len_mult*(1+h)) - f(stern_len_mult*(1-h))) / (2*stern_len_mult*h)  with stern_len_mult = ad_point",
+      "message": "FD is evaluated at the same point as the AD (1); the comparison is meaningful"
+     }
+    },
+    "all_pass": true
+   }
+  ],
+  "n_tools": 7
+ },
+ "h2": {
+  "loss0": 26.000988975898164,
+  "active_params": [
+   "r_over_l",
+   "l_over_d_mult",
+   "nose_len_mult",
+   "stern_len_mult"
+  ],
+  "inactive_params": [
+   "sail_scale",
+   "fin_scale",
+   "sail_x_mult"
+  ],
+  "ad_gradients": {
+   "r_over_l": -272.20491605472614,
+   "sail_scale": null,
+   "fin_scale": null,
+   "l_over_d_mult": -12.571314471219887,
+   "nose_len_mult": -0.4747319480272527,
+   "stern_len_mult": -1.2339888890139434,
+   "sail_x_mult": null
+  },
+  "defaults": {
+   "r_over_l": 0.058343057176196034,
+   "sail_scale": 1.0,
+   "fin_scale": 1.0,
+   "l_over_d_mult": 1.0,
+   "nose_len_mult": 1.0,
+   "stern_len_mult": 1.0,
+   "sail_x_mult": 1.0
+  },
+  "rows": [
+   {
+    "param": "r_over_l",
+    "rel_step": 0.01,
+    "default": 0.058343057176196034,
+    "ad": -272.20491605472614,
+    "fd": -272.23413598989225,
+    "loss_plus": 25.843881334983383,
+    "loss_minus": 26.161540770210795,
+    "rel_err": 0.00010733383989433274
+   },
+   {
+    "param": "r_over_l",
+    "rel_step": 0.001,
+    "default": 0.058343057176196034,
+    "ad": -272.20491605472614,
+    "fd": -272.2052081957044,
+    "loss_plus": 25.98512491100253,
+    "loss_minus": 26.01688747905337,
+    "rel_err": 1.0732380185184013e-06
+   },
+   {
+    "param": "r_over_l",
+    "rel_step": 0.0001,
+    "default": 0.058343057176196034,
+    "ad": -272.20491605472614,
+    "fd": -272.204918977674,
+    "loss_plus": 25.999401021374094,
+    "loss_minus": 26.002577274804406,
+    "rel_err": 1.0738042120937415e-08
+   },
+   {
+    "param": "r_over_l",
+    "rel_step": 1e-05,
+    "default": 0.058343057176196034,
+    "ad": -272.20491605472614,
+    "fd": -272.20491606574626,
+    "loss_plus": 26.000830164950187,
+    "loss_minus": 26.00114779028982,
+    "rel_err": 4.0484646960032913e-11
+   },
+   {
+    "param": "l_over_d_mult",
+    "rel_step": 0.01,
+    "default": 1.0,
+    "ad": -12.571314471219887,
+    "fd": -12.573011665101674,
+    "loss_plus": 25.876921665111134,
+    "loss_minus": 26.128381898413167,
+    "rel_err": 0.000134987060140726
+   },
+   {
+    "param": "l_over_d_mult",
+    "rel_step": 0.001,
+    "default": 1.0,
+    "ad": -12.571314471219887,
+    "fd": -12.571331068526703,
+    "loss_plus": 25.98843430580283,
+    "loss_minus": 26.013576967939883,
+    "rel_err": 1.3202505546589854e-06
+   },
+   {
+    "param": "l_over_d_mult",
+    "rel_step": 0.0001,
+    "default": 1.0,
+    "ad": -12.571314471219887,
+    "fd": -12.571315339684475,
+    "loss_plus": 25.999732010904008,
+    "loss_minus": 26.002246273971945,
+    "rel_err": 6.90830325935954e-08
+   },
+   {
+    "param": "l_over_d_mult",
+    "rel_step": 1e-05,
+    "default": 1.0,
+    "ad": -12.571314471219887,
+    "fd": -12.571321535759237,
+    "loss_plus": 26.000863264278394,
+    "loss_minus": 26.00111469070911,
+    "rel_err": 5.619567783593405e-07
+   },
+   {
+    "param": "nose_len_mult",
+    "rel_step": 0.01,
+    "default": 1.0,
+    "ad": -0.4747319480272527,
+    "fd": -0.47468942395454405,
+    "loss_plus": 25.99625019609033,
+    "loss_minus": 26.00574398456942,
+    "rel_err": 8.95749125066668e-05
+   },
+   {
+    "param": "nose_len_mult",
+    "rel_step": 0.001,
+    "default": 1.0,
+    "ad": -0.4747319480272527,
+    "fd": -0.47473152283750153,
+    "loss_plus": 26.000514325604552,
+    "loss_minus": 26.001463788650227,
+    "rel_err": 8.956417467840609e-07
+   },
+   {
+    "param": "nose_len_mult",
+    "rel_step": 0.0001,
+    "default": 1.0,
+    "ad": -0.4747319480272527,
+    "fd": -0.4747319438358488,
+    "loss_plus": 26.000941503516074,
+    "loss_minus": 26.00103644990484,
+    "rel_err": 8.82899056624955e-09
+   },
+   {
+    "param": "nose_len_mult",
+    "rel_step": 1e-05,
+    "default": 1.0,
+    "ad": -0.4747319480272527,
+    "fd": -0.47473194850766726,
+    "loss_plus": 26.000984228586827,
+    "loss_minus": 26.000993723225797,
+    "rel_err": 1.0119701085882633e-09
+   },
+   {
+    "param": "stern_len_mult",
+    "rel_step": 0.01,
+    "default": 1.0,
+    "ad": -1.2339888890139434,
+    "fd": -1.234688432392339,
+    "loss_plus": 25.988677594454682,
+    "loss_minus": 26.01337136310253,
+    "rel_err": 0.0005665748216658823
+   },
+   {
+    "param": "stern_len_mult",
+    "rel_step": 0.001,
+    "default": 1.0,
+    "ad": -1.2339888890139434,
+    "fd": -1.2339958714768784,
+    "loss_plus": 25.99975533111193,
+    "loss_minus": 26.002223322854885,
+    "rel_err": 5.658416771362503e-06
+   },
+   {
+    "param": "stern_len_mult",
+    "rel_step": 0.0001,
+    "default": 1.0,
+    "ad": -1.2339888890139434,
+    "fd": -1.2339889588375286,
+    "loss_plus": 26.000865580512716,
+    "loss_minus": 26.001112378304484,
+    "rel_err": 5.658363848064002e-08
+   },
+   {
+    "param": "stern_len_mult",
+    "rel_step": 1e-05,
+    "default": 1.0,
+    "ad": -1.2339888890139434,
+    "fd": -1.2339888909806973,
+    "loss_plus": 26.00097663604435,
+    "loss_minus": 26.00100131582217,
+    "rel_err": 1.5938181334124279e-09
+   }
+  ],
+  "per_param": {
+   "r_over_l": {
+    "err_by_step": {
+     "0.01": 0.00010733383989433274,
+     "0.001": 1.0732380185184013e-06,
+     "0.0001": 1.0738042120937415e-08,
+     "1e-05": 4.0484646960032913e-11
+    },
+    "monotone_truncation": true,
+    "finest_err": 4.0484646960032913e-11,
+    "finest_gate_pass": true
+   },
+   "l_over_d_mult": {
+    "err_by_step": {
+     "0.01": 0.000134987060140726,
+     "0.001": 1.3202505546589854e-06,
+     "0.0001": 6.90830325935954e-08,
+     "1e-05": 5.619567783593405e-07
+    },
+    "monotone_truncation": true,
+    "finest_err": 5.619567783593405e-07,
+    "finest_gate_pass": true
+   },
+   "nose_len_mult": {
+    "err_by_step": {
+     "0.01": 8.95749125066668e-05,
+     "0.001": 8.956417467840609e-07,
+     "0.0001": 8.82899056624955e-09,
+     "1e-05": 1.0119701085882633e-09
+    },
+    "monotone_truncation": true,
+    "finest_err": 1.0119701085882633e-09,
+    "finest_gate_pass": true
+   },
+   "stern_len_mult": {
+    "err_by_step": {
+     "0.01": 0.0005665748216658823,
+     "0.001": 5.658416771362503e-06,
+     "0.0001": 5.658363848064002e-08,
+     "1e-05": 1.5938181334124279e-09
+    },
+    "monotone_truncation": true,
+    "finest_err": 1.5938181334124279e-09,
+    "finest_gate_pass": true
+   }
+  },
+  "gates": {
+   "finest_gate": 0.001,
+   "all_finest_pass": true,
+   "all_monotone_truncation": true
+  },
+  "wall_s": 56.268551368266344
+ },
+ "wall_s": 56.26932764053345
+}

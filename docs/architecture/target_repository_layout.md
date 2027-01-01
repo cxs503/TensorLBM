@@ -1661,3 +1661,8 @@ moves its sole tracked file byte for byte to the m37887 mission archive.
 The [T15 and SUBOFF evidence intake ledger](migrations/concurrent-t15-and-suboff-evidence-intake-2027-01-02.json)
 records the repository-only T15 audit under development and the benchmark
 owners for the original T09 sensitivity result and X351 static audit.
+
+The [T11, T04 and X353 evidence intake ledger](migrations/suboff-t11-t04-x353-intake-2027-01-02.json)
+records the force histories behind the confounded T11 drag ratio, the T04
+gradient audit and X353's finding that X351's proposed gate misses the
+default wall-model path. Their published reports retain their original URLs.

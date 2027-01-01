@@ -1,5 +1,5 @@
 {
-  "scope": "Historical SUBOFF shape optimisation AD-OPT1. The tracked W=20 gradient audit, geometry check and L=12 optimisation loop are scoped measurements. The W=4 gradient table, full L=120 optimisation, final evaluation and L=240 re-check lack their cited original deliverables. The force history does not establish settling at step 3000. The historical T09 L=12 run records four-parameter AD/FD agreement for 40 steps only.",
+  "scope": "Historical SUBOFF shape optimisation AD-OPT1. The tracked W=20 gradient audit, geometry check and L=12 optimisation loop are scoped measurements. The W=4 gradient table, full L=120 optimisation, final evaluation and L=240 re-check lack their cited original deliverables. The force history does not establish settling at step 3000. The historical T09 L=12 run records four-parameter AD/FD agreement for 40 steps only. The historical T04 follow-up preserves the FD-centre audit and the corrected L=12, four-step, fp64 convergence result. Its gate applies to the four shape gradients at the recorded geometry and initial state.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
@@ -13,13 +13,16 @@
     "tools/suboff_accuracy/x341_fd_perturbation_rootcause.py",
     "tools/suboff_accuracy/x341_test_fd_perturbation_rootcause.py",
     "examples/theme-adapp-0101-1708-59_shape_param_sensitivity.py",
-    "tests/test-theme-adapp-0101-1708-59_shape_sens.py"
+    "tests/test-theme-adapp-0101-1708-59_shape_sens.py",
+    "tools/theme-adapp-0101-1213-50_fd_perturbation_guard.py",
+    "tests/test_theme-adapp-0101-1213-50_fd_perturbation_guard.py"
   ],
   "config": [],
   "documentation": [
     "docs/suboff_shape_opt.md",
     "docs/architecture/migrations/concurrent-benchmark-evidence-and-layout-2026-12-30.json",
-    "docs/suboff_accuracy/X341_fd_perturbation_rootcause.md"
+    "docs/suboff_accuracy/X341_fd_perturbation_rootcause.md",
+    "docs/evidence/theme-adapp-0101-1213-50/audit_table.md"
   ],
   "reference_files": [],
   "results": [
@@ -29,7 +32,8 @@
     "docs/evidence/ad_opt1/m36124_sensitivity.json",
     "docs/evidence/theme-adapp-0101-0944-26/results.json",
     "docs/suboff_accuracy/X341_fd_perturbation_rootcause.json",
-    "docs/evidence/theme-adapp-0101-1708-59/sensitivity.json"
+    "docs/evidence/theme-adapp-0101-1708-59/sensitivity.json",
+    "docs/evidence/theme-adapp-0101-1213-50/results.json"
   ],
   "evidence": [
     "docs/evidence/ad_opt1/fx_base_4000_W20job.txt",
