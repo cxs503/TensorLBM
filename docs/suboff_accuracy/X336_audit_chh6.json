@@ -1,0 +1,282 @@
+{
+  "audit_lane": "X336",
+  "target": "CH-H6",
+  "kind": "audit",
+  "timestamp": "2027-01-01T09:54:51.822374+00:00",
+  "results": [
+    {
+      "run_id": "S0-A1-G0",
+      "protocol_stationarity": {
+        "warmup_ftt": 0.0,
+        "window_fraction": 1.0,
+        "n_ftt_blocks": 1,
+        "half_mean_diff_pct": 47.054688,
+        "trend_pct": 4.617066,
+        "ci95_pct": null,
+        "stationary": false
+      },
+      "c1_protocol_ci95_unavailable": true,
+      "c2_no_unified_swing_metric": true,
+      "c3_five_ftt_insufficient": true,
+      "c4_h6_defects_present": true,
+      "c5_non_protocol_inference": true,
+      "mutations": [
+        {
+          "mutation_id": "M1_trend_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M2_window_truncated",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M3_blocks_reduced",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M4_half_mean_injected",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M5_warmup_removed",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M6_constant_series",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M7_warmup_exceeds_total",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M8_nan_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "run_id": "S0-A1",
+      "protocol_stationarity": {
+        "warmup_ftt": 0.0,
+        "window_fraction": 1.0,
+        "n_ftt_blocks": 0,
+        "half_mean_diff_pct": 30.902576,
+        "trend_pct": 1.916928,
+        "ci95_pct": null,
+        "stationary": false
+      },
+      "c1_protocol_ci95_unavailable": true,
+      "c2_no_unified_swing_metric": true,
+      "c3_five_ftt_insufficient": true,
+      "c4_h6_defects_present": true,
+      "c5_non_protocol_inference": true,
+      "mutations": [
+        {
+          "mutation_id": "M1_trend_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M2_window_truncated",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M3_blocks_reduced",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M4_half_mean_injected",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M5_warmup_removed",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M6_constant_series",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M7_warmup_exceeds_total",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M8_nan_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "run_id": "S0-A3",
+      "protocol_stationarity": {
+        "warmup_ftt": 0.0,
+        "window_fraction": 1.0,
+        "n_ftt_blocks": 0,
+        "half_mean_diff_pct": 32.710185,
+        "trend_pct": 6.637535,
+        "ci95_pct": null,
+        "stationary": false
+      },
+      "c1_protocol_ci95_unavailable": true,
+      "c2_no_unified_swing_metric": true,
+      "c3_five_ftt_insufficient": true,
+      "c4_h6_defects_present": true,
+      "c5_non_protocol_inference": true,
+      "mutations": [
+        {
+          "mutation_id": "M1_trend_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M2_window_truncated",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M3_blocks_reduced",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M4_half_mean_injected",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M5_warmup_removed",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M6_constant_series",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M7_warmup_exceeds_total",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M8_nan_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "run_id": "S0-A5",
+      "protocol_stationarity": {
+        "warmup_ftt": 0.0,
+        "window_fraction": 1.0,
+        "n_ftt_blocks": 0,
+        "half_mean_diff_pct": 48.350573,
+        "trend_pct": 12.821049,
+        "ci95_pct": null,
+        "stationary": false
+      },
+      "c1_protocol_ci95_unavailable": true,
+      "c2_no_unified_swing_metric": true,
+      "c3_five_ftt_insufficient": true,
+      "c4_h6_defects_present": true,
+      "c5_non_protocol_inference": true,
+      "mutations": [
+        {
+          "mutation_id": "M1_trend_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M2_window_truncated",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M3_blocks_reduced",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M4_half_mean_injected",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M5_warmup_removed",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M6_constant_series",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M7_warmup_exceeds_total",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        },
+        {
+          "mutation_id": "M8_nan_injection",
+          "stationary": false,
+          "expected_stationary": false,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "c1_protocol_ci95_unavailable": true,
+    "c4_h6_defects_present": true,
+    "all_mutations_fail_closed": true,
+    "verdict": "CONFIRMED"
+  }
+}
