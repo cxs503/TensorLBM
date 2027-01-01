@@ -2261,6 +2261,7 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         correct_mass3d,
         stream3d,
     )
+    from .gemm_collision import collide_bgk_gemm, collide_bgk_gemm_fused, collide_bgk_gemm_split, collide_bgk_gemm_mixed, collide_bgk_gemm_mixed_conservative, collide_mrt_gemm, collide_cumulant_gemm, regularized_relax_gemm, trt_relax_gemm, _matrices, _opposite_matrix, _matmul
     from .spalding_wall_model import (
         SpaldingWallDiagnostics,
         WallExchangeInterfaceClearance,
@@ -2633,6 +2634,19 @@ __all__ = [
     "apply_zou_he_channel_boundaries",
     "apply_zou_he_pressure_channel_boundaries",
     "collide_bgk",
+    "gemm_collision",
+    "collide_bgk_gemm",
+    "collide_bgk_gemm_fused",
+    "collide_bgk_gemm_split",
+    "collide_bgk_gemm_mixed",
+    "collide_bgk_gemm_mixed_conservative",
+    "collide_mrt_gemm",
+    "collide_cumulant_gemm",
+    "regularized_relax_gemm",
+    "trt_relax_gemm",
+    "_matrices",
+    "_opposite_matrix",
+    "_matmul",
     "collide_bgk_les",
     "calibrate_les_sc",
     "collide_mrt",
