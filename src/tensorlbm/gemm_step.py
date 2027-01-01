@@ -126,10 +126,11 @@ def _mm_out(a, x, out, mode="float64"):
 
     The default ``torch`` backend keeps the exact ``torch.mm(..., out=...)`` path.  The opt-in
     ``smallk`` backend first tries the kernel's direct-output entry point; unsupported shapes or a
-    missing build fall back to the same torch output path.  This lets allocation-free production
-    loops share the common dispatcher without changing their default numerics.  ``out`` must not
-    overlap the storage of either input: the small-K kernel rejects such buffers, and allowing the
-    torch fallback to run would silently overwrite an input while it is still being read.
+    missing build fall back to the same torch output path.  When ``TENSORLBM_SME_F64_GEMM=1``,
+    the SME FP64 GEMM kernel (via ``try_sme_f64_mm_out``) is tried first for float64 mode,
+    falling back to ``torch.mm`` when the kernel is unavailable or shapes are unsupported.
+    This lets allocation-free production loops share the common dispatcher without changing
+    their default numerics.  ``out`` must not overlap the storage of either input.
     """
     expected = (a.shape[0], x.shape[1])
     if tuple(out.shape) != expected:
@@ -141,6 +142,14 @@ def _mm_out(a, x, out, mode="float64"):
         from .kernels.small_k_gemm import small_k_mm_out
 
         if small_k_mm_out(a, x, out):
+            return out
+    # SME F64 GEMM dispatch (opt-in via TENSORLBM_SME_F64_GEMM=1)
+    if mode == "float64" and os.environ.get("TENSORLBM_SME_F64_GEMM", "0").strip().lower() in (
+        "1", "true", "yes", "on",
+    ):
+        from .kernels.sme_f64_gemm import try_sme_f64_mm_out
+
+        if try_sme_f64_mm_out(a, x, out):
             return out
     if mode == "float64":
         return torch.mm(a, x, out=out)

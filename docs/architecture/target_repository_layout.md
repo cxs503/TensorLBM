@@ -1673,3 +1673,9 @@ smoke to their existing Benchmark owners. It also records the m38018
 file-presence audit for the LBM-prefixed case directories and preserves its
 published report paths. The audit records missing files and leaves case
 acceptance to the evidence and gates for each case.
+
+The [T11 and GEMM snapshot intake ledger](migrations/t11-gemm-snapshot-intake-2027-01-02.json)
+records the byte-identical relocation of the m37940 source backup from
+`src/` to the mission archive, the matching layout check, and the existing
+Benchmark owners for the T11 follow-up and T16 fallback timings. The active
+GEMM source keeps its published path and contents.

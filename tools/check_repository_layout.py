@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path, PurePosixPath
 
@@ -19,6 +20,7 @@ GENERATED_ROOTS = {"runs", "runs_prop", "outputs"}
 GENERATED_PARTS = {"__pycache__", "node_modules", ".venv", ".pytest_cache", ".ruff_cache"}
 MODEL_SUFFIXES = {".pt", ".pth", ".ckpt", ".onnx", ".safetensors"}
 SOURCE_BACKUP_SUFFIXES = (".bak", ".orig", ".rej", "~")
+MISSION_SOURCE_BACKUP_SUFFIX = re.compile(r"\.bak-m[0-9]+$")
 PATH_LISTS = ("root_files", "legacy_root_files", "legacy_generated_files", "legacy_model_files")
 REQUIRED_TEXT_PREFIXES = {
     "docs/architecture/target_repository_layout.md": "# TensorLBM target repository layout",
@@ -421,7 +423,10 @@ def is_generated(name: str) -> bool:
 
 def is_source_backup(name: str) -> bool:
     path = PurePosixPath(name)
-    return path.parts[:1] == ("src",) and path.name.endswith(SOURCE_BACKUP_SUFFIXES)
+    return path.parts[:1] == ("src",) and (
+        path.name.endswith(SOURCE_BACKUP_SUFFIXES)
+        or MISSION_SOURCE_BACKUP_SUFFIX.search(path.name) is not None
+    )
 
 
 def check_files(repo: Path, names: list[str], policy: dict) -> list[str]:

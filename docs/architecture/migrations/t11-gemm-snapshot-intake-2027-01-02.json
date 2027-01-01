@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "observed_main": "1d975a9f1fef48fad831927609d1d66d75d266bf",
+  "observed_main_tree": "4357da19847b21349f399282db4e969ad1f1dc97",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "compatibility": "The archived backup had no tracked consumer. Its Git object matches the prior active GEMM source. The current production source, published benchmark commands and evidence paths are retained.",
+  "layout_ci": "Reject mission-tagged .bak-m<digits> names under src/. The same file remains admissible under development/.",
+  "scientific_acceptance": "not_evaluated",
+  "batches": [
+    {
+      "pr": 4785,
+      "mission": "m37762",
+      "case": "benchmarks/suboff_t11_wall_ratio_diagnostic_history/benchmark_case.json",
+      "assets": [
+        {
+          "old_path": "benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+          "new_path": "benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "3fffebe5de59cdf0779329c2aff13230995cb169",
+          "original_sha256": "4cbcee674307a54d12a0a642891c8518b915db8f87fb32e80a46f1792026a0f0",
+          "candidate_sha256": "01973198818e2966ba3a4c4d1b098add75114f95b04b697c3509a2c1c1cc70d1",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+          "change": "format_only_ast_identical"
+        },
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+          "new_path": "tests/test_theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "a24c35bd41794c38e78058d79e4b39151383e276",
+          "original_sha256": "0fbe8bfde540ffbc15467e4297c9e3027dc83c20736b68da04425c6227bffc46",
+          "candidate_sha256": "969ffdc08438681e1bbf9d5865bbd0fbe492a5241547d6513aa8d77071bc45d7",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/tests/test_theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+          "change": "format_including_docstring_blank_line_whitespace"
+        },
+        {
+          "old_path": "benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline/results.json",
+          "new_path": "benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline/results.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "a282236b82d40c2ec90f2785355e340bc3beb245",
+          "original_sha256": "1206974cf732a0dad063f04d52e60b3194d77b3421b811a66032dd25b1e3f537",
+          "candidate_sha256": "1206974cf732a0dad063f04d52e60b3194d77b3421b811a66032dd25b1e3f537",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline/results.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "benchmarks/theme-siteadapt-1231-0909-98_wall_model_baseline/results.json",
+        "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json"
+      ]
+    },
+    {
+      "pr": 4786,
+      "mission": "m37940",
+      "case": "benchmarks/suboff_common_gemm_dispatch_history/benchmark_case.json",
+      "assets": [
+        {
+          "old_path": "benchmarks/theme_siteadapt_0101_1448_09_t16_micro_timing.py",
+          "new_path": "benchmarks/theme_siteadapt_0101_1448_09_t16_micro_timing.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "c3fb4002c6a3bda56b4f6666472ec995f77418a7",
+          "original_sha256": "714bce5ee8bec3307c7f0bf96575898e31c18b2acdffdccfebe44a4fdefdf638",
+          "candidate_sha256": "565dd3341cbdc217852b5211f893ef1c0e975e0241178d267cdd1602c1cb3da1",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/benchmarks/theme_siteadapt_0101_1448_09_t16_micro_timing.py",
+          "change": "format_only_ast_identical"
+        },
+        {
+          "old_path": "tests/test_theme_siteadapt_0101_1448_09_t16_gemm_integration.py",
+          "new_path": "tests/test_theme_siteadapt_0101_1448_09_t16_gemm_integration.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "12482f80e0ac50b5bdd994228dd69ef84d6234eb",
+          "original_sha256": "a186811a17bde9510d4e673c1b47560b8769859084ae2d29d21bd604053ce97b",
+          "candidate_sha256": "83097a06eb0c3fe39db6726eb148ff35afb96ad1f7ce3e95676c0a5f90d483a5",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/tests/test_theme_siteadapt_0101_1448_09_t16_gemm_integration.py",
+          "change": "format_remove_unused_import_and_rename_unused_local"
+        },
+        {
+          "old_path": "benchmarks/theme_siteadapt_0101_1448_09_t16_timing_results.json",
+          "new_path": "benchmarks/theme_siteadapt_0101_1448_09_t16_timing_results.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "3f646b758f93dabbddf0d5de4c719925ccafabe0",
+          "original_sha256": "45a691d9c0821cff7a37caf1e17f9de19d9540dbd050481d4321f2a434c0f856",
+          "candidate_sha256": "45a691d9c0821cff7a37caf1e17f9de19d9540dbd050481d4321f2a434c0f856",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/benchmarks/theme_siteadapt_0101_1448_09_t16_timing_results.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "src/tensorlbm/gemm_step.py.bak-m37940",
+          "new_path": "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "7e351f10aa719d343953553a465edbb54bfaf780",
+          "original_sha256": "74aebd30154baee10ca6265c437e9336ffdc70d20e07e18870846804786233e2",
+          "candidate_sha256": "74aebd30154baee10ca6265c437e9336ffdc70d20e07e18870846804786233e2",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1d975a9f1fef48fad831927609d1d66d75d266bf/src/tensorlbm/gemm_step.py.bak-m37940",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "src/tensorlbm/gemm_step.py",
+        "src/tensorlbm/kernels/sme_f64_gemm.py"
+      ]
+    }
+  ]
+}

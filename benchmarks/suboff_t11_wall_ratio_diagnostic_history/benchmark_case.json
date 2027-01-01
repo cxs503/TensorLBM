@@ -1,5 +1,5 @@
 {
-  "scope": "Historical T11 wall-treatment diagnostic on an L=60 spherical proxy. The four archived 200- and 400-step force histories show that persistent period-two oscillation confounds the naive drag ratio. The even-step ratios remain transient and provide neither a converged physical drag ratio nor a SUBOFF experimental comparison.",
+  "scope": "Historical T11 wall-treatment diagnostic on an L=60 spherical proxy. The four archived 200- and 400-step force histories show that persistent period-two oscillation confounds the naive drag ratio. The even-step ratios remain transient and provide neither a converged physical drag ratio nor a SUBOFF experimental comparison. The m37762 follow-up preserves the earlier naive result and adds configuration and epsilon-sweep records. The independent period-two diagnostic still governs interpretation of the ratio.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "historical_drag_ratio_admissibility": "confounded"
@@ -7,7 +7,9 @@
   "source": [
     "tools/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
     "tests/test_theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py",
-    "benchmarks/theme-siteadapt-1231-0909-98_wall_model_baseline.py"
+    "benchmarks/theme-siteadapt-1231-0909-98_wall_model_baseline.py",
+    "benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline.py",
+    "tests/test_theme-siteadapt-0101-0349-41_wall_model_baseline.py"
   ],
   "config": [],
   "documentation": [
@@ -18,7 +20,8 @@
     "docs/suboff_accuracy/X330_soft_hard_gap.md"
   ],
   "results": [
-    "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json"
+    "docs/suboff_accuracy/theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json",
+    "benchmarks/theme-siteadapt-0101-0349-41_wall_model_baseline/results.json"
   ],
   "evidence": [
     "development/missions/m37401/claims/theme-siteadapt-1231-0909-98.md"

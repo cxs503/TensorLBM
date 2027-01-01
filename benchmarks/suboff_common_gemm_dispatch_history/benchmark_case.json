@@ -1,5 +1,5 @@
 {
-  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records.",
+  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records. T16 records the D3Q19 helper timing with the SME flag toggled on a host reporting SME unavailable. It is fallback timing and provides no hardware speedup evidence.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "recorded_scope": "dispatcher equivalence and archived step timing",
@@ -10,7 +10,9 @@
     "src/tensorlbm/suboff_fast_cpu.py",
     "tools/theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
     "tests/test_theme_siteadapt_1229_1722_25_suboff_gemm_route.py",
-    "tools/suboff_accuracy/x277_fastpath_gemm.py"
+    "tools/suboff_accuracy/x277_fastpath_gemm.py",
+    "benchmarks/theme_siteadapt_0101_1448_09_t16_micro_timing.py",
+    "tests/test_theme_siteadapt_0101_1448_09_t16_gemm_integration.py"
   ],
   "config": [],
   "documentation": [
@@ -20,11 +22,13 @@
   "reference_files": [],
   "results": [
     "docs/theme_siteadapt_1229_1722_25/baseline.json",
-    "docs/theme_siteadapt_1229_1722_25/result.json"
+    "docs/theme_siteadapt_1229_1722_25/result.json",
+    "benchmarks/theme_siteadapt_0101_1448_09_t16_timing_results.json"
   ],
   "evidence": [
     "docs/theme_siteadapt_1229_1722_25/verification.json",
     "docs/suboff_accuracy/X277_fastpath_gemm_results.json",
-    "tools/docs/suboff_accuracy/X277_fastpath_gemm_results.json"
+    "tools/docs/suboff_accuracy/X277_fastpath_gemm_results.json",
+    "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940"
   ]
 }
