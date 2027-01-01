@@ -1545,6 +1545,12 @@ The [T12 thread guide placement ledger](migrations/t12-thread-guide-placement-20
 places the guide renderer with the existing Benchmark, indexes the untouched
 measurement receipt and reconciles four newly registered cumulant artifacts.
 
+
+The [development audit evidence ledger](migrations/development-audit-evidence-intake-2027-01-01.json)
+indexes the repository artifact audit and the historical SUBOFF resource-ledger
+counterexample under `development/verification/`. It records the original
+objects, relocated commands and audit dependencies.
+
 The [X11 compatibility and T12 evidence ledger](migrations/x11-compatibility-and-t12-evidence-2026-12-30.json) records both X11 tool revisions, the preserved X56 caller and CLI contracts, and the original T12 replication evidence.
 
 The [source-conflict and inverse-audit ledger](migrations/concurrent-source-conflicts-and-inverse-evidence-2026-12-30.json) records the main source objects retained during the merge and the exact published files used by the inverse-scaling case.

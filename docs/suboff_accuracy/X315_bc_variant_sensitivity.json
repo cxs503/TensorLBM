@@ -1,0 +1,138 @@
+{
+  "lane": "X315",
+  "target": "X297 (unexecuted audit of H4/sah4_bc)",
+  "schema": "x315-bc-variant-sensitivity-r1",
+  "config": {
+    "nx": 120,
+    "ny": 42,
+    "nz": 42,
+    "n_steps": 100,
+    "warmup": 30,
+    "u_in": 0.06,
+    "re": 1000.0,
+    "eps": 0.5,
+    "rho0": 1.0,
+    "hull_length": 20.0,
+    "seed": 42
+  },
+  "per_arm": {
+    "baseline": {
+      "bc_variant": "baseline",
+      "nx": 120,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 11.584933705115136,
+      "trend_pct": 1.2210372760116281,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 29.017292737960815
+    },
+    "eq_inlet": {
+      "bc_variant": "eq_inlet",
+      "nx": 120,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 13.663768750805492,
+      "trend_pct": 1.0226440517287714,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 33.15975213050842
+    },
+    "conv_outlet": {
+      "bc_variant": "conv_outlet",
+      "nx": 120,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 11.576862966425464,
+      "trend_pct": 1.2203515853461355,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 19.590211868286133
+    },
+    "freeslip_walls": {
+      "bc_variant": "freeslip_walls",
+      "nx": 120,
+      "ny": 42,
+      "nz": 42,
+      "n_steps": 100,
+      "warmup": 30,
+      "u_in": 0.06,
+      "re": 1000.0,
+      "tau": 0.5036,
+      "wetted_area": 206.0,
+      "dynamic_pressure": 0.37079999999999996,
+      "stationary": false,
+      "split_diff_pct": 11.983814723184542,
+      "trend_pct": 1.0483060376598874,
+      "ci95_pct": Infinity,
+      "n_blocks": 1,
+      "wall_s": 21.65900754928589
+    }
+  },
+  "comparison": {
+    "eq_inlet": {
+      "arm_tail_mean_fx": 0.039001830986567905,
+      "baseline_tail_mean_fx": 0.04413329022271292,
+      "rel_diff_pct": 11.627184853542019,
+      "stationary": false,
+      "split_diff_pct": 13.663768750805492,
+      "trend_pct": 1.0226440517287714,
+      "ci95_pct": Infinity,
+      "falsified": true
+    },
+    "conv_outlet": {
+      "arm_tail_mean_fx": 0.044136762619018555,
+      "baseline_tail_mean_fx": 0.04413329022271292,
+      "rel_diff_pct": 0.007867975145538815,
+      "stationary": false,
+      "split_diff_pct": 11.576862966425464,
+      "trend_pct": 1.2203515853461355,
+      "ci95_pct": Infinity,
+      "falsified": true
+    },
+    "freeslip_walls": {
+      "arm_tail_mean_fx": 0.039883652755192345,
+      "baseline_tail_mean_fx": 0.04413329022271292,
+      "rel_diff_pct": 9.62909732330251,
+      "stationary": false,
+      "split_diff_pct": 11.983814723184542,
+      "trend_pct": 1.0483060376598874,
+      "ci95_pct": Infinity,
+      "falsified": true
+    }
+  },
+  "total_wall_s": 103.42626428604126,
+  "falsification_summary": {
+    "any_falsified": true,
+    "falsified_arms": [
+      "eq_inlet",
+      "conv_outlet",
+      "freeslip_walls"
+    ],
+    "non_falsified_arms": []
+  }
+}

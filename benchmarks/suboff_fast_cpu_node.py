@@ -641,6 +641,49 @@ def ledger_violations(
     return out
 
 
+def ledger_denominator_audit(
+    *,
+    cpu_user_s: float,
+    cpu_sys_s: float,
+    cpu_total_s: float,
+    wall_external_s: float,
+    n_cpus_allowed: int,
+    cpu_util: float,
+    tol: float = 2e-3,
+) -> list[str]:
+    """Independent re-derivation of the cpu_util denominator chain.
+
+    ``ledger_violations`` only checks the ledger's internal contract (unit
+    intervals and the eff + waste closure).  For a self-produced record the
+    closure holds *by construction* (``effective_efficiency = cpu_util`` and
+    ``waste = 1 - cpu_util``), so a systematic error in ``cpu_util`` -- a
+    formula or accounting bug that keeps the value inside [0, 1] -- passes the
+    gate silently.  This audit re-derives the two quantities from the
+    separately-stored primitives and flags a mismatch:
+
+    * ``CPU_TOTAL_COMPONENT_MISMATCH`` -- ``cpu_user_s + cpu_sys_s`` disagrees
+      with the stored ``cpu_total_s`` (a double-counted or dropped component);
+    * ``CPU_UTIL_DENOMINATOR_MISMATCH`` -- ``cpu_total_s / (wall_external_s *
+      n_cpus_allowed)`` disagrees with the stored ``cpu_util`` (a wrong
+      numerator, denominator or core count).
+
+    The tolerance absorbs the per-field rounding of the stored primitives
+    (three decimals for the times, four for the ratio) without masking a real
+    error: a factor-of-two denominator bug moves the ratio by O(0.5), far
+    above ``tol``.  Degenerate inputs (non-positive wall or core count) are
+    left to ``ledger_violations`` and yield no flag here.
+    """
+    if not (wall_external_s > 0.0) or not (n_cpus_allowed > 0):
+        return []
+    out: list[str] = []
+    if abs((cpu_user_s + cpu_sys_s) - cpu_total_s) > tol:
+        out.append("CPU_TOTAL_COMPONENT_MISMATCH")
+    cpu_util_re = cpu_total_s / (wall_external_s * n_cpus_allowed)
+    if abs(cpu_util_re - cpu_util) > tol:
+        out.append("CPU_UTIL_DENOMINATOR_MISMATCH")
+    return out
+
+
 def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
     max_wall_s = getattr(args, "max_wall_s", None)
     if max_wall_s is not None:
@@ -731,6 +774,22 @@ def run_repeat(args, repeat_idx: int, work_dir: Path, repo_root: Path) -> dict:
         waste=rec["waste"],
         sres_wall_s=_sres_wall,
         sres_setup_s=_sres_setup,
+    )
+    # Independent denominator re-derivation: closes the blind spot where a
+    # systematically-wrong cpu_util (a formula or accounting bug that keeps the
+    # value inside [0, 1]) still satisfies the internal contract above and is
+    # passed silently.  The audit re-derives cpu_total and cpu_util from the
+    # separately-stored primitives and flags any mismatch.
+    rec["ledger_denominator_audit"] = ledger_denominator_audit(
+        cpu_user_s=rec["cpu_user_s"],
+        cpu_sys_s=rec["cpu_sys_s"],
+        cpu_total_s=rec["cpu_total_s"],
+        wall_external_s=rec["wall_external_s"],
+        n_cpus_allowed=n_allowed,
+        cpu_util=rec["cpu_util"],
+    )
+    rec["ledger_violations"] = list(
+        dict.fromkeys(rec["ledger_violations"] + rec["ledger_denominator_audit"])
     )
     if returncode != 0 or "error" in sres:
         rec["error"] = "solver rc=%d" % returncode

@@ -359,6 +359,8 @@ def run_micro(threads: int, repeats: int, warmup: int, smoke: bool = False) -> d
             "portable": partial(_portable_mm_out, A, X, out),
             "torch_wheel": partial(torch.mm, A, X, out=out),
             "sme": partial(_sme_mm_out, A, X, out, threads),
+            "blocked_sme": partial(_blocked_sme_mm_out, A, X, out, threads, block=64),
+            "bound_sme": partial(_bound_sme_mm_out, A, X, out, threads),
         }
         if blas.dgemm is not None:
             routes["system_blas"] = partial(blas.mm, A, X, out)
@@ -369,6 +371,14 @@ def run_micro(threads: int, repeats: int, warmup: int, smoke: bool = False) -> d
                 available = _sme_mm_out(A, X, out, threads)
                 if not available:
                     error = sme.last_error() or "shape or feature unsupported"
+            elif name == "blocked_sme":
+                available = _blocked_sme_mm_out(A, X, out, threads, block=64)
+                if not available:
+                    error = "blocked_sme unsupported for shape"
+            elif name == "bound_sme":
+                available = _bound_sme_mm_out(A, X, out, threads)
+                if not available:
+                    error = "bound_sme unsupported for shape"
             elif name == "system_blas":
                 available = blas.dgemm is not None
                 if not available:
@@ -751,3 +761,78 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# ---------------------------------------------------------------------------
+# T02 blocking & binding wrapper routes (SITE_ADAPT)
+# ---------------------------------------------------------------------------
+
+def _blocked_sme_mm_out(
+    A: torch.Tensor, X: torch.Tensor, out: torch.Tensor, threads: int, block: int = 64
+) -> bool:
+    """Block-tiled SME GEMM: tile along the K dimension and accumulate SME results.
+
+    This is a *blocking variant* benchmark route.  It exercises the SME kernel
+    under realistic tile sizes that production fast-paths typically use.
+    """
+    M, K, N = A.shape[0], A.shape[1], X.shape[1]
+    # Zero out output first
+    out.zero_()
+    ok = True
+    for k_start in range(0, K, block):
+        k_end = min(k_start + block, K)
+        # Slice views (no copy)
+        A_tile = A[:, k_start:k_end]
+        X_tile = X[k_start:k_end, :]
+        # Call SME on the tile, accumulate into out
+        if not sme.try_sme_f64_mm_out(A_tile, X_tile, out, threads=threads):
+            ok = False
+            break
+    return ok
+
+
+def _bound_sme_mm_out(
+    A: torch.Tensor, X: torch.Tensor, out: torch.Tensor, threads: int
+) -> bool:
+    """SME GEMM with thread-affinity binding (binding variant route).
+
+    Attempts to bind the calling thread to a subset of CPUs via
+    ``os.sched_setaffinity`` before invoking SME.  Falls back to the
+    unbound SME call if binding is unsupported (e.g., container without
+    CAP_SYS_ADMIN).  The route is marked available regardless of binding
+    success, as long as SME itself succeeds.
+    """
+    import os
+
+    original_affinity = None
+    try:
+        # Bind to the first ``threads`` CPUs (0 .. threads-1)
+        mask = (1 << threads) - 1
+        original_affinity = os.sched_getaffinity(0)
+        os.sched_setaffinity(0, {i for i in range(threads)})
+        result = sme.try_sme_f64_mm_out(A, X, out, threads=threads)
+    except (OSError, AttributeError):
+        # Binding not supported (container / permission); run unbound.
+        result = sme.try_sme_f64_mm_out(A, X, out, threads=threads)
+    finally:
+        # Restore original affinity if we saved it
+        if original_affinity is not None:
+            try:
+                os.sched_setaffinity(0, original_affinity)
+            except OSError:
+                pass  # Best-effort restore
+    return result
+
+
+def _measure_blocked(
+    fn,
+    repeats: int,
+    warmup: int,
+    *,
+    out: torch.Tensor | None = None,
+    reference: torch.Tensor | None = None,
+    tolerance: float | None = None,
+    route: str = "blocked_sme",
+) -> dict[str, float]:
+    """Wrapper around _measure for blocked/bound routes."""
+    return _measure(fn, repeats, warmup, out=out, reference=reference, tolerance=tolerance, route=route)

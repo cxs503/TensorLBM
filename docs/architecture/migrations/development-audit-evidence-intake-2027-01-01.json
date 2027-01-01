@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_main": "7c94b75878b8a5c3b2e1ac6eb27ca3633a68afea",
+  "observed_main_tree": "d64b7dc789cd5a3e107c9c36424ab7fe1f1a8da3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 72,
+  "entries": [
+    {
+      "old_path": "benchmarks/theme_siteadapt_1231_1633_31_audit.py",
+      "new_path": "development/verification/repository-artifact-hygiene/audit.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "d2c7a9a36e3e7915ce7f7fa2c2a3ab2161b7c61e",
+        "bytes": 4306,
+        "sha256": "04f8adf3876de72e95b801ce65abc8253412ecbb033b8fc6715607bf002622b1"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7c94b75878b8a5c3b2e1ac6eb27ca3633a68afea/benchmarks/theme_siteadapt_1231_1633_31_audit.py",
+      "new_git_blob": "d2c7a9a36e3e7915ce7f7fa2c2a3ab2161b7c61e",
+      "new_sha256": "04f8adf3876de72e95b801ce65abc8253412ecbb033b8fc6715607bf002622b1",
+      "scope": "Byte-preserved audit CLI. Run from the repository root with python3 development/verification/repository-artifact-hygiene/audit.py. Requires Git and a worktree."
+    },
+    {
+      "old_path": "docs/evidence/theme-siteadapt-1231-1633-31/audit.json",
+      "new_path": "development/verification/repository-artifact-hygiene/audit.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "3b770e04af49bc87d435996b02b9a8f44760ce8b",
+        "bytes": 50193,
+        "sha256": "55de90f002481cfbc69511e0ca60cfb23d178d205fc4a29eb34e0e200007fbcd"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7c94b75878b8a5c3b2e1ac6eb27ca3633a68afea/docs/evidence/theme-siteadapt-1231-1633-31/audit.json",
+      "new_git_blob": "3b770e04af49bc87d435996b02b9a8f44760ce8b",
+      "new_sha256": "55de90f002481cfbc69511e0ca60cfb23d178d205fc4a29eb34e0e200007fbcd",
+      "scope": "Byte-preserved repository artifact audit from #4725. Its tracked-file count is historical."
+    },
+    {
+      "old_path": "benchmarks/theme-siteadapt-1231-2305-57_ledger_denom_blindspot.py",
+      "new_path": "development/verification/suboff-ledger-denominator-audit/blindspot_demo.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "628812f998f5dea8cb4db7632d242262df345f5b",
+        "bytes": 4974,
+        "sha256": "3a152fb05419db35a57a9d677e2b7726af02b7ac95a35d3622723714ca662470"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7c94b75878b8a5c3b2e1ac6eb27ca3633a68afea/benchmarks/theme-siteadapt-1231-2305-57_ledger_denom_blindspot.py",
+      "new_git_blob": "6af94950785ae63938d1d6cc3365e85fe57d56a7",
+      "new_sha256": "d5bf35364a8fb517c1b6228b5c6a907db1d1ee8c0627e1d03d0517e5ad91a755",
+      "scope": "Repository anchor and usage example updated. The --out argument and dependency on benchmarks/suboff_fast_cpu_node.py retain their paths and semantics. The script documents the historical failure and depends on the current harness at replay time."
+    },
+    {
+      "old_path": "docs/evidence/theme-siteadapt-1231-2305-57/blindspot_demo.json",
+      "new_path": "development/verification/suboff-ledger-denominator-audit/blindspot_demo.json",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "a0a4e2bbb7ae2e0a133e8b9f29add78e1a8c52cd",
+        "bytes": 1027,
+        "sha256": "c7f43fcf08dcca9ffdbcafb3911361fd4a436a760c197aa4e91d0859470676cb"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/7c94b75878b8a5c3b2e1ac6eb27ca3633a68afea/docs/evidence/theme-siteadapt-1231-2305-57/blindspot_demo.json",
+      "new_git_blob": "a0a4e2bbb7ae2e0a133e8b9f29add78e1a8c52cd",
+      "new_sha256": "c7f43fcf08dcca9ffdbcafb3911361fd4a436a760c197aa4e91d0859470676cb",
+      "scope": "Byte-preserved historical counterexample from #4723 for a resource-accounting check. It contains no scientific solver measurement."
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "tests/test_theme-siteadapt-1231-1633-31_repo_artifact_hygiene.py",
+      "original": {
+        "git_mode": "100644",
+        "git_blob": "39e49e87b521034618f0225f4f9d0f697137733f",
+        "bytes": 5406,
+        "sha256": "198583e2a20a8ea02af6b73959934c045529def523c9225611aea19993f323e3"
+      },
+      "scope": "Use archived audit paths and compare the live tracked-file count to Git. Continue comparing oversized and grandfathered files to the audit receipt."
+    }
+  ],
+  "benchmark_status": "Repository governance archives. No Benchmark case or scientific status promoted.",
+  "verification_dependencies": [
+    "The artifact hygiene test also invokes the external tp-agent site_gate strict scan from /root/tp-agent. This dependency is absent in the migration checkout.",
+    "The denominator counterexample was archived without replay. The relocated CLI help does not execute it."
+  ]
+}

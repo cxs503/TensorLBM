@@ -172,3 +172,23 @@ benchmarks/*/shard_*.log
 /benchmarks/case_pool/mcmp_laplace/artifacts/summary-m29451-v2.json
 .stage/
 benchmarks/m34458_mcmp_poiseuille_laplace_closure/artifacts/
+
+# ── GB-level artifact patterns (T15: missing rules added 2026-12-31) ──────────
+# These patterns catch large generated artifacts that should never be tracked.
+# Existing tracked files in these categories are grandfathered and listed in
+# docs/evidence/theme-siteadapt-1231-1633-31/audit.json.
+
+# Field snapshot directories (regenerable, keep on disk only)
+snapshots/
+
+# Pickle / Parquet / VTK / visualization artifacts
+*.pkl
+*.pickle
+*.parquet
+*.vtk
+*.vtu
+*.pvd
+
+# Video artifacts (large, regenerable)
+*.mp4
+*.avi

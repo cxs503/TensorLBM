@@ -1,0 +1,215 @@
+{
+ "schema": "suboff-accuracy-x319-x52fix-audit/v1",
+ "scope": {
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "ct_accuracy_claim": false,
+  "purpose": "independent audit of the merged AFF-8 default-reference fix (X52 F1)"
+ },
+ "frozen_anchor": {
+  "re_l": 11647000.0,
+  "ct_exp": 0.003142
+ },
+ "part_a_rederivation": {
+  "anchors": [
+   {
+    "anchor_id": "A1",
+    "speed_kn": 5.92,
+    "v_ms": 3.04550848,
+    "rt_n": 87.4,
+    "ct_rederived": 0.0031420662705313055,
+    "re_l_rederived": 11647265.09120281
+   },
+   {
+    "anchor_id": "A3",
+    "speed_kn": 11.84,
+    "v_ms": 6.09101696,
+    "rt_n": 332.9,
+    "ct_rederived": 0.002991973287928694,
+    "re_l_rederived": 23294530.18240562
+   },
+   {
+    "anchor_id": "A5",
+    "speed_kn": 16.0,
+    "v_ms": 8.231104,
+    "rt_n": 576.9,
+    "ct_rederived": 0.002839277854784622,
+    "re_l_rederived": 31479094.841088675
+   }
+  ],
+  "production_chain_inputs": [
+   {
+    "anchor_id": "A1",
+    "v_ms": 3.04550848,
+    "rt_n": 87.4,
+    "source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+   },
+   {
+    "anchor_id": "A3",
+    "v_ms": 6.09101696,
+    "rt_n": 332.9,
+    "source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+   },
+   {
+    "anchor_id": "A5",
+    "v_ms": 8.231104,
+    "rt_n": 576.9,
+    "source": "Liu & Huang (1998), Summary of DARPA Suboff Experimental Program Data, CRDKNSWC/HD-1298-11, ADA359226, Table 14, p.23"
+   }
+  ],
+  "frozen_ct_match": true,
+  "frozen_re_match": true,
+  "production_inputs_match": true
+ },
+ "part_b_guard_probes": [
+  {
+   "mutation": "M0",
+   "hull_type": "BARE_HULL",
+   "ct_reference": 0.003667,
+   "expected": "raise",
+   "got": "raise",
+   "match": true,
+   "error_message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+   "note": "exact AFF-8 default on bare hull must be rejected"
+  },
+  {
+   "mutation": "M1",
+   "hull_type": "BARE_HULL",
+   "ct_reference": 0.003142,
+   "expected": "pass",
+   "got": "pass",
+   "match": true,
+   "error_message": null,
+   "note": "correct per-anchor AFF-1 reference must be accepted"
+  },
+  {
+   "mutation": "M2",
+   "hull_type": "FULL",
+   "ct_reference": 0.003667,
+   "expected": "pass",
+   "got": "pass",
+   "match": true,
+   "error_message": null,
+   "note": "legitimate full-hull use of the AFF-8 anchor must be accepted"
+  },
+  {
+   "mutation": "M3",
+   "hull_type": "BARE_HULL",
+   "ct_reference": 0.0036688335,
+   "expected": "raise",
+   "got": "raise",
+   "match": true,
+   "error_message": "bare-hull (AFF-1) configuration must not inherit the fully appended hull (AFF-8) reference ct_reference=0.003667; set the per-anchor Table 14 configuration-1 ct_reference and reference_source explicitly",
+   "note": "within rel_tol=1e-3 of the AFF-8 default must be rejected"
+  },
+  {
+   "mutation": "M4",
+   "hull_type": "BARE_HULL",
+   "ct_reference": 0.003674334,
+   "expected": "pass",
+   "got": "pass",
+   "match": true,
+   "error_message": null,
+   "note": "outside rel_tol passes (tripwire, not a whitelist) - documented gap"
+  },
+  {
+   "mutation": "M5",
+   "hull_type": "BARE_HULL",
+   "ct_reference": 0.0,
+   "expected": "pass",
+   "got": "pass",
+   "match": true,
+   "error_message": null,
+   "note": "zero reference is allowed by validate (documented)"
+  },
+  {
+   "mutation": "M6",
+   "hull_type": "BARE_HULL",
+   "ct_reference": null,
+   "expected": "raise",
+   "got": "raise",
+   "match": true,
+   "error_message": "ct_reference must be finite and non-negative",
+   "note": "non-finite reference must be rejected"
+  },
+  {
+   "mutation": "M7",
+   "hull_type": "BARE_HULL",
+   "ct_reference": -1e-09,
+   "expected": "raise",
+   "got": "raise",
+   "match": true,
+   "error_message": "ct_reference must be finite and non-negative",
+   "note": "negative reference must be rejected"
+  }
+ ],
+ "part_c_artifacts": {
+  "archived_solver_runs": [
+   {
+    "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+    "ct_reference": 0.003667,
+    "is_aff8_default": true
+   },
+   {
+    "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+    "ct_reference": 0.003667,
+    "is_aff8_default": true
+   },
+   {
+    "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+    "ct_reference": 0.003667,
+    "is_aff8_default": true
+   },
+   {
+    "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+    "ct_reference": 0.003667,
+    "is_aff8_default": true
+   }
+  ],
+  "current_consumers": {
+   "results.json": {
+    "numeric_fields_equal_aff8": [],
+    "string_mentions": [
+     "/notes/0"
+    ]
+   },
+   "verdict.json": {
+    "numeric_fields_equal_aff8": [],
+    "string_mentions": []
+   }
+  }
+ },
+ "part_d_results_p1_crosscheck": [
+  {
+   "anchor_id": "A1",
+   "ct_rederived": 0.0031420662705313055,
+   "ct_p1": 0.0031420662705313055,
+   "rel_diff": 0.0,
+   "match": true
+  },
+  {
+   "anchor_id": "A3",
+   "ct_rederived": 0.002991973287928694,
+   "ct_p1": 0.002991973287928694,
+   "rel_diff": 0.0,
+   "match": true
+  },
+  {
+   "anchor_id": "A5",
+   "ct_rederived": 0.002839277854784622,
+   "ct_p1": 0.002839277854784622,
+   "rel_diff": 0.0,
+   "match": true
+  }
+ ],
+ "checks": {
+  "frozen_ct_match": true,
+  "frozen_re_match": true,
+  "production_inputs_match": true,
+  "guard_probes_all_match": true,
+  "archived_artifacts_all_aff8_historical": true,
+  "current_consumers_no_numeric_aff8": true,
+  "results_p1_crosscheck": true
+ },
+ "verdict": "PASS"
+}
