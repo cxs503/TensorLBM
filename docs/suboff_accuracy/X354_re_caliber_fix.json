@@ -1,0 +1,68 @@
+{
+  "lane": "X354",
+  "kind": "audit",
+  "target": "X21",
+  "title": "Q6 fix proposal: X21 archived Re caliber (declared vs resolved Reynolds bookkeeping)",
+  "defect": "4/4 LBM-SUBOFF-BENCH solver_runs declare Re (1.1647e7/2.329e7/3.148e7) while the collision resolves 1e5 (ladder 3.2e-3..8.6e-3); no disclosure field; C_T vs ITTC-1957 line at declared Re is offset 13-36x (X21)",
+  "gate": "tools/suboff_accuracy/x354_re_caliber_gate.py",
+  "ladder_gate": 0.01,
+  "gate_on_real_repo": {
+    "rc": 1,
+    "n_artifacts": 4,
+    "n_defects": 4,
+    "errors": []
+  },
+  "per_artifact": [
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "re_declared": 11647265.09120281,
+      "re_resolved": 100000.0,
+      "ladder": 0.008585706534277312,
+      "verdict": "defect_undisclosed_ladder",
+      "x21_ct_over_line_at_declared_re": 24.88
+    },
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "re_declared": 11647265.09120281,
+      "re_resolved": 100000.0,
+      "ladder": 0.008585706534277312,
+      "verdict": "defect_undisclosed_ladder",
+      "x21_ct_over_line_at_declared_re": 35.59
+    },
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "re_declared": 23294530.18240562,
+      "re_resolved": 100000.0,
+      "ladder": 0.004292853267138656,
+      "verdict": "defect_undisclosed_ladder",
+      "x21_ct_over_line_at_declared_re": 26.77
+    },
+    {
+      "file": "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "re_declared": 31479094.841088675,
+      "re_resolved": 100000.0,
+      "ladder": 0.0031767114176826055,
+      "verdict": "defect_undisclosed_ladder",
+      "x21_ct_over_line_at_declared_re": 13.45
+    }
+  ],
+  "fix_patch": {
+    "file": "docs/suboff_accuracy/X354_re_caliber_fix.patch",
+    "bytes": 2296,
+    "files_touched": 4,
+    "field_added": "configuration.re_ladder",
+    "git_apply_check": "clean",
+    "pre_existing_values_changed": 0
+  },
+  "tests": {
+    "file": "tools/suboff_accuracy/x354_test_re_caliber_gate.py",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "stationarity": "n/a - no C_T computed in this lane (static audit of bookkeeping only)",
+  "ct_normalization": "n/a - no C_T computed; gate touches Re bookkeeping fields only",
+  "date": "2027-01-01T18:30:00Z"
+}
