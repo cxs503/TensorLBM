@@ -1,0 +1,88 @@
+{
+  "schema": "tensorlbm.siteadapt.t13-wheel-smoke/1",
+  "torch_version": "2.7.1",
+  "python": "3.11.6",
+  "machine": "loongarch64",
+  "node_class": "slow",
+  "grid": 16,
+  "steps": 10,
+  "seed": 20270101,
+  "items": [
+    {
+      "name": "import.tensorlbm",
+      "status": "pass",
+      "detail": "import tensorlbm ok",
+      "elapsed_s": 0.019067
+    },
+    {
+      "name": "import.solver3d",
+      "status": "pass",
+      "detail": "import tensorlbm.solver3d ok",
+      "elapsed_s": 0.021194
+    },
+    {
+      "name": "import.linalg_safe",
+      "status": "pass",
+      "detail": "import tensorlbm.linalg_safe ok",
+      "elapsed_s": 0.003799
+    },
+    {
+      "name": "import.kernels.small_k_gemm",
+      "status": "pass",
+      "detail": "import tensorlbm.kernels.small_k_gemm ok",
+      "elapsed_s": 0.006492
+    },
+    {
+      "name": "import.kernels.sme_f64_gemm",
+      "status": "pass",
+      "detail": "import tensorlbm.kernels.sme_f64_gemm ok",
+      "elapsed_s": 0.004099
+    },
+    {
+      "name": "linalg.inverse_f64_residual",
+      "status": "pass",
+      "detail": "max|A@Ainv-I|=6.661e-16 (tol 1e-10)",
+      "elapsed_s": 0.024541
+    },
+    {
+      "name": "linalg.rank_f64",
+      "status": "pass",
+      "detail": "rank(full)=19 (want 19), rank(deficient)=18 (want 18)",
+      "elapsed_s": 0.502298
+    },
+    {
+      "name": "gemm.small_k_vs_torch",
+      "status": "pass",
+      "detail": "rel_err=2.994e-18 (tol 1e-12)",
+      "elapsed_s": 0.004865
+    },
+    {
+      "name": "gemm.sme_vs_torch",
+      "status": "skip",
+      "detail": "SME FP64 kernel unavailable: disabled by TENSORLBM_SME_F64_GEMM",
+      "elapsed_s": 3.6e-05
+    },
+    {
+      "name": "gemm.portable_vs_torch",
+      "status": "pass",
+      "detail": "rel_err=2.994e-18 (tol 1e-12)",
+      "elapsed_s": 0.003125
+    },
+    {
+      "name": "step.bgk_mass_conservation",
+      "status": "pass",
+      "detail": "1-step mass rel change=2.220e-16 (tol 1e-12)",
+      "elapsed_s": 0.118147
+    },
+    {
+      "name": "step.bgk_bounded",
+      "status": "pass",
+      "detail": "10 steps: max|u|=2.000e-02, rho in [0.999998, 1.000002]",
+      "elapsed_s": 0.691929
+    }
+  ],
+  "n_pass": 11,
+  "n_fail": 0,
+  "n_skip": 1,
+  "overall": "pass"
+}
