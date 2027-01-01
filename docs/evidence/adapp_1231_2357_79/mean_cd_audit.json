@@ -1,0 +1,69 @@
+{
+ "L": 120,
+ "all_steps_direction": "decrease",
+ "all_steps_improvement_rel": 0.0030792943129527377,
+ "baseline": {
+  "all_steps_mean_cd": 0.30986770326711227,
+  "last_flow_through_mean_cd": 0.10088909168627296,
+  "reported_mean_cd": 0.30986770326711227
+ },
+ "last_flow_through_direction": "increase",
+ "last_flow_through_improvement_rel": -0.0061878861059535386,
+ "optimized": {
+  "all_steps_mean_cd": 0.3089135294106741,
+  "last_flow_through_mean_cd": 0.10151338189496072,
+  "reported_mean_cd": 0.3089135294106741
+ },
+ "parts": [
+  {
+   "case": "baseline",
+   "n_fx": 201,
+   "recomputed_all_steps_mean_cd": 0.30986770326711227,
+   "recomputed_last20pct_mean_cd": 0.0993386316533685,
+   "recomputed_last_flow_through_mean_cd": 0.10088909168627296,
+   "repeat": 1,
+   "reported_matches_all_steps": true,
+   "reported_matches_last_flow_through": false,
+   "reported_mean_cd": 0.30986770326711227,
+   "s_ref": 4541.8332949920705
+  },
+  {
+   "case": "baseline",
+   "n_fx": 201,
+   "recomputed_all_steps_mean_cd": 0.30986770326711227,
+   "recomputed_last20pct_mean_cd": 0.0993386316533685,
+   "recomputed_last_flow_through_mean_cd": 0.10088909168627296,
+   "repeat": 2,
+   "reported_matches_all_steps": true,
+   "reported_matches_last_flow_through": false,
+   "reported_mean_cd": 0.30986770326711227,
+   "s_ref": 4541.8332949920705
+  },
+  {
+   "case": "optimized",
+   "n_fx": 201,
+   "recomputed_all_steps_mean_cd": 0.3089135294106741,
+   "recomputed_last20pct_mean_cd": 0.10034576803607088,
+   "recomputed_last_flow_through_mean_cd": 0.10151338189496072,
+   "repeat": 1,
+   "reported_matches_all_steps": true,
+   "reported_matches_last_flow_through": false,
+   "reported_mean_cd": 0.3089135294106741,
+   "s_ref": 4541.8332949920705
+  },
+  {
+   "case": "optimized",
+   "n_fx": 201,
+   "recomputed_all_steps_mean_cd": 0.3089135294106741,
+   "recomputed_last20pct_mean_cd": 0.10034576803607088,
+   "recomputed_last_flow_through_mean_cd": 0.10151338189496072,
+   "repeat": 2,
+   "reported_matches_all_steps": true,
+   "reported_matches_last_flow_through": false,
+   "reported_mean_cd": 0.3089135294106741,
+   "s_ref": 4541.8332949920705
+  }
+ ],
+ "reported_direction": "decrease",
+ "reported_improvement_rel": 0.0030792943129527377
+}
