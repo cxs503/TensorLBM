@@ -1,0 +1,24 @@
+{
+  "schema": "suboff-accuracy-x340-collision-audit/v1",
+  "lane": "X340",
+  "target": "H7",
+  "config": {
+    "L": 20,
+    "Re": 1000.0,
+    "Ma": 0.025,
+    "steps": 200,
+    "warmup": 50,
+    "cs_smag": 0.1
+  },
+  "results": {
+    "BGK": 7.9999999999998925,
+    "Smagorinsky": 7.9999999999998925,
+    "Cumulant": 8.000000000000275
+  },
+  "range": 3.82804898890754e-13,
+  "mean": 8.00000000000002,
+  "range_mean_ratio": 4.785061236134413e-14,
+  "verdict": "PASS",
+  "h7_hypothesis": "collision format/closure effect on C_T < 3% at Re<=1e6",
+  "date": "2027-01-01T12:19:22.144302+00:00"
+}
