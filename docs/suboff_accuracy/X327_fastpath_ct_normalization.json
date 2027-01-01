@@ -1,0 +1,63 @@
+{
+  "modules": {
+    "suboff_fast_cpu": {
+      "found": true,
+      "has_drag_coefficient_def": true,
+      "imported_from": [],
+      "pidl_constant": 6.283185307179586,
+      "doc_says_pidl": true
+    },
+    "suboff_fast_dist": {
+      "found": false,
+      "has_drag_coefficient_def": false,
+      "imported_from": [
+        "tensorlbm.suboff_fast_cpu"
+      ],
+      "method_calls": [],
+      "pidl_constant": null,
+      "doc_says_pidl": null
+    },
+    "suboff_ad": {
+      "found": true,
+      "has_drag_coefficient_def": true,
+      "imported_from": [],
+      "pidl_constant": 6.283185307179586,
+      "doc_says_pidl": true
+    },
+    "suboff_ad_shard": {
+      "found": false,
+      "has_drag_coefficient_def": false,
+      "imported_from": [],
+      "method_calls": [
+        "cfg.drag_coefficient"
+      ],
+      "pidl_constant": null,
+      "doc_says_pidl": null
+    }
+  },
+  "correction_ratio": 1.1609279455838029,
+  "rel_err_pct": -13.862009799658672,
+  "correction_ratio_closed": 1.1609279455838029,
+  "ratio_rel_diff": 0.0,
+  "ct_pidl": 0.004600501592593582,
+  "ct_analytic": 0.00534085086254468,
+  "s_analytic_l2": 0.31576485088492634,
+  "s_pidl_l2": 0.3665802396254134,
+  "s_pidl_over_s_analytic": 1.1609279455838029,
+  "fail_closed": {
+    "r_over_l=nan": "rejected",
+    "r_over_l=inf": "rejected",
+    "r_over_l=-1.0": "rejected",
+    "r_over_l=0.0": "rejected",
+    "r_over_l=True": "rejected",
+    "r_over_l=x": "rejected",
+    "L=nan": "rejected",
+    "L=inf": "rejected",
+    "L=-1.0": "rejected",
+    "L=0.0": "rejected",
+    "L=True": "rejected",
+    "L=x": "rejected",
+    "ct_pidl=-1.0": "accepted (legal)",
+    "ct_pidl=-1.0_corrected": -1.1609279455838029
+  }
+}
