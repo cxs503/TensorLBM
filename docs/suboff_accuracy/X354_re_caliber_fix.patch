@@ -1,0 +1,60 @@
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json
+@@ -87,5 +87,11 @@
+       30.0,
+       5000.0
+-    ]
++    ],
++    "re_ladder": {
++      "re_declared": 11647265.09120281,
++      "re_resolved": 100000.0,
++      "resolved_over_declared": 0.008585706534277312,
++      "note": "Re-caliber disclosure (X21/X354): the collision operator resolves re_resolved, not re_declared; compare C_T against the ITTC-1957 friction line at re_resolved. ladder = re_resolved / re_declared."
++    }
+   },
+   "ct_time_series": [
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json
+@@ -92,5 +92,11 @@
+       30.0,
+       5000.0
+-    ]
++    ],
++    "re_ladder": {
++      "re_declared": 11647265.09120281,
++      "re_resolved": 100000.0,
++      "resolved_over_declared": 0.008585706534277312,
++      "note": "Re-caliber disclosure (X21/X354): the collision operator resolves re_resolved, not re_declared; compare C_T against the ITTC-1957 friction line at re_resolved. ladder = re_resolved / re_declared."
++    }
+   },
+   "ct_time_series": [
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json
+@@ -92,5 +92,11 @@
+       30.0,
+       5000.0
+-    ]
++    ],
++    "re_ladder": {
++      "re_declared": 23294530.18240562,
++      "re_resolved": 100000.0,
++      "resolved_over_declared": 0.004292853267138656,
++      "note": "Re-caliber disclosure (X21/X354): the collision operator resolves re_resolved, not re_declared; compare C_T against the ITTC-1957 friction line at re_resolved. ladder = re_resolved / re_declared."
++    }
+   },
+   "ct_time_series": [
+--- a/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json
++++ b/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json
+@@ -96,5 +96,11 @@
+       30.0,
+       5000.0
+-    ]
++    ],
++    "re_ladder": {
++      "re_declared": 31479094.841088675,
++      "re_resolved": 100000.0,
++      "resolved_over_declared": 0.0031767114176826055,
++      "note": "Re-caliber disclosure (X21/X354): the collision operator resolves re_resolved, not re_declared; compare C_T against the ITTC-1957 friction line at re_resolved. ladder = re_resolved / re_declared."
++    }
+   },
+   "ct_time_series": [
