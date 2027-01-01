@@ -1,0 +1,58 @@
+{
+  "lane": "X346",
+  "target": "X52",
+  "verdict": "X52-F1 STILL PRESENT",
+  "total_artifacts": 4,
+  "aff8_count": 4,
+  "artifacts": {
+    "S0-A1-G0": {
+      "file": "/root/tp-agent/work/m37887/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+      "ct_reference": 0.003667,
+      "hull_type": null,
+      "anchor": "S0-A1-G0"
+    },
+    "S0-A1": {
+      "file": "/root/tp-agent/work/m37887/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+      "ct_reference": 0.003667,
+      "hull_type": null,
+      "anchor": "S0-A1"
+    },
+    "S0-A3": {
+      "file": "/root/tp-agent/work/m37887/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+      "ct_reference": 0.003667,
+      "hull_type": null,
+      "anchor": "S0-A3"
+    },
+    "S0-A5": {
+      "file": "/root/tp-agent/work/m37887/benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json",
+      "ct_reference": 0.003667,
+      "hull_type": null,
+      "anchor": "S0-A5"
+    }
+  },
+  "code_findings": {
+    "has_hardcoded_aff8": true,
+    "has_dynamic_computation": true,
+    "ct_reference_assignment_lines": [
+      {
+        "line": 177,
+        "code": "# ct_reference=0.003667 is the fully appended hull (AFF-8) anchor, so the"
+      },
+      {
+        "line": 186,
+        "code": "ct_reference = rt_n / (0.5 * rho * v_ms * v_ms * wsa)"
+      },
+      {
+        "line": 199,
+        "code": "ct_reference=ct_reference,"
+      }
+    ],
+    "aff8_comment": "# ct_reference=0.003667 is the fully appended hull (AFF-8) anchor, so the",
+    "hull_type_check": true
+  },
+  "case_hull_type": "BARE_HULL",
+  "x52_f1_status": "X52-F1 STILL PRESENT",
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "node_hours": 0
+}
