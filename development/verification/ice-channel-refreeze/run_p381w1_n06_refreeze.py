@@ -7,7 +7,7 @@ Produces (all programmatically, zero hand-copied numbers):
     artifacts/p381w1_n06_refreeze/figures/*.png
     docs/P381W1_N06_ICE_CHANNEL_REFREEZE.md           paper-style report
 
-Run:  PYTHONPATH=src python scripts/run_p381w1_n06_refreeze.py
+Run:  PYTHONPATH=src python development/verification/ice-channel-refreeze/run_p381w1_n06_refreeze.py
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "src"))
 
 import matplotlib
 
@@ -55,10 +55,10 @@ from tensorlbm.ice_channel_refreeze import (  # noqa: E402
 from tensorlbm.ice_channel_refreeze.constants import DEFAULT_PROPERTIES as P  # noqa: E402
 from tensorlbm.ice_channel_refreeze.window import WindowTable  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "artifacts", "p381w1_n06_refreeze")
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "..", "artifacts", "p381w1_n06_refreeze")
 FIGS = os.path.join(OUT, "figures")
 os.makedirs(FIGS, exist_ok=True)
-DOCS = os.path.join(os.path.dirname(__file__), "..", "docs")
+DOCS = os.path.join(os.path.dirname(__file__), "..", "..", "..", "docs")
 
 T0 = time.time()
 
@@ -466,7 +466,7 @@ def write_markdown(res: dict) -> None:
 `figures/*.png`、`tests/test_ice_channel_refreeze.py`
 **机器验收**：`all_pass = {res['all_pass']}`（墙钟 {res['wall_seconds']:.1f} s）
 
-> 本文件由 `scripts/run_p381w1_n06_refreeze.py` 自动生成，数字程序化注入，零手抄。
+> 本文件由 `development/verification/ice-channel-refreeze/run_p381w1_n06_refreeze.py` 自动生成，数字程序化注入，零手抄。
 
 ## 1. 案例介绍
 
@@ -632,7 +632,7 @@ fig3 全尺度 90 天；fig4 查找表切片；fig5 二维过热场与环流；f
 ## 7. 复现
 
 ```
-PYTHONPATH=src python scripts/run_p381w1_n06_refreeze.py
+PYTHONPATH=src python development/verification/ice-channel-refreeze/run_p381w1_n06_refreeze.py
 PYTHONPATH=src python -m pytest tests/test_ice_channel_refreeze.py -q
 ```
 """

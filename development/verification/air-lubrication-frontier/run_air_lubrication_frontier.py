@@ -4,7 +4,7 @@ Writes ``artifacts/air_lubrication/{result.json,gates_verified.json}`` and the
 figures under ``artifacts/air_lubrication/figures``.  Every number in the JSON is
 produced by this script -- nothing is transcribed by hand.
 
-    python scripts/run_air_lubrication_frontier.py
+    python development/verification/air-lubrication-frontier/run_air_lubrication_frontier.py
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "src"))
 
 import matplotlib
 
@@ -42,7 +42,7 @@ from tensorlbm.air_lubrication_turbulent import (
     two_fluid_channel_exact,
 )
 
-OUT = Path(__file__).resolve().parents[1] / "artifacts" / "air_lubrication"
+OUT = Path(__file__).resolve().parents[3] / "artifacts" / "air_lubrication"
 FIG = OUT / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 FIG.mkdir(parents=True, exist_ok=True)

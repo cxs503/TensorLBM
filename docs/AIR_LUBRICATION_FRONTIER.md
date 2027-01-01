@@ -3,7 +3,7 @@
 Module: `src/tensorlbm/air_lubrication_turbulent.py` (frontier layer on top of
 `src/tensorlbm/air_lubrication.py`). Reproduce everything with
 
-    python scripts/run_air_lubrication_frontier.py
+    python development/verification/air-lubrication-frontier/run_air_lubrication_frontier.py
     python -m pytest tests/test_air_lubrication.py -q
 
 Artefacts land in `artifacts/air_lubrication/{result.json,gates_verified.json,figures}`.

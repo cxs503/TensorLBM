@@ -66,7 +66,7 @@ def _evidence_rounds() -> list[tuple[str, dict]]:
             for r in rounds:
                 wc = r.get("waste_components_domain_s")
                 if wc and r.get("waste_domain_s") is not None:
-                    out.append((path.name, r))
+                    out.append((path.relative_to(REPO).as_posix(), r))
     return out
 
 
@@ -80,8 +80,10 @@ def producer() -> object:
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize(
     "source,round",
-    [(s, r) for s, r in _evidence_rounds()],
-    ids=lambda s_r: f"{s_r[0]}-r{s_r[1].get('round')}",
+    [
+        pytest.param(source, record, id=f"{source}-r{record.get('round')}")
+        for source, record in _evidence_rounds()
+    ],
 )
 def test_closing_identity_holds_on_evidence(source: str, round: dict) -> None:
     wc = round["waste_components_domain_s"]

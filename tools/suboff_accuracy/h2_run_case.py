@@ -11,7 +11,10 @@ import sys
 import time
 from pathlib import Path
 
-from h2_analyze import analyze_case
+if __package__:
+    from .h2_analyze import analyze_case
+else:
+    from h2_analyze import analyze_case
 
 
 def detect_batch() -> dict[str, object]:

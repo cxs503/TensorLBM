@@ -4,6 +4,7 @@ These tests run the comparison script with a small grid (L=12) to verify
 the basic logic and ratio computation without taking too long.
 """
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -11,11 +12,12 @@ from pathlib import Path
 
 import pytest
 
-# Add tools/ to path.
-TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
-sys.path.insert(0, str(TOOLS_DIR))
-
-from theme_siteadapt_1231_0757_77_t11_wall_model_baseline import run_case
+TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
+BASELINE_TOOL = TOOLS_DIR / "theme-siteadapt-1231-0757-77_t11_wall_model_baseline.py"
+spec = importlib.util.spec_from_file_location("t11_wall_model_baseline", BASELINE_TOOL)
+assert spec is not None and spec.loader is not None
+baseline = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(baseline)
 
 
 @pytest.fixture
@@ -26,7 +28,7 @@ def tmp_out_dir(tmp_path):
 
 def test_run_case_wall_model(tmp_out_dir):
     """Test running the wall_model case with a small grid."""
-    result = run_case(
+    result = baseline.run_case(
         "test_wall_model",
         tmp_out_dir,
         wall_treatment="wall_model",
@@ -44,7 +46,7 @@ def test_run_case_wall_model(tmp_out_dir):
 
 def test_run_case_pure_bounceback(tmp_out_dir):
     """Test running the pure_bounceback case with a small grid."""
-    result = run_case(
+    result = baseline.run_case(
         "test_pure_bounceback",
         tmp_out_dir,
         wall_treatment="pure_bounceback",
@@ -62,7 +64,7 @@ def test_run_case_pure_bounceback(tmp_out_dir):
 
 def test_ratio_comparison(tmp_out_dir):
     """Test that the wall_model C_T is larger than pure_bounceback C_T."""
-    wm_result = run_case(
+    wm_result = baseline.run_case(
         "test_wall_model",
         tmp_out_dir,
         wall_treatment="wall_model",
@@ -73,7 +75,7 @@ def test_ratio_comparison(tmp_out_dir):
         warm=100,
         steps=500,
     )
-    pb_result = run_case(
+    pb_result = baseline.run_case(
         "test_pure_bounceback",
         tmp_out_dir,
         wall_treatment="pure_bounceback",
@@ -100,7 +102,7 @@ def test_script_output_json(tmp_out_dir):
     # Run the script directly
     cmd = [
         sys.executable,
-        str(TOOLS_DIR / "theme-siteadapt-1231-0757-77_t11_wall_model_baseline.py"),
+        str(BASELINE_TOOL),
         "--out-dir", str(tmp_out_dir),
         "--L", "12",
         "--P", "2",

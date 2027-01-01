@@ -1574,6 +1574,11 @@ places the D2Q9 stability driver under development and links it from the publish
 report. The ledger records the original objects, canonical imports and existing
 output directory.
 
+The [historical air and ice campaign launcher ledger](migrations/air-lubrication-and-ice-channel-launcher-placement-2027-01-01.json)
+places the air-lubrication frontier and P381W1-N06 channel refreezing drivers
+under development. Their reports use the relocated commands, and the ledger
+records the original source objects and the verified import and output paths.
+
 The [nested AMR launcher and T03 claim ledger](migrations/nested-amr-launchers-and-t03-claim-placement-2027-01-01.json)
 places the general multi-device launcher in development verification, links
 the V37-to-Re2M queue to its existing Benchmark, and archives the T03 task
