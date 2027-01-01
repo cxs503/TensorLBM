@@ -1,0 +1,72 @@
+{
+  "task_key": "theme-siteadapt-0101-0919-18",
+  "theme": "SITE_ADAPT",
+  "topic": "T06",
+  "mission": "m37845",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card\uff08SUBOFF \u4e3b\u951a C_T \u76f8\u5bf9\u5b9e\u9a8c\u504f\u5dee\uff1aMRT \u78b0\u649e\u7684 19x19 \u77e9\u9635\u6c42\u9006\u662f\u6838\u5fc3\u6570\u503c\u5185\u6838\uff09",
+  "tests": {
+    "mrt_inverse": {
+      "matrix": "D3Q19 MRT moment matrix",
+      "condition_number": 44.978624248340665,
+      "pure_vs_torch_sym_rel_err": 8.881784197001252e-16,
+      "pure_vs_np_sym_rel_err": 8.534839501805891e-16,
+      "pure_identity_residual": 9.727668406239468e-16,
+      "torch_identity_residual": 3.191891195797325e-16,
+      "rank_pure": 19,
+      "rank_torch": 19,
+      "inverse_f64_picks_lapack": true
+    },
+    "random_cond_100": {
+      "condition_number": 100.00000000000037,
+      "pure_vs_torch_sym_rel_err": 6.106226635438361e-16,
+      "pure_identity_residual": 2.804956694618912e-15,
+      "torch_identity_residual": 5.455255907460968e-15,
+      "rank_pure": 19,
+      "rank_torch": 19
+    },
+    "random_cond_1000000": {
+      "condition_number": 1000000.0000007785,
+      "pure_vs_torch_sym_rel_err": 9.355294317003882e-13,
+      "pure_identity_residual": 3.073839710934335e-11,
+      "torch_identity_residual": 2.7558008608486405e-11,
+      "rank_pure": 19,
+      "rank_torch": 19
+    },
+    "random_cond_10000000000": {
+      "condition_number": 9999999717.13369,
+      "pure_vs_torch_sym_rel_err": 8.859410072746543e-09,
+      "pure_identity_residual": 6.096504272508975e-07,
+      "torch_identity_residual": 3.4046768121597115e-07,
+      "rank_pure": 19,
+      "rank_torch": 19
+    },
+    "random_cond_100000000000000": {
+      "condition_number": 100091947530894.08,
+      "pure_vs_torch_sym_rel_err": 3.0182063151446004e-05,
+      "pure_identity_residual": 0.0011810914912574496,
+      "torch_identity_residual": 0.0030332497697774497,
+      "rank_pure": 19,
+      "rank_torch": 19
+    },
+    "random_cond_10000000000000000": {
+      "condition_number": 1.0111911739029336e+16,
+      "pure_vs_torch_sym_rel_err": 0.008171327909579001,
+      "pure_identity_residual": 0.22654595213261514,
+      "torch_identity_residual": 0.1875,
+      "rank_pure": 17,
+      "rank_torch": 17
+    },
+    "identity_matrix": {
+      "pure_inverse_max_diff": 0.0
+    },
+    "diagonal_matrix": {
+      "pure_inverse_max_diff": 0.0
+    },
+    "zero_matrix_rank": 0,
+    "full_rank_matrix": 19
+  },
+  "total_tests": 24,
+  "passed": 24,
+  "failed": 0
+}
