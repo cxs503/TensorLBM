@@ -105,5 +105,47 @@
     "models": "Original snapshot inputs still required for the published SUBOFF inference workflow.",
     "scripts": "Published compatibility shims, site-backed launchers and the Gallium diagnostic with a missing original import require further validation."
   },
-  "scientific_acceptance": "not_evaluated"
+  "scientific_acceptance": "not_evaluated",
+  "concurrent_root_recovery": {
+    "pr": 4773,
+    "observed_main": "29f7b6b9ca93c5a96a3ce8b92d6932086efdb114",
+    "observed_main_tree": "d26720d0702261e2d512145d49841cbc2c944686",
+    "top_level_directories_before": [
+      ".github",
+      "app",
+      "benchmarks",
+      "claims",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "top_level_directories_after": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "original": {
+      "path": "claims/theme-suboff-0101-1229-58.md",
+      "git_mode": "100644",
+      "git_blob": "b1dafb91390b8688de14f280f43a820d7d80863e",
+      "sha256": "9c061efb2fc41f4fa2b1b944b49c83a48cde63f526fa6af5e4d66f7a056e57d4",
+      "bytes": 1433,
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/29f7b6b9ca93c5a96a3ce8b92d6932086efdb114/claims/theme-suboff-0101-1229-58.md"
+    },
+    "destination": "development/missions/m37887/claims/theme-suboff-0101-1229-58.md",
+    "byte_identical": true
+  }
 }

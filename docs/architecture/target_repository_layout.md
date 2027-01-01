@@ -1655,3 +1655,5 @@ The [mission claims and X337 evidence ledger](migrations/mission-claims-and-x337
 records the byte-identical retirement of `docs/claims/` and the X337 case
 index. The original X337 report URL and aggregate results stay available.
 The case records the historical stationarity failures and missing raw histories.
+After #4773 reintroduced the top-level `claims/` directory, the same batch
+moves its sole tracked file byte for byte to the m37887 mission archive.
