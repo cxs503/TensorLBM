@@ -1,19 +1,22 @@
 {
-  "scope": "Archived SUBOFF shape optimization, force-history and timing results. The L=120 optimization and stable forward comparison completed. L=240 repeats are partial and do not establish a two-grid drag reduction.",
+  "scope": "Archived SUBOFF shape optimization, force-history and timing results. The L=120 optimization completed. A later offline audit disputed the reported drag-reduction direction. The archived L=240 repeats are partial, and current acceptance is not evaluated.",
   "criteria": {
     "recorded_l120_drag_reduction_percent": 0.307929,
     "l240_comparison": "blocked_incomplete_and_unstable",
-    "current_acceptance": "not_evaluated"
+    "current_acceptance": "not_evaluated",
+    "l120_offline_audit": "reported_all_step_mean_and_last_flow_through_mean_give_opposite_directions"
   },
   "source": [
     "examples/suboff_shape_opt_L120.sh",
     "tools/opt120_collect.py",
     "src/tensorlbm/suboff_ad.py",
-    "src/tensorlbm/suboff_fast_dist.py"
+    "src/tensorlbm/suboff_fast_dist.py",
+    "tools/theme-adapp-1231-2357-79_mean_cd_audit.py"
   ],
   "config": [],
   "documentation": [
-    "docs/suboff_shape_opt_L120.md"
+    "docs/suboff_shape_opt_L120.md",
+    "docs/evidence/adapp_1231_2357_79/REPORT.md"
   ],
   "reference_files": [],
   "results": [
@@ -32,6 +35,8 @@
     "docs/evidence/ad_opt120/eval_part_L240_baseline_r1.json",
     "docs/evidence/ad_opt120/eval_part_L240_baseline_r2.json",
     "docs/evidence/ad_opt120/jobs.json",
-    "docs/architecture/migrations/concurrent-ad-benchmark-evidence-2026-12-29.json"
+    "docs/architecture/migrations/concurrent-ad-benchmark-evidence-2026-12-29.json",
+    "docs/evidence/adapp_1231_2357_79/mean_cd_audit.json",
+    "docs/architecture/migrations/suboff-l120-mean-cd-audit-intake-2027-01-01.json"
   ]
 }

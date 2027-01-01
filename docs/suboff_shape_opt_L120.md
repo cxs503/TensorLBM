@@ -1,6 +1,13 @@
 # [锚点=C3-AD-OPT120] feat(ad): run the SUBOFF shape-optimisation loop at full scale on the production grid, evaluate the optimised shape with the forward-only fast path and re-check it at L=240
 
 **BLOCKED — The L=120 loop completed 8 iterations and the stable forward-only L=120 comparison showed a 0.307929% drag reduction, but the L=240 re-check hit the 5400 s job limit at 1540/1480 steps and was cancelled after the 8 node-hour budget was exhausted; no two-grid conclusion is claimed.**
+**Evidence update (2027-01-01).** A [later audit](evidence/adapp_1231_2357_79/REPORT.md)
+recomputed the original L=120 force samples. The historical 0.31% reduction
+below uses the full run, including the initial transient. The last
+flow-through yields a 0.62% increase under the audit's analysis window.
+The two-grid result remains unresolved. The original report and result rows
+are retained for provenance.
+
 ## 1. Case, decision and repository boundary
 
 This experiment closes the remaining full-scale evidence gap in the existing SUBOFF shape-optimisation path.  The production grid at `L=120` has `252 x 252 x 720 = 45,722,880` cells; the `L=240` re-check has `504 x 504 x 1440 = 365,783,040` cells.  The physical and numerical case is the repository's unchanged SUBOFF configuration: `Re=1000`, `u_in=0.06`, `tau=0.5216`, soft-boundary width `epsilon=0.5`, fp32 flow state, 16 z slabs, and 37 threads per slab on the full-node runs (the 256-core timing control used 16 threads per slab).  The differentiable path uses the module's fp64 SDF map; the formal evaluation uses only the unchanged forward-only fast path.

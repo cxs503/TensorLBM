@@ -1546,6 +1546,10 @@ places the guide renderer with the existing Benchmark, indexes the untouched
 measurement receipt and reconciles four newly registered cumulant artifacts.
 
 
+The [L=120 SUBOFF audit intake ledger](migrations/suboff-l120-mean-cd-audit-intake-2027-01-01.json)
+indexes the later force-window audit under the existing shape optimization
+Benchmark and records its offline replay against the original force samples.
+
 The [SUBOFF viscosity certificate launcher ledger](migrations/suboff-viscosity-certificate-launchers-2027-01-01.json)
 places both chained certificate commands beside their existing Benchmark,
 records the original paths and checksums, and documents the predecessor
