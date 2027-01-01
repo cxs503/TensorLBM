@@ -1,0 +1,14 @@
+{
+  "lane": "X318",
+  "kind": "audit",
+  "target": "X308 F7 (blanket A1 literal reference applied to A3/A5 artifacts)",
+  "hypothesis": "X308 F7 is confirmed: the merged X52 fix applies the A1 anchor literal 0.003142 to all four artifacts, but A3 (11.84 kn) and A5 (16.0 kn) registry bare-hull references are 0.002991973287928694 and 0.002839277854784622 respectively, yielding +5.014% and +10.662% offsets. Independent audit of the registry + artifact fields will reproduce these offsets.",
+  "predicted_sign": "positive (A3/A5 reference_error_pct > 0 when computed with blanket A1 literal)",
+  "predicted_magnitude": "A3 offset ~+5.0%, A5 offset ~+10.7%; both exceed 5% main gate",
+  "distinguishing_experiment": "Read A3/A5 artifact ct_reference fields, compare with in-repo registry bare-hull references at each artifact anchor speed, compute relative offsets",
+  "falsification_condition": "If A3/A5 ct_reference matches registry bare-hull reference within 1%, or if offsets are <1%, hypothesis is falsified",
+  "planned_runs": [
+    "x318_f7_audit.py (container, 0 solver steps, 0 remote)"
+  ],
+  "created_at": "2026-12-31T23:54:52.733677+00:00"
+}

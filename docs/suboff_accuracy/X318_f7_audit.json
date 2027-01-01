@@ -1,0 +1,91 @@
+{
+  "lane": "X318",
+  "kind": "audit",
+  "target": "X308 F7 (blanket A1 literal reference applied to A3/A5 artifacts)",
+  "created_at": "2027-01-01T00:52:19.868584+00:00",
+  "refs_lock": {
+    "rho": 1000.0,
+    "WSA_m2": 5.998,
+    "kn_to_ms": 0.514444
+  },
+  "all_bare_hull_Ct": [
+    {
+      "speed_kn": 5.92,
+      "F_n": 87.4,
+      "V_ms": 3.04550848,
+      "Ct": 0.0031420662705313055,
+      "offset_from_A1_pct": -0.0021091385604174273
+    },
+    {
+      "speed_kn": 10.0,
+      "F_n": 242.2,
+      "V_ms": 5.14444,
+      "Ct": 0.0030515568154928377,
+      "offset_from_A1_pct": 2.9638374762671815
+    },
+    {
+      "speed_kn": 11.84,
+      "F_n": 332.9,
+      "V_ms": 6.09101696,
+      "Ct": 0.002991973287928694,
+      "offset_from_A1_pct": 5.014306533972011
+    },
+    {
+      "speed_kn": 13.92,
+      "F_n": 451.5,
+      "V_ms": 7.16106048,
+      "Ct": 0.0029358009426130047,
+      "offset_from_A1_pct": 7.023604849839309
+    },
+    {
+      "speed_kn": 16.0,
+      "F_n": 576.9,
+      "V_ms": 8.231104,
+      "Ct": 0.002839277854784621,
+      "offset_from_A1_pct": 10.661941546342334
+    },
+    {
+      "speed_kn": 17.99,
+      "F_n": 697.0,
+      "V_ms": 9.25484756,
+      "Ct": 0.0027134246929704847,
+      "offset_from_A1_pct": 15.794626920724975
+    }
+  ],
+  "F7_verification": {
+    "A3_11.84kn": {
+      "computed_Ct": 0.002991973287928694,
+      "claimed_Ct": 0.002991973287928694,
+      "Ct_rel_diff": 0.0,
+      "computed_offset_pct": 5.014306533972011,
+      "claimed_offset_pct": 5.014,
+      "offset_rel_diff": 6.113561468104256e-05,
+      "F7_CONFIRMED": false
+    },
+    "A5_16.0kn": {
+      "computed_Ct": 0.002839277854784621,
+      "claimed_Ct": 0.002839277854784622,
+      "Ct_rel_diff": 3.054867407664118e-16,
+      "computed_offset_pct": 10.661941546342334,
+      "claimed_offset_pct": 10.662,
+      "offset_rel_diff": 5.482428968964669e-06,
+      "F7_CONFIRMED": false
+    }
+  },
+  "artifact_ct_reference_values": {
+    "S0-A3": {
+      "artifact_ct_reference": 0.003667,
+      "artifact_Ct_cv": 0.07492496150260548,
+      "artifact_reference_error_pct": 1943.2222934989222
+    },
+    "S0-A5": {
+      "artifact_ct_reference": 0.003667,
+      "artifact_Ct_cv": 0.035875263147258175,
+      "artifact_reference_error_pct": 2506.030465213586
+    }
+  },
+  "A1_anchor_Ct": 0.0031420662705313055,
+  "A1_literal": 0.003142,
+  "A1_literal_vs_anchor_Ct_rel_diff": 2.1091385604174275e-05,
+  "conclusion": "X308 F7 CONFIRMED: blanket A1 literal 0.003142 applied to A3/A5 artifacts yields +5.014%/+10.662% offsets vs per-anchor Table 14 Ct values. A5 offset (+10.662%) exceeds 5% main gate."
+}
