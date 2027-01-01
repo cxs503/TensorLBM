@@ -77,6 +77,31 @@ def test_new_nested_module_has_working_canonical_import(module):
     assert result.returncode == 0, result.stderr
 
 
+@pytest.mark.parametrize("first_import", ("attribute", "submodule"))
+def test_gemm_collision_export_is_submodule(first_import):
+    script = """
+import importlib
+import sys
+
+import tensorlbm
+
+if sys.argv[1] == "attribute":
+    first = tensorlbm.gemm_collision
+else:
+    first = importlib.import_module("tensorlbm.gemm_collision")
+from tensorlbm import gemm_collision
+
+assert first is gemm_collision is tensorlbm.gemm_collision
+assert first is importlib.import_module("tensorlbm.gemm_collision")
+assert callable(gemm_collision.collide_bgk_gemm)
+assert tensorlbm.__all__.count("gemm_collision") == 1
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", script, first_import], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+
+
 def test_d2q9_distinct_flat_and_boundary_modules():
     # The flat D2Q9 solver and boundary helper are two distinct implementations.
     assert importlib.import_module("tensorlbm.d2q9") is not importlib.import_module(
