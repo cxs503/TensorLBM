@@ -10,3 +10,8 @@ case-specific arguments and device environment. The [migration ledger](../archit
 lists each old path, its current location, and the Git revision for retrieving
 the original. The case references and archived results remain with their
 respective [benchmarks](../../benchmarks/).
+
+The [pipe launcher](../../development/verification/sdaa-hardware/sweep-drivers/_launch_pipe.sh)
+and [natural-convection launcher](../../development/verification/sdaa-hardware/sweep-drivers/launch_sweep.sh)
+live with their drivers. The [launcher ledger](../architecture/migrations/sdaa-sweep-launcher-placement-2027-01-01.json)
+records original paths and the SDAA runtime requirements.

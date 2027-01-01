@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "observed_main": "f5b2f37b6dda8da61996aa5b7b3c212e1c7b56be",
+  "observed_main_tree": "19b6f65876ca1531c944d760a8df87a7011543c3",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "observed_scripts_count": 73,
+  "candidate_scripts_count": 68,
+  "entries": [
+    {
+      "old_path": "scripts/_launch_pipe.sh",
+      "new_path": "development/verification/sdaa-hardware/sweep-drivers/_launch_pipe.sh",
+      "original": {
+        "path": "scripts/_launch_pipe.sh",
+        "git_mode": "100644",
+        "git_blob": "bdeb4f61ef0b94b9b43f2bfe57e8a469b40832cf",
+        "bytes": 1540,
+        "sha256": "7518fd8ae79059e535cbf37bcc6644d00454bdf8ed5f72be21ce6f3b8df54aad"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/f5b2f37b6dda8da61996aa5b7b3c212e1c7b56be/scripts/_launch_pipe.sh",
+      "new_git_blob": "778529a1c98e9f91a309f711f948f7478e792e03",
+      "new_sha256": "e8af3efc5fecd2537c4ac7e9d9943e4c9b4c701e89c6fbec4341f3addb5cbc8f",
+      "compatibility_entry": "bash development/verification/sdaa-hardware/sweep-drivers/_launch_pipe.sh",
+      "driver": {
+        "path": "development/verification/sdaa-hardware/sweep-drivers/sdaa_sweep_poiseuille_3d_pipe.py",
+        "git_mode": "100644",
+        "git_blob": "63ff06eefe130a5ab275479bd94ea1409075d3fb",
+        "bytes": 12946,
+        "sha256": "506b9e3c48f2aed12e0b3872f45699bd632f000816f8ed2a8abd1bac98934f98"
+      },
+      "generated_paths": [
+        "outputs/sdaa/poiseuille_3d_pipe/sdaa_poiseuille_3d_pipe.log",
+        "outputs/sdaa/poiseuille_3d_pipe/sdaa_poiseuille_3d_pipe.json",
+        "outputs/sdaa/poiseuille_3d_pipe/sdaa_poiseuille_3d_pipe_case.json"
+      ]
+    },
+    {
+      "old_path": "scripts/launch_sweep.sh",
+      "new_path": "development/verification/sdaa-hardware/sweep-drivers/launch_sweep.sh",
+      "original": {
+        "path": "scripts/launch_sweep.sh",
+        "git_mode": "100644",
+        "git_blob": "257c8ec7336cba321907fa1cbaba25f09bea29b2",
+        "bytes": 336,
+        "sha256": "b473b19a4da5f0c9467abf5ed87f2741a5d83068e39268df1a60da26cd8ff6db"
+      },
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/f5b2f37b6dda8da61996aa5b7b3c212e1c7b56be/scripts/launch_sweep.sh",
+      "new_git_blob": "b148564c4bd9053165ce65e91e24592a8267396d",
+      "new_sha256": "c3d7faac9f0f84435a572e0547805c6e72cb422b1269b10e44681c1944186e66",
+      "compatibility_entry": "bash development/verification/sdaa-hardware/sweep-drivers/launch_sweep.sh",
+      "driver": {
+        "path": "development/verification/sdaa-hardware/sweep-drivers/sdaa_sweep_cavity_natural_convection.py",
+        "git_mode": "100644",
+        "git_blob": "07e0f31b5aab0b98c95c8033f0503f06a6b97505",
+        "bytes": 9142,
+        "sha256": "83e14875b1f25ccfdc4616e24db55e999223b8d4ce74d92a6071e2b590ae35aa"
+      },
+      "generated_paths": [
+        "artifacts/sdaa_sweep.log",
+        "artifacts/sdaa_sweep.pid"
+      ]
+    }
+  ],
+  "updated_consumers": [
+    {
+      "path": "docs/sdaa_sweep/poiseuille_3d_pipe.md",
+      "git_mode": "100644",
+      "git_blob": "17f0ee29290c94daf9bddeeba5024d20570fa33a",
+      "bytes": 6698,
+      "sha256": "b847a633b294da2d8c2748abf74f771ef92b6033cf0df001fdacdede8330672c"
+    },
+    {
+      "path": "docs/sdaa_sweep/README.md",
+      "git_mode": "100644",
+      "git_blob": "a439a70013204dd6d66005e7198745b9d7b3fa20",
+      "bytes": 721,
+      "sha256": "c86bf4c2525488f649819ef7f842f0c0863c24d628b66531a91cad850096f59c"
+    },
+    {
+      "path": "docs/architecture/target_repository_layout.md",
+      "git_mode": "100644",
+      "git_blob": "686e2ae2df7095dc00272c49172e71ab10bd4f17",
+      "bytes": 126690,
+      "sha256": "3b8e6efd0a66be431a00986dcaa7cab16e1507f5185986becb1b0d3d668a4f73"
+    },
+    {
+      "path": "tools/check_repository_layout.py",
+      "git_mode": "100644",
+      "git_blob": "95ae0bed8ec96a2af3b06f6e3ba26658ac9046ad",
+      "bytes": 21221,
+      "sha256": "f24e4ebc638290c3d63160fc42099ab488a672788ba25ba5c08eede002a76cf1"
+    }
+  ],
+  "verification": {
+    "bash_syntax": "passed_before_and_after",
+    "repository_anchor": "resolved_from_external_working_directory_before_and_after",
+    "launcher_payload": "only_checkout_anchor_changed",
+    "pipe_driver_help": "passed_from_external_working_directory",
+    "generated_paths": "ignored",
+    "hardware_replay": "not_run",
+    "current_scientific_acceptance": "not_evaluated"
+  },
+  "pending_dependencies": {
+    "scripts": "Other legacy launchers still require owner and compatibility verification.",
+    "models": "Original SUBOFF field snapshots are needed for existing model consumer verification."
+  }
+}

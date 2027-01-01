@@ -13,7 +13,7 @@
 #   * The agent shell has a 120 s per-command limit, so the run is launched with
 #     nohup in the background and polled via the run log.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../../.."
 
 MIN_STEPS="${MIN_STEPS:-20000}"   # README lower bound — do not lower
 MAX_STEPS="${MAX_STEPS:-20000}"

@@ -1075,6 +1075,10 @@ The [SDAA script ledger](migrations/sdaa-script-directory-retirement-2026-11-24.
 preserves the hardware scripts alongside their verification records and
 identifies the maintained baseline launcher.
 
+The [SDAA sweep launcher ledger](migrations/sdaa-sweep-launcher-placement-2027-01-01.json)
+places the pipe and cavity natural-convection launchers beside their sweep
+drivers and updates the active reproduction commands at the published URLs.
+
 The [zero-solver audit handoff ledger](migrations/zero-solver-audit-handoff-2026-11-28.json) records two historical offline audit scripts, their preserved report URLs, actual input provenance and pre/post generated-output parity. No solver was rerun or scientific acceptance assigned.
 
 The [boundary-gradient report-tools ledger](migrations/diff-boundary-report-tools-handoff-2026-11-29.json) archives two offline report tools, preserves the stable published report and frozen original data, and records exact before/after rendering parity without a new scientific evaluation.

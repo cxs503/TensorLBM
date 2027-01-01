@@ -1,0 +1,286 @@
+{
+  "default": {
+    "baseline": [
+      {
+        "arm": "baseline",
+        "grad": null,
+        "loss": null,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 4.767783720046282,
+        "vmhwm_kb": 864704,
+        "wall_s": 0.0
+      }
+    ],
+    "checkpoint": [
+      {
+        "arm": "checkpoint",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 25.98392942175269,
+        "vmhwm_kb": 11977136,
+        "wall_s": 21.268088199198246
+      },
+      {
+        "arm": "checkpoint",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 23.59989582002163,
+        "vmhwm_kb": 11252560,
+        "wall_s": 18.976851541548967
+      },
+      {
+        "arm": "checkpoint",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 25.0844634398818,
+        "vmhwm_kb": 11745504,
+        "wall_s": 20.341215390712023
+      }
+    ],
+    "fused_ckpt": [
+      {
+        "arm": "fused_ckpt",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 44.36596605181694,
+        "vmhwm_kb": 6689440,
+        "wall_s": 37.96971321105957
+      },
+      {
+        "arm": "fused_ckpt",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 26.586247760802507,
+        "vmhwm_kb": 6706112,
+        "wall_s": 20.9078953191638
+      },
+      {
+        "arm": "fused_ckpt",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 32.7541086897254,
+        "vmhwm_kb": 5328928,
+        "wall_s": 26.885446682572365
+      }
+    ],
+    "fused_plain": [
+      {
+        "arm": "fused_plain",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 20.26702156290412,
+        "vmhwm_kb": 6962672,
+        "wall_s": 15.668290749192238
+      },
+      {
+        "arm": "fused_plain",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 22.207173481583595,
+        "vmhwm_kb": 6945536,
+        "wall_s": 17.050819158554077
+      },
+      {
+        "arm": "fused_plain",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 27.045869071036577,
+        "vmhwm_kb": 7010880,
+        "wall_s": 20.182328019291162
+      }
+    ],
+    "plain": [
+      {
+        "arm": "plain",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 32.6948517896235,
+        "vmhwm_kb": 8543952,
+        "wall_s": 25.829471241682768
+      },
+      {
+        "arm": "plain",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 21.071270748972893,
+        "vmhwm_kb": 7631872,
+        "wall_s": 16.35038647055626
+      },
+      {
+        "arm": "plain",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "",
+        "mode": "default",
+        "spawn_wall_s": 28.927623350173235,
+        "vmhwm_kb": 7656592,
+        "wall_s": 22.634340059012175
+      }
+    ]
+  },
+  "pinned": {
+    "baseline": [
+      {
+        "arm": "baseline",
+        "grad": null,
+        "loss": null,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 4.790489360690117,
+        "vmhwm_kb": 677840,
+        "wall_s": 0.0
+      }
+    ],
+    "checkpoint": [
+      {
+        "arm": "checkpoint",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 29.69623164087534,
+        "vmhwm_kb": 4677152,
+        "wall_s": 25.070193741470575
+      },
+      {
+        "arm": "checkpoint",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 29.697473470121622,
+        "vmhwm_kb": 4677328,
+        "wall_s": 25.140164479613304
+      },
+      {
+        "arm": "checkpoint",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 30.34446331858635,
+        "vmhwm_kb": 4676224,
+        "wall_s": 25.43059702962637
+      }
+    ],
+    "fused_ckpt": [
+      {
+        "arm": "fused_ckpt",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 35.11053016781807,
+        "vmhwm_kb": 1493168,
+        "wall_s": 28.637355100363493
+      },
+      {
+        "arm": "fused_ckpt",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 34.23831094056368,
+        "vmhwm_kb": 1495008,
+        "wall_s": 27.832447692751884
+      },
+      {
+        "arm": "fused_ckpt",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 29.392728939652443,
+        "vmhwm_kb": 1495664,
+        "wall_s": 24.93858613818884
+      }
+    ],
+    "fused_plain": [
+      {
+        "arm": "fused_plain",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 23.213804736733437,
+        "vmhwm_kb": 3826736,
+        "wall_s": 18.658847972750664
+      },
+      {
+        "arm": "fused_plain",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 23.162312768399715,
+        "vmhwm_kb": 3829968,
+        "wall_s": 18.680139679461718
+      },
+      {
+        "arm": "fused_plain",
+        "grad": -2.3352873212438343,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 27.157332111150026,
+        "vmhwm_kb": 3820848,
+        "wall_s": 20.740016389638186
+      }
+    ],
+    "plain": [
+      {
+        "arm": "plain",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 24.01686216890812,
+        "vmhwm_kb": 4622864,
+        "wall_s": 18.327707272022963
+      },
+      {
+        "arm": "plain",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 23.238104421645403,
+        "vmhwm_kb": 4620320,
+        "wall_s": 18.757434766739607
+      },
+      {
+        "arm": "plain",
+        "grad": -2.3352873212438334,
+        "loss": 5.622750213874485,
+        "mmap_threshold_env": "131072",
+        "mode": "pinned",
+        "spawn_wall_s": 24.670695148408413,
+        "vmhwm_kb": 4599408,
+        "wall_s": 18.97756851091981
+      }
+    ]
+  }
+}
