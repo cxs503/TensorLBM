@@ -1,0 +1,23 @@
+{
+  "scope": "Historical local L=12 launcher smoke comparing PPN=4 with PPN=1 at eight steps. The local z-slab and force-history checks do not cover scheduler placement, inter-node gloo or production-scale SUBOFF validation.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "cluster_validation": "not_evaluated"
+  },
+  "source": [
+    "benchmarks/theme-siteadapt-0101-1234-60_ladder_ppn4_smoke.py",
+    "tests/test_theme-siteadapt-0101-1234-60_ladder_ppn4.py",
+    "examples/suboff_multinode_ladder.sh",
+    "examples/suboff_multinode_fast/launch_fullnode.sh",
+    "src/tensorlbm/suboff_fast_dist.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/evidence/theme-siteadapt-0101-1234-60/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "docs/evidence/theme-siteadapt-0101-1234-60/results.json"
+  ],
+  "evidence": []
+}

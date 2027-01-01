@@ -1,0 +1,41 @@
+{
+ "lane": "X343",
+ "target": "m37860/dbbcbf497",
+ "tool": "tools/theme-siteadapt-0101-1025-32_artifact_hygiene.py",
+ "probes": [
+  {
+   "probe": "P1_roundtrip",
+   "pass": true,
+   "detail": "files_checked=3 bad=[]"
+  },
+  {
+   "probe": "P2_incremental",
+   "pass": true,
+   "detail": "tar2=['a/mod.txt'] removed=['a/del.txt'] unchanged=1"
+  },
+  {
+   "probe": "P3_skip_large",
+   "pass": true,
+   "detail": "tar=['small.txt'] skipped=['big.bin'] skipped_changed=['big.bin']"
+  },
+  {
+   "probe": "P4_path_escape",
+   "pass": true,
+   "detail": "rc=1 rejected=True escaped=False err=pt-0101-1025-32_artifact_hygiene.py\", line 138, in _safe_extract\n    raise ValueError(f\"unsafe path in tar: {name}\")\nValueError: unsafe path in tar: /etc/pwned\n"
+  },
+  {
+   "probe": "P5_tamper",
+   "pass": true,
+   "detail": "rc=3 mismatch=['data.txt'] ok=False"
+  }
+ ],
+ "summary": {
+  "all_pass": true,
+  "n_pass": 5,
+  "n_total": 5
+ },
+ "script_rc": 0,
+ "existing_pytest": "8 passed, 1 warning (third-party anyio deprecation)",
+ "edge_symlink_in_tar": "skipped (member.isfile() False) - no escape",
+ "edge_symlink_in_work": "tar stores SYMLINK (no content leak); outside-file md5 recorded in manifest (minor, non-blocking)"
+}

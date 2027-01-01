@@ -1,0 +1,112 @@
+{
+  "case": {
+    "L": 12,
+    "ppn_candidate": 4,
+    "ppn_reference": 1,
+    "steps": 8,
+    "threads": 1,
+    "warm": 2
+  },
+  "checks": {
+    "cand_finite_all": true,
+    "cand_fx_length": true,
+    "cand_rank_count": true,
+    "cand_returncode_zero": true,
+    "cand_steps_complete": true,
+    "cand_zslab_balanced": true,
+    "fx_deviation_within_tolerance": true,
+    "ref_finite_all": true,
+    "ref_returncode_zero": true,
+    "ref_single_rank": true,
+    "ref_steps_complete": true
+  },
+  "fx_tolerance": 1e-05,
+  "max_relative_fx_deviation": 7.322533519152584e-07,
+  "passed": true,
+  "runs": [
+    {
+      "batch": "slow",
+      "expected_ranks": 1,
+      "expected_steps": 8,
+      "finite_all": true,
+      "memtotal_gb": 1012,
+      "n_fx": 8,
+      "n_ranks": 1,
+      "name": "ppn1_reference",
+      "p_local": 1,
+      "ranks": [
+        {
+          "finite": true,
+          "hi_kind": "none",
+          "lo_kind": "none",
+          "local_rank": 0,
+          "node": 0,
+          "rank": 0,
+          "steps_done": 8,
+          "z0": 0
+        }
+      ],
+      "returncode": 0,
+      "stderr_tail": [],
+      "steps_complete": true
+    },
+    {
+      "batch": "slow",
+      "expected_ranks": 4,
+      "expected_steps": 8,
+      "finite_all": true,
+      "memtotal_gb": 1012,
+      "n_fx": 8,
+      "n_ranks": 4,
+      "name": "ppn4_candidate",
+      "p_local": 4,
+      "ranks": [
+        {
+          "finite": true,
+          "hi_kind": "shm",
+          "lo_kind": "shm",
+          "local_rank": 0,
+          "node": 0,
+          "rank": 0,
+          "steps_done": 8,
+          "z0": 0
+        },
+        {
+          "finite": true,
+          "hi_kind": "shm",
+          "lo_kind": "shm",
+          "local_rank": 1,
+          "node": 0,
+          "rank": 1,
+          "steps_done": 8,
+          "z0": 7
+        },
+        {
+          "finite": true,
+          "hi_kind": "shm",
+          "lo_kind": "shm",
+          "local_rank": 2,
+          "node": 0,
+          "rank": 2,
+          "steps_done": 8,
+          "z0": 13
+        },
+        {
+          "finite": true,
+          "hi_kind": "shm",
+          "lo_kind": "shm",
+          "local_rank": 3,
+          "node": 0,
+          "rank": 3,
+          "steps_done": 8,
+          "z0": 19
+        }
+      ],
+      "returncode": 0,
+      "stderr_tail": [],
+      "steps_complete": true
+    }
+  ],
+  "schema": "tensorlbm.siteadapt.t04.ladder-ppn4-smoke/v1",
+  "work_dir": "/tmp/ladder_ppn4_r96aj5pl"
+}

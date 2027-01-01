@@ -7,7 +7,7 @@ Tests:
 3. Device evidence collection for outputs/sdaa/hardware/domain-decomposition/m4_dd.json
 
 Usage:
-    python scripts/m4_dd_validation.py [--n-devices 4] [--grid 32 16 16] [--steps 20]
+    python development/verification/sdaa-hardware/domain-decomposition/m4_dd_validation.py [--n-devices 4] [--grid 32 16 16] [--steps 20]
 """
 
 import argparse
@@ -20,7 +20,8 @@ from pathlib import Path
 import torch
 
 # Add src to path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from tensorlbm.domain_decomposition import (
     DomainDecomposer,
@@ -350,7 +351,7 @@ def main():
     parser.add_argument("--grid", type=int, nargs=3, default=[32, 16, 16],
                         help="Grid size (nz ny nx)")
     parser.add_argument("--steps", type=int, default=20, help="Number of steps")
-    default_output = Path(__file__).resolve().parents[1] / "outputs/sdaa/hardware/domain-decomposition/m4_dd.json"
+    default_output = REPO_ROOT / "outputs/sdaa/hardware/domain-decomposition/m4_dd.json"
     parser.add_argument("--output", type=str, default=str(default_output),
                         help="Output JSON file")
     args = parser.parse_args()

@@ -1645,3 +1645,8 @@ The [propeller launcher and linalg evidence ledger](migrations/propeller-and-lin
 records the retired launcher path, artifact gaps, archived mission claims, and the
 ownership of the D3Q19 fallback and SUBOFF X341 records. It also records the
 near-singular matrix test failure on the current CPU checkout.
+
+The [M4 driver and PPN=4 evidence ledger](migrations/m4-driver-and-ppn4-intake-2027-01-01.json)
+records the M4 command under development, its CPU harness receipt and the
+separate SUBOFF container launcher evidence. It also lists the missing Gallium
+dependency that blocks retiring the corresponding legacy script.

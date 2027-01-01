@@ -174,6 +174,7 @@ RETIRED_FILES = {
     "scripts/p151w1_n04_cavitation_chain.py",
     "scripts/run_seakeeping_campaign.py",
     "scripts/p387w2_n05_two_level_gates.py",
+    "scripts/m4_dd_validation.py",
     "scripts/p367seed_n08_propeller_ice_milling.py",
     "scripts/p41_w3_n03_campaign.py",
     "scripts/run_air_lubrication_frontier.py",

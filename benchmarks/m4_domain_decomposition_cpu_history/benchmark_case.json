@@ -1,0 +1,21 @@
+{
+  "scope": "Historical M4 four-partition CPU harness. The archived report records zero L2 error for its comparison and speedup below one. Its timing and pass flags provide no SDAA performance measurement.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "sdaa_performance": "not_evaluated"
+  },
+  "source": [
+    "development/verification/sdaa-hardware/domain-decomposition/m4_dd_validation.py",
+    "src/tensorlbm/domain_decomposition.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/domain_decomposition.md",
+    "development/verification/sdaa-hardware/README.md"
+  ],
+  "reference_files": [],
+  "results": [
+    "development/verification/sdaa-hardware/domain-decomposition/m4_dd.json"
+  ],
+  "evidence": []
+}
