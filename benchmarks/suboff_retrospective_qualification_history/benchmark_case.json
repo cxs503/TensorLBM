@@ -1,5 +1,5 @@
 {
-  "scope": "Historical SUBOFF throughput, geometry coefficients, reference isolation, force-history, initialization, precision and stationarity audits. Individual archived verdicts and failure evidence remain in the original reports. X354 pins the proposed Reynolds-number disclosure and the observed defect in four archived records. The patch is evidence and remains unapplied. X358 independently checks the four historical force histories. None is admissible. The X124 counts match negative ct_cv component samples, while the total-wall-force counts differ. X362 is the projected 7- and 10-FTT confirmation cost based on historical throughput readings. It has no new runtime or stationarity result. X380 records a negative coarse-grid trend check at Re=300. The three archived values rise with L. The L=30 to L=40 change exceeds 2% and no reliable resolution for 2% is established. X379 reproduces a non-stationary diagnosis for four recorded histories. Its original CLI uses a private path and reports warmup and sampling separately from its stationarity boolean. This archive does not establish a minimum validated run length. X42 records a four-arm L=12, 200-step boundary-condition probe; the L=20, 1200-step preregistered run is open. X364 plans a separate Re=1000 force ladder and contains no resulting measurements.",
+  "scope": "Historical SUBOFF throughput, geometry coefficients, reference isolation, force-history, initialization, precision and stationarity audits. Individual archived verdicts and failure evidence remain in the original reports. X354 pins the proposed Reynolds-number disclosure and the observed defect in four archived records. The patch is evidence and remains unapplied. X358 independently checks the four historical force histories. None is admissible. The X124 counts match negative ct_cv component samples, while the total-wall-force counts differ. X362 is the projected 7- and 10-FTT confirmation cost based on historical throughput readings. It has no new runtime or stationarity result. X380 records a negative coarse-grid trend check at Re=300. The three archived values rise with L. The L=30 to L=40 change exceeds 2% and no reliable resolution for 2% is established. X379 reproduces a non-stationary diagnosis for four recorded histories. Its original CLI uses a private path and reports warmup and sampling separately from its stationarity boolean. This archive does not establish a minimum validated run length. X42 records a four-arm L=12, 200-step boundary-condition probe; the L=20, 1200-step preregistered run is open. X364 plans a separate Re=1000 force ladder and contains no resulting measurements. X367 independently audits the X305 AMR reference guard. Its receipt records a source scan, a package import failure and zero solver steps. The preregistered runtime assertions remain unverified.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "scope": "separate archived audits; main-anchor production drag acceptance pending"
@@ -24,10 +24,12 @@
     "tools/suboff_accuracy/x362_test_confirm_budget.py",
     "tools/suboff_accuracy/x380_staircase_convergence.py",
     "tools/suboff_accuracy/x379_archive_stationarity.py",
-    "tools/suboff_accuracy/x42_bc_sensitivity.py"
+    "tools/suboff_accuracy/x42_bc_sensitivity.py",
+    "tools/suboff_accuracy/x367_x305_p6_audit.py"
   ],
   "config": [
-    "development/verification/suboff/prereg/X364.json"
+    "development/verification/suboff/prereg/X364.json",
+    "development/verification/suboff/prereg/X367.json"
   ],
   "documentation": [
     "docs/suboff_accuracy/X07_review.md",
@@ -54,7 +56,8 @@
     "docs/suboff_accuracy/X380_staircase_convergence.md",
     "docs/suboff_accuracy/X379_archive_stationarity.md",
     "docs/suboff_accuracy/X379_report.md",
-    "docs/suboff_accuracy/X42_bc_sensitivity.md"
+    "docs/suboff_accuracy/X42_bc_sensitivity.md",
+    "docs/suboff_accuracy/X367_x305_p6_audit.md"
   ],
   "reference_files": [
     "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
@@ -82,7 +85,8 @@
     "docs/suboff_accuracy/X380_case_L30.json",
     "docs/suboff_accuracy/X380_case_L40.json",
     "docs/suboff_accuracy/X380_staircase_convergence.json",
-    "docs/suboff_accuracy/X42_bc_sensitivity.json"
+    "docs/suboff_accuracy/X42_bc_sensitivity.json",
+    "docs/suboff_accuracy/X367_x305_p6_audit.json"
   ],
   "evidence": [
     "docs/suboff_accuracy/X07_validation.txt",
@@ -91,6 +95,7 @@
     "docs/suboff_accuracy/X379_S0-A1_ct_series.png",
     "development/missions/m38146/claims/theme-suboff-0102-0800-01.md",
     "development/missions/m38095/claims/theme-suboff-0102-0015-58.md",
-    "docs/architecture/migrations/claims-prereg-and-wheel-evidence-2027-01-02.json"
+    "docs/architecture/migrations/claims-prereg-and-wheel-evidence-2027-01-02.json",
+    "docs/architecture/migrations/suboff-x367-prereg-intake-2027-01-02.json"
   ]
 }

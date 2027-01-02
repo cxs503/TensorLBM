@@ -1,0 +1,16 @@
+{
+  "lane": "X367",
+  "kind": "audit",
+  "target": "X305 P6 — AMR validate() missing ct_reference guard for BARE_HULL",
+  "hypothesis": "SuboffAMRWallModelConfig.validate() on current main does NOT check ct_reference against hull_type; a BARE_HULL config with ct_reference=0.003667 (AFF-8 value) passes validation silently.",
+  "predicted_sign": "defect_live",
+  "predicted_magnitude": "validate() has 0 ct_reference checks; default ct_reference=0.003667; BARE_HULL+AFF8_REF passes validate()",
+  "distinguishing_experiment": "AST grep for 'ct_reference' in validate() method body; instantiate BARE_HULL default config and call validate(); instantiate BARE_HULL with ct_reference=0.003667 and call validate()",
+  "falsification_condition": "validate() contains a ct_reference check that rejects BARE_HULL with ct_reference=0.003667",
+  "planned_runs": [
+    "AST scan of suboff_amr_wallmodel_runner.py validate() for ct_reference mentions",
+    "Python import + instantiate default BARE_HULL config + call validate()",
+    "Python instantiate BARE_HULL with ct_reference=0.003667 + call validate()"
+  ],
+  "created_at": "2027-01-02T06:00:00+00:00"
+}

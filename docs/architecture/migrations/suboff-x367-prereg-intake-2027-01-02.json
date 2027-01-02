@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "observed_main": "3841b64cc4beeaee698a4814964f10b2e0d55d5e",
+  "observed_main_tree": "d03cea702bd897c4480035f65aa337ee28d8fb05",
+  "prepared_parent": "9c4e059e13a2fdfa40ff439e0b79f3f0e1dd0c18",
+  "concurrent_pull_request": 4820,
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "prereg",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_roots_in_candidate": [
+    "claims",
+    "prereg"
+  ],
+  "main_prereg_files": [
+    "X364.json",
+    "X367.json"
+  ],
+  "benchmark_manifest": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+  "files": [
+    {
+      "old_path": "prereg/X367.json",
+      "new_path": "development/verification/suboff/prereg/X367.json",
+      "git_mode": "100644",
+      "original_git_blob": "2748f3be69bfc86acaf8421b499149f53392a214",
+      "original_bytes": 1152,
+      "original_sha256": "259f6cc9c78effea0a31c204983342f0d102f7128e2788fb12c64321b7a9f6e1",
+      "candidate_sha256": "259f6cc9c78effea0a31c204983342f0d102f7128e2788fb12c64321b7a9f6e1",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X367_x305_p6_audit.md",
+      "new_path": "docs/suboff_accuracy/X367_x305_p6_audit.md",
+      "git_mode": "100644",
+      "original_git_blob": "a12b1618efc1bb551ab7c5558f8de4e339f2586b",
+      "original_bytes": 1602,
+      "original_sha256": "a7337aa5e4afc5b7cc1d4806164bad07838fc8f6a433366bfc73324517928f07",
+      "candidate_sha256": "a7337aa5e4afc5b7cc1d4806164bad07838fc8f6a433366bfc73324517928f07",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x367_x305_p6_audit.py",
+      "new_path": "tools/suboff_accuracy/x367_x305_p6_audit.py",
+      "git_mode": "100644",
+      "original_git_blob": "d66a4195e84f463fae263e0558ea9b6d5aef0321",
+      "original_bytes": 13165,
+      "original_sha256": "a82be0045a2c5a9cf12c3baa948f720b32cd00e9abfcf5dade1260623ebfb6d9",
+      "candidate_sha256": "a82be0045a2c5a9cf12c3baa948f720b32cd00e9abfcf5dade1260623ebfb6d9",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X367_x305_p6_audit.json",
+      "new_path": "docs/suboff_accuracy/X367_x305_p6_audit.json",
+      "git_mode": "100644",
+      "original_git_blob": "138dfa5b45d28050f808717028fdbb13b82c4b26",
+      "original_bytes": 1395,
+      "original_sha256": "c740eb7186d4c86dca8a196403853b6a9aef36506d5d521131075389bf37f66e",
+      "candidate_sha256": "c740eb7186d4c86dca8a196403853b6a9aef36506d5d521131075389bf37f66e",
+      "byte_identical": true
+    }
+  ],
+  "dependency": {
+    "source": "src/tensorlbm/suboff_amr_wallmodel_runner.py",
+    "observed_blob": "481363354d752c93bfd60a2b2e8a67963178ebb1",
+    "python": "Python 3 with the installed TensorLBM dependencies for the runtime path"
+  },
+  "compatibility": {
+    "original_plan": "https://github.com/cxs503/TensorLBM/blob/3841b64cc4beeaee698a4814964f10b2e0d55d5e/prereg/X367.json",
+    "stable_report": "docs/suboff_accuracy/X367_x305_p6_audit.md",
+    "original_command": "python tools/suboff_accuracy/x367_x305_p6_audit.py",
+    "output_notice": "Run only in a scratch checkout. The original CLI writes to the two published report paths."
+  },
+  "validation": {
+    "unchanged_git_blobs": 4,
+    "validate_method_first_line": 243,
+    "ct_reference_token_mentions": 0,
+    "archived_runtime_import_error": "attempted relative import with no known parent package",
+    "archived_bare_hull_aff8_rejected": null,
+    "archived_solver_steps": 0,
+    "runtime_replay": "not_run",
+    "scientific_acceptance": "not_evaluated"
+  }
+}
