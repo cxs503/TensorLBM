@@ -9,8 +9,8 @@ three invariants that must hold for every production AD pipeline:
    relative error ≤ 1e-6 (the backward_precision switch must not corrupt
    the gradient).
 
-Results are written to a JSON file with a fixed schema so downstream tools
-can parse and compare across runs.
+The receipt test writes and validates a JSON file in its pytest temporary
+directory. Use pytest --basetemp to retain receipts in a specific directory.
 
 Run from repository root:
     PYTHONPATH=src pytest tests/test-theme-adapp-0101-1244-61_t13_micro_benchmark.py -v
@@ -47,7 +47,6 @@ L = 6  # lattice length — small enough for CI, large enough for non-trivial gr
 N_STEPS = 20
 MAX_WALL_S = 10.0
 GRAD_REL_TOL = 1e-6
-RESULTS_DIR = Path(__file__).resolve().parent.parent / "docs" / "evidence" / "t13_micro_benchmark"
 
 # Hull parameters with non-default values so all params affect the shape
 DEFAULT_MULTS = {
@@ -159,17 +158,13 @@ def fp32_result():
 def test_performance_gate_fp64(fp64_result):
     """Gate 1: wall clock ≤ 10 s for the tiny case."""
     wall_s = fp64_result["fwd_s"]
-    assert wall_s <= MAX_WALL_S, (
-        f"fp64 backward wall_s {wall_s:.3f} > {MAX_WALL_S:.1f} s"
-    )
+    assert wall_s <= MAX_WALL_S, f"fp64 backward wall_s {wall_s:.3f} > {MAX_WALL_S:.1f} s"
 
 
 def test_performance_gate_fp32(fp32_result):
     """Gate 1: wall clock ≤ 10 s for the tiny case (fp32 arm)."""
     wall_s = fp32_result["fwd_s"]
-    assert wall_s <= MAX_WALL_S, (
-        f"fp32 backward wall_s {wall_s:.3f} > {MAX_WALL_S:.1f} s"
-    )
+    assert wall_s <= MAX_WALL_S, f"fp32 backward wall_s {wall_s:.3f} > {MAX_WALL_S:.1f} s"
 
 
 def test_gradient_finite_fp64(fp64_result):
@@ -210,10 +205,9 @@ def test_results_schema(fp64_result, fp32_result):
             assert name in result["grads"], f"{label} result missing grad for {name}"
 
 
-def test_write_results_json():
-    """Write the results JSON for downstream tools."""
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    result_path = RESULTS_DIR / "results.json"
+def test_write_results_json(tmp_path: Path):
+    """Write and validate a fresh receipt in the test output directory."""
+    result_path = tmp_path / "results.json"
 
     # Run both arms fresh
     cfg64 = _make_config(backward_precision="float64")
@@ -264,10 +258,10 @@ def test_write_results_json():
             },
         },
         "consistency": consistency,
-        "all_pass": all(
-            c["pass"] for c in consistency.values()
-        ) and all(
-            arm["performance_pass"] for arm in {
+        "all_pass": all(c["pass"] for c in consistency.values())
+        and all(
+            arm["performance_pass"]
+            for arm in {
                 "fp64": {"performance_pass": fwd64_s <= MAX_WALL_S},
                 "fp32": {"performance_pass": fwd32_s <= MAX_WALL_S},
             }.values()

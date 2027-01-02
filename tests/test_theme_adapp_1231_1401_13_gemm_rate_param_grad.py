@@ -92,17 +92,16 @@ def _run_rate_gradient_comparison(
     out_g = differentiable_step_gemm(
         f_g, tau_val, collision=collision, collision_rates={rate_key: rate_g}
     )
-    loss_g = (out_g ** 2).sum()
+    loss_g = (out_g**2).sum()
     loss_g.backward()
     g_gemm = rate_g.grad.item() if rate_g.grad is not None else 0.0
 
     # Eager form: wrap the collision function to capture the rate tensor
-    collide_fn = _eager_collide_with_rate(collision, rate_key, rate_g)
     f_e = f0.clone().detach().requires_grad_(True)
     rate_e = torch.tensor(rate_value, dtype=torch.float64, requires_grad=True)
     collide_fn_e = _eager_collide_with_rate(collision, rate_key, rate_e)
     out_e = differentiable_step(f_e, tau_val, collide=collide_fn_e)
-    loss_e = (out_e ** 2).sum()
+    loss_e = (out_e**2).sum()
     loss_e.backward()
     g_eager = rate_e.grad.item() if rate_e.grad is not None else 0.0
 
@@ -141,11 +140,10 @@ def test_rate_gradient_parity_gemm_vs_eager(
 def test_rate_gradient_nonzero(collision: str, rate_key: str, rate_value: float) -> None:
     """Rate gradient is non-zero for a non-equilibrium IC (harness is live)."""
     f0 = _make_non_eq_ic()
-    collide_fn = _eager_collide_with_rate(collision, rate_key, torch.tensor(rate_value, dtype=torch.float64))
     rate = torch.tensor(rate_value, dtype=torch.float64, requires_grad=True)
     collide_fn_rate = _eager_collide_with_rate(collision, rate_key, rate)
     out = differentiable_step(f0, TAU, collide=collide_fn_rate)
-    loss = (out ** 2).sum()
+    loss = (out**2).sum()
     loss.backward()
     assert rate.grad is not None
     assert abs(rate.grad.item()) > 1e-10, (
@@ -171,8 +169,7 @@ def test_rate_gradient_equivalence_evidence(
         json.dump(result, f, indent=2)
 
     assert result["pass"], (
-        f"{collision}.{rate_key} rate gradient mismatch: "
-        f"rel_err={result['rel_err']:.6e}"
+        f"{collision}.{rate_key} rate gradient mismatch: rel_err={result['rel_err']:.6e}"
     )
 
 

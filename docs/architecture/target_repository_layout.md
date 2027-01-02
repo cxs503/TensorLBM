@@ -1715,3 +1715,9 @@ records the retirement of the tracked `claims/` root on main, the preserved
 mission source snapshots, and the X363 geometry evidence in its existing
 SUBOFF Benchmark archive. The X363 runner accepts a separate receipt path
 for replay. The published evidence remains at its original paths.
+
+The [T10, X366, T13 and collision-rate intake ledger](migrations/t10-x366-t13-rate-intake-2027-01-02.json)
+records a byte-identical move of the single claim reintroduced by #4806.
+It indexes the archived receipts and test entry points under their
+Benchmark owners. The T13 regression writes fresh receipts to its
+pytest output directory and preserves the published receipt.

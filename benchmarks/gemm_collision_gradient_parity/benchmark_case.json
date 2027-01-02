@@ -1,5 +1,5 @@
 {
-  "scope": "D3Q19 FP64 CPU derivative diagnostics. BGK and MRT exercise separate collision paths. The cumulant parity arm shares a collision kernel, and its 20-step rollout has a separate AD-versus-finite-difference check. The production Hermite cumulant also has a separate dense reference comparison. The similarly named legacy twin operators have distinct results.",
+  "scope": "D3Q19 FP64 CPU derivative diagnostics. BGK and MRT exercise separate collision paths. The cumulant parity arm shares a collision kernel, and its 20-step rollout has a separate AD-versus-finite-difference check. The production Hermite cumulant also has a separate dense reference comparison. The similarly named legacy twin operators have distinct results. The T03 rate-parameter extension checks one-step MRT s_e and cumulant omega_b and omega_even derivatives. The cumulant GEMM and eager wrappers call the same collision kernel.",
   "criteria": {
     "relative_error": {
       "operator": "<=",
@@ -36,11 +36,13 @@
     "src/tensorlbm/solver3d.py",
     "tools/theme_adapp_1231_1521_12_gemm_grad_audit.py",
     "tools/theme_adapp_1231_1750_57_cumulant_reference.py",
-    "tests/test_theme_adapp_1231_1750_57_cumulant_reference.py"
+    "tests/test_theme_adapp_1231_1750_57_cumulant_reference.py",
+    "tests/test_theme_adapp_1231_1401_13_gemm_rate_param_grad.py"
   ],
   "config": [
     "tests/test_theme_adapp_1231_1401_12_gemm_mrt_cumulant_grad.py",
-    "tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py"
+    "tests/test_theme_adapp_1231_1021_17_gemm_multistep_grad.py",
+    "tests/test_theme_adapp_1231_1401_13_gemm_rate_param_grad.py"
   ],
   "documentation": [
     "docs/evidence/adapp_1231_1021_17/README.md",

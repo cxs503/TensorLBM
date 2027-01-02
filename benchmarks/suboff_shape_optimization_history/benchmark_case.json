@@ -1,5 +1,5 @@
 {
-  "scope": "Historical SUBOFF shape optimisation AD-OPT1. The tracked W=20 gradient audit, geometry check and L=12 optimisation loop are scoped measurements. The W=4 gradient table, full L=120 optimisation, final evaluation and L=240 re-check lack their cited original deliverables. The force history does not establish settling at step 3000. The historical T09 L=12 run records four-parameter AD/FD agreement for 40 steps only. The historical T04 follow-up preserves the FD-centre audit and the corrected L=12, four-step, fp64 convergence result. Its gate applies to the four shape gradients at the recorded geometry and initial state. The m37883 50-step AD/FD receipt reproduces the archived m36124 gradient values. This is bounded sensitivity evidence, with no production drag acceptance. The archived L=12 Smagorinsky coefficient probe tests the objective derivative over 8 and 16 transient steps. It does not qualify a production drag result or create a wall-law gradient path. The m37941 archived CPU replay records radius-to-length AD/FD agreement on the unchanged L=12 50-step configuration.",
+  "scope": "Historical SUBOFF shape optimisation AD-OPT1. The tracked W=20 gradient audit, geometry check and L=12 optimisation loop are scoped measurements. The W=4 gradient table, full L=120 optimisation, final evaluation and L=240 re-check lack their cited original deliverables. The force history does not establish settling at step 3000. The historical T09 L=12 run records four-parameter AD/FD agreement for 40 steps only. The historical T04 follow-up preserves the FD-centre audit and the corrected L=12, four-step, fp64 convergence result. Its gate applies to the four shape gradients at the recorded geometry and initial state. The m37883 50-step AD/FD receipt reproduces the archived m36124 gradient values. This is bounded sensitivity evidence, with no production drag acceptance. The archived L=12 Smagorinsky coefficient probe tests the objective derivative over 8 and 16 transient steps. It does not qualify a production drag result or create a wall-law gradient path. The m37941 archived CPU replay records radius-to-length AD/FD agreement on the unchanged L=12 50-step configuration. X366 archives an independent T09 AD/FD audit at L=12 for 50 steps with FD perturbations of 1e-3 and 1e-4. T10 archives a three-arm backward-precision comparison at L=12 for 50 steps. Its proposed 200-step stability check has no tracked receipt.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
@@ -21,7 +21,11 @@
     "tools/theme-adapp-0102-0027-64_report.py",
     "tests/test_theme-adapp-0102-0027-64_cs_objective_grad.py",
     "tests/test_suboff_ad_r_over_l_gradient.py",
-    "tools/plot_r_over_l_gradient.py"
+    "tools/plot_r_over_l_gradient.py",
+    "tools/suboff_accuracy/x366_m37883_adfd_audit.py",
+    "tools/suboff_accuracy/x366_test_m37883_adfd_audit.py",
+    "examples/theme-adapp-0101-2329-50_t10_mixed_precision_ad_error_bound.py",
+    "tests/test-theme-adapp-0101-2329-50_t10_mixed_precision_ad_error_bound.py"
   ],
   "config": [],
   "documentation": [
@@ -30,7 +34,8 @@
     "docs/suboff_accuracy/X341_fd_perturbation_rootcause.md",
     "docs/evidence/theme-adapp-0101-1213-50/audit_table.md",
     "docs/evidence/theme-adapp-0102-0027-64/report.md",
-    "docs/architecture/migrations/concurrent-m37941-m38130-evidence-2027-01-02.json"
+    "docs/architecture/migrations/concurrent-m37941-m38130-evidence-2027-01-02.json",
+    "docs/suboff_accuracy/X366_m37883_adfd_audit.md"
   ],
   "reference_files": [],
   "results": [
@@ -45,7 +50,9 @@
     "docs/evidence/ad_opt1/m37883_sensitivity.json",
     "docs/evidence/theme-adapp-0102-0027-64/probe_8.json",
     "docs/evidence/theme-adapp-0102-0027-64/probe_16.json",
-    "docs/evidence/ad_opt1/m37941_r_over_l_cpu_replay.json"
+    "docs/evidence/ad_opt1/m37941_r_over_l_cpu_replay.json",
+    "docs/suboff_accuracy/X366_m37883_adfd_audit.json",
+    "docs/t10_mixed_precision_ad_error_bound_results.json"
   ],
   "evidence": [
     "docs/evidence/ad_opt1/fx_base_4000_W20job.txt",
@@ -54,6 +61,8 @@
     "docs/architecture/migrations/suboff-ad-opt1-evidence-ownership-2026-12-28.json",
     "development/missions/m37883/claims/theme-adapp-0101-1224-54.md",
     "docs/report_m37883.json",
-    "docs/evidence/theme-adapp-0102-0027-64/cs_objective_curve.png"
+    "docs/evidence/theme-adapp-0102-0027-64/cs_objective_curve.png",
+    "docs/suboff_accuracy/X366_state.json",
+    "development/missions/m38086/claims/theme-adapp-0101-2329-50.md"
   ]
 }
