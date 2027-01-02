@@ -192,7 +192,6 @@ _LAZY_ATTRS: dict[str, tuple[str, str]] = {
     "GeometryKind": ("boundary.wall_refinement_combination_gate", "GeometryKind"),
     "GeometryOwnership": ("boundary.wall_refinement_combination_gate", "GeometryOwnership"),
     "GeometrySource": ("general_sim", "GeometrySource"),
-    "gemm_collision": ("gemm_collision", "gemm_collision"),
     "GPUCorePathConfig": ("gpu_core_path", "GPUCorePathConfig"),
     "GPUCorePathSolver": ("gpu_core_path", "GPUCorePathSolver"),
     "HullCase": ("autograd_calib", "HullCase"),
@@ -1862,7 +1861,7 @@ if TYPE_CHECKING:  # pragma: no cover - static-analysis only
         PhysicsConfig,
         SolverConfig,
     )
-    from .gemm_collision import gemm_collision as gemm_collision
+    from . import gemm_collision as gemm_collision
     from .gpu_core_path import (
         DistributedGPUCorePathSolver,
         GPUCorePathConfig,
@@ -2634,7 +2633,6 @@ __all__ = [
     "apply_zou_he_channel_boundaries",
     "apply_zou_he_pressure_channel_boundaries",
     "collide_bgk",
-    "gemm_collision",
     "collide_bgk_gemm",
     "collide_bgk_gemm_fused",
     "collide_bgk_gemm_split",
