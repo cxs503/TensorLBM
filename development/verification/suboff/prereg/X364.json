@@ -1,0 +1,17 @@
+{
+  "lane": "X364",
+  "kind": "audit",
+  "target": "X326 (Q3 staircase geometry error, preregistered hypothesis, never executed)",
+  "hypothesis": "X326 prereg power-law hypothesis (C_T(L)=C_inf+A*L^(-p), p in [0.5,2.0]) testable in container at L=20/30/40, Re=1000, u_in=0.06, D3Q19 BGK, init=uniform; power-law fit R^2>0.5 and p>0 expected, confirming X100 proxy failure root cause (proxy R^2=-556 vs real force R^2>0.5)",
+  "predicted_sign": "C_T decreases monotonically with L (A*L^(-p) > 0 and decaying); p in [0.5, 2.0]",
+  "predicted_magnitude": "R^2 > 0.5; p > 0; C_T(L=40) < C_T(L=20) by >= 1% relative",
+  "distinguishing_experiment": "Three L values (20/30/40) with real hull force (suboff_bare_hull_rollout, production chain: soft hull + equilibrium inlet + copy outlet + free-slip walls + probe + soft bounce-back); power-law fit vs X100 momentum-deficit proxy (R^2=-556, p=-1.2)",
+  "falsification_condition": "If three real-force C_T values do not monotonically decrease with L, or fit R^2 <= 0.5 / p <= 0, or all three are non-stationary with no monotonic trend across L, then the power-law hypothesis is falsified at this scale",
+  "planned_runs": [
+    "x364_l20 (L=20, Re=1000, u_in=0.06, D3Q19 BGK, init=uniform, 2000 steps, fp64)",
+    "x364_l30 (L=30, same params, 3000 steps, fp64)",
+    "x364_l40 (L=40, same params, 4000 steps, fp64)"
+  ],
+  "ct_normalization": "analytical wetted area S=5.991554684 m^2 (SP0 frozen convention); ratio to pi*D*L normalization is constant across L, so p is unchanged",
+  "created_at": "2027-01-02T00:30:00Z"
+}

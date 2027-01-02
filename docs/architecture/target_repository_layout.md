@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [the claims, preregistration and wheel evidence ledger](migrations/claims-prereg-and-wheel-evidence-2027-01-02.json)
+records the two reintroduced roots, the checksummed X364 plan and m38095 claim,
+and the published X42 report and m38188 wheel receipt. The reduced X42 run
+and the planned force ladder have separate evidence and acceptance status.
+
 The [MPI driver and SUBOFF evidence ledger](migrations/mpi-ghost-driver-and-suboff-evidence-2027-01-02.json)
 places the historical fused ghost-exchange driver with its cross-validation archive
 and indexes the D1b restart and independent T11 wall-law audit deliveries.
