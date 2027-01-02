@@ -45,7 +45,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
 from pathlib import Path
@@ -139,7 +138,7 @@ def _one_L(L: int) -> dict:
     }
 
 
-def build() -> dict:
+def build(receipt: Path = OUT_JSON) -> dict:
     rows = [_one_L(L) for L in L_LIST]
     # Cross-L consistency of the analytic reference (quadrature error check).
     s_vals = [r["s_analytic_m2_from_quadrature"] for r in rows]
@@ -175,17 +174,17 @@ def build() -> dict:
             "grows; the hard-mask WSA is reported for the absolute soft/hard gap."
         ),
     }
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_JSON, "w") as f:
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    with receipt.open("w") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
     return out
 
 
-def check() -> int:
-    if not OUT_JSON.exists():
-        print(f"FAIL: {OUT_JSON} missing; run --build first")
+def check(receipt: Path = OUT_JSON) -> int:
+    if not receipt.exists():
+        print(f"FAIL: {receipt} missing; run --build first")
         return 1
-    with open(OUT_JSON) as f:
+    with receipt.open() as f:
         d = json.load(f)
     errs = []
     if d.get("schema") != SCHEMA:
@@ -223,9 +222,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--receipt", type=Path, default=OUT_JSON,
+                    help="Write or verify this JSON receipt (default: published X363 path).")
     args = ap.parse_args()
     if args.build:
-        d = build()
+        d = build(args.receipt)
         for r in d["rows"]:
             print(f"L={r['L']:3d}  N_if_soft={r['n_if_soft']:6d}  "
                   f"WSA_soft={r['wsa_soft_m2']:.5f} m2  dev={r['dev_soft_pct_vs_S_analytic']:+.3f}%  "
@@ -233,10 +234,10 @@ def main() -> int:
                   f"in_band_soft={r['in_band_soft']}")
         print(f"s_analytic cross-L spread = {d['s_analytic_cross_L_spread_pct']:.4f}%")
         print(f"min_L_soft_in_band = {d['min_L_soft_in_band']}")
-        print(f"wrote {OUT_JSON}")
+        print(f"wrote {args.receipt}")
         return 0
     if args.check:
-        return check()
+        return check(args.receipt)
     ap.print_help()
     return 2
 

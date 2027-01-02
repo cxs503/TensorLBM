@@ -1,5 +1,5 @@
 {
-  "scope": "Historical SUBOFF wetted-area normalization proposal and subsequent X152, X153 and X157 evidence-gate audits. Two separate X153 audits share a preregistration pathname. The copy in main targets X150. The X153 audit of X152 records a different source hash, which blocks exact replay. These archival calculations do not establish stationarity or physical resistance accuracy.",
+  "scope": "Historical SUBOFF wetted-area normalization proposal and subsequent X152, X153 and X157 evidence-gate audits. Two separate X153 audits share a preregistration pathname. The copy in main targets X150. The X153 audit of X152 records a different source hash, which blocks exact replay. These archival calculations do not establish stationarity or physical resistance accuracy. X363 records the resolution dependence of the six-connected voxel wetted-area proxy, with no tested resolution inside the ±1% band.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
@@ -13,7 +13,8 @@
     "tools/suboff_accuracy/x153_test_x150_adversarial_audit.py",
     "tools/suboff_accuracy/x153_x150_adversarial_audit.py",
     "tools/suboff_accuracy/x157_test_x153_strict_gate_audit.py",
-    "tools/suboff_accuracy/x157_x153_strict_gate_audit.py"
+    "tools/suboff_accuracy/x157_x153_strict_gate_audit.py",
+    "tools/suboff_accuracy/x363_wsa_resdep.py"
   ],
   "config": [
     "docs/suboff_accuracy/X152_prereg.json",
@@ -22,6 +23,7 @@
   ],
   "documentation": [
     "docs/architecture/migrations/suboff-x150-x152-evidence-discovery-2026-12-30.json",
+    "docs/architecture/migrations/x363-and-claims-main-verification-2027-01-02.json",
     "docs/suboff_accuracy/X150_x55_normalization_repair.md",
     "docs/suboff_accuracy/X152_claim.md",
     "docs/suboff_accuracy/X152_x150_mixed_basis_audit.md",
@@ -30,7 +32,8 @@
     "docs/suboff_accuracy/X153_x152_strict_gate_audit.md",
     "docs/suboff_accuracy/X157_claim.md",
     "docs/suboff_accuracy/X157_findings.md",
-    "docs/suboff_accuracy/X157_x153_strict_gate_audit.md"
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.md",
+    "docs/suboff_accuracy/X363_wsa_resdep.md"
   ],
   "reference_files": [
     "benchmarks/LBM-SUBOFF-BENCH/case.json",
@@ -43,7 +46,8 @@
     "docs/suboff_accuracy/X152_x150_mixed_basis_audit.json",
     "docs/suboff_accuracy/X153_x150_adversarial_audit.json",
     "docs/suboff_accuracy/X153_x152_strict_gate_audit.json",
-    "docs/suboff_accuracy/X157_x153_strict_gate_audit.json"
+    "docs/suboff_accuracy/X157_x153_strict_gate_audit.json",
+    "docs/suboff_accuracy/X363_wsa_resdep.json"
   ],
   "evidence": [
     "docs/suboff_accuracy/X150_report_receipt.json",

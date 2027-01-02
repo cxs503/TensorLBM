@@ -1700,3 +1700,9 @@ The [wall-AD, T08 and SGS intake ledger](migrations/wall-ad-t08-and-sgs-intake-2
 records the byte-identical retirement of the new top-level mission claim,
 the canonical wall-law import, and the Benchmark links for the T08
 default-baseline fix and the archived short SGS derivative probes.
+
+The [X363 and main root verification ledger](migrations/x363-and-claims-main-verification-2027-01-02.json)
+records the retirement of the tracked `claims/` root on main, the preserved
+mission source snapshots, and the X363 geometry evidence in its existing
+SUBOFF Benchmark archive. The X363 runner accepts a separate receipt path
+for replay. The published evidence remains at its original paths.

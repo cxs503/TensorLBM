@@ -1,0 +1,211 @@
+{
+  "base_main": "f64eabb90f380156fe28d5718e75aba7fd6c6a8f",
+  "base_tree": "d26cac8982ff9fa985285f99991887ce86c4fd40",
+  "main_root_retirement": {
+    "pr": 4772,
+    "merge_commit": "2a900dd091608b418a6e58ac77a308596d7c591c",
+    "before_commit": "c707e3a4417a7237f5ed8dba63f01f38aebea236",
+    "before_roots": [
+      ".github",
+      "app",
+      "benchmarks",
+      "claims",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "after_roots": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "observed_main_roots": [
+      ".github",
+      "app",
+      "benchmarks",
+      "development",
+      "docs",
+      "examples",
+      "models",
+      "scripts",
+      "src",
+      "tests",
+      "tools"
+    ],
+    "observed_main_layout": "No tracked claims/ root, docs/claims/ subtree, or m37940 source backup.",
+    "moves_verified_byte_identical_on_main": [
+      {
+        "old_path": "docs/claims/theme-siteadapt-1231-0909-98.md",
+        "new_path": "development/missions/m37401/claims/theme-siteadapt-1231-0909-98.md",
+        "git_blob": "82ac50365290db1a3ac1bf4dffe5438bfda5016b",
+        "git_mode": "100644",
+        "size_bytes": 1180,
+        "sha256": "a394dbb84f4393e5a5ea67cac198be07ebc21f87f093c7693a2e6544d37719ed"
+      },
+      {
+        "old_path": "docs/claims/theme-siteadapt-0101-1200-01.md",
+        "new_path": "development/missions/m37687/claims/theme-siteadapt-0101-1200-01.md",
+        "git_blob": "55f36329ec694afa189659618f79d1daecbe7b4c",
+        "git_mode": "100644",
+        "size_bytes": 1400,
+        "sha256": "a38245abd9870d7b841f05dc8b31b336ff096d5f85a6c1dd34a995ba9feef75c"
+      },
+      {
+        "old_path": "docs/claims/theme-siteadapt-0101-0054-99.md",
+        "new_path": "development/missions/m37719/claims/theme-siteadapt-0101-0054-99.md",
+        "git_blob": "e488a0c394cdaf81da32a021b717b075b4511c00",
+        "git_mode": "100644",
+        "size_bytes": 1177,
+        "sha256": "96ab53b9ad945589796b695896f063f3456c676d353777b53e345092b075d888"
+      },
+      {
+        "old_path": "docs/claims/theme-adapp-0101-1224-54.md",
+        "new_path": "development/missions/m37883/claims/theme-adapp-0101-1224-54.md",
+        "git_blob": "5f258e19022a0718bd0332a0a2e39087bd7792b7",
+        "git_mode": "100644",
+        "size_bytes": 1279,
+        "sha256": "33597a661835d126db9f24e0f53409e349465075287c8e0c109a008ca5b5c125"
+      },
+      {
+        "old_path": "claims/theme-suboff-0101-1229-58.md",
+        "new_path": "development/missions/m37887/claims/theme-suboff-0101-1229-58.md",
+        "git_blob": "b1dafb91390b8688de14f280f43a820d7d80863e",
+        "git_mode": "100644",
+        "size_bytes": 1433,
+        "sha256": "9c061efb2fc41f4fa2b1b944b49c83a48cde63f526fa6af5e4d66f7a056e57d4"
+      },
+      {
+        "old_path": "src/tensorlbm/gemm_step.py.bak-m37940",
+        "new_path": "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940",
+        "git_blob": "7e351f10aa719d343953553a465edbb54bfaf780",
+        "git_mode": "100644",
+        "size_bytes": 65424,
+        "sha256": "74aebd30154baee10ca6265c437e9336ffdc70d20e07e18870846804786233e2"
+      },
+      {
+        "old_path": "claims/theme-adapp-0101-1738-66.md",
+        "new_path": "development/missions/m37998/claims/theme-adapp-0101-1738-66.md",
+        "git_blob": "1bbba6124ae8a0163bf24e15d6b592c3e8ce3657",
+        "git_mode": "100644",
+        "size_bytes": 1174,
+        "sha256": "b148d54e914a4d7aa34ac428221c8cd086f3b6f12c36efd4c0e678fa50f6a08b"
+      }
+    ]
+  },
+  "source_compatibility": {
+    "pr": 4775,
+    "merge_commit": "ddf4168ece0beaaedd9f1f074483c47a60dbdb32",
+    "official_package": "src/tensorlbm",
+    "compatibility_facade": "src/lbm",
+    "installed_wheel_on_base_main": {
+      "package_data": "25 tracked runtime assets matched byte for byte",
+      "gemm_collision_public_attribute_first": "passed",
+      "gemm_collision_submodule_first": "passed"
+    }
+  },
+  "x363": {
+    "intake_pr": 4796,
+    "owner": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+    "reference_case": "benchmarks/suboff_t11_wall_ratio_diagnostic_history/benchmark_case.json",
+    "reference": "X330 six-connected interface-cell convention and SP0 analytic wetted area.",
+    "missing_original": "prereg/X363.json is cited by the report and absent from the observed Git tree.",
+    "tool_dependencies": [
+      "src/tensorlbm/suboff_ad.py",
+      "src/tensorlbm/suboff_cad.py",
+      "CPU PyTorch"
+    ],
+    "compatibility": "Legacy --build and --check use the published location. Pass --receipt PATH to write or check a separate result.",
+    "scientific_acceptance": "not_evaluated",
+    "entries": [
+      {
+        "path": "tools/suboff_accuracy/x363_wsa_resdep.py",
+        "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+        "role": "source",
+        "git_blob": "f0aac85949f19c9a91d543abfc6daa995a99f651",
+        "git_mode": "100644",
+        "size_bytes": 10045,
+        "sha256": "0ba6d95eb39e0af72f02e24d7c3ab4aac6ee1b9f5252720558bd0abcb594d12e",
+        "candidate_sha256": "118d9e751006790a7c537c56c49fa546cd86216e0856bbfe1e89e90dee1f6ce8"
+      },
+      {
+        "path": "docs/suboff_accuracy/X363_wsa_resdep.md",
+        "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+        "role": "documentation",
+        "git_blob": "461c16db18fe59e73b7975b93cc9c0e7414796e5",
+        "git_mode": "100644",
+        "size_bytes": 6388,
+        "sha256": "663f5d8781c185ee7d5f9e50c0e76d09f4bc6c9d7354a3c91f367ca9391b3625",
+        "candidate_sha256": "663f5d8781c185ee7d5f9e50c0e76d09f4bc6c9d7354a3c91f367ca9391b3625"
+      },
+      {
+        "path": "docs/suboff_accuracy/X363_wsa_resdep.json",
+        "manifest": "benchmarks/suboff_resistance_normalization_archive_history/benchmark_case.json",
+        "role": "results",
+        "git_blob": "73d279b7db6022726a39186e7a03166ca714a08d",
+        "git_mode": "100644",
+        "size_bytes": 3512,
+        "sha256": "efd639f338d711ae425ef7cbd3d46fcbc538f3683055681e5b943e68024f231e",
+        "candidate_sha256": "efd639f338d711ae425ef7cbd3d46fcbc538f3683055681e5b943e68024f231e"
+      }
+    ],
+    "cpu_geometry_replay": {
+      "runtime": "Python 3.12.16, PyTorch 2.16.0+cpu, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1",
+      "commands": [
+        "python tools/suboff_accuracy/x363_wsa_resdep.py --check",
+        "python tools/suboff_accuracy/x363_wsa_resdep.py --build --receipt /tmp/X363_wsa_resdep.json",
+        "python tools/suboff_accuracy/x363_wsa_resdep.py --check --receipt /tmp/X363_wsa_resdep.json"
+      ],
+      "receipt_validation": "Both the published and fresh receipts passed the X363 arithmetic check.",
+      "fresh_receipt_sha256": "6a7106f18e9ec3a79f6a36421ab835157b22e0804aba078f221e77929f96f52d",
+      "parity": "All fields match exactly except the four floating-point v_soft_cells reductions.",
+      "max_abs_v_soft_cells_delta": 2.2737367544323206e-13,
+      "L60_soft_deviation_pct": 56.85019290729384,
+      "soft_resolutions_within_1_percent": [],
+      "solver_steps": 0
+    }
+  },
+  "remaining_roots": {
+    "app/": "Retained application directory. Launch and deployment ownership govern further placement.",
+    "models/": "Retain the published SUBOFF checkpoint pending original-data inference and downstream compatibility.",
+    "scripts/": "52 tracked files. Gallium diagnostic and its public example still refer to the missing examples/benchmark_gallium_melting.py. See m4-driver-and-ppn4-intake-2027-01-01.json for the retained entry points."
+  },
+  "ci_snapshot": {
+    "main_push_workflows": {
+      "CI": {
+        "run": 53228956930,
+        "status": "pending"
+      },
+      "Repository governance": {
+        "run": 53228956947,
+        "status": "queued"
+      },
+      "Numerical integrity (CPU)": {
+        "run": 53228956960,
+        "status": "queued"
+      },
+      "Model units": {
+        "run": 53228956968,
+        "status": "queued"
+      }
+    },
+    "open_scientific_gate": {
+      "issue": 3968,
+      "run": 53225797325,
+      "phase": "Original high-density-ratio tagged water-entry probe",
+      "outcome": "failure"
+    }
+  }
+}
