@@ -1,0 +1,96 @@
+{
+  "lane": "X42",
+  "task_key": "theme-suboff-0102-0015-58",
+  "hypothesis": "BC variant changes tail-window C_T by < 2% relative",
+  "falsification_condition": "Any pairwise BC difference > 2% relative",
+  "config": {
+    "L": 12,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "eps": 0.5,
+    "steps": 200,
+    "tau": 0.50216,
+    "device": "cpu",
+    "dtype": "float64",
+    "init": "rest",
+    "solver": "gemm"
+  },
+  "arm_results": {
+    "A_eq_copy": {
+      "fx": 0.13433733007777748,
+      "fy": -0.0011791119685051754,
+      "fz": -0.0011791119685051754,
+      "elapsed_s": 30.95479464530945,
+      "n_steps": 200,
+      "C_T": 1.374771741489573
+    },
+    "D_zouhe_convective": {
+      "fx": 0.12237940047570905,
+      "fy": 0.002334768568371004,
+      "fz": 0.0023347685683781094,
+      "elapsed_s": 38.79220914840698,
+      "n_steps": 200,
+      "C_T": 1.2523975384729775
+    },
+    "B_zouhe_copy": {
+      "fx": 0.12391262508816459,
+      "fy": 0.0019615936090611186,
+      "fz": 0.001961593609063783,
+      "elapsed_s": 28.418623447418213,
+      "n_steps": 200,
+      "C_T": 1.268088142635944
+    },
+    "C_eq_convective": {
+      "fx": 0.13282198785958865,
+      "fy": -0.0007979321083269042,
+      "fz": -0.000797932108335786,
+      "elapsed_s": 32.7017617225647,
+      "n_steps": 200,
+      "C_T": 1.3592641408915414
+    }
+  },
+  "pairwise_differences": {
+    "A_eq_copy_vs_B_zouhe_copy": {
+      "c1": 1.374771741489573,
+      "c2": 1.268088142635944,
+      "rel_diff_pct": 7.760095413223776,
+      "falsifies": true
+    },
+    "A_eq_copy_vs_C_eq_convective": {
+      "c1": 1.374771741489573,
+      "c2": 1.3592641408915414,
+      "rel_diff_pct": 1.128012755137745,
+      "falsifies": false
+    },
+    "A_eq_copy_vs_D_zouhe_convective": {
+      "c1": 1.374771741489573,
+      "c2": 1.2523975384729775,
+      "rel_diff_pct": 8.901419728339947,
+      "falsifies": true
+    },
+    "B_zouhe_copy_vs_C_eq_convective": {
+      "c1": 1.268088142635944,
+      "c2": 1.3592641408915414,
+      "rel_diff_pct": 7.190036338173778,
+      "falsifies": true
+    },
+    "B_zouhe_copy_vs_D_zouhe_convective": {
+      "c1": 1.268088142635944,
+      "c2": 1.2523975384729775,
+      "rel_diff_pct": 1.2373433387959016,
+      "falsifies": false
+    },
+    "C_eq_convective_vs_D_zouhe_convective": {
+      "c1": 1.3592641408915414,
+      "c2": 1.2523975384729775,
+      "rel_diff_pct": 7.862092378047289,
+      "falsifies": true
+    }
+  },
+  "max_rel_diff_pct": 8.901419728339947,
+  "hypothesis_falsified": true,
+  "verdict": "FALSIFIED",
+  "date": "2027-01-02T09:21:51Z",
+  "note": "Container execution only (L=12, 200 steps/arm) due to queue gate closure and 120s timeout. X42 hypothesis falsified: max pairwise rel diff 8.90% >> 2%."
+}
