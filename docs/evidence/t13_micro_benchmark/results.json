@@ -1,0 +1,59 @@
+{
+  "task_key": "theme-adapp-0101-1244-61",
+  "schema": "tensorlbm.t13-micro-benchmark/v1",
+  "L": 6,
+  "n_steps": 20,
+  "max_wall_s": 10.0,
+  "grad_rel_tol": 1e-06,
+  "arms": {
+    "fp64": {
+      "backward_precision": "float64",
+      "fwd_s": 0.771156057715416,
+      "grads": {
+        "l_over_d_mult": -25.362701815193994,
+        "nose_len_mult": -1.2333190255967392,
+        "stern_len_mult": -3.0314321309041254,
+        "r_over_l": 10.097272362623514
+      },
+      "performance_pass": true
+    },
+    "fp32": {
+      "backward_precision": "float32",
+      "fwd_s": 0.7636404596269131,
+      "grads": {
+        "l_over_d_mult": -25.362696776071903,
+        "nose_len_mult": -1.2333186185007854,
+        "stern_len_mult": -3.031430971405763,
+        "r_over_l": 10.09726546797349
+      },
+      "performance_pass": true
+    }
+  },
+  "consistency": {
+    "l_over_d_mult": {
+      "fp64": -25.362701815193994,
+      "fp32": -25.362696776071903,
+      "rel_error": 1.986823851411612e-07,
+      "pass": true
+    },
+    "nose_len_mult": {
+      "fp64": -1.2333190255967392,
+      "fp32": -1.2333186185007854,
+      "rel_error": 3.300816296408478e-07,
+      "pass": true
+    },
+    "stern_len_mult": {
+      "fp64": -3.0314321309041254,
+      "fp32": -3.031430971405763,
+      "rel_error": 3.824919419559802e-07,
+      "pass": true
+    },
+    "r_over_l": {
+      "fp64": 10.097272362623514,
+      "fp32": 10.09726546797349,
+      "rel_error": 6.828230215674578e-07,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}
