@@ -27,6 +27,7 @@ numbers.  Container CPU only; no remote, no GPU.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -102,6 +103,14 @@ def _run_arm(arm: dict) -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=Path("outputs/suboff_ad/m38130_bf16_verdict.json"),
+        help="destination for the fresh verdict",
+    )
+    args = parser.parse_args()
     arms = [_run_arm(a) for a in ARMS]
     overall = max(a["arm_worst_rel_err"] for a in arms)
     all_within = all(a["within_bound"] for a in arms)
@@ -136,8 +145,8 @@ def main() -> int:
             "only production collide_bgk_gemm / collide_bgk_gemm_mixed called"
         ),
     }
-    here = Path(__file__).resolve().parent
-    (here / "theme-siteadapt-0102-0311-84_verdict.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
     return 0 if verdict == "PASS" else 1
 
