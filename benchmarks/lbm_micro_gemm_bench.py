@@ -130,7 +130,10 @@ def generate_report(regression: list[dict], output_path: str) -> None:
 
 def main():
     parser = argparse.ArgumentParser(description="LBM Micro GEMM Benchmark")
-    parser.add_argument("--baseline", default="baseline.json", help="Baseline JSON file")
+    # Default baseline resolves relative to this script so the committed
+    # benchmarks/baseline.json is found regardless of the invocation CWD.
+    _default_baseline = str(Path(__file__).resolve().parent / "baseline.json")
+    parser.add_argument("--baseline", default=_default_baseline, help="Baseline JSON file")
     parser.add_argument("--output", default="results.json", help="Output JSON file")
     args = parser.parse_args()
 
