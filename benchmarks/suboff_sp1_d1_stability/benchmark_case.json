@@ -1,5 +1,5 @@
 {
-  "scope": "SP1-D1 archive replay of the two-flow-through SUBOFF ROI kinetic-energy stability gate. The corrected verdict is an analysis regression result.",
+  "scope": "SP1-D1 archive replay of the two-flow-through SUBOFF ROI kinetic-energy stability gate. The corrected verdict is an analysis regression result. D1b adds the archived checkpoint/restart audit. Its reported L=16 and L=30 windows leave the original step-1870 stitch mechanism unresolved.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "archive_replay_completed": true,
@@ -10,20 +10,30 @@
   },
   "source": [
     "tools/suboff_accuracy/sp1_d1_analysis.py",
-    "tools/suboff_accuracy/sp1_d1_run.py"
+    "tools/suboff_accuracy/sp1_d1_run.py",
+    "tools/suboff_accuracy/sp1_d1b_restart.py",
+    "tools/suboff_accuracy/sp1_d1b_run.py",
+    "tools/suboff_accuracy/sp1_d1b_test_arms.py",
+    "tools/suboff_accuracy/sp1_d1b_test_restart.py",
+    "tools/suboff_accuracy/sp1_d1b_test_stitch.py"
   ],
   "config": [
-    "docs/suboff_accuracy/SP1_prereg.json"
+    "docs/suboff_accuracy/SP1_prereg.json",
+    "docs/suboff_accuracy/SP1_D1b_prereg.json"
   ],
   "documentation": [
     "docs/suboff_accuracy/X310_sp1_d1_gate_audit.md",
-    "docs/suboff_accuracy/SP1_D1_results.md"
+    "docs/suboff_accuracy/SP1_D1_results.md",
+    "docs/suboff_accuracy/SP1_D1b_results.md",
+    "docs/architecture/migrations/mpi-ghost-driver-and-suboff-evidence-2027-01-02.json"
   ],
   "reference_files": [
     "docs/suboff_accuracy/SP1_D1_results.json"
   ],
   "results": [
-    "benchmarks/suboff_sp1_d1_stability/archive_replay.json"
+    "benchmarks/suboff_sp1_d1_stability/archive_replay.json",
+    "docs/suboff_accuracy/SP1_D1b_results.json",
+    "docs/suboff_accuracy/SP1_D1b_restart_tables.json"
   ],
   "evidence": [
     "docs/suboff_accuracy/X310_sp1_d1_gate_audit_series.json",
@@ -62,6 +72,9 @@
     "docs/suboff_accuracy/SP1_data/D1_B2_j03.json",
     "docs/suboff_accuracy/SP1_data/D1_B2_j04.json",
     "docs/suboff_accuracy/SP1_data/D1_B2_j05.json",
-    "docs/suboff_accuracy/SP1_data/D1_B2_j06.json"
+    "docs/suboff_accuracy/SP1_data/D1_B2_j06.json",
+    "docs/suboff_accuracy/SP1_data/D1b_inseat_B.json",
+    "docs/suboff_accuracy/SP1_data/D1b_inseat_F.json",
+    "docs/suboff_accuracy/SP1_data/D1b_inseat_F_t4_threads.json"
   ]
 }

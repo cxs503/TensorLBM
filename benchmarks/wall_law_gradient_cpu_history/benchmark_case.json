@@ -1,23 +1,33 @@
 {
-  "scope": "Archived wall-law derivative comparison; no physical drag validation. T11 exercises local wall-law derivatives with a canonical tensorlbm import. It does not establish a wall-parameter gradient of the SUBOFF drag objective.",
+  "scope": "Archived wall-law derivative comparison; no physical drag validation. T11 exercises local wall-law derivatives with a canonical tensorlbm import. It does not establish a wall-parameter gradient of the SUBOFF drag objective. The m38131 audit separately records independent analytic IFT agreement, finite-difference floor limitations, and the merged-kit diagnostic for T11.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
   "source": [
     "tools/theme_adapp_1229_1609_68_wall_law_grad_probe.py",
     "tests/test_theme_adapp_1229_1609_68_wall_law_grad_probe.py",
-    "tests/test-theme-adapp-0101-1738-66_wall_param_ad.py"
+    "tests/test-theme-adapp-0101-1738-66_wall_param_ad.py",
+    "tools/theme-adapp-0102-0357-85_analytic_ift_reference.py",
+    "tools/theme-adapp-0102-0357-85_merged_kit_margin.py",
+    "tools/theme-adapp-0102-0357-85_verify_wall_param_ad.py"
   ],
   "config": [],
   "documentation": [
-    "docs/theme_adapp_1229_1609_68/report.md"
+    "docs/theme_adapp_1229_1609_68/report.md",
+    "docs/evidence/theme-adapp-0102-0357-85/report.md",
+    "docs/architecture/migrations/mpi-ghost-driver-and-suboff-evidence-2027-01-02.json"
   ],
   "reference_files": [],
   "results": [
-    "docs/theme_adapp_1229_1609_68/results.json"
+    "docs/theme_adapp_1229_1609_68/results.json",
+    "docs/evidence/theme-adapp-0102-0357-85/results.json",
+    "docs/evidence/theme-adapp-0102-0357-85/results_analytic_ift.json",
+    "docs/evidence/theme-adapp-0102-0357-85/verdict.json"
   ],
   "evidence": [
     "docs/theme_adapp_1229_1609_68/table.md",
-    "development/missions/m37998/claims/theme-adapp-0101-1738-66.md"
+    "development/missions/m37998/claims/theme-adapp-0101-1738-66.md",
+    "docs/evidence/theme-adapp-0102-0357-85/diagnostic_merged_kit_margin.json",
+    "docs/evidence/theme-adapp-0102-0357-85/ad_vs_fd_convergence.png"
   ]
 }

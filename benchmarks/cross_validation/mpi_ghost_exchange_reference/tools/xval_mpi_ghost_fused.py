@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED campaign.
 
-Usage:  PYTHONPATH=src python scripts/xval_mpi_ghost_fused.py [--out DIR]
+Usage:  PYTHONPATH=src python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_mpi_ghost_fused.py [--out DIR]
 
 Runs the predeclared matrix (see
 ``benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json``), writes
@@ -12,27 +12,59 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
+from pathlib import Path
 
 import torch
 
 from tensorlbm.xval_mpi_ghost_fused.campaign import ARMS, run_config, write_artifacts
 from tensorlbm.xval_mpi_ghost_fused.case import TGV
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_OUT = os.path.join(ROOT, "xval", "XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED")
+ROOT = Path(__file__).resolve().parents[4]
+DEFAULT_OUT = str(ROOT / "outputs" / "mpi-ghost-fused")
 
 MATRIX = [
-    {"tag": "n64_r2", "n": 64, "ranks": 2, "steps": 400, "dtype": "float32", "u0": 0.04, "tau": 0.65,
-     "checkpoints": [100, 200, 300, 400]},
-    {"tag": "n64_r4", "n": 64, "ranks": 4, "steps": 400, "dtype": "float32", "u0": 0.04, "tau": 0.65,
-     "checkpoints": [400]},
-    {"tag": "n32_r2", "n": 32, "ranks": 2, "steps": 200, "dtype": "float32", "u0": 0.04, "tau": 0.65,
-     "checkpoints": [200]},
-    {"tag": "n32_r2_f64", "n": 32, "ranks": 2, "steps": 100, "dtype": "float64", "u0": 0.04, "tau": 0.65,
-     "checkpoints": [100]},
+    {
+        "tag": "n64_r2",
+        "n": 64,
+        "ranks": 2,
+        "steps": 400,
+        "dtype": "float32",
+        "u0": 0.04,
+        "tau": 0.65,
+        "checkpoints": [100, 200, 300, 400],
+    },
+    {
+        "tag": "n64_r4",
+        "n": 64,
+        "ranks": 4,
+        "steps": 400,
+        "dtype": "float32",
+        "u0": 0.04,
+        "tau": 0.65,
+        "checkpoints": [400],
+    },
+    {
+        "tag": "n32_r2",
+        "n": 32,
+        "ranks": 2,
+        "steps": 200,
+        "dtype": "float32",
+        "u0": 0.04,
+        "tau": 0.65,
+        "checkpoints": [200],
+    },
+    {
+        "tag": "n32_r2_f64",
+        "n": 32,
+        "ranks": 2,
+        "steps": 100,
+        "dtype": "float64",
+        "u0": 0.04,
+        "tau": 0.65,
+        "checkpoints": [100],
+    },
 ]
 
 
@@ -57,9 +89,15 @@ def make_figures(results, out_dir: str) -> list[str]:
         # U0 sqrt(3/8): that constant belongs to a different normalisation.
         analytic = [case.decay(t) * case.u0 * 0.5 for t in steps]
         fig, ax = plt.subplots(figsize=(6.0, 4.2))
-        ax.plot(steps, [result["serial"]["series"][str(t)] for t in steps], "o-", label="monolithic")
-        ax.plot(steps, [result["arms"]["selective_persistent"]["series"][str(t)] for t in steps],
-                "x--", label="decomposed, selective exchange")
+        ax.plot(
+            steps, [result["serial"]["series"][str(t)] for t in steps], "o-", label="monolithic"
+        )
+        ax.plot(
+            steps,
+            [result["arms"]["selective_persistent"]["series"][str(t)] for t in steps],
+            "x--",
+            label="decomposed, selective exchange",
+        )
         ax.plot(steps, analytic, "k:", label=r"analytic $U_0/2\,e^{-3\nu k^2 t}$")
         ax.set_xlabel("lattice step $t$")
         ax.set_ylabel(r"$\|u\|_2 / n^{3/2}$")
@@ -82,8 +120,13 @@ def make_figures(results, out_dir: str) -> list[str]:
             positions = [i + 0.18 * (offset - 1.5) for i in range(len(labels))]
             ax.bar(positions, values, width=0.17, label=tag)
         for level, style in ((15.0, "r-"), (5.0, "orange"), (3.0, "g--")):
-            ax.axhline(level, color=style[0], linestyle=style[1:], linewidth=1.2,
-                       label=f"{level:g}% ({'owner band' if level == 15.0 else 'target'})")
+            ax.axhline(
+                level,
+                color=style[0],
+                linestyle=style[1:],
+                linewidth=1.2,
+                label=f"{level:g}% ({'owner band' if level == 15.0 else 'target'})",
+            )
         ax.set_yscale("log")
         ax.set_xticks(range(len(labels)))
         ax.set_xticklabels(labels, rotation=15)
@@ -157,8 +200,10 @@ def main() -> int:
     for cfg in MATRIX:
         if args.only and cfg["tag"] not in args.only:
             continue
-        print(f"[campaign] {cfg['tag']}: n={cfg['n']} ranks={cfg['ranks']} steps={cfg['steps']} {cfg['dtype']}",
-              flush=True)
+        print(
+            f"[campaign] {cfg['tag']}: n={cfg['n']} ranks={cfg['ranks']} steps={cfg['steps']} {cfg['dtype']}",
+            flush=True,
+        )
         results.append(run_config(cfg, args.out))
     write_artifacts(results, args.out)
     figures = make_figures(results, args.out)

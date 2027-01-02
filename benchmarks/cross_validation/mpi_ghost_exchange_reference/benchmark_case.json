@@ -1,5 +1,5 @@
 {
-  "scope": "Historical MPI ghost exchange and selective-ghost/TGV reference correction. The tracked R3 n32_r2 result is archived separately from earlier results. The R3 test run is partial in this environment. Full native MPI and scientific acceptance are unevaluated.",
+  "scope": "Historical MPI ghost exchange and selective-ghost/TGV reference correction. The tracked R3 n32_r2 result is archived separately from earlier results. The R3 test run is partial in this environment. Full native MPI and scientific acceptance are unevaluated. The original fused-campaign CLI is colocated with the case. Offline rendering was checked against the preserved n64_r2 receipt.",
   "criteria": {
     "historical_original_protocol": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json",
     "historical_correction_protocol": "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/predeclared.json",
@@ -16,7 +16,8 @@
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/make_artifacts.py",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-R2-SELECTIVE-GHOST-3DTGV/run_xval.py",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_tgv_reference_audit.py",
-    "development/audit/m17995/emit_xval_report.py"
+    "development/audit/m17995/emit_xval_report.py",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_mpi_ghost_fused.py"
   ],
   "config": [
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/predeclared.json",
@@ -33,7 +34,9 @@
     "docs/reports/m18817_audit_m18798.md",
     "development/audit/m18155/README.md",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REPORT_R3.md",
-    "development/audit/m17995/README.md"
+    "development/audit/m17995/README.md",
+    "benchmarks/cross_validation/mpi_ghost_exchange_reference/README.md",
+    "docs/architecture/migrations/mpi-ghost-driver-and-suboff-evidence-2027-01-02.json"
   ],
   "reference_files": [
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/REFERENCE_AUDIT.md",
@@ -75,7 +78,7 @@
     "docs/architecture/migrations/mpi-ghost-r3-evidence-placement-2026-12-02.json",
     "docs/architecture/migrations/mpi-ghost-r2-evidence-placement-2026-12-04.json",
     "docs/architecture/migrations/mpi-ghost-r2-case-tools-2026-12-12.json",
-              "docs/architecture/migrations/mpi-ghost-r2-post-xval-compatibility-2026-12-19.json",
+    "docs/architecture/migrations/mpi-ghost-r2-post-xval-compatibility-2026-12-19.json",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/run_xval.py.txt",
     "benchmarks/cross_validation/mpi_ghost_exchange_reference/evidence/m18798-r2/tool_snapshots/make_artifacts.py.txt",
     "docs/architecture/migrations/mpi-tgv-reference-audit-placement-2026-12-13.json",
