@@ -1,0 +1,190 @@
+{
+  "task_key": "theme-adapp-0102-1448-78",
+  "config": {
+    "L": 12.0,
+    "n_steps": 20,
+    "dtype": "float64",
+    "solver": "gemm",
+    "form": "split",
+    "re": 1000.0,
+    "u_in": 0.06,
+    "epsilon": 0.5,
+    "grid": [
+      72,
+      25,
+      25
+    ],
+    "ref": {
+      "S_ref": 1.0,
+      "V0": 1.0,
+      "lam": 0.0
+    },
+    "h_rels": [
+      0.01,
+      0.001,
+      0.0001
+    ],
+    "gate_rel_err": 0.0001
+  },
+  "objective": {
+    "J_at_re0": 649.8732027996925
+  },
+  "rows": [
+    {
+      "param": "r_over_l",
+      "kind": "geometry",
+      "base": 0.058343057176196034,
+      "ad_grad": 3443.2046694218507,
+      "fd_scan": [
+        {
+          "h_rel": 0.01,
+          "fd_grad": 3443.2224862264534
+        },
+        {
+          "h_rel": 0.001,
+          "fd_grad": 3443.204849188024
+        },
+        {
+          "h_rel": 0.0001,
+          "fd_grad": 3443.204671165597
+        }
+      ],
+      "richardson_ratios": [
+        99.07200303747267
+      ],
+      "h_small": 0.0001,
+      "fd_small": 3443.204671165597,
+      "rel_err": 5.064312518867885e-10,
+      "score": 200.88708689742418,
+      "rank": 2
+    },
+    {
+      "param": "l_over_d_mult",
+      "kind": "geometry",
+      "base": 1.0,
+      "ad_grad": -284.02778290594495,
+      "fd_scan": [
+        {
+          "h_rel": 0.01,
+          "fd_grad": -284.0855726486325
+        },
+        {
+          "h_rel": 0.001,
+          "fd_grad": -284.0283411035216
+        },
+        {
+          "h_rel": 0.0001,
+          "fd_grad": -284.02782556383954
+        }
+      ],
+      "richardson_ratios": [
+        111.01288048805498
+      ],
+      "h_small": 0.0001,
+      "fd_small": -284.02782556383954,
+      "rel_err": 1.501891390801213e-07,
+      "score": 284.02778290594495,
+      "rank": 1
+    },
+    {
+      "param": "nose_len_mult",
+      "kind": "geometry",
+      "base": 1.0,
+      "ad_grad": -9.267229768388217,
+      "fd_scan": [
+        {
+          "h_rel": 0.01,
+          "fd_grad": -9.26638310427279
+        },
+        {
+          "h_rel": 0.001,
+          "fd_grad": -9.267221302593498
+        },
+        {
+          "h_rel": 0.0001,
+          "fd_grad": -9.267229686429346
+        }
+      ],
+      "richardson_ratios": [
+        99.97790223065971
+      ],
+      "h_small": 0.0001,
+      "fd_small": -9.267229686429346,
+      "rel_err": 8.843945141940183e-09,
+      "score": 9.267229768388217,
+      "rank": 4
+    },
+    {
+      "param": "stern_len_mult",
+      "kind": "geometry",
+      "base": 1.0,
+      "ad_grad": -23.74390119058229,
+      "fd_scan": [
+        {
+          "h_rel": 0.01,
+          "fd_grad": -23.757650808369135
+        },
+        {
+          "h_rel": 0.001,
+          "fd_grad": -23.744038424808878
+        },
+        {
+          "h_rel": 0.0001,
+          "fd_grad": -23.74390256420611
+        }
+      ],
+      "richardson_ratios": [
+        100.19375214689018
+      ],
+      "h_small": 0.0001,
+      "fd_small": -23.74390256420611,
+      "rel_err": 5.7851644951630134e-08,
+      "score": 23.74390119058229,
+      "rank": 3
+    },
+    {
+      "param": "re",
+      "kind": "flow",
+      "base": 1000.0,
+      "ad_grad": -0.0020739080730769045,
+      "fd_scan": [
+        {
+          "h_rel": 0.01,
+          "fd_grad": -0.002074113862232707
+        },
+        {
+          "h_rel": 0.001,
+          "fd_grad": -0.002073910130434342
+        },
+        {
+          "h_rel": 0.0001,
+          "fd_grad": -0.002073908088959797
+        }
+      ],
+      "richardson_ratios": [
+        99.79639416375086
+      ],
+      "h_small": 0.0001,
+      "fd_small": -0.002073908088959797,
+      "rel_err": 7.658436138941003e-09,
+      "score": 2.0739080730769044,
+      "rank": 5
+    }
+  ],
+  "ranking": [
+    "l_over_d_mult",
+    "r_over_l",
+    "stern_len_mult",
+    "nose_len_mult",
+    "re"
+  ],
+  "verdict": {
+    "n_params": 5,
+    "all_ad_finite": true,
+    "max_ad_fd_rel_err": 1.501891390801213e-07,
+    "ad_fd_ok": true,
+    "h2_convergence_ok": true,
+    "re_s": 24.7147958278656,
+    "geom_s": 72.39419322088361
+  }
+}
