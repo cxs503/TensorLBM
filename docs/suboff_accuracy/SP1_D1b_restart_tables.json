@@ -1,0 +1,72 @@
+{
+  "schema": "suboff-accuracy/sp1-d1b-restart-tables/v1",
+  "generated_utc": "2027-01-02T01:00:00Z",
+  "inseat_l16": {
+    "F": {
+      "continuous_vs_new_process": {
+        "matched_steps": 20,
+        "step_window": [61, 80],
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "continuous_vs_same_process": {
+        "matched_steps": 20,
+        "step_window": [61, 80],
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    },
+    "B": {
+      "continuous_vs_new_process": {
+        "matched_steps": 20,
+        "step_window": [61, 80],
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "continuous_vs_same_process": {
+        "matched_steps": 20,
+        "step_window": [61, 80],
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    }
+  },
+  "remote_l30": {
+    "F": {
+      "comparison_vs_ref_run1": {
+        "matched_steps": 100,
+        "step_window": [601, 700],
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "comparison_vs_ref_run2": {
+        "matched_steps": 100,
+        "step_window": [601, 700],
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    },
+    "B": {
+      "comparison_vs_ref_run1": {
+        "matched_steps": 100,
+        "step_window": [601, 700],
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "comparison_vs_ref_run2": {
+        "matched_steps": 100,
+        "step_window": [601, 700],
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    }
+  }
+}
