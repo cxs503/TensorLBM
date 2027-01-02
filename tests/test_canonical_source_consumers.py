@@ -48,11 +48,25 @@ class CanonicalSourceConsumerTests(unittest.TestCase):
             ast.parse(source, filename=str(path))
 
     def test_ci_runs_canonical_assertions_without_archived_working_directory(self) -> None:
+        coverage_ledger = LEDGER.with_name("suboff-x380-sme-t07-intake-2027-01-02.json")
+        diagnostic = json.loads(coverage_ledger.read_bytes())["ci_coverage_diagnostics"]
         for row in self.ledger["ci_consumers"]:
             path = ROOT / row["path"]
-            text = path.read_text(encoding="utf-8")
-            self.assertEqual(_sha256(path), row["candidate_sha256"])
-            self.assertEqual(len(path.read_bytes()), row["candidate_bytes"])
+            content = path.read_bytes()
+            text = content.decode("utf-8")
+            if row["path"] == diagnostic["path"]:
+                # Permit only the recorded coverage logging edit and keep the original pin.
+                self.assertEqual(
+                    hashlib.sha256(content).hexdigest(), diagnostic["candidate_sha256"]
+                )
+                self.assertEqual(len(content), diagnostic["candidate_bytes"])
+                self.assertEqual(diagnostic["previous_sha256"], row["candidate_sha256"])
+                self.assertEqual(diagnostic["previous_bytes"], row["candidate_bytes"])
+                command = diagnostic["after"].encode()
+                self.assertEqual(content.count(command), 1)
+                content = content.replace(command, diagnostic["before"].encode(), 1)
+            self.assertEqual(hashlib.sha256(content).hexdigest(), row["candidate_sha256"])
+            self.assertEqual(len(content), row["candidate_bytes"])
             self.assertNotIn(row["old_working_directory"], text)
             self.assertIn("Run canonical cross-validation assertions", text)
             self.assertIn(f"python -m pytest -q {row['test']}", text)

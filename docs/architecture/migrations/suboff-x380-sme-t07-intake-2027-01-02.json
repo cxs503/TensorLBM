@@ -440,5 +440,15 @@
   "compatibility": "The mission claims move to their respective development archives. X380 and T07 original evidence and all delivered test and tool paths remain addressable. The X380 run and fit commands write under docs/suboff_accuracy. The archived results were checked without invoking those commands.",
   "scientific_acceptance": "not_evaluated",
   "latest_observed_main": "d996476756f86e3bc511aae52a128e6a49e7f7ce",
-  "latest_observed_main_tree": "3af4db53280c3ee6cbe1dc5226e3146e3bb41380"
+  "latest_observed_main_tree": "3af4db53280c3ee6cbe1dc5226e3146e3bb41380",
+  "ci_coverage_diagnostics": {
+    "path": ".github/workflows/ci.yml",
+    "before": "python -m pytest -q ${{ steps.scope.outputs.args }}",
+    "after": "python -m pytest -v ${{ steps.scope.outputs.args }}",
+    "previous_sha256": "4d7309f7c8676aae527d56266fe1c1a19668a527a191c485f3a8608e7bd3fcb0",
+    "previous_bytes": 14613,
+    "candidate_sha256": "75c1f1a0378fc154c559bf489aa73cc6887c261c1eb1b7fc790d20e503a06f28",
+    "candidate_bytes": 14613,
+    "scope": "Print a pytest node ID and status per test in the main coverage step. The test selection, timeouts, failure exit, and artifact paths are unchanged."
+  }
 }
