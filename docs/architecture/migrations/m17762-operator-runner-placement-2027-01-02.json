@@ -1,0 +1,101 @@
+{
+  "observed_main": "f64eabb90f380156fe28d5718e75aba7fd6c6a8f",
+  "observed_main_tree": "d26cac8982ff9fa985285f99991887ce86c4fd40",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_files_before": 52,
+  "scripts_tracked_files_after": 51,
+  "runner": {
+    "old_path": "scripts/xval_m17762_free_energy_ch_core.py",
+    "new_path": "benchmarks/cross_validation/free_energy_ch_core_history/xval_m17762_free_energy_ch_core.py",
+    "git_mode": "100644",
+    "original_git_blob": "43ae24415a3155d6df7da2129ec7e21cf1d95fcf",
+    "original_sha256": "6a3e11b5b5f9265e5de2b9ab67b079cfd489330237482f4b88a801b796577b19",
+    "new_sha256": "6e628c36282f37b53292ab6f1bc7157e7a53c4d3f4ef7b31b8e5166191c8fafa",
+    "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/f64eabb90f380156fe28d5718e75aba7fd6c6a8f/scripts/xval_m17762_free_energy_ch_core.py",
+    "new_git_blob": "affe9ba1e8d26b8fe0454fe8142d1c7a7207f638"
+  },
+  "owner": "benchmarks/cross_validation/free_energy_ch_core_history/benchmark_case.json",
+  "reference": {
+    "upstream": "ebinan92/Fingering_dynamics",
+    "revision": "150a5739e320498c6ecf22ba31ab9ebc57130462",
+    "retrieval": "GitHub file contents at the immutable revision. The runner read a file-only snapshot, so its local git commit probe was empty.",
+    "files": {
+      "fingering_periodic.py": {
+        "sha256": "d3789463b1b63ee154d5a653ea5f0f605a89bec30feb443810461d5c0ac11f72",
+        "size_bytes": 22583,
+        "matches_historical_receipt": true
+      },
+      "fingering.py": {
+        "sha256": "69c8c6ba039bb19c806336202010016549606069c21d640a3fdf399aa72d0066",
+        "size_bytes": 26857,
+        "matches_historical_receipt": true
+      },
+      "create_block.py": {
+        "sha256": "ad306a892853f55a842770cbcbcb46ad17130d418f95e278d7fe49e82c2d246c",
+        "size_bytes": 17321,
+        "matches_historical_receipt": true
+      },
+      "bounce_back.py": {
+        "sha256": "6ebd6f42a06da110a3742a3b447c143706d3a3037f07255f374a0eb974961887",
+        "size_bytes": 8033
+      }
+    }
+  },
+  "compatibility": {
+    "canonical_import": "src/tensorlbm from the checkout containing the driver",
+    "public_invocation": "python benchmarks/cross_validation/free_energy_ch_core_history/xval_m17762_free_energy_ch_core.py --oss-root /path/to/Fingering_dynamics --out outputs/m17762-operators --quick --parts A",
+    "runtime_dependencies": [
+      "Python",
+      "PyTorch",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "OpenCV"
+    ],
+    "unchanged_default_output": "artifacts/xval_m17762/",
+    "path_edits": "The command in the docstring and checkout ancestor are the only changes to the moved file. Reversing both restores all original bytes.",
+    "help": "Old and new help text match after command-path and whitespace normalization.",
+    "part_a": {
+      "grid_sizes": [
+        16,
+        32,
+        64
+      ],
+      "match": "Complete receipts match after removing only the time stamp.",
+      "canonical_operator_payload_sha256": "b92d732888a9a1e45c4773faa9506e5dcf0026d09f6989fa597b993b79cec13a",
+      "maximum_absolute_metric_delta": 0.0,
+      "solver_steps": 0
+    },
+    "historical_docs_and_receipts": "Historical audit records stay at their stable URLs. The legacy source URL pins the original commit."
+  },
+  "retained_roots": {
+    "scripts/": "Keep unresolved original dependencies and active launchers. The Gallium examples still import the missing benchmark_gallium_melting.",
+    "models/": "Published checkpoint stays at its existing path pending original-data inference and downstream verification."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

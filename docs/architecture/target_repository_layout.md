@@ -904,6 +904,10 @@ maintained commands and records original file hashes plus callable-AST equivalen
 The `scripts/` root remains pending owner-by-owner compatibility review;
 this static placement does not claim a new scientific replay.
 
+The [m17762 Cahn–Hilliard runner placement ledger](migrations/m17762-operator-runner-placement-2027-01-02.json)
+places the historical runner with its existing cross-validation case and records
+the exact pinned upstream inputs and reduced operator output parity.
+
 The [ISO8 wall-normal XVAL driver placement ledger](migrations/iso8-wall-normal-xval-placement-2026-12-20.json)
 places the compiled-reference harness with its cross-validation case, updates
 the maintained report and test hint, and preserves the original board-audit

@@ -1983,6 +1983,10 @@ class RepositoryReportMigrationTests(unittest.TestCase):
         )
         cases = {c["id"]: c for c in json.loads(raw)["cases"]}
         self.assertEqual(len(ledger["case_groups"]), 4)
+        placement_path = LEDGER_PATH.parent / "m17762-operator-runner-placement-2027-01-02.json"
+        placement = json.loads(placement_path.read_text())
+        runner = placement["runner"]
+        old_path, new_path = runner["old_path"], runner["new_path"]
         for group in ledger["case_groups"]:
             record = cases[group["case_id"]]
             self.assertEqual(record["current_acceptance"], "not_evaluated")
@@ -1996,15 +2000,46 @@ class RepositoryReportMigrationTests(unittest.TestCase):
                 + variant["results"]
                 + variant["evidence"]
             )
-            self.assertTrue({f["path"] for f in group["assets"]} <= declared)
+            self.assertTrue(
+                {new_path if f["path"] == old_path else f["path"] for f in group["assets"]} <= declared
+            )
             for fp in group["assets"]:
+                if fp["path"] == old_path:
+                    self.assertEqual(group["manifest"], placement["owner"])
+                    self.assertIn(new_path, variant["source"])
+                    self.assertFalse(
+                        subprocess.check_output(["git", "ls-files", "--", old_path], cwd=REPO)
+                    )
+                    relocated = (REPO / new_path).read_bytes()
+                    self.assertEqual(hashlib.sha256(relocated).hexdigest(), runner["new_sha256"])
+                    prefix = b"REPO_ROOT = pathlib.Path(__file__).resolve().parents["
+                    restored = relocated.replace(new_path.encode(), old_path.encode()).replace(
+                        prefix + b"3]", prefix + b"1]"
+                    )
+                    self.assertEqual(len(restored), fp["size_bytes"])
+                    self.assertEqual(hashlib.sha256(restored).hexdigest(), fp["sha256"])
+                    self.assertEqual(runner["original_git_blob"], fp["original_git_blob"])
+                    mode, blob = subprocess.check_output(
+                        ["git", "ls-files", "-s", "--", new_path], cwd=REPO, text=True
+                    ).split()[:2]
+                    self.assertEqual((mode, blob), (fp["git_mode"], runner["new_git_blob"]))
+                    continue
                 self.assert_fingerprint(REPO / fp["path"], fp["sha256"], fp["size_bytes"])
                 mode, blob = subprocess.check_output(
                     ["git", "ls-files", "-s", "--", fp["path"]], cwd=REPO, text=True
                 ).split()[:2]
                 self.assertEqual((mode, blob), (fp["git_mode"], fp["original_git_blob"]))
             readme = (REPO / group["manifest"]).with_name("README.md")
-            for link in re.findall(r"\]\(([^)]+)\)", readme.read_text()):
+            links = re.findall(r"\]\(([^)]+)\)", readme.read_text())
+            if group["manifest"] == placement["owner"]:
+                reference = placement["reference"]
+                external = {
+                    runner["old_pinned_url"],
+                    f"https://github.com/{reference['upstream']}/tree/{reference['revision']}",
+                }
+                self.assertTrue(external <= set(links))
+                links = [link for link in links if link not in external]
+            for link in links:
                 self.assertTrue((readme.parent / link).is_file(), link)
 
     def test_migrations_registered_without_reintroducing_root_exceptions(self):
