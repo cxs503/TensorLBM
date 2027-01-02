@@ -1,0 +1,39 @@
+{
+  "task_key": "theme-adapp-0102-0357-85",
+  "layer": "2 (analytic IFT reference, floor-free)",
+  "acceptance": {
+    "A4_rel_err_le": 1e-10
+  },
+  "directions": [
+    {
+      "direction": "D1_nu_floor_active_spalding",
+      "g_module_backward": 2207.1052812006606,
+      "g_analytic_ift": 2207.1052812006606,
+      "rel_err": 0.0,
+      "pass": true
+    },
+    {
+      "direction": "D2_kappa_active_spalding",
+      "g_module_backward": 3.418871949274689e-06,
+      "g_analytic_ift": 3.4188719493211163e-06,
+      "rel_err": 1.3579668111772393e-11,
+      "pass": true
+    },
+    {
+      "direction": "D3_b_active_spalding",
+      "g_module_backward": -3.0516930231243735e-07,
+      "g_analytic_ift": -3.0516930230878976e-07,
+      "rel_err": 1.1952671979379406e-11,
+      "pass": true
+    },
+    {
+      "direction": "D4_b_active_log",
+      "g_module_backward": -0.7317017483035707,
+      "g_analytic_ift": -0.7317017483035707,
+      "rel_err": 0.0,
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "wall_s": 5.843
+}

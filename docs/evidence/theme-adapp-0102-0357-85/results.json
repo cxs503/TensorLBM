@@ -1,0 +1,161 @@
+{
+  "task_key": "theme-adapp-0102-0357-85",
+  "target": "merged m37998 T11 wall-model parameter AD gradient probe",
+  "target_test": "tests/test-theme-adapp-0101-1738-66_wall_param_ad.py",
+  "independence": {
+    "imports": [
+      "tensorlbm.theme_adapp_1229_1948_43_wall_law_hardened"
+    ],
+    "not_imported": [
+      "tests.gradcheck_kit",
+      "merged test module"
+    ],
+    "fd": "central difference, own implementation, h sweep 1e-05,1e-06,1e-07,1e-08"
+  },
+  "acceptance": {
+    "A1_min_rel_err_le": 1e-05,
+    "A2_fd_order_ge": 1.5,
+    "A3_zero_tol": 1e-12
+  },
+  "directions": [
+    {
+      "direction": "D1_nu_floor_active_spalding",
+      "param": "nu_floor",
+      "law": "spalding",
+      "active_floor": true,
+      "x0": 0.0005,
+      "g_ad": 2207.1052812006606,
+      "g_fd": {
+        "1e-05": 2207.2156552499055,
+        "1e-06": 2207.1063847501905,
+        "1e-07": 2207.105292235667,
+        "1e-08": 2207.105281293309
+      },
+      "rel_err": {
+        "1e-05": 5.000851123190069e-05,
+        "1e-06": 4.999985906170817e-07,
+        "1e-07": 4.999764456629241e-09,
+        "1e-08": 4.1977338856170974e-11
+      },
+      "min_rel_err": 4.1977338856170974e-11,
+      "fd_convergence_order": 2.0228106302981597
+    },
+    {
+      "direction": "D2_kappa_active_spalding",
+      "param": "kappa",
+      "law": "spalding",
+      "active_floor": true,
+      "x0": 0.41,
+      "g_ad": 3.418871949274689e-06,
+      "g_fd": {
+        "1e-05": 3.418887395412184e-06,
+        "1e-06": 3.418820782030707e-06,
+        "1e-07": 3.419486915845482e-06,
+        "1e-08": 3.4416913763379853e-06
+      },
+      "rel_err": {
+        "1e-05": 4.5179046551415596e-06,
+        "1e-06": 1.4966118866481662e-05,
+        "1e-07": 0.00017987411635098931,
+        "1e-08": 0.006674548623600022
+      },
+      "min_rel_err": 4.5179046551415596e-06,
+      "fd_convergence_order": -1.0588314002561765
+    },
+    {
+      "direction": "D3_b_active_spalding",
+      "param": "b",
+      "law": "spalding",
+      "active_floor": true,
+      "x0": 5.2,
+      "g_ad": -3.0516930231243735e-07,
+      "g_fd": {
+        "1e-05": -3.0517810500896303e-07,
+        "1e-06": -3.05089287166993e-07,
+        "1e-07": -3.042011087472929e-07,
+        "1e-08": -2.6645352591003757e-07
+      },
+      "rel_err": {
+        "1e-05": 2.884528836609149e-05,
+        "1e-06": 0.00026219919512877643,
+        "1e-07": 0.0031726440300774554,
+        "1e-08": 0.1268665495153963
+      },
+      "min_rel_err": 2.884528836609149e-05,
+      "fd_convergence_order": -1.2012606722611314
+    },
+    {
+      "direction": "D4_b_active_log",
+      "param": "b",
+      "law": "log",
+      "active_floor": true,
+      "x0": 5.2,
+      "g_ad": -0.7317017483035707,
+      "g_fd": {
+        "1e-05": -0.7317017482688647,
+        "1e-06": -0.7317017486352384,
+        "1e-07": -0.7317017503005729,
+        "1e-08": -0.7317017214347743
+      },
+      "rel_err": {
+        "1e-05": 4.743191596775207e-11,
+        "1e-06": 4.5328263063273226e-10,
+        "1e-07": 2.7292571527638665e-09,
+        "1e-08": 3.6720967897509124e-08
+      },
+      "min_rel_err": 4.743191596775207e-11,
+      "fd_convergence_order": -0.9446205735438437
+    },
+    {
+      "direction": "D5_nu_floor_inactive_spalding",
+      "param": "nu_floor",
+      "law": "spalding",
+      "active_floor": false,
+      "x0": 0.0005,
+      "g_ad": 0.0,
+      "g_fd": {
+        "1e-05": 0.0,
+        "1e-06": 0.0,
+        "1e-07": 0.0,
+        "1e-08": 0.0
+      },
+      "rel_err": {
+        "1e-05": 0.0,
+        "1e-06": 0.0,
+        "1e-07": 0.0,
+        "1e-08": 0.0
+      },
+      "min_rel_err": 0.0,
+      "fd_convergence_order": null
+    }
+  ],
+  "checks": {
+    "D1_nu_floor_active_spalding": {
+      "pass": true,
+      "min_rel_err": 4.1977338856170974e-11,
+      "fd_convergence_order": 2.0228106302981597
+    },
+    "D2_kappa_active_spalding": {
+      "pass": false,
+      "min_rel_err": 4.5179046551415596e-06,
+      "fd_convergence_order": -1.0588314002561765
+    },
+    "D3_b_active_spalding": {
+      "pass": false,
+      "min_rel_err": 2.884528836609149e-05,
+      "fd_convergence_order": -1.2012606722611314
+    },
+    "D4_b_active_log": {
+      "pass": false,
+      "min_rel_err": 4.743191596775207e-11,
+      "fd_convergence_order": -0.9446205735438437
+    },
+    "D5_nu_floor_inactive_spalding": {
+      "pass": true,
+      "abs_g_ad": 0.0,
+      "max_abs_g_fd": 0.0
+    }
+  },
+  "all_pass": false,
+  "wall_s": 33.396
+}
