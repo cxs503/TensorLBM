@@ -52,7 +52,9 @@ def test_all_ad_gradients_finite_and_nonzero(res):
     assert v["all_ad_finite"]
     for row in res["rows"]:
         g = row["ad_grad"]
-        assert g == g and abs(g) < 1e300 and abs(g) > 0.0, f"{row['param']} AD grad not finite/nonzero"
+        assert g == g and abs(g) < 1e300 and abs(g) > 0.0, (
+            f"{row['param']} AD grad not finite/nonzero"
+        )
 
 
 def test_fd_h2_convergence(res):

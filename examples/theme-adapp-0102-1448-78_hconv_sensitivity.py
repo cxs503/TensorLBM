@@ -43,7 +43,9 @@ import tensorlbm.suboff_shape_opt as sopt  # noqa: E402
 from tensorlbm.suboff_ad import SuboffAdConfig, SuboffAdGeometry  # noqa: E402
 from tensorlbm.suboff_ad_shard import sharded_rollout  # noqa: E402
 
-HULL_PARAMS = tuple(sopt.HULL_PARAMS)  # ('r_over_l', 'l_over_d_mult', 'nose_len_mult', 'stern_len_mult')
+HULL_PARAMS = tuple(
+    sopt.HULL_PARAMS
+)  # ('r_over_l', 'l_over_d_mult', 'nose_len_mult', 'stern_len_mult')
 RE0 = 1000.0  # base Reynolds number (SuboffAdConfig default)
 H_RELS = (1e-2, 1e-3, 1e-4)  # 10x-spaced h-scan: centred-FD O(h^2) error scales ~100x per decade
 GATE_REL_ERR = 1e-4  # AD-vs-FD gate at the smallest reliable h (same as m38226)
@@ -81,9 +83,7 @@ def _rollout_loss(re_value, cfg_kw: dict, plan, n_steps: int, ref: dict):
     v0 = float(ref.get("V0", 1.0))
     lam = float(ref.get("lam", 0.0))
     with torch.enable_grad():
-        run = sharded_rollout(
-            cfg, plan, None, n_steps=n_steps, geom=geom, f0=None, sdf_dtype=None
-        )
+        run = sharded_rollout(cfg, plan, None, n_steps=n_steps, geom=geom, f0=None, sdf_dtype=None)
         vol = sopt._volume(run.weight, None)
         fx_loc = torch.stack(run.fx_local).mean()
         cs = fx_loc / (0.5 * cfg.rho0 * cfg.u_in**2 * s_ref)
@@ -120,7 +120,9 @@ def _geom_ad_grads(cfg_kw: dict, plan, n_steps: int, ref: dict) -> tuple[dict, d
     return {n: float(out["grads"][n]) for n in HULL_PARAMS}, base
 
 
-def _geom_fd(cfg_kw: dict, plan, n_steps: int, ref: dict, base: dict, name: str, h_rel: float) -> float:
+def _geom_fd(
+    cfg_kw: dict, plan, n_steps: int, ref: dict, base: dict, name: str, h_rel: float
+) -> float:
     """Centred-FD gradient of the objective w.r.t. one hull multiplier at relative step ``h_rel``."""
     cfg = SuboffAdConfig(**cfg_kw)
     h = h_rel * max(abs(base[name]), 1e-9)
@@ -128,8 +130,12 @@ def _geom_fd(cfg_kw: dict, plan, n_steps: int, ref: dict, base: dict, name: str,
     tp[name] = base[name] + h
     tm = dict(base)
     tm[name] = base[name] - h
-    jp = sopt._objective(cfg, plan, None, "float64", theta=tp, f0=None, n_steps=n_steps, ref=ref, want_grad=False)
-    jm = sopt._objective(cfg, plan, None, "float64", theta=tm, f0=None, n_steps=n_steps, ref=ref, want_grad=False)
+    jp = sopt._objective(
+        cfg, plan, None, "float64", theta=tp, f0=None, n_steps=n_steps, ref=ref, want_grad=False
+    )
+    jm = sopt._objective(
+        cfg, plan, None, "float64", theta=tm, f0=None, n_steps=n_steps, ref=ref, want_grad=False
+    )
     return (float(jp["J"]) - float(jm["J"])) / (2.0 * h)
 
 
@@ -182,7 +188,9 @@ def run_probe(
     # --- re row ---
     t0 = time.perf_counter()
     re_ad, J0 = _re_ad_grad(cfg_kw, plan, n_steps, ref, re0)
-    re_row = _scan_param("re", "flow", re_ad, lambda h: _re_fd(cfg_kw, plan, n_steps, ref, re0, h), re0)
+    re_row = _scan_param(
+        "re", "flow", re_ad, lambda h: _re_fd(cfg_kw, plan, n_steps, ref, re0, h), re0
+    )
     re_s = time.perf_counter() - t0
 
     # --- geometry rows ---
@@ -191,7 +199,13 @@ def run_probe(
     geom_rows = []
     for n in HULL_PARAMS:
         geom_rows.append(
-            _scan_param(n, "geometry", geom_ad[n], lambda h, n=n: _geom_fd(cfg_kw, plan, n_steps, ref, base, n, h), base[n])
+            _scan_param(
+                n,
+                "geometry",
+                geom_ad[n],
+                lambda h, n=n: _geom_fd(cfg_kw, plan, n_steps, ref, base, n, h),
+                base[n],
+            )
         )
     geom_s = time.perf_counter() - t0
 
@@ -215,7 +229,11 @@ def run_probe(
             "re": float(re0),
             "u_in": float(SuboffAdConfig(**cfg_kw).u_in),
             "epsilon": float(SuboffAdConfig(**cfg_kw).epsilon),
-            "grid": [int(SuboffAdConfig(**cfg_kw).grid.nx), int(SuboffAdConfig(**cfg_kw).grid.ny), int(SuboffAdConfig(**cfg_kw).grid.nz)],
+            "grid": [
+                int(SuboffAdConfig(**cfg_kw).grid.nx),
+                int(SuboffAdConfig(**cfg_kw).grid.ny),
+                int(SuboffAdConfig(**cfg_kw).grid.nz),
+            ],
             "ref": ref,
             "h_rels": list(H_RELS),
             "gate_rel_err": GATE_REL_ERR,

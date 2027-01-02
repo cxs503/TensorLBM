@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "observed_main": "d16c6efeceb17e24449102f9b5f01bc51659de0d",
+  "observed_main_tree": "2babdc0816f2184df6e5e30dd52ff23659b49176",
+  "merged_pull_request": 4824,
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "benchmark_manifest": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+  "files": [
+    {
+      "old_path": "docs/evidence/theme-adapp-0102-1448-78/hconv.json",
+      "new_path": "docs/evidence/theme-adapp-0102-1448-78/hconv.json",
+      "original_git_blob": "094c10aef192535113cf63324aabc9a88b9257da",
+      "original_bytes": 4027,
+      "original_sha256": "881d7cb5025b1f7b23f5132732ab7653985bca1868cc781dddae8e34b1d5a7b7",
+      "candidate_sha256": "881d7cb5025b1f7b23f5132732ab7653985bca1868cc781dddae8e34b1d5a7b7",
+      "byte_identical": true
+    },
+    {
+      "old_path": "examples/theme-adapp-0102-1448-78_hconv_sensitivity.py",
+      "new_path": "examples/theme-adapp-0102-1448-78_hconv_sensitivity.py",
+      "original_git_blob": "9b88ee4ca984a42fdd55e0ce36b1380cd7e59849",
+      "original_bytes": 10306,
+      "original_sha256": "6c1759ee09d226aad82a346f2e41bb78fae6bbcc8a07d21e6306e77b35e9fd3d",
+      "candidate_sha256": "6b1a3e2b0b1cff552b26b435aea93def6aa89ec569848b18d578a341d3006862",
+      "byte_identical": false
+    },
+    {
+      "old_path": "tests/test-theme-adapp-0102-1448-78_hconv_sensitivity.py",
+      "new_path": "tests/test-theme-adapp-0102-1448-78_hconv_sensitivity.py",
+      "original_git_blob": "87f029bc7406adabb618fb331b4e52bb0a4f8d66",
+      "original_bytes": 4146,
+      "original_sha256": "d90384d6ecb1e8073ad4b60db3899d36de5c5a65a2dce4b3b3edd3950f8e9aaf",
+      "candidate_sha256": "44afad233eb0b18e264d0550530a1c6cd4bdb4db2baadc890d3a0d19eba50869",
+      "byte_identical": false
+    }
+  ],
+  "compatibility": {
+    "example_command": "PYTHONPATH=src python examples/theme-adapp-0102-1448-78_hconv_sensitivity.py --out outputs/m38228/hconv.json",
+    "test_command": "PYTHONPATH=src python -m pytest -q tests/test-theme-adapp-0102-1448-78_hconv_sensitivity.py",
+    "dependencies": [
+      "TensorLBM",
+      "PyTorch CPU",
+      "FP64 GEMM backend"
+    ],
+    "original_report_path": "docs/evidence/theme-adapp-0102-1448-78/hconv.json"
+  },
+  "verification": {
+    "original_report_bytes_preserved": true,
+    "runner_and_test_change": "Ruff formatting only; AST equality checked.",
+    "archive_recomputed_parameter_count": 5,
+    "archive_recomputed_richardson_ratio_min": 99.07200303747267,
+    "archive_recomputed_richardson_ratio_max": 111.01288048805498,
+    "archive_recomputed_max_relative_error": 1.501891390801213e-07,
+    "archive_recomputed_ranking": [
+      "l_over_d_mult",
+      "r_over_l",
+      "stern_len_mult",
+      "nose_len_mult",
+      "re"
+    ],
+    "scope": "L=12, 20-step FP64 AD and centered finite differences only.",
+    "cpu_smoke": {
+      "L": 8,
+      "steps": 4,
+      "ad_fd_ok": true,
+      "h2_convergence_ok": true,
+      "max_relative_error": 1.074995889388118e-07
+    },
+    "original_size_suite": "The 20-step pytest process was killed locally (exit 137). The four-step CPU smoke is a separate reduced execution."
+  },
+  "retained_roots": {
+    "scripts": "49 tracked paths with active callers and legacy entry points under compatibility review.",
+    "models": "Published SUBOFF checkpoint default path and original inference inputs require compatibility qualification."
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}
