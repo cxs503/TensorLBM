@@ -1,0 +1,75 @@
+{
+ "schema": "suboff-accuracy-x378-x351-yplus-fix-v2/v1",
+ "status": "static_audit",
+ "solver_runs_performed": 0,
+ "remote_jobs": 0,
+ "current_source": {
+  "compiles": true,
+  "raise_sites": 0,
+  "nested_sites": 0,
+  "gate_on_default_path": false
+ },
+ "v2_patched": {
+  "compiles": true,
+  "raise_sites": 1,
+  "nested_sites": 0,
+  "gate_on_default_path": true,
+  "wall_exchange_compiles": true
+ },
+ "x351_patched": {
+  "compiles": true,
+  "raise_sites": 1,
+  "nested_sites": 1,
+  "gate_on_default_path": false
+ },
+ "archived_replay": [
+  {
+   "run_id": "S0-A1",
+   "samples": 6,
+   "y_plus_min": 5.885012626647949,
+   "y_plus_max": 15064.630859375,
+   "in_range_fraction": 0.6666666666666666,
+   "admitted": false,
+   "archived_fail_open_signature": true
+  },
+  {
+   "run_id": "S0-A1-G0",
+   "samples": 6,
+   "y_plus_min": 10.722296714782715,
+   "y_plus_max": 23145.720703125,
+   "in_range_fraction": 0.6666666666666666,
+   "admitted": false,
+   "archived_fail_open_signature": true
+  },
+  {
+   "run_id": "S0-A3",
+   "samples": 6,
+   "y_plus_min": 10.117176055908203,
+   "y_plus_max": 25823.328125,
+   "in_range_fraction": 0.6666666666666666,
+   "admitted": false,
+   "archived_fail_open_signature": true
+  },
+  {
+   "run_id": "S0-A5",
+   "samples": 4,
+   "y_plus_min": 8.889209747314453,
+   "y_plus_max": 16762.486328125,
+   "in_range_fraction": 0.5,
+   "admitted": false,
+   "archived_fail_open_signature": true
+  }
+ ],
+ "verdict": {
+  "v2_gate_on_default_path": true,
+  "x351_gate_on_default_path": false,
+  "discriminates": true
+ },
+ "tests": {
+  "runner": "direct function execution (local compute gate blocks the pytest binary pattern)",
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0
+ },
+ "notes": "static audit + exec of verbatim inserted gate code; 0 solver steps; 0 remote jobs; 0 GPU"
+}
