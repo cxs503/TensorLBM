@@ -16,6 +16,11 @@ The [standalone Benchmark launcher and m35929 ledger](migrations/standalone-benc
 places the ABB wet-node and natural-KBC commands with their existing cases and
 registers the unchanged m35929 queue receipts and L=12 container smoke.
 
+The [m37941 and m38130 evidence placement ledger](migrations/concurrent-m37941-m38130-evidence-2027-01-02.json)
+places the independent BF16 collision receipt with its existing Benchmark and
+records the SUBOFF radius-to-length gradient replay. Both replay commands
+write fresh receipts to configurable output paths.
+
 The [AG-04 shell AMR intake ledger](migrations/ag04-shell-amr-intake-2026-12-29.json)
 links the case, its four original result files and both published documents. The
 delivery records coarse checkpoint/resume evidence and full-grid stability and memory failures.

@@ -1,5 +1,5 @@
 {
-  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records. T16 records the D3Q19 helper timing with the SME flag toggled on a host reporting SME unavailable. It is fallback timing and provides no hardware speedup evidence. Historical fallback result and source-backup finding. Current replay verifies the archived original instead of requiring the old source-path violation. T03 archives the bounded D3Q19 BF16 versus FP64 pointwise collision comparison. The 160 seeded cases do not establish rollout or drag acceptance.",
+  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records. T16 records the D3Q19 helper timing with the SME flag toggled on a host reporting SME unavailable. It is fallback timing and provides no hardware speedup evidence. Historical fallback result and source-backup finding. Current replay verifies the archived original instead of requiring the old source-path violation. T03 archives the bounded D3Q19 BF16 versus FP64 pointwise collision comparison. The 160 seeded cases do not establish rollout or drag acceptance. The m38130 independent comparison records the same collision bound across three additional seed, grid and perturbation families.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "recorded_scope": "dispatcher equivalence and archived step timing",
@@ -15,13 +15,15 @@
     "tests/test_theme_siteadapt_0101_1448_09_t16_gemm_integration.py",
     "tools/theme_suboff_0101_2039_12_m37940_sme_f64_verify.py",
     "tests/test_theme_suboff_0101_2039_12_m37940_sme_f64.py",
-    "tests/test_theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound.py"
+    "tests/test_theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound.py",
+    "benchmarks/suboff_common_gemm_dispatch_history/verify_m38078_bf16_bound.py"
   ],
   "config": [],
   "documentation": [
     "docs/theme_siteadapt_1229_1722_25/REPORT.md",
     "docs/suboff_accuracy/X277_fastpath_gemm.md",
-    "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.md"
+    "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.md",
+    "docs/architecture/migrations/concurrent-m37941-m38130-evidence-2027-01-02.json"
   ],
   "reference_files": [],
   "results": [
@@ -29,7 +31,8 @@
     "docs/theme_siteadapt_1229_1722_25/result.json",
     "benchmarks/theme_siteadapt_0101_1448_09_t16_timing_results.json",
     "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.json",
-    "docs/evidence/theme-siteadapt-0101-2237-42/bf16_gemm_collision_bound.json"
+    "docs/evidence/theme-siteadapt-0101-2237-42/bf16_gemm_collision_bound.json",
+    "benchmarks/suboff_common_gemm_dispatch_history/m38130_bf16_verdict.json"
   ],
   "evidence": [
     "docs/theme_siteadapt_1229_1722_25/verification.json",

@@ -1,0 +1,136 @@
+{
+  "observed_main": "5a62c87b871eaa24641fad1ca43c7eaa2f9d44af",
+  "observed_main_tree": "1c095be4a32f79f778426dd576c00bcdbf015bca",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "concurrent_main": {
+    "m37941_pr": 4799,
+    "m38130_pr": 4800,
+    "root_json_failure": {
+      "test": "RepositoryReportMigrationTests.test_benchmark_root_json_files_have_declared_owners",
+      "observed_unowned_path": "benchmarks/theme-siteadapt-0102-0311-84_verdict.json",
+      "baseline_exit": 1,
+      "candidate_exit": 0
+    }
+  },
+  "m37941": {
+    "case_manifest": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+    "tracked_source": [
+      {
+        "old_path": "tests/test_suboff_ad_r_over_l_gradient.py",
+        "new_path": "tests/test_suboff_ad_r_over_l_gradient.py",
+        "git_mode": "100644",
+        "original_git_blob": "104587cfffdf7ed69050e94b2930771a6f440d5b",
+        "original_bytes": 3362,
+        "original_sha256": "5ba6fce40f45be118dabe1d77dfb5d919dece6bc23b8331d1b1f0b3cca4501c4",
+        "candidate_sha256": "970a455660acce943574ce52730bb361e1d3e0c752d9d4dd012a95ada8f92e73",
+        "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/5a62c87b871eaa24641fad1ca43c7eaa2f9d44af/tests/test_suboff_ad_r_over_l_gradient.py"
+      },
+      {
+        "old_path": "tools/plot_r_over_l_gradient.py",
+        "new_path": "tools/plot_r_over_l_gradient.py",
+        "git_mode": "100644",
+        "original_git_blob": "abef845b7b0458cd06aac78eb51bf798cdeede05",
+        "original_bytes": 959,
+        "original_sha256": "612870ad0a7e1478e3ab2a4cf74be69978b56ee301d999d2725211c8eaa6e81f",
+        "candidate_sha256": "27ba75ea7e62f6a401090e56554eeedfaa9ef835ad3e388363aafa188d727a46",
+        "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/5a62c87b871eaa24641fad1ca43c7eaa2f9d44af/tools/plot_r_over_l_gradient.py"
+      }
+    ],
+    "paths": {
+      "previous_pytest_side_effect": "test_r_over_l_gradient_results.json",
+      "default_explicit_replay": "outputs/suboff_ad/test_r_over_l_gradient_results.json",
+      "default_plot": "outputs/suboff_ad/r_over_l_gradient_comparison.png"
+    },
+    "commands": [
+      "python -m pytest -q tests/test_suboff_ad_r_over_l_gradient.py",
+      "python tests/test_suboff_ad_r_over_l_gradient.py --receipt outputs/suboff_ad/test_r_over_l_gradient_results.json",
+      "python tools/plot_r_over_l_gradient.py --receipt outputs/suboff_ad/test_r_over_l_gradient_results.json --output outputs/suboff_ad/r_over_l_gradient_comparison.png"
+    ],
+    "dependencies": [
+      "src/tensorlbm/suboff_ad.py",
+      "CPU PyTorch",
+      "Matplotlib for the renderer"
+    ],
+    "cpu_replay": {
+      "archived_path": "docs/evidence/ad_opt1/m37941_r_over_l_cpu_replay.json",
+      "archived_sha256": "955743549187b39990a69dd282d256b57226c0e5ddf15c589e639cb518b8bf17",
+      "baseline_receipt_sha256": "8267b8f88c844878b8dd6246f3a4f38de1a0a8849b4ee2c5392a7b5ea4f9edf0",
+      "receipt_comparison": "All JSON fields equal.",
+      "plot_sha256": "a87e06d32541c4901adfc7cdeb2d520b30585ec86279bd0ebf0e367e39bb4dad",
+      "plot_comparison": "Byte-identical PNG before and after.",
+      "pytest": "One pass on baseline and candidate. The candidate left its empty working directory empty.",
+      "gradient_relative_error": 3.143017340695649e-08,
+      "gate": 0.0001,
+      "scope": "L=12, Re=1000, 50 steps, CPU FP64 sensitivity of the original objective."
+    }
+  },
+  "m38130": {
+    "case_manifest": "benchmarks/suboff_common_gemm_dispatch_history/benchmark_case.json",
+    "moves": [
+      {
+        "old_path": "benchmarks/theme-siteadapt-0102-0311-84_verdict.json",
+        "new_path": "benchmarks/suboff_common_gemm_dispatch_history/m38130_bf16_verdict.json",
+        "git_mode": "100644",
+        "original_git_blob": "5c564ea58d54097e3c3c1bdf23cb7dd61053337d",
+        "original_bytes": 1759,
+        "original_sha256": "f37d97613a395d509a1542c7e243fad50eda6534b6da3efc13011c2be791dbb7",
+        "candidate_sha256": "f37d97613a395d509a1542c7e243fad50eda6534b6da3efc13011c2be791dbb7",
+        "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/5a62c87b871eaa24641fad1ca43c7eaa2f9d44af/benchmarks/theme-siteadapt-0102-0311-84_verdict.json"
+      },
+      {
+        "old_path": "benchmarks/theme-siteadapt-0102-0311-84_verify_m38078_bf16_bound.py",
+        "new_path": "benchmarks/suboff_common_gemm_dispatch_history/verify_m38078_bf16_bound.py",
+        "git_mode": "100644",
+        "original_git_blob": "67cd54d3578ab06c865f65fc8edaf520087a38d1",
+        "original_bytes": 5400,
+        "original_sha256": "3c1e80369e1d253f4bf21e3a80be0f0488a398c732d07eadf77784e6c48c8815",
+        "candidate_sha256": "a82cb85b2f7cafd3c5f1b46265751ef30e8f176ff0a964acfcc49b9300af4acd",
+        "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/5a62c87b871eaa24641fad1ca43c7eaa2f9d44af/benchmarks/theme-siteadapt-0102-0311-84_verify_m38078_bf16_bound.py"
+      }
+    ],
+    "command": "PYTHONPATH=src python benchmarks/suboff_common_gemm_dispatch_history/verify_m38078_bf16_bound.py --out outputs/suboff_ad/m38130_bf16_verdict.json",
+    "dependencies": [
+      "src/tensorlbm/gemm_collision.py",
+      "CPU PyTorch with BF16"
+    ],
+    "scope": "D3Q19 single collision, no flow time stepping.",
+    "cpu_replay": {
+      "before_and_after": "Byte-identical fresh JSON from both source paths in the same runtime.",
+      "fresh_sha256": "9cc762a74342ceab8f15d19b7a790c128f6dff930ecbd14455e0ae997c903092",
+      "archived_and_fresh_overall_max": [
+        0.013169615330801342,
+        0.013169615330801342
+      ],
+      "maximum_per_arm_per_tau_absolute_delta_from_archived": 9.150449013090034e-09,
+      "fixed_bound": 0.02,
+      "verdict": "PASS",
+      "archived_receipt": "Original bytes and historical verdict are preserved at the new path."
+    }
+  },
+  "scientific_acceptance": "not_evaluated"
+}
