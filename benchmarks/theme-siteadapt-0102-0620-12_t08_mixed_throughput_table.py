@@ -2,18 +2,13 @@
 
 Extends the merged T08 micro-benchmark (``benchmarks/t08_perf_regression_micro.py``,
 fp64 + bf16 arms) with the comparison table its spec calls for: one JSON with
-per-arm throughput and the machine-independent bf16:fp64 throughput ratio.
+per-arm throughput and the measured bf16:fp64 throughput ratio.
 
-Why the ratio is the regression signal
---------------------------------------
-Absolute GFLOPS drifts across machines and thread counts, so an absolute
-threshold cannot see a *relative* regression of the bf16 (mixed-precision
-GEMM) path against the fp64 path. The ratio is machine-independent: if the
-bf16 GEMM path silently degrades (e.g. a kernel dispatch change), the ratio
-moves even when both arms still "pass" absolute floors. The GEMM path
-throughput is the denominator of the SUBOFF production wall-time ledger
-(utilization / effective efficiency / waste), so a ratio regression means
-production wall-time becomes unpredictable.
+Comparing the two arms
+----------------------
+The ratio compares the measured paths on one host and depends on CPU
+features, thread settings, and timing variation. Compare runs under the
+same conditions when investigating a change in either path.
 
 The gate band [0.7, 2.5] is **pre-declared** in
 ``tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py``;
@@ -29,7 +24,6 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -63,9 +57,7 @@ def _arm_record(result: dict) -> dict:
     return {"status": "error", "error": "unrecognized arm result shape"}
 
 
-def build_comparison_table(
-    steps: int, grid_size: int, device: str = "cpu"
-) -> dict:
+def build_comparison_table(steps: int, grid_size: int, device: str = "cpu") -> dict:
     """Run both arms and assemble the comparison table (the T08 spec gap)."""
     import torch
 

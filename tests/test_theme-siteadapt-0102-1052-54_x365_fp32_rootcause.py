@@ -13,6 +13,7 @@ numbers) and the dtype-scaling ratio R against the machine-eps prediction.
 No simulation is run here (the four arms are archived); re-running the arms is the
 job of the tool in tools/suboff_accuracy/.
 """
+
 from __future__ import annotations
 
 import json
@@ -23,11 +24,15 @@ import torch
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAIN = os.path.join(
-    REPO, "docs", "suboff_accuracy",
+    REPO,
+    "docs",
+    "suboff_accuracy",
     "theme-siteadapt-0102-1052-54_x365_fp32_rootcause.json",
 )
 LONG = os.path.join(
-    REPO, "docs", "suboff_accuracy",
+    REPO,
+    "docs",
+    "suboff_accuracy",
     "theme-siteadapt-0102-1052-54_x365_fp32_rootcause_long60.json",
 )
 
@@ -61,8 +66,15 @@ def test_main_evidence_exists_and_verdict_h1():
     assert d["verdict"] == "H1_inherent_roundoff"
     assert d["h1_roundoff"] is True
     # raw numbers present
-    for key in ("d_fp64_max_rel", "d_fp32_max_rel", "eps_fp32", "eps_fp64",
-                "eps_ratio_theory", "R_d32_over_d64_at_sref", "alpha_fp32"):
+    for key in (
+        "d_fp64_max_rel",
+        "d_fp32_max_rel",
+        "eps_fp32",
+        "eps_fp64",
+        "eps_ratio_theory",
+        "R_d32_over_d64_at_sref",
+        "alpha_fp32",
+    ):
         assert key in d, key
 
 
@@ -71,13 +83,20 @@ def test_verdict_consistent_with_preregistered_rule():
     d = _load(MAIN)
     eps_ratio = d["eps_fp32"] / d["eps_fp64"]
     # eps ratio must match torch.finfo (guards against a stale/hardcoded value)
-    assert abs(eps_ratio - float(torch.finfo(torch.float32).eps)
-               / float(torch.finfo(torch.float64).eps)) < 1e-6 * eps_ratio
-    R = d["R_d32_over_d64_at_sref"]
+    assert (
+        abs(
+            eps_ratio
+            - float(torch.finfo(torch.float32).eps) / float(torch.finfo(torch.float64).eps)
+        )
+        < 1e-6 * eps_ratio
+    )
+    sample_step = str(d["s_ref"])
+    ratio = d["d_fp32_max_rel"][sample_step] / d["d_fp64_max_rel"][sample_step]
+    assert math.isclose(ratio, d["R_d32_over_d64_at_sref"], rel_tol=1e-12)
     alpha = _fit_alpha(d["d_fp32_max_rel"])
     # the stored alpha must agree with a re-fit of the raw d_fp32 series
     assert abs(alpha - d["alpha_fp32"]) < 0.05
-    h1 = (0.1 * eps_ratio <= R <= 10.0 * eps_ratio) and (alpha <= 1.2)
+    h1 = (0.1 * eps_ratio <= ratio <= 10.0 * eps_ratio) and (alpha <= 1.2)
     assert h1, f"rule says H1={h1} but stored verdict={d['verdict']}"
     assert d["verdict"] == "H1_inherent_roundoff"
 
@@ -111,8 +130,6 @@ def test_x365_reproducibility():
 
 def test_long_run_stays_sublinear_and_h1():
     """The 60-step fp32 extension must not turn super-linear and must keep H1."""
-    if not os.path.exists(LONG):
-        return  # long run is supplementary; main evidence is authoritative
     d = _load(LONG)
     assert d["verdict"] == "H1_inherent_roundoff"
     alpha = _fit_alpha(d["d_fp32_max_rel"])

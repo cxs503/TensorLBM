@@ -44,7 +44,9 @@ import tensorlbm.suboff_shape_opt as sopt  # noqa: E402
 from tensorlbm.suboff_ad import SuboffAdConfig, SuboffAdGeometry  # noqa: E402
 from tensorlbm.suboff_ad_shard import sharded_rollout  # noqa: E402
 
-HULL_PARAMS = tuple(sopt.HULL_PARAMS)  # ('r_over_l', 'l_over_d_mult', 'nose_len_mult', 'stern_len_mult')
+HULL_PARAMS = tuple(
+    sopt.HULL_PARAMS
+)  # ('r_over_l', 'l_over_d_mult', 'nose_len_mult', 'stern_len_mult')
 RE0 = 1000.0  # base Reynolds number (SuboffAdConfig default)
 
 
@@ -80,9 +82,7 @@ def _rollout_loss(re_value, cfg_kw: dict, plan, n_steps: int, ref: dict):
     v0 = float(ref.get("V0", 1.0))
     lam = float(ref.get("lam", 0.0))
     with torch.enable_grad():
-        run = sharded_rollout(
-            cfg, plan, None, n_steps=n_steps, geom=geom, f0=None, sdf_dtype=None
-        )
+        run = sharded_rollout(cfg, plan, None, n_steps=n_steps, geom=geom, f0=None, sdf_dtype=None)
         vol = sopt._volume(run.weight, None)
         fx_loc = torch.stack(run.fx_local).mean()
         cs = fx_loc / (0.5 * cfg.rho0 * cfg.u_in**2 * s_ref)
@@ -108,8 +108,12 @@ def _geometry_rows(cfg_kw: dict, plan, n_steps: int, ref: dict, h_rel: float) ->
         tp[n] = base[n] + h
         tm = dict(base)
         tm[n] = base[n] - h
-        jp = sopt._objective(cfg, plan, None, "float64", theta=tp, f0=None, n_steps=n_steps, ref=ref, want_grad=False)
-        jm = sopt._objective(cfg, plan, None, "float64", theta=tm, f0=None, n_steps=n_steps, ref=ref, want_grad=False)
+        jp = sopt._objective(
+            cfg, plan, None, "float64", theta=tp, f0=None, n_steps=n_steps, ref=ref, want_grad=False
+        )
+        jm = sopt._objective(
+            cfg, plan, None, "float64", theta=tm, f0=None, n_steps=n_steps, ref=ref, want_grad=False
+        )
         fd_grad = (float(jp["J"]) - float(jm["J"])) / (2.0 * h)
         a, f = ad_grad[n], fd_grad
         rel_err = abs(a - f) / max(abs(a), abs(f), 1e-300)
@@ -125,7 +129,11 @@ def _geometry_rows(cfg_kw: dict, plan, n_steps: int, ref: dict, h_rel: float) ->
                 "score": abs(a) * abs(base[n]),
             }
         )
-    return rows, {"J": float(out_ad["J"]), "cs": float(out_ad["cs"]), "volume": float(out_ad["volume"])}
+    return rows, {
+        "J": float(out_ad["J"]),
+        "cs": float(out_ad["cs"]),
+        "volume": float(out_ad["volume"]),
+    }
 
 
 def run_probe(
@@ -175,9 +183,7 @@ def run_probe(
     for rank, r in enumerate(order, start=1):
         r["rank"] = rank
 
-    finite = all(
-        r["ad_grad"] == r["ad_grad"] and abs(r["ad_grad"]) < 1e300 for r in rows
-    )
+    finite = all(r["ad_grad"] == r["ad_grad"] and abs(r["ad_grad"]) < 1e300 for r in rows)
     re_finite = re_row["ad_grad"] == re_row["ad_grad"] and abs(re_row["ad_grad"]) < 1e300
     re_nonzero = abs(re_row["ad_grad"]) > 0.0
     max_rel = max(r["rel_err"] for r in rows)

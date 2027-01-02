@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests for X384 inlet-profile L=40 two-arm tool (fast L=20 smokes + unit checks)."""
+
 from __future__ import annotations
 
 import math
@@ -39,7 +40,7 @@ def test_profile_plane_monotone_from_wall():
 
     _, vx, _, _ = macroscopic3d(plane)
     col = vx[nz // 2, : ny // 2]
-    diffs = (col[1:] - col[:-1])
+    diffs = col[1:] - col[:-1]
     assert bool((diffs >= -1e-15).all())  # non-decreasing from wall to centre
 
 
@@ -101,14 +102,21 @@ def test_smoke_armB_finite_and_plane_applied():
     # direct check: one profile_step must leave the x=0 plane == profile plane
     cfg = m.build_config(1, L20)
     _, w = m.build_geometry(cfg)
-    nz, ny, nx = cfg.grid.nz, cfg.grid.ny, cfg.grid.nx
+    nz, ny, _nx = cfg.grid.nz, cfg.grid.ny, cfg.grid.nx
     f0 = m.initial_field(w, cfg)
     inlet, outlet, walls = cfg.specs
     plane = m.build_profile_plane(nz, ny, m.DELTA_FRAC * L20)
     f1 = m.profile_step(
-        f0, float(cfg.tau), None, return_probe=False,
-        outlet=outlet, walls=walls, weight=w, form="split",
-        backward_precision="float64", profile_plane=plane,
+        f0,
+        float(cfg.tau),
+        None,
+        return_probe=False,
+        outlet=outlet,
+        walls=walls,
+        weight=w,
+        form="split",
+        backward_precision="float64",
+        profile_plane=plane,
     )
     assert torch.equal(f1[..., 0], plane[..., 0])  # bit-exact plane overwrite
 

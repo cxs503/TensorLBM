@@ -21,10 +21,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import sys
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -37,7 +36,6 @@ from tensorlbm.autograd_path import (
     InletSpec,
     OutletSpec,
     WallSpec,
-    differentiable_step,
     obstacle_force,
     rollout,
 )
@@ -157,7 +155,9 @@ def run_arm(
         "ftt_warmup": ftt_warmup,
         "ftt_sample": ftt_sample,
         "stationary": (
-            half_diff_pct is not None and half_diff_pct < 2.0 and ct_ci95 / max(abs(ct_mean), 1e-15) * 100 < 1.0
+            half_diff_pct is not None
+            and half_diff_pct < 2.0
+            and ct_ci95 / max(abs(ct_mean), 1e-15) * 100 < 1.0
         )
         if ct_mean != 0
         else None,
@@ -180,7 +180,9 @@ def main():
 
     # Validate
     assert args.init in ("rest", "uniform"), f"init must be 'rest' or 'uniform', got {args.init!r}"
-    assert args.dtype in ("float64", "float32"), f"dtype must be 'float64' or 'float32', got {args.dtype!r}"
+    assert args.dtype in ("float64", "float32"), (
+        f"dtype must be 'float64' or 'float32', got {args.dtype!r}"
+    )
 
     # Compute tau
     tau = 0.5 + 3.0 * args.u_in * args.L / args.re
@@ -205,8 +207,12 @@ def main():
     arms = {
         "A_eq_copy": BcConfig(inlet_method="equilibrium", outlet_method="copy"),
         "B_zouhe_copy": BcConfig(inlet_method="zouhe", outlet_method="copy"),
-        "C_eq_convective": BcConfig(inlet_method="equilibrium", outlet_method="convective", u_conv=args.u_in),
-        "D_zouhe_convective": BcConfig(inlet_method="zouhe", outlet_method="convective", u_conv=args.u_in),
+        "C_eq_convective": BcConfig(
+            inlet_method="equilibrium", outlet_method="convective", u_conv=args.u_in
+        ),
+        "D_zouhe_convective": BcConfig(
+            inlet_method="zouhe", outlet_method="convective", u_conv=args.u_in
+        ),
     }
 
     # Run all arms
@@ -230,8 +236,10 @@ def main():
         result["inlet_method"] = bc_cfg.inlet_method
         result["outlet_method"] = bc_cfg.outlet_method
         results[name] = result
-        print(f"  C_T={result.get('C_T'):.8f}, samples={result.get('n_samples', 0)}, "
-              f"stationary={result.get('stationary')}, elapsed={elapsed:.1f}s")
+        print(
+            f"  C_T={result.get('C_T'):.8f}, samples={result.get('n_samples', 0)}, "
+            f"stationary={result.get('stationary')}, elapsed={elapsed:.1f}s"
+        )
         print()
 
     # Compute pairwise relative differences
@@ -253,7 +261,9 @@ def main():
 
     # Overall verdict
     max_rel_diff = max(p["rel_diff_pct"] for p in pairwise.values()) if pairwise else None
-    hypothesis_falsified = any(p["falsifies_hypothesis"] for p in pairwise.values()) if pairwise else None
+    hypothesis_falsified = (
+        any(p["falsifies_hypothesis"] for p in pairwise.values()) if pairwise else None
+    )
 
     # Build output
     output = {
@@ -277,7 +287,9 @@ def main():
         "pairwise_differences": pairwise,
         "max_rel_diff_pct": max_rel_diff,
         "hypothesis_falsified": hypothesis_falsified,
-        "verdict": "FALSIFIED" if hypothesis_falsified else ("PASS" if hypothesis_falsified is False else "INCONCLUSIVE"),
+        "verdict": "FALSIFIED"
+        if hypothesis_falsified
+        else ("PASS" if hypothesis_falsified is False else "INCONCLUSIVE"),
         "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 

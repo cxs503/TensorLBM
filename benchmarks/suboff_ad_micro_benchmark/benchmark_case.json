@@ -1,5 +1,5 @@
 {
-  "scope": "Checkpointed ten-step FP64 AD versus central difference on the reduced SUBOFF case.",
+  "scope": "Checkpointed ten-step FP64 AD versus central difference on the reduced SUBOFF case. The separate T07 checkpoint diagnostic uses an FP64, L=12, 40-step SUBOFF chain to compare gradient and loss parity for six checkpoint intervals. It leaves the original ten-step AD/FD evidence and its gates scoped to that original case.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "native_micro_replay": "passed",
@@ -15,14 +15,17 @@
     "src/tensorlbm/autograd_path.py",
     "src/tensorlbm/diff_voxelize.py",
     "src/tensorlbm/theme_adapp_1231_1659_39_ad_bench_gate.py",
-    "tests/test_theme_adapp_1231_1659_39_ad_bench_gate.py"
+    "tests/test_theme_adapp_1231_1659_39_ad_bench_gate.py",
+    "tests/test_theme-adapp-0102-0737-20_smoke.py",
+    "tests/test_theme-adapp-0102-0737-20_t07_segment_ckpt_verify.py"
   ],
   "config": [],
   "documentation": [
     "benchmarks/suboff_ad_micro_benchmark/README.md",
     "docs/theme-adapp-1231-1450-03/report.md",
     "docs/theme-adapp-1231-1450-03/PREREG.md",
-    "docs/theme_adapp_1231_1659_39/report.md"
+    "docs/theme_adapp_1231_1659_39/report.md",
+    "docs/architecture/migrations/suboff-x380-sme-t07-intake-2027-01-02.json"
   ],
   "reference_files": [
     "docs/schemas/ad_micro_bench_result.json"
@@ -38,6 +41,7 @@
     "docs/theme-adapp-1231-1450-03/mutation_M1_audited.json",
     "docs/theme-adapp-1231-1450-03/mutation_M2_audited.json",
     "docs/theme-adapp-1231-1450-03/mutation_M3_audited.json",
-    "docs/theme_adapp_1231_1659_39/mutation_matrix.json"
+    "docs/theme_adapp_1231_1659_39/mutation_matrix.json",
+    "docs/evidence/theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json"
   ]
 }

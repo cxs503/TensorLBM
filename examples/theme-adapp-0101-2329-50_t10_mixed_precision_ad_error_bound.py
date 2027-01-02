@@ -115,9 +115,7 @@ def run_arm(
     solid = 1.0 - run.weight
     probe_drag = []
     for p in probes:
-        fx = torch.stack([
-            torch.sum((1.0 - p[q]) * p[q]) for q in range(19)
-        ]).mean()
+        fx = torch.stack([torch.sum((1.0 - p[q]) * p[q]) for q in range(19)]).mean()
         probe_drag.append(float(fx))
 
     # Drag drift = max - min over probes, relative to mean
@@ -204,14 +202,10 @@ def run_comparison() -> dict:
             "all_pop_finite": all_pop_pass,
             "all_drift_pass": all_drift_pass,
             "max_grad_rel_error": max(
-                results[m]["grad_relative_error"]
-                for m in COMPARE_MODES
-                if m != BASELINE_MODE
+                results[m]["grad_relative_error"] for m in COMPARE_MODES if m != BASELINE_MODE
             ),
             "max_drag_drift": max(
-                results[m]["drag_drift"]
-                for m in COMPARE_MODES
-                if m != BASELINE_MODE
+                results[m]["drag_drift"] for m in COMPARE_MODES if m != BASELINE_MODE
             ),
         },
     }

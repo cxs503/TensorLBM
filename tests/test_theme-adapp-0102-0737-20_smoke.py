@@ -3,6 +3,7 @@
 Verifies the chain runs end-to-end in the container and produces a finite drag loss
 with non-zero gradients for the leaf tensors (geometry params, tau).
 """
+
 from __future__ import annotations
 
 import sys
@@ -13,13 +14,13 @@ import torch
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
+from tensorlbm.autograd_path import obstacle_force, rollout  # noqa: E402
+from tensorlbm.gemm_step import differentiable_step_gemm  # noqa: E402
 from tensorlbm.suboff_ad import (  # noqa: E402
     SuboffAdConfig,
     SuboffAdGeometry,
     initial_field,
 )
-from tensorlbm.autograd_path import obstacle_force, rollout  # noqa: E402
-from tensorlbm.gemm_step import differentiable_step_gemm  # noqa: E402
 
 
 def _build_chain(cfg, geom, *, checkpoint: bool):
@@ -86,9 +87,11 @@ def test_production_chain_smoke() -> None:
     # f0 is non-leaf; retain_grad() should have populated its grad
     assert f0.grad is not None, "f0.grad is None (retain_grad not effective)"
     assert torch.isfinite(f0.grad).all(), "f0 grad not finite"
-    print(f"SMOKE OK: loss={loss.item():.6e}, tau.grad={tau.grad.item():.6e}, "
-          f"r_over_l.grad={geom.params.r_over_l.grad.item():.6e}, "
-          f"f0.grad.norm={f0.grad.norm().item():.6e}")
+    print(
+        f"SMOKE OK: loss={loss.item():.6e}, tau.grad={tau.grad.item():.6e}, "
+        f"r_over_l.grad={geom.params.r_over_l.grad.item():.6e}, "
+        f"f0.grad.norm={f0.grad.norm().item():.6e}"
+    )
 
 
 if __name__ == "__main__":

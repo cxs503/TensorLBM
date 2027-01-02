@@ -30,18 +30,18 @@ Usage:
     python tools/suboff_accuracy/x384_inlet_profile_L40.py --analyze --outA work/x384_armA.json --outB work/x384_armB.json --out work/x384_combined.json
     python tools/suboff_accuracy/x384_inlet_profile_L40.py --calibrate --steps 30
 """
+
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import time
 from pathlib import Path
 
 import torch
 
-from tensorlbm.autograd_path import InletSpec, OutletSpec, WallSpec, obstacle_force
+from tensorlbm.autograd_path import OutletSpec, WallSpec, obstacle_force
 from tensorlbm.d3q19 import equilibrium3d
 from tensorlbm.gemm_step import differentiable_step_gemm
 from tensorlbm.suboff_ad import (
@@ -204,15 +204,28 @@ def run_arm(arm: str, steps: int, out_path: str, L: float = L_LATTICE) -> dict:
         for i in range(start, steps):
             if arm == "A":
                 f, probe = differentiable_step_gemm(
-                    f, tau, None, return_probe=True,
-                    inlet=inlet, outlet=outlet, walls=walls,
-                    weight=w, form="split", backward_precision="float64",
+                    f,
+                    tau,
+                    None,
+                    return_probe=True,
+                    inlet=inlet,
+                    outlet=outlet,
+                    walls=walls,
+                    weight=w,
+                    form="split",
+                    backward_precision="float64",
                 )
             else:
                 f, probe = profile_step(
-                    f, tau, None, return_probe=True,
-                    outlet=outlet, walls=walls,
-                    weight=w, form="split", backward_precision="float64",
+                    f,
+                    tau,
+                    None,
+                    return_probe=True,
+                    outlet=outlet,
+                    walls=walls,
+                    weight=w,
+                    form="split",
+                    backward_precision="float64",
                     profile_plane=profile_plane,
                 )
             forces.append(float(obstacle_force(probe, solid)[0]))
@@ -283,16 +296,11 @@ def stationarity_triad(ct: list[float], warmup_steps: int, ftt_steps: float = FT
     ci95_pct = None
     if n_blocks >= 8:
         bm = torch.tensor(
-            [float(arr[i * block:(i + 1) * block].mean()) for i in range(n_blocks)],
+            [float(arr[i * block : (i + 1) * block].mean()) for i in range(n_blocks)],
             dtype=torch.float64,
         )
         ci95_pct = 1.96 * float(bm.std(unbiased=True)) / abs(mean) * 100.0
-    ok = (
-        split_pct <= 2.0
-        and trend_pct <= 1.0
-        and ci95_pct is not None
-        and ci95_pct <= 1.0
-    )
+    ok = split_pct <= 2.0 and trend_pct <= 1.0 and ci95_pct is not None and ci95_pct <= 1.0
     return {
         "window_steps": n,
         "window_ftt": n / ftt_steps,
@@ -332,11 +340,13 @@ def analyze(out_a: str, out_b: str, out: str) -> dict:
         "hypothesis_source": "HYPOTHESES.jsonl lane=X356 2027-01-01T20:06:12Z (registered, never executed; claim m38030 undelivered)",
         "prereg": "prereg/X384.json (blackboard)",
         "gate_pct": GATE_PCT,
-        "armA": {k: a[k] for k in ("arm", "inlet", "steps", "wall_s", "s_per_step")} | {
+        "armA": {k: a[k] for k in ("arm", "inlet", "steps", "wall_s", "s_per_step")}
+        | {
             "stationarity": sta_a,
             "C_T": ct_a,
         },
-        "armB": {k: b[k] for k in ("arm", "inlet", "steps", "wall_s", "s_per_step")} | {
+        "armB": {k: b[k] for k in ("arm", "inlet", "steps", "wall_s", "s_per_step")}
+        | {
             "stationarity": sta_b,
             "C_T": ct_b,
         },
@@ -368,8 +378,16 @@ def main() -> None:
         return
     if args.calibrate:
         res = run_arm("A", args.steps, None)
-        print(json.dumps({"s_per_step": res["s_per_step"], "wall_s": res["wall_s"],
-                          "steps": args.steps, "grid": res["grid"]}))
+        print(
+            json.dumps(
+                {
+                    "s_per_step": res["s_per_step"],
+                    "wall_s": res["wall_s"],
+                    "steps": args.steps,
+                    "grid": res["grid"],
+                }
+            )
+        )
         return
     if not args.arm:
         raise SystemExit("need --arm A|B or --analyze or --calibrate")
@@ -377,8 +395,17 @@ def main() -> None:
     res = run_arm(args.arm, args.steps, out)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False)
-    print(json.dumps({"arm": args.arm, "steps": args.steps, "wall_s": res["wall_s"],
-                      "s_per_step": res["s_per_step"], "out": out}))
+    print(
+        json.dumps(
+            {
+                "arm": args.arm,
+                "steps": args.steps,
+                "wall_s": res["wall_s"],
+                "s_per_step": res["s_per_step"],
+                "out": out,
+            }
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "observed_main": "3b6b36e01b6dad2e6edb085a5b2cf32fdf6b4561",
+  "observed_main_tree": "5b5a91806684f272cb576de774e5077f5033a12c",
+  "previous_candidate": "4feb6b3d2cf92b5ad9e6d65dee63cdb5c8dc1a6d",
+  "original_merge_pr": 4809,
+  "mission": "m38158",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_combined_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "case": "benchmarks/t08_cpu_gemm_micro_history/benchmark_case.json",
+  "assets": [
+    {
+      "old_path": "benchmarks/theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py",
+      "new_path": "benchmarks/theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py",
+      "role": "source",
+      "git_mode": "100644",
+      "original_blob": "5dd3c74707ca9c8ff197714af0c96fc1e9790ba5",
+      "original_size_bytes": 5560,
+      "original_sha256": "2310832dd0191a475f99f567d9bc18a73fd292224da02ba9498a94e561dd0e41",
+      "candidate_sha256": "056dd9cbb9f9bd32e050e9a2f85114b5aa34c94488533ed2ac961d52d79993d8",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3b6b36e01b6dad2e6edb085a5b2cf32fdf6b4561/benchmarks/theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py",
+      "change": "Ruff formatting, remove an unused import, and describe the environment-dependent ratio."
+    },
+    {
+      "old_path": "tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py",
+      "new_path": "tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py",
+      "role": "source",
+      "git_mode": "100644",
+      "original_blob": "fd4b4e8fe45634026eae25c67a4c1db4a3a0d00e",
+      "original_size_bytes": 3425,
+      "original_sha256": "078ca91c4011df79206e67708a6c9158deefe1c15e5d38c81babde7afafb176d",
+      "candidate_sha256": "cdfb63f4e4d0ed5023a0cd06cc6db9077ba68da522703b32dfd3e8abb931eeae",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3b6b36e01b6dad2e6edb085a5b2cf32fdf6b4561/tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py",
+      "change": "Ruff formatting and clearer assertion text with the same assertions, timing settings and thresholds."
+    },
+    {
+      "old_path": "docs/theme-siteadapt-0102-0620-12_t08_mixed_throughput_evidence.json",
+      "new_path": "docs/theme-siteadapt-0102-0620-12_t08_mixed_throughput_evidence.json",
+      "role": "results",
+      "git_mode": "100644",
+      "original_blob": "a90aaae7705b0ac6454a55967d99e76800a5f8be",
+      "original_size_bytes": 1022,
+      "original_sha256": "027e8761d9460e470d6cf72793a14b4a49db9d0bf32a0bba00ed9a33701d5b13",
+      "candidate_sha256": "027e8761d9460e470d6cf72793a14b4a49db9d0bf32a0bba00ed9a33701d5b13",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3b6b36e01b6dad2e6edb085a5b2cf32fdf6b4561/docs/theme-siteadapt-0102-0620-12_t08_mixed_throughput_evidence.json",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "benchmarks/t08_perf_regression_micro.py",
+      "new_path": "benchmarks/t08_perf_regression_micro.py",
+      "role": "source",
+      "git_mode": "100644",
+      "original_blob": "b5bdb09ffc597ba033f442209cb11bf338fa99e9",
+      "original_size_bytes": 4706,
+      "original_sha256": "0e190dd03feac3b3a91ef42daa2905516ddf493c91670a027e224aeba91572c3",
+      "candidate_sha256": "0e190dd03feac3b3a91ef42daa2905516ddf493c91670a027e224aeba91572c3",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3b6b36e01b6dad2e6edb085a5b2cf32fdf6b4561/benchmarks/t08_perf_regression_micro.py",
+      "change": "byte_identical"
+    },
+    {
+      "old_path": "tests/test_t08_perf_regression.py",
+      "new_path": "tests/test_t08_perf_regression.py",
+      "role": "source",
+      "git_mode": "100644",
+      "original_blob": "c31df2e061cd6c3f498c2138fa0733c7afae1ed6",
+      "original_size_bytes": 2861,
+      "original_sha256": "382ab53923dbc7102251d21930a8e4cafad106b96ded2eb6761fbcdd26899089",
+      "candidate_sha256": "382ab53923dbc7102251d21930a8e4cafad106b96ded2eb6761fbcdd26899089",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/3b6b36e01b6dad2e6edb085a5b2cf32fdf6b4561/tests/test_t08_perf_regression.py",
+      "change": "byte_identical"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/gemm_step.py",
+    "benchmarks/t08_perf_regression_micro.py",
+    "PyTorch CPU"
+  ],
+  "compatibility": "The two runners, both pytest paths and the published comparison keep their delivered paths. Set --output to a separate file for CLI replay.",
+  "archived_scope": {
+    "steps": 50,
+    "ratio": 1.5176081631004392,
+    "predeclared_band": [
+      0.7,
+      2.5
+    ],
+    "gate": true,
+    "cpu_model": "not_recorded"
+  },
+  "local_test": {
+    "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py",
+    "tests_passed": 4,
+    "tests_failed": 1,
+    "failure": "test_ratio_in_predeclared_band",
+    "receipt": {
+      "task_key": "theme-siteadapt-0102-0620-12",
+      "kind": "t08-mixed-throughput-comparison-table",
+      "generated_utc": "2027-01-02T07:13:01Z",
+      "config": {
+        "grid_size": 16,
+        "steps": 20,
+        "device": "cpu",
+        "flop_per_cell": 1261,
+        "warmup_steps": 5
+      },
+      "arms": {
+        "fp64": {
+          "status": "ok",
+          "throughput_gflops": 3.731229959947165,
+          "steps_per_sec": 722.3987426171498,
+          "elapsed_s": 0.02768554099020548
+        },
+        "bf16": {
+          "status": "ok",
+          "throughput_gflops": 2.365126571005819,
+          "steps_per_sec": 457.9091825927579,
+          "elapsed_s": 0.043676782996044494
+        }
+      },
+      "comparison": {
+        "fp64_gflops": 3.731229959947165,
+        "bf16_gflops": 2.365126571005819,
+        "fp64_steps_per_sec": 722.3987426171498,
+        "bf16_steps_per_sec": 457.9091825927579,
+        "bf16_over_fp64_ratio": 0.6338731722231641
+      },
+      "gate": {
+        "ratio_band": [
+          0.7,
+          2.5
+        ],
+        "band_is_predeclared": true,
+        "band_is_sanity_not_promise": true,
+        "pass": false
+      }
+    }
+  },
+  "local_diagnostic": {
+    "method": "Run the existing comparison function three times per thread setting, sequentially. Use its existing 5 warmup and 20 timed steps at grid size 16. Record all results.",
+    "observations": [
+      {
+        "torch": "2.16.0+cpu",
+        "cpu_arch": "x86_64",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "cpu_features": [
+          "avx2",
+          "avx512f",
+          "avx512_bf16"
+        ],
+        "torch_threads": 1,
+        "cases": [
+          {
+            "task_key": "theme-siteadapt-0102-0620-12",
+            "kind": "t08-mixed-throughput-comparison-table",
+            "generated_utc": "2027-01-02T07:13:46Z",
+            "config": {
+              "grid_size": 16,
+              "steps": 20,
+              "device": "cpu",
+              "flop_per_cell": 1261,
+              "warmup_steps": 5
+            },
+            "arms": {
+              "fp64": {
+                "status": "ok",
+                "throughput_gflops": 0.6415654056008028,
+                "steps_per_sec": 124.21267176983228,
+                "elapsed_s": 0.16101416799938306
+              },
+              "bf16": {
+                "status": "ok",
+                "throughput_gflops": 0.3988378616157024,
+                "steps_per_sec": 77.21849707257819,
+                "elapsed_s": 0.2590053000021726
+              }
+            },
+            "comparison": {
+              "fp64_gflops": 0.6415654056008028,
+              "bf16_gflops": 0.3988378616157024,
+              "fp64_steps_per_sec": 124.21267176983228,
+              "bf16_steps_per_sec": 77.21849707257819,
+              "bf16_over_fp64_ratio": 0.6216636030151987
+            },
+            "gate": {
+              "ratio_band": [
+                0.7,
+                2.5
+              ],
+              "band_is_predeclared": true,
+              "band_is_sanity_not_promise": true,
+              "pass": false
+            }
+          },
+          {
+            "task_key": "theme-siteadapt-0102-0620-12",
+            "kind": "t08-mixed-throughput-comparison-table",
+            "generated_utc": "2027-01-02T07:13:47Z",
+            "config": {
+              "grid_size": 16,
+              "steps": 20,
+              "device": "cpu",
+              "flop_per_cell": 1261,
+              "warmup_steps": 5
+            },
+            "arms": {
+              "fp64": {
+                "status": "ok",
+                "throughput_gflops": 0.2639783640093788,
+                "steps_per_sec": 51.10851925117149,
+                "elapsed_s": 0.3913241919944994
+              },
+              "bf16": {
+                "status": "ok",
+                "throughput_gflops": 1.836330213545513,
+                "steps_per_sec": 355.5295844895996,
+                "elapsed_s": 0.05625410900393035
+              }
+            },
+            "comparison": {
+              "fp64_gflops": 0.2639783640093788,
+              "bf16_gflops": 1.836330213545513,
+              "fp64_steps_per_sec": 51.10851925117149,
+              "bf16_steps_per_sec": 355.5295844895996,
+              "bf16_over_fp64_ratio": 6.956366369026632
+            },
+            "gate": {
+              "ratio_band": [
+                0.7,
+                2.5
+              ],
+              "band_is_predeclared": true,
+              "band_is_sanity_not_promise": true,
+              "pass": false
+            }
+          },
+          {
+            "task_key": "theme-siteadapt-0102-0620-12",
+            "kind": "t08-mixed-throughput-comparison-table",
+            "generated_utc": "2027-01-02T07:13:47Z",
+            "config": {
+              "grid_size": 16,
+              "steps": 20,
+              "device": "cpu",
+              "flop_per_cell": 1261,
+              "warmup_steps": 5
+            },
+            "arms": {
+              "fp64": {
+                "status": "ok",
+                "throughput_gflops": 0.5577202840465713,
+                "steps_per_sec": 107.9795231739155,
+                "elapsed_s": 0.18522030299936887
+              },
+              "bf16": {
+                "status": "ok",
+                "throughput_gflops": 0.7629836040490275,
+                "steps_per_sec": 147.72029655613173,
+                "elapsed_s": 0.13539100899652112
+              }
+            },
+            "comparison": {
+              "fp64_gflops": 0.5577202840465713,
+              "bf16_gflops": 0.7629836040490275,
+              "fp64_steps_per_sec": 107.9795231739155,
+              "bf16_steps_per_sec": 147.72029655613173,
+              "bf16_over_fp64_ratio": 1.3680399043641673
+            },
+            "gate": {
+              "ratio_band": [
+                0.7,
+                2.5
+              ],
+              "band_is_predeclared": true,
+              "band_is_sanity_not_promise": true,
+              "pass": true
+            }
+          }
+        ],
+        "mode": "one_thread"
+      },
+      {
+        "torch": "2.16.0+cpu",
+        "cpu_arch": "x86_64",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "cpu_features": [
+          "avx2",
+          "avx512f",
+          "avx512_bf16"
+        ],
+        "torch_threads": 9,
+        "cases": [
+          {
+            "task_key": "theme-siteadapt-0102-0620-12",
+            "kind": "t08-mixed-throughput-comparison-table",
+            "generated_utc": "2027-01-02T07:14:03Z",
+            "config": {
+              "grid_size": 16,
+              "steps": 20,
+              "device": "cpu",
+              "flop_per_cell": 1261,
+              "warmup_steps": 5
+            },
+            "arms": {
+              "fp64": {
+                "status": "ok",
+                "throughput_gflops": 0.022225426669886066,
+                "steps_per_sec": 4.303036921552461,
+                "elapsed_s": 4.647880175005412
+              },
+              "bf16": {
+                "status": "ok",
+                "throughput_gflops": 0.05707781613381317,
+                "steps_per_sec": 11.05076423833801,
+                "elapsed_s": 1.809829579986399
+              }
+            },
+            "comparison": {
+              "fp64_gflops": 0.022225426669886066,
+              "bf16_gflops": 0.05707781613381317,
+              "fp64_steps_per_sec": 4.303036921552461,
+              "bf16_steps_per_sec": 11.05076423833801,
+              "bf16_over_fp64_ratio": 2.568131401101501
+            },
+            "gate": {
+              "ratio_band": [
+                0.7,
+                2.5
+              ],
+              "band_is_predeclared": true,
+              "band_is_sanity_not_promise": true,
+              "pass": false
+            }
+          },
+          {
+            "task_key": "theme-siteadapt-0102-0620-12",
+            "kind": "t08-mixed-throughput-comparison-table",
+            "generated_utc": "2027-01-02T07:14:11Z",
+            "config": {
+              "grid_size": 16,
+              "steps": 20,
+              "device": "cpu",
+              "flop_per_cell": 1261,
+              "warmup_steps": 5
+            },
+            "arms": {
+              "fp64": {
+                "status": "ok",
+                "throughput_gflops": 0.020772050884317127,
+                "steps_per_sec": 4.021650662513074,
+                "elapsed_s": 4.973082368000178
+              },
+              "bf16": {
+                "status": "ok",
+                "throughput_gflops": 0.09139100663683315,
+                "steps_per_sec": 17.6940979220425,
+                "elapsed_s": 1.1303204089927021
+              }
+            },
+            "comparison": {
+              "fp64_gflops": 0.020772050884317127,
+              "bf16_gflops": 0.09139100663683315,
+              "fp64_steps_per_sec": 4.021650662513074,
+              "bf16_steps_per_sec": 17.6940979220425,
+              "bf16_over_fp64_ratio": 4.399710319688907
+            },
+            "gate": {
+              "ratio_band": [
+                0.7,
+                2.5
+              ],
+              "band_is_predeclared": true,
+              "band_is_sanity_not_promise": true,
+              "pass": false
+            }
+          },
+          {
+            "task_key": "theme-siteadapt-0102-0620-12",
+            "kind": "t08-mixed-throughput-comparison-table",
+            "generated_utc": "2027-01-02T07:14:18Z",
+            "config": {
+              "grid_size": 16,
+              "steps": 20,
+              "device": "cpu",
+              "flop_per_cell": 1261,
+              "warmup_steps": 5
+            },
+            "arms": {
+              "fp64": {
+                "status": "ok",
+                "throughput_gflops": 0.038342419870417865,
+                "steps_per_sec": 7.423427717031116,
+                "elapsed_s": 2.694173199008219
+              },
+              "bf16": {
+                "status": "ok",
+                "throughput_gflops": 0.04121233147082736,
+                "steps_per_sec": 7.979067694682761,
+                "elapsed_s": 2.5065585059928708
+              }
+            },
+            "comparison": {
+              "fp64_gflops": 0.038342419870417865,
+              "bf16_gflops": 0.04121233147082736,
+              "fp64_steps_per_sec": 7.423427717031116,
+              "bf16_steps_per_sec": 7.979067694682761,
+              "bf16_over_fp64_ratio": 1.0748495168043295
+            },
+            "gate": {
+              "ratio_band": [
+                0.7,
+                2.5
+              ],
+              "band_is_predeclared": true,
+              "band_is_sanity_not_promise": true,
+              "pass": true
+            }
+          }
+        ],
+        "mode": "runtime_default"
+      }
+    ],
+    "updated_candidate_pytest": {
+      "candidate": "aa665a8d677f124f5ea52cd1c4bd7010bf8fb831",
+      "thread_configuration": "Runtime default, with OMP_NUM_THREADS and MKL_NUM_THREADS unset.",
+      "tests_passed": 5,
+      "tests_failed": 0,
+      "receipt": {
+        "task_key": "theme-siteadapt-0102-0620-12",
+        "kind": "t08-mixed-throughput-comparison-table",
+        "generated_utc": "2027-01-02T07:17:17Z",
+        "config": {
+          "grid_size": 16,
+          "steps": 20,
+          "device": "cpu",
+          "flop_per_cell": 1261,
+          "warmup_steps": 5
+        },
+        "arms": {
+          "fp64": {
+            "status": "ok",
+            "throughput_gflops": 0.016182224187980782,
+            "steps_per_sec": 3.1330200849672845,
+            "elapsed_s": 6.38361691198952
+          },
+          "bf16": {
+            "status": "ok",
+            "throughput_gflops": 0.02566942400433155,
+            "steps_per_sec": 4.969824916580101,
+            "elapsed_s": 4.0242866369953845
+          }
+        },
+        "comparison": {
+          "fp64_gflops": 0.016182224187980782,
+          "bf16_gflops": 0.02566942400433155,
+          "fp64_steps_per_sec": 3.1330200849672845,
+          "bf16_steps_per_sec": 4.969824916580101,
+          "bf16_over_fp64_ratio": 1.5862729193553817
+        },
+        "gate": {
+          "ratio_band": [
+            0.7,
+            2.5
+          ],
+          "band_is_predeclared": true,
+          "band_is_sanity_not_promise": true,
+          "pass": true
+        }
+      }
+    }
+  },
+  "disposition": "The measured ratio depends on execution conditions. The original band and test stay in force. Verify the actual GitHub run and compare repeatability under a documented CPU profile before drawing a throughput conclusion.",
+  "scientific_acceptance": "not_evaluated"
+}

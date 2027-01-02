@@ -1,5 +1,5 @@
 {
-  "scope": "Archived m35916 SME FP64 GEMM source, operator equivalence, throughput measurements and periodic D3Q19 performance. Native scientific replay remains open.",
+  "scope": "Archived m35916 SME FP64 GEMM source, operator equivalence, throughput measurements and periodic D3Q19 performance. Native scientific replay remains open. The m37975 test covers five block configurations and four matrix shapes. Its delivered container record exercises the portable path and skips the native SME arms.",
   "criteria": {
     "operator_equivalence_relative_max_error_limit": 1e-12,
     "application_speedup_required": 1.5,
@@ -15,7 +15,8 @@
     "tests/test_sme_f64_gemm.py",
     "tools/review_sme_gemm.py",
     "tools/theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py",
-    "tests/test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py"
+    "tests/test_theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.py",
+    "tests/test_sme_f64_block_variants.py"
   ],
   "config": [],
   "documentation": [
@@ -37,6 +38,7 @@
     "docs/evidence/gemm_sme/site_gate.json",
     "docs/architecture/migrations/m35916-sme-evidence-ownership-2026-12-29.json",
     "docs/evidence/gemm_sme/review_remote.json",
-    "docs/evidence/theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.json"
+    "docs/evidence/theme-siteadapt-1229-2004-60_sme_f64_benchmark_audit.json",
+    "development/missions/m37975/claims/theme-siteadapt-0101-1606-44.md"
   ]
 }

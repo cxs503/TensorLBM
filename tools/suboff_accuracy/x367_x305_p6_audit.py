@@ -13,13 +13,13 @@ Finds:
   F3: What is the default ct_reference value?
   F4: Does the default config pass validate() when hull_type=BARE_HULL?
 """
+
 from __future__ import annotations
 
 import ast
 import json
 import pathlib
 import sys
-import textwrap
 
 _REPO = pathlib.Path(__file__).resolve().parent.parent.parent
 _AMR_SRC = _REPO / "src" / "tensorlbm" / "suboff_amr_wallmodel_runner.py"
@@ -59,28 +59,34 @@ def ast_scan_ct_reference_in_validate(src: pathlib.Path) -> dict:
     for node in ast.walk(validate_method):
         if isinstance(node, ast.Attribute):
             if node.attr == "ct_reference":
-                ct_reference_nodes.append({
-                    "line": node.lineno,
-                    "col": node.col_offset,
-                    "parent_type": type(node.value).__name__,
-                })
+                ct_reference_nodes.append(
+                    {
+                        "line": node.lineno,
+                        "col": node.col_offset,
+                        "parent_type": type(node.value).__name__,
+                    }
+                )
         elif isinstance(node, ast.Name):
             if node.id == "ct_reference":
-                ct_reference_nodes.append({
-                    "line": node.lineno,
-                    "col": node.col_offset,
-                    "parent_type": "Name",
-                })
+                ct_reference_nodes.append(
+                    {
+                        "line": node.lineno,
+                        "col": node.col_offset,
+                        "parent_type": "Name",
+                    }
+                )
 
     # Also check string literals for "ct_reference" mentions
     string_mentions = []
     for node in ast.walk(validate_method):
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
             if "ct_reference" in node.value.lower():
-                string_mentions.append({
-                    "line": node.lineno,
-                    "text": node.value[:80],
-                })
+                string_mentions.append(
+                    {
+                        "line": node.lineno,
+                        "text": node.value[:80],
+                    }
+                )
 
     return {
         "validate_method_line": validate_method.lineno,
@@ -96,14 +102,14 @@ def ast_scan_ct_reference_in_validate(src: pathlib.Path) -> dict:
 def runtime_test(src: pathlib.Path) -> dict:
     """Runtime test: import and call validate() with various configs."""
     # Add src to path
-    src_dir = src.parent
+    src_dir = src.parent.parent
     if str(src_dir) not in sys.path:
         sys.path.insert(0, str(src_dir))
 
     results = {}
 
     try:
-        from suboff_amr_wallmodel_runner import SuboffAMRWallModelConfig
+        from tensorlbm.suboff_amr_wallmodel_runner import SuboffAMRWallModelConfig
 
         # Test 1: Default config (hull_type defaults to FULL, ct_reference defaults to 0.003667)
         try:
@@ -153,7 +159,9 @@ def runtime_test(src: pathlib.Path) -> dict:
             results["full_hull_aff8_error"] = str(e)
 
         # Test 5: Check default value in dataclass
-        results["default_ct_reference_value"] = SuboffAMRWallModelConfig.__dataclass_fields__["ct_reference"].default
+        results["default_ct_reference_value"] = SuboffAMRWallModelConfig.__dataclass_fields__[
+            "ct_reference"
+        ].default
 
     except ImportError as e:
         results["import_error"] = str(e)
@@ -198,53 +206,61 @@ def main():
 
     if not mentions_ct:
         verdict = "defect_live"
-        print(f"  P6: AMR defect LIVE — validate() does NOT mention ct_reference")
+        print("  P6: AMR defect LIVE — validate() does NOT mention ct_reference")
     elif bare_aff8_passes is True:
         verdict = "defect_live"
-        print(f"  P6: AMR defect LIVE — validate() mentions ct_reference but does NOT reject BARE_HULL+AFF8")
+        print(
+            "  P6: AMR defect LIVE — validate() mentions ct_reference but does NOT reject BARE_HULL+AFF8"
+        )
     elif bare_aff8_passes is False:
         verdict = "defect_fixed"
-        print(f"  P6: AMR defect FIXED — validate() rejects BARE_HULL+AFF8")
+        print("  P6: AMR defect FIXED — validate() rejects BARE_HULL+AFF8")
     else:
         verdict = "not_run"
-        print(f"  P6: NOT RUN — runtime test failed")
+        print("  P6: NOT RUN — runtime test failed")
 
     audit["predictions"] = {
         "P6_amr_defect_live": {
             "prediction": "defect_live",
             "verdict": verdict,
             "amr_validate_mentions_ct_reference": mentions_ct,
-            "bare_hull_aff8_rejected": not bare_aff8_passes if bare_aff8_passes is not None else None,
+            "bare_hull_aff8_rejected": not bare_aff8_passes
+            if bare_aff8_passes is not None
+            else None,
         }
     }
 
     # Part D: Findings
     findings = []
     if not mentions_ct:
-        findings.append({
-            "id": "X367-F1",
-            "severity": "HIGH",
-            "title": "validate() has zero ct_reference checks",
-            "evidence": {
-                "ast_ct_reference_mentions": 0,
-                "validate_method_line": ast_result.get("validate_method_line"),
-                "validate_method_end_line": ast_result.get("validate_method_end_line"),
-            },
-            "reproduction": "AST scan of validate() body finds 0 ct_reference attribute or string mentions",
-            "impact": "BARE_HULL configs with wrong ct_reference (e.g. AFF-8=0.003667) pass validation silently",
-        })
+        findings.append(
+            {
+                "id": "X367-F1",
+                "severity": "HIGH",
+                "title": "validate() has zero ct_reference checks",
+                "evidence": {
+                    "ast_ct_reference_mentions": 0,
+                    "validate_method_line": ast_result.get("validate_method_line"),
+                    "validate_method_end_line": ast_result.get("validate_method_end_line"),
+                },
+                "reproduction": "AST scan of validate() body finds 0 ct_reference attribute or string mentions",
+                "impact": "BARE_HULL configs with wrong ct_reference (e.g. AFF-8=0.003667) pass validation silently",
+            }
+        )
     elif bare_aff8_passes is True:
-        findings.append({
-            "id": "X367-F1",
-            "severity": "MEDIUM",
-            "title": "validate() mentions ct_reference but does not reject BARE_HULL+AFF8",
-            "evidence": {
-                "bare_hull_aff8_passes": True,
-                "ast_mentions": ast_result.get("ct_reference_attribute_mentions", 0),
-            },
-            "reproduction": "Runtime: BARE_HULL with ct_reference=0.003667 passes validate()",
-            "impact": "Partial guard — some wrong ct_reference values may slip through",
-        })
+        findings.append(
+            {
+                "id": "X367-F1",
+                "severity": "MEDIUM",
+                "title": "validate() mentions ct_reference but does not reject BARE_HULL+AFF8",
+                "evidence": {
+                    "bare_hull_aff8_passes": True,
+                    "ast_mentions": ast_result.get("ct_reference_attribute_mentions", 0),
+                },
+                "reproduction": "Runtime: BARE_HULL with ct_reference=0.003667 passes validate()",
+                "impact": "Partial guard — some wrong ct_reference values may slip through",
+            }
+        )
 
     audit["findings"] = findings
     audit["verdict"] = verdict
@@ -252,11 +268,13 @@ def main():
     # Write outputs
     out_json = _REPO / "docs" / "suboff_accuracy" / "X367_x305_p6_audit.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
-    out_json.write_text(json.dumps(audit, indent=2, ensure_ascii=False, sort_keys=False) + "\n", encoding="utf-8")
+    out_json.write_text(
+        json.dumps(audit, indent=2, ensure_ascii=False, sort_keys=False) + "\n", encoding="utf-8"
+    )
 
     # Write markdown
     md_lines = [
-        f"# X367 findings — independent audit of X305 P6 (AMR validate() ct_reference guard)",
+        "# X367 findings — independent audit of X305 P6 (AMR validate() ct_reference guard)",
         "",
         f"## {audit['created_at']} — verdict: {verdict.upper()}",
         "",
@@ -283,23 +301,27 @@ def main():
         for sm in ast_result["string_mentions"]:
             md_lines.append(f"- line {sm['line']}: `{sm['text']}`")
 
-    md_lines.extend([
-        "",
-        "### Part B: Runtime Test",
-        "",
-    ])
+    md_lines.extend(
+        [
+            "",
+            "### Part B: Runtime Test",
+            "",
+        ]
+    )
     for k, v in rt_result.items():
         md_lines.append(f"- `{k}`: `{json.dumps(v, ensure_ascii=False)[:200]}`")
 
-    md_lines.extend([
-        "",
-        "### Part C: Verdict",
-        "",
-        f"- **P6 (AMR defect live)**: `{verdict}`",
-        f"- validate() mentions ct_reference: {mentions_ct}",
-        f"- BARE_HULL + ct_reference=0.003667 rejected: {not bare_aff8_passes if bare_aff8_passes is not None else 'N/A'}",
-        "",
-    ])
+    md_lines.extend(
+        [
+            "",
+            "### Part C: Verdict",
+            "",
+            f"- **P6 (AMR defect live)**: `{verdict}`",
+            f"- validate() mentions ct_reference: {mentions_ct}",
+            f"- BARE_HULL + ct_reference=0.003667 rejected: {not bare_aff8_passes if bare_aff8_passes is not None else 'N/A'}",
+            "",
+        ]
+    )
 
     if findings:
         md_lines.append("### Findings")
@@ -312,19 +334,21 @@ def main():
             md_lines.append(f"- Impact: {f['impact']}")
             md_lines.append("")
 
-    md_lines.extend([
-        "### Independence and Limitations",
-        "",
-        "- AST scan: independent re-implementation, no dependency on X305 code",
-        "- Runtime test: imports from current main; may differ if main has been updated",
-        "- Did not test: other hull types (WITH_SAIL), other ct_reference values, edge cases",
-        "- Did not test: consumer-side integration (does the guard actually prevent wrong C_T?)",
-        "",
-        "### Disposition",
-        "",
-        f"- **{verdict.upper()}** — {'Defect confirmed: validate() does not guard ct_reference for BARE_HULL' if verdict == 'defect_live' else 'Defect appears fixed on current main'}",
-        "",
-    ])
+    md_lines.extend(
+        [
+            "### Independence and Limitations",
+            "",
+            "- AST scan: independent re-implementation, no dependency on X305 code",
+            "- Runtime test: imports from current main; may differ if main has been updated",
+            "- Did not test: other hull types (WITH_SAIL), other ct_reference values, edge cases",
+            "- Did not test: consumer-side integration (does the guard actually prevent wrong C_T?)",
+            "",
+            "### Disposition",
+            "",
+            f"- **{verdict.upper()}** — {'Defect confirmed: validate() does not guard ct_reference for BARE_HULL' if verdict == 'defect_live' else 'Defect appears fixed on current main'}",
+            "",
+        ]
+    )
 
     out_md = _REPO / "docs" / "suboff_accuracy" / "X367_x305_p6_audit.md"
     out_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")

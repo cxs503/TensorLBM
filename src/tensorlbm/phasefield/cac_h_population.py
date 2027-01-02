@@ -15,7 +15,7 @@ can be cross-validated field-by-field (see
 Nothing here is transcribed from the GPL-3.0 TCLB sources: the discrete scheme
 is the published conservative phase-field / Chiu-Lin form, and every TCLB-side
 number used in the cross-validation is extracted from their source *text* at
-run time by ``scripts/xval_m17678_tclb_cac_h_population.py``.
+run time by the cross-validation runner linked in the report above.
 
 The discrete scheme (per TCLB ``Dynamics.c.Rt``; line numbers in the XVAL script)
 ------------------------------------------------------------------------------

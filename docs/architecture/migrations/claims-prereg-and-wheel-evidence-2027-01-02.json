@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "base_main": "979c9fcc10a0d8f07048dbd400a97f6feb3e12cf",
+  "base_main_tree": "04217960bf8d80ffcb26d539c6c3388b8a32c3e1",
+  "previous_pr_head": "e73f5d41ab26cc7c79f7ce84edd641ec794999b0",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "prereg",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_roots_in_candidate": [
+    "claims",
+    "prereg"
+  ],
+  "concurrent_pull_requests": [
+    {
+      "number": 4804,
+      "status": "merged_into_main",
+      "merge_commit": "979c9fcc10a0d8f07048dbd400a97f6feb3e12cf",
+      "handling": "Existing migration objects already agree with the candidate."
+    },
+    {
+      "number": 4817,
+      "status": "merged_into_main",
+      "merge_commit": "132b9799783d3e28f76289f7037e348002277f94"
+    },
+    {
+      "number": 4818,
+      "status": "merged_into_main",
+      "merge_commit": "966408f2b973508769b6a58df2fda1a95597576c"
+    }
+  ],
+  "new_root_moves": [
+    {
+      "old_path": "claims/theme-suboff-0102-0015-58.md",
+      "new_path": "development/missions/m38095/claims/theme-suboff-0102-0015-58.md",
+      "git_mode": "100644",
+      "original_git_blob": "9b046d03be17acaa9aa78bef314f22b9e64468aa",
+      "size_bytes": 1340,
+      "original_sha256": "977fb9255c137995d37d9b773aecdc6b19e0770ab6eb5159a76356b415d5f134",
+      "candidate_sha256": "977fb9255c137995d37d9b773aecdc6b19e0770ab6eb5159a76356b415d5f134",
+      "byte_identical": true
+    },
+    {
+      "old_path": "prereg/X364.json",
+      "new_path": "development/verification/suboff/prereg/X364.json",
+      "git_mode": "100644",
+      "original_git_blob": "03f1df2fdac63b9c3adf741fb2ba75d9d9e99cff",
+      "size_bytes": 1567,
+      "original_sha256": "3d85b90d31014a2a99a16254a4f3dc520e41d556fbaaf82fba59df7b25f1e97c",
+      "candidate_sha256": "3d85b90d31014a2a99a16254a4f3dc520e41d556fbaaf82fba59df7b25f1e97c",
+      "byte_identical": true
+    }
+  ],
+  "earlier_claim_moves_ledger": "docs/architecture/migrations/suboff-x380-sme-t07-intake-2027-01-02.json",
+  "stable_reports_and_evidence": [
+    {
+      "old_path": "docs/suboff_accuracy/X42_bc_sensitivity.md",
+      "new_path": "docs/suboff_accuracy/X42_bc_sensitivity.md",
+      "git_mode": "100644",
+      "original_git_blob": "e0f60cf14342d301bedcc1fe9f5726ce23623a90",
+      "size_bytes": 3189,
+      "original_sha256": "6e38905aa16057ccb08d8d73884a0655ff040ea4315736361eb6a4d5584aca56",
+      "candidate_sha256": "6e38905aa16057ccb08d8d73884a0655ff040ea4315736361eb6a4d5584aca56",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X42_bc_sensitivity.json",
+      "new_path": "docs/suboff_accuracy/X42_bc_sensitivity.json",
+      "git_mode": "100644",
+      "original_git_blob": "40a65214ef2abccb8eae423b6360e36b6d2d7ee5",
+      "size_bytes": 2744,
+      "original_sha256": "01ea3bafca19bfcab935ae3521c6abeb595a77396e2f81095a379dfeb08cc422",
+      "candidate_sha256": "01ea3bafca19bfcab935ae3521c6abeb595a77396e2f81095a379dfeb08cc422",
+      "byte_identical": true
+    },
+    {
+      "old_path": "tests/test_theme_siteadapt_0102_0920_40_wheel_smoke.py",
+      "new_path": "tests/test_theme_siteadapt_0102_0920_40_wheel_smoke.py",
+      "git_mode": "100644",
+      "original_git_blob": "dcf4e390328afca5044d65b0720ce9aaa9ab4928",
+      "size_bytes": 4454,
+      "original_sha256": "0513b3f3d240fd796539e0e6f5262bfd2af8b333f0fd1abac1bf4d4769652127",
+      "candidate_sha256": "0513b3f3d240fd796539e0e6f5262bfd2af8b333f0fd1abac1bf4d4769652127",
+      "byte_identical": true
+    },
+    {
+      "old_path": "benchmarks/theme_siteadapt_0102_0920_40_wheel_smoke_history/wheel_smoke_20270102T095208Z.json",
+      "new_path": "benchmarks/theme_siteadapt_0102_0920_40_wheel_smoke_history/wheel_smoke_20270102T095208Z.json",
+      "git_mode": "100644",
+      "original_git_blob": "706d21a4772715a3b2482d452fe84d92eeee2d8c",
+      "size_bytes": 1993,
+      "original_sha256": "ba31c2591732b75aac15a8b569b1b08471764837f68a5bdfd950e4ca5a4303ee",
+      "candidate_sha256": "ba31c2591732b75aac15a8b569b1b08471764837f68a5bdfd950e4ca5a4303ee",
+      "byte_identical": true
+    }
+  ],
+  "maintained_runners": [
+    {
+      "old_path": "tools/suboff_accuracy/x42_bc_sensitivity.py",
+      "new_path": "tools/suboff_accuracy/x42_bc_sensitivity.py",
+      "git_mode": "100644",
+      "original_git_blob": "2862cbbe96fe750d63779ccc6461795a6d65bf8f",
+      "size_bytes": 10926,
+      "original_sha256": "f64ddc88cc9ab971684004436a10af04607d15e7331f518e775c536bde0eae29",
+      "candidate_sha256": "62c3f893c73cacf8bb63e75d26d34dde6ebbe5b31863ee7b973e58c066e59c88",
+      "byte_identical": false,
+      "change": "Ruff formatting and removal of three unused imports; non-import AST preserved.",
+      "command": "PYTHONPATH=src python tools/suboff_accuracy/x42_bc_sensitivity.py --output outputs/x42/bc-sensitivity.json",
+      "dependencies": [
+        "Python",
+        "NumPy",
+        "PyTorch",
+        "src/tensorlbm/autograd_path.py",
+        "src/tensorlbm/suboff_ad.py"
+      ]
+    },
+    {
+      "old_path": "benchmarks/theme_siteadapt_0102_0920_40_wheel_smoke.py",
+      "new_path": "benchmarks/theme_siteadapt_0102_0920_40_wheel_smoke.py",
+      "git_mode": "100644",
+      "original_git_blob": "8b73069bcde7466a977cd9dff2ecdc4ab299c195",
+      "size_bytes": 11346,
+      "original_sha256": "d171d56173be0d6b56436e2f67841ba457a9555c5a25eca78f7d709453bff1ad",
+      "candidate_sha256": "0d15e134374004a59e03f5d6954f811b7c8e0bdd40cbf0a62c11183612c7435b",
+      "byte_identical": false,
+      "change": "Ruff formatting; complete AST preserved.",
+      "command": "python benchmarks/theme_siteadapt_0102_0920_40_wheel_smoke.py --out outputs/wheel-smoke/m38188.json",
+      "dependencies": [
+        "Python",
+        "NumPy",
+        "PyTorch",
+        "TensorLBM"
+      ]
+    }
+  ],
+  "x42_archive_check": {
+    "result": "docs/suboff_accuracy/X42_bc_sensitivity.json",
+    "compared_pairs": 6,
+    "max_relative_difference_pct": 8.901419728339947,
+    "archive_length": 12,
+    "archive_steps_per_arm": 200,
+    "preregistered_length": 20,
+    "preregistered_steps_per_arm": 1200,
+    "scope": "Offline recalculation of the archived comparison. Original split /tmp inputs are not in the observed tree. The preregistered run remains open.",
+    "cli_help": "Passed with PYTHONPATH=src."
+  },
+  "x364": "Separate Re=1000 planned L20/30/40 real-force experiment. The archived X380 Re=300 ladder does not satisfy this protocol.",
+  "wheel_receipt_scope": "Original LoongArch receipt; C7 injects a LAPACK failure. No native no-LAPACK or LoongArch replay is claimed.",
+  "prior_head_ci": {
+    "shared_kernel_regression": "failure",
+    "url": "https://github.com/cxs503/TensorLBM/actions/runs/53279563127/job/164998904673",
+    "issue": 3968,
+    "failure": "1000:1 tagged water-entry probe stops at step 2: post-collision component B minimum -0.005047295025006126."
+  },
+  "retained_roots": {
+    "scripts": "Outstanding callers and original dependencies require compatibility review.",
+    "models": "Original SUBOFF inputs for inference compatibility are unavailable."
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "installed_wheel_smoke": {
+    "platform": "Linux x86-64 CPU",
+    "wheel_file": "tensorlbm-0.3.0-py3-none-any.whl",
+    "wheel_sha256": "6b7311d7b2ea3cb0eb4cd83460f269f0768346efc8d213a5cb706d39abdbb2da",
+    "origin": "The runner was copied to a separate temporary directory. tensorlbm.__file__ resolved inside the wheel installation; the checkout src was absent from PYTHONPATH.",
+    "checks_passed": [
+      "c1_import",
+      "c2_import_solver3d",
+      "c3_mrt_rank",
+      "c4_mrt_inverse",
+      "c5_gemm_path",
+      "c6_one_step"
+    ],
+    "mrt_rank": 19,
+    "mrt_max_two_sided_inverse_residual": 6.661338147750939e-16,
+    "gemm_relative_error": 0.0,
+    "one_step_relative_mass_drift": 0.0,
+    "c7": "Fault injection was excluded from this run. Native LoongArch and no-LAPACK operation remain unverified on this head."
+  },
+  "capability_gate_recovery": {
+    "failed_node": "tests/test_capability_contract_drift.py::test_every_audited_contract_contributes_claims",
+    "observed_job": "https://github.com/cxs503/TensorLBM/actions/runs/53279563212/job/164998908432",
+    "introduced_contract_path": "nested_shell",
+    "contract_pull_request": 3981,
+    "contract_merge_commit": "75b858883be6a1254d7a3cdd8481bafd1357f2e2",
+    "old_expected_amr_cells": 75,
+    "checked_amr_cells": {
+      "refinement_paths": 6,
+      "lattices": 3,
+      "physics_combinations": 5,
+      "total": 90
+    },
+    "change": "Update the stale count in the completeness test. The real auditor found no unresolved entries, and all 90 static AMR cells remain withheld.",
+    "partial_coverage_log": "The superseded job stopped at 13% with 53 failing nodes and 3 setup errors already printed; it has no complete-suite count. Other checks retain their original criteria.",
+    "independent_archive_blocker": "Clean-checkout m15215 audit trips the three setup errors because its historical audit_metrics.json is missing. Existing SQL and acceptance checks are preserved.",
+    "targeted_tests_passed": 22
+  },
+  "config_test_isolation": {
+    "failing_module": "tests/test_config_io.py",
+    "cause_module": "tests/test_theme_adapp_1231_1149_48_mixed_ad_error_bounds.py",
+    "observed_job": "https://github.com/cxs503/TensorLBM/actions/runs/53279563212/job/164998908432",
+    "before": "Co-collecting both modules reproduced 18 config failures with an unexpected bf16_cpu keyword derived from a global TENSORLBM_BF16_CPU assignment.",
+    "change": "Use the actual CPU BF16 environment flag only around the mixed-precision runs and restore it after the fixture. Remove the import-time einops substitute. The rollout helper, all assertions and numerical tolerances are identical by AST comparison.",
+    "after": "31 tests passed across the YAML/TOML config cases and the real CPU mixed-precision AD cases with the repository dependency environment."
+  },
+  "concurrent_m38202_intake": {
+    "pull_request": 4819,
+    "verified_on_main": "2a4bb4605fd38e32fd17b6eb953d1b99ea7e8331",
+    "verified_main_tree": "b11a0e2b063b718b0a0ccb68b16645703aa97106",
+    "root_directories": {
+      "main": 13,
+      "candidate": 11
+    },
+    "new_root_entries": [],
+    "archived": [
+      {
+        "path": "docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.md",
+        "git_mode": "100644",
+        "original_git_blob": "5ff3ba3d0f0d9abd3183a4943148c7012f45ef36",
+        "original_bytes": 5185,
+        "original_sha256": "ed3fe55530f03940c49302ea2aa0417c4424da63efa7e7c10d160627affaa7a2",
+        "candidate_sha256": "ed3fe55530f03940c49302ea2aa0417c4424da63efa7e7c10d160627affaa7a2",
+        "byte_identical": true
+      },
+      {
+        "path": "docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.json",
+        "git_mode": "100644",
+        "original_git_blob": "e88b018828e5f4c9977f01bb1d4adf57ebc2471f",
+        "original_bytes": 1831,
+        "original_sha256": "d25767ea48d8dac1ef382275b0731c0b0d9fc8f194d74684bbb5ec7200bd10d0",
+        "candidate_sha256": "d25767ea48d8dac1ef382275b0731c0b0d9fc8f194d74684bbb5ec7200bd10d0",
+        "byte_identical": true
+      },
+      {
+        "path": "docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause_long60.json",
+        "git_mode": "100644",
+        "original_git_blob": "00bcadae5ffb5cbb908a6e49bdb4c606edfbac4a",
+        "original_bytes": 2034,
+        "original_sha256": "36f3e91565ed4e6cc628bfea310546f1d5e61b478b7b0ea42251e6921c41fd6e",
+        "candidate_sha256": "36f3e91565ed4e6cc628bfea310546f1d5e61b478b7b0ea42251e6921c41fd6e",
+        "byte_identical": true
+      }
+    ],
+    "driver": {
+      "path": "tools/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.py",
+      "git_mode": "100644",
+      "original_git_blob": "5f38613a77c3d757b1857ed2bc560aefec37b1bf",
+      "original_bytes": 10430,
+      "original_sha256": "42137844418effaf28bd279b11430298171d573848d6a58cd0596af859b09b8e",
+      "candidate_sha256": "da59f7f8063df8ce4438707d2db238229e4c518515cbd99c04d223e76b00615a",
+      "byte_identical": false,
+      "change": "Safe Ruff import cleanup and formatting; non-import AST preserved.",
+      "dependencies": [
+        "PyTorch",
+        "NumPy",
+        "src/tensorlbm/autograd_path.py",
+        "src/tensorlbm/gemm_step.py",
+        "src/tensorlbm/suboff_ad.py"
+      ],
+      "compatibility": "PYTHONPATH=src python tools/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.py --help; arm and analyze continue to accept explicit --out."
+    },
+    "archived_evidence_gate": {
+      "path": "tests/test_theme-siteadapt-0102-1052-54_x365_fp32_rootcause.py",
+      "git_mode": "100644",
+      "original_git_blob": "fbc2c6f3537ee20d9822eb0e95977f814eed357b",
+      "original_bytes": 5175,
+      "original_sha256": "56644948a617439cc7f5e398295a6547065fc631bbc64ba208e4df1738d4ec3e",
+      "candidate_sha256": "e42dc97a7bf2f4c23f97a2fc0ab1061a1e595bb5b6f881218183caa53411c533",
+      "byte_identical": false,
+      "change": "Recompute the 30-step dtype ratio from both archived measurements and require both tracked receipts. The original numerical limits are retained.",
+      "tests_passed": 6
+    },
+    "recomputed_d32_over_d64_at_30": 495733539.30244535,
+    "reported_alpha_fp32_at_30": 0.4746178971050183,
+    "reported_alpha_fp32_at_60": 0.43370893144651795,
+    "scope": "Offline checks of the archived short-run comparisons. A new four-arm replay and the raw NPZ trajectories were not verified. The original fp32 production-equivalence gate is still 1e-5 and failed in X365."
+  }
+}

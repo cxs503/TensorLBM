@@ -1,5 +1,5 @@
 {
-  "scope": "SUBOFF FP32 length-gradient finite-difference comparisons with eager and GEMM observations. This entry indexes the delivered historical evidence.",
+  "scope": "SUBOFF FP32 length-gradient finite-difference comparisons with eager and GEMM observations. This entry indexes the delivered historical evidence. The T13 CPU microbenchmark records FP64 and FP32 backward on a SUBOFF GEMM rollout at L=6 for 20 steps. Its receipt records forward wall times and the four geometry gradients.",
   "criteria": {
     "scope": "Each archived result keeps its documented method, limits and outcome.",
     "current_acceptance": "not_evaluated"
@@ -7,11 +7,13 @@
   "source": [
     "benchmarks/suboff_ad_fp32_gradient_probe.py",
     "src/tensorlbm/suboff_ad.py",
-    "tests/test_suboff_ad_fp32_gradient.py"
+    "tests/test_suboff_ad_fp32_gradient.py",
+    "tests/test-theme-adapp-0101-1244-61_t13_micro_benchmark.py"
   ],
   "config": [],
   "documentation": [
-    "docs/suboff_ad_fp32_gradient.md"
+    "docs/suboff_ad_fp32_gradient.md",
+    "docs/theme-adapp-0101-1244-61.md"
   ],
   "reference_files": [],
   "results": [
@@ -23,7 +25,8 @@
     "docs/evidence/adw32/remote_L60_eager.json",
     "docs/evidence/adw32/repro_L12.json",
     "docs/evidence/adw32/repro_L12_fixed.json",
-    "docs/evidence/adw32/verify_L12.json"
+    "docs/evidence/adw32/verify_L12.json",
+    "docs/evidence/t13_micro_benchmark/results.json"
   ],
   "evidence": [
     "docs/evidence/adw32/h0_static_scan.txt",

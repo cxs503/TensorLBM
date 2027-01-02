@@ -14,11 +14,12 @@ Task: m37975 / theme-siteadapt-0101-1606-44
 from __future__ import annotations
 
 import importlib.util
-import os
 from pathlib import Path
 
 import pytest
 import torch
+
+from tensorlbm.kernels import sme_f64_gemm as sme
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "benchmarks" / "sme_f64_gemm_benchmark.py"
@@ -38,7 +39,6 @@ assert _SPEC2 is not None and _SPEC2.loader is not None
 _VARIANTS = importlib.util.module_from_spec(_SPEC2)
 _SPEC2.loader.exec_module(_VARIANTS)
 
-from tensorlbm.kernels import sme_f64_gemm as sme
 
 # ---------------------------------------------------------------------------
 # Five block configurations (M_block, K_block, N_block)
@@ -53,15 +53,16 @@ BLOCK_CONFIGS = (
 
 # Shapes that exercise different K-dimension sizes (must be >= max K_block)
 TEST_SHAPES = (
-    (19, 19, 257),   # D3Q19-like small
-    (64, 64, 64),    # square
-    (128, 128, 128), # larger square
-    (27, 19, 512),   # D3Q27-like
+    (19, 19, 257),  # D3Q19-like small
+    (64, 64, 64),  # square
+    (128, 128, 128),  # larger square
+    (27, 19, 512),  # D3Q27-like
 )
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _relative_max_error(got: torch.Tensor, ref: torch.Tensor) -> float:
     return float((got - ref).abs().max() / ref.abs().max().clamp_min(1e-300))
@@ -122,6 +123,7 @@ def test_blocked_sme_consistent_across_block_sizes(shape):
 # Portable blocked path tests (always runnable in container)
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.parametrize("shape", TEST_SHAPES)
 @pytest.mark.parametrize("block_cfg", BLOCK_CONFIGS)
 def test_blocked_portable_matches_torch_reference(shape, block_cfg):
@@ -150,6 +152,7 @@ def test_blocked_portable_consistent_across_block_sizes(shape):
 # ---------------------------------------------------------------------------
 # Edge cases
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.parametrize("block_cfg", BLOCK_CONFIGS)
 def test_blocked_portable_handles_non_divisible_k(block_cfg):
@@ -189,6 +192,7 @@ def test_blocked_portable_handles_non_divisible_n(block_cfg):
 # SME leaf tests (skip when SME unavailable)
 # ---------------------------------------------------------------------------
 
+
 @_SME_AVAILABLE
 @pytest.mark.parametrize("shape", TEST_SHAPES)
 @pytest.mark.parametrize("block_cfg", BLOCK_CONFIGS)
@@ -204,6 +208,7 @@ def test_blocked_sme_leaf_matches_torch_reference(shape, block_cfg):
 # ---------------------------------------------------------------------------
 # Smoke test: all 5 configs x 3 shapes in < 30s
 # ---------------------------------------------------------------------------
+
 
 def test_smoke_all_configs_under_30s():
     """Run all portable blocked configs x shapes and verify total time < 30s."""

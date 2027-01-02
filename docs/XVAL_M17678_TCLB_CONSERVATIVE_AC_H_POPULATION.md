@@ -6,7 +6,7 @@ h-population 模型**（Fakhari & Mitchell 血统，h 分布函数 + 反扩散�
 **判据** <15%（owner 精度标准）｜**日期** 2026-11-13｜预注册：`docs/XVAL_M17678_PREREG.md`
 （含 §2.1 跑数前修订）
 **工件** `artifacts/xval_m17678/xval_tclb_cac_h_population.json`（全部数字、sha256 溯源）、
-`curves.json`、`fig1..fig4`；**复现** `python scripts/xval_m17678_tclb_cac_h_population.py`
+`curves.json`、`fig1..fig4`；**复现** [现行命令与参考输入](../benchmarks/cross_validation/cac_h_population_history/README.md)
 
 ---
 

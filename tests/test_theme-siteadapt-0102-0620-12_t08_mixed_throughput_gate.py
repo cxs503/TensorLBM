@@ -2,12 +2,8 @@
 
 Pre-declared band [0.7, 2.5] (sanity band, not a performance promise).
 
-Rationale: absolute GFLOPS floors (see ``tests/test_t08_perf_regression.py``)
-drift with machine and thread count and cannot see a *relative* regression of
-the bf16 (mixed-precision GEMM) path against the fp64 path. The ratio is
-machine-independent; the GEMM path throughput is the denominator of the
-SUBOFF production wall-time ledger, so a ratio regression means production
-wall-time becomes unpredictable.
+The ratio reports relative throughput under the observed CPU and thread
+settings. Comparing it across runs requires a matched environment.
 
 The gate asserts, from the comparison table produced by
 ``benchmarks/theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py``:
@@ -27,9 +23,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-BENCH = (
-    REPO / "benchmarks" / "theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py"
-)
+BENCH = REPO / "benchmarks" / "theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py"
 OUT = REPO / "artifacts" / "theme-siteadapt-0102-0620-12_t08_mixed_throughput.json"
 
 # Pre-declared gate band (must stay in sync with RATIO_BAND in the benchmark).
@@ -69,12 +63,8 @@ def test_comparison_table_present(table: dict) -> None:
 
 
 def test_both_arms_ok(table: dict) -> None:
-    assert table["arms"]["fp64"]["status"] == "ok", (
-        f"fp64 arm not ok: {table['arms']['fp64']}"
-    )
-    assert table["arms"]["bf16"]["status"] == "ok", (
-        f"bf16 arm not ok: {table['arms']['bf16']}"
-    )
+    assert table["arms"]["fp64"]["status"] == "ok", f"fp64 arm not ok: {table['arms']['fp64']}"
+    assert table["arms"]["bf16"]["status"] == "ok", f"bf16 arm not ok: {table['arms']['bf16']}"
 
 
 def test_positive_throughputs(table: dict) -> None:
@@ -88,7 +78,7 @@ def test_ratio_in_predeclared_band(table: dict) -> None:
     assert ratio is not None, "ratio is None (an arm failed)"
     assert RATIO_BAND[0] <= ratio <= RATIO_BAND[1], (
         f"bf16:fp64 throughput ratio {ratio:.4f} outside pre-declared band "
-        f"{RATIO_BAND} — relative regression of the mixed-precision GEMM path"
+        f"{RATIO_BAND} on this runner"
     )
 
 

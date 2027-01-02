@@ -9,6 +9,7 @@ even though the SUBOFF soft-geometry GEMM path never calls einops at runtime
 experiment).  This shim installs minimal import-time stubs only when the real
 package is absent; any runtime call into the stub fails loudly.
 """
+
 from __future__ import annotations
 
 import sys
@@ -19,6 +20,7 @@ def _install() -> None:
     try:
         import einops  # noqa: F401
         import einops.layers.torch  # noqa: F401
+
         return
     except ImportError:
         pass

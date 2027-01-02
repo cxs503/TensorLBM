@@ -6,6 +6,11 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [the claims, preregistration and wheel evidence ledger](migrations/claims-prereg-and-wheel-evidence-2027-01-02.json)
+records the two reintroduced roots, the checksummed X364 plan and m38095 claim,
+and the published X42 report and m38188 wheel receipt. The reduced X42 run
+and the planned force ladder have separate evidence and acceptance status.
+
 The [MPI driver and SUBOFF evidence ledger](migrations/mpi-ghost-driver-and-suboff-evidence-2027-01-02.json)
 places the historical fused ghost-exchange driver with its cross-validation archive
 and indexes the D1b restart and independent T11 wall-law audit deliveries.
@@ -1719,3 +1724,24 @@ records the retirement of the tracked `claims/` root on main, the preserved
 mission source snapshots, and the X363 geometry evidence in its existing
 SUBOFF Benchmark archive. The X363 runner accepts a separate receipt path
 for replay. The published evidence remains at its original paths.
+
+The [T10, X366, T13 and collision-rate intake ledger](migrations/t10-x366-t13-rate-intake-2027-01-02.json)
+records a byte-identical move of the single claim reintroduced by #4806.
+It indexes the archived receipts and test entry points under their
+Benchmark owners. The T13 regression writes fresh receipts to its
+pytest output directory and preserves the published receipt.
+
+The [T08 mixed-throughput intake ledger](migrations/t08-mixed-throughput-intake-2027-01-02.json)
+links the delivered FP64/BF16 comparison, its test and measured receipt
+to the CPU GEMM microbenchmark. It records the original artifact
+checksums and the observed variation across repeat timings.
+
+The [X378 wall-model intake ledger](migrations/suboff-x378-wall-yplus-intake-2027-01-02.json)
+links the v2 gate proposal and its static receipt to the existing X351
+Benchmark archive. It records the placement check and the limits of
+the archived reconstructions.
+
+The [SUBOFF, SME FP64 and T07 intake ledger](migrations/suboff-x380-sme-t07-intake-2027-01-02.json)
+records all four mission claim moves, the scoped SUBOFF audits, the SME
+hardware limits, and the separate T07 receipt.
+A fresh T07 run writes to a test or CLI output directory.

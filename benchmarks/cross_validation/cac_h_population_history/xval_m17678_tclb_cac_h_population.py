@@ -17,7 +17,7 @@ Job 2 (physics, analytic references): Arm B = tensorlbm.phasefield.cac_h_populat
 (``tensorlbm.cac_lbm2d`` functions driven by a prescribed velocity).  References:
 analytic tanh profile, exact translation, exact conservation of the flux form.
 
-Run:  python scripts/xval_m17678_tclb_cac_h_population.py [--quick]
+Run:  python benchmarks/cross_validation/cac_h_population_history/xval_m17678_tclb_cac_h_population.py [--quick]
 Env:  TCLB_ROOT (default /tmp/TCLB)
 """
 
@@ -35,7 +35,7 @@ from pathlib import Path
 
 import torch
 
-SRC = Path(__file__).resolve().parents[1] / "src"
+SRC = Path(__file__).resolve().parents[3] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
@@ -44,7 +44,7 @@ from tensorlbm import cac_lbm2d as A  # noqa: E402
 
 TCLB_ROOT = Path(os.environ.get("TCLB_ROOT", "/tmp/TCLB"))
 MODEL = TCLB_ROOT / "models" / "multiphase" / "d3q27_pf_velocity"
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "artifacts" / "xval_m17678"
 
 torch.set_num_threads(max(1, min(8, os.cpu_count() or 1)))
@@ -152,7 +152,7 @@ def _function_body(path: Path, fname: str) -> str:
     if start < 0:
         raise RuntimeError("%s not found in %s" % (fname, path))
     end = text.find("\n}\n", start)
-    return text[start: end if end > 0 else len(text)]
+    return text[start : end if end > 0 else len(text)]
 
 
 def _strings(line: str) -> str:
@@ -164,7 +164,7 @@ def _strings(line: str) -> str:
     """
     idx = line.find("cat(paste0(")
     if idx >= 0:
-        body = line[idx + len("cat(paste0("):]
+        body = line[idx + len("cat(paste0(") :]
         body = body.rsplit("))", 1)[0]
     else:
         body = line
@@ -182,16 +182,16 @@ def r_gradient_spec(model_r: Path) -> dict:
         idx = body.find('cat(paste0(myStringVec,".%s = ' % comp)
         if idx < 0:
             continue
-        line = body[idx: body.find("\n", idx)]
+        line = body[idx : body.find("\n", idx)]
         comps[comp] = {"r_text": _strings(line).split("=", 1)[-1].strip()}
-    div = re.search(r'\.x /= ([0-9.]+)', body)
+    div = re.search(r"\.x /= ([0-9.]+)", body)
     return {"components": comps, "divisor": float(div.group(1)) if div else None}
 
 
 def r_laplacian_spec(model_r: Path) -> dict:
     body = _function_body(model_r, "myLaplace")
     idx = body.find('cat(paste0(myStringVec, "')
-    line = body[idx: body.find("\n", idx)]
+    line = body[idx : body.find("\n", idx)]
     div = re.search(r'"/= ([0-9.]+)', body)
     return {"r_text": _strings(line).strip(), "divisor": float(div.group(1)) if div else None}
 
@@ -263,7 +263,7 @@ def symbolic_checks(picks: dict) -> dict:
     eq_txt = picks["calcGamma"]["text"]
     rhs = eq_txt.split("wg[i] * ", 1)[1].strip().rstrip(";").strip()
     parsed = sp.sympify(rhs.replace("tmp", "cu").replace("u2mag", "u2"))
-    maxwell = 1 + 3 * cu + sp.Rational(9, 2) * cu ** 2 - sp.Rational(3, 2) * u2
+    maxwell = 1 + 3 * cu + sp.Rational(9, 2) * cu**2 - sp.Rational(3, 2) * u2
     res["equilibrium_text"] = {
         "text": eq_txt,
         "line": picks["calcGamma"]["line"],
@@ -272,6 +272,7 @@ def symbolic_checks(picks: dict) -> dict:
         "is_second_order_maxwellian": bool(sp.simplify(parsed - maxwell) == 0),
     }
     return res
+
 
 # ===========================================================================
 # 2. Arm A: TensorLBM's existing h-population kernel, prescribed velocity
@@ -401,16 +402,32 @@ def rel_l2(a: torch.Tensor, b: torch.Tensor) -> float:
 def run_static2d(n=128, radius=25.0, width=4.0, mobility=1.0 / 3.0, steps=2000, sample=100):
     phi0 = B.circle_phi((n, n), radius, width)
     rec = {
-        "params": {"n": n, "R": radius, "W": width, "M": mobility, "steps": steps, "dim": 2,
-                   "stencil": "d2q9", "omega": 1.0 / (3 * mobility + 0.5),
-                   "R_over_W": radius / width, "L_over_R": n / radius},
+        "params": {
+            "n": n,
+            "R": radius,
+            "W": width,
+            "M": mobility,
+            "steps": steps,
+            "dim": 2,
+            "stencil": "d2q9",
+            "omega": 1.0 / (3 * mobility + 0.5),
+            "R_over_W": radius / width,
+            "L_over_R": n / radius,
+        },
         "arms": {},
     }
     phis, profs = {}, {}
     for name in ("B", "A"):
         if name == "B":
-            sim = B.CACHPopulation((n, n), width=width, mobility=mobility, stencil="d2q9",
-                                   min_gradient=1e-8, eq_order=2, dtype=DTYPE)
+            sim = B.CACHPopulation(
+                (n, n),
+                width=width,
+                mobility=mobility,
+                stencil="d2q9",
+                min_gradient=1e-8,
+                eq_order=2,
+                dtype=DTYPE,
+            )
         else:
             sim = ArmA2D((n, n), width, mobility)
         sim.initialize(phi0.clone())
@@ -421,9 +438,13 @@ def run_static2d(n=128, radius=25.0, width=4.0, mobility=1.0 / 3.0, steps=2000, 
         for k in range(int(steps)):
             sim.step()
             if (k + 1) % sample == 0:
-                hist.append({"t": k + 1,
-                             "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
-                             "R": radius_from_area(sim.phi)})
+                hist.append(
+                    {
+                        "t": k + 1,
+                        "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
+                        "R": radius_from_area(sim.phi),
+                    }
+                )
         w_eff = B.predicted_width(width, mobility)
         r_end = radius_from_area(sim.phi)
         prof = profile_error(sim.phi, r_end, w_eff)
@@ -431,7 +452,9 @@ def run_static2d(n=128, radius=25.0, width=4.0, mobility=1.0 / 3.0, steps=2000, 
         profs[name] = prof
         rec["arms"][name] = {
             "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
-            "R0": r0, "R_end": r_end, "R_drift": abs(r_end - r0) / r0,
+            "R0": r0,
+            "R_end": r_end,
+            "R_drift": abs(r_end - r0) / r0,
             "W_eff_pred": w_eff,
             "W_measured": B.width_from_profile(sim.phi, r_end),
             "profile_err_rel_l2": prof["rel_l2"],
@@ -441,28 +464,53 @@ def run_static2d(n=128, radius=25.0, width=4.0, mobility=1.0 / 3.0, steps=2000, 
             "wall_s": time.time() - t0,
         }
     rec["cross_arm_rel_l2"] = rel_l2(phis["A"], phis["B"])
-    rec["profile"] = {"n_bins": len(profs["B"]["r"]),
-                      "r": profs["B"]["r"], "phi_B": profs["B"]["phi"],
-                      "phi_analytic": profs["B"]["phi_analytic"],
-                      "r_A": profs["A"]["r"], "phi_A": profs["A"]["phi"]}
+    rec["profile"] = {
+        "n_bins": len(profs["B"]["r"]),
+        "r": profs["B"]["r"],
+        "phi_B": profs["B"]["phi"],
+        "phi_analytic": profs["B"]["phi_analytic"],
+        "r_A": profs["A"]["r"],
+        "phi_A": profs["A"]["phi"],
+    }
     return rec
 
 
-def run_advection2d(n=128, radius=20.0, width=4.0, mobility=1.0 / 3.0, U=0.05, cells=32,
-                    eq_order=2):
+def run_advection2d(
+    n=128, radius=20.0, width=4.0, mobility=1.0 / 3.0, U=0.05, cells=32, eq_order=2
+):
     steps = int(round(cells / U))
     phi0 = B.circle_phi((n, n), radius, width)
     shift = int(round(U * steps))
     u = (torch.full((n, n), U, dtype=DTYPE), torch.full((n, n), U, dtype=DTYPE))
     exact = torch.roll(phi0, shifts=(shift, shift), dims=(0, 1))
-    rec = {"params": {"n": n, "R": radius, "W": width, "M": mobility, "U": U, "steps": steps,
-                      "exact_shift": shift, "CFL": U, "eq_order": eq_order, "dim": 2,
-                      "omega": 1.0 / (3 * mobility + 0.5)}, "arms": {}}
+    rec = {
+        "params": {
+            "n": n,
+            "R": radius,
+            "W": width,
+            "M": mobility,
+            "U": U,
+            "steps": steps,
+            "exact_shift": shift,
+            "CFL": U,
+            "eq_order": eq_order,
+            "dim": 2,
+            "omega": 1.0 / (3 * mobility + 0.5),
+        },
+        "arms": {},
+    }
     phis = {}
     for name in ("B", "A"):
         if name == "B":
-            sim = B.CACHPopulation((n, n), width=width, mobility=mobility, stencil="d2q9",
-                                   min_gradient=1e-8, eq_order=eq_order, dtype=DTYPE)
+            sim = B.CACHPopulation(
+                (n, n),
+                width=width,
+                mobility=mobility,
+                stencil="d2q9",
+                min_gradient=1e-8,
+                eq_order=eq_order,
+                dtype=DTYPE,
+            )
         else:
             sim = ArmA2D((n, n), width, mobility)
         sim.initialize(phi0.clone())
@@ -476,7 +524,8 @@ def run_advection2d(n=128, radius=20.0, width=4.0, mobility=1.0 / 3.0, U=0.05, c
         phis[name] = phi.clone()
         rec["arms"][name] = {
             "mass_drift": abs(float(phi.sum().item()) - m0) / m0,
-            "centroid_dx": d[0], "centroid_dy": d[1],
+            "centroid_dx": d[0],
+            "centroid_dy": d[1],
             "centroid_err_rel": max(abs(d[0] - shift), abs(d[1] - shift)) / shift,
             "field_err_vs_exact_rel_l2": rel_l2(phi, exact),
             "R_end": radius_from_area(phi),
@@ -485,15 +534,27 @@ def run_advection2d(n=128, radius=20.0, width=4.0, mobility=1.0 / 3.0, U=0.05, c
         }
     rec["cross_arm_rel_l2"] = rel_l2(phis["A"], phis["B"])
     mid = n // 2
-    rec["cut"] = {"x": list(range(n)), "initial": phi0[mid].tolist(), "exact": exact[mid].tolist(),
-                  "A": phis["A"][mid].tolist(), "B": phis["B"][mid].tolist()}
+    rec["cut"] = {
+        "x": list(range(n)),
+        "initial": phi0[mid].tolist(),
+        "exact": exact[mid].tolist(),
+        "A": phis["A"][mid].tolist(),
+        "B": phis["B"][mid].tolist(),
+    }
     return rec
 
 
 def run_static3d(n=48, radius=10.0, width=3.0, mobility=1.0 / 3.0, steps=400, sample=50):
     phi0 = B.sphere_phi((n, n, n), radius, width)
-    sim = B.CACHPopulation((n, n, n), width=width, mobility=mobility, stencil="d3q27",
-                           min_gradient=1e-8, eq_order=2, dtype=DTYPE)
+    sim = B.CACHPopulation(
+        (n, n, n),
+        width=width,
+        mobility=mobility,
+        stencil="d3q27",
+        min_gradient=1e-8,
+        eq_order=2,
+        dtype=DTYPE,
+    )
     sim.initialize(phi0)
     m0 = float(sim.phi.sum().item())
     r0 = radius_from_area(sim.phi, dim=3)
@@ -502,17 +563,32 @@ def run_static3d(n=48, radius=10.0, width=3.0, mobility=1.0 / 3.0, steps=400, sa
     for k in range(int(steps)):
         sim.step()
         if (k + 1) % sample == 0:
-            hist.append({"t": k + 1, "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
-                         "R": radius_from_area(sim.phi, dim=3)})
+            hist.append(
+                {
+                    "t": k + 1,
+                    "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
+                    "R": radius_from_area(sim.phi, dim=3),
+                }
+            )
     r_end = radius_from_area(sim.phi, dim=3)
     w_eff = B.predicted_width(width, mobility)
     prof = profile_error(sim.phi, r_end, w_eff)
     return {
-        "params": {"n": n, "R": radius, "W": width, "M": mobility, "steps": steps,
-                   "stencil": "d3q27", "dim": 3, "omega": 1.0 / (3 * mobility + 0.5),
-                   "R_over_W": radius / width},
+        "params": {
+            "n": n,
+            "R": radius,
+            "W": width,
+            "M": mobility,
+            "steps": steps,
+            "stencil": "d3q27",
+            "dim": 3,
+            "omega": 1.0 / (3 * mobility + 0.5),
+            "R_over_W": radius / width,
+        },
         "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
-        "R0": r0, "R_end": r_end, "R_drift": abs(r_end - r0) / r0,
+        "R0": r0,
+        "R_end": r_end,
+        "R_drift": abs(r_end - r0) / r0,
         "W_eff_pred": w_eff,
         "W_measured": B.width_from_profile(sim.phi, r_end),
         "profile_err_rel_l2": prof["rel_l2"],
@@ -526,55 +602,93 @@ def run_static3d(n=48, radius=10.0, width=3.0, mobility=1.0 / 3.0, steps=400, sa
 def run_sensitivity(width=4.0, mobility=1.0 / 3.0, n=96, radius=18.0, steps=800):
     res = {"M_sweep": [], "W_sweep": [], "U_sweep": [], "step_sweep": []}
     for M in (1.0 / 12.0, 1.0 / 6.0, 1.0 / 3.0, 1.0 / 2.0):
-        sim = B.CACHPopulation((64, 64), width=width, mobility=M, stencil="d2q9",
-                               min_gradient=1e-8, dtype=DTYPE)
+        sim = B.CACHPopulation(
+            (64, 64), width=width, mobility=M, stencil="d2q9", min_gradient=1e-8, dtype=DTYPE
+        )
         sim.initialize(B.circle_phi((64, 64), 12.0, width))
         m0 = float(sim.phi.sum().item())
         sim.run(600)
         r_end = radius_from_area(sim.phi)
         w_pred = B.predicted_width(width, M)
         w_meas = B.width_from_profile(sim.phi, r_end)
-        res["M_sweep"].append({"M": M, "omega": 1.0 / (3 * M + 0.5), "W": width,
-                               "W_pred": w_pred, "W_measured": w_meas,
-                               "ratio": w_meas / w_pred, "R_end": r_end,
-                               "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0})
+        res["M_sweep"].append(
+            {
+                "M": M,
+                "omega": 1.0 / (3 * M + 0.5),
+                "W": width,
+                "W_pred": w_pred,
+                "W_measured": w_meas,
+                "ratio": w_meas / w_pred,
+                "R_end": r_end,
+                "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
+            }
+        )
     for W in (2.0, 3.0, 4.0, 6.0):
-        sim = B.CACHPopulation((n, n), width=W, mobility=mobility, stencil="d2q9",
-                               min_gradient=1e-8, dtype=DTYPE)
+        sim = B.CACHPopulation(
+            (n, n), width=W, mobility=mobility, stencil="d2q9", min_gradient=1e-8, dtype=DTYPE
+        )
         sim.initialize(B.circle_phi((n, n), radius, W))
         m0 = float(sim.phi.sum().item())
         r0 = radius_from_area(sim.phi)
         sim.run(steps)
         r_end = radius_from_area(sim.phi)
-        res["W_sweep"].append({"W": W, "W_eff": B.predicted_width(W, mobility),
-                               "R_over_W": radius / W, "R0": r0, "R_end": r_end,
-                               "R_drift": abs(r_end - r0) / r0,
-                               "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
-                               "profile_err": profile_error(
-                                   sim.phi, r_end, B.predicted_width(W, mobility))["rel_l2"]})
+        res["W_sweep"].append(
+            {
+                "W": W,
+                "W_eff": B.predicted_width(W, mobility),
+                "R_over_W": radius / W,
+                "R0": r0,
+                "R_end": r_end,
+                "R_drift": abs(r_end - r0) / r0,
+                "mass_drift": abs(float(sim.phi.sum().item()) - m0) / m0,
+                "profile_err": profile_error(sim.phi, r_end, B.predicted_width(W, mobility))[
+                    "rel_l2"
+                ],
+            }
+        )
     for U in (0.01, 0.02, 0.04, 0.05):
         cells = 16
         steps_u = int(round(cells / U))
         phi0 = B.circle_phi((128, 128), 20.0, width)
         u = (torch.full((128, 128), U, dtype=DTYPE), torch.full((128, 128), U, dtype=DTYPE))
-        sim = B.CACHPopulation((128, 128), width=width, mobility=mobility, stencil="d2q9",
-                               min_gradient=1e-8, dtype=DTYPE)
+        sim = B.CACHPopulation(
+            (128, 128),
+            width=width,
+            mobility=mobility,
+            stencil="d2q9",
+            min_gradient=1e-8,
+            dtype=DTYPE,
+        )
         sim.initialize(phi0)
         sim.run(steps_u, u=u)
         exact = torch.roll(phi0, shifts=(cells, cells), dims=(0, 1))
-        res["U_sweep"].append({"U": U, "steps": steps_u, "CFL": U, "exact_shift": cells,
-                               "field_err_vs_exact_rel_l2": rel_l2(sim.phi, exact),
-                               "R_end": radius_from_area(sim.phi)})
+        res["U_sweep"].append(
+            {
+                "U": U,
+                "steps": steps_u,
+                "CFL": U,
+                "exact_shift": cells,
+                "field_err_vs_exact_rel_l2": rel_l2(sim.phi, exact),
+                "R_end": radius_from_area(sim.phi),
+            }
+        )
     phi0 = B.circle_phi((128, 128), 25.0, width)
     prev = None
     for st in (250, 500, 1000, 2000):
-        sim = B.CACHPopulation((128, 128), width=width, mobility=mobility, stencil="d2q9",
-                               min_gradient=1e-8, dtype=DTYPE)
+        sim = B.CACHPopulation(
+            (128, 128),
+            width=width,
+            mobility=mobility,
+            stencil="d2q9",
+            min_gradient=1e-8,
+            dtype=DTYPE,
+        )
         sim.initialize(phi0)
         sim.run(st)
         r = radius_from_area(sim.phi)
-        res["step_sweep"].append({"steps": st, "R": r,
-                                  "delta_R_vs_prev": None if prev is None else abs(r - prev)})
+        res["step_sweep"].append(
+            {"steps": st, "R": r, "delta_R_vs_prev": None if prev is None else abs(r - prev)}
+        )
         prev = r
     return res
 
@@ -598,10 +712,11 @@ def structural_parity() -> dict:
         "tclb_text_x_head": spec["components"]["x"]["r_text"][:100],
         "rel_err_per_axis": [rel_l2(grad_ours[a], grad_ref[a]) for a in range(3)],
     }
-    res["P2_laplacian"] = {"tclb_divisor": lap_spec["divisor"],
-                           "tclb_text_head": lap_spec["r_text"][:100],
-                           "rel_err": rel_l2(B.isotropic_laplacian(phi, st27),
-                                             eval_laplacian_formula(lap_spec, phi))}
+    res["P2_laplacian"] = {
+        "tclb_divisor": lap_spec["divisor"],
+        "tclb_text_head": lap_spec["r_text"][:100],
+        "rel_err": rel_l2(B.isotropic_laplacian(phi, st27), eval_laplacian_formula(lap_spec, phi)),
+    }
 
     phi2 = torch.rand((32, 32), generator=g, dtype=DTYPE)
     gA = A.iso_gradient_2d(phi2, axes="pp")
@@ -626,12 +741,15 @@ def structural_parity() -> dict:
         "net_source_max_per_node": float(F_ours.sum(dim=0).abs().max().item()),
     }
 
-    simB = B.CACHPopulation((n, n, n), width=W, mobility=1.0 / 3.0, stencil="d3q27",
-                            min_gradient=1e-8, dtype=DTYPE)
+    simB = B.CACHPopulation(
+        (n, n, n), width=W, mobility=1.0 / 3.0, stencil="d3q27", min_gradient=1e-8, dtype=DTYPE
+    )
     simB.initialize(phi3)
-    u3 = (torch.full((n, n, n), 0.01, dtype=DTYPE),
-          torch.full((n, n, n), -0.005, dtype=DTYPE),
-          torch.zeros((n, n, n), dtype=DTYPE))
+    u3 = (
+        torch.full((n, n, n), 0.01, dtype=DTYPE),
+        torch.full((n, n, n), -0.005, dtype=DTYPE),
+        torch.zeros((n, n, n), dtype=DTYPE),
+    )
     h0 = simB.h.clone()
     simB.step(u3)
     phi_c = h0.sum(dim=0)
@@ -645,18 +763,21 @@ def structural_parity() -> dict:
         ca = st27.C[:, a].to(DTYPE).view(shape27)
         cdotu = cdotu + ca * u3[a].unsqueeze(0)
         u2 = u2 + u3[a] ** 2
-    gamma = st27.W.view(shape27) * (1 + 3 * cdotu + 4.5 * cdotu ** 2 - 1.5 * u2.unsqueeze(0))
+    gamma = st27.W.view(shape27) * (1 + 3 * cdotu + 4.5 * cdotu**2 - 1.5 * u2.unsqueeze(0))
     h_coll = B.update_from_tclb(h0, phi_c.unsqueeze(0) * gamma, F_c, simB.omega)
     h_ref = torch.empty_like(h_coll)
     for q in range(27):
         cx, cy, cz = [int(v) for v in st27.C[q].tolist()]
         h_ref[q] = torch.roll(h_coll[q], shifts=(-cz, -cy, -cx), dims=(0, 1, 2))
-    res["P9a_module_vs_tclb_text"] = {"rel_err": rel_l2(simB.h, h_ref),
-                                      "max_abs_diff": float((simB.h - h_ref).abs().max().item())}
+    res["P9a_module_vs_tclb_text"] = {
+        "rel_err": rel_l2(simB.h, h_ref),
+        "max_abs_diff": float((simB.h - h_ref).abs().max().item()),
+    }
 
     phi02 = B.circle_phi((64, 64), 12.0, 4.0)
-    simB2 = B.CACHPopulation((64, 64), width=4.0, mobility=1.0 / 3.0, stencil="d2q9",
-                             min_gradient=1e-8, dtype=DTYPE)
+    simB2 = B.CACHPopulation(
+        (64, 64), width=4.0, mobility=1.0 / 3.0, stencil="d2q9", min_gradient=1e-8, dtype=DTYPE
+    )
     simB2.initialize(phi02)
     simB2.step()
     simA2 = ArmA2D((64, 64), 4.0, 1.0 / 3.0)
@@ -693,8 +814,12 @@ def make_figures(static2d, adv2d, static3d, sens, outdir: Path) -> list:
     axes[0].legend(fontsize=8)
     for name, style in (("B", "-"), ("A", "--")):
         h = static2d["arms"][name]["history"]
-        axes[1].semilogy([x["t"] for x in h], [max(x["mass_drift"], 1e-18) for x in h], style,
-                         label="mass drift, arm %s" % name)
+        axes[1].semilogy(
+            [x["t"] for x in h],
+            [max(x["mass_drift"], 1e-18) for x in h],
+            style,
+            label="mass drift, arm %s" % name,
+        )
     axes[1].set_xlabel("step")
     axes[1].set_ylabel(r"$|M(t)-M(0)|/M(0)$")
     axes[1].set_title("mass conservation of the flux form")
@@ -713,8 +838,9 @@ def make_figures(static2d, adv2d, static3d, sens, outdir: Path) -> list:
     ax.plot(c["x"], c["A"], "C1--", lw=1.2, label="Arm A (cac_lbm2d kernel)")
     ax.set_xlabel("x / cells (y = mid row)")
     ax.set_ylabel(r"$\phi$")
-    ax.set_title("uniform advection, %d steps, CFL=%.2f"
-                 % (adv2d["params"]["steps"], adv2d["params"]["U"]))
+    ax.set_title(
+        "uniform advection, %d steps, CFL=%.2f" % (adv2d["params"]["steps"], adv2d["params"]["U"])
+    )
     ax.legend(fontsize=8)
     fig.tight_layout()
     f = outdir / "fig2_advection_cut.png"
@@ -724,8 +850,12 @@ def make_figures(static2d, adv2d, static3d, sens, outdir: Path) -> list:
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     ms = sens["M_sweep"]
-    axes[0].errorbar([x["W_pred"] for x in ms], [x["W_measured"] for x in ms], fmt="o",
-                     label="measured (tanh fit)")
+    axes[0].errorbar(
+        [x["W_pred"] for x in ms],
+        [x["W_measured"] for x in ms],
+        fmt="o",
+        label="measured (tanh fit)",
+    )
     lim = [0.0, max(x["W_pred"] for x in ms) * 1.25 + 0.2]
     axes[0].plot(lim, lim, "k--", lw=0.8, label="1:1")
     axes[0].set_xlabel(r"predicted $3MW$")
@@ -734,8 +864,9 @@ def make_figures(static2d, adv2d, static3d, sens, outdir: Path) -> list:
     axes[0].legend(fontsize=8)
     ws = sens["W_sweep"]
     axes[1].plot([x["W"] for x in ws], [100 * x["R_drift"] for x in ws], "o-", label="R drift [%]")
-    axes[1].plot([x["W"] for x in ws], [100 * x["profile_err"] for x in ws], "s--",
-                 label="profile err [%]")
+    axes[1].plot(
+        [x["W"] for x in ws], [100 * x["profile_err"] for x in ws], "s--", label="profile err [%]"
+    )
     axes[1].set_xlabel("W (anti-diffusion coefficient)")
     axes[1].set_title("width sensitivity, M=1/3")
     axes[1].legend(fontsize=8)
@@ -751,8 +882,9 @@ def make_figures(static2d, adv2d, static3d, sens, outdir: Path) -> list:
     ax.plot(p3["r"], p3["phi_analytic"], "k-", lw=1.0, label="analytic tanh")
     ax.set_xlabel("r / cells")
     ax.set_ylabel(r"$\phi$")
-    ax.set_title("static sphere %d^3, %d steps"
-                 % (static3d["params"]["n"], static3d["params"]["steps"]))
+    ax.set_title(
+        "static sphere %d^3, %d steps" % (static3d["params"]["n"], static3d["params"]["steps"])
+    )
     ax.legend(fontsize=8)
     fig.tight_layout()
     f = outdir / "fig4_static3d_sphere.png"
@@ -816,8 +948,10 @@ def main() -> int:
         "P1_pass": par["P1_counter_term"]["rel_err"] < 1e-13,
         "P2_gradient_max_rel_err": max(par["P2_gradient"]["rel_err_per_axis"]),
         "P2_laplacian_rel_err": par["P2_laplacian"]["rel_err"],
-        "P2_pass": (max(par["P2_gradient"]["rel_err_per_axis"]) < 1e-13
-                    and par["P2_laplacian"]["rel_err"] < 1e-13),
+        "P2_pass": (
+            max(par["P2_gradient"]["rel_err_per_axis"]) < 1e-13
+            and par["P2_laplacian"]["rel_err"] < 1e-13
+        ),
         "P9a_rel_err": par["P9a_module_vs_tclb_text"]["rel_err"],
         "P9a_pass": par["P9a_module_vs_tclb_text"]["rel_err"] < 1e-13,
         "P9b_rel_err": par["P9b_armA_vs_armB_one_step"]["rel_err_phi"],
@@ -831,8 +965,10 @@ def main() -> int:
         "P5_status_A_profile_err": static2d["arms"]["A"]["profile_err_rel_l2"],
         "P6_centroid_err_B": adv2d["arms"]["B"]["centroid_err_rel"],
         "P6_field_err_B": adv2d["arms"]["B"]["field_err_vs_exact_rel_l2"],
-        "P6_pass": (adv2d["arms"]["B"]["centroid_err_rel"] < 0.05
-                    and adv2d["arms"]["B"]["field_err_vs_exact_rel_l2"] < 0.15),
+        "P6_pass": (
+            adv2d["arms"]["B"]["centroid_err_rel"] < 0.05
+            and adv2d["arms"]["B"]["field_err_vs_exact_rel_l2"] < 0.15
+        ),
         "P6_status_A_field_err": adv2d["arms"]["A"]["field_err_vs_exact_rel_l2"],
         "P7_static_cross_arm_rel_l2": static2d["cross_arm_rel_l2"],
         "P7_advection_cross_arm_rel_l2": adv2d["cross_arm_rel_l2"],
@@ -860,9 +996,11 @@ def main() -> int:
         },
         "provenance": provenance(),
         "tclb_scheme_lines": picks,
-        "tclb_settings": {k: settings[k] for k in
-                          ("IntWidth", "M", "omega_phi", "minGradient", "sigma")
-                          if k in settings},
+        "tclb_settings": {
+            k: settings[k]
+            for k in ("IntWidth", "M", "omega_phi", "minGradient", "sigma")
+            if k in settings
+        },
         "tclb_q15_weights": q15,
         "lattice_parity": lattice,
         "symbolic": sym,
@@ -877,39 +1015,72 @@ def main() -> int:
     }
     out = outdir / ("xval_tclb_cac_h_population%s.json" % ("_quick" if args.quick else ""))
     out.write_text(json.dumps(payload, indent=1, ensure_ascii=False))
-    (outdir / "curves.json").write_text(json.dumps(
-        {"static2d_profile": static2d["profile"], "advection_cut": adv2d["cut"],
-         "static3d_profile": static3d["profile"]}, indent=1))
+    (outdir / "curves.json").write_text(
+        json.dumps(
+            {
+                "static2d_profile": static2d["profile"],
+                "advection_cut": adv2d["cut"],
+                "static3d_profile": static3d["profile"],
+            },
+            indent=1,
+        )
+    )
 
     print("== structural ==")
-    print(" P1 counter-term   rel_err = %.3e   pass=%s"
-          % (checks["P1_counter_term_rel_err"], checks["P1_pass"]))
-    print(" P2 gradient/lap   rel_err = %.3e / %.3e  pass=%s"
-          % (checks["P2_gradient_max_rel_err"], checks["P2_laplacian_rel_err"], checks["P2_pass"]))
-    print(" P9a module vs TCLB text  rel_err = %.3e  pass=%s"
-          % (checks["P9a_rel_err"], checks["P9a_pass"]))
-    print(" P9b arm A vs arm B (1 step) rel_err = %.3e  pass=%s"
-          % (checks["P9b_rel_err"], checks["P9b_pass"]))
-    print(" lattice order parity: d3q27=%s d2q9=%s"
-          % (lattice["d3q27_matches_tensorlbm_order"], lattice["d2q9_matches_tensorlbm_order"]))
-    print(" q15 weights (parsed): n=%s sum=%.6f  sum(w c_x^2)=%.6f"
-          % (q15.get("n"), q15.get("sum", float("nan")), q15.get("second_moment_xx", float("nan"))))
+    print(
+        " P1 counter-term   rel_err = %.3e   pass=%s"
+        % (checks["P1_counter_term_rel_err"], checks["P1_pass"])
+    )
+    print(
+        " P2 gradient/lap   rel_err = %.3e / %.3e  pass=%s"
+        % (checks["P2_gradient_max_rel_err"], checks["P2_laplacian_rel_err"], checks["P2_pass"])
+    )
+    print(
+        " P9a module vs TCLB text  rel_err = %.3e  pass=%s"
+        % (checks["P9a_rel_err"], checks["P9a_pass"])
+    )
+    print(
+        " P9b arm A vs arm B (1 step) rel_err = %.3e  pass=%s"
+        % (checks["P9b_rel_err"], checks["P9b_pass"])
+    )
+    print(
+        " lattice order parity: d3q27=%s d2q9=%s"
+        % (lattice["d3q27_matches_tensorlbm_order"], lattice["d2q9_matches_tensorlbm_order"])
+    )
+    print(
+        " q15 weights (parsed): n=%s sum=%.6f  sum(w c_x^2)=%.6f"
+        % (q15.get("n"), q15.get("sum", float("nan")), q15.get("second_moment_xx", float("nan")))
+    )
     print("== physics ==")
     for arm in ("B", "A"):
         d = static2d["arms"][arm]
-        print(" static2d arm %s: mass_drift=%.2e R_drift=%.3f%% profile_err=%.2f%% W_meas=%.3f"
-              % (arm, d["mass_drift"], 100 * d["R_drift"], 100 * d["profile_err_rel_l2"],
-                 d["W_measured"]))
+        print(
+            " static2d arm %s: mass_drift=%.2e R_drift=%.3f%% profile_err=%.2f%% W_meas=%.3f"
+            % (
+                arm,
+                d["mass_drift"],
+                100 * d["R_drift"],
+                100 * d["profile_err_rel_l2"],
+                d["W_measured"],
+            )
+        )
     print(" static2d cross-arm rel L2 = %.3e" % static2d["cross_arm_rel_l2"])
     for arm in ("B", "A"):
         d = adv2d["arms"][arm]
-        print(" adv2d   arm %s: centroid_err=%.3f%% field_err=%.3f%% mass_drift=%.2e"
-              % (arm, 100 * d["centroid_err_rel"], 100 * d["field_err_vs_exact_rel_l2"],
-                 d["mass_drift"]))
+        print(
+            " adv2d   arm %s: centroid_err=%.3f%% field_err=%.3f%% mass_drift=%.2e"
+            % (
+                arm,
+                100 * d["centroid_err_rel"],
+                100 * d["field_err_vs_exact_rel_l2"],
+                d["mass_drift"],
+            )
+        )
     print(" adv2d   cross-arm rel L2 = %.3e" % adv2d["cross_arm_rel_l2"])
-    print(" static3d: mass_drift=%.2e R_drift=%.3f%% profile_err=%.2f%%"
-          % (static3d["mass_drift"], 100 * static3d["R_drift"],
-             100 * static3d["profile_err_rel_l2"]))
+    print(
+        " static3d: mass_drift=%.2e R_drift=%.3f%% profile_err=%.2f%%"
+        % (static3d["mass_drift"], 100 * static3d["R_drift"], 100 * static3d["profile_err_rel_l2"])
+    )
     print(" W law ratios:", ["%.3f" % x["ratio"] for x in sens["M_sweep"]])
     print(" artefacts:", out, "wall %.1fs" % (time.time() - t_start))
     failed = [k for k in checks if k.endswith("_pass") and not checks[k]]

@@ -113,9 +113,7 @@ def _c4_mrt_inverse():
 
     m, minv = _mrt_matrices()
     ident = np.eye(m.shape[0], dtype=np.float64)
-    residual = float(
-        max(np.abs(m @ minv - ident).max(), np.abs(minv @ m - ident).max())
-    )
+    residual = float(max(np.abs(m @ minv - ident).max(), np.abs(minv @ m - ident).max()))
     if residual > INVERSE_RESIDUAL_BOUND:
         raise AssertionError(
             f"two-sided identity residual {residual:.3e} > {INVERSE_RESIDUAL_BOUND:.1e}"
@@ -216,9 +214,7 @@ def _c7_no_lapack_fallback():
         minv = np.array(minv_list, dtype=np.float64)
         rank = int(ls.rank_f64(m))
         ident = np.eye(m.shape[0], dtype=np.float64)
-        residual = float(
-            max(np.abs(m @ minv - ident).max(), np.abs(minv @ m - ident).max())
-        )
+        residual = float(max(np.abs(m @ minv - ident).max(), np.abs(minv @ m - ident).max()))
     finally:
         s3d._MRT3D_CACHE = saved_cache
         torch.linalg.inv = orig_t_inv
@@ -241,8 +237,7 @@ def _c7_no_lapack_fallback():
             f"no-LAPACK inverse residual {residual:.3e} > {INVERSE_RESIDUAL_BOUND:.1e}"
         )
     return (
-        f"no-LAPACK sim: rank={rank}, residual={residual:.3e}, "
-        f"fallback calls={calls}",
+        f"no-LAPACK sim: rank={rank}, residual={residual:.3e}, fallback calls={calls}",
         {"rank": rank, "residual": residual, "fallback_calls": calls},
     )
 

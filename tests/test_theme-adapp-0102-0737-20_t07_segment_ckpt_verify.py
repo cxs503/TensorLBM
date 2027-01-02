@@ -17,9 +17,10 @@ Pre-declared acceptance (see CLAIMS theme-adapp-0102-0737-20):
     still matches to rel <= 1e-6.
 
 The test is self-contained: it rebuilds a fresh computation graph for every arm so no
-gradient accumulates across arms, and it writes a machine-readable evidence JSON to
-``runs/theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json``.
+gradient accumulates across arms. Pytest writes the evidence to its temporary
+directory. The standalone CLI accepts ``--output`` for a fresh receipt.
 """
+
 from __future__ import annotations
 
 import json
@@ -32,13 +33,13 @@ import torch.utils.checkpoint
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(_REPO_ROOT / "src"))
 
+from tensorlbm.autograd_path import obstacle_force, rollout  # noqa: E402
+from tensorlbm.gemm_step import differentiable_step_gemm  # noqa: E402
 from tensorlbm.suboff_ad import (  # noqa: E402
     SuboffAdConfig,
     SuboffAdGeometry,
     initial_field,
 )
-from tensorlbm.autograd_path import obstacle_force, rollout  # noqa: E402
-from tensorlbm.gemm_step import differentiable_step_gemm  # noqa: E402
 
 # Pre-declared acceptance tolerances (do not relax after seeing results).
 REL_TOL = 1e-6
@@ -46,7 +47,7 @@ K_ARMS = (0, 1, 2, 4, 8, 13)
 N_STEPS = 40
 L = 12.0
 
-_EVIDENCE_PATH = _REPO_ROOT / "docs" / "evidence" / "theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json"
+_RECEIPT_NAME = "theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json"
 
 
 def _make_config() -> SuboffAdConfig:
@@ -122,9 +123,7 @@ def _zero_shared_segment_rollout(
         def _segment(f_in: torch.Tensor, seg_start: int = seg_start):
             return _run_plain(f_in, K, seg_start)
 
-        f, seg_probes = torch.utils.checkpoint.checkpoint(
-            _segment, f, use_reentrant=False
-        )
+        f, seg_probes = torch.utils.checkpoint.checkpoint(_segment, f, use_reentrant=False)
         probes.extend(seg_probes)
 
     tail = n_steps - n_full * K
@@ -142,9 +141,7 @@ def _run_arm(K: int, seed: int = 0) -> dict:
     geom = SuboffAdGeometry(
         cfg.grid, cfg.mults, epsilon=cfg.epsilon, device=cfg.device, dtype=cfg.dt
     )
-    w = geom.fluid_weight(
-        cfg.grid.nz, cfg.grid.ny, cfg.grid.nx, dtype=cfg.dt, device=cfg.device
-    )
+    w = geom.fluid_weight(cfg.grid.nz, cfg.grid.ny, cfg.grid.nx, dtype=cfg.dt, device=cfg.device)
     f0 = initial_field(w, cfg)
     f0.retain_grad()
     tau = torch.tensor(cfg.tau, dtype=cfg.dt, device=cfg.device, requires_grad=True)
@@ -178,9 +175,7 @@ def _run_perstep_reference(seed: int = 0) -> dict:
     geom = SuboffAdGeometry(
         cfg.grid, cfg.mults, epsilon=cfg.epsilon, device=cfg.device, dtype=cfg.dt
     )
-    w = geom.fluid_weight(
-        cfg.grid.nz, cfg.grid.ny, cfg.grid.nx, dtype=cfg.dt, device=cfg.device
-    )
+    w = geom.fluid_weight(cfg.grid.nz, cfg.grid.ny, cfg.grid.nx, dtype=cfg.dt, device=cfg.device)
     f0 = initial_field(w, cfg)
     f0.retain_grad()
     tau = torch.tensor(cfg.tau, dtype=cfg.dt, device=cfg.device, requires_grad=True)
@@ -238,7 +233,7 @@ def _full_vector_rel(ref_grads: dict, cand_grads: dict) -> dict:
     return out
 
 
-def test_segment_checkpoint_gradient_consistency_production() -> None:
+def _verify_segment_checkpoint_gradient_consistency(evidence_path: Path) -> None:
     """Every K in {0,1,2,4,8,13} matches the K=0 plain-autograd reference to rel <= 1e-6."""
     ref = _run_arm(0)
     rows = []
@@ -256,9 +251,11 @@ def test_segment_checkpoint_gradient_consistency_production() -> None:
                 "pass": bool(ok),
             }
         )
-        assert ok, f"K={K} failed: max grad rel diff {diff['max']:.3e} > {REL_TOL}, loss rel {loss_diff:.3e}"
+        assert ok, (
+            f"K={K} failed: max grad rel diff {diff['max']:.3e} > {REL_TOL}, loss rel {loss_diff:.3e}"
+        )
     # Persist the evidence (zero hand-copy: every number comes from the tensors above).
-    _EVIDENCE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    evidence_path.parent.mkdir(parents=True, exist_ok=True)
     evidence = {
         "task_key": "theme-adapp-0102-0737-20",
         "description": (
@@ -286,13 +283,17 @@ def test_segment_checkpoint_gradient_consistency_production() -> None:
         "arms": rows,
         "all_pass": all(r["pass"] for r in rows),
     }
-    _EVIDENCE_PATH.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    evidence_path.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     for r in rows:
         print(
             f"K={r['K']:>2}  loss={r['loss']:.10e}  loss_rel={r['loss_rel_diff']:.3e}  "
             f"max_grad_rel={r['grad_rel_diff']['max']:.3e}  pass={r['pass']}"
         )
-    print(f"EVIDENCE -> {_EVIDENCE_PATH.relative_to(_REPO_ROOT)}")
+    print(f"EVIDENCE -> {evidence_path}")
+
+
+def test_segment_checkpoint_gradient_consistency_production(tmp_path: Path) -> None:
+    _verify_segment_checkpoint_gradient_consistency(tmp_path / _RECEIPT_NAME)
 
 
 def test_k1_bit_identical_to_perstep_checkpoint() -> None:
@@ -302,9 +303,13 @@ def test_k1_bit_identical_to_perstep_checkpoint() -> None:
     diff = _full_vector_rel(ref["grads"], arm["grads"])
     loss_diff = abs(ref["loss"] - arm["loss"]) / max(abs(ref["loss"]), 1e-300)
     # Bit-identity: every component must match exactly (rel == 0).
-    assert diff["max"] == 0.0, f"K=1 not bit-identical to per-step checkpoint: max rel {diff['max']:.3e}"
+    assert diff["max"] == 0.0, (
+        f"K=1 not bit-identical to per-step checkpoint: max rel {diff['max']:.3e}"
+    )
     assert loss_diff == 0.0, f"K=1 loss not bit-identical: rel {loss_diff:.3e}"
-    print(f"K=1 bit-identical to rollout(checkpoint=True): max_grad_rel={diff['max']:.3e}, loss_rel={loss_diff:.3e}")
+    print(
+        f"K=1 bit-identical to rollout(checkpoint=True): max_grad_rel={diff['max']:.3e}, loss_rel={loss_diff:.3e}"
+    )
 
 
 def test_tail_segment_k13_matches_plain() -> None:
@@ -315,16 +320,20 @@ def test_tail_segment_k13_matches_plain() -> None:
     loss_diff = abs(ref["loss"] - arm["loss"]) / max(abs(ref["loss"]), 1e-300)
     assert diff["max"] <= REL_TOL, f"K=13 tail-segment failed: max grad rel {diff['max']:.3e}"
     assert loss_diff <= REL_TOL, f"K=13 tail-segment loss failed: rel {loss_diff:.3e}"
-    print(f"K=13 tail-segment (40%13=11 plain steps): max_grad_rel={diff['max']:.3e}, loss_rel={loss_diff:.3e}")
+    print(
+        f"K=13 tail-segment (40%13=11 plain steps): max_grad_rel={diff['max']:.3e}, loss_rel={loss_diff:.3e}"
+    )
 
 
 if __name__ == "__main__":
     import argparse
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", default="all", choices=["all", "consistency", "k1_bit", "tail_k13"])
+    ap.add_argument("--output", type=Path, default=_REPO_ROOT / "artifacts" / _RECEIPT_NAME)
     args = ap.parse_args()
     if args.test in ("all", "consistency"):
-        test_segment_checkpoint_gradient_consistency_production()
+        _verify_segment_checkpoint_gradient_consistency(args.output)
     if args.test in ("all", "k1_bit"):
         test_k1_bit_identical_to_perstep_checkpoint()
     if args.test in ("all", "tail_k13"):

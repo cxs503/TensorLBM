@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "observed_main": "bb0c02d067508c7c5677b7451177b4dc39ce4fab",
+  "observed_main_tree": "b07a178d39c4920b6717d05fe7276c767397054c",
+  "integration_commit": "fb74b18fc8260b466e9d7a53239984e5dea3c7f8",
+  "concurrent_pull_requests": [
+    4821,
+    4822
+  ],
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "prereg",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "files": {
+    "docs/evidence/theme-adapp-0102-1327-76/flow_param_sensitivity.json": {
+      "git_blob": "0326820ee6f20ebbf2d4896282992b6b6ad91b1e",
+      "sha256": "dde024a4a80ce6647f318d18747dae925bd3fba8e410c4bad931d28d36ac7f95",
+      "size_bytes": 2543,
+      "old_path": "docs/evidence/theme-adapp-0102-1327-76/flow_param_sensitivity.json",
+      "new_path": "docs/evidence/theme-adapp-0102-1327-76/flow_param_sensitivity.json",
+      "candidate_sha256": "dde024a4a80ce6647f318d18747dae925bd3fba8e410c4bad931d28d36ac7f95",
+      "byte_identical": true
+    },
+    "docs/evidence/theme-adapp-0102-1327-76/sensitivity_ranking.png": {
+      "git_blob": "e0ef758032d12da88af309f4fbcca45ef82df4be",
+      "sha256": "594f004b282fd1fca7c4606a5e2b0e4637f0eb81075f5ce7b4c655c0afd541f8",
+      "size_bytes": 64645,
+      "old_path": "docs/evidence/theme-adapp-0102-1327-76/sensitivity_ranking.png",
+      "new_path": "docs/evidence/theme-adapp-0102-1327-76/sensitivity_ranking.png",
+      "candidate_sha256": "594f004b282fd1fca7c4606a5e2b0e4637f0eb81075f5ce7b4c655c0afd541f8",
+      "byte_identical": true
+    },
+    "docs/theme-adapp-0102-1327-76/REPORT.md": {
+      "git_blob": "ca3b4cce0dca88ddd877ab14350658ceabc87644",
+      "sha256": "92687aa3a04ae5af30c777d2b6502519249059019d191059062b596858ffdf6f",
+      "size_bytes": 6151,
+      "old_path": "docs/theme-adapp-0102-1327-76/REPORT.md",
+      "new_path": "docs/theme-adapp-0102-1327-76/REPORT.md",
+      "candidate_sha256": "92687aa3a04ae5af30c777d2b6502519249059019d191059062b596858ffdf6f",
+      "byte_identical": true
+    },
+    "examples/theme-adapp-0102-1327-76_flow_param_sensitivity.py": {
+      "git_blob": "bcce8f88b12415b9f9592466faebf97f45431b48",
+      "sha256": "d4b797b7dd383c5bac311e3b7e8e1fc65dad39c5eed5a1646b5c0617f43a81b2",
+      "size_bytes": 9558,
+      "old_path": "examples/theme-adapp-0102-1327-76_flow_param_sensitivity.py",
+      "new_path": "examples/theme-adapp-0102-1327-76_flow_param_sensitivity.py",
+      "candidate_sha256": "6b1b9982c5826e604409c34043a9640c10f19a7c9f3e12d97e4dde2369218220",
+      "byte_identical": false,
+      "change": "Ruff safe import cleanup and formatting. Two unused local bindings were renamed in the X384 tooling."
+    },
+    "tests/test-theme-adapp-0102-1327-76_flow_param_ad.py": {
+      "git_blob": "32b3e1ef859f9c2d8124da482adf9ea4a72c4270",
+      "sha256": "13fd92706cd0693bea35e6ed29da854a581ffa71aba667692741f57e5e1b1a2f",
+      "size_bytes": 2484,
+      "old_path": "tests/test-theme-adapp-0102-1327-76_flow_param_ad.py",
+      "new_path": "tests/test-theme-adapp-0102-1327-76_flow_param_ad.py",
+      "candidate_sha256": "13fd92706cd0693bea35e6ed29da854a581ffa71aba667692741f57e5e1b1a2f",
+      "byte_identical": true
+    },
+    "docs/suboff_accuracy/X384_inlet_profile_L40.json": {
+      "git_blob": "94498385883cab4d1fb10cf620d098979d86ff6d",
+      "sha256": "1b767607c22f11dee12dffbc7fe4a981c3605f84aa8577409e161229f4785395",
+      "size_bytes": 319528,
+      "old_path": "docs/suboff_accuracy/X384_inlet_profile_L40.json",
+      "new_path": "docs/suboff_accuracy/X384_inlet_profile_L40.json",
+      "candidate_sha256": "1b767607c22f11dee12dffbc7fe4a981c3605f84aa8577409e161229f4785395",
+      "byte_identical": true
+    },
+    "docs/suboff_accuracy/X384_inlet_profile_L40.md": {
+      "git_blob": "7d4f5dba9d6b89f00e9ffe7b976b742d6e50f2ac",
+      "sha256": "d3f429eea772b27177a36dca6e08739c2bd21c0e64024c58cdbf6cd0a483d9b2",
+      "size_bytes": 4752,
+      "old_path": "docs/suboff_accuracy/X384_inlet_profile_L40.md",
+      "new_path": "docs/suboff_accuracy/X384_inlet_profile_L40.md",
+      "candidate_sha256": "d3f429eea772b27177a36dca6e08739c2bd21c0e64024c58cdbf6cd0a483d9b2",
+      "byte_identical": true
+    },
+    "tools/suboff_accuracy/x384_convergence.py": {
+      "git_blob": "8bebb4f1e32ed05c72fc7a4c8e382ba2ce9bd229",
+      "sha256": "f6b680ea783a68ba1a76e5ad461f911452112b0d48e7b82603168e48fae29482",
+      "size_bytes": 4860,
+      "old_path": "tools/suboff_accuracy/x384_convergence.py",
+      "new_path": "tools/suboff_accuracy/x384_convergence.py",
+      "candidate_sha256": "881824c0533f0ae92f21183923649d70e2f7e593b801d8397524fe98f363b345",
+      "byte_identical": false,
+      "change": "Ruff safe import cleanup and formatting. Two unused local bindings were renamed in the X384 tooling."
+    },
+    "tools/suboff_accuracy/x384_figures.py": {
+      "git_blob": "431d65bf79b6566b768c321e37453a5215092d56",
+      "sha256": "d003a8fb52f51b6d0faa94869bc5b93d90ece17c00f6879b0e72f213e53e4e25",
+      "size_bytes": 3317,
+      "old_path": "tools/suboff_accuracy/x384_figures.py",
+      "new_path": "tools/suboff_accuracy/x384_figures.py",
+      "candidate_sha256": "c8d68184165456ce04ebe3d7d9ff09704935343e08ae4404e90029def0bdf6e9",
+      "byte_identical": false,
+      "change": "Ruff safe import cleanup and formatting. Two unused local bindings were renamed in the X384 tooling."
+    },
+    "tools/suboff_accuracy/x384_inlet_profile_L40.py": {
+      "git_blob": "d600d1253bfb96096068609966d16efd027a36ef",
+      "sha256": "ba9b6c3a9f7e6a60858c6ad37d578b16520aa139b535d9001021b65b653cf303",
+      "size_bytes": 14670,
+      "old_path": "tools/suboff_accuracy/x384_inlet_profile_L40.py",
+      "new_path": "tools/suboff_accuracy/x384_inlet_profile_L40.py",
+      "candidate_sha256": "61751da91267d08da14c97c9e9b8c56bf44bc6d3dac7154a16e3dafe2b6134b3",
+      "byte_identical": false,
+      "change": "Ruff safe import cleanup and formatting. Two unused local bindings were renamed in the X384 tooling."
+    },
+    "tools/suboff_accuracy/x384_node_shim.py": {
+      "git_blob": "167271a0aaa7f187f2a35c1e46f7374dff3f96b7",
+      "sha256": "a8e9e4af2c10a59c6dd47d88788e4dc173c1d0832dd164e5f62a2c9616999bb2",
+      "size_bytes": 1605,
+      "old_path": "tools/suboff_accuracy/x384_node_shim.py",
+      "new_path": "tools/suboff_accuracy/x384_node_shim.py",
+      "candidate_sha256": "e35f0b9e10862d829210316449abcb0ab13b2a77471299adc21935f703c5b4fa",
+      "byte_identical": false,
+      "change": "Ruff safe import cleanup and formatting. Two unused local bindings were renamed in the X384 tooling."
+    },
+    "tools/suboff_accuracy/x384_test_inlet_profile_L40.py": {
+      "git_blob": "3e8dd67c1769bbe84db040dac8a0f572af195776",
+      "sha256": "d0f63a70daf543ab633d398e7bb335377762e5a6990aeb63bbcfb4ddc4fab743",
+      "size_bytes": 4021,
+      "old_path": "tools/suboff_accuracy/x384_test_inlet_profile_L40.py",
+      "new_path": "tools/suboff_accuracy/x384_test_inlet_profile_L40.py",
+      "candidate_sha256": "375979451e19ac5fbb722f472a9bdce72b29840f7c88f8fd688d5702164fd1db",
+      "byte_identical": false,
+      "change": "Ruff safe import cleanup and formatting. Two unused local bindings were renamed in the X384 tooling."
+    }
+  },
+  "x384": {
+    "owner": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+    "archive_window_delta_pct": 6.511516182131194,
+    "archive_steps_per_arm": 6667,
+    "stationary": [
+      false,
+      false
+    ],
+    "architecture": [
+      "x86_64",
+      "loong64"
+    ],
+    "external_prereg_reference": "prereg/X384.json (blackboard; absent in merged Git tree)",
+    "entry": "python tools/suboff_accuracy/x384_inlet_profile_L40.py --help",
+    "dependencies": [
+      "PyTorch",
+      "NumPy",
+      "TensorLBM",
+      "Matplotlib for figures"
+    ],
+    "verification": "Recomputed both window means, reported delta, and the stationarity rejection from archived receipts. The original 6667-step runs were not repeated."
+  },
+  "re_probe": {
+    "owner": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+    "archived_central_difference": -0.002073910130434342,
+    "archived_re_ad_fd_rel_err": 9.92018606511901e-07,
+    "archived_re_rank": 5,
+    "archived_steps": 20,
+    "entry": "python examples/theme-adapp-0102-1327-76_flow_param_sensitivity.py --help",
+    "dependencies": [
+      "PyTorch",
+      "NumPy",
+      "TensorLBM"
+    ],
+    "verification": "Recomputed the finite difference, relative error and normalized ranking from the tracked receipt."
+  },
+  "x367_runtime": {
+    "path": "tools/suboff_accuracy/x367_x305_p6_audit.py",
+    "original_git_blob": "d66a4195e84f463fae263e0558ea9b6d5aef0321",
+    "original_sha256": "a82be0045a2c5a9cf12c3baa948f720b32cd00e9abfcf5dade1260623ebfb6d9",
+    "candidate_sha256": "56c97f36f53f4c8eb55947edcb4d082ca8baf438d7d3ea921a824b50bc20424b",
+    "repair": "Resolve the installed tensorlbm module through the package parent, then call the unchanged validate() method.",
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "runtime_original": "attempted relative import with no known parent package",
+    "bare_hull_aff8_accepted": true,
+    "bare_hull_aff1_accepted": true,
+    "full_aff8_accepted": true,
+    "solver_steps": 0,
+    "original_report_and_receipt_preserved": true
+  },
+  "superseded_pr_coverage": {
+    "commit": "bf67b938679e2d426a95b6ad9606a8433219e6a7",
+    "job": 165026470046,
+    "runner_conclusion": "cancelled",
+    "last_logged_progress_pct": 99,
+    "distinct_test_node_failure_markers": 578,
+    "distinct_test_node_error_markers": 286,
+    "scope": "Observed progress lines only. No final pytest summary was emitted."
+  },
+  "current_scientific_acceptance": "not_evaluated",
+  "focused_tests": {
+    "command": "pytest -q tools/suboff_accuracy/x384_test_inlet_profile_L40.py tests/test-theme-adapp-0102-1327-76_flow_param_ad.py",
+    "passed": 13,
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "scope": "Targeted real CPU smoke and gradient checks. Full stationarity and full-scale acceptance remain open."
+  }
+}

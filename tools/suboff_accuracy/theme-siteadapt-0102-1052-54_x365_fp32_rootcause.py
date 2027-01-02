@@ -42,11 +42,11 @@ Usage:
       --c /tmp/arm_eager_fp32.npz --d /tmp/arm_gemm_fp32.npz \
       --out <repo>/docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.json
 """
+
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import sys
 import time
@@ -58,14 +58,14 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "src"))
 
 from tensorlbm.autograd_path import (  # noqa: E402
-    differentiable_step,
     InletSpec,
     OutletSpec,
     WallSpec,
+    differentiable_step,
 )
+from tensorlbm.d3q19 import equilibrium3d  # noqa: E402
 from tensorlbm.gemm_step import differentiable_step_gemm  # noqa: E402
 from tensorlbm.suboff_ad import SuboffAdGeometry, SuboffGrid  # noqa: E402
-from tensorlbm.d3q19 import equilibrium3d  # noqa: E402
 
 DEFAULT_MEASURE = (10, 20, 30)
 WARMUP = 10
@@ -80,9 +80,7 @@ def _build_chain(L: int, dtype: torch.dtype, device: str = "cpu"):
     tau = 0.5 + 3.0 * u_in * L / Re
     grid = SuboffGrid.big(L)
     mults = {"l_over_d_mult": 1.0, "nose_len_mult": 1.0, "stern_len_mult": 1.0}
-    soft = SuboffAdGeometry(
-        grid=grid, mults=mults, epsilon=0.5, device=device, dtype=dtype
-    )
+    soft = SuboffAdGeometry(grid=grid, mults=mults, epsilon=0.5, device=device, dtype=dtype)
     inlet = InletSpec(ux=u_in, rho0=1.0)
     outlet = OutletSpec(method="copy")
     walls = WallSpec(method="free-slip")
@@ -96,9 +94,7 @@ def _build_chain(L: int, dtype: torch.dtype, device: str = "cpu"):
 
 def _step(path: str, f, tau, soft, inlet, outlet, walls):
     if path == "eager":
-        return differentiable_step(
-            f, tau=tau, soft=soft, inlet=inlet, outlet=outlet, walls=walls
-        )
+        return differentiable_step(f, tau=tau, soft=soft, inlet=inlet, outlet=outlet, walls=walls)
     if path == "gemm":
         return differentiable_step_gemm(
             f, tau=tau, soft=soft, inlet=inlet, outlet=outlet, walls=walls
@@ -209,8 +205,12 @@ def cmd_analyze(args) -> int:
         "task_key": "theme-siteadapt-0102-1052-54",
         "lane": "X365-rootcause",
         "target": "X365 (m38105) fp32 partial-fail root cause",
-        "arms": {"A_eager_fp64": meta_a, "B_gemm_fp64": meta_b,
-                 "C_eager_fp32": meta_c, "D_gemm_fp32": meta_d},
+        "arms": {
+            "A_eager_fp64": meta_a,
+            "B_gemm_fp64": meta_b,
+            "C_eager_fp32": meta_c,
+            "D_gemm_fp32": meta_d,
+        },
         "d_fp64_max_rel": d64,
         "d_fp32_max_rel": d32,
         "force_rel_fp64": force64,
@@ -218,7 +218,8 @@ def cmd_analyze(args) -> int:
         "eps_fp32": eps32,
         "eps_fp64": eps64,
         "eps_ratio_theory": eps_ratio,
-        "R_d32_over_d64_at_sref": R, "s_ref": s_ref,
+        "R_d32_over_d64_at_sref": R,
+        "s_ref": s_ref,
         "R_band": [R_lo, R_hi],
         "alpha_fp64": alpha64,
         "alpha_fp32": alpha32,
@@ -227,19 +228,32 @@ def cmd_analyze(args) -> int:
         "x365_repro_ratio_this_over_x365": x365_repro,
         "h1_roundoff": bool(h1),
         "verdict": verdict,
-        "decision_rule": (
-            "H1 <=> R in [0.1,10]x eps_ratio AND alpha_fp32 <= 1.2; else H2"
-        ),
+        "decision_rule": ("H1 <=> R in [0.1,10]x eps_ratio AND alpha_fp32 <= 1.2; else H2"),
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as fh:
         json.dump(out, fh, indent=2)
-    print(json.dumps(
-        {k: out[k] for k in
-         ("d_fp64_max_rel", "d_fp32_max_rel", "R_d32_over_d64_at_sref", "s_ref",
-          "R_band", "eps_ratio_theory", "alpha_fp32", "alpha_fp64",
-          "x365_repro_ratio_this_over_x365", "verdict")},
-        indent=2, default=str))
+    print(
+        json.dumps(
+            {
+                k: out[k]
+                for k in (
+                    "d_fp64_max_rel",
+                    "d_fp32_max_rel",
+                    "R_d32_over_d64_at_sref",
+                    "s_ref",
+                    "R_band",
+                    "eps_ratio_theory",
+                    "alpha_fp32",
+                    "alpha_fp64",
+                    "x365_repro_ratio_this_over_x365",
+                    "verdict",
+                )
+            },
+            indent=2,
+            default=str,
+        )
+    )
     print(f"-> {args.out}")
     return 0
 
