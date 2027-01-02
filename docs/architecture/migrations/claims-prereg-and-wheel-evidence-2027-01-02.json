@@ -225,5 +225,77 @@
     "before": "Co-collecting both modules reproduced 18 config failures with an unexpected bf16_cpu keyword derived from a global TENSORLBM_BF16_CPU assignment.",
     "change": "Use the actual CPU BF16 environment flag only around the mixed-precision runs and restore it after the fixture. Remove the import-time einops substitute. The rollout helper, all assertions and numerical tolerances are identical by AST comparison.",
     "after": "31 tests passed across the YAML/TOML config cases and the real CPU mixed-precision AD cases with the repository dependency environment."
+  },
+  "concurrent_m38202_intake": {
+    "pull_request": 4819,
+    "verified_on_main": "2a4bb4605fd38e32fd17b6eb953d1b99ea7e8331",
+    "verified_main_tree": "b11a0e2b063b718b0a0ccb68b16645703aa97106",
+    "root_directories": {
+      "main": 13,
+      "candidate": 11
+    },
+    "new_root_entries": [],
+    "archived": [
+      {
+        "path": "docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.md",
+        "git_mode": "100644",
+        "original_git_blob": "5ff3ba3d0f0d9abd3183a4943148c7012f45ef36",
+        "original_bytes": 5185,
+        "original_sha256": "ed3fe55530f03940c49302ea2aa0417c4424da63efa7e7c10d160627affaa7a2",
+        "candidate_sha256": "ed3fe55530f03940c49302ea2aa0417c4424da63efa7e7c10d160627affaa7a2",
+        "byte_identical": true
+      },
+      {
+        "path": "docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.json",
+        "git_mode": "100644",
+        "original_git_blob": "e88b018828e5f4c9977f01bb1d4adf57ebc2471f",
+        "original_bytes": 1831,
+        "original_sha256": "d25767ea48d8dac1ef382275b0731c0b0d9fc8f194d74684bbb5ec7200bd10d0",
+        "candidate_sha256": "d25767ea48d8dac1ef382275b0731c0b0d9fc8f194d74684bbb5ec7200bd10d0",
+        "byte_identical": true
+      },
+      {
+        "path": "docs/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause_long60.json",
+        "git_mode": "100644",
+        "original_git_blob": "00bcadae5ffb5cbb908a6e49bdb4c606edfbac4a",
+        "original_bytes": 2034,
+        "original_sha256": "36f3e91565ed4e6cc628bfea310546f1d5e61b478b7b0ea42251e6921c41fd6e",
+        "candidate_sha256": "36f3e91565ed4e6cc628bfea310546f1d5e61b478b7b0ea42251e6921c41fd6e",
+        "byte_identical": true
+      }
+    ],
+    "driver": {
+      "path": "tools/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.py",
+      "git_mode": "100644",
+      "original_git_blob": "5f38613a77c3d757b1857ed2bc560aefec37b1bf",
+      "original_bytes": 10430,
+      "original_sha256": "42137844418effaf28bd279b11430298171d573848d6a58cd0596af859b09b8e",
+      "candidate_sha256": "da59f7f8063df8ce4438707d2db238229e4c518515cbd99c04d223e76b00615a",
+      "byte_identical": false,
+      "change": "Safe Ruff import cleanup and formatting; non-import AST preserved.",
+      "dependencies": [
+        "PyTorch",
+        "NumPy",
+        "src/tensorlbm/autograd_path.py",
+        "src/tensorlbm/gemm_step.py",
+        "src/tensorlbm/suboff_ad.py"
+      ],
+      "compatibility": "PYTHONPATH=src python tools/suboff_accuracy/theme-siteadapt-0102-1052-54_x365_fp32_rootcause.py --help; arm and analyze continue to accept explicit --out."
+    },
+    "archived_evidence_gate": {
+      "path": "tests/test_theme-siteadapt-0102-1052-54_x365_fp32_rootcause.py",
+      "git_mode": "100644",
+      "original_git_blob": "fbc2c6f3537ee20d9822eb0e95977f814eed357b",
+      "original_bytes": 5175,
+      "original_sha256": "56644948a617439cc7f5e398295a6547065fc631bbc64ba208e4df1738d4ec3e",
+      "candidate_sha256": "e42dc97a7bf2f4c23f97a2fc0ab1061a1e595bb5b6f881218183caa53411c533",
+      "byte_identical": false,
+      "change": "Recompute the 30-step dtype ratio from both archived measurements and require both tracked receipts. The original numerical limits are retained.",
+      "tests_passed": 6
+    },
+    "recomputed_d32_over_d64_at_30": 495733539.30244535,
+    "reported_alpha_fp32_at_30": 0.4746178971050183,
+    "reported_alpha_fp32_at_60": 0.43370893144651795,
+    "scope": "Offline checks of the archived short-run comparisons. A new four-arm replay and the raw NPZ trajectories were not verified. The original fp32 production-equivalence gate is still 1e-5 and failed in X365."
   }
 }

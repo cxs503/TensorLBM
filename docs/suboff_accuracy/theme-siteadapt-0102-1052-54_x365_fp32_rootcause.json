@@ -1,0 +1,56 @@
+{
+  "task_key": "theme-siteadapt-0102-1052-54",
+  "lane": "X365-rootcause",
+  "target": "X365 (m38105) fp32 partial-fail root cause",
+  "arms": {
+    "A_eager_fp64": "path=eager|dtype=fp64|L=12|steps=30|warmup=10|threads=8|shape=(72, 25, 25)|t_warm=0.937|t_meas=3.186",
+    "B_gemm_fp64": "path=gemm|dtype=fp64|L=12|steps=30|warmup=10|threads=8|shape=(72, 25, 25)|t_warm=0.858|t_meas=2.462",
+    "C_eager_fp32": "path=eager|dtype=fp32|L=12|steps=30|warmup=10|threads=8|shape=(72, 25, 25)|t_warm=1.285|t_meas=4.094",
+    "D_gemm_fp32": "path=gemm|dtype=fp32|L=12|steps=30|warmup=10|threads=8|shape=(72, 25, 25)|t_warm=1.603|t_meas=5.058"
+  },
+  "d_fp64_max_rel": {
+    "10": 1.3380471275221632e-14,
+    "20": 1.925400495567678e-14,
+    "30": 2.216960296327205e-14
+  },
+  "d_fp32_max_rel": {
+    "10": 6.638757895416347e-06,
+    "20": 1.0100307008542586e-05,
+    "30": 1.0990215741912834e-05
+  },
+  "force_rel_fp64": {
+    "10": 8.741884039011027e-16,
+    "20": 1.5292391303353027e-15,
+    "30": 2.4028919430269022e-15
+  },
+  "force_rel_fp32": {
+    "10": 4.6932624462973444e-07,
+    "20": 9.382898494631223e-07,
+    "30": 1.172765477161917e-06
+  },
+  "eps_fp32": 1.1920928955078125e-07,
+  "eps_fp64": 2.220446049250313e-16,
+  "eps_ratio_theory": 536870912.0,
+  "R_d32_over_d64_at_sref": 495733539.30244535,
+  "s_ref": 30,
+  "R_band": [
+    53687091.2,
+    5368709120.0
+  ],
+  "alpha_fp64": 0.4666485451897198,
+  "alpha_fp32": 0.4746178971050183,
+  "alpha_gate": 1.2,
+  "x365_fp32_archived": {
+    "10": 7.4e-06,
+    "20": 9.25e-06,
+    "30": 1.19e-05
+  },
+  "x365_repro_ratio_this_over_x365": {
+    "10": 0.8971294453265334,
+    "20": 1.091925082004604,
+    "30": 0.923547541337213
+  },
+  "h1_roundoff": true,
+  "verdict": "H1_inherent_roundoff",
+  "decision_rule": "H1 <=> R in [0.1,10]x eps_ratio AND alpha_fp32 <= 1.2; else H2"
+}
