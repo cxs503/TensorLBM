@@ -1,0 +1,24 @@
+{
+  "task_key": "theme-adapp-0102-0357-85",
+  "audit_target": "merged m37998 T11 wall-model parameter AD gradient probe (tests/test-theme-adapp-0101-1738-66_wall_param_ad.py, merge cad891815)",
+  "verdict": "SUPPORTED",
+  "verdict_basis": [
+    "V1 merged 5/5 tests re-run on current main: 5 passed (pytest, 74.6 s, exit 0)",
+    "V2 Layer-1 own central FD (no gradcheck_kit): D1 min_rel 4.2e-11 (h^2 order 2.02), D4 min_rel 4.7e-11, D5 exactly 0.0 (AD and FD)",
+    "V3 Layer-1 FD floor-limited for small gradients: D2 min_rel 4.5e-6, D3 min_rel 2.9e-5 (fp64 roundoff floor eps*|f|/h ~ 8e-12 abs; |g_D2|=3.4e-6, |g_D3|=3.1e-7) -> predeclared A1 fails for D3, A2 (order>=1.5) fails for D2/D3/D4: reference limitation, not a code defect",
+    "V4 Layer-2 own analytic IFT reference (floor-free, own Spalding derivation + own bisection): D1 0.0, D2 1.36e-11, D3 1.20e-11, D4 0.0 (all <= 1e-10) -> hand-written IFT backward confirmed in all 4 non-zero directions",
+    "V5 merged-kit margin diagnostic: D2 best_rel 7.1e-7 (margin 1.41x), D3 best_rel 5.4e-7 (margin 1.86x) at relative steps 1e-3/1e-4 (FD floor) -> merged 1e-6 claim holds but with thin margin for small-gradient directions; D1 1.7e-12, D4 4.5e-11"
+  ],
+  "findings": [
+    "F1 (informational): the audited 'AD' is a hand-written implicit-function-theorem backward (torch.autograd.Function), not torch autograd through the bisection; the audit target is the hand-derived Spalding/log-law partials, which are analytically correct (verified term-by-term and numerically to <=1.4e-11)",
+    "F2 (informational): merged test's 1e-6 tolerance is met for D2/D3 only at FD-floor-limited steps (margin 1.4x/1.9x); a parameter or dtype change could flip it. Not a defect: true gradients confirmed by floor-free analytic reference.",
+    "F3 (informational): nu_floor inactive direction returns exactly 0.0 in both the custom backward and FD (branch never touches the parameter)."
+  ],
+  "not_done": "no remote compute used; container-only (seconds). Independent re-verification of the forward bisection root itself was out of scope (its residual gate rtol=1e-11 was inspected, not re-derived).",
+  "evidence": [
+    "results.json",
+    "results_analytic_ift.json",
+    "diagnostic_merged_kit_margin.json",
+    "ad_vs_fd_convergence.png"
+  ]
+}
