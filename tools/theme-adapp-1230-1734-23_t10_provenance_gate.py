@@ -15,12 +15,14 @@ import hashlib
 import importlib.util
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_KEY = "theme-adapp-1230-1734-23"
+HISTORICAL_SOURCE_COMMIT = "4a9a2ef3d01c84afcc87972508a74fc4fa58a4b7"
 AUDITED_TASK_KEY = "theme-adapp-1230-0019-40"
 OLD_STRICT_TOOL = ROOT / "tools" / "theme-adapp-1230-0732-17_t10_evidence_audit.py"
 PAYLOAD_FILE = ROOT / "docs" / AUDITED_TASK_KEY / "results.json"
@@ -154,7 +156,9 @@ def _relative_l2(values: list[float], reference: list[float]) -> float:
 
 
 def _load_old_gate():
-    spec = importlib.util.spec_from_file_location("theme_adapp_1230_1734_23_old_gate", OLD_STRICT_TOOL)
+    spec = importlib.util.spec_from_file_location(
+        "theme_adapp_1230_1734_23_old_gate", OLD_STRICT_TOOL
+    )
     if spec is None or spec.loader is None:
         raise EvidenceError("cannot import the arithmetic-only strict gate")
     module = importlib.util.module_from_spec(spec)
@@ -222,17 +226,34 @@ def recompute_metrics(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _verify_pinned_files(mapping: dict[str, str], label: str) -> None:
+def _historical_source_sha256(relative: str) -> str:
+    try:
+        data = subprocess.check_output(
+            ["git", "show", f"{HISTORICAL_SOURCE_COMMIT}:{relative}"],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise EvidenceError(f"missing source {relative} at {HISTORICAL_SOURCE_COMMIT}") from exc
+    return hashlib.sha256(data).hexdigest()
+
+
+def _verify_pinned_files(
+    mapping: dict[str, str], label: str, *, historical_source: bool = False
+) -> None:
     for relative, expected in mapping.items():
         path = ROOT / relative
-        if not path.is_file():
-            raise EvidenceError(f"missing {label} file: {relative}")
-        actual = _sha256_file(path)
+        if historical_source:
+            actual = _historical_source_sha256(relative)
+        else:
+            if not path.is_file():
+                raise EvidenceError(f"missing {label} file: {relative}")
+            actual = _sha256_file(path)
         if actual != expected:
             raise EvidenceError(f"{label} hash mismatch: {relative}")
 
 
-def validate_bundle(bundle: Any) -> dict[str, Any]:
+def validate_bundle(bundle: Any, *, historical_source: bool = False) -> dict[str, Any]:
     """Validate arithmetic, exact payload identity, source identity, and eligibility."""
     root = _exact_keys(
         bundle,
@@ -273,7 +294,7 @@ def validate_bundle(bundle: Any) -> dict[str, Any]:
 
     if provenance["source_sha256"] != PINNED_SOURCE_SHA256:
         raise EvidenceError("source provenance map mismatch")
-    _verify_pinned_files(PINNED_SOURCE_SHA256, "source")
+    _verify_pinned_files(PINNED_SOURCE_SHA256, "source", historical_source=historical_source)
 
     expected_env_file = f"docs/{TASK_KEY}/environment.json"
     if provenance["audit_environment_file"] != expected_env_file:
@@ -314,11 +335,12 @@ def validate_bundle(bundle: Any) -> dict[str, Any]:
         "recomputed_rows": independent["rows"],
         "recomputed_gates": independent["gates"],
         "source_file_count": len(PINNED_SOURCE_SHA256),
+        **({"source_revision": HISTORICAL_SOURCE_COMMIT} if historical_source else {}),
         "review_status": "pending_independent_review",
     }
 
 
-def build_bundle() -> dict[str, Any]:
+def build_bundle(*, historical_source: bool = False) -> dict[str, Any]:
     payload = strict_json_loads(PAYLOAD_FILE.read_text(encoding="utf-8"))
     environment = strict_json_loads(ENV_PATH.read_text(encoding="utf-8"))
     bundle = {
@@ -338,7 +360,7 @@ def build_bundle() -> dict[str, Any]:
         },
         "audit_environment": environment,
     }
-    validate_bundle(bundle)
+    validate_bundle(bundle, historical_source=historical_source)
     return bundle
 
 
@@ -453,23 +475,25 @@ def _old_accepts_payload(payload: dict[str, Any]) -> tuple[bool, str]:
         return False, type(exc).__name__
 
 
-def _new_accepts_bundle(bundle: dict[str, Any]) -> tuple[bool, str]:
+def _new_accepts_bundle(
+    bundle: dict[str, Any], *, historical_source: bool = False
+) -> tuple[bool, str]:
     try:
-        validate_bundle(bundle)
+        validate_bundle(bundle, historical_source=historical_source)
         return True, "accepted"
     except Exception as exc:
         return False, f"{type(exc).__name__}: {exc}"
 
 
-def run_audit() -> dict[str, Any]:
-    bundle = build_bundle()
-    canonical = validate_bundle(bundle)
+def run_audit(*, historical_source: bool = False) -> dict[str, Any]:
+    bundle = build_bundle(historical_source=historical_source)
+    canonical = validate_bundle(bundle, historical_source=historical_source)
     old_canonical = _old_accepts_payload(bundle["payload"])
     mutation_rows: list[dict[str, Any]] = []
     for name in MUTATIONS:
         candidate = apply_mutation(bundle, name)
         old_accept, old_detail = _old_accepts_payload(candidate["payload"])
-        new_accept, new_detail = _new_accepts_bundle(candidate)
+        new_accept, new_detail = _new_accepts_bundle(candidate, historical_source=historical_source)
         mutation_rows.append(
             {
                 "name": name,
@@ -483,7 +507,7 @@ def run_audit() -> dict[str, Any]:
     control_rows: list[dict[str, Any]] = []
     for name in CONTROLS:
         candidate = strict_json_loads(control_text(bundle, name))
-        accepted, detail = _new_accepts_bundle(candidate)
+        accepted, detail = _new_accepts_bundle(candidate, historical_source=historical_source)
         control_rows.append({"name": name, "accepted": accepted, "detail": detail})
 
     semantic_rows = [row for row in mutation_rows if row["class"] == "semantic"]
@@ -505,7 +529,8 @@ def run_audit() -> dict[str, Any]:
         "old_accepts_all_semantic_mutations": summary["old_semantic_false_accepts"] == 8,
         "new_rejects_all_mutations": summary["new_mutation_rejections"] == 12,
         "new_accepts_all_legal_controls": summary["legal_control_acceptances"] == 4,
-        "independent_metrics_within_tolerance": summary["independent_recompute_max_abs_diff"] <= METRIC_TOLERANCE,
+        "independent_metrics_within_tolerance": summary["independent_recompute_max_abs_diff"]
+        <= METRIC_TOLERANCE,
         "engineering_eligibility_remains_closed": summary["engineering_eligible"] is False,
         "old_gate_accepts_canonical": old_canonical[0],
     }
@@ -667,12 +692,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check", type=Path, help="validate a cumulative bundle JSON")
     parser.add_argument("--write-bundle", action="store_true", help="write the canonical bundle")
     parser.add_argument("--audit", action="store_true", help="run the 12-mutation audit")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "docs" / TASK_KEY)
+    parser.add_argument(
+        "--historical-source",
+        action="store_true",
+        help="read original sources from the pinned Git commit",
+    )
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args(argv)
+    if args.historical_source and (args.write_bundle or args.audit) and args.output_dir is None:
+        parser.error("--historical-source requires an explicit --output-dir when writing artifacts")
+    if args.output_dir is None:
+        args.output_dir = ROOT / "docs" / TASK_KEY
 
     if args.check is not None:
         try:
-            summary = validate_bundle(strict_json_loads(args.check.read_text(encoding="utf-8")))
+            summary = validate_bundle(
+                strict_json_loads(args.check.read_text(encoding="utf-8")),
+                historical_source=args.historical_source,
+            )
         except (EvidenceError, json.JSONDecodeError) as exc:
             print(json.dumps({"check": str(args.check), "pass": False, "error": str(exc)}))
             return 1
@@ -680,16 +717,18 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.write_bundle:
-        bundle = build_bundle()
+        bundle = build_bundle(historical_source=args.historical_source)
         args.output_dir.mkdir(parents=True, exist_ok=True)
         path = args.output_dir / "bundle.json"
-        path.write_text(json.dumps(bundle, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+        path.write_text(
+            json.dumps(bundle, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+        )
         print(json.dumps({"bundle": str(path), "pass": True}))
         return 0
 
     if args.audit:
-        result = run_audit()
-        bundle = build_bundle()
+        result = run_audit(historical_source=args.historical_source)
+        bundle = build_bundle(historical_source=args.historical_source)
         args.output_dir.mkdir(parents=True, exist_ok=True)
         (args.output_dir / "bundle.json").write_text(
             json.dumps(bundle, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"

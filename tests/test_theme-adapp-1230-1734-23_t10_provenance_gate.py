@@ -21,24 +21,25 @@ SPEC.loader.exec_module(GATE)
 
 @pytest.fixture(scope="module")
 def bundle() -> dict:
-    return GATE.build_bundle()
+    return GATE.build_bundle(historical_source=True)
 
 
 @pytest.fixture(scope="module")
 def audit_result() -> dict:
-    return GATE.run_audit()
+    return GATE.run_audit(historical_source=True)
 
 
 def test_canonical_bundle_is_accepted_for_integrity_only(bundle):
-    result = GATE.validate_bundle(bundle)
+    result = GATE.validate_bundle(bundle, historical_source=True)
     assert result["integrity_pass"] is True
+    assert result["source_revision"] == GATE.HISTORICAL_SOURCE_COMMIT
     assert result["engineering_eligible"] is False
     assert result["fd_raw_losses_status"] == "withheld"
     assert result["review_status"] == "pending_independent_review"
 
 
 def test_canonical_engineering_eligibility_reasons_are_explicit(bundle):
-    result = GATE.validate_bundle(bundle)
+    result = GATE.validate_bundle(bundle, historical_source=True)
     assert result["eligibility_reasons"] == [
         "FD raw perturbed losses are not archived",
         "no independent-model engineering verification is recorded",
@@ -114,7 +115,7 @@ def test_old_gate_accepts_each_semantic_mutation(bundle, name):
 @pytest.mark.parametrize("name", GATE.MUTATIONS)
 def test_cumulative_gate_rejects_each_predeclared_mutation(bundle, name):
     candidate = GATE.apply_mutation(bundle, name)
-    accepted, detail = GATE._new_accepts_bundle(candidate)
+    accepted, detail = GATE._new_accepts_bundle(candidate, historical_source=True)
     assert accepted is False
     assert detail.startswith("EvidenceError")
 
@@ -122,7 +123,7 @@ def test_cumulative_gate_rejects_each_predeclared_mutation(bundle, name):
 @pytest.mark.parametrize("name", GATE.CONTROLS)
 def test_cumulative_gate_accepts_each_legal_control(bundle, name):
     candidate = GATE.strict_json_loads(GATE.control_text(bundle, name))
-    assert GATE.validate_bundle(candidate)["integrity_pass"] is True
+    assert GATE.validate_bundle(candidate, historical_source=True)["integrity_pass"] is True
 
 
 def test_legal_controls_preserve_payload_object_hash(bundle):
@@ -147,53 +148,60 @@ def test_extra_bundle_field_is_rejected(bundle):
     candidate = copy.deepcopy(bundle)
     candidate["extension"] = {"claim": "trusted"}
     with pytest.raises(GATE.EvidenceError, match="keys mismatch"):
-        GATE.validate_bundle(candidate)
+        GATE.validate_bundle(candidate, historical_source=True)
 
 
 def test_boolean_engineering_acceptance_is_rejected(bundle):
     candidate = copy.deepcopy(bundle)
     candidate["provenance"]["engineering_acceptance"] = 0
     with pytest.raises(GATE.EvidenceError, match="engineering acceptance"):
-        GATE.validate_bundle(candidate)
+        GATE.validate_bundle(candidate, historical_source=True)
 
 
-def test_source_file_drift_is_detected(bundle, monkeypatch):
-    original = GATE._sha256_file
-
-    def drifted(path: Path) -> str:
-        if Path(path).name == "suboff_ad.py":
-            return "0" * 64
-        return original(path)
-
-    monkeypatch.setattr(GATE, "_sha256_file", drifted)
-    with pytest.raises(GATE.EvidenceError, match="source hash mismatch"):
-        GATE.validate_bundle(bundle)
-
-
-def test_payload_file_drift_is_detected(bundle, monkeypatch):
-    original = GATE._sha256_file
-
-    def drifted(path: Path) -> str:
-        if Path(path) == GATE.PAYLOAD_FILE:
-            return "0" * 64
-        return original(path)
-
-    monkeypatch.setattr(GATE, "_sha256_file", drifted)
-    with pytest.raises(GATE.EvidenceError, match="archived payload file changed"):
-        GATE.validate_bundle(bundle)
+@pytest.fixture
+def scratch_gate(tmp_path):
+    git_dir = subprocess.check_output(
+        ["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, text=True
+    ).strip()
+    (tmp_path / ".git").write_text(f"gitdir: {git_dir}\n", encoding="utf-8")
+    for source in (MODULE_PATH, GATE.PAYLOAD_FILE, GATE.ENV_PATH):
+        target = tmp_path / source.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
+    path = tmp_path / MODULE_PATH.relative_to(ROOT)
+    spec = importlib.util.spec_from_file_location("scratch_t10_gate", path)
+    assert spec is not None and spec.loader is not None
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    return gate
 
 
-def test_environment_file_drift_is_detected(bundle, monkeypatch):
-    original = GATE._sha256_file
+def test_source_file_drift_is_detected(bundle, scratch_gate):
+    for relative in scratch_gate.PINNED_SOURCE_SHA256:
+        path = scratch_gate.ROOT / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        contents = subprocess.check_output(
+            ["git", "show", f"{scratch_gate.HISTORICAL_SOURCE_COMMIT}:{relative}"], cwd=ROOT
+        )
+        path.write_bytes(contents)
+    changed = scratch_gate.ROOT / "src/tensorlbm/suboff_ad.py"
+    changed.write_bytes(changed.read_bytes() + b"\n")
+    with pytest.raises(
+        scratch_gate.EvidenceError, match="source hash mismatch: src/tensorlbm/suboff_ad.py"
+    ):
+        scratch_gate.validate_bundle(bundle)
 
-    def drifted(path: Path) -> str:
-        if Path(path) == GATE.ENV_PATH:
-            return "0" * 64
-        return original(path)
 
-    monkeypatch.setattr(GATE, "_sha256_file", drifted)
-    with pytest.raises(GATE.EvidenceError, match="audit environment file changed"):
-        GATE.validate_bundle(bundle)
+def test_payload_file_drift_is_detected(bundle, scratch_gate):
+    scratch_gate.PAYLOAD_FILE.write_bytes(scratch_gate.PAYLOAD_FILE.read_bytes() + b"\n")
+    with pytest.raises(scratch_gate.EvidenceError, match="archived payload file changed"):
+        scratch_gate.validate_bundle(bundle, historical_source=True)
+
+
+def test_environment_file_drift_is_detected(bundle, scratch_gate):
+    scratch_gate.ENV_PATH.write_bytes(scratch_gate.ENV_PATH.read_bytes() + b"\n")
+    with pytest.raises(scratch_gate.EvidenceError, match="audit environment file changed"):
+        scratch_gate.validate_bundle(bundle, historical_source=True)
 
 
 def test_audit_summary_matches_predeclared_counts(audit_result):
@@ -212,7 +220,7 @@ def test_audit_criteria_are_all_true(audit_result):
 
 
 def test_audit_is_deterministic(audit_result):
-    assert GATE.run_audit() == audit_result
+    assert GATE.run_audit(historical_source=True) == audit_result
 
 
 def test_audit_identity_binds_gate_payload_and_environment(audit_result):
@@ -261,7 +269,7 @@ def test_cli_check_accepts_canonical_bundle(bundle, tmp_path):
     path = tmp_path / "bundle.json"
     path.write_text(json.dumps(bundle), encoding="utf-8")
     proc = subprocess.run(
-        [sys.executable, str(MODULE_PATH), "--check", str(path)],
+        [sys.executable, str(MODULE_PATH), "--historical-source", "--check", str(path)],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -278,7 +286,7 @@ def test_cli_check_rejects_semantic_mutation(bundle, tmp_path):
     path = tmp_path / "mutated.json"
     path.write_text(json.dumps(GATE.apply_mutation(bundle, "all_gradient_scale")), encoding="utf-8")
     proc = subprocess.run(
-        [sys.executable, str(MODULE_PATH), "--check", str(path)],
+        [sys.executable, str(MODULE_PATH), "--historical-source", "--check", str(path)],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -293,7 +301,14 @@ def test_cli_check_rejects_semantic_mutation(bundle, tmp_path):
 
 def test_cli_audit_writes_reproducible_artifacts(tmp_path):
     proc = subprocess.run(
-        [sys.executable, str(MODULE_PATH), "--audit", "--output-dir", str(tmp_path)],
+        [
+            sys.executable,
+            str(MODULE_PATH),
+            "--historical-source",
+            "--audit",
+            "--output-dir",
+            str(tmp_path),
+        ],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -311,7 +326,14 @@ def test_cli_audit_writes_reproducible_artifacts(tmp_path):
 
 def test_cli_write_bundle_is_accepted(tmp_path):
     proc = subprocess.run(
-        [sys.executable, str(MODULE_PATH), "--write-bundle", "--output-dir", str(tmp_path)],
+        [
+            sys.executable,
+            str(MODULE_PATH),
+            "--historical-source",
+            "--write-bundle",
+            "--output-dir",
+            str(tmp_path),
+        ],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -320,4 +342,4 @@ def test_cli_write_bundle_is_accepted(tmp_path):
     )
     assert proc.returncode == 0, proc.stderr
     bundle = json.loads((tmp_path / "bundle.json").read_text(encoding="utf-8"))
-    assert GATE.validate_bundle(bundle)["integrity_pass"] is True
+    assert GATE.validate_bundle(bundle, historical_source=True)["integrity_pass"] is True

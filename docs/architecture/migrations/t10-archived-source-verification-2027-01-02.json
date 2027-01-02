@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "observed_main": "82e706e89b33c7bcb20aa0dcd1578f20fe461e4e",
+  "observed_main_tree": "31116fc2d55dc1f7dbc987bb681e3985f86bb9dd",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "original_source_revision": "4a9a2ef3d01c84afcc87972508a74fc4fa58a4b7",
+  "source_fingerprints": [
+    {
+      "path": "tools/theme-adapp-1230-0019-40_bf16_bound.py",
+      "original_sha256": "c0b82d30a0cc5cab661a98c5cc8ca389007b9087db2749cb6f3805f4c67101f8",
+      "current_sha256": "c0b82d30a0cc5cab661a98c5cc8ca389007b9087db2749cb6f3805f4c67101f8",
+      "same_bytes": true
+    },
+    {
+      "path": "tools/theme-adapp-1230-0732-17_t10_evidence_audit.py",
+      "original_sha256": "f42ce9356216cdbc35440fbe31ddbaac907ba900c2bc916cf04afefbe549a13e",
+      "current_sha256": "f42ce9356216cdbc35440fbe31ddbaac907ba900c2bc916cf04afefbe549a13e",
+      "same_bytes": true
+    },
+    {
+      "path": "tests/test_theme-adapp-1230-0019-40_bf16_bound.py",
+      "original_sha256": "fed85e8ef9426857ce79d58fa0465971a3c8dd78f2acff7169619b16f7a093cd",
+      "current_sha256": "fed85e8ef9426857ce79d58fa0465971a3c8dd78f2acff7169619b16f7a093cd",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/suboff_ad.py",
+      "original_sha256": "0d5c562a204c177f09b56ddae8254f0981740c8f02be1778ae8c12464a697e33",
+      "current_sha256": "991b9a1fddfe084e01015de2e721af742130bde2d5924f2bafa0f2a8596cf327",
+      "same_bytes": false
+    },
+    {
+      "path": "src/tensorlbm/gemm_step.py",
+      "original_sha256": "84eef93a79191ba08e826ef917f256844a6631581a5dfa3d90d1ec43bcd08895",
+      "current_sha256": "81825f37a4f7488165222c93aee9166514bf3bea9448a4764843b3084c3860b0",
+      "same_bytes": false
+    },
+    {
+      "path": "src/tensorlbm/autograd_path.py",
+      "original_sha256": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+      "current_sha256": "fb7bf82c2306c61d5add6f59b6c75dca303f491b7476a898f53f4995bdeecafb",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/solver3d.py",
+      "original_sha256": "01e2220e6f4f3279b0a72fce890fc8b441e56946ca26c54701189669843d1c92",
+      "current_sha256": "89c0168764489f4f9603dba67fdbecd65c061241706e10735143be72fb636326",
+      "same_bytes": false
+    },
+    {
+      "path": "src/tensorlbm/_collision_primitives.py",
+      "original_sha256": "defea1dda88935137406274cc63e298096a4201ccef4af22c04b5a6f44bb57a4",
+      "current_sha256": "defea1dda88935137406274cc63e298096a4201ccef4af22c04b5a6f44bb57a4",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/d3q19.py",
+      "original_sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "current_sha256": "c662d399ee6015af8939cdafeed1542559ffe69204828c8991692da9054ba970",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/_lattice3d_primitives.py",
+      "original_sha256": "8670980e36261e48e87d6887aa49e2f6a37742d1fc0e6899c42e84041bee8a08",
+      "current_sha256": "8670980e36261e48e87d6887aa49e2f6a37742d1fc0e6899c42e84041bee8a08",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/soft_geometry.py",
+      "original_sha256": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe",
+      "current_sha256": "857735695a3d8ed59d9f5696fb3409b9bec0ccb81fcce9aeef8ceea6a7bcfefe",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/voxelize.py",
+      "original_sha256": "dce97e5b9aaa80f67efbba4d464a6915e93000eda4b28c34a933fc353b1af7b3",
+      "current_sha256": "dce97e5b9aaa80f67efbba4d464a6915e93000eda4b28c34a933fc353b1af7b3",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/diff_voxelize.py",
+      "original_sha256": "f29c788972a81d7acd6e8e8db0685d43ee034c1a9e66da6840276575a0ce65fc",
+      "current_sha256": "f29c788972a81d7acd6e8e8db0685d43ee034c1a9e66da6840276575a0ce65fc",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/suboff_cad.py",
+      "original_sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "current_sha256": "9e97470f291fa62f1ba1eefc68d6385283f473480ae4f469f5150be8152b832b",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/suboff_fast_cpu.py",
+      "original_sha256": "6703134a13051280712cb0fb6dc0e69fd7adb96dc5e8502fdddfd4ea816014bc",
+      "current_sha256": "046b69a3b8aa7901883ecd05c445ce83976f9455011b1b8d6d5fba15c5ab5f53",
+      "same_bytes": false
+    },
+    {
+      "path": "src/tensorlbm/mixed_ad.py",
+      "original_sha256": "7b3e0f599ad6e3eb7b09ee943bd2df4dea9fee6c7fa6d259d234c90244fad04a",
+      "current_sha256": "7b3e0f599ad6e3eb7b09ee943bd2df4dea9fee6c7fa6d259d234c90244fad04a",
+      "same_bytes": true
+    },
+    {
+      "path": "src/tensorlbm/kernels/small_k_gemm.py",
+      "original_sha256": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53",
+      "current_sha256": "c031fae73dd93a6abef90ac7953e39a207dfc13ada037fe912f9e85e9da76c53",
+      "same_bytes": true
+    }
+  ],
+  "edits": [
+    {
+      "old_path": "tools/theme-adapp-1230-1734-23_t10_provenance_gate.py",
+      "new_path": "tools/theme-adapp-1230-1734-23_t10_provenance_gate.py",
+      "original_git_blob": "9e9e2460323035b3866564ec8005f9d8a0e18f31",
+      "original_sha256": "e7b1755a1daca033d015607c65c9121155d181d2d48b8fd036fdb887653ae3a2",
+      "current_sha256": "e36b853444023c9ae00d41a7b6cec0dadbdf9443c4b08e8970836d9ee34406e9",
+      "byte_identical": false
+    },
+    {
+      "old_path": "tests/test_theme-adapp-1230-1734-23_t10_provenance_gate.py",
+      "new_path": "tests/test_theme-adapp-1230-1734-23_t10_provenance_gate.py",
+      "original_git_blob": "6c5223b7e4f28aca67c84c1eb72f29c0126df9e7",
+      "original_sha256": "ff75ca885ad7db89ac93ddafcdf0a75c7c6071cce6d42ba0ab6fc22a7a908e3b",
+      "current_sha256": "63c9b1ffad4a0c685413916305b2d85dda48d975377a6373e02a4c34ccadcf96",
+      "byte_identical": false
+    }
+  ],
+  "preserved_public_and_archived_files": [
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/REPORT.md",
+      "new_path": "docs/theme-adapp-1230-1734-23/REPORT.md",
+      "original_git_blob": "f56a25ae28cb9455c8060909e8b5be2eab646e0b",
+      "original_sha256": "97d65fc873cc006b6e5e2d303d6495c02c8c5b786ba4d32b752f877948128e1f",
+      "current_sha256": "97d65fc873cc006b6e5e2d303d6495c02c8c5b786ba4d32b752f877948128e1f",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/bundle.json",
+      "new_path": "docs/theme-adapp-1230-1734-23/bundle.json",
+      "original_git_blob": "966796dc6a1c9d0665d33844a17229f36a47e559",
+      "original_sha256": "43acad6070b88ed0ae7cdabde0c57e3567ed6fed94969b1f5a4072ff288517c4",
+      "current_sha256": "43acad6070b88ed0ae7cdabde0c57e3567ed6fed94969b1f5a4072ff288517c4",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/results.json",
+      "new_path": "docs/theme-adapp-1230-1734-23/results.json",
+      "original_git_blob": "013aa774938f317dc98d8b92c60a72489eb763ae",
+      "original_sha256": "ac29b56740813b4c61771a19a6cd07716c067d0f825d0ad214d289fe62b0806c",
+      "current_sha256": "ac29b56740813b4c61771a19a6cd07716c067d0f825d0ad214d289fe62b0806c",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-0019-40/results.json",
+      "new_path": "docs/theme-adapp-1230-0019-40/results.json",
+      "original_git_blob": "23056f64768bde393fece86d2bfe02ecf1b579ee",
+      "original_sha256": "1fd17add19c8dba7c273dbf358ddc90a3a7880d6f3d267978a8b583f2650f71d",
+      "current_sha256": "1fd17add19c8dba7c273dbf358ddc90a3a7880d6f3d267978a8b583f2650f71d",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/environment.json",
+      "new_path": "docs/theme-adapp-1230-1734-23/environment.json",
+      "original_git_blob": "a482096da32d684483b3d353661acdfd505994bb",
+      "original_sha256": "db90dcf67fb6a23d89a1825ee9da211193fdb4410085b6f31f603b4d724f2a2e",
+      "current_sha256": "db90dcf67fb6a23d89a1825ee9da211193fdb4410085b6f31f603b4d724f2a2e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/audit.png",
+      "new_path": "docs/theme-adapp-1230-1734-23/audit.png",
+      "original_git_blob": "2d429ecb05269625ade35c5c0ec8e0659bc2f043",
+      "original_sha256": "45d4d7f76c82f0af327a5794b2832a7ffb303938abf198ddae1d6016b98b177e",
+      "current_sha256": "45d4d7f76c82f0af327a5794b2832a7ffb303938abf198ddae1d6016b98b177e",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/PLAN.md",
+      "new_path": "docs/theme-adapp-1230-1734-23/PLAN.md",
+      "original_git_blob": "f92167d9cf741ac6eda61fe265194333ce753bea",
+      "original_sha256": "4c2859f6cf48d39f98c14c176ce2b911edeb9fa8a920c54a53fcd869f986f366",
+      "current_sha256": "4c2859f6cf48d39f98c14c176ce2b911edeb9fa8a920c54a53fcd869f986f366",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/site_gate.json",
+      "new_path": "docs/theme-adapp-1230-1734-23/site_gate.json",
+      "original_git_blob": "022b2c2a684fba7e8cf8fc9da531841606ff4bab",
+      "original_sha256": "52d74b0f075b078b7c090991bafccb04c2a465a67d4d15e59f5ca8b5e37c1ecd",
+      "current_sha256": "52d74b0f075b078b7c090991bafccb04c2a465a67d4d15e59f5ca8b5e37c1ecd",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/theme-adapp-1230-1734-23/verification.json",
+      "new_path": "docs/theme-adapp-1230-1734-23/verification.json",
+      "original_git_blob": "563a505de97effae9723babef00c939fd236946b",
+      "original_sha256": "29cfffad81e1c78a9ca022e65dad7f8bde282c88955eb0b93aa5b7c053a7c24f",
+      "current_sha256": "29cfffad81e1c78a9ca022e65dad7f8bde282c88955eb0b93aa5b7c053a7c24f",
+      "byte_identical": true
+    }
+  ],
+  "ci_history_fetch": {
+    "path": ".github/workflows/ci.yml",
+    "original_sha256": "75c1f1a0378fc154c559bf489aa73cc6887c261c1eb1b7fc790d20e503a06f28",
+    "candidate_sha256": "54b7a9a7c658ccee2a71e702c4984692aada1e8ff606a0141cc6cec330042195",
+    "inserted_step": "      - name: Fetch the pinned T10 provenance source\n        shell: bash\n        run: |\n          revision=4a9a2ef3d01c84afcc87972508a74fc4fa58a4b7\n          git fetch --no-tags --depth=1 --filter=blob:none origin \"$revision\"\n          git cat-file -e \"$revision:src/tensorlbm/suboff_ad.py\"\n"
+  },
+  "dependency": "Git with the original commit accessible, Python 3, Matplotlib for the optional audit figure.",
+  "entrypoints": {
+    "checkout_check": "python tools/theme-adapp-1230-1734-23_t10_provenance_gate.py --check docs/theme-adapp-1230-1734-23/bundle.json",
+    "historical_check": "python tools/theme-adapp-1230-1734-23_t10_provenance_gate.py --historical-source --check docs/theme-adapp-1230-1734-23/bundle.json",
+    "historical_fetch": "git fetch --no-tags --depth=1 origin 4a9a2ef3d01c84afcc87972508a74fc4fa58a4b7",
+    "historical_audit": "python tools/theme-adapp-1230-1734-23_t10_provenance_gate.py --historical-source --audit --output-dir /tmp/t10-audit"
+  },
+  "scope": "The default checkout check retains the four current-source drift failures. The explicit archive mode verifies the pinned commit's 17 real blobs and validates the unchanged receipt. The historical raw FD losses remain absent. No solver steps or engineering acceptance.",
+  "local_t10_suite": {
+    "passed": 59,
+    "mode": "real Git objects and real temporary files for the three drift tests",
+    "python": "3.12.16"
+  }
+}
