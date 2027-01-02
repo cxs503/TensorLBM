@@ -1,0 +1,104 @@
+{
+  "task_key": "theme-adapp-0101-2329-50",
+  "topic": "T10",
+  "schema": "tensorlbm.t10-mixed-precision-ad-error-bound/v1",
+  "baseline_mode": "float64",
+  "compare_modes": [
+    "float64",
+    "float32",
+    "bfloat16"
+  ],
+  "predeclared_tolerances": {
+    "grad_relative_error": 0.01,
+    "drag_drift": 0.01
+  },
+  "results": {
+    "float64": {
+      "mode": "float64",
+      "L": 12.0,
+      "n_steps": 50,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "epsilon": 0.5,
+      "tau": 0.50216,
+      "device": "cpu",
+      "dtype": "float64",
+      "backward_precision": "float64",
+      "cd": 7.395547805003099,
+      "shape_gradient": -17.18947009731017,
+      "pop_finite": true,
+      "pop_min": 0.017846192028622067,
+      "drag_drift": 0.0024831932550544796,
+      "n_probes": 50,
+      "probe_drag_range": [
+        2035.9874675165652,
+        2041.05324737264
+      ]
+    },
+    "float32": {
+      "mode": "float32",
+      "L": 12.0,
+      "n_steps": 50,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "epsilon": 0.5,
+      "tau": 0.50216,
+      "device": "cpu",
+      "dtype": "float64",
+      "backward_precision": "float32",
+      "cd": 7.395547805003099,
+      "shape_gradient": -17.189470516695373,
+      "pop_finite": true,
+      "pop_min": 0.017846192028622067,
+      "drag_drift": 0.0024831932550544796,
+      "n_probes": 50,
+      "probe_drag_range": [
+        2035.9874675165652,
+        2041.05324737264
+      ],
+      "grad_relative_error": 2.4397797008723876e-08,
+      "cd_absolute_error": 0.0,
+      "drift_relative_error": 0.0,
+      "grad_pass": true,
+      "pop_pass": true,
+      "drift_pass": true,
+      "all_pass": true
+    },
+    "bfloat16": {
+      "mode": "bfloat16",
+      "L": 12.0,
+      "n_steps": 50,
+      "re": 1000.0,
+      "u_in": 0.06,
+      "epsilon": 0.5,
+      "tau": 0.50216,
+      "device": "cpu",
+      "dtype": "float64",
+      "backward_precision": "bfloat16",
+      "cd": 7.395547805003099,
+      "shape_gradient": -17.241733088634284,
+      "pop_finite": true,
+      "pop_min": 0.017846192028622067,
+      "drag_drift": 0.0024831932550544796,
+      "n_probes": 50,
+      "probe_drag_range": [
+        2035.9874675165652,
+        2041.05324737264
+      ],
+      "grad_relative_error": 0.0030404073556805833,
+      "cd_absolute_error": 0.0,
+      "drift_relative_error": 0.0,
+      "grad_pass": true,
+      "pop_pass": true,
+      "drift_pass": true,
+      "all_pass": true
+    }
+  },
+  "verdict": {
+    "all_grad_pass": true,
+    "all_pop_finite": true,
+    "all_drift_pass": true,
+    "max_grad_rel_error": 0.0030404073556805833,
+    "max_drag_drift": 0.0024831932550544796
+  }
+}
