@@ -1,0 +1,47 @@
+{
+  "lane": "X367",
+  "kind": "audit",
+  "target": "X305 P6 — AMR validate() ct_reference guard",
+  "created_at": "2027-01-02T06:00:00+00:00",
+  "solver_steps": 0,
+  "remote_jobs": 0,
+  "gpu_jobs": 0,
+  "node_hours": 0,
+  "ct_normalization": "N/A (static audit)",
+  "stationarity": "N/A (static audit)",
+  "ast_scan": {
+    "validate_method_line": 243,
+    "validate_method_end_line": 281,
+    "total_lines": 39,
+    "ct_reference_attribute_mentions": 0,
+    "ct_reference_nodes": [],
+    "string_mentions": [],
+    "mentions_ct_reference": false
+  },
+  "runtime_test": {
+    "import_error": "attempted relative import with no known parent package"
+  },
+  "predictions": {
+    "P6_amr_defect_live": {
+      "prediction": "defect_live",
+      "verdict": "defect_live",
+      "amr_validate_mentions_ct_reference": false,
+      "bare_hull_aff8_rejected": null
+    }
+  },
+  "findings": [
+    {
+      "id": "X367-F1",
+      "severity": "HIGH",
+      "title": "validate() has zero ct_reference checks",
+      "evidence": {
+        "ast_ct_reference_mentions": 0,
+        "validate_method_line": 243,
+        "validate_method_end_line": 281
+      },
+      "reproduction": "AST scan of validate() body finds 0 ct_reference attribute or string mentions",
+      "impact": "BARE_HULL configs with wrong ct_reference (e.g. AFF-8=0.003667) pass validation silently"
+    }
+  ],
+  "verdict": "defect_live"
+}
