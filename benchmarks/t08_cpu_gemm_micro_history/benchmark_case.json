@@ -1,5 +1,5 @@
 {
-  "scope": "T08 container GEMM microbenchmark, reported CPU comparison and supporting validation receipts.",
+  "scope": "T08 container GEMM microbenchmark, reported CPU comparison and supporting validation receipts. The mixed-throughput follow-up records FP64 and BF16 wall times at grid size 16. Its delivered 50-step result is a historical observation. A 20-step diagnostic on a different CPU crossed both limits of the original ratio band, so CI portability remains unverified.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "measurement_scope": "container microbenchmark",
@@ -32,7 +32,11 @@
     "benchmarks/theme-siteadapt-1230-2027-43_t08_strict_gate.py",
     "benchmarks/theme-siteadapt-1231-0441-13_t08_corrected_micro.py",
     "benchmarks/theme-siteadapt-1231-0441-13_t08_flop_verify.py",
-    "tests/test_theme_siteadapt_1231_0441_13_t08_flop_fix.py"
+    "tests/test_theme_siteadapt_1231_0441_13_t08_flop_fix.py",
+    "benchmarks/t08_perf_regression_micro.py",
+    "tests/test_t08_perf_regression.py",
+    "benchmarks/theme-siteadapt-0102-0620-12_t08_mixed_throughput_table.py",
+    "tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py"
   ],
   "documentation": [
     "docs/evidence/theme_siteadapt_t08/summary.md",
@@ -61,7 +65,8 @@
     "docs/evidence/t08-cpu-replay/2026-12-31/strict-replay.json",
     "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate-baseline.json",
     "docs/evidence/t08-cpu-replay/2026-12-31/strict-gate.json",
-    "benchmarks/t08_cpu_gemm_micro_history/replays/2026-12-31-t08-flop-accounting.json"
+    "benchmarks/t08_cpu_gemm_micro_history/replays/2026-12-31-t08-flop-accounting.json",
+    "docs/theme-siteadapt-0102-0620-12_t08_mixed_throughput_evidence.json"
   ],
   "evidence": [
     "docs/evidence/theme_siteadapt_t08/pytest.txt",
@@ -98,6 +103,7 @@
     "docs/theme_siteadapt_1229_1902_15_t08_regression_gate/pytest.txt",
     "benchmarks/theme-siteadapt-1230-1858-78_t08_witness_provenance.json",
     "docs/theme-siteadapt-1230-1858-78_t08_witness/figure_meta.json",
-    "docs/theme-siteadapt-1231-0441-13_t08_flop_fix_evidence.json"
+    "docs/theme-siteadapt-1231-0441-13_t08_flop_fix_evidence.json",
+    "docs/architecture/migrations/t08-mixed-throughput-intake-2027-01-02.json"
   ]
 }
