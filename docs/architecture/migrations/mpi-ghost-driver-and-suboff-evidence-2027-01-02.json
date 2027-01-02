@@ -1,0 +1,246 @@
+{
+  "observed_main": "474fec01ce441ae0c0976a0240f73f152764a6d9",
+  "observed_main_tree": "d000e97b9460068abb73472d2273715ba9f3eb5e",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scripts_tracked_files_before": 51,
+  "scripts_tracked_files_after": 50,
+  "relocation": {
+    "original": {
+      "path": "scripts/xval_mpi_ghost_fused.py",
+      "git_mode": "100644",
+      "git_blob": "e3610ad888a7d80bcbbccf41cf9f27232b3c541d",
+      "sha256": "10adb5b964e3a548b9f00db487a90d4a72db69acc9e0a360c233414f2e9303ce",
+      "size_bytes": 8381
+    },
+    "new_path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_mpi_ghost_fused.py",
+    "candidate_sha256": "8b9b8b240aeaccbdc524345f9eae293880f15fa982a81e00616b8b65af593a8a",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/474fec01ce441ae0c0976a0240f73f152764a6d9/scripts/xval_mpi_ghost_fused.py",
+    "owner": "benchmarks/cross_validation/mpi_ghost_exchange_reference/benchmark_case.json",
+    "dependencies": [
+      "src/tensorlbm/xval_mpi_ghost_fused/",
+      "PyTorch",
+      "Matplotlib"
+    ],
+    "compatibility": {
+      "current_cli": "PYTHONPATH=src python benchmarks/cross_validation/mpi_ghost_exchange_reference/tools/xval_mpi_ghost_fused.py --help",
+      "default_output": "outputs/mpi-ghost-fused/",
+      "former_generated_root": "xval/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/",
+      "explicit_options": [
+        "--out",
+        "--only"
+      ],
+      "help": "Passed byte-for-byte comparison.",
+      "ast": "Callable definitions and the campaign matrix match the original AST.",
+      "stable_reports": "The published and historical reports retain their original paths and bytes."
+    },
+    "offline_plot_check": {
+      "source": {
+        "path": "benchmarks/cross_validation/mpi_ghost_exchange_reference/xval_history/XVAL-LBM-MPI-GHOST-EXCHANGE-KERNEL-FUSED/results.json",
+        "git_mode": "100644",
+        "git_blob": "5dbac403f8731410f2d059e5bacb9391e297aad8",
+        "sha256": "f392d74e4866221283ea3fe396aaf5334583df5e609453c8c1b19b3d6eaf7ace",
+        "size_bytes": 6436
+      },
+      "tag": "n64_r2",
+      "filename": "fig1_tgv_decay.png",
+      "sha256": "a1e525df2bfc0a2a507af44b9ded93e7be884c8156dfbcd2bf859811be8cea5d",
+      "outcome": "The original and relocated renderers emitted byte-identical PNGs on the archived result.",
+      "limitations": "Absent tracked fields_n64_r2.pt. No new solver steps, native MPI runs or full renderer matrix."
+    }
+  },
+  "concurrent_intake": [
+    {
+      "pr": 4802,
+      "merge_commit": "06a34339361ad26be8fb1c2b6d814cb27581c87f",
+      "owner": "benchmarks/suboff_sp1_d1_stability/benchmark_case.json",
+      "scope": "Archive reports 20 bitwise-identical restart steps per B/F arm at L=16 and 100 per arm at L=30. The original step-1870 stitch event and remote raw checkpoints were not independently replayed.",
+      "assets": [
+        {
+          "path": "docs/suboff_accuracy/SP1_D1b_prereg.json",
+          "git_mode": "100644",
+          "git_blob": "21b4d0804be2af8dda925fdd110e628f69526bd9",
+          "sha256": "e497b5ef3978e3ef99ce6c91ddd275d25034ce83592a578c53a7e0fe6c923203",
+          "size_bytes": 2106
+        },
+        {
+          "path": "docs/suboff_accuracy/SP1_D1b_restart_tables.json",
+          "git_mode": "100644",
+          "git_blob": "2cd3bcfac84806b732f52cccab5a1a5407bae32f",
+          "sha256": "06afafa4aa0fe64e387788a4b837661a8d04023838367fa18b79d3435ced14d5",
+          "size_bytes": 2381
+        },
+        {
+          "path": "docs/suboff_accuracy/SP1_D1b_results.json",
+          "git_mode": "100644",
+          "git_blob": "6e7252785db416e2ae6e9f80d365d367b87803b3",
+          "sha256": "f69fa19fbd519c8078b15f7ca1bf5c0f4be0d7e89442e3df479aa7376f78d5f7",
+          "size_bytes": 3181
+        },
+        {
+          "path": "docs/suboff_accuracy/SP1_D1b_results.md",
+          "git_mode": "100644",
+          "git_blob": "7692672242893594b0a9b6d4f862384646f2620f",
+          "sha256": "8dc3dc387081f65d0c95785ef4e09b59b6ab74034388d444a62a9f9285d96f9c",
+          "size_bytes": 5105
+        },
+        {
+          "path": "docs/suboff_accuracy/SP1_data/D1b_inseat_B.json",
+          "git_mode": "100644",
+          "git_blob": "87d1ba85c71b1436a406992ab81543881205dce1",
+          "sha256": "1673652e93ba119b86174ab8d4c7a35ec6b62f2a8ce1d7dcc1ae5cc401cab8ac",
+          "size_bytes": 20413
+        },
+        {
+          "path": "docs/suboff_accuracy/SP1_data/D1b_inseat_F.json",
+          "git_mode": "100644",
+          "git_blob": "41bd443e2837541d767d97d87d657bd027fabb6a",
+          "sha256": "9554a22fcd1a3d29fe7e563f7fe107dc8e9f8c220ab36e881dea56cb4d190780",
+          "size_bytes": 40648
+        },
+        {
+          "path": "docs/suboff_accuracy/SP1_data/D1b_inseat_F_t4_threads.json",
+          "git_mode": "100644",
+          "git_blob": "75c8c44b38b4ae53cef5fdbdd1e2a0b4416e0c9b",
+          "sha256": "56c8a05ec39123a4e720335dc0f2c5b8c4eb387ef72ec0fbbddc460cccd7c4fe",
+          "size_bytes": 11595
+        },
+        {
+          "path": "tools/suboff_accuracy/sp1_d1b_restart.py",
+          "git_mode": "100644",
+          "git_blob": "9bced44be567a2a9b8e55d904c79b6255714af75",
+          "sha256": "300cf0fd9ec35f11caf5bb838f9b38f327abf88593642b911554026bcd36d0b4",
+          "size_bytes": 31393
+        },
+        {
+          "path": "tools/suboff_accuracy/sp1_d1b_run.py",
+          "git_mode": "100644",
+          "git_blob": "32372f1c2678227be312b8e2f1a2da537fd3bda3",
+          "sha256": "437da4ad86a80e7efc79a51d4de793add5dccaec40f87dbe7f1a3479c316702e",
+          "size_bytes": 5572
+        },
+        {
+          "path": "tools/suboff_accuracy/sp1_d1b_test_arms.py",
+          "git_mode": "100644",
+          "git_blob": "95793bce1871cabdeeee7e1a1d3f1a9ebcb3d268",
+          "sha256": "84eefda6a85828a49072854d9d89c8d1acc353ff248e3a34cd0575784bc5741a",
+          "size_bytes": 3359
+        },
+        {
+          "path": "tools/suboff_accuracy/sp1_d1b_test_restart.py",
+          "git_mode": "100644",
+          "git_blob": "60e2e77817e06ccd9e1df121ed692902f13f4822",
+          "sha256": "318e04f6ae2eecb4823a9292e720f9c231c43974d6517de835009415511f74ba",
+          "size_bytes": 2538
+        },
+        {
+          "path": "tools/suboff_accuracy/sp1_d1b_test_stitch.py",
+          "git_mode": "100644",
+          "git_blob": "63d6172b8b02e6b78b421e7cf22a9e29e1ce9f2b",
+          "sha256": "1c50e97a96fa9d3d16e97731f9bd2f9d5c546db3dbc2ffe3dce8cd3b46a435ac",
+          "size_bytes": 3075
+        }
+      ]
+    },
+    {
+      "pr": 4803,
+      "merge_commit": "a04d806419c7ae08589053f37a00c46cdfd86fb2",
+      "owner": "benchmarks/wall_law_gradient_cpu_history/benchmark_case.json",
+      "scope": "Analytic IFT layer passed in the archived audit. The archived finite-difference layer has failing preregistered checks. Both verdicts and the merged-kit diagnostic remain separately indexed.",
+      "assets": [
+        {
+          "path": "docs/evidence/theme-adapp-0102-0357-85/ad_vs_fd_convergence.png",
+          "git_mode": "100644",
+          "git_blob": "fded8c430a5d4a52d8c56dc9879fba11d99a4d12",
+          "sha256": "16bc9b667e4a66b5e1e73c7b57c4118e5ee95eefd14f8e86f3178df636441195",
+          "size_bytes": 65243
+        },
+        {
+          "path": "docs/evidence/theme-adapp-0102-0357-85/diagnostic_merged_kit_margin.json",
+          "git_mode": "100644",
+          "git_blob": "75367ca9b1eea1aaa791b00d6030816dcf67c837",
+          "sha256": "bd25eca6a80a0ee4be841f865ec6adce01af03c3ed10d7308b8d0d105603aea9",
+          "size_bytes": 2165
+        },
+        {
+          "path": "docs/evidence/theme-adapp-0102-0357-85/report.md",
+          "git_mode": "100644",
+          "git_blob": "ce89d25475002d2e35f1f29a1b5f21a873142f8d",
+          "sha256": "533f78faec0a93b4d22c8f69c31039533b3d46d8db0b662472a24635695640d8",
+          "size_bytes": 3809
+        },
+        {
+          "path": "docs/evidence/theme-adapp-0102-0357-85/results.json",
+          "git_mode": "100644",
+          "git_blob": "b44d03f168534e17c352d2314d47d0ce09c9e25b",
+          "sha256": "f16c17002f550d67df376dad6e27fe2bf99aa9a629d7554b51dbbfbee093fe95",
+          "size_bytes": 4452
+        },
+        {
+          "path": "docs/evidence/theme-adapp-0102-0357-85/results_analytic_ift.json",
+          "git_mode": "100644",
+          "git_blob": "003759f50cffcb0c6b37d5beae66045c9b4b8e5f",
+          "sha256": "66decd5db893d552862a58824acbf7c19c02dde409ea771ae125c712cdd340a0",
+          "size_bytes": 1023
+        },
+        {
+          "path": "docs/evidence/theme-adapp-0102-0357-85/verdict.json",
+          "git_mode": "100644",
+          "git_blob": "5d2e2f38b7bdfac1626f09456dc1562004281da3",
+          "sha256": "cc9b201f00266743eb996dca9356ab8322018ab809fc7eef93afc0bab71a68eb",
+          "size_bytes": 2295
+        },
+        {
+          "path": "tools/theme-adapp-0102-0357-85_analytic_ift_reference.py",
+          "git_mode": "100644",
+          "git_blob": "81b34928ae38d7d5fa1e0fdbb2dfbe5013a545b3",
+          "sha256": "cce91a3532cbeccbc97e44bdda686ad43eb1af5a09bd23e4c00448389aab07d8",
+          "size_bytes": 7036
+        },
+        {
+          "path": "tools/theme-adapp-0102-0357-85_merged_kit_margin.py",
+          "git_mode": "100644",
+          "git_blob": "89de0f496d0b370e9cdefb15fc194dd107fe7d92",
+          "sha256": "5b71ac48e497833359072f21591814e73ae1507c936b85627dda55945274d1c4",
+          "size_bytes": 3034
+        },
+        {
+          "path": "tools/theme-adapp-0102-0357-85_verify_wall_param_ad.py",
+          "git_mode": "100644",
+          "git_blob": "e58e6dc90a7228047d634b20a1a885006aeb43e4",
+          "sha256": "4a480871bb67ffc7143e9ac5d18852aab939ed2e49eca98a1e56a44ca5ad6487",
+          "size_bytes": 9440
+        }
+      ]
+    }
+  ],
+  "retained_roots": {
+    "scripts/": "Keep the partial aggregator until its archived decomposed and field tensors can be verified. Gallium import dependency and hardware-specific launchers remain unresolved.",
+    "models/": "Retain the published checkpoint pending original-data inference compatibility."
+  },
+  "scientific_acceptance": "not_evaluated"
+}

@@ -6,6 +6,10 @@ baseline list is from `bcdd5fa4`. The
 
 ## Maintained deliverables
 
+The [MPI driver and SUBOFF evidence ledger](migrations/mpi-ghost-driver-and-suboff-evidence-2027-01-02.json)
+places the historical fused ghost-exchange driver with its cross-validation archive
+and indexes the D1b restart and independent T11 wall-law audit deliveries.
+
 The [later December 30 evidence ledger](migrations/concurrent-benchmark-evidence-wave-2026-12-30.json)
 indexes the original SUBOFF audits, CPU diagnostics and queue-blocked H2 campaign.
 
