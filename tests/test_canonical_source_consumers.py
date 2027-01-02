@@ -50,10 +50,22 @@ class CanonicalSourceConsumerTests(unittest.TestCase):
     def test_ci_runs_canonical_assertions_without_archived_working_directory(self) -> None:
         coverage_ledger = LEDGER.with_name("suboff-x380-sme-t07-intake-2027-01-02.json")
         diagnostic = json.loads(coverage_ledger.read_bytes())["ci_coverage_diagnostics"]
+        archive_ledger = LEDGER.with_name("t10-archived-source-verification-2027-01-02.json")
+        archive_fetch = json.loads(archive_ledger.read_bytes())["ci_history_fetch"]
         for row in self.ledger["ci_consumers"]:
             path = ROOT / row["path"]
             content = path.read_bytes()
             text = content.decode("utf-8")
+            if row["path"] == archive_fetch["path"]:
+                self.assertEqual(
+                    hashlib.sha256(content).hexdigest(), archive_fetch["candidate_sha256"]
+                )
+                block = archive_fetch["inserted_step"].encode()
+                self.assertEqual(content.count(block), 1)
+                content = content.replace(block, b"", 1)
+                self.assertEqual(
+                    hashlib.sha256(content).hexdigest(), archive_fetch["original_sha256"]
+                )
             if row["path"] == diagnostic["path"]:
                 # Permit only the recorded coverage logging edit and keep the original pin.
                 self.assertEqual(

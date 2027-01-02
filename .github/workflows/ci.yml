@@ -83,6 +83,12 @@ jobs:
           revision=d5d4a42130e84778e93da80d4def221586afe0ca
           git fetch --no-tags --depth=1 --filter=blob:none origin "$revision"
           git cat-file -e "$revision:src/tensorlbm/native/rough_channel3d.c"
+      - name: Fetch the pinned T10 provenance source
+        shell: bash
+        run: |
+          revision=4a9a2ef3d01c84afcc87972508a74fc4fa58a4b7
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$revision"
+          git cat-file -e "$revision:src/tensorlbm/suboff_ad.py"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
