@@ -1,0 +1,84 @@
+{
+  "schema": "wheel-smoke/v1",
+  "task_key": "theme-siteadapt-0102-0920-40",
+  "generated_utc": "2027-01-02T09:52:08Z",
+  "torch_version": "2.7.1",
+  "numpy_version": "2.4.6",
+  "machine": "loongarch64",
+  "checks": [
+    {
+      "id": "c1_import",
+      "status": "pass",
+      "detail": "tensorlbm imported",
+      "elapsed_s": 0.001832,
+      "extra": {}
+    },
+    {
+      "id": "c2_import_solver3d",
+      "status": "pass",
+      "detail": "tensorlbm.solver3d imported (lazy MRT build intact)",
+      "elapsed_s": 0.003185,
+      "extra": {}
+    },
+    {
+      "id": "c3_mrt_rank",
+      "status": "pass",
+      "detail": "rank_f64(MRT) = 19",
+      "elapsed_s": 0.210676,
+      "extra": {
+        "rank": 19
+      }
+    },
+    {
+      "id": "c4_mrt_inverse",
+      "status": "pass",
+      "detail": "two-sided identity residual = 3.553e-15",
+      "elapsed_s": 0.00024,
+      "extra": {
+        "residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "id": "c5_gemm_path",
+      "status": "pass",
+      "detail": "_mm_out vs torch.mm rel err = 0.000e+00 (moments 0.000e+00, populations 0.000e+00)",
+      "elapsed_s": 0.014098,
+      "extra": {
+        "rel_err": 0.0,
+        "rel_err_moments": 0.0,
+        "rel_err_populations": 0.0
+      }
+    },
+    {
+      "id": "c6_one_step",
+      "status": "pass",
+      "detail": "one BGK step finite, mass drift = 1.874e-16",
+      "elapsed_s": 0.003255,
+      "extra": {
+        "mass_drift": 1.8738940881029025e-16
+      }
+    },
+    {
+      "id": "c7_no_lapack_fallback",
+      "status": "pass",
+      "detail": "no-LAPACK sim: rank=19, residual=2.132e-14, fallback calls={'inv': 1, 'rank': 1, 'svd': 1}",
+      "elapsed_s": 0.365053,
+      "extra": {
+        "rank": 19,
+        "residual": 2.1316282072803006e-14,
+        "fallback_calls": {
+          "inv": 1,
+          "rank": 1,
+          "svd": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "pass": 7,
+    "fail": 0,
+    "skip": 0
+  },
+  "wall_s": 3.875
+}
