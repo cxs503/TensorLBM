@@ -1,0 +1,228 @@
+{
+  "fit": {
+    "y0": 19.26490465013559,
+    "a_cs2": 0.878366864153188,
+    "max_abs_residual": 5.822314918546567e-05,
+    "n_points": 7
+  },
+  "task_key": "theme-adapp-0102-0027-64",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card (SUBOFF drag anchor: turbulence/SGS model-coefficient calibration readiness)",
+  "config": {
+    "dtype": "float64",
+    "collision": "cumulant",
+    "solver_step": "differentiable_step_gemm",
+    "h_rel": 0.001,
+    "rel_tol": 0.0001,
+    "L": 12.0,
+    "steps": [
+      8
+    ],
+    "cs_values": [
+      0.05,
+      0.1
+    ]
+  },
+  "rows": [
+    {
+      "L": 12.0,
+      "n_steps": 8,
+      "C_s": 0.05,
+      "fd_step_h": 5e-05,
+      "cd_base": 19.267090954092293,
+      "cd_plus": 19.267095390178373,
+      "cd_minus": 19.26708652242737,
+      "dcd_dcs_ad": 0.08867751023831887,
+      "dcd_dcs_fd": 0.08867751002838986,
+      "rel_err": 2.3673308392520914e-09,
+      "sign_match": true,
+      "nonzero": true,
+      "admissible": true,
+      "ad_wall_s": 6.814480789005756,
+      "fd_wall_s": 4.637866545468569,
+      "tau": 0.50216,
+      "grid": [
+        25,
+        25,
+        72
+      ],
+      "gate_ok": true,
+      "dcd_dcs_quadfit": 0.0878366864153188,
+      "rel_err_quadfit_vs_ad": 0.009481815859966814
+    },
+    {
+      "L": 12.0,
+      "n_steps": 8,
+      "C_s": 0.1,
+      "fd_step_h": 0.0001,
+      "cd_base": 19.273727557225488,
+      "cd_plus": 19.273745225833572,
+      "cd_minus": 19.273709906076935,
+      "dcd_dcs_ad": 0.17659878421152012,
+      "dcd_dcs_fd": 0.17659878318809774,
+      "rel_err": 5.795183580643246e-09,
+      "sign_match": true,
+      "nonzero": true,
+      "admissible": true,
+      "ad_wall_s": 6.313165999948978,
+      "fd_wall_s": 4.155487567186356,
+      "tau": 0.50216,
+      "grid": [
+        25,
+        25,
+        72
+      ],
+      "gate_ok": true,
+      "dcd_dcs_quadfit": 0.1756733728306376,
+      "rel_err_quadfit_vs_ad": 0.005240191120308627
+    }
+  ],
+  "curve": [
+    {
+      "n_steps": 8,
+      "C_s": 0.0,
+      "cd": 19.26487242826986,
+      "finite_cd": true,
+      "wall_s": 1.7485036626458168
+    },
+    {
+      "n_steps": 8,
+      "C_s": 0.025,
+      "cd": 19.265427357812207,
+      "finite_cd": true,
+      "wall_s": 1.8966579586267471
+    },
+    {
+      "n_steps": 8,
+      "C_s": 0.05,
+      "cd": 19.267090954092293,
+      "finite_cd": true,
+      "wall_s": 1.8269310481846333
+    },
+    {
+      "n_steps": 8,
+      "C_s": 0.075,
+      "cd": 19.269859653011494,
+      "finite_cd": true,
+      "wall_s": 1.8033700175583363
+    },
+    {
+      "n_steps": 8,
+      "C_s": 0.1,
+      "cd": 19.273727557225488,
+      "finite_cd": true,
+      "wall_s": 1.854101449251175
+    },
+    {
+      "n_steps": 8,
+      "C_s": 0.15,
+      "cd": 19.284726127728224,
+      "finite_cd": true,
+      "wall_s": 1.8436281494796276
+    },
+    {
+      "n_steps": 8,
+      "C_s": 0.2,
+      "cd": 19.299995780522,
+      "finite_cd": true,
+      "wall_s": 1.8540270179510117
+    }
+  ],
+  "wall_link_audit": {
+    "entry_points": [
+      "suboff_ad.py",
+      "suboff_ad_shard.py",
+      "suboff_shape_opt.py",
+      "gemm_step.py"
+    ],
+    "closure_modules": [
+      "__init__.py",
+      "_collision_primitives.py",
+      "_lattice3d_primitives.py",
+      "antibb_wetnode.py",
+      "autograd_path.py",
+      "boundaries.py",
+      "boundaries.py",
+      "collision_d3q19_advanced.py",
+      "cumulant.py",
+      "d2q9.py",
+      "d3q19.py",
+      "d3q27.py",
+      "diff3d.py",
+      "diff_voxelize.py",
+      "drag_cond.py",
+      "fused_push_pull.py",
+      "fused_push_pull3d.py",
+      "gemm_collision.py",
+      "gemm_step.py",
+      "inference_service.py",
+      "input_contract.py",
+      "les_bptt.py",
+      "linalg_safe.py",
+      "mixed_ad.py",
+      "registry.py",
+      "small_k_gemm.py",
+      "sme_f64_gemm.py",
+      "soft_geometry.py",
+      "solver.py",
+      "solver3d.py",
+      "suboff_ad.py",
+      "suboff_ad_shard.py",
+      "suboff_cad.py",
+      "suboff_fast_cpu.py",
+      "suboff_shape_opt.py",
+      "theme_adapp_1229_2056_93_forced_step.py",
+      "theme_siteadapt_1230_0753_29_rank.py",
+      "voxelize.py"
+    ],
+    "positive_control": {
+      "root": "theme_adapp_1229_1948_43_wall_law_hardened.py",
+      "closure_size": 2,
+      "wall_symbol_hit_count": 209,
+      "detector_fires": true
+    },
+    "closure_size": 38,
+    "wall_symbol_hits": [],
+    "wall_symbol_hit_count": 0,
+    "chain_wall_symbol_modules": [],
+    "objective_wall_param_gradient_paths": 0,
+    "config_fields": [
+      "L",
+      "backward_precision",
+      "checkpoint",
+      "device",
+      "dtype",
+      "epsilon",
+      "form",
+      "init",
+      "mults",
+      "n_steps",
+      "probe_start",
+      "re",
+      "rho0",
+      "solver",
+      "u_in",
+      "wall_method",
+      "weight_mode"
+    ],
+    "config_wall_like_fields": [
+      "wall_method"
+    ],
+    "chain_differentiable_params": [
+      "r_over_l",
+      "sail_scale",
+      "fin_scale",
+      "l_over_d_mult",
+      "nose_len_mult",
+      "stern_len_mult",
+      "sail_x_mult"
+    ],
+    "note": "The differentiable drag chain wires only the geometry multipliers; the step operator exposes the cumulant SGS coefficient C_s (objective-level learnable) but no wall-law / wall-parameter symbol is reachable from the chain."
+  },
+  "verdict": {
+    "n_rows": 2,
+    "all_gate_ok": true,
+    "max_rel_err": 5.795183580643246e-09,
+    "rel_tol": 0.0001
+  }
+}
