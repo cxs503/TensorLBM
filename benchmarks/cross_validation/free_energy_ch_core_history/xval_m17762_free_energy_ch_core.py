@@ -31,7 +31,7 @@ D  structural differences   force form (-phi grad mu vs mu grad phi), mobility
 
 Usage
 -----
-    python scripts/xval_m17762_free_energy_ch_core.py --out artifacts/xval_m17762
+    python benchmarks/cross_validation/free_energy_ch_core_history/xval_m17762_free_energy_ch_core.py --out artifacts/xval_m17762
     OSS_FINGERING_ROOT=/path/to/Fingering_dynamics python ... --quick
 """
 
@@ -50,7 +50,7 @@ import time
 
 import numpy as np
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import torch  # noqa: E402

@@ -10,7 +10,7 @@ Guards the two findings of ``docs/XVAL_M17762_LBM_FREE_ENERGY_CAHN_HILLIARD_CORE
    Cahn-Hilliard linear growth rate ``omega = Gamma (tau_g - 1/2) k^2 (A - kappa k^2)``.
 
 The single-mode growth measurement is the same protocol as
-``scripts/xval_m17762_free_energy_ch_core.py``: a z-invariant box
+``benchmarks/cross_validation/free_energy_ch_core_history/xval_m17762_free_energy_ch_core.py``: a z-invariant box
 ``(nz=1, ny=N, nx=N)``, frozen momentum, amplitude followed in time.
 """
 
