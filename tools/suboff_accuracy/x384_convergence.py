@@ -15,6 +15,7 @@ Usage:
     python tools/suboff_accuracy/x384_convergence.py \
         --armA work/x384_armA.json --armB work/x384_armB.json --out work/x384_convergence.json
 """
+
 from __future__ import annotations
 
 import argparse
@@ -27,7 +28,7 @@ def block_means(ct: list[float], warmup: int, ftt: float) -> list[float]:
     block = int(ftt)
     window = ct[warmup:]
     n = len(window) // block
-    return [sum(window[i * block:(i + 1) * block]) / block for i in range(n)]
+    return [sum(window[i * block : (i + 1) * block]) / block for i in range(n)]
 
 
 def fit_exponential(blocks: list[float]) -> dict:
@@ -90,12 +91,12 @@ def main() -> None:
     bb = block_means(b["ct_series"], warm, ftt)
     fa = fit_exponential(ba)
     fb = fit_exponential(bb)
-    per_block_diff = [
-        (bb[i] - ba[i]) / abs(ba[i]) * 100.0 for i in range(len(ba))
-    ]
+    per_block_diff = [(bb[i] - ba[i]) / abs(ba[i]) * 100.0 for i in range(len(ba))]
     asymptotic_diff = None
     if fa["fit"] and fb["fit"]:
-        asymptotic_diff = (fb["fit"]["C_inf"] - fa["fit"]["C_inf"]) / abs(fa["fit"]["C_inf"]) * 100.0
+        asymptotic_diff = (
+            (fb["fit"]["C_inf"] - fa["fit"]["C_inf"]) / abs(fa["fit"]["C_inf"]) * 100.0
+        )
     result = {
         "task_key": "theme-suboff-0102-1022-52",
         "lane": "X384",
@@ -116,12 +117,17 @@ def main() -> None:
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     json.dump(result, open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({
-        "armA_C_inf": fa["fit"]["C_inf"] if fa["fit"] else None,
-        "armB_C_inf": fb["fit"]["C_inf"] if fb["fit"] else None,
-        "asymptotic_diff_pct": asymptotic_diff,
-        "per_block_diff_pct": [round(x, 3) for x in per_block_diff],
-    }, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "armA_C_inf": fa["fit"]["C_inf"] if fa["fit"] else None,
+                "armB_C_inf": fb["fit"]["C_inf"] if fb["fit"] else None,
+                "asymptotic_diff_pct": asymptotic_diff,
+                "per_block_diff_pct": [round(x, 3) for x in per_block_diff],
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":
