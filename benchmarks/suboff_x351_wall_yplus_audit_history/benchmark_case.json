@@ -1,5 +1,5 @@
 {
-  "scope": "Historical X351 static audit of four archived SUBOFF wall-model applicability records. The audit observed out-of-range y+ in all four. The standalone proposed gate has no production integration or new physical validation. The independent X353 audit records that the proposed X351 patch only guards the optional diagnostics branch. Its default path stays fail-open.",
+  "scope": "Historical X351 static audit of four archived SUBOFF wall-model applicability records. The audit observed out-of-range y+ in all four. The standalone proposed gate has no production integration or new physical validation. The independent X353 audit records that the proposed X351 patch only guards the optional diagnostics branch. Its default path stays fail-open. X378 supplies a second in-memory patch proposal. The static check places its raise outside the optional diagnostics branch. The four historical rows in its receipt use reconstructed samples from recorded summaries. Production integration and end-to-end physical acceptance remain pending.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "historical_audited_runs": 4,
@@ -9,12 +9,16 @@
     "tools/suboff_accuracy/x351_wall_yplus_applicability_audit.py",
     "tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py",
     "tools/suboff_accuracy/x351_test_wall_yplus_applicability_fix.py",
-    "tools/suboff_accuracy/x353_audit_x351_wall_yplus_fix.py"
+    "tools/suboff_accuracy/x353_audit_x351_wall_yplus_fix.py",
+    "tools/suboff_accuracy/x378_x351_yplus_fix_v2.py",
+    "tools/suboff_accuracy/x378_test_x351_yplus_fix_v2.py"
   ],
   "config": [],
   "documentation": [
     "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.md",
-    "docs/suboff_accuracy/X353_x351_wall_yplus_audit.md"
+    "docs/suboff_accuracy/X353_x351_wall_yplus_audit.md",
+    "docs/suboff_accuracy/X378_x351_yplus_fix_v2.md",
+    "docs/architecture/migrations/suboff-x378-wall-yplus-intake-2027-01-02.json"
   ],
   "reference_files": [
     "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
@@ -24,7 +28,8 @@
   ],
   "results": [
     "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.json",
-    "docs/suboff_accuracy/X353_x351_wall_yplus_audit.json"
+    "docs/suboff_accuracy/X353_x351_wall_yplus_audit.json",
+    "docs/suboff_accuracy/X378_x351_yplus_fix_v2.json"
   ],
   "evidence": []
 }

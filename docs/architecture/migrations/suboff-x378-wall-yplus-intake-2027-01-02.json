@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "observed_main": "4a0d893fa0f96ee746015a4fd508f5a3092f93b3",
+  "observed_main_tree": "efe3d6483d646010f119ed54bd9d98c9d350ab1f",
+  "base_governance_candidate": "f91a728318f0a29f0a31b860ddd4cd5ad51c1b8d",
+  "observed_combined_tree_before_intake": "c5ca7064d86d20135fe894e5bef2531499330f8b",
+  "source_pr": 4810,
+  "mission": "m38162",
+  "case": "benchmarks/suboff_x351_wall_yplus_audit_history/benchmark_case.json",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_governance_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "scientific_acceptance": "not_evaluated",
+  "assets": [
+    {
+      "old_path": "tools/suboff_accuracy/x378_x351_yplus_fix_v2.py",
+      "new_path": "tools/suboff_accuracy/x378_x351_yplus_fix_v2.py",
+      "role": "source",
+      "git_mode": "100644",
+      "original_blob": "58976408a656250dcb1a3e9ec7c66179f1a2c15f",
+      "original_sha256": "38ed39ae3cd3de2c07d699073e3bea6a8679ecaeba98d394946de47261076434",
+      "candidate_sha256": "38ed39ae3cd3de2c07d699073e3bea6a8679ecaeba98d394946de47261076434",
+      "original_size_bytes": 16725,
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4a0d893fa0f96ee746015a4fd508f5a3092f93b3/tools/suboff_accuracy/x378_x351_yplus_fix_v2.py"
+    },
+    {
+      "old_path": "tools/suboff_accuracy/x378_test_x351_yplus_fix_v2.py",
+      "new_path": "tools/suboff_accuracy/x378_test_x351_yplus_fix_v2.py",
+      "role": "source",
+      "git_mode": "100644",
+      "original_blob": "39405ceb8899fcd7b6ad9bec5ef0edc5c7f4ec47",
+      "original_sha256": "b34e951b13d5b3c01e38fdc0e4773269807e78b9553c2ed78f0ded38d7396932",
+      "candidate_sha256": "b34e951b13d5b3c01e38fdc0e4773269807e78b9553c2ed78f0ded38d7396932",
+      "original_size_bytes": 9701,
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4a0d893fa0f96ee746015a4fd508f5a3092f93b3/tools/suboff_accuracy/x378_test_x351_yplus_fix_v2.py"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X378_x351_yplus_fix_v2.md",
+      "new_path": "docs/suboff_accuracy/X378_x351_yplus_fix_v2.md",
+      "role": "documentation",
+      "git_mode": "100644",
+      "original_blob": "7755d891cac82ff7c0b37557ee8a15139187cf0b",
+      "original_sha256": "777cd568dbc531d8583b60d8d8865cfb6de9e7c40c2d67dd1b35794469f47cdb",
+      "candidate_sha256": "777cd568dbc531d8583b60d8d8865cfb6de9e7c40c2d67dd1b35794469f47cdb",
+      "original_size_bytes": 3623,
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4a0d893fa0f96ee746015a4fd508f5a3092f93b3/docs/suboff_accuracy/X378_x351_yplus_fix_v2.md"
+    },
+    {
+      "old_path": "docs/suboff_accuracy/X378_x351_yplus_fix_v2.json",
+      "new_path": "docs/suboff_accuracy/X378_x351_yplus_fix_v2.json",
+      "role": "results",
+      "git_mode": "100644",
+      "original_blob": "ac751aab64ea8711e87d11ffe00e8886f601d582",
+      "original_sha256": "d7603679fdc487a4ab563361f341fb44edb9dba07ef5cee88e56a938161fa8dc",
+      "candidate_sha256": "d7603679fdc487a4ab563361f341fb44edb9dba07ef5cee88e56a938161fa8dc",
+      "original_size_bytes": 1796,
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/4a0d893fa0f96ee746015a4fd508f5a3092f93b3/docs/suboff_accuracy/X378_x351_yplus_fix_v2.json"
+    }
+  ],
+  "dependencies": [
+    "src/tensorlbm/boundary/wall_model.py",
+    "src/tensorlbm/boundary/wall_exchange_yplus.py",
+    "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.json",
+    "tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py"
+  ],
+  "compatibility": "All four public paths and file bytes are preserved. The audit applies proposed changes to strings and the CLI prints the audit JSON to stdout.",
+  "historical_receipt": "The proposal report describes four rejections from y+ distributions reconstructed from archive summary statistics. Production source and solver runs were outside its scope.",
+  "local_static_checks": {
+    "current_source": {
+      "compiles": true,
+      "raise_sites": 0,
+      "nested_sites": 0,
+      "gate_on_default_path": false
+    },
+    "x351_proposal": {
+      "compiles": true,
+      "raise_sites": 1,
+      "nested_sites": 1,
+      "gate_on_default_path": false
+    },
+    "x378_proposal": {
+      "compiles": true,
+      "raise_sites": 1,
+      "nested_sites": 0,
+      "gate_on_default_path": true
+    }
+  },
+  "local_verification_scope": "Compile both in-memory v2 patched modules and check original, v1, and v2 exception placement. No reconstructed distribution, behavior test fixture, or solver replay was used."
+}

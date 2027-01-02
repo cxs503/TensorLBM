@@ -1730,3 +1730,8 @@ The [T08 mixed-throughput intake ledger](migrations/t08-mixed-throughput-intake-
 links the delivered FP64/BF16 comparison, its test and measured receipt
 to the CPU GEMM microbenchmark. It records the original artifact
 checksums and the observed variation across repeat timings.
+
+The [X378 wall-model intake ledger](migrations/suboff-x378-wall-yplus-intake-2027-01-02.json)
+links the v2 gate proposal and its static receipt to the existing X351
+Benchmark archive. It records the placement check and the limits of
+the archived reconstructions.
