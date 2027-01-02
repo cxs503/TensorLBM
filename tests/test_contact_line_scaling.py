@@ -26,8 +26,15 @@ from tensorlbm.contact_line.scaling import (
 DEG = math.pi / 180.0
 
 
-def _point(ca: float, theta_a: float, theta_r: float, theta_e: float, unc: float = 0.2,
-           drift: float = 10.0, macro: float = 30.0) -> ScalingPoint:
+def _point(
+    ca: float,
+    theta_a: float,
+    theta_r: float,
+    theta_e: float,
+    unc: float = 0.2,
+    drift: float = 10.0,
+    macro: float = 30.0,
+) -> ScalingPoint:
     return ScalingPoint(
         gx=ca * 1e-4,
         capillary=ca,
@@ -44,8 +51,12 @@ def _point(ca: float, theta_a: float, theta_r: float, theta_e: float, unc: float
     )
 
 
-def _tanner_points(theta_e_deg: float = 0.0, prefactor_deg: float = 60.0, n: int = 8,
-                   ca_range: tuple[float, float] = (1e-3, 1e-1)) -> list[ScalingPoint]:
+def _tanner_points(
+    theta_e_deg: float = 0.0,
+    prefactor_deg: float = 60.0,
+    n: int = 8,
+    ca_range: tuple[float, float] = (1e-3, 1e-1),
+) -> list[ScalingPoint]:
     """Synthetic Tanner law ``theta_d = A Ca^(1/3)`` (plus a static offset)."""
     pts = []
     for k in range(n):
@@ -86,9 +97,11 @@ class TestPowerLaw:
 
 class TestGate:
     def test_marks_unresolved_points(self):
-        pts = [_point(1e-3, 10.0, 10.0, 10.0, unc=2.0, drift=10.0),   # no change
-               _point(1e-2, 20.0, 12.0, 10.0, unc=0.2, drift=10.0),   # resolved
-               _point(1e-1, 30.0, 15.0, 10.0, unc=0.2, drift=0.05)]   # no drift
+        pts = [
+            _point(1e-3, 10.0, 10.0, 10.0, unc=2.0, drift=10.0),  # no change
+            _point(1e-2, 20.0, 12.0, 10.0, unc=0.2, drift=10.0),  # resolved
+            _point(1e-1, 30.0, 15.0, 10.0, unc=0.2, drift=0.05),
+        ]  # no drift
         out = resolvability_gate(pts, k=2.0, min_decorrelation=0.5)
         assert out[0].resolvable is False
         assert "angle" in out[0].gate_reason
@@ -156,9 +169,7 @@ class TestCoxVoinov:
 
     def test_c3_flags_indistinguishable_scales(self):
         # slope = 0 -> l_m = L -> the logarithm is not a ratio of distinct scales
-        fit = cox_voinov_fit(
-            resolvability_gate(_tanner_points()), macro_length=30.0
-        )
+        fit = cox_voinov_fit(resolvability_gate(_tanner_points()), macro_length=30.0)
         verdict = evaluate_c3(fit, micro_measured=3.0)
         assert "distinct_scales" in verdict
         assert verdict["passes"] is False

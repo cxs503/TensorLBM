@@ -111,9 +111,20 @@ def test_smagorinsky_collision_branch_is_executable():
 
 def test_les_channel_without_sgs_matches_base_solver():
     """``cs = 0`` must reproduce the base TRT trajectory bit for bit."""
-    kw = dict(nx=20, ny=12, nz=12, re_tau=180.0, u_tau=0.01, steps=20,
-              warmup_steps=0, report_interval=10, sample_interval=5,
-              perturbation_amplitude=0.2, smagorinsky_cs=0.0, seed=4242)
+    kw = dict(
+        nx=20,
+        ny=12,
+        nz=12,
+        re_tau=180.0,
+        u_tau=0.01,
+        steps=20,
+        warmup_steps=0,
+        report_interval=10,
+        sample_interval=5,
+        perturbation_amplitude=0.2,
+        smagorinsky_cs=0.0,
+        seed=4242,
+    )
     base = TurbulentChannel3D(TurbulentChannel3DConfig(**kw))
     les = LESChannel(LESChannelConfig(**kw, van_driest=False))
     base.step(10)
@@ -282,13 +293,15 @@ def test_mean_profile_comparison_reports_log_law_error():
 # ---------------------------------------------------------------------------
 def test_evaluate_case_withholds_without_dns_or_spectra():
     result = {
-        "wall_units": {"y_plus": [1.0, 5.0, 20.0], "u_plus": [1.0, 5.0, 10.0],
-                       "uv_minus_plus": [0.0, 0.3, 0.5]},
+        "wall_units": {
+            "y_plus": [1.0, 5.0, 20.0],
+            "u_plus": [1.0, 5.0, 10.0],
+            "uv_minus_plus": [0.0, 0.3, 0.5],
+        },
         "les": {
             "spectra": {"streamwise": [], "samples": 0},
             "sgs_stress": {"fraction_at_y_plus_50": float("nan")},
-            "mass_conservation": {"bulk_rel_std_half_window": 1e-5,
-                                  "total_mass_rel_drift": 1e-12},
+            "mass_conservation": {"bulk_rel_std_half_window": 1e-5, "total_mass_rel_drift": 1e-12},
         },
     }
     verdict = evaluate_case(result, dns=None)
@@ -302,18 +315,18 @@ def test_evaluate_case_withholds_without_dns_or_spectra():
 def test_evaluate_case_passes_sgs_band_and_spectrum():
     k = torch.arange(1, 41, dtype=torch.float64)
     result = {
-        "wall_units": {"y_plus": [30.0, 60.0, 100.0], "u_plus": [12.5, 14.4, 16.1],
-                       "uv_minus_plus": [0.5, 0.4, 0.2]},
+        "wall_units": {
+            "y_plus": [30.0, 60.0, 100.0],
+            "u_plus": [12.5, 14.4, 16.1],
+            "uv_minus_plus": [0.5, 0.4, 0.2],
+        },
         "les": {
             "spectra": {
                 "samples": 100,
-                "streamwise": [
-                    {"y_plus": 30.0, "fit": fit_power_law_slope(k, k ** (-5.0 / 3.0))}
-                ],
+                "streamwise": [{"y_plus": 30.0, "fit": fit_power_law_slope(k, k ** (-5.0 / 3.0))}],
             },
             "sgs_stress": {"fraction_at_y_plus_50": 0.3, "cs": 0.12, "van_driest": True},
-            "mass_conservation": {"bulk_rel_std_half_window": 1e-5,
-                                  "total_mass_rel_drift": 1e-12},
+            "mass_conservation": {"bulk_rel_std_half_window": 1e-5, "total_mass_rel_drift": 1e-12},
         },
     }
     verdict = evaluate_case(result, dns=None)
@@ -328,12 +341,23 @@ def test_les_channel_short_run_reports_full_diagnostics():
     cfg = _tiny_config()
     sim = LESChannel(cfg)
     result = sim.run_les()
-    for key in ("config", "wall_units", "reynolds_stress", "momentum_balance",
-                "friction_velocity", "les"):
+    for key in (
+        "config",
+        "wall_units",
+        "reynolds_stress",
+        "momentum_balance",
+        "friction_velocity",
+        "les",
+    ):
         assert key in result
     les = result["les"]
-    for key in ("spectra", "sgs_stress", "production", "mass_conservation",
-                "statistics_uncertainty"):
+    for key in (
+        "spectra",
+        "sgs_stress",
+        "production",
+        "mass_conservation",
+        "statistics_uncertainty",
+    ):
         assert key in les
     # Constant-body-force channel: the total fluid mass must stay put at the
     # campaign tolerance.  It is *not* round-off bounded: the TRT-split force

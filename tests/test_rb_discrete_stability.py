@@ -16,8 +16,10 @@ from tensorlbm.rb_continuum_stability import (
     A_CRIT_CONTINUOUS,
     RA_CRIT_CONTINUOUS,
     critical_at,
-    growth as continuum_growth,
     richardson,
+)
+from tensorlbm.rb_continuum_stability import (
+    growth as continuum_growth,
 )
 from tensorlbm.rb_discrete_stability import (
     RBLatticeParams,

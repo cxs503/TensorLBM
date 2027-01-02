@@ -66,7 +66,9 @@ def test_lattice_registry_and_weights(name: str) -> None:
         assert math.isclose(float((spec.w * spec.c[:, a]).sum()), 0.0, abs_tol=1e-15)
         for b in range(spec.dim):
             expected = 1.0 / 3.0 if a == b else 0.0
-            assert math.isclose(float((spec.w * spec.c[:, a] * spec.c[:, b]).sum()), expected, abs_tol=1e-15)
+            assert math.isclose(
+                float((spec.w * spec.c[:, a] * spec.c[:, b]).sum()), expected, abs_tol=1e-15
+            )
 
 
 @pytest.mark.parametrize("name", LATTICES)
@@ -81,9 +83,11 @@ def test_entropy_functionals_at_equilibrium(name: str) -> None:
     # KL divergence is non-negative away from equilibrium
     spec2 = spec
     rho, uu = hl.macroscopic(feq, spec2)
-    perturbed = feq * (1.0 + 0.05 * torch.cos(torch.arange(shape[-1], dtype=DTYPE)).view(
-        *([1] * (spec.dim - 1)), shape[-1]
-    ))
+    perturbed = feq * (
+        1.0
+        + 0.05
+        * torch.cos(torch.arange(shape[-1], dtype=DTYPE)).view(*([1] * (spec.dim - 1)), shape[-1])
+    )
     assert hl.entropy_relative(perturbed, feq) > 0.0
 
 
@@ -92,9 +96,13 @@ def test_entropy_is_streaming_invariant(name: str) -> None:
     """Periodic streaming is an index permutation: H must be unchanged."""
     f, spec = _random_state(name, amplitude=0.05)
     f = hl.stream(f, spec)
-    assert hl.entropy_boltzmann(f, spec) == pytest.approx(hl.entropy_boltzmann(hl.stream(f, spec), spec), rel=1e-14)
+    assert hl.entropy_boltzmann(f, spec) == pytest.approx(
+        hl.entropy_boltzmann(hl.stream(f, spec), spec), rel=1e-14
+    )
     # streaming twice is still a permutation -> same entropy
-    assert hl.entropy_scale(f, spec) == pytest.approx(hl.entropy_scale(hl.stream(f, spec), spec), rel=1e-14)
+    assert hl.entropy_scale(f, spec) == pytest.approx(
+        hl.entropy_scale(hl.stream(f, spec), spec), rel=1e-14
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -137,12 +145,17 @@ def test_alpha_solver_newton_matches_bisection() -> None:
     init = torch.full_like(rho, min(max(sigma, 0.0), 1.0))
     w = spec.weight_view(f.ndim)
     a_newton = hl._solve_alpha_entropy(f_base, h, w, init, method="newton")
-    a_bisect = hl._solve_alpha_entropy(f_base, h, w, init, method="bisection", max_iter=80, tol=1e-14)
+    a_bisect = hl._solve_alpha_entropy(
+        f_base, h, w, init, method="bisection", max_iter=80, tol=1e-14
+    )
     assert float((a_newton - a_bisect).abs().max()) < 1e-10
     # and the entropy really is lower than at the bracket end points
     for alpha in (0.0, 1.0):
         H_alpha = float(
-            (f_base + alpha * h).clamp_min(1e-300).mul(torch.log((f_base + alpha * h).clamp_min(1e-300) / w)).sum()
+            (f_base + alpha * h)
+            .clamp_min(1e-300)
+            .mul(torch.log((f_base + alpha * h).clamp_min(1e-300) / w))
+            .sum()
         )
         H_min = float(
             (f_base + a_newton.unsqueeze(0) * h)
@@ -200,7 +213,9 @@ def test_kbc_and_bgk_conserve_mass_and_momentum(name: str) -> None:
     f, spec = _random_state(name, seed=17, amplitude=0.05)
     rho0, u0 = hl.macroscopic(f, spec)
     for collision in ("kbc", "bgk"):
-        f_post = hl.collide_kbc(f, 0.8, spec)[0] if collision == "kbc" else hl.collide_bgk(f, 0.8, spec)
+        f_post = (
+            hl.collide_kbc(f, 0.8, spec)[0] if collision == "kbc" else hl.collide_bgk(f, 0.8, spec)
+        )
         rho1, u1 = hl.macroscopic(f_post, spec)
         assert float((rho1 - rho0).abs().max()) < 1e-13
         for a in range(spec.dim):
@@ -212,7 +227,9 @@ def test_kbc_and_bgk_conserve_mass_and_momentum(name: str) -> None:
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("name,kernel", [("d3q19", ek.collide_kbc_d3q19), ("d3q27", ek.collide_kbc_d3q27)])
+@pytest.mark.parametrize(
+    "name,kernel", [("d3q19", ek.collide_kbc_d3q19), ("d3q27", ek.collide_kbc_d3q27)]
+)
 def test_generic_kbc_matches_production_kernel(name: str, kernel) -> None:
     """The verification face must certify the shipped operator, not a clone."""
     f, spec = _random_state(name, seed=23, amplitude=0.05)
@@ -269,7 +286,9 @@ def campaign() -> dict:
 
 def test_c1_entropy_monotone(campaign: dict) -> None:
     c1 = campaign["c1"]
-    assert c1["violations"] == 0, f"{c1['violations']} steps increased H (max {c1['max_positive_excess_abs']:.3e})"
+    assert c1["violations"] == 0, (
+        f"{c1['violations']} steps increased H (max {c1['max_positive_excess_abs']:.3e})"
+    )
     # and the functional actually decreases over the run (not a no-op)
     assert c1["H_change_over_run"] < 0.0
 
@@ -359,7 +378,9 @@ def test_kbc_viscosity_matches_analytic_reference() -> None:
 
 def test_stability_sweep_envelope() -> None:
     """BGK dies at grid-scale amplitude, KBC does not, on the same initial data."""
-    cfg = hl.CampaignConfig(lattice="d2q9", shape=(32, 32), ic="shear_wave", u0=0.15, wavelength=4, tau=0.501)
+    cfg = hl.CampaignConfig(
+        lattice="d2q9", shape=(32, 32), ic="shear_wave", u0=0.15, wavelength=4, tau=0.501
+    )
     rows = hl.run_stability_sweep(cfg, u0_list=(0.02, 0.15), kbc_steps=120, bgk_steps=40)
     low, high = rows
     assert low["bgk_diverged_at"] is None  # smooth/weak: BGK is fine

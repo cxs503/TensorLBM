@@ -144,5 +144,5 @@ def test_binary_moving_wall_is_still_exact():
     u = ux.numpy()[:, 0]
     ys = np.arange(2, NY - 1, dtype=float)
     ref = U * (y_t - ys) / H
-    l2 = 100.0 * float(np.linalg.norm(u[2:NY - 1] - ref) / np.linalg.norm(ref))
+    l2 = 100.0 * float(np.linalg.norm(u[2 : NY - 1] - ref) / np.linalg.norm(ref))
     assert l2 < 1.0, f"binary moving wall L2 {l2:.4f} % >= 1 %"

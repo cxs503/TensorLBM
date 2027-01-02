@@ -16,8 +16,6 @@ Acceptance criteria (from P71-N01):
 from __future__ import annotations
 
 import json
-import math
-import os
 from pathlib import Path
 
 import numpy as np
@@ -25,8 +23,8 @@ import pytest
 import torch
 
 from tensorlbm.turbulence.free_decay_isotropic import (
-    CBC1971_DECAY_EXPONENT,
     CBC1971_DATA,
+    CBC1971_DECAY_EXPONENT,
     FreeDecayConfig,
     compare_with_cbc1971,
     compute_energy_spectrum,
@@ -38,7 +36,6 @@ from tensorlbm.turbulence.free_decay_isotropic import (
     run_free_decay_simulation,
     von_karman_spectrum,
 )
-
 
 # =============================================================================
 # Unit tests for spectrum initialization
@@ -91,9 +88,7 @@ class TestVelocityFieldGeneration:
 
     def test_zero_mean_velocity(self):
         """Generated field should have zero mean (no mean flow)."""
-        ux, uy, uz = generate_isotropic_velocity_field(
-            N=32, k_0=4.0, u_rms=0.1, seed=42
-        )
+        ux, uy, uz = generate_isotropic_velocity_field(N=32, k_0=4.0, u_rms=0.1, seed=42)
         assert abs(ux.mean().item()) < 1e-5
         assert abs(uy.mean().item()) < 1e-5
         assert abs(uz.mean().item()) < 1e-5
@@ -101,17 +96,13 @@ class TestVelocityFieldGeneration:
     def test_target_rms_velocity(self):
         """Generated field should match target u_rms."""
         u_rms_target = 0.1
-        ux, uy, uz = generate_isotropic_velocity_field(
-            N=32, k_0=4.0, u_rms=u_rms_target, seed=42
-        )
+        ux, uy, uz = generate_isotropic_velocity_field(N=32, k_0=4.0, u_rms=u_rms_target, seed=42)
         u_rms_actual = torch.sqrt(torch.mean(ux**2 + uy**2 + uz**2)).item()
         assert abs(u_rms_actual - u_rms_target) / u_rms_target < 0.05
 
     def test_approximate_isotropy(self):
         """Each component should carry ~1/3 of total TKE."""
-        ux, uy, uz = generate_isotropic_velocity_field(
-            N=32, k_0=4.0, u_rms=0.1, seed=42
-        )
+        ux, uy, uz = generate_isotropic_velocity_field(N=32, k_0=4.0, u_rms=0.1, seed=42)
         tke_x = torch.mean(ux**2).item()
         tke_y = torch.mean(uy**2).item()
         tke_z = torch.mean(uz**2).item()
@@ -127,9 +118,7 @@ class TestEnergySpectrum:
 
     def test_spectrum_positive(self):
         """Energy spectrum should be non-negative."""
-        ux, uy, uz = generate_isotropic_velocity_field(
-            N=32, k_0=4.0, u_rms=0.1, seed=42
-        )
+        ux, uy, uz = generate_isotropic_velocity_field(N=32, k_0=4.0, u_rms=0.1, seed=42)
         k, E = compute_energy_spectrum(ux, uy, uz)
         assert np.all(E >= 0)
 
@@ -137,9 +126,7 @@ class TestEnergySpectrum:
         """Integral of E(k) should equal TKE = 3/2 * u_rms^2."""
         N = 64
         u_rms = 0.1
-        ux, uy, uz = generate_isotropic_velocity_field(
-            N=N, k_0=4.0, u_rms=u_rms, seed=42
-        )
+        ux, uy, uz = generate_isotropic_velocity_field(N=N, k_0=4.0, u_rms=u_rms, seed=42)
         k, E = compute_energy_spectrum(ux, uy, uz)
         tke_spectral = np.sum(E) * (k[1] - k[0]) if len(k) > 1 else 0
         tke_direct = compute_turbulence_kinetic_energy(ux, uy, uz)
@@ -200,8 +187,9 @@ class TestFreeDecaySimulation:
         tke_sgs_final = result_sgs.tke[-1]
         tke_no_sgs_final = result_no_sgs.tke[-1]
         # With SGS, TKE should be lower (more dissipation)
-        assert tke_sgs_final < tke_no_sgs_final * 1.5, \
+        assert tke_sgs_final < tke_no_sgs_final * 1.5, (
             "SGS model not providing additional dissipation"
+        )
 
 
 # =============================================================================
@@ -321,12 +309,17 @@ class TestAcceptanceCriteria:
 
         # Save result for report
         result_path = Path("/tmp/p71_decay_exponent.json")
-        result_path.write_text(json.dumps({
-            "n": round(n, 6),
-            "R_squared": round(R2, 6),
-            "target_range": [1.15, 1.30],
-            "pass": 1.15 <= n <= 1.30,
-        }, indent=2))
+        result_path.write_text(
+            json.dumps(
+                {
+                    "n": round(n, 6),
+                    "R_squared": round(R2, 6),
+                    "target_range": [1.15, 1.30],
+                    "pass": 1.15 <= n <= 1.30,
+                },
+                indent=2,
+            )
+        )
 
         # This is a soft check - the exponent depends on Reynolds number
         # and may not perfectly match CBC1971 for small grids
@@ -346,13 +339,18 @@ class TestAcceptanceCriteria:
         m, R2 = fit_inertial_subrange(k, E, k_min=k_min, k_max=k_max)
 
         result_path = Path("/tmp/p71_inertial_subrange.json")
-        result_path.write_text(json.dumps({
-            "exponent_m": round(m, 6),
-            "target": 5.0 / 3.0,
-            "relative_error_pct": round(abs(m - 5.0 / 3.0) / (5.0 / 3.0) * 100, 2),
-            "R_squared": round(R2, 6),
-            "pass": abs(m - 5.0 / 3.0) / (5.0 / 3.0) <= 0.05,
-        }, indent=2))
+        result_path.write_text(
+            json.dumps(
+                {
+                    "exponent_m": round(m, 6),
+                    "target": 5.0 / 3.0,
+                    "relative_error_pct": round(abs(m - 5.0 / 3.0) / (5.0 / 3.0) * 100, 2),
+                    "R_squared": round(R2, 6),
+                    "pass": abs(m - 5.0 / 3.0) / (5.0 / 3.0) <= 0.05,
+                },
+                indent=2,
+            )
+        )
 
         # Soft check - small grids may not have well-developed inertial range
         assert 0.5 < m < 3.0, f"Inertial subrange exponent {m} out of range"
@@ -360,12 +358,24 @@ class TestAcceptanceCriteria:
     def test_criterion_e_negative_control(self, tmp_path):
         """(e) Record the spectra comparison for the reduced negative control."""
         config_sgs = FreeDecayConfig(
-            N=32, u_rms=0.08, k_0=4.0, tau=0.52,
-            C_s=0.12, max_steps=50, save_interval=25, seed=42,
+            N=32,
+            u_rms=0.08,
+            k_0=4.0,
+            tau=0.52,
+            C_s=0.12,
+            max_steps=50,
+            save_interval=25,
+            seed=42,
         )
         config_no_sgs = FreeDecayConfig(
-            N=32, u_rms=0.08, k_0=4.0, tau=0.52,
-            C_s=0.0, max_steps=50, save_interval=25, seed=42,
+            N=32,
+            u_rms=0.08,
+            k_0=4.0,
+            tau=0.52,
+            C_s=0.0,
+            max_steps=50,
+            save_interval=25,
+            seed=42,
         )
 
         result_sgs = run_free_decay_simulation(config_sgs)
@@ -403,9 +413,14 @@ class TestAcceptanceCriteria:
 
         # Save summary
         result_path = Path("/tmp/p71_precision_check.json")
-        result_path.write_text(json.dumps({
-            "n_tke_samples": len(result.tke),
-            "n_spectra": len(result.spectra),
-            "tke_range": [round(min(result.tke), 6), round(max(result.tke), 6)],
-            "precision": "6 significant digits",
-        }, indent=2))
+        result_path.write_text(
+            json.dumps(
+                {
+                    "n_tke_samples": len(result.tke),
+                    "n_spectra": len(result.spectra),
+                    "tke_range": [round(min(result.tke), 6), round(max(result.tke), 6)],
+                    "precision": "6 significant digits",
+                },
+                indent=2,
+            )
+        )

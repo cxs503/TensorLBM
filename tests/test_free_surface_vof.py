@@ -23,8 +23,8 @@ import pytest
 from tensorlbm.free_surface import (
     DamBreakMoyce,
     FreeSurfaceVOF2D,
-    VOFConfig,
     VariableCoeffPoisson2D,
+    VOFConfig,
     _superbee,
     advect_interface_convergence,
     clip_redistribute,
@@ -36,10 +36,10 @@ from tensorlbm.free_surface import (
     wigley_halfbreadth,
 )
 
-
 # ---------------------------------------------------------------------------
 # domain-free metric fixtures
 # ---------------------------------------------------------------------------
+
 
 @pytest.fixture
 def metric_alpha() -> np.ndarray:
@@ -56,13 +56,15 @@ def metric_beta() -> np.ndarray:
 @pytest.fixture
 def small_cfg() -> VOFConfig:
     """Cheap configuration: 32 x 16 cells, short domain, no surface tension."""
-    return VOFConfig(nx=32, ny=16, lx=2.0, ly=1.0, cfl=0.25,
-                     max_poisson_cycles=12, poisson_tol=1.0e-6)
+    return VOFConfig(
+        nx=32, ny=16, lx=2.0, ly=1.0, cfl=0.25, max_poisson_cycles=12, poisson_tol=1.0e-6
+    )
 
 
 # ---------------------------------------------------------------------------
 # 1-2: literature anchor bookkeeping
 # ---------------------------------------------------------------------------
+
 
 def test_reference_table_shape_and_monotonicity():
     tab = martin_moyce_table()
@@ -86,14 +88,18 @@ def test_reference_axis_convention():
 # 3: configuration guards
 # ---------------------------------------------------------------------------
 
-@pytest.mark.parametrize("kwargs", [
-    {"nx": 4, "ny": 8},
-    {"rho_g": 2.0, "rho_l": 1.0},
-    {"rho_g": 0.0},
-    {"wall": "slip"},
-    {"cfl": 0.9},
-    {"nu_l": -1.0},
-])
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"nx": 4, "ny": 8},
+        {"rho_g": 2.0, "rho_l": 1.0},
+        {"rho_g": 0.0},
+        {"wall": "slip"},
+        {"cfl": 0.9},
+        {"nu_l": -1.0},
+    ],
+)
 def test_config_rejects_bad_input(kwargs):
     base = {"nx": 16, "ny": 16, "lx": 1.0, "ly": 1.0}
     base.update(kwargs)
@@ -104,6 +110,7 @@ def test_config_rejects_bad_input(kwargs):
 # ---------------------------------------------------------------------------
 # 4-6: domain-free metric contract
 # ---------------------------------------------------------------------------
+
 
 def test_rmse_matches_direct_mean_square(metric_alpha, metric_beta):
     expected = np.sqrt(np.mean((metric_alpha - metric_beta) ** 2))
@@ -127,12 +134,13 @@ def test_metric_helpers_guard_shapes(metric_alpha):
 # 7-8: multigrid Poisson
 # ---------------------------------------------------------------------------
 
+
 def _mg_operator(nx: int, ny: int, dx: float = 1.0 / 16.0):
     bxp = np.ones((ny, nx + 1))
     byp = np.ones((ny + 1, nx))
     bxp[:, 0] = 0.0
     bxp[:, -1] = 0.0
-    byp[0, :] = 0.0          # floor Neumann, top Dirichlet (p = 0 outside)
+    byp[0, :] = 0.0  # floor Neumann, top Dirichlet (p = 0 outside)
     return VariableCoeffPoisson2D(bxp, byp, dx, dx)
 
 
@@ -159,6 +167,7 @@ def test_multigrid_rejects_mismatched_face_shapes():
 # 9-12: projection, rest state and mass bookkeeping
 # ---------------------------------------------------------------------------
 
+
 def test_projection_is_divergence_free(small_cfg):
     sim = FreeSurfaceVOF2D(small_cfg)
     sim.set_liquid([(0.0, 0.5, 0.0, 0.5)])
@@ -171,8 +180,9 @@ def test_projection_is_divergence_free(small_cfg):
 
 def test_lake_at_rest_stays_at_rest():
     """Negative control: no spurious currents in a hydrostatic basin."""
-    cfg = VOFConfig(nx=24, ny=16, lx=1.5, ly=1.0, cfl=0.2, max_poisson_cycles=12,
-                    poisson_tol=1.0e-6)
+    cfg = VOFConfig(
+        nx=24, ny=16, lx=1.5, ly=1.0, cfl=0.2, max_poisson_cycles=12, poisson_tol=1.0e-6
+    )
     sim = FreeSurfaceVOF2D(cfg)
     sim.set_liquid([(0.0, 1.5, 0.0, 0.5)])
     sim.run(0.05)
@@ -192,8 +202,16 @@ def test_mass_ledger_conserves_volume_without_global_fix(small_cfg):
 
 def test_mass_correction_toggle_is_reported(small_cfg):
     """The global volume fix is a *logged* repair, never a silent one."""
-    cfg = VOFConfig(nx=32, ny=16, lx=2.0, ly=1.0, cfl=0.25, mass_correction=True,
-                    max_poisson_cycles=12, poisson_tol=1.0e-6)
+    cfg = VOFConfig(
+        nx=32,
+        ny=16,
+        lx=2.0,
+        ly=1.0,
+        cfl=0.25,
+        mass_correction=True,
+        max_poisson_cycles=12,
+        poisson_tol=1.0e-6,
+    )
     sim = FreeSurfaceVOF2D(cfg)
     sim.set_liquid([(0.0, 0.5, 0.0, 0.6)])
     sim.run(0.15)
@@ -205,6 +223,7 @@ def test_mass_correction_toggle_is_reported(small_cfg):
 # ---------------------------------------------------------------------------
 # 13-15: interface reconstruction primitives
 # ---------------------------------------------------------------------------
+
 
 def test_vof_reconstruction_is_bounded():
     rng = np.random.default_rng(7)
@@ -232,9 +251,9 @@ def test_superbee_is_tvd(metric_alpha, metric_beta):
 
 def test_clip_redistribute_conserves_volume():
     """Overshoot/undershoot must be repaired *without* losing volume."""
-    f = np.full((8, 8), 0.3)     # room to redistribute into
-    f[3, 3] = 1.2                # overshoot the transport can produce
-    f[4, 5] = -0.2               # undershoot
+    f = np.full((8, 8), 0.3)  # room to redistribute into
+    f[3, 3] = 1.2  # overshoot the transport can produce
+    f[4, 5] = -0.2  # undershoot
     before = f.sum()
     repaired, leftover = clip_redistribute(f)
     assert repaired.min() >= 0.0 and repaired.max() <= 1.0
@@ -244,7 +263,7 @@ def test_clip_redistribute_conserves_volume():
 
 def test_clip_redistribute_reports_unrepairable_excess():
     """A saturated neighbourhood cannot absorb the excess: it is reported."""
-    f = np.ones((6, 6))          # fully saturated: no capacity anywhere
+    f = np.ones((6, 6))  # fully saturated: no capacity anywhere
     f[2, 2] = 1.5
     repaired, leftover = clip_redistribute(f)
     assert repaired.max() <= 1.0
@@ -255,6 +274,7 @@ def test_clip_redistribute_reports_unrepairable_excess():
 # 16: order of accuracy of the interface transport
 # ---------------------------------------------------------------------------
 
+
 def test_advection_convergence_order_positive():
     res = advect_interface_convergence(sizes=(24, 48), t_end=0.5, n_rk=200)
     assert res["order"] > 0.8
@@ -264,7 +284,7 @@ def test_advection_convergence_order_positive():
 
 def test_convergence_fit_recovers_known_order():
     h = np.array([1 / 20, 1 / 40, 1 / 80])
-    err = 3.0 * h ** 2
+    err = 3.0 * h**2
     fit = fit_convergence_order(h, err)
     assert fit["order"] == pytest.approx(2.0, abs=1e-8)
     assert fit["r2"] == pytest.approx(1.0, abs=1e-8)
@@ -273,6 +293,7 @@ def test_convergence_fit_recovers_known_order():
 # ---------------------------------------------------------------------------
 # 17: capillary anchor
 # ---------------------------------------------------------------------------
+
 
 def test_surface_tension_is_off_by_default():
     """The dam-break verification runs without the CSF term (Bond -> infinity).
@@ -296,10 +317,11 @@ def test_surface_tension_is_off_by_default():
 # 18-20: front tracking, driver and hull geometry
 # ---------------------------------------------------------------------------
 
+
 def test_front_position_tracks_initial_column():
     db = DamBreakMoyce(cells_per_a=16)
     assert db.sim.front_position() == pytest.approx(1.0, abs=1.5 * db.cfg.dx)
-    db.sim.run(0.3)          # T = 0.42 in the experimental axis
+    db.sim.run(0.3)  # T = 0.42 in the experimental axis
     assert db.sim.front_position() > 1.0
 
 
@@ -311,7 +333,7 @@ def test_front_position_dry_domain_is_zero():
 
 def test_dam_break_driver_reports_every_checkpoint():
     db = DamBreakMoyce(cells_per_a=8)
-    res = db.run(t_end_mm=0.84)      # only the first two checkpoints are reached
+    res = db.run(t_end_mm=0.84)  # only the first two checkpoints are reached
     assert len(res["X_sim"]) == 14
     # coarse smoke-test grid: the production-resolution mass gate is measured
     # in benchmarks/free_surface_dambreak_wigley (criterion |dM|/M <= 2 %)

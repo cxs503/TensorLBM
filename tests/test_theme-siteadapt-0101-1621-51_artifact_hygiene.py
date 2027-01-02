@@ -16,6 +16,7 @@ The suite asserts the two T15 acceptance properties:
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
@@ -26,7 +27,6 @@ _TOOLS = Path(__file__).resolve().parent.parent / "tools"
 if str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
-import importlib
 
 _mod = importlib.import_module("theme-siteadapt-0101-1621-51_artifact_hygiene")
 is_ignored = _mod.is_ignored
@@ -38,6 +38,7 @@ GITIGNORE_SNIPPET = _mod.GITIGNORE_SNIPPET
 # ---------------------------------------------------------------------------
 # 1. GB-level output directories are ignored (100%)
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.parametrize(
     "path",
@@ -57,6 +58,7 @@ def test_output_dirs_ignored(path: str) -> None:
 # ---------------------------------------------------------------------------
 # 2. Normal source files are NOT ignored (0% false positives)
 # ---------------------------------------------------------------------------
+
 
 @pytest.mark.parametrize(
     "path",
@@ -79,6 +81,7 @@ def test_source_files_not_ignored(path: str) -> None:
 # 3. The repo's intentionally-committed small reference files are NOT ignored
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.parametrize(
     "path",
     [
@@ -98,6 +101,7 @@ def test_committed_reference_files_not_ignored(path: str) -> None:
 # 3b. The tracked audit workspace under a ``snapshot/`` dir is NOT ignored
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.parametrize(
     "path",
     [
@@ -116,6 +120,7 @@ def test_audit_workspace_snapshot_not_ignored(path: str) -> None:
 # ---------------------------------------------------------------------------
 # 4. Size-based gap detection (second line of defence)
 # ---------------------------------------------------------------------------
+
 
 def test_scan_repo_gap_detection(tmp_path: Path) -> None:
     # Large file under an ignored dir -> ignored, NOT a gap.
@@ -153,6 +158,7 @@ def test_scan_repo_threshold_boundary(tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 # 5. Snippet / predicate consistency
 # ---------------------------------------------------------------------------
+
 
 def test_snippet_covers_all_dir_patterns() -> None:
     for d in DIR_PATTERNS:

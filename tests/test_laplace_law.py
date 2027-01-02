@@ -14,7 +14,6 @@ Two levels:
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -69,7 +68,7 @@ def _relax(R: float, L: int, steps: int) -> dict:
         "dp": float(p[inn].mean() - p[out].mean()),
         "dp_kin": float(pk[inn].mean() - pk[out].mean()),
         "mass_drift": abs(float(f.sum()) - mass0) / mass0,
-        "u_max": float(torch.sqrt(ux ** 2 + uy ** 2).max()),
+        "u_max": float(torch.sqrt(ux**2 + uy**2).max()),
         "sigma_L": float(p[inn].mean() - p[out].mean()) * Req,
         "sigma_K": sigma_korteweg(rho, L, st)["sigma_K"],
     }

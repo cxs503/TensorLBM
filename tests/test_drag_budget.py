@@ -35,8 +35,8 @@ def test_pressure_only_drop_gives_analytic_cd():
     """Uniform velocity + pressure drop dp over the CV -> Cd = dp*H/(0.5 U^2 D)."""
     ny, nx = 20, 30
     rhouux, rhouxuy, p = _uniform(ny, nx)
-    p[:, 0] = 1.0 / 3.0 + 0.25      # left face sees p0 + dp/2
-    p[:, -1] = 1.0 / 3.0 - 0.25     # right face sees p0 - dp/2
+    p[:, 0] = 1.0 / 3.0 + 0.25  # left face sees p0 + dp/2
+    p[:, -1] = 1.0 / 3.0 - 0.25  # right face sees p0 - dp/2
     dp = 0.5
     out = momentum_balance_drag(rhouux, rhouxuy, p, U, SIDE)
     expected = dp * ny / (0.5 * U * U * SIDE)
@@ -54,7 +54,7 @@ def test_wake_deficit_gives_analytic_cd():
     ny, nx = 20, 30
     a = 0.5
     rhouux, rhouxuy, p = _uniform(ny, nx)
-    rhouux[ny // 2 - 10: ny // 2 + 10, -1] = (U * (1.0 - a)) ** 2  # full-width deficit of D cells
+    rhouux[ny // 2 - 10 : ny // 2 + 10, -1] = (U * (1.0 - a)) ** 2  # full-width deficit of D cells
     p[:, -1] = 1.0 / 3.0
     out = momentum_balance_drag(rhouux, rhouxuy, p, U, SIDE)
     expected = 2.0 * a * (2.0 - a) * ny / SIDE

@@ -1,0 +1,30 @@
+{
+  "scope": "Historical X351 static audit of four archived SUBOFF wall-model applicability records. The audit observed out-of-range y+ in all four. The standalone proposed gate has no production integration or new physical validation. The independent X353 audit records that the proposed X351 patch only guards the optional diagnostics branch. Its default path stays fail-open.",
+  "criteria": {
+    "current_acceptance": "not_evaluated",
+    "historical_audited_runs": 4,
+    "historical_out_of_range_runs": 4
+  },
+  "source": [
+    "tools/suboff_accuracy/x351_wall_yplus_applicability_audit.py",
+    "tools/suboff_accuracy/x351_wall_yplus_applicability_fix.py",
+    "tools/suboff_accuracy/x351_test_wall_yplus_applicability_fix.py",
+    "tools/suboff_accuracy/x353_audit_x351_wall_yplus_fix.py"
+  ],
+  "config": [],
+  "documentation": [
+    "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.md",
+    "docs/suboff_accuracy/X353_x351_wall_yplus_audit.md"
+  ],
+  "reference_files": [
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+    "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+  ],
+  "results": [
+    "docs/suboff_accuracy/X351_wall_yplus_applicability_audit.json",
+    "docs/suboff_accuracy/X353_x351_wall_yplus_audit.json"
+  ],
+  "evidence": []
+}

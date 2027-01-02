@@ -7,17 +7,16 @@ import math
 import torch
 
 from tensorlbm.acoustics_validation import (
+    AirfoilNoiseConfig,
     CurleDipoleConfig,
     DopplerConfig,
-    AirfoilNoiseConfig,
-    validate_curle_dipole,
-    validate_doppler_moving_source,
-    validate_airfoil_noise,
-    run_all_validations,
     build_curle_surface,
     curle_analytical_amplitude,
+    run_all_validations,
+    validate_airfoil_noise,
+    validate_curle_dipole,
+    validate_doppler_moving_source,
 )
-
 
 # ===================================================================
 # Curle Dipole Tests
@@ -113,8 +112,7 @@ class TestDoppler:
         result = validate_doppler_moving_source()
         for i, err in enumerate(result["error_pct"]):
             assert err < 1.0, (
-                f"Doppler error {err:.4f}% exceeds 1% for "
-                f"{result['observers'][i]['label']}"
+                f"Doppler error {err:.4f}% exceeds 1% for {result['observers'][i]['label']}"
             )
 
 
@@ -130,6 +128,7 @@ class TestAirfoilNoise:
         """Test that the airfoil surface is created correctly."""
         cfg = AirfoilNoiseConfig(n_src=64, n_steps=100)
         from tensorlbm.acoustics_validation import build_airfoil_surface
+
         surface = build_airfoil_surface(cfg)
         assert surface.positions.shape == (64, 3)
         assert surface.pressure.shape == (64, 100)

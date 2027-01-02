@@ -16,14 +16,6 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from tensorlbm.turbulence.channel_spectra import (
-    PlaneDumpMeta,
-    fit_loglog_slope,
-    load_plane_dump,
-    plane_spectra_legs,
-    plane_spectrum,
-    read_plane_meta,
-)
 from tensorlbm.turbulence.channel_dns import (
     DNS_TARGETS,
     batch_convergence,
@@ -32,6 +24,14 @@ from tensorlbm.turbulence.channel_dns import (
     evaluate_dns_gates,
     resolution_metrics,
     spectrum_slope_gate,
+)
+from tensorlbm.turbulence.channel_spectra import (
+    PlaneDumpMeta,
+    fit_loglog_slope,
+    load_plane_dump,
+    plane_spectra_legs,
+    plane_spectrum,
+    read_plane_meta,
 )
 
 
@@ -245,11 +245,16 @@ def _fake_profile(**overrides):
         "w_rms_plus": [0.7] * 60,
         "uv_plus": [-0.5] * 60,
         "u_tau": {"momentum_balance": 0.0125, "viscous_sublayer": 0.0124, "log_law": 0.0125},
-        "u_tau_deviations_pct": {"momentum_balance": 0.0, "viscous_sublayer": -0.8,
-                                 "log_law": 0.4},
+        "u_tau_deviations_pct": {"momentum_balance": 0.0, "viscous_sublayer": -0.8, "log_law": 0.4},
         "max_pairwise_u_tau_deviation_pct": 1.2,
-        "wall_law": {"ok": True, "kappa": 0.41, "B": 5.2, "rms_residual": 0.1,
-                     "window": [30.0, 53.4], "n_points": 5},
+        "wall_law": {
+            "ok": True,
+            "kappa": 0.41,
+            "B": 5.2,
+            "rms_residual": 0.1,
+            "window": [30.0, 53.4],
+            "n_points": 5,
+        },
         "u_bulk": 0.2,
         "u_bulk_plus": 16.0,
         "cf": 2.0 / 16.0**2,
@@ -312,8 +317,11 @@ def test_evaluate_dns_gates_diverged_case_is_withheld():
 def _fake_case(name: str, dy_plus: float = 3.0):
     profile = _fake_profile()
     resolution = resolution_metrics(
-        re_tau=178.12, u_tau=0.0125, ny=int(2 * round(178.12 / dy_plus)) + 2,
-        nx=188, nz=94,
+        re_tau=178.12,
+        u_tau=0.0125,
+        ny=int(2 * round(178.12 / dy_plus)) + 2,
+        nx=188,
+        nz=94,
     )
     return {
         "name": name,
@@ -321,10 +329,16 @@ def _fake_case(name: str, dy_plus: float = 3.0):
         "path": "x.json",
         "sanitized": False,
         "anchor": 180,
-        "result": {"configuration": {"nx": 188, "ny": resolution["ny"], "nz": 94,
-                                    "re_tau": 178.12, "u_tau": 0.0125},
-                   "derived": {"nu": resolution["nu"], "samples": 100,
-                               "statistics_eddy_turnovers": 6.0}},
+        "result": {
+            "configuration": {
+                "nx": 188,
+                "ny": resolution["ny"],
+                "nz": 94,
+                "re_tau": 178.12,
+                "u_tau": 0.0125,
+            },
+            "derived": {"nu": resolution["nu"], "samples": 100, "statistics_eddy_turnovers": 6.0},
+        },
         "profile": profile,
         "comparison": {
             "available": True,
@@ -343,9 +357,13 @@ def _fake_case(name: str, dy_plus: float = 3.0):
             "anisotropy": {"stations": 60, "ordering_u_w_v": 60},
         },
         "convergence": {"valid": True, "bulk_velocity_spread_pct": 0.5},
-        "momentum_balance": {"valid": True, "relative_rms_pct": 1.0,
-                             "rms_residual": 0.01, "max_abs_residual": 0.02,
-                             "n_points": 40},
+        "momentum_balance": {
+            "valid": True,
+            "relative_rms_pct": 1.0,
+            "rms_residual": 0.01,
+            "max_abs_residual": 0.02,
+            "n_points": 40,
+        },
         "eddy_turnovers": 6.0,
         "samples": 100,
     }
@@ -379,6 +397,7 @@ def test_resolution_targets_are_documented():
     assert DNS_TARGETS["dy_plus"] <= 2.0
     assert DNS_TARGETS["dx_plus"] > DNS_TARGETS["dy_plus"]
 
+
 # ---------------------------------------------------------------------------
 # kernel configuration wiring (guards the --reg / spectrum CLI plumbing)
 # ---------------------------------------------------------------------------
@@ -386,8 +405,16 @@ def test_les_channel_config_forwards_reg_and_spectrum_args():
     from tensorlbm.turbulence.les_channel import LesChannelConfig
 
     cfg = LesChannelConfig(
-        nx=32, ny=18, nz=32, steps=100, warmup=20, sample=10,
-        cs=0.0, regularized=0, spec_every=5, spec_rows=(3, 9),
+        nx=32,
+        ny=18,
+        nz=32,
+        steps=100,
+        warmup=20,
+        sample=10,
+        cs=0.0,
+        regularized=0,
+        spec_every=5,
+        spec_rows=(3, 9),
     )
     cfg.validate()
     args = cfg.cli_args("out")
@@ -400,11 +427,11 @@ def test_les_channel_config_forwards_reg_and_spectrum_args():
 def test_les_channel_config_rejects_bad_spectrum_rows():
     from tensorlbm.turbulence.les_channel import LesChannelConfig
 
-    cfg = LesChannelConfig(nx=32, ny=18, nz=32, steps=100, warmup=20, sample=10,
-                           spec_every=5, spec_rows=(0,))
+    cfg = LesChannelConfig(
+        nx=32, ny=18, nz=32, steps=100, warmup=20, sample=10, spec_every=5, spec_rows=(0,)
+    )
     with pytest.raises(ValueError, match="outside the fluid rows"):
         cfg.validate()
-    cfg = LesChannelConfig(nx=32, ny=18, nz=32, steps=100, warmup=20, sample=10,
-                           spec_every=5)
+    cfg = LesChannelConfig(nx=32, ny=18, nz=32, steps=100, warmup=20, sample=10, spec_every=5)
     with pytest.raises(ValueError, match="needs at least one"):
         cfg.validate()

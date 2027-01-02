@@ -24,8 +24,8 @@ from tensorlbm.ice_water_front import (
     interface_thickness_cells,
     quasi_steady_cylinder_front,
     quasi_steady_cylinder_time,
-    temperature_continuity,
     run_verification_suite,
+    temperature_continuity,
 )
 from tensorlbm.ice_water_front.audit import vof_circle_field
 from tensorlbm.ice_water_front.enthalpy2d import vof_circle_thickness
@@ -51,7 +51,7 @@ def test_one_phase_similarity_limits():
         case = IceWaterCase(t_wall=T_MELT + dT, t_initial=T_MELT)
         lam = TwoPhaseNeumann(case).lam
         ste = case.stefan_inner
-        assert lam * math.exp(lam ** 2) * math.erf(lam) == pytest.approx(
+        assert lam * math.exp(lam**2) * math.erf(lam) == pytest.approx(
             ste / math.sqrt(math.pi), rel=1e-10
         )
         assert lam == pytest.approx(math.sqrt(ste / 2.0), rel=0.05)
@@ -63,7 +63,7 @@ def test_two_phase_similarity_satisfies_pde_and_stefan_condition():
     sim = TwoPhaseNeumann(case)
     xs = np.linspace(5e-5, 6e-2, 4001)
     assert sim.pde_residual(xs, 20.0) < 5e-3
-    assert abs(sim.stefan_residual(20.0)) < 0.02   # ~1 %: density-equal idealisation
+    assert abs(sim.stefan_residual(20.0)) < 0.02  # ~1 %: density-equal idealisation
     # a colder bulk must retard the front
     warm = TwoPhaseNeumann(IceWaterCase(t_wall=T_MELT + 5.0))
     assert sim.lam < warm.lam
@@ -97,14 +97,12 @@ def test_freezing_branch_runs_and_conserves_energy():
     run = FrontTracking1D(case, n_cells=40, t_end=12.0, domain_factor=2.0).run()
     assert np.all(np.diff(run.front) > 0.0)
     assert run.energy_residual < 0.02
-    assert run.front_error < 0.10          # see docs: pin-node bias, informational
+    assert run.front_error < 0.10  # see docs: pin-node bias, informational
 
 
 def test_two_phase_subcooled_numerical_against_similarity():
     case = IceWaterCase(t_wall=T_MELT + 5.0, t_initial=T_MELT - 2.0)
-    run = FrontTracking1D(
-        case, n_cells=300, t_end=8.0, t_start=8.0 / 16, domain_factor=32.0
-    ).run()
+    run = FrontTracking1D(case, n_cells=300, t_end=8.0, t_start=8.0 / 16, domain_factor=32.0).run()
     assert run.front_error < 0.02
     assert run.energy_residual < 0.02
 
@@ -161,7 +159,7 @@ def test_cylinder_melting_matches_quasi_steady_literature_anchor():
     assert run.front_error < 0.10
     assert run.energy_residual < 0.02
     assert run.continuity_residual < 0.1
-    assert run.front[-1] < 0.95 * run.front[0]    # the ice core shrinks
+    assert run.front[-1] < 0.95 * run.front[0]  # the ice core shrinks
 
 
 def test_cylinder_grid_convergence():
@@ -190,7 +188,7 @@ def test_sharp_interface_within_two_cells():
     # the enthalpy method on the same grid smears the interface over >= 2 cells
     enthalpy = Enthalpy2D(ste=0.1, r0=2.0, half_width=6.0, n=48, t_end=2.0).run()
     assert enthalpy.interface_thickness_cells >= 2
-    assert enthalpy.front_radius < 2.0      # the ice core shrinks
+    assert enthalpy.front_radius < 2.0  # the ice core shrinks
 
 
 def test_vof_circle_field_limits():
@@ -198,10 +196,10 @@ def test_vof_circle_field_limits():
     x = np.array([0.0, 5.0])
     X, Y = np.meshgrid(x, x, indexing="xy")
     frac = vof_circle_field(X, Y, radius=5.0, cell=h, sub=8)
-    assert frac[0, 0] == pytest.approx(1.0)      # fully inside
+    assert frac[0, 0] == pytest.approx(1.0)  # fully inside
     Xf, Yf = np.meshgrid(np.array([10.0]), np.array([10.0]), indexing="xy")
     far = vof_circle_field(Xf, Yf, radius=1.0, cell=h)
-    assert far[0, 0] == pytest.approx(0.0)       # fully outside
+    assert far[0, 0] == pytest.approx(0.0)  # fully outside
 
 
 # ---------------------------------------------------------------------------
@@ -210,8 +208,12 @@ def test_vof_circle_field_limits():
 def test_verification_suite_acceptance():
     """Full acceptance driver: every non-informational criterion must pass."""
     res = run_verification_suite(
-        t_end_1d=8.0, n_cells_1d=40, radial_n=41, radial_t_end=600.0,
-        run_convergence=True, run_enthalpy_contrast=True,
+        t_end_1d=8.0,
+        n_cells_1d=40,
+        radial_n=41,
+        radial_t_end=600.0,
+        run_convergence=True,
+        run_enthalpy_contrast=True,
     )
     crit = res["criteria"]
     assert crit["C1"]["pass"], crit["C1"]

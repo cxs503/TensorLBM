@@ -219,9 +219,7 @@ def test_full_chain_gray_enclosure_vs_analytic_load(sky_eps: float) -> None:
     ref = reference_deck_temperature(panel, env)
     assert rel_err(sol["T_deck"], ref["T_deck"]) < LOAD_TOL
     # the required duty (what the HVAC / structure must remove) must match too
-    assert rel_err(sol["q_required"], ref["q_required"]) < LOAD_TOL or abs(
-        ref["q_required"]
-    ) < 5.0
+    assert rel_err(sol["q_required"], ref["q_required"]) < LOAD_TOL or abs(ref["q_required"]) < 5.0
 
 
 def test_load_energy_balance_closes() -> None:
@@ -246,7 +244,9 @@ def test_shaded_sky_view_factor_limits_and_mc() -> None:
     # a narrow band near the horizon limits the quadrature to ~1e-3 here
     assert abs(big - 0.5) < 0.01
     F_quad = sky_view_factor_shaded_deck(2.0, 2.0)
-    mc = deck_longwave_raytraced(DeckPanel(), day_env(), 320.0, n_rays=1_000_000, seed=2, wall_height=2.0, wall_distance=2.0)
+    mc = deck_longwave_raytraced(
+        DeckPanel(), day_env(), 320.0, n_rays=1_000_000, seed=2, wall_height=2.0, wall_distance=2.0
+    )
     assert abs(mc["F_sky_mc"] - F_quad) < 5e-3, (mc["F_sky_mc"], F_quad)
 
 
@@ -305,6 +305,7 @@ def test_effective_surroundings_temperature_limits() -> None:
     assert abs(effective_surroundings_temperature(1.0, 280.0, 0.0, 300.0) - 280.0) < 1e-12
     assert abs(effective_surroundings_temperature(0.0, 280.0, 1.0, 300.0) - 300.0) < 1e-12
 
+
 # ---------------------------------------------------------------------------
 # cross-module consistency with the legacy thermal_radiation boundary
 # ---------------------------------------------------------------------------
@@ -334,7 +335,9 @@ class TestLegacySkyFluxConsistency:
 
         sky = SkyRadiationSettings(enabled=True, T_ambient=300.0, T_dewpoint=285.0)
         normals = self._normals()
-        q_cf = compute_sky_radiation_flux(normals, sky, emissivity=1.0, view_factor_model="closed_form")
+        q_cf = compute_sky_radiation_flux(
+            normals, sky, emissivity=1.0, view_factor_model="closed_form"
+        )
         q_legacy = compute_sky_radiation_flux(normals, sky, emissivity=1.0)
         T_sky = sky.effective_sky_temperature()
         from tensorlbm.gray_enclosure_radiosity import STEFAN_BOLTZMANN
@@ -358,7 +361,11 @@ class TestLegacySkyFluxConsistency:
         normals = torch.tensor([[0.0, 1.0, 0.0]], dtype=torch.float64)
         T_deck = 300.0
         q_net = compute_sky_radiation_flux(
-            normals, sky, emissivity=0.9, surface_temperature=T_deck, view_factor_model="closed_form"
+            normals,
+            sky,
+            emissivity=0.9,
+            surface_temperature=T_deck,
+            view_factor_model="closed_form",
         )[0].item()
         env = SkySeaEnvironment(T_air=300.0, T_dewpoint=285.0, T_sea=300.0, sky_emissivity=1.0)
         env.T_sea = env.sky_temperature()  # remove the sea term: pure sky exchange

@@ -161,7 +161,9 @@ def test_richardson_recovers_a_synthetic_second_order_case():
     assert gci.converged and gci.monotone
     # the fine grid carries the discretisation error c * h1**2 = 3.0
     assert gci.grid_error_fine == pytest.approx(c * h[0] ** 2, rel=1e-6)
-    assert gci.gci_fine == pytest.approx(1.25 * abs((values[0] - values[1]) / values[0]) / (2.0**2 - 1.0), rel=1e-9)
+    assert gci.gci_fine == pytest.approx(
+        1.25 * abs((values[0] - values[1]) / values[0]) / (2.0**2 - 1.0), rel=1e-9
+    )
 
 
 def test_richardson_handles_unequal_refinement_ratios():

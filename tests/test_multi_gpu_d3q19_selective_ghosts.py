@@ -131,7 +131,9 @@ def test_torchrun_selective_ghost_exchange_is_bit_exact_and_5_of_19(
         timeout=600,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    marker = [line for line in result.stdout.splitlines() if line.startswith("D3Q19_SELECTIVE_METRICS=")]
+    marker = [
+        line for line in result.stdout.splitlines() if line.startswith("D3Q19_SELECTIVE_METRICS=")
+    ]
     assert marker, result.stdout
     import json
 

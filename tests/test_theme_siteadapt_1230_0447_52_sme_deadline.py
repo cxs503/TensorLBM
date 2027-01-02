@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import math
 import os
 import signal
 import subprocess
@@ -13,18 +12,46 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "benchmarks" / "sme_f64_gemm_benchmark.py"
-from benchmarks import sme_f64_gemm_benchmark as BENCH
 from theme_siteadapt_1230_0447_52_probe_workers import hang as _hang_worker
 from theme_siteadapt_1230_0447_52_probe_workers import ignore_term as _ignore_term_worker
 from theme_siteadapt_1230_0447_52_probe_workers import report_then_hang as _report_then_hang_worker
 
+from benchmarks import sme_f64_gemm_benchmark as BENCH
+
 APP_KEYS = {
-    "kind", "tag", "L", "P", "grid", "cells", "steps", "warmup",
-    "threads_per_worker", "dtype", "enabled", "sme_available", "ms_per_step_max",
-    "ms_per_step_mean", "ms_min", "finite", "native_calls", "fallback_calls",
-    "setup_s_max", "wall_s", "peak_rss_gb", "memory", "requested_cpus", "workers",
+    "kind",
+    "tag",
+    "L",
+    "P",
+    "grid",
+    "cells",
+    "steps",
+    "warmup",
+    "threads_per_worker",
+    "dtype",
+    "enabled",
+    "sme_available",
+    "ms_per_step_max",
+    "ms_per_step_mean",
+    "ms_min",
+    "finite",
+    "native_calls",
+    "fallback_calls",
+    "setup_s_max",
+    "wall_s",
+    "peak_rss_gb",
+    "memory",
+    "requested_cpus",
+    "workers",
 }
-TIMING_KEYS = {"wall_s", "setup_s_max", "ms_per_step_max", "ms_per_step_mean", "ms_min", "peak_rss_gb"}
+TIMING_KEYS = {
+    "wall_s",
+    "setup_s_max",
+    "ms_per_step_max",
+    "ms_per_step_mean",
+    "ms_min",
+    "peak_rss_gb",
+}
 WORKER_TIMING_KEYS = {"ms_per_step", "ms_min", "ms_max", "samples_s", "setup_s"}
 
 
@@ -129,9 +156,7 @@ def test_terminate_workers_kills_escaped_descendant(tmp_path):
 
 def test_run_app_once_all_worker_hang_times_out():
     started = time.perf_counter()
-    record = BENCH.run_app_once(
-        **_config(max_wall_s=0.3, _worker_target=_hang_worker)
-    )
+    record = BENCH.run_app_once(**_config(max_wall_s=0.3, _worker_target=_hang_worker))
     assert time.perf_counter() - started < 3.0
     assert record["timed_out"] is True
     assert record["reported"] == 0
@@ -153,9 +178,7 @@ def test_run_app_once_partial_report_then_hang_times_out():
 
 def test_run_app_once_ignored_sigterm_times_out_and_reaps():
     started = time.perf_counter()
-    record = BENCH.run_app_once(
-        **_config(max_wall_s=0.3, _worker_target=_ignore_term_worker)
-    )
+    record = BENCH.run_app_once(**_config(max_wall_s=0.3, _worker_target=_ignore_term_worker))
     assert time.perf_counter() - started < 3.0
     assert record["timed_out"] is True
     assert record["cleanup"]["surviving_pids"] == []
@@ -181,7 +204,11 @@ def test_success_schema_and_bounded_path_are_unchanged():
 def test_run_app_forwards_cli_deadline(monkeypatch):
     captured = {}
     monkeypatch.setattr(BENCH, "run_app_once", lambda **kwargs: captured.update(kwargs) or {})
-    args = type("Args", (), dict(L=4.0, P=1, threads_app=1, steps=40, warmup=0, sme_state="off", max_wall=0.5))()
+    args = type(
+        "Args",
+        (),
+        dict(L=4.0, P=1, threads_app=1, steps=40, warmup=0, sme_state="off", max_wall=0.5),
+    )()
     BENCH.run_app(args)
     assert captured["max_wall_s"] == 0.5
 
@@ -196,8 +223,21 @@ def test_cli_rejects_negative_deadline():
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT / "src")
     proc = subprocess.run(
-        [sys.executable, str(SCRIPT), "--mode", "app", "--out", "/tmp/unused.json", "--max-wall", "-1"],
-        cwd=ROOT, env=env, capture_output=True, text=True, timeout=30,
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--mode",
+            "app",
+            "--out",
+            "/tmp/unused.json",
+            "--max-wall",
+            "-1",
+        ],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
     )
     assert proc.returncode == 2
     assert "--max-wall" in proc.stderr
@@ -211,11 +251,28 @@ def test_cli_timeout_writes_failure_json_and_reaps_stopped_worker(tmp_path):
     env["OPENBLAS_NUM_THREADS"] = "1"
     env["MKL_NUM_THREADS"] = "1"
     cmd = [
-        sys.executable, str(SCRIPT), "--mode", "app", "--out", str(out),
-        "--L", "4", "--P", "1", "--threads-app", "1", "--steps", "40",
-        "--sme-state", "off", "--max-wall", "0.5",
+        sys.executable,
+        str(SCRIPT),
+        "--mode",
+        "app",
+        "--out",
+        str(out),
+        "--L",
+        "4",
+        "--P",
+        "1",
+        "--threads-app",
+        "1",
+        "--steps",
+        "40",
+        "--sme-state",
+        "off",
+        "--max-wall",
+        "0.5",
     ]
-    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    proc = subprocess.Popen(
+        cmd, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+    )
     worker = None
     try:
         deadline = time.time() + 20.0
@@ -223,7 +280,9 @@ def test_cli_timeout_writes_failure_json_and_reaps_stopped_worker(tmp_path):
             children = BENCH._direct_children(proc.pid)
             for pid in children:
                 try:
-                    cmdline = Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode()
+                    cmdline = (
+                        Path(f"/proc/{pid}/cmdline").read_bytes().replace(b"\0", b" ").decode()
+                    )
                 except OSError:
                     continue
                 if "spawn_main" in cmdline:
@@ -263,16 +322,22 @@ def _load_evidence_tool():
 
 def test_evidence_tool_accepts_real_results():
     tool = _load_evidence_tool()
-    report = json.loads((ROOT / "docs" / "theme-siteadapt-1230-0447-52" / "results.json").read_text())
+    report = json.loads(
+        (ROOT / "docs" / "theme-siteadapt-1230-0447-52" / "results.json").read_text()
+    )
     tool.validate_report(report)
 
 
-@pytest.mark.parametrize("mutation", ["source_hash", "returncode", "survivor", "descendant", "legal"])
+@pytest.mark.parametrize(
+    "mutation", ["source_hash", "returncode", "survivor", "descendant", "legal"]
+)
 def test_evidence_tool_rejects_tampering(mutation):
     import copy
 
     tool = _load_evidence_tool()
-    report = json.loads((ROOT / "docs" / "theme-siteadapt-1230-0447-52" / "results.json").read_text())
+    report = json.loads(
+        (ROOT / "docs" / "theme-siteadapt-1230-0447-52" / "results.json").read_text()
+    )
     broken = copy.deepcopy(report)
     if mutation == "source_hash":
         broken["source_sha256"] = "0" * 64

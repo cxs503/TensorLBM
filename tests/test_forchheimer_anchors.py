@@ -26,8 +26,8 @@ import torch
 from tensorlbm.d2q9 import _w_for, equilibrium, macroscopic
 from tensorlbm.porous_weak_inertia import (
     CS,
-    _tables,
     LAMB_CONST,
+    _tables,
     build_array,
     dilute_log_law_slope,
     expansion_fit,
@@ -253,7 +253,9 @@ def test_guo_source_is_mass_conserving_and_has_the_right_momentum():
     cix = torch.tensor([0, 1, 0, -1, 0, 1, -1, -1, 1], dtype=torch.float64).view(9, 1, 1)
     # Guo injects (1 - 1/(2 tau)) a per node and step; the half-force velocity
     # correction F/(2 rho) restores the exact force rho a.
-    assert float((src * cix).sum()) == pytest.approx(a * (1.0 - 1.0 / (2.0 * tau)) * 36.0, rel=1e-12)
+    assert float((src * cix).sum()) == pytest.approx(
+        a * (1.0 - 1.0 / (2.0 * tau)) * 36.0, rel=1e-12
+    )
 
 
 def test_lbm_step_schemes_agree_at_zero_force():

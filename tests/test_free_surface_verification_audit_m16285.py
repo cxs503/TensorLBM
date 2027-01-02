@@ -30,9 +30,7 @@ from tensorlbm.free_surface_verification import (
 
 
 def _we(angle=4.0, v=0.01, n_steps=1000):
-    return WaterEntrySlamming(
-        WaterEntryConfig(wedge_angle=angle, V_entry=v, n_steps=n_steps)
-    )
+    return WaterEntrySlamming(WaterEntryConfig(wedge_angle=angle, V_entry=v, n_steps=n_steps))
 
 
 # --- 1. cross-implementation against lng_membrane_sloshing.impact -----------

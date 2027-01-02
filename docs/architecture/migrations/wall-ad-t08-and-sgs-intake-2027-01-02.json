@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "observed_main": "c707e3a4417a7237f5ed8dba63f01f38aebea236",
+  "observed_main_tree": "1a22c659cc6b56f74118cc521ed6af8b4bba7d63",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "scientific_acceptance": "not_evaluated",
+  "compatibility": "The retired claim had no tracked callers at its old path. Benchmark runner and published evidence paths remain available.",
+  "batches": [
+    {
+      "pr": 4793,
+      "mission": "m37998",
+      "case": "benchmarks/wall_law_gradient_cpu_history/benchmark_case.json",
+      "scope": "T11 exercises local wall-law derivatives with a canonical tensorlbm import. It does not establish a wall-parameter gradient of the SUBOFF drag objective.",
+      "assets": [
+        {
+          "old_path": "tests/test-theme-adapp-0101-1738-66_wall_param_ad.py",
+          "new_path": "tests/test-theme-adapp-0101-1738-66_wall_param_ad.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "85a09d40e169518f789b1e8560e7cffffe913889",
+          "original_sha256": "5acb712b3ec3dca1a5a2c7b1cdc27545f8759054f4a4ab763e01c52c32987b0f",
+          "candidate_sha256": "89c38bc0f7ef3e05168f000c553df8c42eb0ea949d49a38eec13b91802eddb0e",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/tests/test-theme-adapp-0101-1738-66_wall_param_ad.py",
+          "change": "Select the canonical tensorlbm package import instead of src.tensorlbm; sort imports and format."
+        },
+        {
+          "old_path": "claims/theme-adapp-0101-1738-66.md",
+          "new_path": "development/missions/m37998/claims/theme-adapp-0101-1738-66.md",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "1bbba6124ae8a0163bf24e15d6b592c3e8ce3657",
+          "original_sha256": "b148d54e914a4d7aa34ac428221c8cd086f3b6f12c36efd4c0e678fa50f6a08b",
+          "candidate_sha256": "b148d54e914a4d7aa34ac428221c8cd086f3b6f12c36efd4c0e678fa50f6a08b",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/claims/theme-adapp-0101-1738-66.md",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "src/tensorlbm/theme_adapp_1229_1948_43_wall_law_hardened.py",
+        "tests/gradcheck_kit.py"
+      ]
+    },
+    {
+      "pr": 4794,
+      "mission": "m38059",
+      "case": "benchmarks/lbm_micro_gemm_bench_history/benchmark_case.json",
+      "scope": "The maintained T08 runner now resolves the packaged repository baseline from any working directory, while preserving an explicit override. Timings across hosts remain descriptive.",
+      "assets": [
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-2226-24_default_baseline_resolution.py",
+          "new_path": "tests/test_theme-siteadapt-0101-2226-24_default_baseline_resolution.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "2773ad5d4a592a827d2df32df4b8f2b96b04b67c",
+          "original_sha256": "71b93e5a19c0d97af8d7a27f5f45f7185bf6007ab171035a30d98eee755bd525",
+          "candidate_sha256": "92a050f2bdbbae4a80315edd931f0bf04a88d7b287a7fcb1d5c3a059067fbc06",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/tests/test_theme-siteadapt-0101-2226-24_default_baseline_resolution.py",
+          "change": "Remove an unused import and format."
+        },
+        {
+          "old_path": "benchmarks/lbm_micro_gemm_bench.py",
+          "new_path": "benchmarks/lbm_micro_gemm_bench.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "37d4f1e117ae6c576e3c6bb3611ef0a5c999a2d2",
+          "original_sha256": "d75a3b08501c2a6671cf970654ac30db385b6b18126465355cbf0a9e1c2aa25c",
+          "candidate_sha256": "772f3e325f28df73175519b7d2c563344e4242530180ec21b6690431297997f9",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/benchmarks/lbm_micro_gemm_bench.py",
+          "change": "Remove two unused imports and format, retaining main's baseline path behavior."
+        }
+      ],
+      "dependencies": [
+        "benchmarks/lbm_micro_gemm_bench.py",
+        "benchmarks/baseline.json"
+      ]
+    },
+    {
+      "pr": 4795,
+      "mission": "m38102",
+      "case": "benchmarks/suboff_shape_optimization_history/benchmark_case.json",
+      "scope": "The archived L=12 Smagorinsky coefficient probe tests the objective derivative over 8 and 16 transient steps. It does not qualify a production drag result or create a wall-law gradient path.",
+      "assets": [
+        {
+          "old_path": "tools/theme-adapp-0102-0027-64_cs_objective_grad.py",
+          "new_path": "tools/theme-adapp-0102-0027-64_cs_objective_grad.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "7b9f91b2a97b6f2b0768b7c7e44a5c75d183a946",
+          "original_sha256": "6523493d15f9041420764cf1b3359f45222181b33e8210faa92ecff48f840e88",
+          "candidate_sha256": "6523493d15f9041420764cf1b3359f45222181b33e8210faa92ecff48f840e88",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/tools/theme-adapp-0102-0027-64_cs_objective_grad.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/theme-adapp-0102-0027-64_report.py",
+          "new_path": "tools/theme-adapp-0102-0027-64_report.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "4ba490632120f6ff238fbc1cb271cfb1a7556fbe",
+          "original_sha256": "fda7411c88b5200911aebe3ab5b7f6592943b19d91d87bde6e204db155c10227",
+          "candidate_sha256": "fda7411c88b5200911aebe3ab5b7f6592943b19d91d87bde6e204db155c10227",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/tools/theme-adapp-0102-0027-64_report.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tests/test_theme-adapp-0102-0027-64_cs_objective_grad.py",
+          "new_path": "tests/test_theme-adapp-0102-0027-64_cs_objective_grad.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "7f99eaa8d1ad3c190e00363621f5c508d47ba8dd",
+          "original_sha256": "486d00ed76fb46eda701747f897c2add7fc3d60b53fa47ac580a0a10bfb0a34c",
+          "candidate_sha256": "2958785db1ae6de5097f056b4ecacf0e134dff861eac8bbc922a7515256e5d76",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/tests/test_theme-adapp-0102-0027-64_cs_objective_grad.py",
+          "change": "Apply the existing formatter."
+        },
+        {
+          "old_path": "docs/evidence/theme-adapp-0102-0027-64/report.md",
+          "new_path": "docs/evidence/theme-adapp-0102-0027-64/report.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "3d1112cd250286fca326d29f65c8ce2b6fe0178d",
+          "original_sha256": "85b297f25f8aca8a5b5f5caa56d2b7eeaae15807e51fbff7c852c60673f319ca",
+          "candidate_sha256": "85b297f25f8aca8a5b5f5caa56d2b7eeaae15807e51fbff7c852c60673f319ca",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/docs/evidence/theme-adapp-0102-0027-64/report.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/evidence/theme-adapp-0102-0027-64/probe_8.json",
+          "new_path": "docs/evidence/theme-adapp-0102-0027-64/probe_8.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "848d6c517ce82a6dbdbfc315639abc68340fb4e2",
+          "original_sha256": "c59a9117b1bd9a3a2eca6c382a5d5b6d98e26549c999db78969093550cb72168",
+          "candidate_sha256": "c59a9117b1bd9a3a2eca6c382a5d5b6d98e26549c999db78969093550cb72168",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/docs/evidence/theme-adapp-0102-0027-64/probe_8.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/evidence/theme-adapp-0102-0027-64/probe_16.json",
+          "new_path": "docs/evidence/theme-adapp-0102-0027-64/probe_16.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "e3fffeb31cfeeea9bd77ab0c358d684f344a040f",
+          "original_sha256": "0b164776297d32973db739f562b1183eb2203b7142e01dd60bc87fd71070bb1a",
+          "candidate_sha256": "0b164776297d32973db739f562b1183eb2203b7142e01dd60bc87fd71070bb1a",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/docs/evidence/theme-adapp-0102-0027-64/probe_16.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/evidence/theme-adapp-0102-0027-64/cs_objective_curve.png",
+          "new_path": "docs/evidence/theme-adapp-0102-0027-64/cs_objective_curve.png",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "a3cc446f431db425346743091112ed14175e34ac",
+          "original_sha256": "c1bba60254e7e663590ea62ac676000246fa77be95379a5fd1e052dc67f9c8a6",
+          "candidate_sha256": "c1bba60254e7e663590ea62ac676000246fa77be95379a5fd1e052dc67f9c8a6",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/c707e3a4417a7237f5ed8dba63f01f38aebea236/docs/evidence/theme-adapp-0102-0027-64/cs_objective_curve.png",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "src/tensorlbm/suboff_ad.py",
+        "src/tensorlbm/gemm_step.py"
+      ]
+    }
+  ]
+}

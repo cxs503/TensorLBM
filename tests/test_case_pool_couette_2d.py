@@ -99,15 +99,22 @@ def test_mass_drift_is_an_arithmetic_precision_effect(tmp_path: Path) -> None:
         out_dir = tmp_path / f"prec_{dtype}"
         out_dir.mkdir(parents=True, exist_ok=True)
         r = cp.run_route_a(
-            H=16, tau=0.8, U0=0.05, collision="bgk",
+            H=16,
+            tau=0.8,
+            U0=0.05,
+            collision="bgk",
             out_dir=out_dir,
-            min_steps=2000, max_steps=6000, compile_mode="eager", force=True, dtype=dtype,
+            min_steps=2000,
+            max_steps=6000,
+            compile_mode="eager",
+            force=True,
+            dtype=dtype,
         )
         out[dtype] = r["errors_pct"]["mass_drift_pct"]
         assert r["dtype"] == dtype
     assert out["float64"] < cp.THRESHOLDS["mass_drift_pct"], out
-    assert out["float64"] < out["float32"], out          # precision genuinely helps
-    assert out["float32"] > 1e-6, out                    # ... and float32 is not already clean
+    assert out["float64"] < out["float32"], out  # precision genuinely helps
+    assert out["float32"] > 1e-6, out  # ... and float32 is not already clean
 
 
 def test_profile_is_stored_losslessly(tmp_path: Path) -> None:
@@ -117,9 +124,16 @@ def test_profile_is_stored_losslessly(tmp_path: Path) -> None:
     out_dir = tmp_path / "lossless"
     out_dir.mkdir(parents=True, exist_ok=True)
     r = cp.run_route_a(
-        H=64, tau=0.8, U0=0.05, collision="bgk",
+        H=64,
+        tau=0.8,
+        U0=0.05,
+        collision="bgk",
         out_dir=out_dir,
-        min_steps=200, max_steps=400, compile_mode="eager", force=True, dtype="float64",
+        min_steps=200,
+        max_steps=400,
+        compile_mode="eager",
+        force=True,
+        dtype="float64",
     )
     u = np.array([p["u_num"] for p in r["profile"]], dtype=np.float64)
     # quantisation to 1e-8 would make every |u| a multiple of 1e-8; the true profile is not
@@ -139,7 +153,9 @@ def test_committed_artifact_acceptance() -> None:
     assert summary["tol_policy_pct"] == 2.0
     assert summary["predeclared_thresholds_pct"]["profile_l2_rel_pct"] == 2.0
     # the case's acceptance criterion is the <2% pool tolerance
-    assert summary["verdict"]["pool_tolerance_pass"] is True, summary["verdict"]["tolerance_failing"]
+    assert summary["verdict"]["pool_tolerance_pass"] is True, summary["verdict"][
+        "tolerance_failing"
+    ]
     # guard v2 (absolute accuracy floor at every resolution) is the deciding guard
     floor = summary["convergence_floor_guard"]
     assert floor and all(g["pass"] for g in floor), floor
@@ -161,7 +177,10 @@ def test_committed_artifact_acceptance() -> None:
     # every committed route-A point must carry its dtype (no unlabelled precision)
     assert all(r.get("dtype") for r in summary["route_a"])
     # self-imposed guards that are NOT met must be disclosed, never silently passed
-    assert summary["verdict"]["guard_or_diagnostic_failing"] == summary["verdict"]["guard_or_diagnostic_failing"]
+    assert (
+        summary["verdict"]["guard_or_diagnostic_failing"]
+        == summary["verdict"]["guard_or_diagnostic_failing"]
+    )
     assert summary["verdict"]["pass"] == (not summary["verdict"]["failing"])
 
     # primary reference-grid point must carry the full ref/got table
@@ -170,8 +189,13 @@ def test_committed_artifact_acceptance() -> None:
         for r in summary["route_a"]
         if r["H"] == 32 and r["tau"] == 0.8 and r["U0"] == 0.05 and r["collision"] == "bgk"
     )
-    for key in ("profile_l2_rel_pct", "profile_max_rel_pct", "wall_shear_rel_pct",
-                "momentum_integral_rel_pct", "mass_drift_pct"):
+    for key in (
+        "profile_l2_rel_pct",
+        "profile_max_rel_pct",
+        "wall_shear_rel_pct",
+        "momentum_integral_rel_pct",
+        "mass_drift_pct",
+    ):
         assert ref_pt["errors_pct"][key] <= summary["predeclared_thresholds_pct"][key]
     assert ref_pt["ref_vs_got"]["wall_shear"]["got"] > 0
     assert len(ref_pt["profile"]) == 32

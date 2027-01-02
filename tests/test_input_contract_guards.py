@@ -153,15 +153,28 @@ class TestBenchmarkCliGuards:
         import importlib.util
         from pathlib import Path
 
-        run = Path(__file__).resolve().parents[1] / "benchmarks" / "verified" / "poiseuille_2d" / "run.py"
+        run = (
+            Path(__file__).resolve().parents[1]
+            / "benchmarks"
+            / "verified"
+            / "poiseuille_2d"
+            / "run.py"
+        )
         if not run.exists():  # pragma: no cover - packaging corner
             pytest.skip("poiseuille_2d benchmark not present")
         spec = importlib.util.spec_from_file_location("p2d_run", run)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         with pytest.raises(ValueError, match="H"):
-            mod.run_case(0, tau=0.8, u_max_target=0.04, collision="bgk",
-                         min_steps=2, max_steps=4, out_path="/tmp/_guard_p2d.json")
+            mod.run_case(
+                0,
+                tau=0.8,
+                u_max_target=0.04,
+                collision="bgk",
+                min_steps=2,
+                max_steps=4,
+                out_path="/tmp/_guard_p2d.json",
+            )
 
 
 class TestGuardHelpers:

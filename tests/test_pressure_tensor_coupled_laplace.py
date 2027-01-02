@@ -78,7 +78,13 @@ def test_stability_rules_and_conservation(coupled):
 def test_series_converges_towards_the_analytic_jump():
     """The jump grows from ~0 towards sigma/R; the last sample is not an outlier."""
     r = run_coupled_droplet(
-        A=A, kappa=KAPPA, radius=16.0, steps=1200, tau_f=1.0, tau_phi=1.0, Gamma=GAMMA,
+        A=A,
+        kappa=KAPPA,
+        radius=16.0,
+        steps=1200,
+        tau_f=1.0,
+        tau_phi=1.0,
+        Gamma=GAMMA,
         record_every=200,
     )
     first = r.series[1]["dp_over_sigma_R"]

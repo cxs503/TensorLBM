@@ -130,8 +130,11 @@ def _lbmpy_operators(box: int = 5):
             args = []
             for sym in syms:
                 ox, oy, oz = sym2off[sym]
-                args.append(arr if (ox, oy, oz) == (0, 0, 0)
-                            else np.roll(arr, (-oz, -oy, -ox), axis=(0, 1, 2)))
+                args.append(
+                    arr
+                    if (ox, oy, oz) == (0, 0, 0)
+                    else np.roll(arr, (-oz, -oy, -ox), axis=(0, 1, 2))
+                )
             return np.asarray(fn(*args), dtype=np.float64)
 
         return evaluate
@@ -176,8 +179,12 @@ def test_force_chain_matches_lbmpy_on_a_droplet():
     phi_lb = 0.5 * (1.0 - np.tanh(2.0 * (r - radius) / W_lb))
 
     params = AllenCahnParameters(
-        density_heavy=1.0, density_light=0.1, dynamic_viscosity_heavy=0.1,
-        dynamic_viscosity_light=0.01, surface_tension=sigma, interface_thickness=int(W_lb),
+        density_heavy=1.0,
+        density_light=0.1,
+        dynamic_viscosity_heavy=0.1,
+        dynamic_viscosity_light=0.01,
+        surface_tension=sigma,
+        interface_thickness=int(W_lb),
     )
     field = Field.create_generic("phi", spatial_dimensions=3)
     stencil = LBStencil("D3Q19")
@@ -193,8 +200,11 @@ def test_force_chain_matches_lbmpy_on_a_droplet():
             args = []
             for sym in syms:
                 ox, oy, oz = sym2off[sym]
-                args.append(arr if (ox, oy, oz) == (0, 0, 0)
-                            else np.roll(arr, (-oz, -oy, -ox), axis=(0, 1, 2)))
+                args.append(
+                    arr
+                    if (ox, oy, oz) == (0, 0, 0)
+                    else np.roll(arr, (-oz, -oy, -ox), axis=(0, 1, 2))
+                )
             return np.asarray(fn(*args), dtype=np.float64)
 
         return evaluate
@@ -228,8 +238,12 @@ def test_chemical_potential_scales_by_four_under_the_convention_map():
     from lbmpy.phasefield_allen_cahn.parameter_calculation import AllenCahnParameters
 
     params = AllenCahnParameters(
-        density_heavy=1.0, density_light=0.1, dynamic_viscosity_heavy=0.1,
-        dynamic_viscosity_light=0.01, surface_tension=sigma, interface_thickness=int(W_lb),
+        density_heavy=1.0,
+        density_light=0.1,
+        dynamic_viscosity_heavy=0.1,
+        dynamic_viscosity_light=0.01,
+        surface_tension=sigma,
+        interface_thickness=int(W_lb),
     )
     subs = params.parameter_map()
     assert tl.beta == pytest.approx(float(sp.sympify(params.beta).subs(subs)) / 4.0, rel=1e-12)

@@ -18,7 +18,6 @@ import sympy as sp
 
 from tensorlbm import chapman_enskog as ce
 
-
 TAUS = (0.6, 0.8, 1.2)
 STENCILS = ((ce.D2Q9, 9), (ce.D3Q19, 19), (ce.D3Q27, 27))
 
@@ -79,14 +78,15 @@ def test_stress_equals_navier_stokes_tensor_at_zero_velocity():
     rho = sp.Symbol("rho", positive=True)
     grad = sp.Matrix(dim, dim, lambda a, b: sp.Symbol(f"d{a}_{b}", real=True))
     theta = grad[0, 0] + grad[1, 1]
-    subs = {grad[a, b]: sp.Rational((7 * a + 3 * b + 1), 11) for a in range(dim) for b in range(dim)}
+    subs = {
+        grad[a, b]: sp.Rational((7 * a + 3 * b + 1), 11) for a in range(dim) for b in range(dim)
+    }
     subs[rho] = sp.Rational(13, 10)
     for a in range(dim):
         for b in range(dim):
             deviatoric = grad[a, b] + grad[b, a] - (2 * theta if a == b else 0) / dim
-            expected = (
-                -rho * d.nu_symbolic * deviatoric
-                - (rho * d.zeta_symbolic * theta if a == b else 0)
+            expected = -rho * d.nu_symbolic * deviatoric - (
+                rho * d.zeta_symbolic * theta if a == b else 0
             )
             got = d.stress_linear[a, b]
             assert sp.simplify((got - expected).subs(subs)) == 0
@@ -100,7 +100,13 @@ def test_cs2_is_derived_from_the_weights_not_assumed():
     custom = ce.Stencil(
         name="D2Q5-custom",
         c=((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)),
-        w=(sp.Rational(1, 2), sp.Rational(1, 8), sp.Rational(1, 8), sp.Rational(1, 8), sp.Rational(1, 8)),
+        w=(
+            sp.Rational(1, 2),
+            sp.Rational(1, 8),
+            sp.Rational(1, 8),
+            sp.Rational(1, 8),
+            sp.Rational(1, 8),
+        ),
     )
     assert float(custom.cs2_exact()) == pytest.approx(0.25, rel=1e-15)
     d = derive(custom, ce.bgk(0.8, 5))
@@ -136,10 +142,7 @@ def test_mrt_shear_rate_sets_nu_and_energy_rate_sets_zeta():
             ref = d
         assert d.nu_value == pytest.approx((0.8 - 0.5) / 3.0, rel=1e-12)
         assert d.nu_value == pytest.approx(ref.nu_value, rel=1e-12)
-    zetas = [
-        derive(ce.D2Q9, ce.d2q9_mrt(0.8, s_e=s_e)).zeta_value
-        for s_e in (1.2, 1.64, 1.9, 2.0)
-    ]
+    zetas = [derive(ce.D2Q9, ce.d2q9_mrt(0.8, s_e=s_e)).zeta_value for s_e in (1.2, 1.64, 1.9, 2.0)]
     assert len({round(z, 9) for z in zetas}) == 4, "zeta must react to the energy-mode rate"
     assert zetas[-1] == pytest.approx(0.0, abs=1e-9)  # 1/s_e = 1/2 -> no bulk damping
     # tau still controls nu independently of s_e

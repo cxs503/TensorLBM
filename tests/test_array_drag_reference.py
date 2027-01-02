@@ -117,9 +117,7 @@ def test_d3q27_recovery_truncation_agrees():
 
 def test_force_control_surface_matches_canonical_exactly():
     for lam in (0.0, 0.05, 1 / 10, 1 / 8, 1 / 6, 0.3):
-        assert hasimoto_factor(lam) == pytest.approx(
-            array_drag_factor_from_lambda(lam), rel=1e-12
-        )
+        assert hasimoto_factor(lam) == pytest.approx(array_drag_factor_from_lambda(lam), rel=1e-12)
 
 
 def test_sphere_array_benchmark_and_library_agree():
@@ -155,6 +153,7 @@ def test_sphere_curved_drag_driver_matches_canonical():
 # ---------------------------------------------------------------------------
 def test_replaced_lambda5_exponent_was_materially_wrong():
     """Old driver form 1 - 2.837 lam + 4.19 lam^3 - 27.4 lam^5 (exponent typo)."""
+
     def old(lam: float) -> float:
         return 1.0 / (1.0 - 2.837 * lam + 4.19 * lam**3 - 27.4 * lam**5)
 
@@ -169,6 +168,7 @@ def test_replaced_lambda5_exponent_was_materially_wrong():
 
 def test_replaced_leading_coefficient_was_not_the_sc_series():
     """Old force_control_surface form had a 2.10444 lambda leading coefficient."""
+
     def old(lam: float) -> float:
         return 1.0 / (
             1.0

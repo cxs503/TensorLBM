@@ -6,11 +6,13 @@ import math
 
 import pytest
 
-from tensorlbm.validation import gci, observed_order, richardson_extrapolation
 from tensorlbm.spatial_convergence import assess_spatial_convergence
+from tensorlbm.validation import gci, observed_order, richardson_extrapolation
 
 
-def _power_law(h: float, offset: float = 1.0, coefficient: float = 1.0e-3, order: float = 2.0) -> float:
+def _power_law(
+    h: float, offset: float = 1.0, coefficient: float = 1.0e-3, order: float = 2.0
+) -> float:
     return offset + coefficient * h**order
 
 

@@ -48,7 +48,9 @@ def test_geometry_matches_schafer_turek_setup():
     assert geo["radius"] == pytest.approx(20.0)
     assert geo["dx"] == pytest.approx(0.1 / 40)
     assert geo["blockage"] == pytest.approx(0.1 / 0.41)
-    assert GEOMETRY["re"] == pytest.approx(GEOMETRY["u_mean"] * GEOMETRY["diameter"] / GEOMETRY["nu"])
+    assert GEOMETRY["re"] == pytest.approx(
+        GEOMETRY["u_mean"] * GEOMETRY["diameter"] / GEOMETRY["nu"]
+    )
     with pytest.raises(ValueError):
         case_geometry(3)
 
@@ -107,7 +109,13 @@ def test_mach_guard_rejects_coarse_grid_with_fixed_tau():
 
 def test_compare_to_reference_semantics():
     """The gate must reject drifting windows and out-of-tolerance drag."""
-    good = {"case": "x", "geometry": {"D_cells": 40}, "cd": REFERENCE["cd"], "cl": 0.0, "stationary": True}
+    good = {
+        "case": "x",
+        "geometry": {"D_cells": 40},
+        "cd": REFERENCE["cd"],
+        "cl": 0.0,
+        "stationary": True,
+    }
     v = compare_to_reference(good, 5.0)
     assert v["passed"] and v["rows"][0]["pass"] and v["rows"][1]["gating"] is False
 
@@ -153,7 +161,9 @@ def test_case_pool_entry_runs_and_writes_artifacts(tmp_path):
     assert (out / "results_D8.json").exists()
     assert (out / "series_D8.csv").read_text().startswith("step,cd,cl")
     assert (out / "fields_D8.npz").exists()
-    assert summary["repro_cmd"].startswith("PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re20")
+    assert summary["repro_cmd"].startswith(
+        "PYTHONPATH=src python benchmarks/case_pool/cylinder_drag_re20"
+    )
 
 
 def test_public_api_surface_exposes_case():

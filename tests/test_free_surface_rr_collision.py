@@ -15,11 +15,11 @@ from __future__ import annotations
 
 import torch
 
-from tensorlbm.d3q19 import C, equilibrium3d, macroscopic3d
 from tensorlbm.collision_d3q19_advanced import (
     collide_regularized_stress_d3q19,
     second_order_stress_d3q19,
 )
+from tensorlbm.d3q19 import C, equilibrium3d, macroscopic3d
 from tensorlbm.free_surface_lbm import (
     GAS,
     SOLID,
@@ -62,8 +62,15 @@ def test_rr_kernel_conserves_mass_and_momentum() -> None:
     # A valid non-equilibrium part: the second-order stress reconstruction
     # itself, which carries zero mass and zero momentum by lattice isotropy.
     from tensorlbm.collision_d3q19_advanced import reconstruct_second_order_stress_d3q19
-    pi = [0.02 * torch.ones(shape), -0.01 * torch.ones(shape), 0.015 * torch.ones(shape),
-          0.008 * torch.ones(shape), 0.0 * torch.ones(shape), 0.0 * torch.ones(shape)]
+
+    pi = [
+        0.02 * torch.ones(shape),
+        -0.01 * torch.ones(shape),
+        0.015 * torch.ones(shape),
+        0.008 * torch.ones(shape),
+        0.0 * torch.ones(shape),
+        0.0 * torch.ones(shape),
+    ]
     f_neq = reconstruct_second_order_stress_d3q19(*pi)
     # The kernel's lattice constants are float32 (CG contract), so the
     # isotropy sums close to ~1e-9, not exactly zero.
@@ -120,8 +127,16 @@ def test_free_surface_step_rr_branch_runs_and_stays_finite() -> None:
     mass = init_mass_from_fill(fill, flags)
     for _ in range(30):
         f, fill, flags, mass, _ = free_surface_step(
-            f, fill, flags, solid, mass=mass, tau=0.55, gz=-0.02,
-            surface_tension=0.01, rho_gas=1.0, collision="rr",
+            f,
+            fill,
+            flags,
+            solid,
+            mass=mass,
+            tau=0.55,
+            gz=-0.02,
+            surface_tension=0.01,
+            rho_gas=1.0,
+            collision="rr",
         )
     assert torch.isfinite(f).all()
     assert torch.isfinite(mass).all()
@@ -234,8 +249,16 @@ def test_free_surface_step_rr_iface_runs_finite_and_diverges() -> None:
         f, fill, flags, mass = f0.clone(), fill0.clone(), flags0.clone(), mass0.clone()
         for _ in range(30):
             f, fill, flags, mass, _ = free_surface_step(
-                f, fill, flags, solid, mass=mass, tau=0.55, gz=-0.02,
-                surface_tension=0.01, rho_gas=1.0, collision=mode,
+                f,
+                fill,
+                flags,
+                solid,
+                mass=mass,
+                tau=0.55,
+                gz=-0.02,
+                surface_tension=0.01,
+                rho_gas=1.0,
+                collision=mode,
             )
         assert torch.isfinite(f).all()
         assert torch.isfinite(mass).all()
@@ -243,6 +266,7 @@ def test_free_surface_step_rr_iface_runs_finite_and_diverges() -> None:
     # The interface-local arm must not collapse onto either neighbour arm.
     assert not torch.equal(finals["rr_iface"][0], finals["bgk"][0])
     assert not torch.equal(finals["rr_iface"][0], finals["rr"][0])
+
     # Bulk locality in action: the interface slab is thin, so the liquid
     # inventory of the interface-local arm drifts far less than the
     # whole-field RR arm (which rewrites every cell's higher-order modes).
@@ -262,8 +286,16 @@ def test_free_surface_step_default_collision_is_bgk() -> None:
         f, fill, flags, mass, _ = f0.clone(), fill0.clone(), flags0.clone(), mass0.clone(), None
         for _ in range(10):
             f, fill, flags, mass, _ = free_surface_step(
-                f, fill, flags, solid, mass=mass, tau=0.55, gz=-0.02,
-                surface_tension=0.01, rho_gas=1.0, **kwargs,
+                f,
+                fill,
+                flags,
+                solid,
+                mass=mass,
+                tau=0.55,
+                gz=-0.02,
+                surface_tension=0.01,
+                rho_gas=1.0,
+                **kwargs,
             )
         outs.append(f)
     assert torch.equal(outs[0], outs[1])

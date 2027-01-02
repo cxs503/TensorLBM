@@ -20,7 +20,6 @@ Run from the repository root:
 from __future__ import annotations
 
 import argparse
-import dataclasses
 import json
 import os
 import sys
@@ -30,7 +29,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 import tensorlbm.suboff_shape_opt as sopt  # noqa: E402
 
-HULL_PARAMS = tuple(sopt.HULL_PARAMS)  # ('r_over_l', 'l_over_d_mult', 'nose_len_mult', 'stern_len_mult')
+HULL_PARAMS = tuple(
+    sopt.HULL_PARAMS
+)  # ('r_over_l', 'l_over_d_mult', 'nose_len_mult', 'stern_len_mult')
 
 
 def run_sensitivity(
@@ -53,8 +54,15 @@ def run_sensitivity(
 
     t0 = time.perf_counter()
     out_ad = sopt._objective(
-        cfg, plan, None, "float64",
-        theta=None, f0=None, n_steps=n_steps, ref=ref, want_grad=True,
+        cfg,
+        plan,
+        None,
+        "float64",
+        theta=None,
+        f0=None,
+        n_steps=n_steps,
+        ref=ref,
+        want_grad=True,
     )
     ad_s = time.perf_counter() - t0
     base = {n: float(out_ad["theta"][n]) for n in params}
@@ -69,24 +77,28 @@ def run_sensitivity(
         tm = dict(base)
         tm[n] = base[n] - h
         t1 = time.perf_counter()
-        jp = sopt._objective(cfg, plan, None, "float64", theta=tp, f0=None,
-                             n_steps=n_steps, ref=ref, want_grad=False)
-        jm = sopt._objective(cfg, plan, None, "float64", theta=tm, f0=None,
-                             n_steps=n_steps, ref=ref, want_grad=False)
+        jp = sopt._objective(
+            cfg, plan, None, "float64", theta=tp, f0=None, n_steps=n_steps, ref=ref, want_grad=False
+        )
+        jm = sopt._objective(
+            cfg, plan, None, "float64", theta=tm, f0=None, n_steps=n_steps, ref=ref, want_grad=False
+        )
         fd_s = time.perf_counter() - t1
         fd_grad = (float(jp["J"]) - float(jm["J"])) / (2.0 * h)
         a, f = ad_grad[n], fd_grad
         rel_err = abs(a - f) / max(abs(a), abs(f), 1e-300)
-        rows.append({
-            "param": n,
-            "base": base[n],
-            "fd_step": h,
-            "ad_grad": a,
-            "fd_grad": f,
-            "rel_err": rel_err,
-            "score": abs(a) * abs(base[n]),
-            "fd_s": fd_s,
-        })
+        rows.append(
+            {
+                "param": n,
+                "base": base[n],
+                "fd_step": h,
+                "ad_grad": a,
+                "fd_grad": f,
+                "rel_err": rel_err,
+                "score": abs(a) * abs(base[n]),
+                "fd_s": fd_s,
+            }
+        )
 
     order = sorted(rows, key=lambda r: r["score"], reverse=True)
     for rank, r in enumerate(order, start=1):

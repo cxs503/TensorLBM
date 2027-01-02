@@ -64,12 +64,13 @@ import platform
 import subprocess
 import sys
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
 import torch
+from contact_angle import measure_contact_angle
 
 from tensorlbm.contact_line.engine import (
     RHO_L_DEFAULT,
@@ -78,8 +79,6 @@ from tensorlbm.contact_line.engine import (
     WallStepper,
     sessile_drop_state,
 )
-
-from contact_angle import measure_contact_angle
 
 __all__ = [
     "ACCEPT_DEG",
@@ -160,7 +159,9 @@ def wall_fraction_for_angle(theta_eq_deg: float, psi_l: float, psi_v: float) -> 
         ValueError: if the requested angle needs a *negative* wall
             pseudopotential, which the non-negative ``psi`` cannot represent.
     """
-    frac = (float(psi_v) + math.cos(math.radians(float(theta_eq_deg))) * (float(psi_l) - float(psi_v))) / float(psi_l)
+    frac = (
+        float(psi_v) + math.cos(math.radians(float(theta_eq_deg))) * (float(psi_l) - float(psi_v))
+    ) / float(psi_l)
     if frac < 0.0:
         raise ValueError(
             f"theta={theta_eq_deg} deg needs a negative wall pseudopotential (f_w={frac:.4f}); "
@@ -242,9 +243,16 @@ def run_case(
         try:
             wall_fraction = wall_fraction_for_angle(theta_eq_deg, psi_l, psi_v)
         except ValueError as exc:
-            record.update(status="OUT_OF_RANGE", reason=str(exc), wall_fraction=None,
-                          theta_measured=None, delta=None, trace=[], points=[],
-                          runtime_s=round(time.time() - t0, 2))
+            record.update(
+                status="OUT_OF_RANGE",
+                reason=str(exc),
+                wall_fraction=None,
+                theta_measured=None,
+                delta=None,
+                trace=[],
+                points=[],
+                runtime_s=round(time.time() - t0, 2),
+            )
             return record
     record["wall_fraction"] = float(wall_fraction)
     record["theta_young"] = theta_from_wall_fraction(wall_fraction, psi_l, psi_v)
@@ -260,23 +268,42 @@ def run_case(
     for _ in range(grid.samples):
         f = stepper.run(f, every, every=0)
         step += every
-        m = measure_contact_angle(stepper.density(f).numpy(), rho_l=stepper.rho_l,
-                                 rho_v=stepper.rho_v, y_wall=channel.y_wall(),
-                                 solid=solid, radius=grid.radius)
-        trace.append({"step": float(step), "theta": float(m["theta"]),
-                      "theta_circle": float(m["theta_circle"]),
-                      "theta_band": float(m["theta_band"])})
-    final = measure_contact_angle(stepper.density(f).numpy(), rho_l=stepper.rho_l,
-                                 rho_v=stepper.rho_v, y_wall=channel.y_wall(),
-                                 solid=solid, radius=grid.radius, keep_points=keep_points)
+        m = measure_contact_angle(
+            stepper.density(f).numpy(),
+            rho_l=stepper.rho_l,
+            rho_v=stepper.rho_v,
+            y_wall=channel.y_wall(),
+            solid=solid,
+            radius=grid.radius,
+        )
+        trace.append(
+            {
+                "step": float(step),
+                "theta": float(m["theta"]),
+                "theta_circle": float(m["theta_circle"]),
+                "theta_band": float(m["theta_band"]),
+            }
+        )
+    final = measure_contact_angle(
+        stepper.density(f).numpy(),
+        rho_l=stepper.rho_l,
+        rho_v=stepper.rho_v,
+        y_wall=channel.y_wall(),
+        solid=solid,
+        radius=grid.radius,
+        keep_points=keep_points,
+    )
     rho = stepper.density(f)
     spurious = stepper.spurious_current(f)
     theta_meas = float(final["theta"])
     delta = theta_meas - theta_eq_deg
     finite_trace = [t["theta"] for t in trace if math.isfinite(t["theta"])]
     n_tail = max(1, len(finite_trace) // 4)
-    drift = (abs(finite_trace[-1] - finite_trace[-1 - n_tail])
-             if len(finite_trace) > n_tail else float("nan"))
+    drift = (
+        abs(finite_trace[-1] - finite_trace[-1 - n_tail])
+        if len(finite_trace) > n_tail
+        else float("nan")
+    )
     converged = math.isfinite(drift) and drift < CONVERGED_DRIFT_DEG
     if not math.isfinite(theta_meas):
         status = "NO_INTERFACE"
@@ -324,9 +351,11 @@ def calibration_curve(scan: Sequence[dict[str, Any]]) -> dict[str, Any]:
     points and as the arrays needed by :func:`invert_calibration`.
     """
     pts = sorted(
-        ((c["theta_measured"], c["wall_fraction"], c["grid"], c["theta_eq"])
-         for c in scan
-         if math.isfinite(c.get("theta_measured", float("nan"))) and c.get("converged")),
+        (
+            (c["theta_measured"], c["wall_fraction"], c["grid"], c["theta_eq"])
+            for c in scan
+            if math.isfinite(c.get("theta_measured", float("nan"))) and c.get("converged")
+        ),
         key=lambda t: t[0],
     )
     return {
@@ -334,8 +363,9 @@ def calibration_curve(scan: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "wall_fraction": [p[1] for p in pts],
         "source_grid": [p[2] for p in pts],
         "source_theta_init": [p[3] for p in pts],
-        "monotone_decreasing_fw": bool(all(
-            pts[i][1] >= pts[i + 1][1] - 1e-12 for i in range(len(pts) - 1))),
+        "monotone_decreasing_fw": bool(
+            all(pts[i][1] >= pts[i + 1][1] - 1e-12 for i in range(len(pts) - 1))
+        ),
     }
 
 
@@ -353,7 +383,8 @@ def invert_calibration(curve: dict[str, Any], theta_deg: float) -> float:
     if not (th[0] <= theta_deg <= th[-1]):
         raise ValueError(
             f"theta={theta_deg:.2f} deg outside the calibrated range "
-            f"[{th[0]:.2f}, {th[-1]:.2f}] deg")
+            f"[{th[0]:.2f}, {th[-1]:.2f}] deg"
+        )
     return float(np.interp(theta_deg, th, fw))
 
 
@@ -364,13 +395,19 @@ def invert_calibration(curve: dict[str, Any], theta_deg: float) -> float:
 
 def _git_rev(repo_root: Path) -> str | None:
     try:
-        return subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"],
-                              capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
     except Exception:  # pragma: no cover - only when git is unavailable
         return None
 
 
-def sweep_meta(repo_root: Path, *, threads: int | None = None, workers: int | None = None) -> dict[str, Any]:
+def sweep_meta(
+    repo_root: Path, *, threads: int | None = None, workers: int | None = None
+) -> dict[str, Any]:
     """Provenance block written next to the numbers (environment of record)."""
     psi_l, psi_v = _psi_pair()
     return {
@@ -384,8 +421,12 @@ def sweep_meta(repo_root: Path, *, threads: int | None = None, workers: int | No
         "machine": platform.machine(),
         "threads_per_worker": threads,
         "workers": workers,
-        "coexistence": {"rho_l": RHO_L_DEFAULT, "rho_v": RHO_V_DEFAULT,
-                        "psi_l": psi_l, "psi_v": psi_v},
+        "coexistence": {
+            "rho_l": RHO_L_DEFAULT,
+            "rho_v": RHO_V_DEFAULT,
+            "psi_l": psi_l,
+            "psi_v": psi_v,
+        },
         "accept_deg": ACCEPT_DEG,
         "converged_drift_deg": CONVERGED_DRIFT_DEG,
         "prescribed_deg": list(PRESCRIBED_DEG),

@@ -15,22 +15,33 @@ Total: 20+ test cases (≥15 required).
 from __future__ import annotations
 
 import math
-import pytest
+
 import numpy as np
+import pytest
 import torch
 
 from tensorlbm.verification.cdr_pnp.cdr_solver import (
-    CDRConfig, analytical_cdr_1d, boundary_layer_thickness,
-    rk4_reaction_step, run_cdr_1d,
-)
-from tensorlbm.verification.cdr_pnp.pnp_solver import (
-    PNPConfig, gouy_chapman_psi, debye_length,
-    helmholtz_smoluchowski_velocity, henry_function, electrophoretic_mobility,
-    solve_poisson_tridiagonal, nernst_planck_step,
+    CDRConfig,
+    analytical_cdr_1d,
+    boundary_layer_thickness,
+    rk4_reaction_step,
+    run_cdr_1d,
 )
 from tensorlbm.verification.cdr_pnp.gates import (
-    GATE_THRESHOLDS, check_c1_da1_concentration, check_c4_henry,
+    GATE_THRESHOLDS,
+    check_c1_da1_concentration,
+    check_c4_henry,
     check_c6_negative_controls,
+)
+from tensorlbm.verification.cdr_pnp.pnp_solver import (
+    PNPConfig,
+    debye_length,
+    electrophoretic_mobility,
+    gouy_chapman_psi,
+    helmholtz_smoluchowski_velocity,
+    henry_function,
+    nernst_planck_step,
+    solve_poisson_tridiagonal,
 )
 
 
@@ -60,9 +71,11 @@ class TestC1DaScanning:
 
     def test_da100(self):
         """Da=100: boundary layer regime (relaxed for thin BL)."""
-        result = run_cdr_1d(CDRConfig(nx=256, L=1.0, D=0.01, u=0.0, k=100.0, n=1, c0=1.0, steps=20000, dt=0.001))
+        result = run_cdr_1d(
+            CDRConfig(nx=256, L=1.0, D=0.01, u=0.0, k=100.0, n=1, c0=1.0, steps=20000, dt=0.001)
+        )
         c_ana = analytical_cdr_1d(result["x"], 0.01, 100.0, c0=1.0, u=0.0, n=1, L=1.0)
-        error_l2 = np.sqrt(np.sum((result["c"] - c_ana)**2)) / np.sqrt(np.sum(c_ana**2))
+        error_l2 = np.sqrt(np.sum((result["c"] - c_ana) ** 2)) / np.sqrt(np.sum(c_ana**2))
         assert error_l2 < 0.06  # relaxed for thin boundary layer
 
     def test_da100_boundary_layer(self):
@@ -116,7 +129,7 @@ class TestC4Henry:
     """C4: Henry function f(κa) error <5%."""
 
     def test_huckel_limit(self):
-        assert abs(henry_function(0.001) - 2.0/3.0) < 0.01
+        assert abs(henry_function(0.001) - 2.0 / 3.0) < 0.01
 
     def test_smoluchowski_limit(self):
         assert abs(henry_function(1e6) - 1.5) < 0.01

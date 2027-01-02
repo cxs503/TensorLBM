@@ -13,17 +13,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 
 
-def benchmark_gemm(
-    M: int, N: int, K: int, dtype: torch.dtype, label: str
-) -> dict:
+def benchmark_gemm(M: int, N: int, K: int, dtype: torch.dtype, label: str) -> dict:
     """Run a single GEMM benchmark and return throughput stats."""
     A = torch.randn(M, K, dtype=dtype, device="cpu")
     B = torch.randn(K, N, dtype=dtype, device="cpu")
@@ -86,23 +82,27 @@ def compare_with_baseline(results: list[dict], baseline_path: str) -> dict:
         if baseline_val is not None:
             diff = current - baseline_val
             pct = (diff / baseline_val) * 100 if baseline_val != 0 else 0.0
-            regression.append({
-                "label": label,
-                "current_gflops": current,
-                "baseline_gflops": baseline_val,
-                "diff_gflops": round(diff, 4),
-                "pct_change": round(pct, 2),
-                "status": "REGRESSION" if pct < -5 else ("IMPROVEMENT" if pct > 5 else "OK"),
-            })
+            regression.append(
+                {
+                    "label": label,
+                    "current_gflops": current,
+                    "baseline_gflops": baseline_val,
+                    "diff_gflops": round(diff, 4),
+                    "pct_change": round(pct, 2),
+                    "status": "REGRESSION" if pct < -5 else ("IMPROVEMENT" if pct > 5 else "OK"),
+                }
+            )
         else:
-            regression.append({
-                "label": label,
-                "current_gflops": current,
-                "baseline_gflops": None,
-                "diff_gflops": None,
-                "pct_change": None,
-                "status": "NO_BASELINE",
-            })
+            regression.append(
+                {
+                    "label": label,
+                    "current_gflops": current,
+                    "baseline_gflops": None,
+                    "diff_gflops": None,
+                    "pct_change": None,
+                    "status": "NO_BASELINE",
+                }
+            )
 
     return {"regression": regression}
 

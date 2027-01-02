@@ -78,8 +78,9 @@ def test_row_verdicts_are_self_consistent(items):
     for key, it in items.items():
         assert it["rows"], f"{key}: empty error table"
         for r in it["rows"]:
-            assert set(("ref", "got", "err_pct", "threshold_pct", "pass")) <= set(r), \
+            assert set(("ref", "got", "err_pct", "threshold_pct", "pass")) <= set(r), (
                 f"{key}/{r.get('quantity')}: row missing ref/got/err/threshold/pass"
+            )
             assert isinstance(r["err_pct"], (int, float)) and math.isfinite(r["err_pct"])
             assert r["err_pct"] >= 0.0, f"{key}/{r['quantity']}: negative error"
             expected = r["err_pct"] < r["threshold_pct"]

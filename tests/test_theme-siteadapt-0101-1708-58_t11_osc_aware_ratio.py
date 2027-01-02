@@ -21,8 +21,18 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent
-TOOL = ROOT.parent / "tools" / "suboff_accuracy" / "theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py"
-RESULTS = ROOT.parent / "docs" / "suboff_accuracy" / "theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json"
+TOOL = (
+    ROOT.parent
+    / "tools"
+    / "suboff_accuracy"
+    / "theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.py"
+)
+RESULTS = (
+    ROOT.parent
+    / "docs"
+    / "suboff_accuracy"
+    / "theme-siteadapt-0101-1708-58_t11_osc_aware_ratio.json"
+)
 
 ARCHIVED_NAIVE_RATIO = 1.988892
 REPRO_TOL = 0.02
@@ -79,8 +89,16 @@ def _close(a: float, b: float, rel: float = 1e-12) -> bool:
 
 
 def test_results_json_schema(results: dict) -> None:
-    for key in ("task_key", "purpose", "config", "windows", "ratios", "verdict",
-                "force_histories", "consistency_200_vs_400"):
+    for key in (
+        "task_key",
+        "purpose",
+        "config",
+        "windows",
+        "ratios",
+        "verdict",
+        "force_histories",
+        "consistency_200_vs_400",
+    ):
         assert key in results, f"missing key: {key}"
     assert results["task_key"] == "theme-siteadapt-0101-1708-58"
     assert results["config"]["L"] == 60
@@ -89,9 +107,14 @@ def test_results_json_schema(results: dict) -> None:
             fh = results["force_histories"][f"{arm}_{steps}"]
             assert fh["probe_start"] == 100
             assert len(fh["fx"]) == steps - 100
-    for key in ("soft_steps100_200_run200", "hard_steps100_200_run200",
-                "soft_steps100_200_run400", "hard_steps100_200_run400",
-                "soft_steps300_400_run400", "hard_steps300_400_run400"):
+    for key in (
+        "soft_steps100_200_run200",
+        "hard_steps100_200_run200",
+        "soft_steps100_200_run400",
+        "hard_steps100_200_run400",
+        "soft_steps300_400_run400",
+        "hard_steps300_400_run400",
+    ):
         assert key in results["windows"], f"missing window: {key}"
 
 
@@ -155,8 +178,11 @@ def test_verdict_rules_recomputed(results: dict) -> None:
     h200 = results["windows"]["hard_steps100_200_run200"]
     s200 = results["windows"]["soft_steps100_200_run200"]
     # rule 2: confounding
-    expected = "confounded" if (h200["amp_over_mean"] is not None
-                                and h200["amp_over_mean"] > CONFOUND_THRESHOLD) else "robust"
+    expected = (
+        "confounded"
+        if (h200["amp_over_mean"] is not None and h200["amp_over_mean"] > CONFOUND_THRESHOLD)
+        else "robust"
+    )
     assert v["confounding"]["label"] == expected
     assert v["confounding"]["hard_amp_over_mean"] == h200["amp_over_mean"]
     assert v["confounding"]["soft_amp_over_mean"] == s200["amp_over_mean"]

@@ -11,40 +11,40 @@ Tests cover:
 
 from __future__ import annotations
 
-import math
+
+import numpy as np
 import pytest
 import torch
-import numpy as np
 
-from tensorlbm.vof_interface_capture import (
-    compute_volume_fraction,
-    compute_interface_normal,
-    compute_curvature,
-    advect_vof,
-    youngs_normal,
-    height_function_curvature,
-)
 from tensorlbm.csf_force_model import (
+    capillary_time_step,
     csf_force,
     guo_force_term,
-    surface_tension_step,
-    capillary_time_step,
     laplace_pressure_test,
+    surface_tension_step,
 )
 from tensorlbm.free_surface_verification import (
-    DamBreakVerification,
     DamBreakConfig,
-    WigleyWaveVerification,
-    WigleyWaveConfig,
-    WaterEntrySlamming,
-    WaterEntryConfig,
+    DamBreakVerification,
     NegativeControls,
+    WaterEntryConfig,
+    WaterEntrySlamming,
+    WigleyWaveConfig,
+    WigleyWaveVerification,
 )
-
+from tensorlbm.vof_interface_capture import (
+    advect_vof,
+    compute_curvature,
+    compute_interface_normal,
+    compute_volume_fraction,
+    height_function_curvature,
+    youngs_normal,
+)
 
 # =============================================================================
 # VOF Tests
 # =============================================================================
+
 
 class TestVOFInterfaceCapture:
     """Tests for VOF interface capture module."""
@@ -78,7 +78,7 @@ class TestVOFInterfaceCapture:
         alpha[:, 10:] = 1.0
         n_x, n_y = youngs_normal(alpha)
         # Normal should point in x-direction at interface
-        interface_region = (n_x.abs() > 0.1)
+        interface_region = n_x.abs() > 0.1
         if interface_region.any():
             # At interface, n_x should dominate
             assert n_x[interface_region].abs().mean() > n_y[interface_region].abs().mean()
@@ -106,7 +106,7 @@ class TestVOFInterfaceCapture:
         """Circular interface should have non-zero curvature."""
         ny, nx = 50, 50
         y, x = torch.meshgrid(torch.arange(ny), torch.arange(nx), indexing="ij")
-        r = torch.sqrt((x - 25)**2 + (y - 25)**2)
+        r = torch.sqrt((x - 25) ** 2 + (y - 25) ** 2)
         alpha = (r < 10).float()
         kappa = compute_curvature(alpha, method="height_function")
         # Curvature should be non-zero near interface
@@ -152,6 +152,7 @@ class TestVOFInterfaceCapture:
 # CSF Surface Tension Tests
 # =============================================================================
 
+
 class TestCSFSurfaceTension:
     """Tests for CSF surface tension model."""
 
@@ -196,6 +197,7 @@ class TestCSFSurfaceTension:
 
         # Total momentum change should equal force
         from tensorlbm.d2q9 import C
+
         cx = C[:, 0].view(9, 1, 1).float()
         momentum_change = (S * cx).sum()
         expected = fx.sum() * (1.0 - 0.5 / 1.0)  # Total force with Guo scaling
@@ -231,6 +233,7 @@ class TestCSFSurfaceTension:
 # =============================================================================
 # Dam Break Verification Tests
 # =============================================================================
+
 
 class TestDamBreakVerification:
     """Tests for dam break verification."""
@@ -289,6 +292,7 @@ class TestDamBreakVerification:
 # Wigley Hull Wave Verification Tests
 # =============================================================================
 
+
 class TestWigleyWaveVerification:
     """Tests for Wigley hull wave verification."""
 
@@ -332,7 +336,7 @@ class TestWigleyWaveVerification:
 
         # Wavelength scales with Fr^2
         ratio = lambda2 / lambda1
-        expected_ratio = (0.4 / 0.2)**2
+        expected_ratio = (0.4 / 0.2) ** 2
         assert abs(ratio - expected_ratio) < 0.1
 
     def test_wigley_run(self):
@@ -349,6 +353,7 @@ class TestWigleyWaveVerification:
 # =============================================================================
 # Water Entry Slamming Tests
 # =============================================================================
+
 
 class TestWaterEntrySlamming:
     """Tests for water entry slamming verification."""
@@ -400,6 +405,7 @@ class TestWaterEntrySlamming:
 # Negative Control Tests
 # =============================================================================
 
+
 class TestNegativeControls:
     """Tests for negative controls."""
 
@@ -426,6 +432,7 @@ class TestNegativeControls:
 # Integration Tests
 # =============================================================================
 
+
 class TestIntegration:
     """Integration tests for the full verification suite."""
 
@@ -434,7 +441,7 @@ class TestIntegration:
         # Create a droplet
         ny, nx = 50, 50
         y, x = torch.meshgrid(torch.arange(ny), torch.arange(nx), indexing="ij")
-        r = torch.sqrt((x - 25)**2 + (y - 25)**2)
+        r = torch.sqrt((x - 25) ** 2 + (y - 25) ** 2)
         alpha = (r < 10).float()
 
         # Compute CSF force
@@ -451,9 +458,10 @@ class TestIntegration:
 
     def test_full_verification_pipeline(self):
         """Full verification pipeline should complete."""
-        from tensorlbm.free_surface_verification import run_all_verifications
         import tempfile
         from pathlib import Path
+
+        from tensorlbm.free_surface_verification import run_all_verifications
 
         with tempfile.TemporaryDirectory() as tmpdir:
             results = run_all_verifications(output_dir=Path(tmpdir))

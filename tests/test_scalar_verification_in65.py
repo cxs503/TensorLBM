@@ -13,7 +13,6 @@ Plus unit tests for D2Q5 lattice, scalar operations, and Boussinesq coupling.
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
@@ -53,6 +52,7 @@ from tensorlbm.scalar_verification_in65 import (
 # D2Q5 Lattice Tests
 # ═══════════════════════════════════════════════════════════════════════════════
 
+
 class TestD2Q5Lattice:
     """Tests for D2Q5 scalar lattice properties."""
 
@@ -85,6 +85,7 @@ class TestD2Q5Lattice:
 # ═══════════════════════════════════════════════════════════════════════════════
 # Scalar Equilibrium Tests
 # ═══════════════════════════════════════════════════════════════════════════════
+
 
 class TestScalarEquilibrium:
     """Tests for D2Q5 scalar equilibrium."""
@@ -132,6 +133,7 @@ class TestScalarEquilibrium:
 # Scalar Collision Tests
 # ═══════════════════════════════════════════════════════════════════════════════
 
+
 class TestScalarCollision:
     """Tests for D2Q5 scalar BGK collision."""
 
@@ -169,6 +171,7 @@ class TestScalarCollision:
 # Scalar Streaming Tests
 # ═══════════════════════════════════════════════════════════════════════════════
 
+
 class TestScalarStream:
     """Tests for D2Q5 scalar streaming."""
 
@@ -201,6 +204,7 @@ class TestScalarStream:
 # Diffusivity Tests
 # ═══════════════════════════════════════════════════════════════════════════════
 
+
 class TestDiffusivity:
     """Tests for scalar diffusivity relations."""
 
@@ -221,6 +225,7 @@ class TestDiffusivity:
 # ═══════════════════════════════════════════════════════════════════════════════
 # Boussinesq Buoyancy Tests
 # ═══════════════════════════════════════════════════════════════════════════════
+
 
 class TestBoussinesq:
     """Tests for Boussinesq buoyancy force."""
@@ -267,13 +272,14 @@ class TestBoussinesq:
 # Plume Exponent Fitting Tests
 # ═══════════════════════════════════════════════════════════════════════════════
 
+
 class TestPlumeExponent:
     """Tests for plume power-law exponent fitting."""
 
     def test_fit_known_exponent(self):
         """Fit recovers known power-law exponent."""
         heights = [10.0, 20.0, 30.0, 40.0, 50.0]
-        fluxes = [h ** 2 for h in heights]
+        fluxes = [h**2 for h in heights]
 
         fit = fit_plume_exponent(heights, fluxes)
 
@@ -294,6 +300,7 @@ class TestPlumeExponent:
 # ═══════════════════════════════════════════════════════════════════════════════
 # IN65-N03 Verification Gate Tests
 # ═══════════════════════════════════════════════════════════════════════════════
+
 
 class TestIN65Verification:
     """Tests for IN65-N03 verification gates (acceptance criteria)."""
@@ -347,6 +354,7 @@ class TestIN65Verification:
 # ═══════════════════════════════════════════════════════════════════════════════
 # Additional Integration Tests
 # ═══════════════════════════════════════════════════════════════════════════════
+
 
 class TestIntegration:
     """Integration tests for scalar transport + Boussinesq coupling."""

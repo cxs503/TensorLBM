@@ -44,7 +44,9 @@ def test_detector_silent_on_planted_consolidated():
 def test_discrimination_gap_is_material():
     ap = audit_tree(os.path.join(XV, "fixtures", "antipattern"))
     co = audit_tree(os.path.join(XV, "fixtures", "consolidated"))
-    gap = ap["M2_duplication"]["dup_driver_loc_ratio"] - co["M2_duplication"]["dup_driver_loc_ratio"]
+    gap = (
+        ap["M2_duplication"]["dup_driver_loc_ratio"] - co["M2_duplication"]["dup_driver_loc_ratio"]
+    )
     assert gap > 0.2, f"detector cannot separate the two trees (gap={gap})"
 
 

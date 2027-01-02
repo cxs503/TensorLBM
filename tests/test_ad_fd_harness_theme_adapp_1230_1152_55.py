@@ -21,7 +21,9 @@ from pathlib import Path
 import pytest
 import torch
 
-_HARNESS = Path(__file__).resolve().parents[1] / "examples" / "theme-adapp-1230-1152-55_ad_fd_harness.py"
+_HARNESS = (
+    Path(__file__).resolve().parents[1] / "examples" / "theme-adapp-1230-1152-55_ad_fd_harness.py"
+)
 _spec = importlib.util.spec_from_file_location("ad_fd_harness", _HARNESS)
 H = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(H)

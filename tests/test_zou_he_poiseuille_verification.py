@@ -19,15 +19,15 @@ References:
 """
 from __future__ import annotations
 
-import torch
 import pytest
+import torch
 
-from tensorlbm.d2q9 import equilibrium, macroscopic, OPPOSITE, C, W
 from tensorlbm.boundary.boundaries import (
+    bounce_back_cells,
     zou_he_inlet_velocity,
     zou_he_outlet_pressure,
-    bounce_back_cells,
 )
+from tensorlbm.d2q9 import OPPOSITE, C, W, equilibrium, macroscopic
 
 
 def _poiseuille_profile(y: torch.Tensor, H: int, G: float, nu: float) -> torch.Tensor:

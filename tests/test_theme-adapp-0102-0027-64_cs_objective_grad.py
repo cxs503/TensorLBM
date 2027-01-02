@@ -51,7 +51,10 @@ def test_gate_is_fail_closed() -> None:
     assert probe.row_gate(admissible=True, rel_err=0.0, nonzero=True, sign_match=True) is True
     assert probe.row_gate(admissible=False, rel_err=0.0, nonzero=True, sign_match=True) is False
     assert probe.row_gate(admissible=True, rel_err=None, nonzero=True, sign_match=True) is False
-    assert probe.row_gate(admissible=True, rel_err=float("nan"), nonzero=True, sign_match=True) is False
+    assert (
+        probe.row_gate(admissible=True, rel_err=float("nan"), nonzero=True, sign_match=True)
+        is False
+    )
     assert probe.row_gate(admissible=True, rel_err=1e-3, nonzero=True, sign_match=True) is False
     assert probe.row_gate(admissible=True, rel_err=0.0, nonzero=False, sign_match=True) is False
     assert probe.row_gate(admissible=True, rel_err=0.0, nonzero=True, sign_match=False) is False

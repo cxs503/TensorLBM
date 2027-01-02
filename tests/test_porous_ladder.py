@@ -83,8 +83,9 @@ def test_generate_pack_no_overlap_and_porosity():
     # the shell recovers the nominal solid fraction (this is the digitiser audit).
     assert abs(stats["phi_mask"] - pack.phi_nominal) < 0.02
     # the flow-effective solid fraction subtracts the half-cell wall shell
-    eff = pl.effective_geometry(stats["phi_mask"], 10.0, stats["d_sauter_mask"],
-                                phi_nominal=pack.phi_nominal)
+    eff = pl.effective_geometry(
+        stats["phi_mask"], 10.0, stats["d_sauter_mask"], phi_nominal=pack.phi_nominal
+    )
     assert eff["phi_eff"] > pack.phi_nominal  # wall sits half a cell inside
     assert eff["d_eff"] == pytest.approx(10.0 - 1.0)
     # Digitised (staircase) surfaces are *inflated*: the counted face area
@@ -116,8 +117,14 @@ def test_bcc_bed_interface_is_flat_and_periodic_in_plane():
 # ----------------------------------------------------- volume-averaged model
 def _composite(alpha=0.5, K=40.0, phi=0.85, y_int=60.0, free_top=90.0, accel=2e-5):
     return pl.composite_brinkman_profile(
-        K=K, phi=phi, alpha=alpha, y_int=y_int, free_top=free_top, nu=1.0 / 6.0,
-        accel_free=accel, accel_bed=accel,
+        K=K,
+        phi=phi,
+        alpha=alpha,
+        y_int=y_int,
+        free_top=free_top,
+        nu=1.0 / 6.0,
+        accel_free=accel,
+        accel_bed=accel,
     )
 
 
@@ -125,8 +132,8 @@ def test_composite_profile_satisfies_all_boundary_conditions():
     K, phi, alpha, y_int, free_top = 40.0, 0.85, 0.5, 60.0, 90.0
     r = _composite(alpha, K, phi, y_int, free_top)
     y, u = r["y"], r["u_super"]
-    assert u[0] == pytest.approx(0.0, abs=1e-15)                      # floor no-slip
-    u_int_bed = np.interp(y_int, y, u) / phi                          # continuity
+    assert u[0] == pytest.approx(0.0, abs=1e-15)  # floor no-slip
+    u_int_bed = np.interp(y_int, y, u) / phi  # continuity
     u_int_free = r["u_int"]
     assert u_int_bed == pytest.approx(u_int_free, rel=1e-12)
     # B-J condition

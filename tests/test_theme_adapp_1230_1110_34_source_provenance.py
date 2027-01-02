@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from tools import theme_adapp_1230_1110_34_source_provenance_audit as audit
 from tools import theme_adapp_1230_0834_53_sensitivity_gate as gate
+from tools import theme_adapp_1230_1110_34_source_provenance_audit as audit
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "theme-adapp-1230-1110-34"
@@ -92,8 +92,12 @@ def test_fixed_result_checker_rejects_tampering(mutation: str) -> None:
 
 def test_git_mode_helper_distinguishes_regular_and_symlink(tmp_path: Path) -> None:
     evidence = json.loads(audit.DEFAULT_EVIDENCE.read_text())
-    regular_repo, regular_commit, _ = audit._build_repo(tmp_path / "regular", evidence, "canonical_regular")
-    symlink_repo, symlink_commit, _ = audit._build_repo(tmp_path / "symlink", evidence, "source_symlink_escape")
+    regular_repo, regular_commit, _ = audit._build_repo(
+        tmp_path / "regular", evidence, "canonical_regular"
+    )
+    symlink_repo, symlink_commit, _ = audit._build_repo(
+        tmp_path / "symlink", evidence, "source_symlink_escape"
+    )
     source = audit.legacy.SOURCE_FILES[0]
     assert audit._git_mode(regular_repo, regular_commit, source) == "100644"
     assert audit._git_mode(symlink_repo, symlink_commit, source) == "120000"
@@ -129,7 +133,11 @@ def _run_cli(*args: str) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + str(ROOT)
     return subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "theme_adapp_1230_1110_34_source_provenance_audit.py"), *args],
+        [
+            sys.executable,
+            str(ROOT / "tools" / "theme_adapp_1230_1110_34_source_provenance_audit.py"),
+            *args,
+        ],
         cwd=ROOT,
         env=env,
         capture_output=True,

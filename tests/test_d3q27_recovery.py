@@ -77,9 +77,7 @@ def test_all_27_directions_are_live():
 
 @pytest.fixture(scope="module")
 def channel():
-    return run_channel_poiseuille(
-        H=8, tau=0.8, force_density=1e-5, n_steps=3000, check_every=100
-    )
+    return run_channel_poiseuille(H=8, tau=0.8, force_density=1e-5, n_steps=3000, check_every=100)
 
 
 def test_poiseuille_matches_analytic_profile(channel):

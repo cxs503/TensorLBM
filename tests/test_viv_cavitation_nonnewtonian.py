@@ -10,7 +10,6 @@ This file covers (a) and (c); cavitation is in test_cavitation_airfoil.py.
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 import pytest
@@ -46,6 +45,7 @@ torch.set_num_threads(1)
 # (c) Non-Newtonian rheology tests
 # ===========================================================================
 
+
 class TestCarreauYasuda:
     """Carreau-Yasuda model tests."""
 
@@ -53,8 +53,12 @@ class TestCarreauYasuda:
         """ν → ν_0 as γ̇ → 0."""
         gamma = torch.tensor([1e-8, 1e-6, 1e-4], dtype=torch.float32)
         nu = apparent_viscosity_carreau_yasuda(
-            gamma, nu_0=1.0, nu_inf=0.01, relaxation_time=10.0,
-            flow_index=0.5, yasuda_exponent=2.0,
+            gamma,
+            nu_0=1.0,
+            nu_inf=0.01,
+            relaxation_time=10.0,
+            flow_index=0.5,
+            yasuda_exponent=2.0,
         )
         # At very low shear rate, should approach nu_0
         assert torch.allclose(nu, torch.full_like(nu, 1.0), rtol=0.01)
@@ -63,8 +67,12 @@ class TestCarreauYasuda:
         """ν → ν_∞ as γ̇ → ∞ (when nu_inf > 0)."""
         gamma = torch.tensor([1e4, 1e6], dtype=torch.float32)
         nu = apparent_viscosity_carreau_yasuda(
-            gamma, nu_0=1.0, nu_inf=0.01, relaxation_time=10.0,
-            flow_index=0.5, yasuda_exponent=2.0,
+            gamma,
+            nu_0=1.0,
+            nu_inf=0.01,
+            relaxation_time=10.0,
+            flow_index=0.5,
+            yasuda_exponent=2.0,
         )
         # At very high shear rate, should approach nu_inf
         assert torch.all(nu < 0.05)
@@ -74,8 +82,12 @@ class TestCarreauYasuda:
         """ν decreases with γ̇ in the transition region."""
         gamma = torch.logspace(-2, 2, 50, dtype=torch.float32)
         nu = apparent_viscosity_carreau_yasuda(
-            gamma, nu_0=1.0, nu_inf=0.01, relaxation_time=1.0,
-            flow_index=0.5, yasuda_exponent=2.0,
+            gamma,
+            nu_0=1.0,
+            nu_inf=0.01,
+            relaxation_time=1.0,
+            flow_index=0.5,
+            yasuda_exponent=2.0,
         )
         # Monotonically decreasing
         assert torch.all(nu[1:] <= nu[:-1] + 1e-6)
@@ -84,8 +96,12 @@ class TestCarreauYasuda:
         """At n=1 with very small lambda, Carreau-Yasuda ~ constant viscosity."""
         gamma = torch.tensor([0.1, 1.0, 10.0], dtype=torch.float32)
         nu = apparent_viscosity_carreau_yasuda(
-            gamma, nu_0=0.501, nu_inf=0.5, relaxation_time=0.001,
-            flow_index=1.0, yasuda_exponent=2.0,
+            gamma,
+            nu_0=0.501,
+            nu_inf=0.5,
+            relaxation_time=0.001,
+            flow_index=1.0,
+            yasuda_exponent=2.0,
         )
         # nu_0 ~ nu_inf and lambda ~ 0 => nearly constant viscosity
         assert torch.allclose(nu, torch.full_like(nu, 0.5), rtol=0.01)
@@ -93,13 +109,19 @@ class TestCarreauYasuda:
     def test_invalid_params(self):
         with pytest.raises(ValueError, match="nu_0"):
             apparent_viscosity_carreau_yasuda(
-                torch.tensor([1.0]), nu_0=0.1, nu_inf=0.5,
-                relaxation_time=1.0, flow_index=0.5,
+                torch.tensor([1.0]),
+                nu_0=0.1,
+                nu_inf=0.5,
+                relaxation_time=1.0,
+                flow_index=0.5,
             )
         with pytest.raises(ValueError, match="relaxation_time"):
             apparent_viscosity_carreau_yasuda(
-                torch.tensor([1.0]), nu_0=1.0, nu_inf=0.01,
-                relaxation_time=-1.0, flow_index=0.5,
+                torch.tensor([1.0]),
+                nu_0=1.0,
+                nu_inf=0.01,
+                relaxation_time=-1.0,
+                flow_index=0.5,
             )
 
 
@@ -110,7 +132,10 @@ class TestCross:
         """ν → ν_0 as γ̇ → 0."""
         gamma = torch.tensor([1e-8, 1e-6], dtype=torch.float32)
         nu = apparent_viscosity_cross(
-            gamma, nu_0=1.0, consistency_index=0.1, flow_index=0.5,
+            gamma,
+            nu_0=1.0,
+            consistency_index=0.1,
+            flow_index=0.5,
         )
         assert torch.allclose(nu, torch.full_like(nu, 1.0), rtol=0.01)
 
@@ -120,7 +145,10 @@ class TestCross:
         K = 0.1
         n = 0.5
         nu = apparent_viscosity_cross(
-            gamma, nu_0=1.0, consistency_index=K, flow_index=n,
+            gamma,
+            nu_0=1.0,
+            consistency_index=K,
+            flow_index=n,
         )
         # In power-law region: nu ~ K * gamma^(n-1)
         nu_pl = K * torch.pow(gamma, n - 1.0)
@@ -131,14 +159,20 @@ class TestCross:
     def test_shear_thinning(self):
         gamma = torch.logspace(-2, 2, 50, dtype=torch.float32)
         nu = apparent_viscosity_cross(
-            gamma, nu_0=1.0, consistency_index=0.1, flow_index=0.5,
+            gamma,
+            nu_0=1.0,
+            consistency_index=0.1,
+            flow_index=0.5,
         )
         assert torch.all(nu[1:] <= nu[:-1] + 1e-6)
 
     def test_invalid_params(self):
         with pytest.raises(ValueError, match="nu_0"):
             apparent_viscosity_cross(
-                torch.tensor([1.0]), nu_0=-1.0, consistency_index=0.1, flow_index=0.5,
+                torch.tensor([1.0]),
+                nu_0=-1.0,
+                consistency_index=0.1,
+                flow_index=0.5,
             )
 
 
@@ -149,7 +183,9 @@ class TestBingham:
         """At high γ̇, Bingham → μ_p (plastic viscosity)."""
         gamma = torch.tensor([100.0, 1000.0], dtype=torch.float32)
         nu = apparent_viscosity_bingham(
-            gamma, plastic_viscosity=0.1, yield_stress=1.0,
+            gamma,
+            plastic_viscosity=0.1,
+            yield_stress=1.0,
         )
         # nu = mu_p + tau_y / gamma → mu_p at high gamma
         assert torch.allclose(nu, torch.full_like(nu, 0.1), rtol=0.1)
@@ -158,7 +194,9 @@ class TestBingham:
         """At low γ̇, Bingham viscosity → ∞ (regularised by floor)."""
         gamma = torch.tensor([1e-8], dtype=torch.float32)
         nu = apparent_viscosity_bingham(
-            gamma, plastic_viscosity=0.1, yield_stress=1.0,
+            gamma,
+            plastic_viscosity=0.1,
+            yield_stress=1.0,
             shear_rate_floor=1e-8,
         )
         # nu = 0.1 + 1.0 / 1e-8 = 1e8
@@ -168,10 +206,15 @@ class TestBingham:
         """HB with n=1 should equal Bingham."""
         gamma = torch.tensor([0.01, 0.1, 1.0, 10.0], dtype=torch.float32)
         nu_hb = apparent_viscosity_herschel_bulkley(
-            gamma, consistency_index=0.1, flow_index=1.0, yield_stress=0.5,
+            gamma,
+            consistency_index=0.1,
+            flow_index=1.0,
+            yield_stress=0.5,
         )
         nu_b = apparent_viscosity_bingham(
-            gamma, plastic_viscosity=0.1, yield_stress=0.5,
+            gamma,
+            plastic_viscosity=0.1,
+            yield_stress=0.5,
         )
         assert torch.allclose(nu_hb, nu_b, rtol=1e-5)
 
@@ -280,8 +323,9 @@ class TestPoiseuilleAnalytical:
             u_mean = poiseuille_mean_velocity_power_law(H, G, K, n)
             expected_ratio = (n + 1.0) / (2.0 * n + 1.0)
             actual_ratio = u_mean / u_max
-            assert abs(actual_ratio - expected_ratio) < 1e-6, \
+            assert abs(actual_ratio - expected_ratio) < 1e-6, (
                 f"n={n}: expected {expected_ratio}, got {actual_ratio}"
+            )
 
     def test_power_law_n_scan(self):
         """Scan n from 0.3 to 1.5: all profiles should be valid."""
@@ -310,10 +354,14 @@ class TestNonNewtonianCollision:
         ux = torch.full_like(rho, 0.03)
         uy = torch.full_like(rho, -0.01)
         from tensorlbm.d2q9 import equilibrium
+
         feq = equilibrium(rho, ux, uy)
 
         f_out = collide_carreau_yasuda_bgk(
-            feq, nu_0=0.1, nu_inf=0.01, relaxation_time=1.0,
+            feq,
+            nu_0=0.1,
+            nu_inf=0.01,
+            relaxation_time=1.0,
             flow_index=0.5,
         )
         assert torch.allclose(f_out, feq, atol=1e-6)
@@ -324,10 +372,14 @@ class TestNonNewtonianCollision:
         ux = torch.full_like(rho, 0.03)
         uy = torch.full_like(rho, -0.01)
         from tensorlbm.d2q9 import equilibrium
+
         feq = equilibrium(rho, ux, uy)
 
         f_out = collide_cross_bgk(
-            feq, nu_0=0.1, consistency_index=0.05, flow_index=0.5,
+            feq,
+            nu_0=0.1,
+            consistency_index=0.05,
+            flow_index=0.5,
         )
         assert torch.allclose(f_out, feq, atol=1e-6)
 
@@ -335,6 +387,7 @@ class TestNonNewtonianCollision:
 # ===========================================================================
 # (a) VIV lock-in tests
 # ===========================================================================
+
 
 class TestVIVWakeOscillator:
     """VIV wake-oscillator model tests."""
@@ -402,12 +455,16 @@ class TestVIVWakeOscillator:
     def test_damping_reduces_amplitude(self):
         """Higher damping should reduce peak amplitude."""
         cfg_low = VIVWakeOscillatorConfig(
-            reduced_velocity=5.0, damping_ratio=0.0,
-            n_steps=3000, n_warmup=1000,
+            reduced_velocity=5.0,
+            damping_ratio=0.0,
+            n_steps=3000,
+            n_warmup=1000,
         )
         cfg_high = VIVWakeOscillatorConfig(
-            reduced_velocity=5.0, damping_ratio=0.1,
-            n_steps=3000, n_warmup=1000,
+            reduced_velocity=5.0,
+            damping_ratio=0.1,
+            n_steps=3000,
+            n_warmup=1000,
         )
         res_low = run_viv_wake_oscillator(cfg_low)
         res_high = run_viv_wake_oscillator(cfg_high)
@@ -482,9 +539,11 @@ class TestVIVValidation:
         )
 
         # Find lock-in region (amplitude > 0.1)
-        lockin_ur = [ur for ur, ad, li in zip(
-            results["ur"], results["amplitude"], results["lock_in"]
-        ) if ad > 0.1]
+        lockin_ur = [
+            ur
+            for ur, ad, li in zip(results["ur"], results["amplitude"], results["lock_in"])
+            if ad > 0.1
+        ]
 
         # Should have some lock-in points
         assert len(lockin_ur) > 0, "Should detect lock-in at some U_r"

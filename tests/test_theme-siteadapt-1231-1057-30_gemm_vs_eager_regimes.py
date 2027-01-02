@@ -40,8 +40,8 @@ import torch
 
 from tensorlbm import gemm_collision
 from tensorlbm.d2q9 import C as C2
-from tensorlbm.d3q19 import C as C3
 from tensorlbm.d3q19 import W_EXACT64 as W3
+from tensorlbm.d3q19 import C as C3
 from tensorlbm.solver import collide_bgk as eager_bgk2d
 from tensorlbm.solver3d import collide_bgk3d as eager_bgk3d
 from tensorlbm.solver3d import stream3d
@@ -142,9 +142,7 @@ def _true_feq_d2q9(rho: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
     w = _weights_d2q9()
     cu = c @ u
     u2 = (u * u).sum(0)
-    return w[:, None] * rho[None, :] * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2[None, :]
-    )
+    return w[:, None] * rho[None, :] * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2[None, :])
 
 
 def _protocol_field(grid, u0, amp) -> torch.Tensor:
@@ -180,25 +178,20 @@ def _field_d3q19(grid, u0, amp, seed=_SEED) -> torch.Tensor:
     w = W3.to(torch.float64)
     cu = c @ u
     u2 = (u * u).sum(0)
-    feq = w[:, None] * rho[None, :] * (
-        1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2[None, :]
-    )
+    feq = w[:, None] * rho[None, :] * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2[None, :])
     f = feq * (1.0 + amp * 0.1 * torch.randn(19, n, generator=g, dtype=torch.float64))
     return f.reshape(19, nz, ny, nx)
 
 
 def _stream2d(f: torch.Tensor) -> torch.Tensor:
     c = C2.tolist()
-    return torch.stack(
-        [torch.roll(f[i], shifts=(c[i][1], c[i][0]), dims=(0, 1)) for i in range(9)]
-    )
+    return torch.stack([torch.roll(f[i], shifts=(c[i][1], c[i][0]), dims=(0, 1)) for i in range(9)])
 
 
 def _opposite_d2q9() -> list[int]:
     c = C2.tolist()
     return [
-        next(j for j in range(9) if all(-c[i][k] == c[j][k] for k in range(2)))
-        for i in range(9)
+        next(j for j in range(9) if all(-c[i][k] == c[j][k] for k in range(2))) for i in range(9)
     ]
 
 
@@ -506,10 +499,9 @@ def _regime_d3q19() -> dict:
         fg = stream3d(_gemm3d(fg, _TAU_SIM))
     me, mome, kee = _moments3d(fe)
     mg, momg, keg = _moments3d(fg)
+
     def _scalar_rel(x: float, y: float) -> float:
-        return _rel_diff(
-            torch.tensor(x, dtype=torch.float64), torch.tensor(y, dtype=torch.float64)
-        )
+        return _rel_diff(torch.tensor(x, dtype=torch.float64), torch.tensor(y, dtype=torch.float64))
 
     metrics = {
         "mass": _scalar_rel(me, mg),
@@ -725,7 +717,6 @@ def _probe_published_module(tmp_root: Path) -> dict:
             "hazard_confirmed": stale["rc"] == 0,
         },
     }
-
 
 
 # --------------------------------------------------------------------------

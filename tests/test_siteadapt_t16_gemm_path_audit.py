@@ -3,6 +3,7 @@
 Verifies that ``tensorlbm.gemm_step`` (``differentiable_step_gemm`` / ``collide_gemm``)
 is fail-closed against invalid grid/tau/dtype/form combinations.
 """
+
 import pytest
 import torch
 
@@ -186,8 +187,13 @@ class TestCollideGemmDirect:
 class TestCLI:
     def test_cli_json_output(self, tmp_path):
         import subprocess
+
         result = subprocess.run(
-            [sys.executable, str(Path(__file__).parent.parent / "tools" / "siteadapt_t16_gemm_path_audit.py"), "--json"],
+            [
+                sys.executable,
+                str(Path(__file__).parent.parent / "tools" / "siteadapt_t16_gemm_path_audit.py"),
+                "--json",
+            ],
             capture_output=True,
             text=True,
             cwd=str(Path(__file__).parent.parent),

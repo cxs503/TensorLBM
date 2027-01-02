@@ -54,8 +54,7 @@ def test_cs_zero_is_plain_bgk_and_cs_raises_viscosity():
     tau = 0.55
 
     def energy(cs):
-        f, _ = unroll(torch.as_tensor(f0, dtype=torch.float64), 60, tau, cs,
-                      snapshots=(60,))
+        f, _ = unroll(torch.as_tensor(f0, dtype=torch.float64), 60, tau, cs, snapshots=(60,))
         _, ux, uy = macroscopic(f)
         return 0.5 * float((ux * ux + uy * uy).mean())
 
@@ -98,14 +97,16 @@ def test_bptt_recovers_known_constant():
     tau = ref.tau_for_re(16, 0.05, 500.0)
     truth = 0.3
     with torch.no_grad():
-        _, states = unroll(torch.as_tensor(f0, dtype=torch.float64), 60, tau, truth,
-                           snapshots=(30, 60))
+        _, states = unroll(
+            torch.as_tensor(f0, dtype=torch.float64), 60, tau, truth, snapshots=(30, 60)
+        )
     snaps = {}
     for k, fs in states.items():
         _, ux, uy = macroscopic(fs)
         snaps[k] = (ux.clone(), uy.clone())
-    prob = CalibProblem(f0=torch.as_tensor(f0, dtype=torch.float64),
-                        ref_snapshots=snaps, tau0=tau, n_steps=60)
+    prob = CalibProblem(
+        f0=torch.as_tensor(f0, dtype=torch.float64), ref_snapshots=snaps, tau0=tau, n_steps=60
+    )
     out = bptt_calibrate(prob, 0.05, iters=15, lr=0.15)
     assert abs(out["cs"] - truth) / truth < 0.15, out
     assert out["loss"] < 0.05 * out["loss_init"]

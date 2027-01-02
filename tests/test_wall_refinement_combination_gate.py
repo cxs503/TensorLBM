@@ -8,12 +8,12 @@ from tensorlbm.advanced_collision_contract import collision_capability_matrix
 from tensorlbm.wall_refinement_combination_gate import (
     WITHHELD_D3Q27_WALL_FUNCTION,
     WITHHELD_NON_BASELINE_REFINEMENT,
-    WITHHELD_UNKNOWN_COMBINATION,
-    WITHHELD_WALL_FUNCTION_CURVED_WALL,
-    WITHHELD_WALL_FUNCTION_IBM,
     WITHHELD_REFINEMENT_IBM,
     WITHHELD_REFINEMENT_MULTIPHASE,
+    WITHHELD_UNKNOWN_COMBINATION,
     WITHHELD_UNSUPPORTED_COLLISION,
+    WITHHELD_WALL_FUNCTION_CURVED_WALL,
+    WITHHELD_WALL_FUNCTION_IBM,
     WITHHELD_WALL_FUNCTION_WITH_REFINEMENT,
     CollisionFamily,
     CombinationEvidence,
@@ -164,9 +164,7 @@ def test_every_withheld_reason_code_is_reachable_by_some_input(monkeypatch):
     defined by the module appears in at least one decision.
     """
     gate_module = _gate_impl_module()
-    defined = {
-        name for name in dir(gate_module) if name.startswith("WITHHELD_") and name.isupper()
-    }
+    defined = {name for name in dir(gate_module) if name.startswith("WITHHELD_") and name.isupper()}
     assert len(defined) == 9
 
     witnesses = {
@@ -196,9 +194,7 @@ def test_every_withheld_reason_code_is_reachable_by_some_input(monkeypatch):
         WITHHELD_REFINEMENT_IBM: baseline(
             refinement=RefinementType.STATIC_LOCAL, geometry_kind=GeometryKind.IBM
         ),
-        WITHHELD_UNKNOWN_COMBINATION: baseline(
-            geometry_ownership=GeometryOwnership.COARSE_LEVEL
-        ),
+        WITHHELD_UNKNOWN_COMBINATION: baseline(geometry_ownership=GeometryOwnership.COARSE_LEVEL),
         WITHHELD_UNSUPPORTED_COLLISION: baseline(collision=CollisionFamily.CM),
     }
     assert set(witnesses) == defined
@@ -217,9 +213,7 @@ def test_every_withheld_reason_code_is_reachable_by_some_input(monkeypatch):
         witnesses[WITHHELD_UNSUPPORTED_COLLISION]
     ).reasons
 
-    assert {
-        reason for reason, fired in seen.items() if reason in fired
-    } == defined, seen
+    assert {reason for reason, fired in seen.items() if reason in fired} == defined, seen
 
 
 def test_each_admitted_baseline_tracks_the_collision_capability_matrix():

@@ -12,7 +12,6 @@ import torch
 from tensorlbm import gemm_step
 from tools import theme_adapp_1229_2255_83_spatial_geometry_contract as contract
 
-
 BASELINE = contract.BASELINE
 
 
@@ -78,7 +77,10 @@ def test_verifier_rejects_tampered_rejection_count(tmp_path: Path) -> None:
     payload = contract.run_verify(BASELINE, tmp_path / "results.json")
     tampered = copy.deepcopy(payload)
     tampered["summary"]["rejected_before_collision_and_band"] = 19
-    assert any("rejection count does not match summary" in problem for problem in contract.verify_payload(tampered))
+    assert any(
+        "rejection count does not match summary" in problem
+        for problem in contract.verify_payload(tampered)
+    )
 
 
 def test_verifier_rejects_tampered_valid_parity(tmp_path: Path) -> None:

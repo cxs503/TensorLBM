@@ -152,16 +152,18 @@ def test_trilinear_reproduces_constant_and_linear_fields():
     )
     const = torch.full((nz, ny, nx), 0.25, dtype=torch.float32)
     lin = (2.0 * i - 0.5 * j + 1.25 * k).to(torch.float32)
-    pts = torch.tensor(
-        [[3.25, 4.75, 5.5], [11.9, 0.1, 2.3], [7.0, 8.0, 9.0]], dtype=torch.float64
-    )
+    pts = torch.tensor([[3.25, 4.75, 5.5], [11.9, 0.1, 2.3], [7.0, 8.0, 9.0]], dtype=torch.float64)
     v_c = trilinear_sample(const, pts, periodic=False)
     assert torch.allclose(v_c, torch.full_like(v_c, 0.25), atol=1e-16)
     v_l = trilinear_sample(lin, pts, periodic=False)
     assert torch.allclose(v_l, 2.0 * pts[:, 0] - 0.5 * pts[:, 1] + 1.25 * pts[:, 2], atol=1e-13)
     # periodic wrap: x=11.5 and x=0.5-1 = -0.5 must give the same linear field
-    v_wrap = trilinear_sample(lin, torch.tensor([[14.5, 3.0, 4.0]], dtype=torch.float64), periodic=True)
-    v_direct = trilinear_sample(lin, torch.tensor([[0.5, 3.0, 4.0]], dtype=torch.float64), periodic=False)
+    v_wrap = trilinear_sample(
+        lin, torch.tensor([[14.5, 3.0, 4.0]], dtype=torch.float64), periodic=True
+    )
+    v_direct = trilinear_sample(
+        lin, torch.tensor([[0.5, 3.0, 4.0]], dtype=torch.float64), periodic=False
+    )
     assert torch.allclose(v_wrap, v_direct, atol=1e-13)
 
 
@@ -176,9 +178,7 @@ def _staircase_sphere(n=48, radius=6.0, centre=None):
         torch.arange(n, dtype=torch.float64),
         indexing="ij",
     )
-    return (
-        (i - centre[0]) ** 2 + (j - centre[1]) ** 2 + (k - centre[2]) ** 2 <= radius**2
-    )
+    return (i - centre[0]) ** 2 + (j - centre[1]) ** 2 + (k - centre[2]) ** 2 <= radius**2
 
 
 def test_uniform_state_gives_exactly_zero_force_while_mem_does_not():
@@ -196,7 +196,9 @@ def test_uniform_state_gives_exactly_zero_force_while_mem_does_not():
         near |= torch.roll(~solid, 1, dim) & solid
     u = (0.02, 0.01, -0.03)
     rho = torch.ones(n, n, n)
-    f = equilibrium3d(rho, torch.full_like(rho, u[0]), torch.full_like(rho, u[1]), torch.full_like(rho, u[2]))
+    f = equilibrium3d(
+        rho, torch.full_like(rho, u[0]), torch.full_like(rho, u[1]), torch.full_like(rho, u[2])
+    )
     scale = math.pi * R**2 * (u[0] ** 2 + u[1] ** 2 + u[2] ** 2) ** 0.5 * 1.0
 
     cs = control_surface_force(f, (n / 2, n / 2, n / 2), R + 2.5, periodic=True)
@@ -247,7 +249,11 @@ def test_chapman_enskog_first_order_gives_minus_two_rho_nu_strain():
     diag = {0: 0, 1: 1, 2: 2}
     for i in range(3):
         for j in range(i, 3):
-            comp = pi[0 if (i, j) == (0, 0) else (1 if (i, j) == (1, 1) else (2 if (i, j) == (2, 2) else offdiag[(i, j)]))]
+            comp = pi[
+                0
+                if (i, j) == (0, 0)
+                else (1 if (i, j) == (1, 1) else (2 if (i, j) == (2, 2) else offdiag[(i, j)]))
+            ]
             u_i = (ux, uy, uz)[i]
             u_j = (ux, uy, uz)[j]
             pi_neq = comp - rho * ((CS2 if i == j else 0.0) + u_i * u_j)
@@ -307,7 +313,9 @@ def test_tracker_reports_mean_rms_and_peak_to_peak():
     base = 0.4
     for step in range(40):
         ux = base + 0.02 * math.sin(0.5 * step)
-        f = equilibrium3d(rho, torch.full_like(rho, ux), torch.zeros_like(rho), torch.zeros_like(rho))
+        f = equilibrium3d(
+            rho, torch.full_like(rho, ux), torch.zeros_like(rho), torch.zeros_like(rho)
+        )
         tracker.sample(f)
     s = tracker.summary("x", last=40)
     assert s["n_samples"] == 40
@@ -339,9 +347,7 @@ def test_control_volume_momentum_counts_the_enclosed_cells():
         torch.arange(n, dtype=torch.float64),
         indexing="ij",
     )
-    n_cells = float(
-        (((i - n / 2) ** 2 + (j - n / 2) ** 2 + (k - n / 2) ** 2) <= R**2).sum()
-    )
+    n_cells = float((((i - n / 2) ** 2 + (j - n / 2) ** 2 + (k - n / 2) ** 2) <= R**2).sum())
     exact_vol = 4.0 / 3.0 * math.pi * R**3
     assert n_cells < exact_vol * 1.05
     assert float(mom[0]) == pytest.approx(rho0 * u[0] * n_cells, rel=0.02)
@@ -366,9 +372,7 @@ def test_stokes_and_hasimoto_references():
     # low at lam = 1/6 -- see docs/ARRAY_DRAG_REFERENCE_AUDIT.md)
     from tensorlbm.array_drag_reference import array_drag_factor_from_lambda
 
-    assert hasimoto_factor(0.1) == pytest.approx(
-        array_drag_factor_from_lambda(0.1), rel=1e-12
-    )
+    assert hasimoto_factor(0.1) == pytest.approx(array_drag_factor_from_lambda(0.1), rel=1e-12)
     phi = 4.0 * math.pi * 0.1**3 / 3.0
     u_ratio = (
         1.0

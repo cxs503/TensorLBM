@@ -77,7 +77,7 @@ def test_kappa_closed_form_across_tau(tau):
 
 def test_kappa_changes_sign_across_tau():
     """kappa 在 nu = 1/sqrt(48) 变号——单一符号经验模型无法解释，闭式可以。"""
-    tau_zero = 0.5 + math.sqrt(3.0) / 4.0   # s = 2tau-1 = sqrt(3)/2 -> s^2 = 3/4
+    tau_zero = 0.5 + math.sqrt(3.0) / 4.0  # s = 2tau-1 = sqrt(3)/2 -> s^2 = 3/4
     assert spurious_slip_coefficient(tau_zero) == pytest.approx(0.0, abs=1e-12)
     assert spurious_slip_coefficient(0.6) * spurious_slip_coefficient(1.2) < 0.0
 
@@ -85,8 +85,9 @@ def test_kappa_changes_sign_across_tau():
 def test_bias_is_linear_in_force():
     """偏置对力是线性的：u_wall/g 与 g 无关（1e-4 相对），故是格式伪迹不是 Ma^2 误差。"""
     a = probe_parabola_residual(_run(17, 0.0, False))["offset_over_g"]
-    r = channel_poiseuille_2nd(0.0, ny=17, tau=TAU, g=4e-5, steps=60000, tol=1e-11,
-                               correction=False)
+    r = channel_poiseuille_2nd(
+        0.0, ny=17, tau=TAU, g=4e-5, steps=60000, tol=1e-11, correction=False
+    )
     b = probe_parabola_residual(r)["offset_over_g"]
     assert b == pytest.approx(a, rel=1e-4)
 
@@ -171,7 +172,7 @@ def test_C3_convergence_order_bias_removed():
         bt = slip_law_theory(0.2, NU)
         cs.append((_inv(ny, 0.2, False)["b"] - bt) * H)
         errs_fix.append(abs(_inv(ny, 0.2, True)["b"] - bt))
-    assert cs[0] == pytest.approx(cs[1], rel=5e-3)      # 基线：常值 c（O(1/H) 偏置）
+    assert cs[0] == pytest.approx(cs[1], rel=5e-3)  # 基线：常值 c（O(1/H) 偏置）
     assert max(errs_fix) < 1e-4
 
 
@@ -209,12 +210,8 @@ def test_C5_sigma1_pure_specular():
     r = _run(33, 1.0, True)
     du = np.gradient(np.asarray(r.u), np.asarray(r.coord))
     assert np.max(np.abs(du)) / max(np.max(np.abs(r.u)), 1e-30) < 1e-3
-    row_uncorr = corrected_mixed_wall_row(
-        np.ones((9, 5)), 1.0, 1, False, delta_vec=(1e-5, 0.0)
-    )
-    row_plain = corrected_mixed_wall_row(
-        np.ones((9, 5)), 1.0, 1, False, delta_vec=(0.0, 0.0)
-    )
+    row_uncorr = corrected_mixed_wall_row(np.ones((9, 5)), 1.0, 1, False, delta_vec=(1e-5, 0.0))
+    row_plain = corrected_mixed_wall_row(np.ones((9, 5)), 1.0, 1, False, delta_vec=(0.0, 0.0))
     assert np.allclose(row_uncorr, row_plain)
 
 
@@ -251,6 +248,7 @@ def test_oblique_force_tangential_only():
     from tensorlbm.boundary.partial_slip_second_order import (
         corrected_mixed_wall_row as row,
     )
+
     f = np.random.default_rng(1).random((9, 5)) + 0.1
     a = row(f, 0.2, 1, False, (2e-5, 1e-5)) - row(f, 0.2, 1, False, (0.0, 0.0))
     b = row(f, 0.2, 1, False, (2e-5, 0.0)) - row(f, 0.2, 1, False, (0.0, 0.0))
@@ -286,7 +284,9 @@ def test_C6_grid_artifact():
     """C6：读取 H=32/64/128 大网格产物（runs/p247w1_n10_c6_grid.json）做判据校验。"""
     path = Path(__file__).resolve().parents[1] / "artifacts" / "p247w1_n10_c6_grid.json"
     if not path.exists():
-        pytest.skip("C6 大网格产物缺失（由 development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py 生成）")
+        pytest.skip(
+            "C6 大网格产物缺失（由 development/verification/p247w1_n10_partial_slip/p247w1_n10_c6_grid.py 生成）"
+        )
     data = json.loads(path.read_text())
     S = data["summary"]
     for row in data["rows"]:

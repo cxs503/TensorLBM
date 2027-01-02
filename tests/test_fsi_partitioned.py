@@ -20,11 +20,11 @@ import numpy as np
 import pytest
 
 from tensorlbm.fsi_partitioned import (
+    IQNILS,
     AddedMassModel1D,
     AitkenRatio,
     AitkenRelaxation,
     ConstantRelaxation,
-    IQNILS,
     added_mass_from_channel,
     analytic_convergence_factor,
     beta_critical,
@@ -134,7 +134,9 @@ def test_beta_critical_scales_with_dt_through_newmark_mass():
     """The boundary is set by the *effective* mass M_eff = m_s + c g dt + k b dt^2."""
     dt, c, k, m_s = 0.01, 0.0, 0.0, 2.0
     model = AddedMassModel1D(m_struct=m_s, m_added=m_s, damping=c, stiffness=k)
-    rho_num, _, _ = measure_contraction_1d(model, dt=dt, variant="explicit", n_iter=30, skip=3, window=10)
+    rho_num, _, _ = measure_contraction_1d(
+        model, dt=dt, variant="explicit", n_iter=30, skip=3, window=10
+    )
     assert rho_num == pytest.approx(1.0, rel=1e-6)
 
 
@@ -219,7 +221,13 @@ def test_aitken_recovers_optimal_relaxation_in_band():
     for beta in (0.25, 0.5, 1.0, 2.0):
         model = AddedMassModel1D(m_struct=1.0, m_added=beta)
         rho, res, oms = measure_contraction_1d(
-            model, dt=0.01, variant="explicit", accelerator=AitkenRelaxation(), n_iter=20, skip=1, window=4
+            model,
+            dt=0.01,
+            variant="explicit",
+            accelerator=AitkenRelaxation(),
+            n_iter=20,
+            skip=1,
+            window=4,
         )
         omega = oms[1]  # value obtained after the first secant update
         assert omega == pytest.approx(optimal_relaxation(beta), rel=1e-9)
@@ -234,7 +242,13 @@ def test_aitken_ratio_form_is_documented_as_non_optimal():
     beta = 0.25
     model = AddedMassModel1D(m_struct=1.0, m_added=beta)
     rho_std, _, oms_std = measure_contraction_1d(
-        model, dt=0.01, variant="explicit", accelerator=AitkenRelaxation(), n_iter=20, skip=1, window=4
+        model,
+        dt=0.01,
+        variant="explicit",
+        accelerator=AitkenRelaxation(),
+        n_iter=20,
+        skip=1,
+        window=4,
     )
     rho_ratio, _, oms_ratio = measure_contraction_1d(
         model, dt=0.01, variant="explicit", accelerator=AitkenRatio(), n_iter=20, skip=1, window=4
@@ -297,7 +311,13 @@ def test_wet_mass_variant_biases_fixed_point_but_converges():
     model = AddedMassModel1D(m_struct=m_s, m_added=m_a)
     f_ext = 0.4
     wet = solve_partitioned_1d(
-        model, n_steps=1, dt=0.01, variant="wet_mass", tol=1e-12, max_iter=2000, forcing=lambda t: f_ext
+        model,
+        n_steps=1,
+        dt=0.01,
+        variant="wet_mass",
+        tol=1e-12,
+        max_iter=2000,
+        forcing=lambda t: f_ext,
     )
     a_wet = wet.acceleration[0]
     assert a_wet == pytest.approx(f_ext / (m_s + 2.0 * m_a), rel=1e-6)
@@ -341,6 +361,7 @@ def test_input_validation():
         solve_partitioned_1d(AddedMassModel1D(1.0, 1.0), n_steps=0, dt=0.01)
     with pytest.raises(ValueError):
         theta_split_rho(1.0, 1.5)
+
 
 # ---------------------------------------------------------------------------
 # Audit chain of the flow-side probes (C5 evidence grade)

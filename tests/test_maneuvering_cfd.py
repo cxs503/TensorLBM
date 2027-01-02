@@ -19,10 +19,11 @@ import math
 import pytest
 import torch
 
+import tensorlbm.maneuvering_cfd as mc
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d
 from tensorlbm.maneuvering_cfd import (
-    HullFlowConfig,
     KCS_MODEL_SCALE,
+    HullFlowConfig,
     body_axes_from_lattice,
     bounce_back_and_force,
     control_volume_momentum_balance,
@@ -39,7 +40,6 @@ from tensorlbm.maneuvering_cfd import (
     to_prime,
 )
 from tensorlbm.obstacles import compute_obstacle_forces_3d
-import tensorlbm.maneuvering_cfd as mc
 
 
 # --------------------------------------------------------------------------- #
@@ -151,16 +151,14 @@ def _short_drift_run(yaw_deg: float, steps: int = 260):
     # Array indices 0..25 are reflected about 12.5. Keep the original
     # positive-yaw run and reflect both the hull and the moment reference.
     cy = 13.0 if yaw_deg > 0 else shape[1] - 1 - 13.0
-    hull = kcs_hull_mask(
-        shape, length_cells=44.0, midship=(35.0, cy), keel_z=4.5, yaw_deg=yaw_deg
-    )
+    hull = kcs_hull_mask(shape, length_cells=44.0, midship=(35.0, cy), keel_z=4.5, yaw_deg=yaw_deg)
     cfg = HullFlowConfig(
         shape=shape,
         mask=hull.mask,
         u_in=0.06,
         tau=0.6,
         steps=steps,
-        converge_window=10_000,   # never early-stop: keeps the test short
+        converge_window=10_000,  # never early-stop: keeps the test short
         midship=(35.0, cy),
         keel_z=4.5,
     )
@@ -176,9 +174,12 @@ def test_short_lbm_drift_is_antisymmetric_in_beta():
     momentum-exchange force and yaw moment) at a size that fits a fast test.
     """
     shape = (14, 26, 70)
+
     def mask(beta, cy):
-        return kcs_hull_mask(shape, length_cells=44.0, midship=(35.0, cy),
-                             keel_z=4.5, yaw_deg=beta).mask
+        return kcs_hull_mask(
+            shape, length_cells=44.0, midship=(35.0, cy), keel_z=4.5, yaw_deg=beta
+        ).mask
+
     assert torch.equal(mask(10, 13.0).flip(1), mask(-10, 12.0))
     plus = _short_drift_run(+10.0)
     minus = _short_drift_run(-10.0)
@@ -229,9 +230,7 @@ def test_static_drift_fit_recovers_polynomial():
 def test_identification_rejects_degenerate_sweeps():
     with pytest.raises(ValueError):
         identify_static_drift([])
-    zero_rudder = [
-        {"delta_deg": 0.0, "X_prime": 0.0, "Y_prime": 0.0, "N_prime": 0.0}
-    ]
+    zero_rudder = [{"delta_deg": 0.0, "X_prime": 0.0, "Y_prime": 0.0, "N_prime": 0.0}]
     with pytest.raises(ValueError):
         identify_rudder(zero_rudder)
     zero_circular = [{"r_prime": 0.0, "X_prime": 0.0, "Y_prime": 0.0, "N_prime": 0.0}]

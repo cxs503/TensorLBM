@@ -19,7 +19,6 @@ regression guard for the numbers quoted in
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -86,8 +85,9 @@ def _closed_loop(steps: int, *, defect: str = "none", gravity: float = 8e-5):
             inventory_reconciliation_ledger=stage_ledger,
         )
         if previous_flags is not None:
-            mass, fill = refill_ablation(previous_flags, flags, mass, fill,
-                                         include_demotion=defect == "refill_off_all")
+            mass, fill = refill_ablation(
+                previous_flags, flags, mass, fill, include_demotion=defect == "refill_off_all"
+            )
         closure.record_step(
             stage_ledger["stage_deltas"],
             stage_ledger["observed_total_liquid_inventory_delta"],
@@ -162,13 +162,19 @@ def test_quiet_mask_excludes_conversion_steps():
     """Quiet statistics ignore the steps on which a conversion happened."""
     ledger = ClosureLedger(3)
     ledger.set_initial(1000.0)
-    ledger.record_step({"after_mass_exchange": {"total_liquid_inventory": 1e-4}}, observed_delta=1e-4)
     ledger.record_step(
-        {"after_mass_exchange": {"total_liquid_inventory": 1e-4},
-         "after_topology_conversion": {"total_liquid_inventory": 1.0}},
+        {"after_mass_exchange": {"total_liquid_inventory": 1e-4}}, observed_delta=1e-4
+    )
+    ledger.record_step(
+        {
+            "after_mass_exchange": {"total_liquid_inventory": 1e-4},
+            "after_topology_conversion": {"total_liquid_inventory": 1.0},
+        },
         observed_delta=1.0 + 1e-4,
     )
-    ledger.record_step({"after_mass_exchange": {"total_liquid_inventory": 2e-6}}, observed_delta=2e-6)
+    ledger.record_step(
+        {"after_mass_exchange": {"total_liquid_inventory": 2e-6}}, observed_delta=2e-6
+    )
     summary = ledger.summary()
     assert summary["quiet_steps"] == 2
     assert summary["exchange_quiet_max_abs_step_delta"] == pytest.approx(1e-4)

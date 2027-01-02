@@ -44,8 +44,14 @@ def test_all_schedules_agree_to_machine_precision() -> None:
     for mode in MF_LBM_MODES:
         for lanes in ("split", "shared"):
             res = run_mf_virtual_case(
-                full, mode=mode, world_size=4, n_steps=5, model=MODEL,
-                collide_fn=collide, strip_width=2, strip_lanes=lanes,
+                full,
+                mode=mode,
+                world_size=4,
+                n_steps=5,
+                model=MODEL,
+                collide_fn=collide,
+                strip_width=2,
+                strip_lanes=lanes,
             )
             fields[(mode, lanes)] = torch.cat(res["final"], dim=-1)
             assert res["max_abs_error"] <= 1e-12, (mode, lanes, res["max_abs_error"])
@@ -60,8 +66,14 @@ def test_split_lanes_never_slower_than_shared() -> None:
     times = {}
     for lanes in ("split", "shared"):
         res = run_mf_virtual_case(
-            full, mode="gpu_order", world_size=4, n_steps=5, model=MODEL,
-            collide_fn=collide, strip_width=1, strip_lanes=lanes,
+            full,
+            mode="gpu_order",
+            world_size=4,
+            n_steps=5,
+            model=MODEL,
+            collide_fn=collide,
+            strip_width=1,
+            strip_lanes=lanes,
         )
         times[lanes] = res["clock_us"]
     assert times["split"] <= times["shared"] + 1e-9
@@ -73,8 +85,14 @@ def test_overlap_hides_half_the_exposed_exchange() -> None:
     rows = {}
     for mode in ("blocking", "cpu_order", "gpu_order"):
         rows[mode] = run_mf_virtual_case(
-            full, mode=mode, world_size=4, n_steps=5, model=MODEL,
-            collide_fn=collide, strip_width=1, strip_lanes="split",
+            full,
+            mode=mode,
+            world_size=4,
+            n_steps=5,
+            model=MODEL,
+            collide_fn=collide,
+            strip_width=1,
+            strip_lanes="split",
         )
     exposed = rows["blocking"]["clock_us"] - rows["blocking"]["compute_us"]
     assert exposed > 0.0

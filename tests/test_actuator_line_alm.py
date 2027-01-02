@@ -284,9 +284,7 @@ def test_apply_actuator_line_forces_wrapper_matches_smearer():
 
 def test_trilinear_sample_reproduces_linear_field():
     nz, ny, nx = 8, 9, 10
-    zz, yy, xx = np.meshgrid(
-        np.arange(nz), np.arange(ny), np.arange(nx), indexing="ij"
-    )
+    zz, yy, xx = np.meshgrid(np.arange(nz), np.arange(ny), np.arange(nx), indexing="ij")
     field = 2.0 * xx + 3.0 * yy - 1.5 * zz + 0.5
     zq = np.array([2.3, 4.7])
     yq = np.array([3.1, 5.6])
@@ -340,8 +338,12 @@ def test_blade_element_angles_are_physical():
 def test_blade_element_forces_scale_with_tip_speed():
     geom = BladeGeometry(diameter=32.0)
     ux, uy, uz = _uniform_field(80, 80, 96, 0.024)
-    slow = blade_element_forces(ux, uy, uz, geom, omega=2 * math.pi * 0.0010, psi=0.0, center=(40, 40, 32))
-    fast = blade_element_forces(ux, uy, uz, geom, omega=2 * math.pi * 0.0020, psi=0.0, center=(40, 40, 32))
+    slow = blade_element_forces(
+        ux, uy, uz, geom, omega=2 * math.pi * 0.0010, psi=0.0, center=(40, 40, 32)
+    )
+    fast = blade_element_forces(
+        ux, uy, uz, geom, omega=2 * math.pi * 0.0020, psi=0.0, center=(40, 40, 32)
+    )
     assert fast["thrust_on_blade"] > slow["thrust_on_blade"]
 
 
@@ -355,6 +357,7 @@ def test_blade_element_marker_count_and_positions():
     radial = np.hypot(loads["points"][:, 0] - 40.0, loads["points"][:, 1] - 40.0)
     assert radial.max() <= 0.5 * geom.diameter + 1e-9
     assert radial.min() >= geom.hub_radius
+
 
 # ---------------------------------------------------------------------------
 # lattice coupling: closed-box momentum budget and a smoke run of the runner

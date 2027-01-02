@@ -17,12 +17,12 @@ import torch
 from tensorlbm.conjugate_thermal import (
     C5,
     C9,
+    DDF2D,
     OPP5,
     OPP9,
     W5,
     W9,
     Conduction2D,
-    DDF2D,
     bilinear_sample,
     cavity_natural_convection,
     channel_nusselt_fully_developed,
@@ -105,8 +105,8 @@ def test_shifted_matches_indexing():
     # out[y, x] = a[y + cy, x + cx] with cx = -1, cy = 1
     assert out[0, 1] == pytest.approx(float(a[1, 0]))
     assert out[1, 2] == pytest.approx(float(a[2, 1]))
-    assert out[0, 0] == pytest.approx(-99.0)   # x - 1 out of range
-    assert out[2, 3] == pytest.approx(-99.0)   # y + 1 out of range
+    assert out[0, 0] == pytest.approx(-99.0)  # x - 1 out of range
+    assert out[2, 3] == pytest.approx(-99.0)  # y + 1 out of range
 
 
 # ---------------------------------------------------------------------------
@@ -209,7 +209,7 @@ def test_thermal_diffusivity_matches_analytic():
     a0 = amp()
     d.step(2000)
     a1 = amp()
-    alpha_eff = math.log(a0 / a1) / 2000 / k ** 2
+    alpha_eff = math.log(a0 / a1) / 2000 / k**2
     assert alpha_eff == pytest.approx(alpha, rel=0.01)
 
 
@@ -232,7 +232,7 @@ def test_kinematic_viscosity_matches_analytic():
     a0 = amp()
     d.step(1500)
     a1 = amp()
-    nu_eff = math.log(a0 / a1) / 1500 / (2 * k ** 2)
+    nu_eff = math.log(a0 / a1) / 1500 / (2 * k**2)
     assert nu_eff == pytest.approx(nu, rel=0.02)
 
 
@@ -251,8 +251,8 @@ def test_periodic_domain_conserves_energy():
 
 def test_solid_slab_conduction_linear():
     s = Conduction2D(11, 8, alpha=0.05)
-    s.add_link(3, row=10, T=1.0)   # interface half a cell above row 10
-    s.add_link(4, row=1, T=0.0)    # cold wall half a cell below row 1
+    s.add_link(3, row=10, T=1.0)  # interface half a cell above row 10
+    s.add_link(4, row=1, T=0.0)  # cold wall half a cell below row 1
     s.init_uniform(0.5)
     s.step(8000)
     T = s.macroscopic()[:, 4]
@@ -262,7 +262,7 @@ def test_solid_slab_conduction_linear():
 
 def test_conduction_adiabatic_link_zero_flux():
     s = Conduction2D(8, 6, alpha=0.05)
-    s.add_link(3, row=0, T=0.5)     # adiabatic top (reflection)
+    s.add_link(3, row=0, T=0.5)  # adiabatic top (reflection)
     s.add_link(4, row=7, T=0.5)
     s.init_uniform(0.5)
     s.step(500)
@@ -326,38 +326,35 @@ def test_fully_developed_channel_nusselt():
 # Case runners (smoke, small settings)
 # ---------------------------------------------------------------------------
 def test_cavity_smoke_finite_and_balanced():
-    r = cavity_natural_convection(ra=1e4, n=20, nsteps=3000, check_every=500,
-                                  dtype=torch.float32)
+    r = cavity_natural_convection(ra=1e4, n=20, nsteps=3000, check_every=500, dtype=torch.float32)
     assert math.isfinite(r["nu_hot"]) and r["nu_hot"] > 1.0
     assert r["energy_balance_rel"] < 1e-2
     assert r["fields"]["T"].shape == (20, 20)
 
 
 def test_cylinder_smoke_positive_nusselt():
-    r = cylinder_forced_convection(re=40.0, n_d=8, nsteps=1200, check_every=200,
-                                   tol=0.0, dtype=torch.float32)
+    r = cylinder_forced_convection(
+        re=40.0, n_d=8, nsteps=1200, check_every=200, tol=0.0, dtype=torch.float32
+    )
     assert 0.5 < r["nu_mean"] < 20.0
     assert r["nu_front"] > r["nu_rear"]  # stagnation point transfers most heat
     assert r["n_wall_links"] > 0
 
 
 def test_conjugate_interface_flux_conservation_machine_precision():
-    r = conjugate_channel(hf=10, ts=5, length=48, nsteps=1500, check_every=250,
-                          dtype=torch.float64)
+    r = conjugate_channel(hf=10, ts=5, length=48, nsteps=1500, check_every=250, dtype=torch.float64)
     assert r["resid_interface"] < 1e-12
     assert r["dev_center_max"] < 0.5  # not yet steady, but physically bounded
 
 
 def test_conjugate_steady_center_temperature_within_network():
-    r = conjugate_channel(hf=12, ts=6, length=96, nsteps=6000, check_every=500,
-                          dtype=torch.float32)
+    r = conjugate_channel(hf=12, ts=6, length=96, nsteps=6000, check_every=500, dtype=torch.float32)
     assert r["dev_center_tail"] < 0.05
     assert r["T_center"][-2] < r["T_bulk"][-2] < 1.0
 
 
 def test_rayleigh_growth_rate_smoke():
-    r = rayleigh_growth_rate(ra=2500.0, n=20, nsteps=2000, sample_every=100,
-                             dtype=torch.float32)
+    r = rayleigh_growth_rate(ra=2500.0, n=20, nsteps=2000, sample_every=100, dtype=torch.float32)
     assert math.isfinite(r["sigma"])
     assert r["e_max"] > 0.0
 
@@ -366,8 +363,6 @@ def test_rayleigh_growth_rate_amplitude_is_resolved():
     """Strongly subcritical decays; strongly supercritical saturates at a finite
     amplitude.  The *amplitude* is the robust discriminator - the rate itself is
     only resolved for large distances from the threshold."""
-    sub = rayleigh_growth_rate(ra=200.0, n=16, nsteps=900, sample_every=100,
-                               dtype=torch.float32)
-    sup = rayleigh_growth_rate(ra=6000.0, n=16, nsteps=900, sample_every=100,
-                               dtype=torch.float32)
+    sub = rayleigh_growth_rate(ra=200.0, n=16, nsteps=900, sample_every=100, dtype=torch.float32)
+    sup = rayleigh_growth_rate(ra=6000.0, n=16, nsteps=900, sample_every=100, dtype=torch.float32)
     assert sup["e_max"] > 10.0 * sub["e_max"]

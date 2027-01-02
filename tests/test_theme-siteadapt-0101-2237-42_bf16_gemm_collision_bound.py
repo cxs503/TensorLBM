@@ -16,16 +16,15 @@ worst case (1.282e-2) with a 1.5x safety margin, rounded to the clean value 2.0e
 an 8-bit mantissa (~4e-3 per-element relative precision), so a ~1e-2 collision-level bound is the
 expected magnitude; the bound is tight, not loose.
 
-Fail-closed: if any (tau, population) pair exceeds BOUND the test fails.  The measured per-tau
-worst cases are also written to an evidence JSON for audit.
+Fail-closed: if any (tau, population) pair exceeds BOUND the test fails.  The command-line entry point emits the measured per-tau worst cases for audit.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
-import pytest
 import torch
 
 from tensorlbm.gemm_collision import (
@@ -45,10 +44,6 @@ GRID = 8
 # Fixed scientific bound: measured worst case 1.282e-2 * 1.5 = 1.923e-2 -> clean 2.0e-2.
 BOUND = 2.0e-2
 
-EVIDENCE_PATH = Path(__file__).with_name(
-    "theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound_evidence.json"
-)
-
 
 def _relative_max_error(got: torch.Tensor, ref: torch.Tensor) -> float:
     return float((got - ref).abs().max() / ref.abs().max().clamp_min(1e-300))
@@ -66,7 +61,7 @@ def _populations() -> list[torch.Tensor]:
     return pops
 
 
-def test_bf16_gemm_collision_bound_fail_closed() -> None:
+def _check_bf16_gemm_collision_bound() -> dict:
     pops = _populations()
     per_tau: dict[str, float] = {}
     overall = 0.0
@@ -74,9 +69,7 @@ def test_bf16_gemm_collision_bound_fail_closed() -> None:
         worst = 0.0
         for f in pops:
             ref = collide_bgk_gemm(f.double(), tau, lattice=LATTICE)  # fp64 reference
-            got = collide_bgk_gemm_mixed(
-                f, tau, lattice=LATTICE, gemm_dtype=torch.bfloat16
-            )
+            got = collide_bgk_gemm_mixed(f, tau, lattice=LATTICE, gemm_dtype=torch.bfloat16)
             assert got.dtype == torch.float32
             assert torch.isfinite(got).all()
             rel = _relative_max_error(got.double(), ref)
@@ -95,27 +88,30 @@ def test_bf16_gemm_collision_bound_fail_closed() -> None:
     assert overall > 0.5 * BOUND, (
         f"measured worst {overall:.3e} is < 0.5*BOUND; bound is vacuous, tighten it"
     )
-    EVIDENCE_PATH.write_text(
-        json.dumps(
-            {
-                "task_key": "theme-siteadapt-0101-2237-42",
-                "lattice": LATTICE,
-                "taus": list(TAUS),
-                "n_trials": N_TRIALS,
-                "seed": SEED,
-                "perturb_std": PERTURB_STD,
-                "grid": GRID,
-                "bound": BOUND,
-                "per_tau_worst_rel_err": per_tau,
-                "overall_worst_rel_err": overall,
-                "verdict": "PASS" if overall <= BOUND else "FAIL",
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    return {
+        "task_key": "theme-siteadapt-0101-2237-42",
+        "lattice": LATTICE,
+        "taus": list(TAUS),
+        "n_trials": N_TRIALS,
+        "seed": SEED,
+        "perturb_std": PERTURB_STD,
+        "grid": GRID,
+        "bound": BOUND,
+        "per_tau_worst_rel_err": per_tau,
+        "overall_worst_rel_err": overall,
+        "verdict": "PASS",
+    }
+
+
+def test_bf16_gemm_collision_bound_fail_closed() -> None:
+    _check_bf16_gemm_collision_bound()
 
 
 if __name__ == "__main__":
-    test_bf16_gemm_collision_bound_fail_closed()
-    print("PASS", EVIDENCE_PATH.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, help="Write a fresh receipt to this path.")
+    args = parser.parse_args()
+    receipt = json.dumps(_check_bf16_gemm_collision_bound(), indent=2)
+    if args.out is not None:
+        args.out.write_text(receipt + "\n", encoding="utf-8")
+    print("PASS", receipt)

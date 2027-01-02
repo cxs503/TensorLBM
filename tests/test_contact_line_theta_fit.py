@@ -113,9 +113,9 @@ class TestCircleFit:
             fit = circle_fit(
                 torch.stack(
                     [
-                        R * torch.sin(torch.linspace(0.2, math.pi - 0.2, 120))
-                        + 30.0,
-                        yw + R * math.cos(th)
+                        R * torch.sin(torch.linspace(0.2, math.pi - 0.2, 120)) + 30.0,
+                        yw
+                        + R * math.cos(th)
                         + R * torch.cos(torch.linspace(0.2, math.pi - 0.2, 120)),
                     ],
                     dim=1,

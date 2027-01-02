@@ -41,13 +41,13 @@ A = _load_module()
 # ---------------------------------------------------------------- 1. 参考解
 def test_lambda_identity_and_value():
     lam = A.kovasznay_lambda(40.0)
-    assert abs(lam * lam - 40.0 * lam - 4 * math.pi ** 2) < 1e-10
+    assert abs(lam * lam - 40.0 * lam - 4 * math.pi**2) < 1e-10
     assert lam == pytest.approx(-0.9637405441957689, abs=1e-12)
 
 
 def test_lambda_task_statement_is_wrong():
     """任务书写 "Re=40 时 λ≈−0.5"；λ=−0.5 实际对应 Re≈79.46（不是 40）。"""
-    re_at_half = -(4 * math.pi ** 2 + 0.25) / (-0.5)
+    re_at_half = -(4 * math.pi**2 + 0.25) / (-0.5)
     assert re_at_half == pytest.approx(79.4568, abs=1e-3)
     assert abs(A.kovasznay_lambda(40.0) + 0.5) > 0.4
 

@@ -25,10 +25,10 @@ from tensorlbm.ice_roughness import forcing_audit as fa
 from tensorlbm.ice_roughness import regime_law as rl
 from tensorlbm.ice_roughness import sweep as sw
 
-
 # --------------------------------------------------------------------------
 # engine provenance
 # --------------------------------------------------------------------------
+
 
 def test_variants_differ_only_where_intended():
     head = fa.native_source("fixed")
@@ -56,6 +56,7 @@ def test_variants_differ_only_where_intended():
 # closed-form defect signature
 # --------------------------------------------------------------------------
 
+
 def test_drive_factor_limits_and_monotonicity():
     tau = np.linspace(0.5002, 40.0, 400)
     d = np.array([fa.drive_factor(float(t)) for t in tau])
@@ -81,6 +82,7 @@ def test_drive_factor_half_is_machine_precise():
 # --------------------------------------------------------------------------
 # engine-level anchor
 # --------------------------------------------------------------------------
+
 
 def _compiler_ready() -> bool:
     from tensorlbm.rough_channel3d_native import native_available
@@ -114,6 +116,7 @@ def test_laminar_anchor_separates_fixed_from_defect_engine():
 # verdict arithmetic
 # --------------------------------------------------------------------------
 
+
 def _synthetic_engine(k0: float, ks_values=(20.0, 45.0, 90.0), seeds=(1, 2)) -> dict:
     """Engine table shaped like ``forcing_audit.quantities`` output."""
     per_seed = []
@@ -132,8 +135,16 @@ def _synthetic_engine(k0: float, ks_values=(20.0, 45.0, 90.0), seeds=(1, 2)) -> 
                 "cf_ratio_lbm": (u_smooth / (u_smooth - d_u)) ** 2,
             }
         per_seed.append({"seed": seed, "k0": float(k0), "points": points})
-    downstream = [{"seed": s, "C_w": 6.0e-3, "ice_water_drag_Pa": 0.5,
-                   "drift_speed_m_s": 0.1, "drift_angle_deg": 25.0} for s in seeds]
+    downstream = [
+        {
+            "seed": s,
+            "C_w": 6.0e-3,
+            "ice_water_drag_Pa": 0.5,
+            "drift_speed_m_s": 0.1,
+            "drift_angle_deg": 25.0,
+        }
+        for s in seeds
+    ]
     return {"per_seed": per_seed, "downstream": downstream}
 
 
@@ -168,6 +179,7 @@ def test_contamination_needs_both_engines():
 # quantity pipeline on records alone
 # --------------------------------------------------------------------------
 
+
 def _synthetic_records(tmp_path, *, k0: float, variant: str, seed: int = 7):
     """Write the record files a real run would produce (aggregation must not
     need a live engine)."""
@@ -176,30 +188,53 @@ def _synthetic_records(tmp_path, *, k0: float, variant: str, seed: int = 7):
     ks_values = (20.0, 45.0, 90.0)
     written = {}
     for ks in ks_values:
-        case = sw.Case(case_id=sw._case_id(ks, 5.0), ks_plus_target=ks,
-                       lambda_over_ks=5.0, profile="smoke", seed=seed)
+        case = sw.Case(
+            case_id=sw._case_id(ks, 5.0),
+            ks_plus_target=ks,
+            lambda_over_ks=5.0,
+            profile="smoke",
+            seed=seed,
+        )
         d_u = float(rl.delta_u_plus(ks, k0))
         cf_smooth = rl.cf_channel_smooth_reference(case.re_tau)
         u_smooth = math.sqrt(2.0 / cf_smooth)
         rec = {
-            "case": case.to_json(), "re_tau": case.re_tau, "cf_smooth": cf_smooth,
+            "case": case.to_json(),
+            "re_tau": case.re_tau,
+            "cf_smooth": cf_smooth,
             "cf": cf_smooth * (u_smooth / (u_smooth - d_u)) ** 2,
-            "u_plus_bulk": u_smooth - d_u, "ks_plus": ks,
-            "log_fit": {"b": float(rl.B_SMOOTH) - d_u}, "log_window": {"n_points": 5},
+            "u_plus_bulk": u_smooth - d_u,
+            "ks_plus": ks,
+            "log_fit": {"b": float(rl.B_SMOOTH) - d_u},
+            "log_window": {"n_points": 5},
         }
         stem = fa.case_record_id(case, variant)
         (tmp_path / f"{stem}.json").write_text(json.dumps(rec))
         written[stem] = rec
     # one smooth baseline per Re_tau
     for ks in ks_values:
-        rough = sw.Case(case_id="", ks_plus_target=ks, lambda_over_ks=5.0, profile="smoke", seed=seed)
+        rough = sw.Case(
+            case_id="", ks_plus_target=ks, lambda_over_ks=5.0, profile="smoke", seed=seed
+        )
         rt = round(rough.re_tau, 3)
-        case = sw.Case(case_id=f"smooth_re{rt:g}", ks_plus_target=rt, lambda_over_ks=1.0,
-                       profile="smoke", kind="smooth", seed=seed)
+        case = sw.Case(
+            case_id=f"smooth_re{rt:g}",
+            ks_plus_target=rt,
+            lambda_over_ks=1.0,
+            profile="smoke",
+            kind="smooth",
+            seed=seed,
+        )
         cf = rl.cf_channel_smooth_reference(rt)
-        rec = {"case": case.to_json(), "re_tau": rt, "cf": cf,
-               "u_plus_bulk": math.sqrt(2.0 / cf), "ks_plus": 0.0,
-               "log_fit": {"b": float(rl.B_SMOOTH)}, "log_window": {"n_points": 0}}
+        rec = {
+            "case": case.to_json(),
+            "re_tau": rt,
+            "cf": cf,
+            "u_plus_bulk": math.sqrt(2.0 / cf),
+            "ks_plus": 0.0,
+            "log_fit": {"b": float(rl.B_SMOOTH)},
+            "log_window": {"n_points": 0},
+        }
         stem = fa.case_record_id(case, variant)
         (tmp_path / f"{stem}.json").write_text(json.dumps(rec))
         written[stem] = rec

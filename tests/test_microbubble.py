@@ -50,7 +50,6 @@ from tensorlbm.microbubble import (
     u_tau_ratio,
 )
 
-
 # ---------------------------------------------------------------------------
 # modified log law
 # ---------------------------------------------------------------------------
@@ -63,7 +62,8 @@ def test_clean_limit():
     assert b_eff(0.0) == pytest.approx(p.b_intercept)
     for yp in (30.0, 100.0, 500.0):
         assert float(u_plus(yp, 0.0)) == pytest.approx(
-            math.log(yp) / p.kappa + p.b_intercept, rel=1e-12)
+            math.log(yp) / p.kappa + p.b_intercept, rel=1e-12
+        )
     assert u_tau_ratio(0.0) == pytest.approx(1.0, rel=1e-9)
     assert drag_reduction(0.0) == pytest.approx(0.0, abs=1e-12)
 
@@ -94,18 +94,15 @@ def test_drag_reduction_monotone_and_bounded():
 def test_log_layer_average_recovers_uniform_case():
     """A uniform void fraction must give back kappa sqrt(1-alpha)."""
     for a in (0.1, 0.2, 0.3):
-        avg = log_layer_average(lambda _y: a, u_tau=0.05, nu=1.5e-5,
-                                delta=0.02)
-        assert avg["kappa_eff"] == pytest.approx(0.41 * math.sqrt(1.0 - a),
-                                                 rel=1e-6)
+        avg = log_layer_average(lambda _y: a, u_tau=0.05, nu=1.5e-5, delta=0.02)
+        assert avg["kappa_eff"] == pytest.approx(0.41 * math.sqrt(1.0 - a), rel=1e-6)
 
 
 # ---------------------------------------------------------------------------
 # void transport
 # ---------------------------------------------------------------------------
 
-LATTICE_CFG = TransportConfig(ny=64, H=32.0, D=0.2, v_sweep=0.00275,
-                              alpha_w=0.2)
+LATTICE_CFG = TransportConfig(ny=64, H=32.0, D=0.2, v_sweep=0.00275, alpha_w=0.2)
 
 
 def test_transport_closed_form_limits():
@@ -181,8 +178,7 @@ def test_lbm_two_layer_drag_reduction(alpha_layer, h_layer):
     lb = MixtureChannelLBM(cfg)
     lb.run(20000)
     dr_lbm = 1.0 - lb.G / base.G
-    ex = two_layer_drag_reduction(cfg.H, cfg.U_target, cfg.nu_liquid,
-                                 alpha_layer, h_layer)
+    ex = two_layer_drag_reduction(cfg.H, cfg.U_target, cfg.nu_liquid, alpha_layer, h_layer)
     assert dr_lbm == pytest.approx(ex["DR"], rel=0.05)
 
 
@@ -192,7 +188,7 @@ def test_two_layer_exact_zero_layer_is_poiseuille():
     u = ex["clean"]["u"]
     y = ex["clean"]["y"]
     H = 30.0
-    u_pois = 6.0 * 0.05 * y * (H - y) / H ** 2
+    u_pois = 6.0 * 0.05 * y * (H - y) / H**2
     assert np.max(np.abs(u - u_pois)) < 1e-3
 
 
@@ -203,16 +199,16 @@ def test_two_layer_exact_zero_layer_is_poiseuille():
 
 def test_bl_solver_reproduces_log_law():
     res = log_law_check(2000.0)
-    assert res["max_abs_error"] < 0.6      # in u+ units (~3 % of u+ ~ 17)
+    assert res["max_abs_error"] < 0.6  # in u+ units (~3 % of u+ ~ 17)
     assert res["mean_error"] == pytest.approx(0.0, abs=0.2)
 
 
 def test_bl_drag_reduction_monotone():
     dr = []
     for aw in (0.0, 0.1, 0.2, 0.3):
-        row = drag_reduction_re_theta(2000.0, alpha_w=aw,
-                                      alpha_of_y=(None if aw == 0 else
-                                                  (lambda y, a=aw: a)))
+        row = drag_reduction_re_theta(
+            2000.0, alpha_w=aw, alpha_of_y=(None if aw == 0 else (lambda y, a=aw: a))
+        )
         dr.append(row["DR_total"])
     assert dr[0] == 0.0
     assert np.all(np.diff(dr) > 0.0)
@@ -232,9 +228,9 @@ def test_two_routes_agree_within_model_gap():
 def test_boundary_layer_consistency():
     """A boundary layer thick enough to be turbulent reproduces Cf ~ 4.3e-3."""
     bl = boundary_layer(1.0, 0.30, 1.5e-5)
-    assert bl["y"][-1] * bl["u_tau"] / 1.5e-5 > 500.0     # turbulent delta+
-    assert 0.003 < bl["Cf"] < 0.006              # Cf = 0.00475 measured
-    assert 1000.0 < bl["Re_theta"] < 1600.0      # Re_theta = 1238 measured
+    assert bl["y"][-1] * bl["u_tau"] / 1.5e-5 > 500.0  # turbulent delta+
+    assert 0.003 < bl["Cf"] < 0.006  # Cf = 0.00475 measured
+    assert 1000.0 < bl["Re_theta"] < 1600.0  # Re_theta = 1238 measured
     assert np.all(np.diff(bl["u"]) > 0.0)
 
 
@@ -249,7 +245,7 @@ def test_compression_work_bounds():
     assert isothermal_work(op) < multistage_work(op)
     single = multistage_work(op, n_stages=1)
     triple = multistage_work(op, n_stages=3)
-    assert triple < single              # intercooling saves work
+    assert triple < single  # intercooling saves work
 
 
 def test_net_power_scaling():
@@ -260,8 +256,7 @@ def test_net_power_scaling():
     assert more_gas["net_power_density"] < base["net_power_density"]
     zero_gas = net_power(0.2, 10.0, tau, 0.0)
     assert zero_gas["compressor_power_density"] == pytest.approx(0.0)
-    assert zero_gas["net_power_density"] == pytest.approx(
-        zero_gas["saved_power_density"])
+    assert zero_gas["net_power_density"] == pytest.approx(zero_gas["saved_power_density"])
 
 
 def test_recirculation_recovers_gas_cost():
@@ -279,7 +274,7 @@ def test_profitability_threshold_algebra():
     assert 0.0 < thr["recirculation_min"] < 1.0
     assert thr["C_q_max"] == pytest.approx(thr["q_break_even"] / 10.0)
     cheap = profitability_threshold(10.0, 80.0, 0.2, 1e-3)
-    assert cheap["flow_ratio"] > 1.0            # same DR, ten times less gas
+    assert cheap["flow_ratio"] > 1.0  # same DR, ten times less gas
     rich = profitability_threshold(10.0, 80.0, 0.5, 1e-5)
     assert rich["flow_ratio"] > 1.0
     assert rich["recirculation_min"] == pytest.approx(0.0)

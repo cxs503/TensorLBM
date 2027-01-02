@@ -25,7 +25,9 @@ from tensorlbm import frazil_rheology as root
 from tensorlbm import frazil_suspension_rheology as rheo
 from tensorlbm.frazil_suspension_rheology import FrazilSuspensionRheologyError
 
-ARTIFACTS = Path(__file__).resolve().parents[1] / "artifacts" / "h2_frazil_rheology" / "campaign.json"
+ARTIFACTS = (
+    Path(__file__).resolve().parents[1] / "artifacts" / "h2_frazil_rheology" / "campaign.json"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -123,11 +125,11 @@ def test_effective_viscosity_power_law_exponent():
 
 def test_effective_viscosity_guards():
     with pytest.raises(FrazilSuspensionRheologyError):
-        rheo.effective_viscosity(0.6, 1.0)          # at the packed limit
+        rheo.effective_viscosity(0.6, 1.0)  # at the packed limit
     with pytest.raises(FrazilSuspensionRheologyError):
-        rheo.effective_viscosity(-1e-3, 1.0)        # negative fraction
+        rheo.effective_viscosity(-1e-3, 1.0)  # negative fraction
     with pytest.raises(FrazilSuspensionRheologyError):
-        rheo.effective_viscosity(0.1, -1.0)         # negative shear rate
+        rheo.effective_viscosity(0.1, -1.0)  # negative shear rate
     with pytest.raises(FrazilSuspensionRheologyError):
         rheo.effective_viscosity(0.1, 1.0, mu_water=0.0)
     with pytest.raises(FrazilSuspensionRheologyError):
@@ -269,8 +271,15 @@ def test_lbm_slurry_channel_matches_exact_solution(phi):
     rather than hidden by a loose tolerance.
     """
     out = rheo.slurry_channel_benchmark(
-        (phi,), H=12, nx=2, mu_water=1e-3, wall_viscosity_target=2e-2,
-        max_steps=6000, tol=1e-3, check_every=200, return_profiles=True,
+        (phi,),
+        H=12,
+        nx=2,
+        mu_water=1e-3,
+        wall_viscosity_target=2e-2,
+        max_steps=6000,
+        tol=1e-3,
+        check_every=200,
+        return_profiles=True,
     )
     row = out["rows"][0]
     assert row["ran"] is True

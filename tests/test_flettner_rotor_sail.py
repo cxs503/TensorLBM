@@ -126,10 +126,14 @@ def test_sheared_inflow_decays_thrust_and_disagrees_with_mean_formula():
 # Apparent wind and voyage energy bookkeeping
 # --------------------------------------------------------------------------- #
 def test_apparent_wind_head_and_beam_cases():
-    head_speed, head_angle = apparent_wind(v_ship=7.0, v_true_wind=5.0, wind_angle_rel_ship_deg=180.0)
+    head_speed, head_angle = apparent_wind(
+        v_ship=7.0, v_true_wind=5.0, wind_angle_rel_ship_deg=180.0
+    )
     assert head_speed == pytest.approx(12.0)  # true wind ahead, 180 deg off the bow
     assert head_angle == pytest.approx(0.0, abs=1e-9)
-    beam_speed, beam_angle = apparent_wind(v_ship=7.0, v_true_wind=5.0, wind_angle_rel_ship_deg=90.0)
+    beam_speed, beam_angle = apparent_wind(
+        v_ship=7.0, v_true_wind=5.0, wind_angle_rel_ship_deg=90.0
+    )
     assert beam_speed == pytest.approx(math.hypot(7.0, 5.0))
     assert beam_angle == pytest.approx(math.degrees(math.atan2(5.0, 7.0)))
 
@@ -156,7 +160,11 @@ def test_voyage_assessment_energy_balance():
     # net = gross - rotor drive power, all through the same SFOC / CO2 factor
     inp = rep["inputs"]
     expected = (
-        s["net_power_saving_kW"] * s["sea_hours_per_year"] * inp["sfoc_g_per_kwh"] / 1e6 * inp["co2_factor"]
+        s["net_power_saving_kW"]
+        * s["sea_hours_per_year"]
+        * inp["sfoc_g_per_kwh"]
+        / 1e6
+        * inp["co2_factor"]
     )
     assert s["co2_saved_t_per_year"] == pytest.approx(expected, rel=1e-9)
 
@@ -206,7 +214,7 @@ def test_artifact_laminar_alpha2_vs_literature():
     m = data["metrics"]
     ref = 2.29  # Mittal & Kumar (2003), Re=200, alpha=2
     err = abs(m["cl"][0] - ref) / ref
-    assert err < 0.05, f"CL={m['cl'][0]:.3f} vs {ref}: {err*100:.1f}%"
+    assert err < 0.05, f"CL={m['cl'][0]:.3f} vs {ref}: {err * 100:.1f}%"
 
 
 def test_artifact_control_volume_crosscheck():
@@ -215,4 +223,4 @@ def test_artifact_control_volume_crosscheck():
         pytest.skip("validation artifact not present in this checkout")
     m = data["metrics"]
     rel = abs(m["cl_cv"][0] - m["cl"][0]) / max(abs(m["cl"][0]), 1e-6)
-    assert rel < 0.10, f"wall vs control-volume CL differ by {rel*100:.1f}%"
+    assert rel < 0.10, f"wall vs control-volume CL differ by {rel * 100:.1f}%"

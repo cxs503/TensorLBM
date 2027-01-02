@@ -16,6 +16,7 @@ are locked here:
 The expensive recomputation is opt-in (``RB1708_RECOMPUTE=1``) so the default
 test stays a seconds-scale artefact check on a loaded control plane.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -85,10 +86,14 @@ def test_predeclared_unchanged_by_this_round():
     assert nx / ny == 2  # Gamma = 2  =>  kH = pi
 
 
-@pytest.mark.skipif(os.environ.get("RB1708_RECOMPUTE") != "1",
-                    reason="set RB1708_RECOMPUTE=1 to redo the ~75 s continuum control arm")
+@pytest.mark.skipif(
+    os.environ.get("RB1708_RECOMPUTE") != "1",
+    reason="set RB1708_RECOMPUTE=1 to redo the ~75 s continuum control arm",
+)
 def test_recompute_matches_artifact():
     drv = _driver()
     ctrl = drv.route_c_control()
     d = _load()
-    assert ctrl["Ra_c_richardson"] == pytest.approx(d["route_c_control"]["Ra_c_richardson"], rel=1e-9)
+    assert ctrl["Ra_c_richardson"] == pytest.approx(
+        d["route_c_control"]["Ra_c_richardson"], rel=1e-9
+    )

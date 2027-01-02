@@ -39,15 +39,13 @@ from pathlib import Path
 import torch
 
 from tensorlbm import gemm_collision
-from tensorlbm.d2q9 import C, W_EXACT
+from tensorlbm.d2q9 import W_EXACT, C
 from tensorlbm.solver import collide_bgk
 
 TASK_KEY = "theme-siteadapt-1231-0512-21"
 REL_TOL = 1e-10
 EVIDENCE_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "docs"
-    / f"{TASK_KEY}_gemm_vs_eager_evidence.json"
+    Path(__file__).resolve().parents[1] / "docs" / f"{TASK_KEY}_gemm_vs_eager_evidence.json"
 )
 
 _TAU_SWEEP = (0.6, 1.0, 2.0, 5.0)
@@ -84,14 +82,10 @@ def _feq_d2q9(rho: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
     w = torch.tensor(W_EXACT, dtype=torch.float64)
     cu = c @ u
     u2 = (u * u).sum(0)
-    return w[:, None] * (
-        rho[None, :] + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2[None, :]
-    )
+    return w[:, None] * (rho[None, :] + 3.0 * cu + 4.5 * cu * cu - 1.5 * u2[None, :])
 
 
-def _initial_field(
-    grid: tuple[int, int], u0: tuple[float, float], amp: float
-) -> torch.Tensor:
+def _initial_field(grid: tuple[int, int], u0: tuple[float, float], amp: float) -> torch.Tensor:
     """Perturbed-equilibrium D2Q9 populations, direction-first ``(9, ny, nx)`` fp64."""
     ny, nx = grid
     n = ny * nx
@@ -155,9 +149,7 @@ def _opposite_index() -> list[int]:
 
 def _solid_mask(grid, center, radius) -> torch.Tensor:
     ny, nx = grid
-    yy, xx = torch.meshgrid(
-        torch.arange(ny), torch.arange(nx), indexing="ij"
-    )
+    yy, xx = torch.meshgrid(torch.arange(ny), torch.arange(nx), indexing="ij")
     r2 = (yy - center[0]) ** 2 + (xx - center[1]) ** 2
     return r2 <= radius**2
 
@@ -244,21 +236,47 @@ def _collect_evidence() -> dict:
     me, px_e, py_e, ke_e = _mass_mom_energy(fe)
     mg, px_g, py_g, ke_g = _mass_mom_energy(fg)
     multi = {
-        "mass": {"eager": me, "gemm": mg, "rel_diff": _rel_diff(torch.tensor(me), torch.tensor(mg))},
-        "px": {"eager": px_e, "gemm": px_g, "rel_diff": _rel_diff(torch.tensor(px_e), torch.tensor(px_g))},
-        "py": {"eager": py_e, "gemm": py_g, "rel_diff": _rel_diff(torch.tensor(py_e), torch.tensor(py_g))},
-        "ke": {"eager": ke_e, "gemm": ke_g, "rel_diff": _rel_diff(torch.tensor(ke_e), torch.tensor(ke_g))},
+        "mass": {
+            "eager": me,
+            "gemm": mg,
+            "rel_diff": _rel_diff(torch.tensor(me), torch.tensor(mg)),
+        },
+        "px": {
+            "eager": px_e,
+            "gemm": px_g,
+            "rel_diff": _rel_diff(torch.tensor(px_e), torch.tensor(px_g)),
+        },
+        "py": {
+            "eager": py_e,
+            "gemm": py_g,
+            "rel_diff": _rel_diff(torch.tensor(py_e), torch.tensor(py_g)),
+        },
+        "ke": {
+            "eager": ke_e,
+            "gemm": ke_g,
+            "rel_diff": _rel_diff(torch.tensor(ke_e), torch.tensor(ke_g)),
+        },
     }
     multi_max = max(v["rel_diff"] for v in multi.values())
 
     # 3) cylinder C_D
     cd_e, fx_e = _run_cylinder(
-        _eager_collide, _CYL_GRID, _CYL_STEPS, _CYL_U0, _CYL_TAU,
-        _CYL_CENTER, _CYL_RADIUS,
+        _eager_collide,
+        _CYL_GRID,
+        _CYL_STEPS,
+        _CYL_U0,
+        _CYL_TAU,
+        _CYL_CENTER,
+        _CYL_RADIUS,
     )
     cd_g, fx_g = _run_cylinder(
-        _gemm_collide, _CYL_GRID, _CYL_STEPS, _CYL_U0, _CYL_TAU,
-        _CYL_CENTER, _CYL_RADIUS,
+        _gemm_collide,
+        _CYL_GRID,
+        _CYL_STEPS,
+        _CYL_U0,
+        _CYL_TAU,
+        _CYL_CENTER,
+        _CYL_RADIUS,
     )
     cyl = {
         "cd_eager": cd_e,
@@ -273,7 +291,12 @@ def _collect_evidence() -> dict:
         "task_key": TASK_KEY,
         "rel_tol": REL_TOL,
         "single_step": {"rows": single, "max_rel_diff": single_max},
-        "periodic_flow": {"steps": _STEPS, "grid": list(_GRID), "metrics": multi, "max_rel_diff": multi_max},
+        "periodic_flow": {
+            "steps": _STEPS,
+            "grid": list(_GRID),
+            "metrics": multi,
+            "max_rel_diff": multi_max,
+        },
         "cylinder": {
             "grid": list(_CYL_GRID),
             "steps": _CYL_STEPS,
@@ -282,7 +305,9 @@ def _collect_evidence() -> dict:
             "tau": _CYL_TAU,
             **cyl,
         },
-        "all_pass": (single_max <= REL_TOL) and (multi_max <= REL_TOL) and (cyl["cd_abs_diff"] <= REL_TOL),
+        "all_pass": (single_max <= REL_TOL)
+        and (multi_max <= REL_TOL)
+        and (cyl["cd_abs_diff"] <= REL_TOL),
     }
 
 

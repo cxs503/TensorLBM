@@ -35,9 +35,9 @@ from tensorlbm.oscillating_foil_criteria import (
 )
 from tensorlbm.oscillating_foil_lbm import (
     FoilMotion,
+    k_from_strouhal,
     naca0012_half_thickness,
     naca0012_markers,
-    k_from_strouhal,
     strouhal_from_k,
 )
 
@@ -214,9 +214,7 @@ def test_c1b_amplitude_scaling():
 def test_c2_efficiency_peak_detects_shift():
     ks = [0.5, 1.0, 1.5, 2.0]
     eta_th = [0.62, 0.66, 0.63, 0.58]
-    good = [
-        {"k": k, "eta": e, "theory": {"eta": e}} for k, e in zip(ks, eta_th, strict=True)
-    ]
+    good = [{"k": k, "eta": e, "theory": {"eta": e}} for k, e in zip(ks, eta_th, strict=True)]
     assert criterion_c2_efficiency_peak(good)["verdict"] == "PASS"
     shifted = [
         {"k": k, "eta": e, "theory": {"eta": t}}
@@ -235,9 +233,7 @@ def test_c3_degenerate_limits():
     z = {"C_T": 0.0, "C_P": 0.0}
     assert criterion_c3_degenerate_limits(analytic, z)["verdict"] == "PASS"
     assert (
-        criterion_c3_degenerate_limits({**analytic, "quasi_steady_rel_error": 0.1}, z)[
-            "verdict"
-        ]
+        criterion_c3_degenerate_limits({**analytic, "quasi_steady_rel_error": 0.1}, z)["verdict"]
         == "FAIL"
     )
     assert criterion_c3_degenerate_limits(analytic, {"C_T": 1e-3, "C_P": 0.0})["verdict"] == "FAIL"
@@ -251,10 +247,7 @@ def test_c4_energy_ledger():
 
 
 def test_c5_monotone_and_non_monotone():
-    mono = [
-        {"strouhal": st, "C_T": 0.2 * st, "C_T_cycle_std": 1e-4}
-        for st in (0.1, 0.2, 0.3, 0.4)
-    ]
+    mono = [{"strouhal": st, "C_T": 0.2 * st, "C_T_cycle_std": 1e-4} for st in (0.1, 0.2, 0.3, 0.4)]
     assert criterion_c5_strouhal_monotone(mono)["verdict"] == "PASS"
     bad = [
         {"strouhal": st, "C_T": c, "C_T_cycle_std": 1e-4}
@@ -294,8 +287,7 @@ def test_c7_negative_controls_pass_and_fail():
     assert criterion_c7_negative_controls(locked, ibm_off, flip, ref)["verdict"] == "PASS"
     # a sign error in the force integration flips the thrust -> must FAIL
     assert (
-        criterion_c7_negative_controls(locked, ibm_off, {"C_T": -0.235}, ref)["verdict"]
-        == "FAIL"
+        criterion_c7_negative_controls(locked, ibm_off, {"C_T": -0.235}, ref)["verdict"] == "FAIL"
     )
     # IBM that is not switched off -> must FAIL
     assert (
@@ -305,12 +297,18 @@ def test_c7_negative_controls_pass_and_fail():
 
 
 def test_c8_reproducibility():
-    assert criterion_c8_reproducibility({"sha256": "a", "C_T": 1.0}, {"sha256": "a", "C_T": 1.0})[
-        "verdict"
-    ] == "PASS"
-    assert criterion_c8_reproducibility({"sha256": "a", "C_T": 1.0}, {"sha256": "b", "C_T": 1.0})[
-        "verdict"
-    ] == "FAIL"
+    assert (
+        criterion_c8_reproducibility({"sha256": "a", "C_T": 1.0}, {"sha256": "a", "C_T": 1.0})[
+            "verdict"
+        ]
+        == "PASS"
+    )
+    assert (
+        criterion_c8_reproducibility({"sha256": "a", "C_T": 1.0}, {"sha256": "b", "C_T": 1.0})[
+            "verdict"
+        ]
+        == "FAIL"
+    )
 
 
 def test_summarise():

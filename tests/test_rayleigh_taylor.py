@@ -126,6 +126,7 @@ def test_config_validation() -> None:
     with pytest.raises(ValueError):
         RTConfig(atwood=1.5).validate()
 
+
 # ---------------------------------------------------------------------------
 # Bounded Allen-Cahn interface transport (round 2, m18081)
 # ---------------------------------------------------------------------------
@@ -144,7 +145,9 @@ def test_ac2d_matches_ac3d_kernel() -> None:
     got = step_allen_cahn_2d(phi, ux, uy, **kw)
     ref = step_allen_cahn_field(
         phi.unsqueeze(0),
-        beta=kw["beta"], kappa=kw["kappa"], mobility=kw["mobility"],
+        beta=kw["beta"],
+        kappa=kw["kappa"],
+        mobility=kw["mobility"],
         u=(ux.unsqueeze(0), uy.unsqueeze(0), torch.zeros(1, 8, 12, dtype=torch.float64)),
         boundary="periodic",
     )[0]
@@ -159,16 +162,27 @@ def test_ac_parameters_recover_requested_interface() -> None:
     beta, kappa = ac_parameters(cfg)
     assert math.sqrt(2.0 * kappa / beta) == pytest.approx(cfg.ac_width, rel=1e-12)
     assert (2.0 * math.sqrt(2.0) / 3.0) * math.sqrt(beta * kappa) == pytest.approx(
-        cfg.ac_sigma, rel=1e-12)
+        cfg.ac_sigma, rel=1e-12
+    )
 
 
 def test_ac_scheme_keeps_phase_bounded() -> None:
     """The legacy population scheme inflates ``|phi|``; the AC scheme does not."""
     from tensorlbm.rayleigh_taylor import interface_zero_crossing
 
-    cfg = RTConfig(lam=32, layers=6.0, g=2.0e-3, atwood=0.5, tau=0.515, tau_phi=0.501,
-                   n_steps=1, phase_scheme="allen_cahn", ac_sigma=3.0e-4,
-                   ac_width=2.0, ac_mobility=20.0)
+    cfg = RTConfig(
+        lam=32,
+        layers=6.0,
+        g=2.0e-3,
+        atwood=0.5,
+        tau=0.515,
+        tau_phi=0.501,
+        n_steps=1,
+        phase_scheme="allen_cahn",
+        ac_sigma=3.0e-4,
+        ac_width=2.0,
+        ac_mobility=20.0,
+    )
     f, g, phi = init_rt_state(cfg)
     for _ in range(400):
         f, g = rt_step(f, g, cfg, phi=phi)
@@ -183,7 +197,9 @@ def test_ac_scheme_keeps_phase_bounded() -> None:
 
 def test_reference_velocity_is_boussinesq_symmetric() -> None:
     """The locked primary and alternate conventions both preserve symmetry."""
-    driver = Path(__file__).resolve().parents[1] / "benchmarks/case_pool/rayleigh_taylor/run_case.py"
+    driver = (
+        Path(__file__).resolve().parents[1] / "benchmarks/case_pool/rayleigh_taylor/run_case.py"
+    )
     reference = runpy.run_path(str(driver))
     assert reference["C_2D"] == 3.0
     assert reference["C_2D_ALT"] == 1.0

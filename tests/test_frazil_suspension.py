@@ -262,9 +262,7 @@ def test_concentration_sweep_table_is_self_consistent():
     assert first["flow_capacity_ratio"] == pytest.approx(1.0, rel=1e-14)
     ratios = [r["settling_velocity_ratio"] for r in sweep["rows"]]
     assert ratios[0] > ratios[1] > ratios[2]
-    assert sweep["rows"][2]["flow_index"] == pytest.approx(
-        float(frazil_flow_index(0.4)), rel=1e-14
-    )
+    assert sweep["rows"][2]["flow_index"] == pytest.approx(float(frazil_flow_index(0.4)), rel=1e-14)
 
 
 # ---------------------------------------------------------------------------
@@ -302,9 +300,7 @@ def test_stratified_reference_reproduces_poiseuille_closed_form():
     for n in (1.0, 0.7, 0.5):
         K = 0.0115
         a = 3.6e-5
-        ref = stratified_powerlaw_reference(
-            torch.full((H,), K), torch.full((H,), n), a, H
-        )
+        ref = stratified_powerlaw_reference(torch.full((H,), K), torch.full((H,), n), a, H)
         u_exact, _ = poiseuille_analytic_profile(H, n, K, a)
         err = _profile_error(ref["u"], u_exact)
         assert err["l2_relative"] < 1e-6, (n, err)
@@ -322,7 +318,13 @@ def test_scalar_advection_diffusion_matches_exact_travelling_wave():
 
 def test_settling_column_interface_matches_richardson_zaki():
     run = run_settling_column(
-        0.2, v_s0=0.08, exponent=3.5, H=48, nx=1, max_steps=4000, check_every=10,
+        0.2,
+        v_s0=0.08,
+        exponent=3.5,
+        H=48,
+        nx=1,
+        max_steps=4000,
+        check_every=10,
         travel_cells=4.0,
     )
     assert run["relative_error"] < 0.03

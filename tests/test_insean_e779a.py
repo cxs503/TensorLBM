@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import math
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -117,7 +116,7 @@ def test_geometry_gate_measurements(D):
     # analytic gate: the implemented chord/pitch laws reproduce the drawing
     assert pt["expanded_area_ratio_analytic"] == pytest.approx(0.689, abs=1e-6)
     # independent mask-based pitch measurement
-    tol = 0.02 if D >= 48 else 0.035   # voxel pitch regression is 1/D limited
+    tol = 0.02 if D >= 48 else 0.035  # voxel pitch regression is 1/D limited
     assert pt["pitch_ratio_07_measured"] == pytest.approx(1.10, rel=tol)
     assert pt["hub_diameter_ratio_measured"] == pytest.approx(0.18, rel=0.05)
 
@@ -161,7 +160,7 @@ def test_per_blade_impulses_sum_to_total():
     imp, idx, _ = m._masked_moving_wall(f.clone(), mask, uxw, uyw, uzw)
     total = imp.sum(dim=0)
     bidx = torch.zeros_like(mask, dtype=torch.int8)
-    bidx[5:9, 11:, :] = 1                      # split the block into two "blades"
+    bidx[5:9, 11:, :] = 1  # split the block into two "blades"
     cell_b = bidx[idx[:, 0], idx[:, 1], idx[:, 2]].to(torch.int64)
     assert set(cell_b.unique().tolist()) == {0, 1}
     parts = imp[cell_b == 0].sum(dim=0) + imp[cell_b == 1].sum(dim=0)
@@ -187,17 +186,25 @@ def test_open_water_bc_preserves_uniform_flow():
     nz, ny, nx = 12, 16, 16
     rho = torch.ones((nz, ny, nx))
     f = m._equilibrium_plane(
-        torch.ones((nz, ny)), torch.full((nz, ny), 0.05),
-        torch.zeros((nz, ny)), torch.zeros((nz, ny)),
+        torch.ones((nz, ny)),
+        torch.full((nz, ny), 0.05),
+        torch.zeros((nz, ny)),
+        torch.zeros((nz, ny)),
     )
     f = f.unsqueeze(-1).repeat(1, 1, 1, nx)
     wall = m._wall_mask(nz, ny, nx, torch.device("cpu"))
     m._open_water_bc(f, 0.05, wall)
     interior = f[:, 2:-2, 2:-2, 1:-1]
-    reference = m._equilibrium_plane(
-        torch.ones((nz - 4, ny - 4)), torch.full((nz - 4, ny - 4), 0.05),
-        torch.zeros((nz - 4, ny - 4)), torch.zeros((nz - 4, ny - 4)),
-    ).unsqueeze(-1).repeat(1, 1, 1, nx - 2)
+    reference = (
+        m._equilibrium_plane(
+            torch.ones((nz - 4, ny - 4)),
+            torch.full((nz - 4, ny - 4), 0.05),
+            torch.zeros((nz - 4, ny - 4)),
+            torch.zeros((nz - 4, ny - 4)),
+        )
+        .unsqueeze(-1)
+        .repeat(1, 1, 1, nx - 2)
+    )
     assert torch.allclose(interior, reference, atol=1e-6)
 
 
@@ -225,11 +232,7 @@ def test_spectrum_recovers_blade_rate_peak():
     steps = 240 * 8
     t = np.arange(steps)
     shaft = 2 * math.pi * rate * t
-    signal = (
-        1.0
-        + 0.30 * np.sin(n_blades * shaft)
-        + 0.10 * np.sin(2 * n_blades * shaft + 0.4)
-    )
+    signal = 1.0 + 0.30 * np.sin(n_blades * shaft) + 0.10 * np.sin(2 * n_blades * shaft + 0.4)
     out = m.blade_thrust_spectrum(signal, rate_per_step=rate, n_blades=n_blades)
     assert out["harmonics_bpf"]["k1"]["error_pct"] < 2.0
     assert out["harmonics_bpf"]["k2"]["error_pct"] < 2.0
@@ -262,9 +265,7 @@ def test_q_criterion_on_solid_body_rotation():
 
 def test_q_criterion_on_shear_flow():
     n = 24
-    z, y, x = np.meshgrid(
-        np.arange(n), np.arange(n), np.arange(n), indexing="ij"
-    )
+    z, y, x = np.meshgrid(np.arange(n), np.arange(n), np.arange(n), indexing="ij")
     ux = y.astype(np.float32)
     uy = np.zeros_like(ux)
     uz = np.zeros_like(ux)
@@ -335,9 +336,27 @@ def test_anchor_contract_accepts_documented_table(tmp_path):
 
 def test_openwater_criteria_detects_monotonicity_and_zero_crossing():
     pts = [
-        {"j": 0.2, "kT": 0.40, "kQ": 0.06, "eta": 0.21, "convergence": {"thrust": {"max_block_deviation": 0.001}}},
-        {"j": 0.6, "kT": 0.20, "kQ": 0.04, "eta": 0.48, "convergence": {"thrust": {"max_block_deviation": 0.002}}},
-        {"j": 0.9, "kT": -0.02, "kQ": 0.02, "eta": -0.1, "convergence": {"thrust": {"max_block_deviation": 0.003}}},
+        {
+            "j": 0.2,
+            "kT": 0.40,
+            "kQ": 0.06,
+            "eta": 0.21,
+            "convergence": {"thrust": {"max_block_deviation": 0.001}},
+        },
+        {
+            "j": 0.6,
+            "kT": 0.20,
+            "kQ": 0.04,
+            "eta": 0.48,
+            "convergence": {"thrust": {"max_block_deviation": 0.002}},
+        },
+        {
+            "j": 0.9,
+            "kT": -0.02,
+            "kQ": 0.02,
+            "eta": -0.1,
+            "convergence": {"thrust": {"max_block_deviation": 0.003}},
+        },
     ]
     out = m.openwater_curve_criteria(pts)
     assert out["kt_monotone_decreasing"] is True
@@ -348,8 +367,20 @@ def test_openwater_criteria_detects_monotonicity_and_zero_crossing():
 
 def test_openwater_criteria_flags_non_monotone():
     pts = [
-        {"j": 0.2, "kT": 0.20, "kQ": 0.04, "eta": 0.16, "convergence": {"thrust": {"max_block_deviation": 0.02}}},
-        {"j": 0.6, "kT": 0.30, "kQ": 0.05, "eta": 0.57, "convergence": {"thrust": {"max_block_deviation": 0.05}}},
+        {
+            "j": 0.2,
+            "kT": 0.20,
+            "kQ": 0.04,
+            "eta": 0.16,
+            "convergence": {"thrust": {"max_block_deviation": 0.02}},
+        },
+        {
+            "j": 0.6,
+            "kT": 0.30,
+            "kQ": 0.05,
+            "eta": 0.57,
+            "convergence": {"thrust": {"max_block_deviation": 0.05}},
+        },
     ]
     out = m.openwater_curve_criteria(pts)
     assert out["kt_monotone_decreasing"] is False
@@ -375,7 +406,7 @@ def test_bemt_reproduces_kp505_mid_range():
         diameter_m=0.25,
     )
     b = m.bemt_reference(kp, js=(0.4, 0.5, 0.6, 0.7))
-    ref = {0.4: 0.40, 0.5: 0.37, 0.6: 0.33, 0.7: 0.29}     # KP505 KT table
+    ref = {0.4: 0.40, 0.5: 0.37, 0.6: 0.33, 0.7: 0.29}  # KP505 KT table
     for row in b["rows"]:
         j = round(row["J"], 2)
         assert row["KT"] == pytest.approx(ref[j], rel=0.35)
@@ -421,7 +452,5 @@ def test_negative_control_moving_wall_off_reduces_thrust():
     """Disabling the moving-wall velocity (blades still rotate geometrically)
     must remove most of the thrust: the momentum exchange is the load model."""
     rot = m.run_openwater_point(0.3, _tiny_cfg(avg_revs=0.5, warmup_revs=0.5))
-    no_rot = m.run_openwater_point(
-        0.3, _tiny_cfg(avg_revs=0.5, warmup_revs=0.5, rotation_sign=0.0)
-    )
+    no_rot = m.run_openwater_point(0.3, _tiny_cfg(avg_revs=0.5, warmup_revs=0.5, rotation_sign=0.0))
     assert abs(no_rot["thrust_blades"]) < 0.5 * abs(rot["thrust_blades"])

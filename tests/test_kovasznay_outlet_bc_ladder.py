@@ -16,6 +16,7 @@ closures (or of the ladder artifact) turns the claim red:
    ``STATUS: EXPERIMENTAL / NOT VALIDATED`` warning in
    ``src/tensorlbm/boundary/boundaries.py``.
 """
+
 from __future__ import annotations
 
 import json
@@ -51,10 +52,12 @@ def test_production_outlet_meets_tolerance_and_converges(records) -> None:
         # rung of the ladder and sits just above 3 %; recorded, not gated)
         if ny >= 64:
             assert r["v_l2"] < 0.03, (
-                f"zerograd v L2 {r['v_l2']:.4f} exceeds the 3 % case gate at ny={ny}")
+                f"zerograd v L2 {r['v_l2']:.4f} exceeds the 3 % case gate at ny={ny}"
+            )
         if prev is not None:
             assert r["u_l2"] < prev["u_l2"] and r["v_l2"] < prev["v_l2"], (
-                f"zerograd errors must decrease with refinement: ny={prev['ny']} -> ny={ny}")
+                f"zerograd errors must decrease with refinement: ny={prev['ny']} -> ny={ny}"
+            )
         prev = r
 
 
@@ -66,7 +69,8 @@ def test_nscbc_outlet_is_worse_than_production(records, sigma) -> None:
         assert nb["v_l2"] > zg["v_l2"], (
             f"nscbc sigma={sigma} is expected to be worse on v at ny={ny} "
             f"({nb['v_l2']:.4e} vs {zg['v_l2']:.4e}); if this fails the closure was fixed -- "
-            "update the report and the ledger instead of deleting this test")
+            "update the report and the ledger instead of deleting this test"
+        )
         drift = abs(nb["history"][-1]["mass_drift_pct"])
         assert drift > 1.0, f"nscbc mass drift {drift:.2f}% no longer reproduces the O(1%) defect"
 
@@ -82,4 +86,6 @@ def test_nscbc_outcome_is_sigma_insensitive(records) -> None:
 def test_nee_outlet_honest_fail_is_reproducible(records) -> None:
     for ny in sorted({r["ny"] for r in records if r["outlet"] == "nxextrap"}):
         r = _pick(records, "nxextrap", None, ny)
-        assert r["diverged"] is True, f"NEE outlet did not diverge at ny={ny} (u_l2={r['u_l2']:.3e})"
+        assert r["diverged"] is True, (
+            f"NEE outlet did not diverge at ny={ny} (u_l2={r['u_l2']:.3e})"
+        )

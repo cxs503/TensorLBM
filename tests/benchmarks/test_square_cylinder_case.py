@@ -63,7 +63,9 @@ def test_refspec_is_the_only_constant_source() -> None:
         assert re.search(r"^\s*(REF_CD|REF_ST)\s*=\s*[0-9]", src, flags=re.M) is None, (
             f"{name} re-defines a reference constant; import it from refspec.py instead"
         )
-        assert ("import refspec" in src) or ("from refspec import" in src), f"{name} does not import refspec"
+        assert ("import refspec" in src) or ("from refspec import" in src), (
+            f"{name} does not import refspec"
+        )
 
 
 def test_locked_constants_and_bands_are_consistent() -> None:
@@ -153,7 +155,10 @@ def test_legacy_error_convention_is_declared(tmp_path: Path) -> None:
     """case_D64.json's stored errors are the superseded convention — declared, not scored."""
     rec = R.normalize_case(CASE_DIR / "case_D64.json")
     stored = rec["stored_err_pct"]
-    assert R.convention_for(rec["primary_cd"], rec["primary_st"], stored["cd"], stored["st"]) == "superseded"
+    assert (
+        R.convention_for(rec["primary_cd"], rec["primary_st"], stored["cd"], stored["st"])
+        == "superseded"
+    )
     r = _run_verify(CASE_DIR)
     assert "DECLARED LEGACY" in r.stdout
 
@@ -174,7 +179,9 @@ def test_repro_gate_fires_when_supplied(tmp_path: Path) -> None:
     # a matching re-run must pass the same gate
     repro2 = tmp_path / "repro_ok"
     repro2.mkdir()
-    (repro2 / "case_D32.json").write_text(json.dumps(json.loads((CASE_DIR / "case_D32.json").read_text()), indent=2))
+    (repro2 / "case_D32.json").write_text(
+        json.dumps(json.loads((CASE_DIR / "case_D32.json").read_text()), indent=2)
+    )
     r2 = _run_verify(CASE_DIR, "--repro-dir", str(repro2))
     assert "fresh re-run vs replaced archive" in r2.stdout
     assert "[OK  ] D32: fresh re-run vs replaced archive" in r2.stdout

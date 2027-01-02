@@ -1,5 +1,5 @@
 {
-  "scope": "CPU GEMM microbenchmark runner, shipped comparison input and T08 provenance. The original diagnostic run has seven NO_BASELINE rows. It records throughput only and does not establish a comparison verdict.",
+  "scope": "CPU GEMM microbenchmark runner, shipped comparison input and T08 provenance. The original diagnostic run has seven NO_BASELINE rows. It records throughput only and does not establish a comparison verdict. The maintained T08 runner now resolves the packaged repository baseline from any working directory, while preserving an explicit override. Timings across hosts remain descriptive.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
@@ -7,7 +7,8 @@
     "benchmarks/lbm_micro_gemm_bench.py",
     "tests/test_lbm_micro_gemm_bench.py",
     "tests/test_theme-siteadapt-1230-1745-01_t08_baseline_gate.py",
-    "tests/test_theme-siteadapt-1230-1811-50_t08_repro_gate.py"
+    "tests/test_theme-siteadapt-1230-1811-50_t08_repro_gate.py",
+    "tests/test_theme-siteadapt-0101-2226-24_default_baseline_resolution.py"
   ],
   "config": [
     "benchmarks/baseline.json"

@@ -138,12 +138,16 @@ def test_viscosity_weighted_ueq_single_and_two_component():
     ueqx, ueqy = viscosity_weighted_ueq([jx], [jy], [fx], [fy], [rho], [0.8])
     assert np.allclose(ueqx, ux + 0.5 * fx / rho)
     # equal relaxation times: identical to the physical velocity of that component
-    ueqx2, _ = viscosity_weighted_ueq([jx, jx], [jy, jy], [fx, fx], [fy, fy], [rho, rho], [0.8, 0.8])
+    ueqx2, _ = viscosity_weighted_ueq(
+        [jx, jx], [jy, jy], [fx, fx], [fy, fy], [rho, rho], [0.8, 0.8]
+    )
     assert np.allclose(ueqx2, ux + 0.5 * fx / rho)
     # different relaxation times: rho/tau weighted closed form
     taus = [1.0, 0.6]
     rho2 = rho * 0.5
-    ueqx3, _ = viscosity_weighted_ueq([jx, rho2 * ux], [jy, rho2 * uy], [fx, fx * 0.5], [fy, fy], [rho, rho2], taus)
+    ueqx3, _ = viscosity_weighted_ueq(
+        [jx, rho2 * ux], [jy, rho2 * uy], [fx, fx * 0.5], [fy, fy], [rho, rho2], taus
+    )
     num = (jx + 0.5 * fx) / taus[0] + (0.5 * rho * ux + 0.25 * fx) / taus[1]
     den = rho / taus[0] + rho2 / taus[1]
     assert np.allclose(ueqx3, num / den)
@@ -205,14 +209,22 @@ def test_forced_channel_reproduces_analytic_poiseuille():
     sys.path.insert(
         0,
         os.path.join(
-            os.path.dirname(__file__), "..", "docs", "board_audit", "m18311", "refs", "xval",
+            os.path.dirname(__file__),
+            "..",
+            "docs",
+            "board_audit",
+            "m18311",
+            "refs",
+            "xval",
             "XVAL-LBM-PORTER-EXPLICIT-FORCING-4TH-ORDER",
         ),
     )
     import got_driver as G
 
     ny, tau, g = 18, 1.0, 5e-6
-    out = G.run_channel(ny, [tau], [np.ones((ny, 1))], [g], 4000, scheme="porter", variant="doc_literal")
+    out = G.run_channel(
+        ny, [tau], [np.ones((ny, 1))], [g], 4000, scheme="porter", variant="doc_literal"
+    )
     y = np.arange(1, ny - 1) - 0.5
     h = ny - 2
     u_exact = G.layered_stokes(y, h, h / 2, CS2 * (tau - 0.5), CS2 * (tau - 0.5), g)

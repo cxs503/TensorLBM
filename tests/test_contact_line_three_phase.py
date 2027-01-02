@@ -115,7 +115,8 @@ def test_contact_line_position_analytic() -> None:
     """A synthetic tanh front must be located at the level crossing."""
     ny, nx, y_wall = 32, 64, 1.5
     yy, xx = torch.meshgrid(
-        torch.arange(ny, dtype=torch.float64), torch.arange(nx, dtype=torch.float64),
+        torch.arange(ny, dtype=torch.float64),
+        torch.arange(nx, dtype=torch.float64),
         indexing="ij",
     )
     x_cl = 20.0

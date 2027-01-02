@@ -113,11 +113,15 @@ def test_planar_control_is_periodic_and_not_force_inflated():
     from tensorlbm.multiphase import make_psi_eos, sc_single_component_force
 
     mw = P.maxwell_at_tr("pr", 0.8265)  # ratio ~10, cheap
-    rho_slab, _ = P.planar_field(64, 64, mw["rho_liquid"], mw["rho_vapour"], torch.device("cpu"), 4.0)
+    rho_slab, _ = P.planar_field(
+        64, 64, mw["rho_liquid"], mw["rho_vapour"], torch.device("cpu"), 4.0
+    )
     seam = float((rho_slab[0] - rho_slab[-1]).abs().max())
     assert seam < 1e-2, f"periodic seam jump {seam:.3e}"
 
-    rho_drop, _ = P.droplet_field(64, 12.0, mw["rho_liquid"], mw["rho_vapour"], torch.device("cpu"), 4.0)
+    rho_drop, _ = P.droplet_field(
+        64, 12.0, mw["rho_liquid"], mw["rho_vapour"], torch.device("cpu"), 4.0
+    )
     psi = make_psi_eos("pr", mw["T"])
     fx_s, fy_s = sc_single_component_force(rho_slab, 1.0, psi, 0.0, 0.0, None, None, "standard")
     fx_d, fy_d = sc_single_component_force(rho_drop, 1.0, psi, 0.0, 0.0, None, None, "standard")
@@ -183,7 +187,9 @@ def test_honest_fail_returns_structured_record():
     assert rec["stable"] is False
     assert isinstance(rec["collapse_step"], int) and rec["collapse_step"] >= 1
     assert rec["collapse_step"] <= 400
-    assert rec["error"] and ("non-finite" in rec["error"] or "blow-up" in rec["error"] or "clamp" in rec["error"])
+    assert rec["error"] and (
+        "non-finite" in rec["error"] or "blow-up" in rec["error"] or "clamp" in rec["error"]
+    )
     # no derived numbers are reported for a collapsed run
     assert "ratio" not in rec or rec.get("ratio") is None
     assert P.classify(rec)["cls"] == "FAIL"
@@ -205,6 +211,7 @@ def test_consumer_anchors_exist():
             if anchor.get("contains"):
                 text = path.read_text(encoding="utf-8", errors="ignore")
                 assert anchor["contains"] in text, (anchor["path"], anchor["contains"])
+
 
 # ---------------------------------------------------------------------------
 # 7. viscosity (tau) lever arm contract
@@ -275,7 +282,11 @@ def test_tau_lever_flags_runs_that_are_not_relaxation_resolved():
     slow = P.stability_budget(tau=0.6)["timescales"]["viscous_droplet"]
     fast = P.stability_budget(tau=2.0)["timescales"]["viscous_droplet"]
     assert slow > fast, (slow, fast)
-    assert P.stability_budget(tau=0.6)["hold_over_slowest"] < 2.0 < P.stability_budget(tau=2.0)["hold_over_slowest"]
+    assert (
+        P.stability_budget(tau=0.6)["hold_over_slowest"]
+        < 2.0
+        < P.stability_budget(tau=2.0)["hold_over_slowest"]
+    )
 
     rows = [
         _tau_row(10.0, 0.6, 0.001, 0.40),  # tiny Ma but not relaxation-resolved
@@ -347,9 +358,21 @@ def test_results_artefact_matches_tree_code_hashes():
         covered = set()
         for s in prov["sources"]:
             covered |= set(s["arms"])
-        present = {a for a in ("tiers", "controls", "boundary", "widths", "longhold", "schemes", "repeats", "tau")
-                   if res.get(a)}
-        assert present <= covered, (present - covered)
+        present = {
+            a
+            for a in (
+                "tiers",
+                "controls",
+                "boundary",
+                "widths",
+                "longhold",
+                "schemes",
+                "repeats",
+                "tau",
+            )
+            if res.get(a)
+        }
+        assert present <= covered, present - covered
 
     # the verdict block is a deterministic function of the arms
     assert res["verdict"] == R._verdict(dict(res)), "stored verdict disagrees with the driver rule"
@@ -368,8 +391,14 @@ def test_report_renderer_rejects_archived_partial_input_before_writing(tmp_path)
     previous.write_text((_BENCH / "RESULTS.md").read_text(), encoding="utf-8")
     original = previous.read_bytes()
     proc = subprocess.run(
-        [sys.executable, str(_BENCH / "plot_figures.py"), "--results", str(partial),
-         "--out", str(output)],
+        [
+            sys.executable,
+            str(_BENCH / "plot_figures.py"),
+            "--results",
+            str(partial),
+            "--out",
+            str(output),
+        ],
         capture_output=True,
         text=True,
     )
@@ -397,6 +426,7 @@ def test_criterion_artefact_matches_the_artefact_it_describes():
 
 def test_merge_tool_refuses_artefacts_from_different_code_states(tmp_path):
     """A merged table must describe one code state (no silent concatenation)."""
+
     def doc(sha, tag):
         return {
             "benchmark": "eos_maxwell_droplet_stability_probe",

@@ -31,9 +31,7 @@ import sys
 import pytest
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-TOOL = os.path.join(
-    REPO, "tools", "theme-adapp-0101-1213-50_fd_perturbation_guard.py"
-)
+TOOL = os.path.join(REPO, "tools", "theme-adapp-0101-1213-50_fd_perturbation_guard.py")
 
 _spec = importlib.util.spec_from_file_location(
     "theme_adapp_0101_1213_50_fd_perturbation_guard", TOOL
@@ -83,9 +81,7 @@ def test_guard_passes_on_default_center_absolute() -> None:
 def test_guard_passes_for_1_0_default_multipliers() -> None:
     """For the 1.0-default multipliers, center=1.0 is the correct convention."""
     for name in ("l_over_d_mult", "nose_len_mult", "stern_len_mult"):
-        v = _guard.fd_perturbation_guard(
-            name, ad_point=1.0, fd_center=1.0, fd_mode="relative"
-        )
+        v = _guard.fd_perturbation_guard(name, ad_point=1.0, fd_center=1.0, fd_mode="relative")
         assert v["pass"] is True, name
 
 

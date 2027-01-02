@@ -12,7 +12,6 @@ published pass count measured self-consistency of an interpolant, not physics.
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -85,7 +84,12 @@ def test_closure_metrics_recompute_errors_from_raw_numbers():
     rows = [
         {"label": "in_grid_70", "theta_target": 70.0, "theta_measured": 74.0},
         {"label": "in_grid_100", "theta_target": 100.0, "theta_measured": 70.0},
-        {"label": "in_grid_130", "theta_target": 130.0, "theta_measured": float("nan"), "status": "no_measurement"},
+        {
+            "label": "in_grid_130",
+            "theta_target": 130.0,
+            "theta_measured": float("nan"),
+            "status": "no_measurement",
+        },
     ]
     m = closure_metrics(rows)
     assert m["n_rows"] == 3
@@ -98,7 +102,9 @@ def test_closure_metrics_recompute_errors_from_raw_numbers():
 
 
 def test_closure_metrics_refuses_to_pass_without_measurements():
-    m = closure_metrics([{"theta_target": 90.0, "theta_measured": float("nan"), "status": "no_measurement"}])
+    m = closure_metrics(
+        [{"theta_target": 90.0, "theta_measured": float("nan"), "status": "no_measurement"}]
+    )
     assert m["n_measured"] == 0
     assert m["all_passed"] is False
     v = stage_verdict({"in_grid": m})
@@ -143,7 +149,9 @@ def test_committed_closure_results_are_self_consistent():
         assert recomputed["n_measured"] == stage["metrics"]["n_measured"]
         assert recomputed["n_passed"] == stage["metrics"]["n_passed"]
         if recomputed["n_measured"]:
-            assert recomputed["max_err_pct"] == pytest.approx(stage["metrics"]["max_err_pct"], abs=1e-6)
+            assert recomputed["max_err_pct"] == pytest.approx(
+                stage["metrics"]["max_err_pct"], abs=1e-6
+            )
     verdict = stage_verdict({k: v["metrics"] for k, v in data["stages"].items()})
     stored = data["verdict"]["verdict"] if isinstance(data["verdict"], dict) else data["verdict"]
     assert verdict["verdict"] == stored

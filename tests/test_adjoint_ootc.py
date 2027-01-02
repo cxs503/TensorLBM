@@ -107,6 +107,7 @@ class TestOOTCMemory:
         tau, T, f0, ux_ref, uy_ref = _make_problem(N=32, T=200)
 
         import tracemalloc
+
         tracemalloc.start()
         bptt_gradient(tau, T, f0, ux_ref, uy_ref)
         _, peak_bptt = tracemalloc.get_traced_memory()
@@ -119,8 +120,8 @@ class TestOOTCMemory:
 
         # OOTC should use at most 20% of BPTT memory for k=T/10
         assert peak_ootc < 0.25 * peak_bptt, (
-            f"OOTC memory {peak_ootc/1024**2:.1f} MiB should be < 25% of "
-            f"BPTT {peak_bptt/1024**2:.1f} MiB"
+            f"OOTC memory {peak_ootc / 1024**2:.1f} MiB should be < 25% of "
+            f"BPTT {peak_bptt / 1024**2:.1f} MiB"
         )
 
 
@@ -156,13 +157,12 @@ class TestOOTCCheckpointFile:
     def test_ootc_temp_ckpt_cleaned(self):
         """Temp checkpoint file is created when no path given."""
         tau, T, f0, ux_ref, uy_ref = _make_problem(N=16, T=50)
-        dJ, J, _, n_ckpt, ckpt_path = ootc_gradient(
-            tau, T, f0, ux_ref, uy_ref, k=10
-        )
+        dJ, J, _, n_ckpt, ckpt_path = ootc_gradient(tau, T, f0, ux_ref, uy_ref, k=10)
         assert os.path.exists(ckpt_path), "Temp checkpoint should exist"
         assert ckpt_path.endswith(".ckpt.npy")
         # Clean up
         os.unlink(ckpt_path)
+
 
 class TestOOTCTailSegment:
     """T not a multiple of k: the tail segment must be included.
@@ -202,8 +202,6 @@ class TestOOTCTailSegment:
         for _ in range(T):
             f = step(f, tau)
         rho_t, ux_t, uy_t = macro(f)
-        _, _, (ux_T, uy_T), _, _ = ootc_gradient(
-            tau, T, f0, ux_t * 0.9, uy_t * 0.9, k=k
-        )
+        _, _, (ux_T, uy_T), _, _ = ootc_gradient(tau, T, f0, ux_t * 0.9, uy_t * 0.9, k=k)
         assert np.allclose(ux_T, ux_t, atol=0.0)
         assert np.allclose(uy_T, uy_t, atol=0.0)

@@ -208,9 +208,9 @@ def test_a6_poiseuille_profile_matches_analytic(operator: str):
 def test_shear_wave_decay_rate_reproduces_nu(operator: str):
     """Every operator must decay a shear wave at λ = νk² to < 2 % (analytic)."""
     n, tau = 32, 0.55
-    series = shear_wave_amplitude_series(
-        operator, tau, mach=0.0, amp=2e-2, n=n, nsteps=500
-    )["amplitudes"]
+    series = shear_wave_amplitude_series(operator, tau, mach=0.0, amp=2e-2, n=n, nsteps=500)[
+        "amplitudes"
+    ]
     lam = _decay_rate(series[250:])
     lam_theory = (1.0 / 3.0) * (tau - 0.5) * (2.0 * math.pi / n) ** 2
     assert abs(lam / lam_theory - 1.0) < 0.02, (lam, lam_theory)
@@ -222,14 +222,42 @@ def test_shear_wave_decay_rate_reproduces_nu(operator: str):
 def test_stability_summary_flags_the_wall():
     """The ``Re_max(op)`` selection metric is monotone and honest about deaths."""
     rows = [
-        {"operator": "bgk", "re": 100.0, "diverged": False, "steps_completed": 100,
-         "steps_requested": 100, "realizability_violated": False, "first_violation_step": -1},
-        {"operator": "bgk", "re": 1000.0, "diverged": True, "steps_completed": 37,
-         "steps_requested": 100, "realizability_violated": True, "first_violation_step": 30},
-        {"operator": "cumulant", "re": 100.0, "diverged": False, "steps_completed": 100,
-         "steps_requested": 100, "realizability_violated": False, "first_violation_step": -1},
-        {"operator": "cumulant", "re": 1000.0, "diverged": False, "steps_completed": 100,
-         "steps_requested": 100, "realizability_violated": False, "first_violation_step": -1},
+        {
+            "operator": "bgk",
+            "re": 100.0,
+            "diverged": False,
+            "steps_completed": 100,
+            "steps_requested": 100,
+            "realizability_violated": False,
+            "first_violation_step": -1,
+        },
+        {
+            "operator": "bgk",
+            "re": 1000.0,
+            "diverged": True,
+            "steps_completed": 37,
+            "steps_requested": 100,
+            "realizability_violated": True,
+            "first_violation_step": 30,
+        },
+        {
+            "operator": "cumulant",
+            "re": 100.0,
+            "diverged": False,
+            "steps_completed": 100,
+            "steps_requested": 100,
+            "realizability_violated": False,
+            "first_violation_step": -1,
+        },
+        {
+            "operator": "cumulant",
+            "re": 1000.0,
+            "diverged": False,
+            "steps_completed": 100,
+            "steps_requested": 100,
+            "realizability_violated": False,
+            "first_violation_step": -1,
+        },
     ]
     s = stability_summary(rows)
     assert s["bgk"]["re_max_survived"] == 100.0

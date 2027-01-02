@@ -81,8 +81,14 @@ def test_conservation_without_force() -> None:
         np.stack([0.05 + 0.05 * rng.random((4, 5)) for _ in range(9)]), dtype=torch.float64
     )
     out = collide_central_moment_d2q9(f, 1.3)
-    cx = torch.tensor([[0], [1], [0], [-1], [0], [1], [-1], [-1], [1]], dtype=torch.float64).view(9, 1, 1)
-    cy = torch.tensor([[0], [0], [1], [0], [-1], [1], [1], [-1], [-1]], dtype=torch.float64).view(9, 1, 1).view(9,1,1)
+    cx = torch.tensor([[0], [1], [0], [-1], [0], [1], [-1], [-1], [1]], dtype=torch.float64).view(
+        9, 1, 1
+    )
+    cy = (
+        torch.tensor([[0], [0], [1], [0], [-1], [1], [1], [-1], [-1]], dtype=torch.float64)
+        .view(9, 1, 1)
+        .view(9, 1, 1)
+    )
     assert torch.allclose(out.sum(0), f.sum(0), atol=1e-13)
     assert torch.allclose((out * cx).sum(0), (f * cx).sum(0), atol=1e-13)
     assert torch.allclose((out * cy).sum(0), (f * cy).sum(0), atol=1e-13)
@@ -132,7 +138,14 @@ def test_upstream_life_fixtures() -> None:
         fx = torch.tensor([[case["fx"]]], dtype=torch.float64)
         fy = torch.tensor([[case["fy"]]], dtype=torch.float64)
         out = collide_central_moment_d2q9(f, case["omega"], force=(fx, fy))
-        worst = max(worst, float(torch.max(torch.abs(out.reshape(-1) - torch.tensor(case["expected"], dtype=torch.float64)))))
+        worst = max(
+            worst,
+            float(
+                torch.max(
+                    torch.abs(out.reshape(-1) - torch.tensor(case["expected"], dtype=torch.float64))
+                )
+            ),
+        )
     assert worst < 1e-14, f"max |tensorlbm - LIFE| = {worst:g}"
     assert data["max_abs_error_tensorlbm_vs_life"] < 1e-14
 

@@ -71,9 +71,7 @@ def test_vectorised_kernel_matches_reference_scalar(theta: float) -> None:
         gy_t = torch.zeros(ny, nx, dtype=torch.float64)
         gx_t[i, j], gy_t[i, j] = gx, gy
         ox, oy = rotate_wall_color_gradient(gx_t, gy_t, solid, theta)
-        ref_x, ref_y = reference_rotation_scalar(
-            gx, gy, float(nsx[i, j]), float(nsy[i, j]), c, s
-        )
+        ref_x, ref_y = reference_rotation_scalar(gx, gy, float(nsx[i, j]), float(nsy[i, j]), c, s)
         # O(eps) difference between the closed form used here and the
         # reference's coefficient form near Delta -> 0
         assert abs(float(ox[i, j]) - ref_x) < 1e-9
@@ -210,7 +208,10 @@ def test_solver_step_with_wetting_conserves_mass_and_changes_state() -> None:
     m_r0, m_b0 = float(f_r.sum()), float(f_b.sum())
     for _ in range(10):
         f_r, f_b = color_gradient_two_tau_step(
-            f_r, f_b, solid_mask=solid, wall_contact_angle=60.0,
+            f_r,
+            f_b,
+            solid_mask=solid,
+            wall_contact_angle=60.0,
             wall_contact_angle_by_direction={(0, 1): 90.0},
         )
     assert abs(float(f_r.sum()) - m_r0) / m_r0 < 1e-12
@@ -259,11 +260,11 @@ def test_cap_inversion_recovers_an_exact_cap(theta: float) -> None:
 
 @pytest.mark.xfail(
     reason="synthetic cap uses xi=0.4 (4x sharper than any solver run); at that "
-           "width the one-sided wall gradient is dominated by the tanh curvature "
-           "and the contact-line band samples nodes whose gradient is not the "
-           "interface normal -- documented estimator limitation, not used as a "
-           "decision metric in the benchmark (the analytic read-back and the "
-           "solver contact-line measurement are)",
+    "width the one-sided wall gradient is dominated by the tanh curvature "
+    "and the contact-line band samples nodes whose gradient is not the "
+    "interface normal -- documented estimator limitation, not used as a "
+    "decision metric in the benchmark (the analytic read-back and the "
+    "solver contact-line measurement are)",
     strict=False,
 )
 @pytest.mark.parametrize("theta", [40.0, 60.0, 90.0, 120.0])

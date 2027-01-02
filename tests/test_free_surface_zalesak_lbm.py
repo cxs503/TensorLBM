@@ -46,9 +46,7 @@ def test_equilibrium_conserves_mass_and_moment():
         geq = Z.equilibrium_fill(phi0, u, C, w)
         assert torch.allclose(geq.sum(0), phi0, atol=1e-14)
         for d in range(dim):
-            moment = sum(
-                C[q, dim - 1 - d] * geq[q] for q in range(C.shape[0])
-            )
+            moment = sum(C[q, dim - 1 - d] * geq[q] for q in range(C.shape[0]))
             assert torch.allclose(moment, phi0 * u[d], atol=1e-14)
 
 
@@ -63,8 +61,8 @@ def test_bound_ledger_bounds_and_exact_mass():
     torch.manual_seed(0)
     n = 16
     phi = torch.rand(n, n, dtype=DTYPE)
-    phi[3:6, 3:6] += 1.6           # overfill
-    phi[10:13, 10:13] -= 0.9       # over-empty
+    phi[3:6, 3:6] += 1.6  # overfill
+    phi[10:13, 10:13] -= 0.9  # over-empty
     m0 = float(phi.sum())
     out, info = Z.bound_ledger(phi)
     assert float(out.min()) >= -1e-12
@@ -194,9 +192,7 @@ def test_run_case_returns_metrics():
 
 
 def test_run_case_3d_smoke():
-    m = Z.run_lbm_zalesak_case(
-        12, dim=3, u_max_lat=0.1, steps=10, extruded=True, sample_every=10
-    )
+    m = Z.run_lbm_zalesak_case(12, dim=3, u_max_lat=0.1, steps=10, extruded=True, sample_every=10)
     assert m["lattice"] == "D3Q19"
     assert abs(m["volume_rel_change"]) < 1e-10
 

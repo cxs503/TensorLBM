@@ -10,7 +10,6 @@ Tests the ``node_batch_classify`` function in ``tools/node_batch_classify.py``:
 from __future__ import annotations
 
 import importlib.util
-import sys
 from pathlib import Path
 
 import pytest
@@ -38,7 +37,9 @@ class TestReadMemtotal:
 
     def test_reads_valid_meminfo(self, tmp_path: Path) -> None:
         meminfo = tmp_path / "meminfo"
-        meminfo.write_text("MemTotal:       550502548 kB\nMemFree:        12345678 kB\n", encoding="utf-8")
+        meminfo.write_text(
+            "MemTotal:       550502548 kB\nMemFree:        12345678 kB\n", encoding="utf-8"
+        )
         result = _read_memtotal(str(meminfo))
         assert result == 550502548 * 1024  # kB → bytes
 

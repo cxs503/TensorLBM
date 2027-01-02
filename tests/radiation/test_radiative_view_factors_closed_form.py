@@ -179,11 +179,7 @@ def test_concentric_spheres_exact_and_mc() -> None:
     ct = np.sqrt(1.0 - a)
     st = np.sqrt(a)
     phi = 2.0 * np.pi * b
-    d = (
-        (st * np.cos(phi))[:, None] * e1
-        + (st * np.sin(phi))[:, None] * e2
-        + ct[:, None] * inward
-    )
+    d = (st * np.cos(phi))[:, None] * e1 + (st * np.sin(phi))[:, None] * e2 + ct[:, None] * inward
     # ray p + t d hits sphere of radius r1 if discriminant > 0 and t > 0
     pd = np.sum(p * d, axis=1)
     pp = np.sum(p * p, axis=1)

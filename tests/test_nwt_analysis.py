@@ -22,7 +22,11 @@ def test_fit_harmonics_recovers_stokes_series():
     omega = 2.0 * math.pi / 500.0
     w = Stokes2Wave.from_steepness(0.08, 0.1, 20.0, 9.81)
     t = torch.arange(2600, dtype=torch.float64) * DT
-    eta = w.amplitude * torch.cos(omega * t) + w.second_harmonic_amplitude * torch.cos(2 * omega * t) + 0.013
+    eta = (
+        w.amplitude * torch.cos(omega * t)
+        + w.second_harmonic_amplitude * torch.cos(2 * omega * t)
+        + 0.013
+    )
     fit = fit_harmonics(eta, DT, omega)
     assert fit["A1"] == pytest.approx(w.amplitude, rel=1e-9)
     assert fit["A2"] == pytest.approx(abs(w.second_harmonic_amplitude), rel=1e-8)

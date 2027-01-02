@@ -18,10 +18,10 @@ import numpy as np
 import pytest
 import torch
 
-
 # ---------------------------------------------------------------------------
 # Unit tests: force models
 # ---------------------------------------------------------------------------
+
 
 class TestForceModels:
     """Test individual force models."""
@@ -59,6 +59,7 @@ class TestForceModels:
 # Unit tests: bubble solver
 # ---------------------------------------------------------------------------
 
+
 class TestBubbleSolver:
     """Test the Lagrangian bubble solver."""
 
@@ -67,8 +68,12 @@ class TestBubbleSolver:
 
         cfg = BubbleConfig(n_bubbles=n_bubbles, d_plus=d_plus, **kwargs)
         solver = BubbleSolver(
-            cfg, nx=32, ny=17, nz=16,
-            nu=0.01, u_tau=0.01,
+            cfg,
+            nx=32,
+            ny=17,
+            nz=16,
+            nu=0.01,
+            u_tau=0.01,
         )
         return solver, cfg
 
@@ -143,6 +148,7 @@ class TestBubbleSolver:
 # Unit tests: statistics
 # ---------------------------------------------------------------------------
 
+
 class TestStatistics:
     """Test statistics collection and analysis."""
 
@@ -209,6 +215,7 @@ class TestStatistics:
 # Unit tests: mechanism decomposition
 # ---------------------------------------------------------------------------
 
+
 class TestMechanisms:
     """Test drag reduction mechanism decomposition."""
 
@@ -252,10 +259,15 @@ class TestMechanisms:
         uv_bubble = np.zeros(ny)
 
         decomp = decompose_drag_reduction(
-            U_single=U_single, uv_single=uv_single, y=y,
-            nu_single=0.01, u_tau_single=0.01,
-            U_bubble=U_bubble, uv_bubble=uv_bubble,
-            nu_bubble=0.01, u_tau_bubble=0.01,
+            U_single=U_single,
+            uv_single=uv_single,
+            y=y,
+            nu_single=0.01,
+            u_tau_single=0.01,
+            U_bubble=U_bubble,
+            uv_bubble=uv_bubble,
+            nu_bubble=0.01,
+            u_tau_bubble=0.01,
         )
 
         # Total should be positive (drag reduced)
@@ -285,27 +297,35 @@ class TestMechanisms:
 # Integration tests
 # ---------------------------------------------------------------------------
 
+
 class TestIntegration:
     """Integration tests for the full campaign."""
 
     def test_two_phase_solver_smoke(self):
         """Two-phase solver should run without crashing."""
-        from tensorlbm.verification.turbulent_channel.channel_solver import ChannelConfig
         from tensorlbm.bubble_turbulence.bubble_solver import (
-            BubbleConfig, TwoPhaseChannelSolver,
+            BubbleConfig,
+            TwoPhaseChannelSolver,
         )
+        from tensorlbm.verification.turbulent_channel.channel_solver import ChannelConfig
 
         channel_cfg = ChannelConfig(
-            nx=16, ny=11, nz=8,
-            re_tau=180.0, u_tau=0.01,
+            nx=16,
+            ny=11,
+            nz=8,
+            re_tau=180.0,
+            u_tau=0.01,
             smagorinsky_cs=0.1,
-            steps=10, warmup_steps=5,
+            steps=10,
+            warmup_steps=5,
             perturbation_amplitude=0.1,
-            device="cpu", label="smoke_test",
+            device="cpu",
+            label="smoke_test",
         )
 
         bubble_cfg = BubbleConfig(
-            n_bubbles=50, d_plus=10.0,
+            n_bubbles=50,
+            d_plus=10.0,
             two_way_coupling=True,
         )
 
@@ -321,22 +341,29 @@ class TestIntegration:
 
     def test_negative_control_zero_bubbles(self):
         """Zero bubbles should give same result as single-phase."""
-        from tensorlbm.verification.turbulent_channel.channel_solver import ChannelConfig
         from tensorlbm.bubble_turbulence.bubble_solver import (
-            BubbleConfig, TwoPhaseChannelSolver,
+            BubbleConfig,
+            TwoPhaseChannelSolver,
         )
+        from tensorlbm.verification.turbulent_channel.channel_solver import ChannelConfig
 
         channel_cfg = ChannelConfig(
-            nx=16, ny=11, nz=8,
-            re_tau=180.0, u_tau=0.01,
+            nx=16,
+            ny=11,
+            nz=8,
+            re_tau=180.0,
+            u_tau=0.01,
             smagorinsky_cs=0.1,
-            steps=10, warmup_steps=5,
+            steps=10,
+            warmup_steps=5,
             perturbation_amplitude=0.1,
-            device="cpu", label="neg_zero",
+            device="cpu",
+            label="neg_zero",
         )
 
         bubble_cfg = BubbleConfig(
-            n_bubbles=0, d_plus=10.0,
+            n_bubbles=0,
+            d_plus=10.0,
             two_way_coupling=False,
         )
 
@@ -352,6 +379,7 @@ class TestIntegration:
 # ---------------------------------------------------------------------------
 # Acceptance criteria tests
 # ---------------------------------------------------------------------------
+
 
 class TestAcceptanceCriteria:
     """Test that acceptance criteria are properly evaluated."""

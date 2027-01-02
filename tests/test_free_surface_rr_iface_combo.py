@@ -97,9 +97,7 @@ def test_rr_iface_cs0_zero_behavior() -> None:
     for mode in ("bgk", "rr_iface"):
         f, fill, flags, mass = f0.clone(), fill0.clone(), flags0.clone(), mass0.clone()
         for _ in range(3):
-            f, fill, flags, mass, _ = _step(
-                f, fill, flags, solid, mass, collision=mode, C_s=0.0
-            )
+            f, fill, flags, mass, _ = _step(f, fill, flags, solid, mass, collision=mode, C_s=0.0)
         outs[mode] = f
     f_bgk, f_mix = outs["bgk"], outs["rr_iface"]
     nz = f0.shape[1]
@@ -134,9 +132,7 @@ def test_rr_iface_smag_bulk_matches_bgk_sgs() -> None:
     for mode in ("bgk", "rr_iface"):
         f, fill, flags, mass = f0.clone(), fill0.clone(), flags0.clone(), mass0.clone()
         for _ in range(3):
-            f, fill, flags, mass, _ = _step(
-                f, fill, flags, solid, mass, collision=mode, C_s=0.075
-            )
+            f, fill, flags, mass, _ = _step(f, fill, flags, solid, mass, collision=mode, C_s=0.075)
         outs[mode] = f
     f_bgk, f_mix = outs["bgk"], outs["rr_iface"]
     nz = f0.shape[1]  # f is (19, nz, ny, nx)
@@ -154,9 +150,7 @@ def test_rr_iface_smag_stack_finite_and_conserved() -> None:
     inv0 = total_liquid_inventory(f0, fill0, flags0).item()
     f, fill, flags, mass = f0.clone(), fill0.clone(), flags0.clone(), mass0.clone()
     for _ in range(30):
-        f, fill, flags, mass, _ = _step(
-            f, fill, flags, solid, mass, collision="rr_iface", C_s=0.1
-        )
+        f, fill, flags, mass, _ = _step(f, fill, flags, solid, mass, collision="rr_iface", C_s=0.1)
     assert torch.isfinite(f).all()
     drift = abs(total_liquid_inventory(f, fill, flags).item() / inv0 - 1)
     assert drift < 1e-3

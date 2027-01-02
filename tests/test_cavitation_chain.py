@@ -9,7 +9,6 @@ with its 5 %-loss critical number.
 
 from __future__ import annotations
 
-import math
 
 import numpy as np
 import pytest
@@ -36,8 +35,8 @@ from tensorlbm.cavitation_chain import (
     strouhal_band,
     suction_pressure,
     thrust_derating,
-    ventilation_number,
     vapour_pressure,
+    ventilation_number,
 )
 from tensorlbm.cavitation_chain.thrust import design_for_targets
 
@@ -116,9 +115,7 @@ def test_kunz_rate_matches_closed_form():
     p_v, t_inf, c = vapour_pressure(20.0), 0.01, 0.1
     q = _q()
     a_v = 0.3
-    ev, _ = kunz_mass_transfer(
-        p_v - 0.7 * q, p_v, 1.0 - a_v, a_v, RHO_L, RHO_V, U_REF, t_inf=t_inf
-    )
+    ev, _ = kunz_mass_transfer(p_v - 0.7 * q, p_v, 1.0 - a_v, a_v, RHO_L, RHO_V, U_REF, t_inf=t_inf)
     dalpha_dt = float(ev) / RHO_V
     expected = 1.0 * (1.0 - a_v) * 0.7 / t_inf
     assert dalpha_dt == pytest.approx(expected, rel=1e-12)
@@ -127,7 +124,13 @@ def test_kunz_rate_matches_closed_form():
 def test_kunz_zero_vapour_means_no_condensation():
     p_v = vapour_pressure(20.0)
     ev, cd = kunz_mass_transfer(
-        p_v + 1e3 * _q(), p_v, 1.0, 0.0, RHO_L, RHO_V, U_REF,
+        p_v + 1e3 * _q(),
+        p_v,
+        1.0,
+        0.0,
+        RHO_L,
+        RHO_V,
+        U_REF,
         coeffs=KunzCoefficients(weighting="physical"),
     )
     assert float(ev) == 0.0 and float(cd) == 0.0
@@ -213,10 +216,14 @@ def test_critical_sigma_ordering_and_criterion():
     assert out["bracketed"] is True
     assert 0.0 < out["sigma_critical"] < sp.sigma_inception
     assert out["l_cav_at_critical"] == pytest.approx(0.5, abs=0.02)
-    assert classify(out["sigma_critical"] * 0.9, pressure=sp,
-                    sigma_critical=out["sigma_critical"]) == "cloud"
-    assert classify(out["sigma_critical"] * 1.1, pressure=sp,
-                    sigma_critical=out["sigma_critical"]) == "sheet"
+    assert (
+        classify(out["sigma_critical"] * 0.9, pressure=sp, sigma_critical=out["sigma_critical"])
+        == "cloud"
+    )
+    assert (
+        classify(out["sigma_critical"] * 1.1, pressure=sp, sigma_critical=out["sigma_critical"])
+        == "sheet"
+    )
 
 
 def test_shedding_strouhal_band():

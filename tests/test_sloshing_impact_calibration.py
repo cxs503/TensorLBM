@@ -46,14 +46,10 @@ def test_anchor_reproduces_the_in48_n07_low_order_chain() -> None:
     assert a.p_hydrostatic == pytest.approx(40207.265, rel=1e-12)
     # closed-form surge stagnation 4 rho g h_l and the exact bore reflection
     assert a.p_closed_form / a.p_hydrostatic == pytest.approx(4.0, rel=1e-12)
-    assert a.p_bore_reflection / a.p_hydrostatic == pytest.approx(
-        3.4939592074349344, rel=1e-6
-    )
+    assert a.p_bore_reflection / a.p_hydrostatic == pytest.approx(3.4939592074349344, rel=1e-6)
     # the SWE chain's own first-mode frequency is 34 % higher at kh = 0.63
     assert a.kh == pytest.approx(0.6283185307179586, rel=1e-12)
-    assert a.omega1_swe / a.omega1 == pytest.approx(
-        math.sqrt(a.kh / math.tanh(a.kh)), rel=1e-12
-    )
+    assert a.omega1_swe / a.omega1 == pytest.approx(math.sqrt(a.kh / math.tanh(a.kh)), rel=1e-12)
     assert a.omega1_swe / a.omega1 == pytest.approx(1.0622, abs=1e-4)
 
 
@@ -111,8 +107,8 @@ def test_wall_pressure_panel_reads_the_liquid_pressure_off_the_wall() -> None:
     # Construct a liquid block with a hydrostatic-in-x pressure gradient in the
     # density field and check that the panel returns the first-cell mean and a
     # wall-face extrapolation consistent with the analytic gradient.
-    from tensorlbm.sloshing_impact_calibration import wall_pressure_panel
     from tensorlbm.d3q19 import C, W
+    from tensorlbm.sloshing_impact_calibration import wall_pressure_panel
 
     nz, ny, nx = 2, 4, 6
     rho = torch.ones((nz, ny, nx))
@@ -199,9 +195,7 @@ def test_cushion_pressure_is_isentropic_and_rank_ordered() -> None:
     p0 = 1.0
     assert cushion_gas_pressure(1.0, 1.0, p0) == pytest.approx(1.0)
     # uncapped isentropic compression p0 (V0/V)^gamma
-    assert cushion_gas_pressure(0.5, 1.0, p0, max_ratio=10.0) == pytest.approx(
-        2.0**1.4, rel=1e-12
-    )
+    assert cushion_gas_pressure(0.5, 1.0, p0, max_ratio=10.0) == pytest.approx(2.0**1.4, rel=1e-12)
     # the default cap keeps the ABB closure in its stable band
     assert cushion_gas_pressure(0.5, 1.0, p0) == pytest.approx(1.35, rel=1e-12)
     assert cushion_gas_pressure(0.8, 1.0, p0) > cushion_gas_pressure(0.9, 1.0, p0) > 1.0
@@ -255,8 +249,8 @@ def test_hydrostatic_estimator_is_exact_on_an_analytic_profile() -> None:
     *estimator* is gated, and the discrete LBM profile is reported in the
     campaign artifacts.)
     """
-    from tensorlbm.sloshing_impact_calibration import hydrostatic_l2_error
     from tensorlbm.free_surface_lbm import GAS, LIQUID, SOLID
+    from tensorlbm.sloshing_impact_calibration import hydrostatic_l2_error
 
     sc = LbmScaling(anchor=TankAnchor(), nx=40)
     nz, ny, nx = sc.nz, sc.ny, sc.nx

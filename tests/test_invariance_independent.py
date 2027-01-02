@@ -72,12 +72,14 @@ def test_circle_frame_rotation_is_an_isometry():
     # the same physical body sampled in two frames gives the same SDF at the
     # physical points; the frames differ by a rigid rotation of the lattice
     pts = np.stack([x - 10.0, y - 20.0], axis=1)
-    rot = np.array([[math.cos(math.radians(37.0)), -math.sin(math.radians(37.0))],
-                    [math.sin(math.radians(37.0)), math.cos(math.radians(37.0))]])
-    back = pts @ rot.T
-    assert np.allclose(
-        circle_b.sdf(back[:, 0] + 10.0, back[:, 1] + 20.0), circle_a.sdf(x, y)
+    rot = np.array(
+        [
+            [math.cos(math.radians(37.0)), -math.sin(math.radians(37.0))],
+            [math.sin(math.radians(37.0)), math.cos(math.radians(37.0))],
+        ]
     )
+    back = pts @ rot.T
+    assert np.allclose(circle_b.sdf(back[:, 0] + 10.0, back[:, 1] + 20.0), circle_a.sdf(x, y))
 
 
 # --- kernel ------------------------------------------------------------------
@@ -125,8 +127,13 @@ def test_bfl_interpolated_bounce_back_holds_a_rest_fluid():
 # --- physics: the declared laws ---------------------------------------------
 def test_taylor_green_decay_matches_theory_and_ma2_law():
     res = cases.taylor_green_boost(
-        n=24, nu=0.02, amplitude=0.05, mach_list=(0.0, 0.05, 0.10),
-        steps=600, sample_every=20, discard=100,
+        n=24,
+        nu=0.02,
+        amplitude=0.05,
+        mach_list=(0.0, 0.05, 0.10),
+        steps=600,
+        sample_every=20,
+        discard=100,
     )
     exact = res["cases"][0]["decay_exponent_exact"]
     for row in res["cases"]:
@@ -151,8 +158,13 @@ def test_poiseuille_peak_velocity_and_orientation_invariance_small():
     peaks = {}
     for theta in (0.0, 45.0):
         r = cases.inclined_channel(
-            theta, L=48, width=9.0, nu=0.1, u_peak_target=0.02,
-            max_steps=2500, tol=1e-7,
+            theta,
+            L=48,
+            width=9.0,
+            nu=0.1,
+            u_peak_target=0.02,
+            max_steps=2500,
+            tol=1e-7,
         )
         assert abs(r["u_peak_error"]) < 0.15
         peaks[theta] = r["u_peak"]

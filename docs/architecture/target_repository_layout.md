@@ -1650,3 +1650,53 @@ The [M4 driver and PPN=4 evidence ledger](migrations/m4-driver-and-ppn4-intake-2
 records the M4 command under development, its CPU harness receipt and the
 separate SUBOFF container launcher evidence. It also lists the missing Gallium
 dependency that blocks retiring the corresponding legacy script.
+
+The [mission claims and X337 evidence ledger](migrations/mission-claims-and-x337-intake-2027-01-01.json)
+records the byte-identical retirement of `docs/claims/` and the X337 case
+index. The original X337 report URL and aggregate results stay available.
+The case records the historical stationarity failures and missing raw histories.
+After #4773 reintroduced the top-level `claims/` directory, the same batch
+moves its sole tracked file byte for byte to the m37887 mission archive.
+
+The [T15 and SUBOFF evidence intake ledger](migrations/concurrent-t15-and-suboff-evidence-intake-2027-01-02.json)
+records the repository-only T15 audit under development and the benchmark
+owners for the original T09 sensitivity result and X351 static audit.
+
+The [T11, T04 and X353 evidence intake ledger](migrations/suboff-t11-t04-x353-intake-2027-01-02.json)
+records the force histories behind the confounded T11 drag ratio, the T04
+gradient audit and X353's finding that X351's proposed gate misses the
+default wall-model path. Their published reports retain their original URLs.
+
+The [X354, wheel and case-contract intake ledger](migrations/x354-wheel-and-case-contract-intake-2027-01-02.json)
+links the unapplied Reynolds-number disclosure patch and the T13 wheel
+smoke to their existing Benchmark owners. It also records the m38018
+file-presence audit for the LBM-prefixed case directories and preserves its
+published report paths. The audit records missing files and leaves case
+acceptance to the evidence and gates for each case.
+
+The [T11 and GEMM snapshot intake ledger](migrations/t11-gemm-snapshot-intake-2027-01-02.json)
+records the byte-identical relocation of the m37940 source backup from
+`src/` to the mission archive, the matching layout check, and the existing
+Benchmark owners for the T11 follow-up and T16 fallback timings. The active
+GEMM source keeps its published path and contents.
+
+The [T13 and T16 independent replay ledger](migrations/t13-t16-independent-replay-intake-2027-01-02.json)
+keeps the original wheel and GEMM evidence at their published paths. The
+current GEMM verifier resolves the archived backup and checks that
+the obsolete copy is absent from the production source tree.
+
+The [X358 and m37883 intake ledger](migrations/x358-and-m37883-intake-2027-01-02.json)
+indexes the X358 force-history audit and the archived T09 sensitivity
+follow-up. It records the byte-identical migration of the m37883 claim
+and keeps the published result paths available.
+
+The [T03 and X362 intake ledger](migrations/t03-x362-evidence-intake-2027-01-02.json)
+preserves the original collision evidence under `docs/evidence/` and
+links the budget arithmetic to its SUBOFF audit. The T03 regression
+test leaves tracked evidence untouched, and its command accepts an
+explicit destination for a new receipt.
+
+The [wall-AD, T08 and SGS intake ledger](migrations/wall-ad-t08-and-sgs-intake-2027-01-02.json)
+records the byte-identical retirement of the new top-level mission claim,
+the canonical wall-law import, and the Benchmark links for the T08
+default-baseline fix and the archived short SGS derivative probes.

@@ -44,25 +44,22 @@ class TestFieldAgainstBruteForce:
     def test_bptt_field_matches_bruteforce_jacobian(self):
         """dJ/df0 from BPTT equals the column-by-column FD Jacobian."""
         tau, T, f0, ux_ref, uy_ref = _problem(N=6, T=4)
-        _, _, _, _, g = bptt_gradient(tau, T, f0, ux_ref, uy_ref,
-                                      return_field=True)
+        _, _, _, _, g = bptt_gradient(tau, T, f0, ux_ref, uy_ref, return_field=True)
         h = 1e-6
         g_ref = np.zeros_like(f0)
         for idx in np.ndindex(*f0.shape):
             e = np.zeros_like(f0)
             e[idx] = h
-            g_ref[idx] = (_J(f0 + e, T, tau, ux_ref, uy_ref)
-                          - _J(f0 - e, T, tau, ux_ref, uy_ref)) / (2 * h)
-        assert np.abs(g - g_ref).max() < 1e-9, (
-            f"max err {np.abs(g - g_ref).max():.3e}")
+            g_ref[idx] = (
+                _J(f0 + e, T, tau, ux_ref, uy_ref) - _J(f0 - e, T, tau, ux_ref, uy_ref)
+            ) / (2 * h)
+        assert np.abs(g - g_ref).max() < 1e-9, f"max err {np.abs(g - g_ref).max():.3e}"
 
     def test_ootc_field_matches_bptt(self):
         """OOTC returns the same dJ/df0 as the BPTT reference."""
         tau, T, f0, ux_ref, uy_ref = _problem(N=8, T=11)
-        _, _, _, _, g_bptt = bptt_gradient(tau, T, f0, ux_ref, uy_ref,
-                                           return_field=True)
-        _, _, _, _, _, g_ootc = ootc_gradient(tau, T, f0, ux_ref, uy_ref,
-                                              k=4, return_field=True)
+        _, _, _, _, g_bptt = bptt_gradient(tau, T, f0, ux_ref, uy_ref, return_field=True)
+        _, _, _, _, _, g_ootc = ootc_gradient(tau, T, f0, ux_ref, uy_ref, k=4, return_field=True)
         scale = np.abs(g_bptt).max()
         assert np.abs(g_ootc - g_bptt).max() <= 1e-12 * max(scale, 1e-30)
 
@@ -73,11 +70,11 @@ class TestFieldAgainstBruteForce:
         rng = np.random.default_rng(7)
         v = rng.standard_normal(f0.shape)
         v *= np.sqrt((f0 * f0).sum()) / np.sqrt((v * v).sum())
-        _, _, _, _, g = bptt_gradient(tau, T, f0, ux_ref, uy_ref,
-                                      return_field=True)
+        _, _, _, _, g = bptt_gradient(tau, T, f0, ux_ref, uy_ref, return_field=True)
         adj = float((g * v).sum())
-        fd = (_J(f0 + h * v, T, tau, ux_ref, uy_ref)
-              - _J(f0 - h * v, T, tau, ux_ref, uy_ref)) / (2 * h)
+        fd = (_J(f0 + h * v, T, tau, ux_ref, uy_ref) - _J(f0 - h * v, T, tau, ux_ref, uy_ref)) / (
+            2 * h
+        )
         rel = abs(adj - fd) / abs(fd)
         assert rel < 1e-8, f"rel={rel:.3e} (h={h})"
 
@@ -93,11 +90,11 @@ class TestReturnFieldCompatibility:
         """Asking for the field must not perturb dJ/dtau / J."""
         tau, T, f0, ux_ref, uy_ref = _problem(N=8, T=13)
         d1, J1, _, _ = bptt_gradient(tau, T, f0, ux_ref, uy_ref)
-        d2, J2, _, _, g = bptt_gradient(tau, T, f0, ux_ref, uy_ref,
-                                        return_field=True)
+        d2, J2, _, _, g = bptt_gradient(tau, T, f0, ux_ref, uy_ref, return_field=True)
         assert d1 == d2 and J1 == J2
         assert g.shape == f0.shape
         assert np.isfinite(g).all()
+
 
 class TestRollShiftPortability:
     """The streaming/anti-streaming rolls must not rely on numpy accepting
@@ -107,6 +104,7 @@ class TestRollShiftPortability:
     def test_forward_and_adjoint_streaming_are_integer_shifts(self):
         from tensorlbm.adjoint_ootc.bptt import anti_stream
         from tensorlbm.adjoint_ootc.lbm2d import EX, EY, stream
+
         # every lattice velocity must be integral, so int() loses nothing
         assert np.array_equal(EX, np.round(EX))
         assert np.array_equal(EY, np.round(EY))
@@ -119,6 +117,5 @@ class TestRollShiftPortability:
         # anti_stream must be the exact inverse shift of the forward one
         back = np.empty_like(g)
         for i in range(9):
-            back[i] = np.roll(stream(g)[i], shift=(-int(EX[i]), -int(EY[i])),
-                              axis=(0, 1))
+            back[i] = np.roll(stream(g)[i], shift=(-int(EX[i]), -int(EY[i])), axis=(0, 1))
         assert np.array_equal(anti_stream(stream(g)), back)

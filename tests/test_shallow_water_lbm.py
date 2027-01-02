@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
@@ -53,8 +52,9 @@ def test_init_dam_break_mass() -> None:
 
 def test_lbm_step_no_nan_short() -> None:
     """Short runs should not produce NaN."""
-    cfg = SWE_LBM_Config(nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0,
-                         t_end=0.5, sigma_h=1e-2, sigma_q=0.2)
+    cfg = SWE_LBM_Config(
+        nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0, t_end=0.5, sigma_h=1e-2, sigma_q=0.2
+    )
     f, g = init_dam_break_lbm(cfg)
 
     for _ in range(50):
@@ -68,8 +68,9 @@ def test_lbm_step_no_nan_short() -> None:
 
 def test_run_swe_lbm_returns_result() -> None:
     """run_swe_lbm should return a valid result object."""
-    cfg = SWE_LBM_Config(nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0,
-                         t_end=0.5, sigma_h=1e-2, sigma_q=0.2)
+    cfg = SWE_LBM_Config(
+        nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0, t_end=0.5, sigma_h=1e-2, sigma_q=0.2
+    )
     result = run_swe_lbm(cfg)
 
     assert result.h.shape == (100,)
@@ -82,8 +83,9 @@ def test_run_swe_lbm_returns_result() -> None:
 
 def test_lbm_runs_without_error() -> None:
     """LBM solver should complete without error for short runs."""
-    cfg = SWE_LBM_Config(nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0,
-                         t_end=0.5, sigma_h=1e-2, sigma_q=0.2)
+    cfg = SWE_LBM_Config(
+        nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0, t_end=0.5, sigma_h=1e-2, sigma_q=0.2
+    )
     result = run_swe_lbm(cfg)
 
     # Check result is reasonable
@@ -93,8 +95,9 @@ def test_lbm_runs_without_error() -> None:
 
 def test_lbm_mass_change_bounded() -> None:
     """Mass change should be bounded (not necessarily conserved for dry-bed problems)."""
-    cfg = SWE_LBM_Config(nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0,
-                         t_end=0.5, sigma_h=1e-2, sigma_q=0.2)
+    cfg = SWE_LBM_Config(
+        nx=100, x_min=-4, x_max=12, dam_x=0, h0=1.0, t_end=0.5, sigma_h=1e-2, sigma_q=0.2
+    )
     result = run_swe_lbm(cfg)
 
     # For dry-bed problems, mass loss is expected due to boundary conditions

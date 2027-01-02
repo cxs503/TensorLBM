@@ -200,12 +200,16 @@ def test_cavity_metrics_on_synthetic_patch():
     xs = (torch.arange(nx) + 0.5) * h - cfg.le_x_chords
     ys = (torch.arange(ny) + 0.5) * h - cfg.le_y_chords
     X, Y = torch.meshgrid(xs, ys, indexing="ij")
-    surf = 5.0 * 0.15 * (
-        0.2969 * X.clamp(0, 1).sqrt()
-        - 0.1260 * X.clamp(0, 1)
-        - 0.3516 * X.clamp(0, 1) ** 2
-        + 0.2843 * X.clamp(0, 1) ** 3
-        - 0.1036 * X.clamp(0, 1) ** 4
+    surf = (
+        5.0
+        * 0.15
+        * (
+            0.2969 * X.clamp(0, 1).sqrt()
+            - 0.1260 * X.clamp(0, 1)
+            - 0.3516 * X.clamp(0, 1) ** 2
+            + 0.2843 * X.clamp(0, 1) ** 3
+            - 0.1036 * X.clamp(0, 1) ** 4
+        )
     )
     patch = (X > 0.2) & (X < 0.5) & (Y > surf) & (Y < surf + 0.03)
     alpha[patch] = 1.0
@@ -290,12 +294,8 @@ def test_l_cav_monotone_in_sigma():
         solver.v = solver.v.masked_fill(solver.damp_v > 1.5, 0.0)
         for _ in range(cfg.n_steps):
             solver.step()
-        alpha = torch.sigmoid(
-            (cfg.p_v - solver.p.double()) / (0.05 * abs(cfg.p_v))
-        )
-        lengths.append(
-            cavity_metrics(alpha, cfg, threshold=cfg.cavity_threshold)["l_cav"]
-        )
+        alpha = torch.sigmoid((cfg.p_v - solver.p.double()) / (0.05 * abs(cfg.p_v)))
+        lengths.append(cavity_metrics(alpha, cfg, threshold=cfg.cavity_threshold)["l_cav"])
     assert lengths[1] >= lengths[0]
 
 

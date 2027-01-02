@@ -8,7 +8,6 @@ Covers:
 """
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -60,12 +59,25 @@ def test_dose_zero_bit_identical_to_legacy():
     f, fill, flags, solid, mass = _toy_state()
     tau = 0.5 + 3 * 1e-4
     f0, fill0, flags0, mass0, _ = free_surface_step(
-        f.clone(), fill.clone(), flags.clone(), solid, mass=mass.clone(),
-        tau=tau, gz=-1e-4, collision="bgk",
+        f.clone(),
+        fill.clone(),
+        flags.clone(),
+        solid,
+        mass=mass.clone(),
+        tau=tau,
+        gz=-1e-4,
+        collision="bgk",
     )
     f1, fill1, flags1, mass1, _ = free_surface_step(
-        f.clone(), fill.clone(), flags.clone(), solid, mass=mass.clone(),
-        tau=tau, gz=-1e-4, collision="bgk", iface_tau_dose=0.0,
+        f.clone(),
+        fill.clone(),
+        flags.clone(),
+        solid,
+        mass=mass.clone(),
+        tau=tau,
+        gz=-1e-4,
+        collision="bgk",
+        iface_tau_dose=0.0,
     )
     assert torch.equal(f0, f1)
     assert torch.equal(fill0, fill1)
@@ -98,12 +110,25 @@ def test_dose_changes_interface_only():
     assert (f0 - f1)[:, flags == LIQUID].abs().max() == 0
     # and the full step must actually move (knob reaches the dynamics)
     s0, *_ = free_surface_step(
-        f.clone(), fill.clone(), flags.clone(), solid, mass=mass.clone(),
-        tau=tau, gz=-1e-4, collision="bgk",
+        f.clone(),
+        fill.clone(),
+        flags.clone(),
+        solid,
+        mass=mass.clone(),
+        tau=tau,
+        gz=-1e-4,
+        collision="bgk",
     )
     s1, *_ = free_surface_step(
-        f.clone(), fill.clone(), flags.clone(), solid, mass=mass.clone(),
-        tau=tau, gz=-1e-4, collision="bgk", iface_tau_dose=dose,
+        f.clone(),
+        fill.clone(),
+        flags.clone(),
+        solid,
+        mass=mass.clone(),
+        tau=tau,
+        gz=-1e-4,
+        collision="bgk",
+        iface_tau_dose=dose,
     )
     assert (s0 - s1).abs().max() > 0
 
@@ -113,8 +138,15 @@ def test_negative_dose_stable_floor():
     f, fill, flags, solid, mass = _toy_state()
     tau = 0.500388
     f1, *_ = free_surface_step(
-        f.clone(), fill.clone(), flags.clone(), solid, mass=mass.clone(),
-        tau=tau, gz=-1e-4, collision="bgk", iface_tau_dose=-0.5,
+        f.clone(),
+        fill.clone(),
+        flags.clone(),
+        solid,
+        mass=mass.clone(),
+        tau=tau,
+        gz=-1e-4,
+        collision="bgk",
+        iface_tau_dose=-0.5,
     )
     assert torch.isfinite(f1).all()
     # effective tau at fill=0 would be 0.25 -> clamped to 0.5+1e-4:

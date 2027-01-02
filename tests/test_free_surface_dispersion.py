@@ -220,16 +220,16 @@ def test_subcell_pressure_numpy_semantics():
     fill = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
     g = 1e-3
     out = fs.subcell_interface_pressure(fill, g)
-    assert out[2] == pytest.approx(0.0, abs=1e-15)          # fill = 1/2 -> no offset
-    assert out[0] == pytest.approx(-1.5e-3)                  # empty cell -> below p_atm
-    assert out[4] == pytest.approx(1.5e-3)                   # full cell -> above p_atm
+    assert out[2] == pytest.approx(0.0, abs=1e-15)  # fill = 1/2 -> no offset
+    assert out[0] == pytest.approx(-1.5e-3)  # empty cell -> below p_atm
+    assert out[4] == pytest.approx(1.5e-3)  # full cell -> above p_atm
     assert np.allclose(out, 3.0 * g * (fill - 0.5))
 
 
 def test_subcell_pressure_torch_and_clip():
     torch = pytest.importorskip("torch")
     fill = torch.tensor([0.0, 0.5, 1.0])
-    out = fs.subcell_interface_pressure(fill, 1.0)          # 3*(f-0.5) beyond the 0.1 band
+    out = fs.subcell_interface_pressure(fill, 1.0)  # 3*(f-0.5) beyond the 0.1 band
     assert torch.allclose(out, torch.tensor([-0.1, 0.0, 0.1]))
 
 
@@ -237,9 +237,7 @@ def test_calibrate_interface_offset_recovers_synthetic_offset():
     h, offset_true = 20.0, 0.37
     ms = []
     for k in (0.02, 0.05, 0.075, 0.12):
-        ms.append(
-            {"k": k, "rel_error": fs.depth_sensitivity(k, h) * offset_true / h}
-        )
+        ms.append({"k": k, "rel_error": fs.depth_sensitivity(k, h) * offset_true / h})
     ident = fs.calibrate_interface_offset(ms, h=h)
     assert ident["offset_cells"] == pytest.approx(offset_true, rel=1e-6)
     assert ident["rms_residual"] < 1e-12
@@ -349,9 +347,7 @@ def test_invalid_policy_raises():
 
     f0, m0, fl0, solid, g = _tiny_state()
     with pytest.raises(ValueError):
-        koerner_step_2d(
-            f0, m0, fl0, solid, tau=0.52, gy=-g, interface_pressure_policy="bogus"
-        )
+        koerner_step_2d(f0, m0, fl0, solid, tau=0.52, gy=-g, interface_pressure_policy="bogus")
 
 
 @pytest.mark.slow
@@ -375,6 +371,7 @@ def test_run_linear_wave_smoke():
     assert abs(res["mass"]["relative_drift_total"]) < 0.05
     assert res["discrete"]["k_measured"] == pytest.approx(case.k, rel=0.2)
     assert res["budget"]["c_cont"] == pytest.approx(res["discrete"]["c_continuum"])
+
 
 # ---------------------------------------------------------------------------
 # two-wave fit and the replayed tank estimator (the campaign's estimator)
@@ -405,9 +402,14 @@ def test_fit_two_wave_is_unbiased_by_a_counter_wave():
 
 
 def test_two_point_phase_speed_envelope_grows_with_reflection():
-    quiet = fs.two_point_phase_speed(*_synthetic_field(reflection=0.0)[0:3:1][:1][0:0] or
-                                     _synthetic_field(reflection=0.0), 0.0045) \
-        if False else None  # placeholder to keep linters quiet
+    quiet = (
+        fs.two_point_phase_speed(
+            *_synthetic_field(reflection=0.0)[0:3:1][:1][0:0] or _synthetic_field(reflection=0.0),
+            0.0045,
+        )
+        if False
+        else None
+    )  # placeholder to keep linters quiet
     del quiet
     eta0, t0, x0 = _synthetic_field(reflection=0.0)
     eta1, t1, x1 = _synthetic_field(reflection=0.10)

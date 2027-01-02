@@ -6,7 +6,6 @@ import copy
 import importlib.util
 import json
 import math
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +14,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "tools" / "theme-adapp-1230-0732-17_t10_evidence_audit.py"
-SPEC = importlib.util.spec_from_file_location("theme_adapp_1230_0732_17_t10_evidence_audit", MODULE_PATH)
+SPEC = importlib.util.spec_from_file_location(
+    "theme_adapp_1230_0732_17_t10_evidence_audit", MODULE_PATH
+)
 assert SPEC is not None and SPEC.loader is not None
 AUDIT = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = AUDIT
@@ -75,10 +76,12 @@ def test_audit_summary_meets_predeclared_counts(audit_result):
 def test_audit_binds_evidence_and_source_hashes(audit_result):
     assert audit_result["schema"] == "tensorlbm.t10-ad-evidence-audit/v1"
     assert audit_result["evidence"]["sha256"] == AUDIT._sha256(AUDIT.EVIDENCE)
-    assert audit_result["source_sha256"][AUDIT.ORIGINAL_TOOL.relative_to(ROOT).as_posix()] == AUDIT._sha256(
-        AUDIT.ORIGINAL_TOOL
+    assert audit_result["source_sha256"][
+        AUDIT.ORIGINAL_TOOL.relative_to(ROOT).as_posix()
+    ] == AUDIT._sha256(AUDIT.ORIGINAL_TOOL)
+    assert audit_result["source_sha256"][MODULE_PATH.relative_to(ROOT).as_posix()] == AUDIT._sha256(
+        MODULE_PATH
     )
-    assert audit_result["source_sha256"][MODULE_PATH.relative_to(ROOT).as_posix()] == AUDIT._sha256(MODULE_PATH)
 
 
 def test_audit_records_independence_limitations(audit_result):
@@ -204,7 +207,9 @@ def test_cli_check_accepts_real_evidence():
 def test_cli_check_rejects_duplicate_pass_key(tmp_path):
     payload = json.loads(AUDIT.EVIDENCE.read_text(encoding="utf-8"))
     candidate = tmp_path / "duplicate_pass.json"
-    candidate.write_text(AUDIT.mutation_text(payload, "duplicate_pass_key") + "\n", encoding="utf-8")
+    candidate.write_text(
+        AUDIT.mutation_text(payload, "duplicate_pass_key") + "\n", encoding="utf-8"
+    )
     proc = subprocess.run(
         [sys.executable, str(MODULE_PATH), "--check", str(candidate)],
         cwd=ROOT,
@@ -240,4 +245,7 @@ def test_cli_emit_mutation_writes_reproducible_artifact(tmp_path, payload):
         check=False,
     )
     assert proc.returncode == 0, proc.stderr
-    assert out.read_text(encoding="utf-8") == AUDIT.mutation_text(payload, "bf16_gradient_drift") + "\n"
+    assert (
+        out.read_text(encoding="utf-8")
+        == AUDIT.mutation_text(payload, "bf16_gradient_drift") + "\n"
+    )

@@ -9,7 +9,6 @@ backend dispatch refuses to pretend when CUDA/triton is absent.
 
 from __future__ import annotations
 
-import math
 import os
 
 import pytest
@@ -113,9 +112,17 @@ def test_half_way_bounce_back_reflects_at_wall_rows():
 
 
 def test_mass_conserved_without_body_force():
-    cfg = GPUCorePathConfig(nx=16, ny=16, nz=4, tau=0.8, init="taylor_green",
-                            tg_u0=0.01, perturbation_amplitude=1e-2, steps=40,
-                            backend="eager")
+    cfg = GPUCorePathConfig(
+        nx=16,
+        ny=16,
+        nz=4,
+        tau=0.8,
+        init="taylor_green",
+        tg_u0=0.01,
+        perturbation_amplitude=1e-2,
+        steps=40,
+        backend="eager",
+    )
     solver = GPUCorePathSolver(cfg)
     m0 = solver.mass()
     solver.step(40)
@@ -126,16 +133,18 @@ def test_mass_conserved_without_body_force():
 
 
 def test_taylor_green_decay_matches_exact_solution():
-    cfg = GPUCorePathConfig(nx=32, ny=32, nz=4, tau=0.6, init="taylor_green",
-                            tg_u0=0.02, steps=120, backend="eager")
+    cfg = GPUCorePathConfig(
+        nx=32, ny=32, nz=4, tau=0.6, init="taylor_green", tg_u0=0.02, steps=120, backend="eager"
+    )
     row = run_taylor_green_case(cfg, samples=3)
     assert row["ke0_rel_err"] < 1e-3
     assert row["max_rel_err"] < 0.03, row["samples"]
 
 
 def test_channel_matches_analytic_parabola():
-    cfg = GPUCorePathConfig(ny=18, tau=0.8, u_max_target=0.05, steps=3000,
-                            backend="eager", label="pytest_channel")
+    cfg = GPUCorePathConfig(
+        ny=18, tau=0.8, u_max_target=0.05, steps=3000, backend="eager", label="pytest_channel"
+    )
     row = run_channel_case(cfg, check_every=500, steady_tol=2e-5)
     assert row["u_max_rel_err"] < 0.03, row
     assert row["profile_rel_l2"] < 0.03, row
@@ -143,8 +152,9 @@ def test_channel_matches_analytic_parabola():
 
 
 def test_precision_tier_is_honoured():
-    cfg = GPUCorePathConfig(ny=18, tau=0.8, steps=20, precision="FP32FP16",
-                            backend="eager", allow_lossy_store=True)
+    cfg = GPUCorePathConfig(
+        ny=18, tau=0.8, steps=20, precision="FP32FP16", backend="eager", allow_lossy_store=True
+    )
     with pytest.warns(RuntimeWarning, match="lossy store tier"):
         solver = GPUCorePathSolver(cfg)
     assert solver.compute_dtype is torch.float32
@@ -224,8 +234,18 @@ def test_general_sim_core_path_rejects_solid_domain():
 
 
 def _short_cfg(precision: str, **kw):
-    base = dict(nx=16, ny=18, nz=4, tau=0.8, u_max_target=0.05, init="parabolic",
-                steps=30, backend="eager", precision=precision, allow_lossy_store=True)
+    base = dict(
+        nx=16,
+        ny=18,
+        nz=4,
+        tau=0.8,
+        u_max_target=0.05,
+        init="parabolic",
+        steps=30,
+        backend="eager",
+        precision=precision,
+        allow_lossy_store=True,
+    )
     base.update(kw)
     return GPUCorePathConfig(**base)
 
@@ -302,8 +322,9 @@ def test_validate_rejects_unknown_precision():
 
 def test_float32_tier_tracks_float64_on_the_channel_anchor():
     """FP32FP32 vs FP64FP64 control on the same case: the tier must not move physics."""
-    cfg = dict(nx=16, ny=18, nz=4, tau=0.8, u_max_target=0.05, init="parabolic",
-               steps=400, backend="eager")
+    cfg = dict(
+        nx=16, ny=18, nz=4, tau=0.8, u_max_target=0.05, init="parabolic", steps=400, backend="eager"
+    )
     ref = GPUCorePathSolver(GPUCorePathConfig(precision="FP64FP64", **cfg))
     got = GPUCorePathSolver(GPUCorePathConfig(precision="FP32FP32", **cfg))
     ref.step(400)
@@ -318,9 +339,18 @@ def test_lossy_tier_stays_within_the_referee_line_on_taylor_green():
     """FP32FP16 is inadmissible but must not be *silently* garbage (<15%)."""
     import warnings as _w
 
-    cfg = GPUCorePathConfig(nx=32, ny=32, nz=4, tau=0.6, init="taylor_green",
-                            tg_u0=0.02, steps=200, precision="FP32FP16",
-                            backend="eager", allow_lossy_store=True)
+    cfg = GPUCorePathConfig(
+        nx=32,
+        ny=32,
+        nz=4,
+        tau=0.6,
+        init="taylor_green",
+        tg_u0=0.02,
+        steps=200,
+        precision="FP32FP16",
+        backend="eager",
+        allow_lossy_store=True,
+    )
     with _w.catch_warnings():
         _w.simplefilter("ignore", RuntimeWarning)
         row = run_taylor_green_case(cfg, samples=2)
@@ -334,8 +364,7 @@ def test_lossy_tier_is_refused_by_default():
     A wrong answer that looks like a converged zero-flow solution must not be
     reachable by simply naming a precision tier, so it is opt-in.
     """
-    cfg = GPUCorePathConfig(nx=16, ny=18, nz=4, steps=10, precision="FP32FP16",
-                           backend="eager")
+    cfg = GPUCorePathConfig(nx=16, ny=18, nz=4, steps=10, precision="FP32FP16", backend="eager")
     with pytest.raises(ValueError, match="allow_lossy_store"):
         GPUCorePathSolver(cfg)
 
@@ -382,8 +411,9 @@ def test_nebb_wall_reconstructs_only_the_outside_borne_populations():
     still return a smooth profile, so the direction set is asserted explicitly
     against the lattice table.
     """
-    cfg = GPUCorePathConfig(ny=8, nz=2, nx=2, tau=0.8, u_max_target=0.05,
-                            wall_bc="nebb", backend="eager")
+    cfg = GPUCorePathConfig(
+        ny=8, nz=2, nx=2, tau=0.8, u_max_target=0.05, wall_bc="nebb", backend="eager"
+    )
     cfg.validate()
     ny = cfg.ny
     C_ = torch.as_tensor(C, dtype=torch.float64)
@@ -442,8 +472,8 @@ def test_wall_height_follows_the_wall_closure():
     nebb = GPUCorePathConfig(ny=10, wall_bc="nebb")
     assert half.wall_height == 8.0 and nebb.wall_height == 9.0
     # the body force must be derived from the width the closure actually has
-    assert nebb.body_force == pytest.approx(8.0 * nebb.nu * 0.05 / 9.0 ** 2)
-    assert half.body_force == pytest.approx(8.0 * half.nu * 0.05 / 8.0 ** 2)
+    assert nebb.body_force == pytest.approx(8.0 * nebb.nu * 0.05 / 9.0**2)
+    assert half.body_force == pytest.approx(8.0 * half.nu * 0.05 / 8.0**2)
     # friction velocity / Re_tau use the same width
     assert nebb.u_tau == pytest.approx((nebb.body_force * 9.0 / 2.0) ** 0.5)
     # as_dict reports both, so a reader can tell them apart
@@ -456,8 +486,9 @@ def test_reported_velocity_includes_the_half_force_shift():
 
     from tensorlbm.gpu_core_path import _macroscopic
 
-    cfg = GPUCorePathConfig(nx=2, ny=8, nz=2, tau=0.8, u_max_target=0.05,
-                            wall_bc="nebb", backend="eager")
+    cfg = GPUCorePathConfig(
+        nx=2, ny=8, nz=2, tau=0.8, u_max_target=0.05, wall_bc="nebb", backend="eager"
+    )
     solver = GPUCorePathSolver(cfg)
     solver.run(5)
     a = cfg.effective_body_force
@@ -479,11 +510,13 @@ def test_reported_velocity_includes_the_half_force_shift():
     assert _torch.equal(ux_tg, ux_tg_raw)
 
 
-@pytest.mark.skip(reason=(
-    "m22767: needs a converged 3-D nebb run (40k steps was not enough at "
-    "tol=1e-12); the invariant is settled by the queued sweeps cj4368/cj4369 "
-    "instead. Kept as an executable specification, not as a passing check."
-))
+@pytest.mark.skip(
+    reason=(
+        "m22767: needs a converged 3-D nebb run (40k steps was not enough at "
+        "tol=1e-12); the invariant is settled by the queued sweeps cj4368/cj4369 "
+        "instead. Kept as an executable specification, not as a passing check."
+    )
+)
 def test_nebb_channel_reaches_the_declared_centre_line_velocity():
     """End-to-end: the nebb arm must hit u_max_target, not (ny-1)/(ny-2)^2 x it.
 

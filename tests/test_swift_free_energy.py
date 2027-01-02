@@ -11,7 +11,6 @@ Verifies:
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -102,13 +101,14 @@ class TestSwift2D:
 
 
 class TestSwift3D:
-    @pytest.mark.xfail(reason="3-D kernel lacks the sailfish anisotropic coefficients; mass drifts ~1e-1/step", strict=False)
+    @pytest.mark.xfail(
+        reason="3-D kernel lacks the sailfish anisotropic coefficients; mass drifts ~1e-1/step",
+        strict=False,
+    )
     def test_mass_conservation(self) -> None:
         p = _params(rho_g=1.0, rho_l=1.0)
         n = 16
-        z, y, x = torch.meshgrid(
-            torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-        )
+        z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
         r = torch.sqrt((x - n / 2) ** 2 + (y - n / 2) ** 2 + (z - n / 2) ** 2)
         psi0 = torch.tanh((6.0 - r) / p.xi)
         f, g = swift_init_3d(psi0, p)
@@ -122,9 +122,7 @@ class TestSwift3D:
     def test_static_droplet_stable_equal_density(self) -> None:
         p = _params(rho_g=1.0, rho_l=1.0)
         n = 16
-        z, y, x = torch.meshgrid(
-            torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-        )
+        z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
         r = torch.sqrt((x - n / 2) ** 2 + (y - n / 2) ** 2 + (z - n / 2) ** 2)
         psi0 = torch.tanh((5.0 - r) / p.xi)
         f, g = swift_init_3d(psi0, p)
@@ -137,9 +135,7 @@ class TestSwift3D:
 class TestGradLap3D:
     def test_laplacian_of_quadratic(self) -> None:
         n = 16
-        z, y, x = torch.meshgrid(
-            torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij"
-        )
+        z, y, x = torch.meshgrid(torch.arange(n), torch.arange(n), torch.arange(n), indexing="ij")
         # f = x^2 + y^2 + z^2 -> lap = 6
         f = x**2 + y**2 + z**2
         gx, gy, gz, lap = grad_lap_3d(f)

@@ -15,10 +15,11 @@ import math
 from pathlib import Path
 
 import pytest
+import torch
 
 from tensorlbm.curved_wall_force_scaling import (
-    CD_REFERENCE_RE100,
     BOUNDARY_FORMATS,
+    CD_REFERENCE_RE100,
     FORCE_METHODS,
     WINDOW_KINDS,
     CylinderCaseConfig,
@@ -31,8 +32,6 @@ from tensorlbm.curved_wall_force_scaling import (
     run_cylinder_case,
     summarise_runs,
 )
-
-import torch
 
 ARTIFACT = (
     Path(__file__).resolve().parents[1]
@@ -51,8 +50,9 @@ ARTIFACT = (
 def test_circle_links_have_analytic_fractions(fmt: str) -> None:
     d = 32
     nx, ny = 9 * d + 1, 4 * d + 2
-    links = build_cylinder_boundary(nx, ny, 3.0 * d, 0.5 * (ny - 1), 0.5 * d, fmt,
-                                   torch.device("cpu"))
+    links = build_cylinder_boundary(
+        nx, ny, 3.0 * d, 0.5 * (ny - 1), 0.5 * d, fmt, torch.device("cpu")
+    )
     assert links.meta["links"] > 8 * d  # at least ~8 links per lattice diameter
     assert float(links.q.min()) > 0.0
     assert float(links.q.max()) <= 1.0
@@ -71,8 +71,9 @@ def test_reflection_reduces_to_bounce_back_at_halfway() -> None:
     """All formats must coincide with half-way bounce-back at q = 1/2."""
     d = 24
     nx, ny = 8 * d + 1, 3 * d + 2
-    links = build_cylinder_boundary(nx, ny, 3.0 * d, 0.5 * (ny - 1), 0.5 * d,
-                                   "bouzidi_quadratic", torch.device("cpu"))
+    links = build_cylinder_boundary(
+        nx, ny, 3.0 * d, 0.5 * (ny - 1), 0.5 * d, "bouzidi_quadratic", torch.device("cpu")
+    )
     links.q = torch.full_like(links.q, 0.5)
     gen = torch.Generator().manual_seed(7)
     fp = torch.rand(9, nx * ny, generator=gen, dtype=torch.float64)
@@ -87,8 +88,9 @@ def test_reflection_is_positive_for_equilibrium() -> None:
     """An equilibrium field must not create negative reflected populations."""
     d = 20
     nx, ny = 8 * d + 1, 3 * d + 2
-    links = build_cylinder_boundary(nx, ny, 3.0 * d, 0.5 * (ny - 1), 0.5 * d,
-                                   "bouzidi_quadratic", torch.device("cpu"))
+    links = build_cylinder_boundary(
+        nx, ny, 3.0 * d, 0.5 * (ny - 1), 0.5 * d, "bouzidi_quadratic", torch.device("cpu")
+    )
     rho = torch.ones(nx * ny, dtype=torch.float64)
     u = torch.full_like(rho, 0.05)
     view = torch.zeros(9, nx * ny, dtype=torch.float64)
@@ -107,8 +109,9 @@ def test_reflection_is_positive_for_equilibrium() -> None:
 
 
 def test_channel_wall_links_straddle_both_walls() -> None:
-    links = build_channel_walls(4, 20, 0.5, 0.5, "bouzidi_linear", torch.device("cpu"),
-                                top_wall_speed=0.05)
+    links = build_channel_walls(
+        4, 20, 0.5, 0.5, "bouzidi_linear", torch.device("cpu"), top_wall_speed=0.05
+    )
     rows = set((links.node // 4).tolist())
     assert rows == {1, 18}
     assert float(links.wall_ux.max()) == pytest.approx(0.05)
@@ -119,28 +122,39 @@ def test_channel_wall_links_straddle_both_walls() -> None:
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("fmt,q", [
-    ("halfway", 0.5),
-    ("bouzidi_linear", 0.5),
-    ("bouzidi_linear", 0.3),
-    ("bouzidi_quadratic", 0.7),
-])
+@pytest.mark.parametrize(
+    "fmt,q",
+    [
+        ("halfway", 0.5),
+        ("bouzidi_linear", 0.5),
+        ("bouzidi_linear", 0.3),
+        ("bouzidi_quadratic", 0.7),
+    ],
+)
 def test_couette_wall_force_matches_analytic_shear(fmt: str, q: float) -> None:
-    res = run_couette(nx=4, ny=18, q_bottom=q, u_wall=0.05, tau=1.0, steps=2500,
-                      format=fmt, threads=1)
+    res = run_couette(
+        nx=4, ny=18, q_bottom=q, u_wall=0.05, tau=1.0, steps=2500, format=fmt, threads=1
+    )
     assert abs(res["bottom_relative_error"]) < 0.02, res
     assert abs(res["top_relative_error"]) < 0.02, res
     assert abs(res["profile_relative_error"]) < 0.02, res
 
 
 def test_couette_force_sign_convention() -> None:
-    res = run_couette(nx=4, ny=18, q_bottom=0.5, u_wall=0.05, tau=1.0, steps=1200,
-                      format="bouzidi_linear", threads=1)
+    res = run_couette(
+        nx=4,
+        ny=18,
+        q_bottom=0.5,
+        u_wall=0.05,
+        tau=1.0,
+        steps=1200,
+        format="bouzidi_linear",
+        threads=1,
+    )
     # the moving top wall feels the reaction, the stationary bottom wall the drag
     assert res["measured_shear_bottom"] > 0.0
     assert res["measured_shear_top"] < 0.0
-    assert res["measured_shear_top"] == pytest.approx(-res["measured_shear_bottom"],
-                                                      rel=0.05)
+    assert res["measured_shear_top"] == pytest.approx(-res["measured_shear_bottom"], rel=0.05)
 
 
 # ---------------------------------------------------------------------------
@@ -150,26 +164,36 @@ def test_couette_force_sign_convention() -> None:
 
 @pytest.mark.parametrize("fmt", ["halfway", "bouzidi_linear", "bouzidi_quadratic"])
 def test_cylinder_smoke_is_finite_and_positive(fmt: str) -> None:
-    cfg = CylinderCaseConfig(diameter=8, format=fmt, steps_per_diameter=40.0,
-                             lattice_speed=0.1, cv_sample_every=10,
-                             transient_diameters=2.0, steady_fraction=0.25)
+    cfg = CylinderCaseConfig(
+        diameter=8,
+        format=fmt,
+        steps_per_diameter=40.0,
+        lattice_speed=0.1,
+        cv_sample_every=10,
+        transient_diameters=2.0,
+        steady_fraction=0.25,
+    )
     res = run_cylinder_case(cfg, max_steps=320, label="smoke")
     for key in ("cd_me_steady", "cd_cv_steady", "cd_me_transient"):
         assert math.isfinite(res[key]), key
     assert 0.2 < res["cd_me_steady"] < 5.0
     # interpolated bounce-back is intrinsically not mass conservative per link;
     # the leak must stay a small fraction of the boundary flux
-    per_link_step = abs(res["cumulative_mass_leak"]) / (
-        res["steps"] * res["boundary"]["links"]
-    )
+    per_link_step = abs(res["cumulative_mass_leak"]) / (res["steps"] * res["boundary"]["links"])
     assert per_link_step < 0.05, per_link_step
     assert res["grid"]["cells"] > 1000
 
 
 def test_rest_repair_makes_the_wall_mass_conservative() -> None:
-    cfg = CylinderCaseConfig(diameter=8, format="bouzidi_quadratic", steps_per_diameter=40.0,
-                             lattice_speed=0.1, cv_sample_every=20,
-                             transient_diameters=2.0, rest_repair=True)
+    cfg = CylinderCaseConfig(
+        diameter=8,
+        format="bouzidi_quadratic",
+        steps_per_diameter=40.0,
+        lattice_speed=0.1,
+        cv_sample_every=20,
+        transient_diameters=2.0,
+        rest_repair=True,
+    )
     res = run_cylinder_case(cfg, max_steps=200, label="repair")
     assert res["cumulative_mass_leak"] == 0.0
     assert math.isfinite(res["cd_me_steady"])

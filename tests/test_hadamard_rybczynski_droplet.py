@@ -124,7 +124,7 @@ def test_legacy_mapping_reproduces_the_g2_lock():
     for rho_ratio in (1.0, 2.0, 6.0):
         rho = np.where(phi > 0.5, rho_ratio, 1.0)
         tau = TPV.legacy_uniform_relaxation(rho, 1.0, 4.0)  # lambda=4 ignored
-        assert np.allclose(tau, tau[0])                     # one tau for both phases
+        assert np.allclose(tau, tau[0])  # one tau for both phases
         assert TPV.viscosity_ratio_from_tau(tau, rho, phi) == pytest.approx(rho_ratio)
 
 
@@ -136,8 +136,10 @@ def test_phase_viscosity_schemes_hit_pure_phase_limits():
         assert mu[-1] == pytest.approx(0.5)
         assert np.all(np.diff(mu) < 0.0)  # monotone between the two phases
     # harmonic mean is the smallest of the three at the interface
-    mid = {s: TPV.phase_viscosity(np.array([0.5]), 2.0, 0.25, scheme=s)[0]
-           for s in ("linear", "harmonic", "geometric")}
+    mid = {
+        s: TPV.phase_viscosity(np.array([0.5]), 2.0, 0.25, scheme=s)[0]
+        for s in ("linear", "harmonic", "geometric")
+    }
     assert mid["harmonic"] < mid["geometric"] < mid["linear"]
 
 
@@ -187,8 +189,9 @@ def test_solver_reproduces_equal_viscosity_drop_drag():
 
 
 def test_solver_drag_increases_with_viscosity_ratio():
-    drags = [HR.HRDragSolver(R=1.0, H_ratio=10.0, h_wall=0.1).solve(lam).drag
-             for lam in (0.01, 0.1, 1.0)]
+    drags = [
+        HR.HRDragSolver(R=1.0, H_ratio=10.0, h_wall=0.1).solve(lam).drag for lam in (0.01, 0.1, 1.0)
+    ]
     assert drags[0] < drags[1] < drags[2]
 
 

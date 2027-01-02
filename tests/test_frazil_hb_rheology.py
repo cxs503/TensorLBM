@@ -22,6 +22,11 @@ import math
 import pytest
 import torch
 
+from tensorlbm.frazil_hb_lbm import (
+    channel_gap,
+    run_frazil_hb_channel,
+    shear_rate_channel_consistent,
+)
 from tensorlbm.frazil_hb_rheology import (
     PHI_GEL,
     PHI_YIELD_REF,
@@ -47,13 +52,7 @@ from tensorlbm.herschel_bulkley import (
     hb_plane_velocity_profile,
     validate_rheology,
 )
-from tensorlbm.frazil_hb_lbm import (
-    channel_gap,
-    run_frazil_hb_channel,
-    shear_rate_channel_consistent,
-)
 from tensorlbm.herschel_bulkley_lbm import run_hb_channel
-
 
 # ---------------------------------------------------------------------------
 # Yield-stress closure
@@ -366,8 +365,16 @@ def test_lbm_newtonian_degeneration():
     y0 = torch.arange(26, dtype=torch.float64)
     u_init = hb_plane_velocity_profile(y0 - 12.5, 25.0, v["tau_w_lat"], rheo)
     res = run_hb_channel(
-        24, rheo, a_lat, nx=1, n_steps=6000, m=m, check_every=500,
-        tol=1.0e-10, u_init=u_init, dtype=torch.float64,
+        24,
+        rheo,
+        a_lat,
+        nx=1,
+        n_steps=6000,
+        m=m,
+        check_every=500,
+        tol=1.0e-10,
+        u_init=u_init,
+        dtype=torch.float64,
     )
     y = res["y"].to(torch.float64)[1:-1]
     u = res["u_profile"].to(torch.float64)[1:-1]

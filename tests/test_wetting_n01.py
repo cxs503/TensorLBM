@@ -11,38 +11,39 @@ from __future__ import annotations
 
 import json
 import math
+
 import pytest
 import torch
 
 from tensorlbm.wetting_n01 import (
+    _CALIBRATION_POINTS,
+    G_LU,
+    LU_PER_MM,
+    RADIUS_MM,
+    RHO_L_LU,
+    RHO_V_LU,
+    SIGMA_LU,
+    THETA_TARGETS,
     N01CaseResult,
     N01ConvergenceResult,
     N01NegativeControlResult,
     N01SweepResult,
-    SIGMA_LU,
-    RHO_L_LU,
-    RHO_V_LU,
-    G_LU,
-    LU_PER_MM,
-    THETA_TARGETS,
-    RADIUS_MM,
-    _CALIBRATION_POINTS,
-    _interp_fw_to_angle,
     _interp_angle_to_fw,
-    angle_to_wall_fraction,
-    wall_fraction_to_angle_approx,
-    capillary_rise_analytical,
+    _interp_fw_to_angle,
     _mm_to_lu,
-    run_single_case,
-    run_parameter_sweep,
+    angle_to_wall_fraction,
+    capillary_rise_analytical,
     run_grid_convergence,
     run_negative_controls,
+    run_parameter_sweep,
+    run_single_case,
+    wall_fraction_to_angle_approx,
 )
-
 
 # ---------------------------------------------------------------------------
 # Unit tests: utility functions
 # ---------------------------------------------------------------------------
+
 
 class TestCalibrationMapping:
     def test_fw_to_angle_monotonic(self):
@@ -105,38 +106,71 @@ class TestUnitConversion:
 # Data class tests
 # ---------------------------------------------------------------------------
 
+
 class TestDataClasses:
     def test_case_result_to_dict(self):
         r = N01CaseResult(
-            theta_target_deg=90.0, wall_fraction=0.66, R_lu=20.0, R_mm=1.0,
-            theta_measured_deg=88.0, theta_unc_deg=1.0, theta_error_deg=2.0,
-            capillary_rise_lu=10.0, capillary_rise_analytical_lu=10.5,
-            capillary_rise_error_pct=4.76, bond_number=0.1, spurious_current_max=1e-4,
-            n_points=100, rms_fit=0.5, relax_steps=8000, elapsed_s=1.0,
+            theta_target_deg=90.0,
+            wall_fraction=0.66,
+            R_lu=20.0,
+            R_mm=1.0,
+            theta_measured_deg=88.0,
+            theta_unc_deg=1.0,
+            theta_error_deg=2.0,
+            capillary_rise_lu=10.0,
+            capillary_rise_analytical_lu=10.5,
+            capillary_rise_error_pct=4.76,
+            bond_number=0.1,
+            spurious_current_max=1e-4,
+            n_points=100,
+            rms_fit=0.5,
+            relax_steps=8000,
+            elapsed_s=1.0,
         )
         d = r.to_dict()
         json.dumps(d)
 
     def test_convergence_result_to_dict(self):
         r = N01ConvergenceResult(
-            theta_target_deg=90.0, R_lu=20.0,
-            resolutions=[{"factor": 10, "dx_lu": 2.0, "nx": 64, "ny": 48,
-                          "theta_deg": 88.0, "unc_deg": 1.0, "n_points": 50, "rms_fit": 0.3}],
-            convergence_order=1.9, theoretical_order=2.0, order_error_pct=5.0, passes=True,
+            theta_target_deg=90.0,
+            R_lu=20.0,
+            resolutions=[
+                {
+                    "factor": 10,
+                    "dx_lu": 2.0,
+                    "nx": 64,
+                    "ny": 48,
+                    "theta_deg": 88.0,
+                    "unc_deg": 1.0,
+                    "n_points": 50,
+                    "rms_fit": 0.3,
+                }
+            ],
+            convergence_order=1.9,
+            theoretical_order=2.0,
+            order_error_pct=5.0,
+            passes=True,
         )
         json.dumps(r.to_dict())
 
     def test_negative_control_result_to_dict(self):
         r = N01NegativeControlResult(
-            test_name="test", description="desc", expected="exp",
-            actual="act", passed=True, detail="ok",
+            test_name="test",
+            description="desc",
+            expected="exp",
+            actual="act",
+            passed=True,
+            detail="ok",
         )
         json.dumps(r.to_dict())
 
     def test_sweep_result_to_dict(self):
         r = N01SweepResult(
-            cases=[], convergence=[], negative_controls=[],
-            sigma_measured=SIGMA_LU, timestamp="2026-01-01T00:00:00Z",
+            cases=[],
+            convergence=[],
+            negative_controls=[],
+            sigma_measured=SIGMA_LU,
+            timestamp="2026-01-01T00:00:00Z",
             metadata={"test": True},
         )
         json.dumps(r.to_dict())
@@ -145,6 +179,7 @@ class TestDataClasses:
 # ---------------------------------------------------------------------------
 # Edge case tests
 # ---------------------------------------------------------------------------
+
 
 class TestEdgeCases:
     def test_extreme_hydrophilic(self):
@@ -169,6 +204,7 @@ class TestEdgeCases:
 # ---------------------------------------------------------------------------
 # Integration tests (ALL marked slow due to LBM computational cost)
 # ---------------------------------------------------------------------------
+
 
 class TestSingleCase:
     @pytest.mark.slow

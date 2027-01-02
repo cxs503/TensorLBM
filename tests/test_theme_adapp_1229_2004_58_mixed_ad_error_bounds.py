@@ -12,14 +12,19 @@ import pytest
 pytestmark = pytest.mark.timeout(300)  # 5 min for full probe
 
 import importlib.util
-import json
 from pathlib import Path
 
 import pytest
 import torch
 
-_TOOL_PATH = Path(__file__).resolve().parents[1] / "tools" / "theme_adapp_1229_2004_58_mixed_ad_error_bounds.py"
-_SPEC = importlib.util.spec_from_file_location("theme_adapp_1229_2004_58_mixed_ad_error_bounds", _TOOL_PATH)
+_TOOL_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "tools"
+    / "theme_adapp_1229_2004_58_mixed_ad_error_bounds.py"
+)
+_SPEC = importlib.util.spec_from_file_location(
+    "theme_adapp_1229_2004_58_mixed_ad_error_bounds", _TOOL_PATH
+)
 assert _SPEC is not None and _SPEC.loader is not None
 _TOOL = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_TOOL)
@@ -54,6 +59,7 @@ def small_result():
 
 # ── Schema & contract ──────────────────────────────────────────────
 
+
 def test_schema_matches_constant(full_result):
     assert full_result["schema"] == SCHEMA
 
@@ -78,6 +84,7 @@ def test_results_count_matches_grid_x_steps_x_tau(full_result):
 
 
 # ── Pass criteria ──────────────────────────────────────────────────
+
 
 def test_split_bf16_passes_all_scenarios(full_result):
     """Split bf16 + fp64 accumulation must pass all scenarios."""
@@ -112,6 +119,7 @@ def test_state_grad_pass_rate_is_1_0(full_result):
 
 # ── Single bf16 diagnostic ─────────────────────────────────────────
 
+
 def test_single_bf16_fails_all_scenarios(full_result):
     """Single bf16 is fundamentally limited and should fail all scenarios."""
     for r in full_result["results"]:
@@ -126,7 +134,7 @@ def test_split_bf16_error_is_much_smaller_than_single(full_result):
         single = r["state_grad_relative_l2"]
         split = r["state_grad_split_relative_l2"]
         assert split < single / 100.0, (
-            f"{r['scenario']}: split={split:.2e} should be < single/100={single/100:.2e}"
+            f"{r['scenario']}: split={split:.2e} should be < single/100={single / 100:.2e}"
         )
 
 
@@ -144,12 +152,13 @@ def test_single_bf16_error_grows_with_steps(full_result):
             for i in range(1, len(errors)):
                 assert errors[i][1] >= errors[i - 1][1] * 0.5, (
                     f"grid={grid}, tau={tau}: error at step {errors[i][0]} "
-                    f"({errors[i][1]:.2e}) should be >= 0.5x error at step {errors[i-1][0]} "
-                    f"({errors[i-1][1]:.2e})"
+                    f"({errors[i][1]:.2e}) should be >= 0.5x error at step {errors[i - 1][0]} "
+                    f"({errors[i - 1][1]:.2e})"
                 )
 
 
 # ── Error bound scaling ────────────────────────────────────────────
+
 
 def test_split_bf16_error_within_theoretical_bound(full_result):
     """Split bf16 error should be within the theoretical bound 2*eps^2 + eps^4."""
@@ -167,6 +176,7 @@ def test_split_bf16_error_within_theoretical_bound(full_result):
 
 # ── Determinism ────────────────────────────────────────────────────
 
+
 def test_deterministic_across_runs(full_result):
     """Same seed should produce identical results."""
     result2 = run_full_probe(seed=42)
@@ -176,6 +186,7 @@ def test_deterministic_across_runs(full_result):
 
 
 # ── Payload verification ───────────────────────────────────────────
+
 
 def test_verify_payload_passes(full_result):
     summary = verify_payload(full_result)
@@ -212,6 +223,7 @@ def test_verify_payload_detects_verdict_mismatch():
 
 # ── Markdown report ────────────────────────────────────────────────
 
+
 def test_render_markdown_produces_valid_report(full_result):
     md = render_markdown(full_result)
     assert TASK_KEY in md
@@ -221,6 +233,7 @@ def test_render_markdown_produces_valid_report(full_result):
 
 
 # ── Small subset smoke test ────────────────────────────────────────
+
 
 def test_small_subset_passes(small_result):
     assert small_result["verdict"]["pass"]

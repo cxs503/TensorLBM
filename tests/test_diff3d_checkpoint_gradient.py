@@ -57,9 +57,11 @@ def test_step_conserves_mass_and_momentum():
     rho0, ux0, uy0, uz0 = diff3d.macro3d(f0, c)
     rho1, ux1, uy1, uz1 = diff3d.macro3d(f1, c)
     assert float(rho1.sum()) == pytest.approx(float(rho0.sum()), rel=1e-14)
-    for a, b in (((rho0 * ux0).sum(), (rho1 * ux1).sum()),
-                 ((rho0 * uy0).sum(), (rho1 * uy1).sum()),
-                 ((rho0 * uz0).sum(), (rho1 * uz1).sum())):
+    for a, b in (
+        ((rho0 * ux0).sum(), (rho1 * ux1).sum()),
+        ((rho0 * uy0).sum(), (rho1 * uy1).sum()),
+        ((rho0 * uz0).sum(), (rho1 * uz1).sum()),
+    ):
         assert float(b) == pytest.approx(float(a), rel=1e-12)
         assert abs(float(a)) > 1e-3  # net momentum actually non-zero
 
@@ -88,8 +90,7 @@ def test_gradient_matches_continuum_anchor_and_converges():
     for n in (12, 24):
         f0 = diff3d.abc_initial(n, amp=0.05)
         ad = diff3d.checkpointed_gradient(f0, 0.8, 48, segment=4)
-        ana = diff3d.analytic_decay_gradient(n, 0.8, 48, amp=0.05,
-                                            j_value=ad.value)
+        ana = diff3d.analytic_decay_gradient(n, 0.8, 48, amp=0.05, j_value=ad.value)
         ana_err.append(abs(ad.grad["tau"] - ana["dJ_dtau"]) / abs(ana["dJ_dtau"]))
     assert ana_err[0] < 0.03, ana_err
     assert ana_err[1] < ana_err[0], ana_err  # O(k^2) discretisation error shrinks
@@ -107,10 +108,9 @@ def test_segment_does_not_change_gradient():
 
 def test_memory_model_independent_of_steps():
     a = diff3d.memory_model_bytes(256, segment=1, dtype=torch.float32)
-    b = diff3d.memory_model_bytes(256, segment=1, dtype=torch.float32,
-                                  f_obs=True)
+    b = diff3d.memory_model_bytes(256, segment=1, dtype=torch.float32, f_obs=True)
     assert b > a
-    assert diff3d.state_bytes(256, torch.float64) == 19 * 256 ** 3 * 8
+    assert diff3d.state_bytes(256, torch.float64) == 19 * 256**3 * 8
     # the model has no `steps` argument at all: bounded by construction
     with pytest.raises(TypeError):
         diff3d.memory_model_bytes(256, segment=1, steps=1000)
@@ -123,15 +123,45 @@ def test_measured_peak_memory_flat_in_steps():
     peaks = []
     for steps in (8, 32):
         out = subprocess.run(
-            [sys.executable, PROBE, "--grid", "16", "--steps", str(steps),
-             "--mode", "grad", "--segment", "4", "--threads", "2"],
-            capture_output=True, text=True, timeout=600)
+            [
+                sys.executable,
+                PROBE,
+                "--grid",
+                "16",
+                "--steps",
+                str(steps),
+                "--mode",
+                "grad",
+                "--segment",
+                "4",
+                "--threads",
+                "2",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=600,
+        )
         assert out.returncode == 0, out.stderr[-1000:]
         peaks.append(json.loads(out.stdout.strip().splitlines()[-1])["peak_bytes"])
         out = subprocess.run(
-            [sys.executable, PROBE, "--grid", "16", "--steps", str(steps),
-             "--mode", "grad", "--segment", "4", "--threads", "2"],
-            capture_output=True, text=True, timeout=600)
+            [
+                sys.executable,
+                PROBE,
+                "--grid",
+                "16",
+                "--steps",
+                str(steps),
+                "--mode",
+                "grad",
+                "--segment",
+                "4",
+                "--threads",
+                "2",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=600,
+        )
         rec = json.loads(out.stdout.strip().splitlines()[-1])
         peaks[-1] = rec["peak_bytes"]
     # 4x more steps must not increase the peak by more than 50 %
@@ -146,8 +176,9 @@ def test_inversion_recovers_tau():
         f_obs = f0.clone()
         for _ in range(steps):
             f_obs = diff3d.step3d(f_obs, 0.8, c, w)
-    tau_hat, history = inversion_gradient_3d(f0, f_obs, steps, tau0=0.74,
-                                             lr=0.02, iters=20, segment=4)
+    tau_hat, history = inversion_gradient_3d(
+        f0, f_obs, steps, tau0=0.74, lr=0.02, iters=20, segment=4
+    )
     assert len(history) == 20
     assert history[-1]["loss"] <= history[0]["loss"]
     assert abs(tau_hat - 0.8) / 0.8 <= 0.02, (tau_hat, history)

@@ -28,7 +28,6 @@ It runs in a few seconds on a small grid.
 
 from __future__ import annotations
 
-import math
 
 import pytest
 import torch
@@ -77,8 +76,15 @@ def test_filllevel_reconstruct_refill_conserves_liquid_inventory():
     assert m0 > 0.0
     for _ in range(30):
         f, fill, flags = free_surface_step_2d(
-            f, fill, flags, solid, tau=1.0, gx=0.0, gy=0.0,
-            rho_liquid=1.0, rho_gas=1.0,
+            f,
+            fill,
+            flags,
+            solid,
+            tau=1.0,
+            gx=0.0,
+            gy=0.0,
+            rho_liquid=1.0,
+            rho_gas=1.0,
         )
     m1 = float(total_liquid_inventory_2d(f, fill, flags, rho_liquid=1.0))
     # no gravity -> no bulk advection; the exchange + refill must be neutral
@@ -91,8 +97,15 @@ def test_filllevel_reconstructed_from_independent_mass():
     f, fill, flags, solid = _dam_break_ic()
     for _ in range(10):
         f, fill, flags = free_surface_step_2d(
-            f, fill, flags, solid, tau=1.0, gx=0.0, gy=0.0,
-            rho_liquid=1.0, rho_gas=1.0,
+            f,
+            fill,
+            flags,
+            solid,
+            tau=1.0,
+            gx=0.0,
+            gy=0.0,
+            rho_liquid=1.0,
+            rho_gas=1.0,
         )
     # every LIQUID cell is pinned at fill == 1
     assert torch.all(fill[flags == LIQUID] == 1.0)
@@ -118,8 +131,15 @@ def test_refilled_populations_are_valid_and_bounded():
     f, fill, flags, solid = _dam_break_ic()
     for _ in range(20):
         f, fill, flags = free_surface_step_2d(
-            f, fill, flags, solid, tau=1.0, gx=0.0, gy=0.0,
-            rho_liquid=1.0, rho_gas=1.0,
+            f,
+            fill,
+            flags,
+            solid,
+            tau=1.0,
+            gx=0.0,
+            gy=0.0,
+            rho_liquid=1.0,
+            rho_gas=1.0,
         )
     assert torch.isfinite(f).all()
     assert float(f.min()) >= 0.0
@@ -140,8 +160,15 @@ def test_no_direct_liquid_gas_link_after_refill():
     f, fill, flags, solid = _dam_break_ic()
     for _ in range(20):
         f, fill, flags = free_surface_step_2d(
-            f, fill, flags, solid, tau=1.0, gx=0.0, gy=0.0,
-            rho_liquid=1.0, rho_gas=1.0,
+            f,
+            fill,
+            flags,
+            solid,
+            tau=1.0,
+            gx=0.0,
+            gy=0.0,
+            rho_liquid=1.0,
+            rho_gas=1.0,
         )
     assert count_direct_liquid_gas_links_2d(flags) == 0
 
@@ -158,8 +185,15 @@ def test_gravity_driven_fill_advance_is_monotonic_and_bounded():
     fronts = []
     for _ in range(40):
         f, fill, flags = free_surface_step_2d(
-            f, fill, flags, solid, tau=1.0, gx=0.0, gy=-1e-3,
-            rho_liquid=1.0, rho_gas=1.0,
+            f,
+            fill,
+            flags,
+            solid,
+            tau=1.0,
+            gx=0.0,
+            gy=-1e-3,
+            rho_liquid=1.0,
+            rho_gas=1.0,
         )
         # front = rightmost column with any liquid/interface fill
         col = (fill > 0.5).any(dim=0)

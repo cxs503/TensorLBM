@@ -14,6 +14,7 @@ effective wall offset ordering.  They are cheap (~3 s, sparse direct solves on
 43x23 and 83x43 masks); no LBM run is performed, the LBM profiles are read from
 `case_a20_b10.json` / `case_a40_b20.json`.
 """
+
 from __future__ import annotations
 
 import json

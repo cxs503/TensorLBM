@@ -105,8 +105,8 @@ def test_rotation_direction():
     """Counter-clockwise rotation: material above the centre moves in -x."""
     n = 32
     ux, uy = rigid_rotation_field(n, dim=2, omega=0.1)
-    assert float(ux[-1, 0]) < 0.0   # top row -> ux < 0
-    assert float(uy[0, -1]) > 0.0   # right column -> uy > 0
+    assert float(ux[-1, 0]) < 0.0  # top row -> ux < 0
+    assert float(uy[0, -1]) > 0.0  # right column -> uy > 0
 
 
 # --------------------------------------------------------------------------- #
@@ -172,9 +172,11 @@ def test_uniform_advection_translates_without_loss():
         for _ in range(4):  # 4 * 0.25 = exactly one cell
             p = advect_face_flux(p, u, scheme="muscl")
     assert abs(float(p.sum()) - float(phi.sum())) < 1e-12
+
     # equivalence to a one-cell shift of the same profile: centroid moves 1 cell
     def centroid(f):
         return float((f * xx).sum() / f.sum())
+
     assert abs((centroid(p) - centroid(phi)) - 1.0 / n) < 0.1 / n
     assert float(p.min()) > -1e-12 and float(p.max()) < 1.0 + 1e-12
 
@@ -226,8 +228,9 @@ def test_convergence_helpers():
 
 def test_full_revolution_smoke_2d():
     """One revolution on a coarse grid: bounded, conservative, shape survives."""
-    res = run_zalesak_case(40, u_max_lat=0.2, c_comp=1.0, scheme="muscl",
-                           limiter="superbee", sample_every=10_000)
+    res = run_zalesak_case(
+        40, u_max_lat=0.2, c_comp=1.0, scheme="muscl", limiter="superbee", sample_every=10_000
+    )
     m = res["metrics"]
     assert m["lattice"] == "D2Q9"
     assert abs(m["u_max_lattice"] - 0.2) < 0.01

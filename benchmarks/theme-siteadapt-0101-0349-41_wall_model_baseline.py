@@ -131,8 +131,8 @@ def run_arm(
 
     # C_D = 2 * F_x / (rho * u_in^2 * A)
     # rho ~ 1, A = pi * r^2
-    A = math.pi * r ** 2
-    cd_mean = 2.0 * sum(history) / (len(history) * 1.0 * u_in ** 2 * A)
+    A = math.pi * r**2
+    cd_mean = 2.0 * sum(history) / (len(history) * 1.0 * u_in**2 * A)
     cd_std = (sum((h - cd_mean) ** 2 for h in history) / len(history)) ** 0.5
 
     return {
@@ -145,11 +145,17 @@ def run_arm(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, default=ROOT / "theme-siteadapt-0101-0349-41_wall_model_baseline" / "results.json")
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=ROOT / "theme-siteadapt-0101-0349-41_wall_model_baseline" / "results.json",
+    )
     parser.add_argument("--eps", type=float, default=EPS_DEFAULT)
     parser.add_argument("--steps", type=int, default=STEPS)
     parser.add_argument("--probe-start", type=int, default=PROBE_START)
-    parser.add_argument("--sweep", action="store_true", help="Run epsilon sweep (0.05, 0.1, 0.25, 0.5)")
+    parser.add_argument(
+        "--sweep", action="store_true", help="Run epsilon sweep (0.05, 0.1, 0.25, 0.5)"
+    )
     args = parser.parse_args()
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -158,8 +164,12 @@ def main() -> None:
     soft_result = run_arm(
         kind="soft",
         u_in=U_IN,
-        nz=NZ, ny=NY, nx=NX,
-        cx=CX, cy=CY, cz=CZ,
+        nz=NZ,
+        ny=NY,
+        nx=NX,
+        cx=CX,
+        cy=CY,
+        cz=CZ,
         r=R,
         tau=TAU,
         steps=args.steps,
@@ -171,8 +181,12 @@ def main() -> None:
     hard_result = run_arm(
         kind="hard",
         u_in=U_IN,
-        nz=NZ, ny=NY, nx=NX,
-        cx=CX, cy=CY, cz=CZ,
+        nz=NZ,
+        ny=NY,
+        nx=NX,
+        cx=CX,
+        cy=CY,
+        cz=CZ,
         r=R,
         tau=TAU,
         steps=args.steps,
@@ -190,7 +204,9 @@ def main() -> None:
         "tol": 0.05,
         "parameters": {
             "L": L,
-            "NZ": NZ, "NY": NY, "NX": NX,
+            "NZ": NZ,
+            "NY": NY,
+            "NX": NX,
             "R": R,
             "U_IN": U_IN,
             "TAU": TAU,
@@ -222,8 +238,12 @@ def main() -> None:
             sr = run_arm(
                 kind="soft",
                 u_in=U_IN,
-                nz=NZ, ny=NY, nx=NX,
-                cx=CX, cy=CY, cz=CZ,
+                nz=NZ,
+                ny=NY,
+                nx=NX,
+                cx=CX,
+                cy=CY,
+                cz=CZ,
                 r=R,
                 tau=TAU,
                 steps=args.steps,

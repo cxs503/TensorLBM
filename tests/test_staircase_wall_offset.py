@@ -24,12 +24,12 @@ from pathlib import Path
 import pytest
 import torch
 
+from tensorlbm.boundaries import bounce_back_cells
+from tensorlbm.boundaries3d import bounce_back_cells_3d
 from tensorlbm.boundary.interpolated_bounce_back import (
     interpolated_bounce_back_2d,
     interpolated_bounce_back_3d,
 )
-from tensorlbm.boundaries import bounce_back_cells
-from tensorlbm.boundaries3d import bounce_back_cells_3d
 from tensorlbm.d2q9 import equilibrium
 from tensorlbm.d3q19 import C as C3
 from tensorlbm.d3q19 import equilibrium3d, macroscopic3d

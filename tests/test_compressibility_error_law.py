@@ -21,6 +21,8 @@ import pytest
 from tensorlbm.compressibility_error_law import (
     CylinderGeometry,
     ThermalCylinderSetup,
+    _hydro_step,
+    _thermal_collide,
     churchill_bernstein_mean_nu,
     cylinder_geometry,
     fit_ma_error_law,
@@ -41,7 +43,6 @@ from tensorlbm.weak_compressibility import (
     equilibrium,
     stream_periodic,
 )
-from tensorlbm.compressibility_error_law import _hydro_step, _thermal_collide
 
 
 # ---------------------------------------------------------------------------
@@ -169,14 +170,14 @@ def test_tau_floor_mach_is_monotone_in_re_and_grid():
 def test_richardson_recovers_polynomial_limit():
     nu0_true, c2, c4 = 5.2, -1.7, 3.1
     machs = np.array([0.05, 0.1, 0.15, 0.2, 0.25, 0.3])
-    nus = nu0_true + c2 * machs ** 2 + c4 * machs ** 4
+    nus = nu0_true + c2 * machs**2 + c4 * machs**4
     out = richardson_nu0(machs, nus, np.full(machs.size, 1e-4))
     assert out["nu0"] == pytest.approx(nu0_true, abs=1e-6)
     assert out["coefficients"][1] == pytest.approx(c2, rel=1e-5)
     assert out["coefficients"][2] == pytest.approx(c4, rel=1e-4)
     assert out["r2"] == pytest.approx(1.0, abs=1e-12)
     # two-point Richardson is consistent for a pure Ma^2 model
-    pure = nu0_true + c2 * machs ** 2
+    pure = nu0_true + c2 * machs**2
     two = richardson_nu0(machs, pure)
     assert two["nu0_two_point"] == pytest.approx(nu0_true, abs=1e-9)
 
@@ -186,7 +187,7 @@ def test_error_law_fit_recovers_exponent_two():
     nu0, c_true, n_true = 5.2, 0.9, 2.0
     machs = np.array([0.05, 0.08, 0.12, 0.16, 0.2, 0.25, 0.3])
     sig = np.full(machs.size, 1e-4)  # 1e-4 absolute measurement noise
-    nus = nu0 * (1.0 + c_true * machs ** n_true) + sig * rng.standard_normal(machs.size)
+    nus = nu0 * (1.0 + c_true * machs**n_true) + sig * rng.standard_normal(machs.size)
     out = fit_ma_error_law(machs, nus, nu0, sig)
     assert out["n"] == pytest.approx(n_true, abs=0.05)
     assert out["c"] == pytest.approx(c_true, rel=0.05)
@@ -198,7 +199,7 @@ def test_error_law_fit_recovers_exponent_two():
 def test_error_law_fit_flags_non_quadratic_scaling():
     """A cubic law must *not* fit the pinned n = 2 model."""
     machs = np.array([0.05, 0.1, 0.15, 0.2, 0.25, 0.3])
-    nus = 5.0 * (1.0 + 0.5 * machs ** 3)
+    nus = 5.0 * (1.0 + 0.5 * machs**3)
     out = fit_ma_error_law(machs, nus, 5.0)
     assert out["n"] == pytest.approx(3.0, abs=0.1)
     assert out["rms_residual_log_n_fixed"] > 0.2
@@ -262,8 +263,13 @@ def test_holdout_prediction_follows_pregistered_rule():
 # ---------------------------------------------------------------------------
 def test_thermal_cylinder_smoke():
     setup = ThermalCylinderSetup(
-        mach=0.1, re=100.0, diameter=6.0,
-        transient_tu=6.0, sample_tu=6.0, max_tu=14.0, sample_every_tu=0.5,
+        mach=0.1,
+        re=100.0,
+        diameter=6.0,
+        transient_tu=6.0,
+        sample_tu=6.0,
+        max_tu=14.0,
+        sample_every_tu=0.5,
     )
     rec = run_thermal_cylinder(setup)
     assert rec["diverged"] is False
@@ -278,12 +284,24 @@ def test_thermal_cylinder_smoke():
 
 def test_nusselt_number_is_positive_and_scales_with_diameter():
     """A larger cylinder at the same Re thins the thermal layer -> higher Nu."""
-    small = ThermalCylinderSetup(mach=0.1, re=100.0, diameter=6.0,
-                                 transient_tu=6.0, sample_tu=6.0, max_tu=12.0,
-                                 sample_every_tu=0.5)
-    big = ThermalCylinderSetup(mach=0.1, re=100.0, diameter=12.0,
-                               transient_tu=6.0, sample_tu=6.0, max_tu=12.0,
-                               sample_every_tu=0.5)
+    small = ThermalCylinderSetup(
+        mach=0.1,
+        re=100.0,
+        diameter=6.0,
+        transient_tu=6.0,
+        sample_tu=6.0,
+        max_tu=12.0,
+        sample_every_tu=0.5,
+    )
+    big = ThermalCylinderSetup(
+        mach=0.1,
+        re=100.0,
+        diameter=12.0,
+        transient_tu=6.0,
+        sample_tu=6.0,
+        max_tu=12.0,
+        sample_every_tu=0.5,
+    )
     r_small = run_thermal_cylinder(small)
     r_big = run_thermal_cylinder(big)
     assert 0.0 < r_small["nu_mean"] < r_big["nu_mean"]

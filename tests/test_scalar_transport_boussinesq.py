@@ -10,7 +10,6 @@ Tests cover:
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
@@ -38,6 +37,7 @@ from tensorlbm.scalar_transport import (
 )
 
 # ── D2Q5 lattice tests ───────────────────────────────────────────────────────
+
 
 class TestD2Q5Lattice:
     """Tests for D2Q5 scalar lattice properties."""
@@ -72,6 +72,7 @@ class TestD2Q5Lattice:
 
 
 # ── Scalar equilibrium tests ─────────────────────────────────────────────────
+
 
 class TestScalarEquilibrium:
     """Tests for D2Q5 scalar equilibrium."""
@@ -118,6 +119,7 @@ class TestScalarEquilibrium:
 
 # ── Scalar collision tests ───────────────────────────────────────────────────
 
+
 class TestScalarCollision:
     """Tests for D2Q5 scalar BGK collision."""
 
@@ -153,6 +155,7 @@ class TestScalarCollision:
 
 # ── Scalar streaming tests ───────────────────────────────────────────────────
 
+
 class TestScalarStream:
     """Tests for D2Q5 scalar streaming."""
 
@@ -183,6 +186,7 @@ class TestScalarStream:
 
 # ── Diffusivity tests ────────────────────────────────────────────────────────
 
+
 class TestDiffusivity:
     """Tests for scalar diffusivity relations."""
 
@@ -201,6 +205,7 @@ class TestDiffusivity:
 
 
 # ── Boussinesq buoyancy tests ────────────────────────────────────────────────
+
 
 class TestBoussinesq:
     """Tests for Boussinesq buoyancy force."""
@@ -245,6 +250,7 @@ class TestBoussinesq:
 
 # ── Plume exponent fitting tests ─────────────────────────────────────────────
 
+
 class TestPlumeExponent:
     """Tests for plume power-law exponent fitting."""
 
@@ -252,7 +258,7 @@ class TestPlumeExponent:
         """Fit recovers known power-law exponent."""
         # Q(z) = z^2 (exponent = 2)
         heights = [10.0, 20.0, 30.0, 40.0, 50.0]
-        fluxes = [h ** 2 for h in heights]
+        fluxes = [h**2 for h in heights]
 
         fit = fit_plume_exponent(heights, fluxes)
 

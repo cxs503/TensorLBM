@@ -10,10 +10,15 @@ Each function:
   4. CG recolor: separate f_total back into f_r, f_b
   5. Return f_r, f_b
 """
+
 from __future__ import annotations
 
 import torch
-from .d3q19 import C as C3D, W as W3D, OPPOSITE as OPP, equilibrium3d, macroscopic3d
+
+from .d3q19 import OPPOSITE as OPP
+from .d3q19 import C as C3D
+from .d3q19 import W as W3D
+from .d3q19 import equilibrium3d, macroscopic3d
 from .multiphase3d import _grad_phase_field_3d
 
 # Precompute D3Q19 constants
@@ -64,10 +69,17 @@ def _reconstruct_fneq_d3q19(pi_xx, pi_yy, pi_zz, pi_xy, pi_xz, pi_yz, device):
     H_xz = _CX * _CZ
     H_yz = _CY * _CZ
 
-    f_neq = _W4D * 4.5 * (
-        H_xx * pi_xx.unsqueeze(0) + H_yy * pi_yy.unsqueeze(0) + H_zz * pi_zz.unsqueeze(0)
-        + 2.0 * H_xy * pi_xy.unsqueeze(0) + 2.0 * H_xz * pi_xz.unsqueeze(0)
-        + 2.0 * H_yz * pi_yz.unsqueeze(0)
+    f_neq = (
+        _W4D
+        * 4.5
+        * (
+            H_xx * pi_xx.unsqueeze(0)
+            + H_yy * pi_yy.unsqueeze(0)
+            + H_zz * pi_zz.unsqueeze(0)
+            + 2.0 * H_xy * pi_xy.unsqueeze(0)
+            + 2.0 * H_xz * pi_xz.unsqueeze(0)
+            + 2.0 * H_yz * pi_yz.unsqueeze(0)
+        )
     )
     return f_neq
 
@@ -106,8 +118,15 @@ def _recolor(f_total, rho_r, rho_b, rho, ux, uy, uz, device, A=0.01, beta=0.7):
 
 
 def collide_cg_cumulant_3d(
-    f_r, f_b, tau=1.0, A=0.01, beta=0.7,
-    gx=0.0, gy=0.0, gz=0.0, solid_mask=None,
+    f_r,
+    f_b,
+    tau=1.0,
+    A=0.01,
+    beta=0.7,
+    gx=0.0,
+    gy=0.0,
+    gz=0.0,
+    solid_mask=None,
 ):
     """Color-Gradient with Cumulant collision (D3Q19).
 
@@ -159,9 +178,17 @@ def collide_cg_cumulant_3d(
 
 
 def collide_cg_cascaded_3d(
-    f_r, f_b, tau=1.0, A=0.01, beta=0.7,
-    gx=0.0, gy=0.0, gz=0.0, solid_mask=None,
-    s_bulk=None, C_s=0.0,
+    f_r,
+    f_b,
+    tau=1.0,
+    A=0.01,
+    beta=0.7,
+    gx=0.0,
+    gy=0.0,
+    gz=0.0,
+    solid_mask=None,
+    s_bulk=None,
+    C_s=0.0,
 ):
     """Color-Gradient with Cascaded (central moment) collision (D3Q19).
 
@@ -228,8 +255,15 @@ def collide_cg_cascaded_3d(
 
 
 def collide_cg_kbc_3d(
-    f_r, f_b, tau=1.0, A=0.01, beta=0.7,
-    gx=0.0, gy=0.0, gz=0.0, solid_mask=None,
+    f_r,
+    f_b,
+    tau=1.0,
+    A=0.01,
+    beta=0.7,
+    gx=0.0,
+    gy=0.0,
+    gz=0.0,
+    solid_mask=None,
     C_s=0.0,
 ):
     """Color-Gradient with KBC entropy-based collision (D3Q19).

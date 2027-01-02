@@ -53,7 +53,9 @@ RATIO_TOL = 0.05
 
 ROOT = Path(__file__).resolve().parent
 # Results JSON is in benchmarks/ subdirectory
-RESULTS_PATH = ROOT.parent / "benchmarks" / "theme-siteadapt-0101-0349-41_wall_model_baseline" / "results.json"
+RESULTS_PATH = (
+    ROOT.parent / "benchmarks" / "theme-siteadapt-0101-0349-41_wall_model_baseline" / "results.json"
+)
 
 
 def uniform_inflow_f0(
@@ -137,8 +139,8 @@ def run_arm(
 
     # C_D = 2 * F_x / (rho * u_in^2 * A)
     # rho ~ 1, A = pi * r^2
-    A = math.pi * r ** 2
-    cd_mean = 2.0 * sum(history) / (len(history) * 1.0 * u_in ** 2 * A)
+    A = math.pi * r**2
+    cd_mean = 2.0 * sum(history) / (len(history) * 1.0 * u_in**2 * A)
     cd_std = (sum((h - cd_mean) ** 2 for h in history) / len(history)) ** 0.5
 
     return {
@@ -158,6 +160,7 @@ def cached_results():
 
 
 # --- Tests using cached results (fast, no simulation) ---
+
 
 def test_results_json_exists() -> None:
     """Results JSON file exists (from benchmark run)."""
@@ -193,8 +196,7 @@ def test_hard_cd_finite_positive(cached_results) -> None:
 def test_ratio_within_tolerance(cached_results) -> None:
     """Ratio (soft/hard) is ~1.94±0.05."""
     assert abs(cached_results["ratio"] - TARGET_RATIO) <= RATIO_TOL, (
-        f"Ratio {cached_results['ratio']:.4f} outside tolerance "
-        f"{TARGET_RATIO}±{RATIO_TOL}"
+        f"Ratio {cached_results['ratio']:.4f} outside tolerance {TARGET_RATIO}±{RATIO_TOL}"
     )
 
 
@@ -230,16 +232,21 @@ def test_epsilon_sweep_recorded(cached_results) -> None:
 
 # --- Quick live tests (100 steps each, ~20s per arm) ---
 
+
 def test_soft_epsilon_sensitivity() -> None:
     """Soft geometry epsilon sensitivity: epsilon=0.1 vs 0.5.
-    
+
     Smaller epsilon should give lower C_D (closer to hard limit).
     """
     cd_05 = run_arm(
         kind="soft",
         u_in=U_IN,
-        nz=NZ, ny=NY, nx=NX,
-        cx=CX, cy=CY, cz=CZ,
+        nz=NZ,
+        ny=NY,
+        nx=NX,
+        cx=CX,
+        cy=CY,
+        cz=CZ,
         r=R,
         tau=TAU,
         steps=QUICK_STEPS,
@@ -249,8 +256,12 @@ def test_soft_epsilon_sensitivity() -> None:
     cd_50 = run_arm(
         kind="soft",
         u_in=U_IN,
-        nz=NZ, ny=NY, nx=NX,
-        cx=CX, cy=CY, cz=CZ,
+        nz=NZ,
+        ny=NY,
+        nx=NX,
+        cx=CX,
+        cy=CY,
+        cz=CZ,
         r=R,
         tau=TAU,
         steps=QUICK_STEPS,
@@ -266,8 +277,12 @@ def test_reproducibility() -> None:
     cd1 = run_arm(
         kind="hard",
         u_in=U_IN,
-        nz=NZ, ny=NY, nx=NX,
-        cx=CX, cy=CY, cz=CZ,
+        nz=NZ,
+        ny=NY,
+        nx=NX,
+        cx=CX,
+        cy=CY,
+        cz=CZ,
         r=R,
         tau=TAU,
         steps=QUICK_STEPS,
@@ -277,8 +292,12 @@ def test_reproducibility() -> None:
     cd2 = run_arm(
         kind="hard",
         u_in=U_IN,
-        nz=NZ, ny=NY, nx=NX,
-        cx=CX, cy=CY, cz=CZ,
+        nz=NZ,
+        ny=NY,
+        nx=NX,
+        cx=CX,
+        cy=CY,
+        cz=CZ,
         r=R,
         tau=TAU,
         steps=QUICK_STEPS,

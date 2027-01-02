@@ -4,15 +4,15 @@ Verifies that ``nu_floor``, ``kappa``, and ``b`` in the hardened wall-law
 inversion produce correct gradients (AD vs central FD, fp64, relative error
 <1e-6).  Scenario: infra-for:suboff.
 """
+
 from __future__ import annotations
 
 import torch
 
-from tests.gradcheck_kit import check_gradient, check_zero_gradient
-
-from src.tensorlbm.theme_adapp_1229_1948_43_wall_law_hardened import (
+from tensorlbm.theme_adapp_1229_1948_43_wall_law_hardened import (
     differentiable_solve_u_tau_hardened,
 )
+from tests.gradcheck_kit import check_gradient, check_zero_gradient
 
 
 def _make_params_active_floor():

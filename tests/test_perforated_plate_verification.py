@@ -15,31 +15,18 @@ Total: 15+ test cases.
 from __future__ import annotations
 
 import math
-import pytest
+
 import numpy as np
+import pytest
 import torch
 
-from tensorlbm.verification.perforated_plate.solver import (
-    PerforatedPlateConfig,
-    PerforatedPlateSolver,
-    make_perforated_plate_mask,
-    compute_open_area_ratio,
-    run_perforated_plate,
-)
 from tensorlbm.verification.perforated_plate.analysis import (
-    phase_average,
-    extract_cd_cm,
-    compute_energy_dissipation,
-    compute_zeta_eff,
-    compute_phase_lag,
     analyze_simulation,
-)
-from tensorlbm.verification.perforated_plate.reference import (
-    idelchik_cd_quasi_steady,
-    quasi_steady_pressure_drop,
-    stokes_oscillating_wall_shear,
-    stokes_wall_shear_stress,
-    stokes_layer_thickness,
+    compute_energy_dissipation,
+    compute_phase_lag,
+    compute_zeta_eff,
+    extract_cd_cm,
+    phase_average,
 )
 from tensorlbm.verification.perforated_plate.gates import (
     GATE_THRESHOLDS,
@@ -50,11 +37,25 @@ from tensorlbm.verification.perforated_plate.gates import (
     check_c5_negative_controls,
     check_c6_energy_budget,
 )
-
+from tensorlbm.verification.perforated_plate.reference import (
+    idelchik_cd_quasi_steady,
+    quasi_steady_pressure_drop,
+    stokes_layer_thickness,
+    stokes_oscillating_wall_shear,
+    stokes_wall_shear_stress,
+)
+from tensorlbm.verification.perforated_plate.solver import (
+    PerforatedPlateConfig,
+    PerforatedPlateSolver,
+    compute_open_area_ratio,
+    make_perforated_plate_mask,
+    run_perforated_plate,
+)
 
 # ---------------------------------------------------------------------------
 # Helper: run a quick simulation for testing
 # ---------------------------------------------------------------------------
+
 
 def _run_quick_sim(
     nx: int = 96,
@@ -89,6 +90,7 @@ def _run_quick_sim(
 # ---------------------------------------------------------------------------
 # Solver initialization and geometry tests
 # ---------------------------------------------------------------------------
+
 
 class TestSolverInit:
     """Test solver initialization and configuration."""
@@ -131,7 +133,11 @@ class TestSolverInit:
         """Solver should start at equilibrium."""
         cfg = PerforatedPlateConfig(nx=64, ny=32, hole_size=4, steps=100)
         solver = PerforatedPlateSolver(cfg)
-        rho, ux, uy = solver.f.sum(dim=0), torch.zeros_like(solver.f.sum(dim=0)), torch.zeros_like(solver.f.sum(dim=0))
+        rho, ux, uy = (
+            solver.f.sum(dim=0),
+            torch.zeros_like(solver.f.sum(dim=0)),
+            torch.zeros_like(solver.f.sum(dim=0)),
+        )
         # At equilibrium, velocity should be near zero
         assert abs(ux.mean().item()) < 1e-10
 
@@ -172,6 +178,7 @@ class TestMaskGeneration:
 # ---------------------------------------------------------------------------
 # Reference solution tests
 # ---------------------------------------------------------------------------
+
 
 class TestReferenceSolutions:
     """Test analytical reference solutions."""
@@ -219,6 +226,7 @@ class TestReferenceSolutions:
 # ---------------------------------------------------------------------------
 # Analysis tests
 # ---------------------------------------------------------------------------
+
 
 class TestPhaseAveraging:
     """Test phase averaging."""
@@ -298,6 +306,7 @@ class TestEnergyDissipation:
 # ---------------------------------------------------------------------------
 # Gate tests
 # ---------------------------------------------------------------------------
+
 
 class TestGates:
     """Test acceptance criteria gates."""
@@ -381,6 +390,7 @@ class TestGates:
 # Quick simulation tests (actual LBM runs)
 # ---------------------------------------------------------------------------
 
+
 class TestQuickSimulation:
     """Quick LBM simulation tests."""
 
@@ -405,9 +415,15 @@ class TestQuickSimulation:
     def test_no_plate_negative_control(self):
         """No plate (β=1) should have minimal pressure drop."""
         cfg = PerforatedPlateConfig(
-            nx=64, ny=32, hole_size=30,  # large hole = no plate
-            tau=1.0, force_amplitude=1e-5, omega=0.02,
-            steps=500, warmup_cycles=1, n_cycles_measure=2,
+            nx=64,
+            ny=32,
+            hole_size=30,  # large hole = no plate
+            tau=1.0,
+            force_amplitude=1e-5,
+            omega=0.02,
+            steps=500,
+            warmup_cycles=1,
+            n_cycles_measure=2,
         )
         result = run_perforated_plate(cfg)
         dp = result["time_series"]["delta_p"]
@@ -418,6 +434,7 @@ class TestQuickSimulation:
 # ---------------------------------------------------------------------------
 # Test count verification
 # ---------------------------------------------------------------------------
+
 
 def test_test_count():
     """Verify we have ≥10 test cases."""

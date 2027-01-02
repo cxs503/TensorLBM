@@ -120,8 +120,7 @@ def test_tamper_reliable_misclassification_rejected(bundle):
     target["grad_tau"]["reliable"] = True
     violations = M.validate_bundle(tampered)
     assert any("criterion false-positive" in v for v in violations), (
-        f"gate accepted a tampered bundle (unreliable tau marked reliable): "
-        f"{violations}"
+        f"gate accepted a tampered bundle (unreliable tau marked reliable): {violations}"
     )
 
 

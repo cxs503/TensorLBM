@@ -38,7 +38,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import time
 from dataclasses import asdict, dataclass, field
@@ -172,8 +171,11 @@ def run_cfg(cfg: Config, verbose: bool = True) -> Measurement:
                 cl_hist.append(float(fy.item()) / q)
             if verbose and step % 2000 == 0:
                 cd = cd_hist[-1] if cd_hist else float("nan")
-                print(f"  [{cfg.name}] {step}/{cfg.max_steps} Cd~{cd:.4f} "
-                      f"samples={len(cd_hist)} ({time.time() - t0:.0f}s)", flush=True)
+                print(
+                    f"  [{cfg.name}] {step}/{cfg.max_steps} Cd~{cd:.4f} "
+                    f"samples={len(cd_hist)} ({time.time() - t0:.0f}s)",
+                    flush=True,
+                )
             if len(cd_hist) >= cfg.stats_steps and len(cd_hist) % 2000 == 0:
                 half = len(cd_hist) // 2
                 drift = 100.0 * abs(_mean(cd_hist[half:]) - _mean(cd_hist[:half])) / _mean(cd_hist)
@@ -184,22 +186,33 @@ def run_cfg(cfg: Config, verbose: bool = True) -> Measurement:
     rho_f, ux_f, uy_f = macroscopic(f)
     # vorticity (2D): wz = dux/dy - duy/dx, central differences
     wz = torch.zeros_like(ux_f)
-    wz[1:-1, 1:-1] = (ux_f[2:, 1:-1] - ux_f[:-2, 1:-1]) / 2.0 - (uy_f[1:-1, 2:] - uy_f[1:-1, :-2]) / 2.0
+    wz[1:-1, 1:-1] = (ux_f[2:, 1:-1] - ux_f[:-2, 1:-1]) / 2.0 - (
+        uy_f[1:-1, 2:] - uy_f[1:-1, :-2]
+    ) / 2.0
     # wake centerline velocity profile (y = cy) for comparison
     prof = ux_f[cy, :].detach().cpu().tolist()
     period_steps = _period_steps(cl_hist)
-    st = (cfg.diameter / (period_steps * cfg.u_in)) if period_steps == period_steps else float("nan")
+    st = (
+        (cfg.diameter / (period_steps * cfg.u_in)) if period_steps == period_steps else float("nan")
+    )
     half = len(cd_hist) // 2
     return Measurement(
         config=asdict(cfg),
         derived={
-            "nx": nx, "ny": ny, "cells": nx * ny,
-            "nu": nu, "tau": tau,
+            "nx": nx,
+            "ny": ny,
+            "cells": nx * ny,
+            "nu": nu,
+            "tau": tau,
             "mach": cfg.u_in / (1.0 / 3.0) ** 0.5,
             "blockage": cfg.diameter / ny,
             "cd_mean": _mean(cd_hist),
             "cl_mean": _mean(cl_hist),
-            "cd_half_drift_pct": 100.0 * abs(_mean(cd_hist[half:]) - _mean(cd_hist[:half])) / _mean(cd_hist) if cd_hist else float("nan"),
+            "cd_half_drift_pct": 100.0
+            * abs(_mean(cd_hist[half:]) - _mean(cd_hist[:half]))
+            / _mean(cd_hist)
+            if cd_hist
+            else float("nan"),
             "cd_amp": 0.5 * (max(cd_hist) - min(cd_hist)) if cd_hist else float("nan"),
             "cl_amp": 0.5 * (max(cl_hist) - min(cl_hist)) if cl_hist else float("nan"),
             "strouhal": st,
@@ -224,9 +237,18 @@ def run_cfg(cfg: Config, verbose: bool = True) -> Measurement:
 
 def default_configs(device: str = "cpu") -> list[Config]:
     return [
-        Config(name="unconfined_D20", diameter=20, upstream_d=5.0, downstream_d=20.0,
-               height_d=10.0, u_in=0.1, min_warmup_steps=8000, stats_steps=18000,
-               max_steps=30000, device=device),
+        Config(
+            name="unconfined_D20",
+            diameter=20,
+            upstream_d=5.0,
+            downstream_d=20.0,
+            height_d=10.0,
+            u_in=0.1,
+            min_warmup_steps=8000,
+            stats_steps=18000,
+            max_steps=30000,
+            device=device,
+        ),
     ]
 
 
@@ -244,13 +266,15 @@ def build_registry(measurements: list[Measurement]) -> dict:
             if val != val:
                 continue
             ref = REF[ref_key]
-            reg["comparisons"].append({
-                "quantity": f"{ref_key.upper()} ({m.config['name']})",
-                "measured": val,
-                "reference": ref,
-                "rel_err_pct": 100.0 * (val - ref) / ref if ref != 0 else float("nan"),
-                "source": REF["source"],
-            })
+            reg["comparisons"].append(
+                {
+                    "quantity": f"{ref_key.upper()} ({m.config['name']})",
+                    "measured": val,
+                    "reference": ref,
+                    "rel_err_pct": 100.0 * (val - ref) / ref if ref != 0 else float("nan"),
+                    "source": REF["source"],
+                }
+            )
     return reg
 
 
@@ -261,7 +285,9 @@ def main():
     ap.add_argument("--emit-dir", default=None)
     ap.add_argument("--diameter", type=int, default=None, help="override cylinder diameter (cells)")
     ap.add_argument("--name", default=None, help="override run name")
-    ap.add_argument("--height-d", type=float, default=None, help="override transverse extent (diameters)")
+    ap.add_argument(
+        "--height-d", type=float, default=None, help="override transverse extent (diameters)"
+    )
     ap.add_argument("--u-in", type=float, default=None, help="override lattice inlet velocity")
     ap.add_argument("--max-steps", type=int, default=None)
     ap.add_argument("--sponge-cols", type=int, default=None)
@@ -269,7 +295,13 @@ def main():
 
     device = "cpu"
     cfgs = default_configs(device)
-    if args.diameter is not None or args.name is not None or args.height_d is not None or args.u_in is not None or args.max_steps is not None:
+    if (
+        args.diameter is not None
+        or args.name is not None
+        or args.height_d is not None
+        or args.u_in is not None
+        or args.max_steps is not None
+    ):
         cfgs = [cfgs[0]]
         for c in cfgs:
             if args.diameter is not None:
@@ -302,8 +334,10 @@ def main():
     reg = build_registry(measurements)
     print("\n=== comparisons ===")
     for c in reg["comparisons"]:
-        print(f"  {c['quantity']}: measured={c['measured']:.4f} ref={c['reference']} "
-              f"err={c['rel_err_pct']:+.2f}%")
+        print(
+            f"  {c['quantity']}: measured={c['measured']:.4f} ref={c['reference']} "
+            f"err={c['rel_err_pct']:+.2f}%"
+        )
 
     if args.emit_dir:
         os.makedirs(args.emit_dir, exist_ok=True)

@@ -35,8 +35,8 @@ import torch
 
 from tensorlbm.boundary.boundaries import bounce_back_cells  # noqa: F401  (contract doc)
 from tensorlbm.cac_moving_body import moving_wall_bounce, moving_wall_bounce_full
-from tensorlbm.d2q9 import C as C2
 from tensorlbm.d2q9 import OPPOSITE as OPP2
+from tensorlbm.d2q9 import C as C2
 from tensorlbm.d2q9 import W as W2
 from tensorlbm.d2q9 import equilibrium as eq2
 from tensorlbm.d3q19 import C as C3
@@ -68,29 +68,32 @@ TOL = 1e-6
 def _galilean_2d(rho0: float, wall_rows: int = 1):
     solid = torch.zeros((NY, NX), dtype=torch.bool)
     solid[:wall_rows, :] = True
-    solid[NY - wall_rows:, :] = True
+    solid[NY - wall_rows :, :] = True
     moving = torch.zeros_like(solid)
     moving[:wall_rows, :] = True
-    f = eq2(torch.full((NY, NX), rho0, dtype=DTYPE),
-            torch.full((NY, NX), U, dtype=DTYPE),
-            torch.zeros((NY, NX), dtype=DTYPE))
+    f = eq2(
+        torch.full((NY, NX), rho0, dtype=DTYPE),
+        torch.full((NY, NX), U, dtype=DTYPE),
+        torch.zeros((NY, NX), dtype=DTYPE),
+    )
     return f, solid, moving
 
 
 def _galilean_3d(rho0: float, wall_rows: int = 1, n: int = 4):
     solid = torch.zeros((NY, n), dtype=torch.bool)
     solid[:wall_rows, :] = True
-    solid[NY - wall_rows:, :] = True
+    solid[NY - wall_rows :, :] = True
     moving = torch.zeros_like(solid)
     moving[:wall_rows, :] = True
     z = torch.full((n, NY, n), 0.0, dtype=DTYPE)
-    f = eq3(torch.full((n, NY, n), rho0, dtype=DTYPE),
-            torch.full((n, NY, n), U, dtype=DTYPE), z, z)
+    f = eq3(torch.full((n, NY, n), rho0, dtype=DTYPE), torch.full((n, NY, n), U, dtype=DTYPE), z, z)
     return f, solid, moving
 
 
 def _rotating_cylinder(f, mask, solid, u):
-    return moving_wall_bounce_back(f, mask, mask.to(f.dtype) * u, torch.zeros_like(mask, dtype=f.dtype))
+    return moving_wall_bounce_back(
+        f, mask, mask.to(f.dtype) * u, torch.zeros_like(mask, dtype=f.dtype)
+    )
 
 
 def _herschel(f, mask, solid, u):
@@ -122,7 +125,8 @@ def _cac_full(f, mask, solid, u):
 def _cac_side(f, mask, solid, u):
     nz = f.shape[3]
     return moving_wall_bounce(
-        f, f,
+        f,
+        f,
         body=mask.unsqueeze(0).expand(nz, *mask.shape).contiguous(),
         fluid=(~solid).unsqueeze(0).expand(nz, *solid.shape).contiguous(),
         u_wall=(u, 0.0, 0.0),
@@ -247,8 +251,10 @@ def test_static_wall_is_untouched_by_moving_operators():
     """
     f, solid, moving = _galilean_2d(1.0)
     ref = bounce_back_cells(f, moving)
-    for name in ("rotating_cylinder.moving_wall_bounce_back",
-                 "herschel_bulkley_lbm.moving_wall_bounce_back_2d",
-                 "yield_stress_channel._moving_wall_bounce_back"):
+    for name in (
+        "rotating_cylinder.moving_wall_bounce_back",
+        "herschel_bulkley_lbm.moving_wall_bounce_back_2d",
+        "yield_stress_channel._moving_wall_bounce_back",
+    ):
         got = UNITS_2D[name](f, moving, solid, 0.0)
         assert (got - ref).abs().max() < 1e-15, name

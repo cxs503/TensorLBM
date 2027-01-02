@@ -25,6 +25,7 @@ from tensorlbm.blockforest import (
 from tensorlbm.d3q19 import equilibrium3d
 from tensorlbm.solver3d import collide_bgk3d, stream3d_roll
 
+
 @pytest.fixture(autouse=True)
 def _no_grad():
     with torch.no_grad():
@@ -32,7 +33,7 @@ def _no_grad():
 
 
 def _shear_wave_fields(ny: int, amp: float = 0.05, dtype=torch.float64):
-    y = (torch.arange(ny, dtype=dtype) + 0.5)
+    y = torch.arange(ny, dtype=dtype) + 0.5
     return amp * torch.sin(2.0 * math.pi / ny * y)
 
 
@@ -63,8 +64,9 @@ def test_graph_refinement_increases_workload_and_area():
     g0, g1 = base.graph(), refined.graph()
     assert g1.vwgt[0] == pytest.approx(8 * g0.vwgt[0])
     # the refined block exposes 2x2 = 4x more interface per face (finer side)
-    w_refined = [w for u, w in zip(g1.adjncy[g1.xadj[0]:g1.xadj[1]],
-                                   g1.adjwgt[g1.xadj[0]:g1.xadj[1]])]
+    w_refined = [
+        w for u, w in zip(g1.adjncy[g1.xadj[0] : g1.xadj[1]], g1.adjwgt[g1.xadj[0] : g1.xadj[1]])
+    ]
     assert max(w_refined) == pytest.approx(4 * 64.0)
 
 
@@ -195,9 +197,13 @@ def test_shear_wave_decay_rate_matches_analytic():
         if step % 20 == 0:
             amps.append(float(sim.velocity_x().abs().max()))
             steps.append(step)
-    rate = -torch.tensor([math.log(a) for a in amps]).polyfit(
-        torch.tensor(steps, dtype=torch.float64), 1
-    )[0].item() if hasattr(torch.Tensor, "polyfit") else None
+    rate = (
+        -torch.tensor([math.log(a) for a in amps])
+        .polyfit(torch.tensor(steps, dtype=torch.float64), 1)[0]
+        .item()
+        if hasattr(torch.Tensor, "polyfit")
+        else None
+    )
     if rate is None:  # torch has no polyfit -> numpy
         import numpy as np
 

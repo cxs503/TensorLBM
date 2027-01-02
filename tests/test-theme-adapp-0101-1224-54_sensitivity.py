@@ -31,7 +31,7 @@ def compute_fd_gradient(
 ) -> float:
     """Compute finite-difference gradient for a single parameter."""
     orig_tensor = getattr(geom.params, param_name)
-    orig_val = orig_tensor.item()
+    _unused_orig_val = orig_tensor.item()
 
     # Forward perturbation
     orig_tensor.data = orig_tensor + eps

@@ -17,8 +17,6 @@ from __future__ import annotations
 
 import importlib.util
 import math
-import os
-import sys
 from pathlib import Path
 
 import pytest
@@ -29,9 +27,7 @@ _EXAMPLE = _REPO / "examples" / "theme-siteadapt-1230-2358-30_wall_soft_vs_hard.
 
 
 def _load_example():
-    spec = importlib.util.spec_from_file_location(
-        "wall_soft_vs_hard_example", _EXAMPLE
-    )
+    spec = importlib.util.spec_from_file_location("wall_soft_vs_hard_example", _EXAMPLE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -43,17 +39,22 @@ def ex():
 
 
 _SMALL = dict(
-    nx=24, ny=16, nz=16, radius=3.0, u_in=0.05, re=100.0,
-    warm=30, steps=40, seed=20261231,
+    nx=24,
+    ny=16,
+    nz=16,
+    radius=3.0,
+    u_in=0.05,
+    re=100.0,
+    warm=30,
+    steps=40,
+    seed=20261231,
 )
 
 
 def _run(ex, *, hard: bool, soft_w: float, **over):
     kw = dict(_SMALL)
     kw.update(over)
-    return ex.run_arm(
-        hard=hard, soft_w=soft_w, device=torch.device("cpu"), **kw
-    )
+    return ex.run_arm(hard=hard, soft_w=soft_w, device=torch.device("cpu"), **kw)
 
 
 def test_both_arms_finite_positive_cd(ex):
@@ -79,9 +80,7 @@ def test_soft_w0_is_bitwise_hard(ex):
     # bounce-back: same code path, only the weight differs.
     hard = _run(ex, hard=True, soft_w=0.0)
     soft0 = _run(ex, hard=False, soft_w=0.0)
-    assert hard["fx_mean"] == soft0["fx_mean"], (
-        hard["fx_mean"], soft0["fx_mean"]
-    )
+    assert hard["fx_mean"] == soft0["fx_mean"], (hard["fx_mean"], soft0["fx_mean"])
     assert hard["cd"] == soft0["cd"], (hard["cd"], soft0["cd"])
 
 

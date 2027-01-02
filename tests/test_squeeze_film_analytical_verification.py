@@ -58,14 +58,16 @@ from tensorlbm.squeeze_film import (
 )
 from tensorlbm.squeeze_film_reference import (
     reynolds_force_numeric as ref_force_numeric,
+)
+from tensorlbm.squeeze_film_reference import (
     reynolds_pressure_numeric,
     solve_tridiag,
 )
 
-
 # ===========================================================================
 # A. Analytical formula correctness
 # ===========================================================================
+
 
 class TestAnalyticalFormulas:
     """Pillar A: closed-form Reynolds solutions match hand-computed values."""
@@ -166,34 +168,45 @@ class TestAnalyticalFormulas:
 # B. Analytical vs numerical cross-validation
 # ===========================================================================
 
+
 class TestAnalyticalVsNumerical:
     """Pillar B: closed-form vs independent numerical solver (different code path)."""
 
-    @pytest.mark.parametrize("mu,a,h,V", [
-        (1e-3, 0.5, 1e-3, 0.1),
-        (1e-3, 0.5, 5e-4, 0.05),
-        (2e-3, 1.0, 2e-3, 0.2),
-        (MU_WATER_20C, 0.3, 5e-4, 0.01),
-    ])
+    @pytest.mark.parametrize(
+        "mu,a,h,V",
+        [
+            (1e-3, 0.5, 1e-3, 0.1),
+            (1e-3, 0.5, 5e-4, 0.05),
+            (2e-3, 1.0, 2e-3, 0.2),
+            (MU_WATER_20C, 0.3, 5e-4, 0.01),
+        ],
+    )
     def test_plane_force_cross_validation(self, mu, a, h, V):
         """Plane-strain force: analytical vs numerical < 0.1%."""
         F_analytical = reynolds_force_plane(mu, a, h, V)
         F_numerical = ref_force_numeric("plane", mu, a, h, V)
         err = abs(F_analytical - F_numerical) / F_analytical * 100.0
-        assert err < 0.1, f"Plane force err={err:.4f}% (analytical={F_analytical:.6e}, numerical={F_numerical:.6e})"
+        assert err < 0.1, (
+            f"Plane force err={err:.4f}% (analytical={F_analytical:.6e}, numerical={F_numerical:.6e})"
+        )
 
-    @pytest.mark.parametrize("mu,a,h,V", [
-        (1e-3, 0.5, 1e-3, 0.1),
-        (1e-3, 0.5, 5e-4, 0.05),
-        (2e-3, 1.0, 2e-3, 0.2),
-        (MU_WATER_20C, 0.3, 5e-4, 0.01),
-    ])
+    @pytest.mark.parametrize(
+        "mu,a,h,V",
+        [
+            (1e-3, 0.5, 1e-3, 0.1),
+            (1e-3, 0.5, 5e-4, 0.05),
+            (2e-3, 1.0, 2e-3, 0.2),
+            (MU_WATER_20C, 0.3, 5e-4, 0.01),
+        ],
+    )
     def test_disk_force_cross_validation(self, mu, a, h, V):
         """Disk force: analytical vs numerical < 0.2%."""
         F_analytical = reynolds_force_disk(mu, a, h, V)
         F_numerical = ref_force_numeric("disk", mu, a, h, V)
         err = abs(F_analytical - F_numerical) / F_analytical * 100.0
-        assert err < 0.2, f"Disk force err={err:.4f}% (analytical={F_analytical:.6e}, numerical={F_numerical:.6e})"
+        assert err < 0.2, (
+            f"Disk force err={err:.4f}% (analytical={F_analytical:.6e}, numerical={F_numerical:.6e})"
+        )
 
     def test_plane_pressure_profile_cross_validation(self):
         """Plane pressure profile: pointwise comparison with numerical solution."""
@@ -236,6 +249,7 @@ class TestAnalyticalVsNumerical:
 # C. Grid convergence of numerical solver
 # ===========================================================================
 
+
 class TestGridConvergence:
     """Pillar C: numerical solution converges to analytical as grid refines."""
 
@@ -251,7 +265,7 @@ class TestGridConvergence:
         # Check monotonic decrease
         for i in range(len(errors) - 1):
             assert errors[i] > errors[i + 1], (
-                f"Non-monotonic convergence: err[{ns[i]}]={errors[i]:.2e} > err[{ns[i+1]}]={errors[i+1]:.2e}"
+                f"Non-monotonic convergence: err[{ns[i]}]={errors[i]:.2e} > err[{ns[i + 1]}]={errors[i + 1]:.2e}"
             )
         # Estimate convergence rate from last two points
         rate = math.log(errors[-2] / errors[-1]) / math.log(ns[-1] / ns[-2])
@@ -268,7 +282,7 @@ class TestGridConvergence:
             errors.append(abs(F_exact - F_num) / F_exact)
         for i in range(len(errors) - 1):
             assert errors[i] > errors[i + 1], (
-                f"Non-monotonic convergence: err[{ns[i]}]={errors[i]:.2e} > err[{ns[i+1]}]={errors[i+1]:.2e}"
+                f"Non-monotonic convergence: err[{ns[i]}]={errors[i]:.2e} > err[{ns[i + 1]}]={errors[i + 1]:.2e}"
             )
 
     def test_fine_grid_accuracy(self):
@@ -286,6 +300,7 @@ class TestGridConvergence:
 # ===========================================================================
 # D. Auxiliary function verification
 # ===========================================================================
+
 
 class TestAuxiliaryFunctions:
     """Pillar D: squeeze_drainage_number, fit_loglog_slope, lubrication_* functions."""
@@ -307,13 +322,15 @@ class TestAuxiliaryFunctions:
         """For thin-film lubrication, (h/a)² Re_h << 1 should hold."""
         mu, a, h, V = MU_WATER_20C, 0.5, 1e-4, 0.01
         Re_h = squeeze_drainage_number(mu, a, h, V)
-        inertia_param = (h / a)**2 * Re_h
-        assert inertia_param < 0.01, f"Inertia parameter {inertia_param:.2e} should be << 1 for lubrication"
+        inertia_param = (h / a) ** 2 * Re_h
+        assert inertia_param < 0.01, (
+            f"Inertia parameter {inertia_param:.2e} should be << 1 for lubrication"
+        )
 
     def test_fit_loglog_slope(self):
         """fit_loglog_slope recovers exact power-law exponent from dict return."""
         h = np.logspace(-3, 0, 50)
-        force = 2.5 * h**(-3.0)  # exact -3 slope
+        force = 2.5 * h ** (-3.0)  # exact -3 slope
         result = fit_loglog_slope(h, force)
         assert isinstance(result, dict)
         assert result["slope"] == pytest.approx(-3.0, rel=1e-6)
@@ -322,7 +339,7 @@ class TestAuxiliaryFunctions:
     def test_fit_loglog_slope_h_cubed(self):
         """h⁻³ law: fit should recover slope ≈ -3."""
         hs = np.array([1e-3, 2e-3, 4e-3, 8e-3])
-        forces = np.array([1.0, 1.0/8, 1.0/64, 1.0/512])  # exact h⁻³
+        forces = np.array([1.0, 1.0 / 8, 1.0 / 64, 1.0 / 512])  # exact h⁻³
         result = fit_loglog_slope(hs, forces)
         assert result["slope"] == pytest.approx(-3.0, rel=1e-10)
         assert result["r2"] == pytest.approx(1.0, rel=1e-12)
@@ -354,7 +371,10 @@ class TestAuxiliaryFunctions:
         """Contour h*(V) has log-log slope 1/3."""
         result = lubrication_share_contour(
             share_levels=(0.05, 0.15),
-            mu=MU_WATER_20C, a=0.5, length=1.0, dry_force=500.0,
+            mu=MU_WATER_20C,
+            a=0.5,
+            length=1.0,
+            dry_force=500.0,
         )
         for level, ctr in result["contours"].items():
             assert abs(ctr["slope_in_loglog"] - 1.0 / 3.0) < 0.01, (
@@ -366,8 +386,9 @@ class TestAuxiliaryFunctions:
         mu, a, h, V = 1e-3, 0.5, 1e-3, 0.1
         x = np.linspace(-a, a, 1001)
         p = reynolds_pressure_plane(x, mu, a, h, V)
-        sol = SqueezeFilmSolution(s=x, p=p, force=reynolds_force_plane(mu, a, h, V),
-                                   mu=mu, a=a, h=h, V=V, kind="plane")
+        sol = SqueezeFilmSolution(
+            s=x, p=p, force=reynolds_force_plane(mu, a, h, V), mu=mu, a=a, h=h, V=V, kind="plane"
+        )
         p_max_expected = 6.0 * mu * V * a**2 / h**3
         assert sol.p_max == pytest.approx(p_max_expected, rel=1e-12)
         assert sol.kind == "plane"
@@ -376,6 +397,7 @@ class TestAuxiliaryFunctions:
 # ===========================================================================
 # E. Input validation
 # ===========================================================================
+
 
 class TestInputValidation:
     """Edge cases and error handling."""
@@ -417,6 +439,7 @@ class TestInputValidation:
 # ===========================================================================
 # F. Physical constants
 # ===========================================================================
+
 
 class TestPhysicalConstants:
     """Verify physical constants are reasonable."""

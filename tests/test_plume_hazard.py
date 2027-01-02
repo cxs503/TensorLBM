@@ -116,8 +116,13 @@ def test_jet_negative_control():
 def test_jet_negative_control_forced_start():
     """A forced (jet-like) start still locks onto the same z^-1 decay far away."""
     cfg = IntegralPlumeConfig(
-        entrainment=ALPHA, buoyancy_flux=0.0, volume_flux=1.0, momentum_flux=1.0,
-        z_start=1.0, z_end=500.0, n_steps=20000,
+        entrainment=ALPHA,
+        buoyancy_flux=0.0,
+        volume_flux=1.0,
+        momentum_flux=1.0,
+        z_start=1.0,
+        z_end=500.0,
+        n_steps=20000,
     )
     out = integrate_plume(cfg)
     fit = fit_power_law(out["z"], out["Q"], window=(300.0, 499.0))
@@ -191,9 +196,7 @@ def test_lfl_hazard_distance_bracket():
     res = lfl_hazard_distance(gas, source_rate=5.0, wind=3.0, stability="D", stack_height=0.5)
     assert res["distance"] > 1.0
     thr = res["threshold"]
-    c0 = gaussian_plume_concentration(
-        res["distance"], 0.0, 0.0, 5.0, 3.0, 0.5, "D"
-    )
+    c0 = gaussian_plume_concentration(res["distance"], 0.0, 0.0, 5.0, 3.0, 0.5, "D")
     assert c0 == pytest.approx(thr, rel=1e-3)
     # stable conditions spread less -> shorter ground-level hazard
     stable = lfl_hazard_distance(gas, 5.0, 3.0, stability="F", stack_height=0.5)
@@ -203,9 +206,7 @@ def test_lfl_hazard_distance_bracket():
 def test_hazard_wind_sweep_monotone_five_levels():
     winds = [2.0, 3.0, 5.0, 8.0, 12.0]
     for species, rate in (("CH4", 5.0), ("H2", 5.0), ("NH3", 20.0)):
-        sweep = hazard_wind_sweep(
-            species, rate, winds, stabilities=("D", "F"), stack_height=0.5
-        )
+        sweep = hazard_wind_sweep(species, rate, winds, stabilities=("D", "F"), stack_height=0.5)
         assert sweep["monotone_decreasing"], (species, sweep["distances"])
         assert len(sweep["distances"]) == 5
         assert all(d > 0.0 for d in sweep["distances"])
@@ -228,9 +229,7 @@ def test_lfl_contour_grid_convergence():
 def test_hazard_species_ordering():
     """The threshold ordering sets the hazard ordering at equal release rate."""
     res = {
-        sp: lfl_hazard_distance(SPECIES[sp], 5.0, 3.0, stability="D", stack_height=0.5)[
-            "distance"
-        ]
+        sp: lfl_hazard_distance(SPECIES[sp], 5.0, 3.0, stability="D", stack_height=0.5)["distance"]
         for sp in ("H2", "CH4", "NH3")
     }
     assert res["H2"] > res["CH4"] > res["NH3"] > 0.0

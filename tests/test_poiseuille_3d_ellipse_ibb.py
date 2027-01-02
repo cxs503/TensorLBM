@@ -60,9 +60,7 @@ def test_sdf_sign_and_near_wall_distance():
     )
     pts = _ellipse_points(a, b, grid["yc"], grid["zc"])
     zz, yy = np.nonzero(band)
-    d_exact = np.array(
-        [np.min(np.hypot(pts[:, 0] - y, pts[:, 1] - z)) for z, y in zip(zz, yy)]
-    )
+    d_exact = np.array([np.min(np.hypot(pts[:, 0] - y, pts[:, 1] - z)) for z, y in zip(zz, yy)])
     err = np.abs(sdf2d[band] - d_exact)
     # sdf = -h/|grad h| is exact to O(d^2); one lattice unit from the wall the
     # Taylor remainder stays below ~0.1 cell for the 2:1 ellipse.

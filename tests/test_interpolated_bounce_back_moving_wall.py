@@ -29,11 +29,11 @@ from tensorlbm.boundary.interpolated_bounce_back import (
     interpolated_bounce_back_2d,
     interpolated_bounce_back_3d,
 )
-from tensorlbm.d2q9 import C as C9
 from tensorlbm.d2q9 import OPPOSITE as OPP9
+from tensorlbm.d2q9 import C as C9
 from tensorlbm.d2q9 import W as W9
-from tensorlbm.d3q19 import C as C19
 from tensorlbm.d3q19 import OPPOSITE as OPP19
+from tensorlbm.d3q19 import C as C19
 from tensorlbm.d3q19 import W as W19
 
 DT = torch.float64
@@ -79,10 +79,12 @@ def test_value_term_equals_analytic_dirichlet_expression():
     ny, nx = sdf.shape
     f_new, f_pre = _state(ny, nx)
     u_w = 0.013
-    out0 = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_bfl,
-                                       wall_velocity=_wall_velocity(ny, nx, 0.0))
-    out1 = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_bfl,
-                                       wall_velocity=_wall_velocity(ny, nx, u_w))
+    out0 = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, alpha=alpha_bfl, wall_velocity=_wall_velocity(ny, nx, 0.0)
+    )
+    out1 = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, alpha=alpha_bfl, wall_velocity=_wall_velocity(ny, nx, u_w)
+    )
     diff = out1 - out0
     assert torch.isfinite(diff).all()
 
@@ -98,12 +100,12 @@ def test_value_term_equals_analytic_dirichlet_expression():
         s_s = torch.roll(sdf, shift, dims=(0, 1))
         q = (s_f / (s_f - s_s)).clamp(0.05, 0.95)
         a = alpha_bfl(q)
-        expected = -a * 3.0 * float(W9[i]) * cx * u_w           # e^- = 3 w c_x u_x
+        expected = -a * 3.0 * float(W9[i]) * cx * u_w  # e^- = 3 w c_x u_x
         d = int(OPP9[i].item())
-        got = torch.roll(diff[d], shift, dims=(0, 1))           # delivered to x_s = x_f + c_i
+        got = torch.roll(diff[d], shift, dims=(0, 1))  # delivered to x_s = x_f + c_i
         assert torch.allclose(got[link], expected[link], rtol=1e-12, atol=1e-15), (i, cx, cy)
         seen += 1
-    assert seen >= 5          # vertical + 4 diagonals of the two cut rows
+    assert seen >= 5  # vertical + 4 diagonals of the two cut rows
 
 
 def test_value_term_is_zero_on_wall_normal_links_and_nonzero_on_diagonals():
@@ -113,8 +115,9 @@ def test_value_term_is_zero_on_wall_normal_links_and_nonzero_on_diagonals():
     f_new, f_pre = _state(ny, nx)
     u_w = 0.02
     out0 = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_bfl)
-    out1 = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_bfl,
-                                       wall_velocity=_wall_velocity(ny, nx, u_w))
+    out1 = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, alpha=alpha_bfl, wall_velocity=_wall_velocity(ny, nx, u_w)
+    )
     diff = (out1 - out0).abs()
     for i in range(1, int(C9.shape[0])):
         cx, cy = int(C9[i, 0]), int(C9[i, 1])
@@ -124,9 +127,9 @@ def test_value_term_is_zero_on_wall_normal_links_and_nonzero_on_diagonals():
         if not bool(link.any()):
             continue
         got = torch.roll(diff[d], shift, dims=(0, 1))[link]
-        if cx == 0:      # wall-normal cut link (c_x = 0): term vanishes
+        if cx == 0:  # wall-normal cut link (c_x = 0): term vanishes
             assert torch.allclose(got, torch.zeros_like(got), atol=1e-20), i
-        else:            # diagonal cut link: term is present
+        else:  # diagonal cut link: term is present
             assert float(got.abs().max()) > 1e-9, i
 
 
@@ -136,10 +139,13 @@ def test_zero_wall_velocity_is_bit_identical_to_none():
     ny, nx = sdf.shape
     f_new, f_pre = _state(ny, nx, seed=3)
     a = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_cli)
-    b = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, alpha=alpha_cli,
-                                    wall_velocity=_wall_velocity(ny, nx, 0.0))
+    b = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, alpha=alpha_cli, wall_velocity=_wall_velocity(ny, nx, 0.0)
+    )
     assert torch.equal(a, b)
-    assert torch.equal(a, interpolated_bounce_back(f_new, f_pre, sdf, solid, C9, OPP9, alpha=alpha_cli))
+    assert torch.equal(
+        a, interpolated_bounce_back(f_new, f_pre, sdf, solid, C9, OPP9, alpha=alpha_cli)
+    )
 
 
 def test_wall_density_scales_the_term():
@@ -147,14 +153,15 @@ def test_wall_density_scales_the_term():
     ny, nx = sdf.shape
     f_new, f_pre = _state(ny, nx, seed=5)
     kw = dict(alpha=alpha_bfl)
-    ref = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid,
-                                     wall_velocity=_wall_velocity(ny, nx, 0.0), **kw)
-    one = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid,
-                                      wall_velocity=_wall_velocity(ny, nx, 0.01),
-                                      wall_density=1.0, **kw)
-    two = interpolated_bounce_back_2d(f_new, f_pre, sdf, solid,
-                                      wall_velocity=_wall_velocity(ny, nx, 0.01),
-                                      wall_density=2.0, **kw)
+    ref = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, wall_velocity=_wall_velocity(ny, nx, 0.0), **kw
+    )
+    one = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, wall_velocity=_wall_velocity(ny, nx, 0.01), wall_density=1.0, **kw
+    )
+    two = interpolated_bounce_back_2d(
+        f_new, f_pre, sdf, solid, wall_velocity=_wall_velocity(ny, nx, 0.01), wall_density=2.0, **kw
+    )
     assert torch.allclose(two - ref, 2.0 * (one - ref), rtol=1e-12, atol=1e-15)
 
 
@@ -166,8 +173,9 @@ def test_wall_velocity_requires_weights():
     ny, nx = sdf.shape
     f_new, f_pre = _state(ny, nx)
     with pytest.raises(ValueError, match="weights"):
-        interpolated_bounce_back(f_new, f_pre, sdf, solid, C9, OPP9,
-                                 wall_velocity=_wall_velocity(ny, nx, 0.01))
+        interpolated_bounce_back(
+            f_new, f_pre, sdf, solid, C9, OPP9, wall_velocity=_wall_velocity(ny, nx, 0.01)
+        )
 
 
 def test_wall_velocity_shape_is_validated():
@@ -175,8 +183,9 @@ def test_wall_velocity_shape_is_validated():
     ny, nx = sdf.shape
     f_new, f_pre = _state(ny, nx)
     with pytest.raises(ValueError, match="broadcast"):
-        interpolated_bounce_back_2d(f_new, f_pre, sdf, solid,
-                                    wall_velocity=torch.zeros((ny, nx + 2, 2), dtype=DT))
+        interpolated_bounce_back_2d(
+            f_new, f_pre, sdf, solid, wall_velocity=torch.zeros((ny, nx + 2, 2), dtype=DT)
+        )
     with pytest.raises(ValueError, match="finite"):
         bad = _wall_velocity(ny, nx, float("nan"))
         interpolated_bounce_back_2d(f_new, f_pre, sdf, solid, wall_velocity=bad)
@@ -209,8 +218,16 @@ def test_3d_moving_wall_runs_and_collapses_at_half():
 # --------------------------------------------------------------------------- #
 # 4. end-to-end: plane Couette with sub-grid walls
 # --------------------------------------------------------------------------- #
-def _couette_l2(*, delta: float, with_term: bool, carrier: str = "bgk", steps: int = 800,
-                n_fluid: int = 8, u_wall: float = 0.02, nu: float = 0.1) -> float:
+def _couette_l2(
+    *,
+    delta: float,
+    with_term: bool,
+    carrier: str = "bgk",
+    steps: int = 800,
+    n_fluid: int = 8,
+    u_wall: float = 0.02,
+    nu: float = 0.1,
+) -> float:
     """Small torch Couette solver driven through the production operator."""
     q = int(C9.shape[0])
     cx = C9[:, 0].to(DT).view(q, 1, 1)
@@ -251,8 +268,7 @@ def _couette_l2(*, delta: float, with_term: bool, carrier: str = "bgk", steps: i
         f_st = torch.empty_like(f_post)
         for i in range(q):
             f_st[i] = torch.roll(f_post[i], shifts=(int(C9[i, 1]), int(C9[i, 0])), dims=(0, 1))
-        f = interpolated_bounce_back_2d(f_st, f_post, sdf, solid, alpha=alpha_bfl,
-                                        wall_velocity=wv)
+        f = interpolated_bounce_back_2d(f_st, f_post, sdf, solid, alpha=alpha_bfl, wall_velocity=wv)
     prof = ((cx * f).sum(0) / f.sum(0))[n_wall : n_wall + n_fluid, 0]
     return float(torch.linalg.norm(prof - u_ref) / torch.linalg.norm(u_ref))
 

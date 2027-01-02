@@ -6,6 +6,7 @@ a plain ``torch.mm`` computed here. They assert invariants (bitwise identity of
 the default and opt-in-fallback paths, guard exceptions, and the stale-backup
 audit), not merely code execution.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -13,7 +14,6 @@ import sys
 from pathlib import Path
 
 import pytest
-import torch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC = REPO_ROOT / "src"
@@ -57,15 +57,16 @@ def test_guards_overlap_and_shape():
     assert g["pass"] is True, g
 
 
-def test_bak_is_stale_premerge_backup():
+def test_premerge_snapshot_is_archived_outside_source():
     res = mod.run_checks()
     b = res["bak_audit"]
     assert b["bak_exists"] is True, b
-    # the committed backup must be byte-identical to the PRE-merge blob ...
+    assert b["bak_rel"] == mod.ARCHIVED_BAK_REL, b
+    assert b["archive_verified"] is True, b
     assert b["bak_equals_pre_merge"] is True, b
-    # ... and NOT the current (post-merge) file
     assert b["bak_equals_post_merge"] is False, b
-    assert b["stale_backup_defect"] is True, b
+    assert b["source_backup_present"] is False, b
+    assert b["stale_backup_defect"] is False, b
 
 
 def test_all_pass_flag():

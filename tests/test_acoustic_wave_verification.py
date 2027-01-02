@@ -72,15 +72,20 @@ def test_sound_speed_from_von_neumann(tau):
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("tau,wavelength,n_steps", [
-    (1.0, 128, 200),
-    (1.0, 256, 400),
-    (1.5, 128, 200),
-])
+@pytest.mark.parametrize(
+    "tau,wavelength,n_steps",
+    [
+        (1.0, 128, 200),
+        (1.0, 256, 400),
+        (1.5, 128, 200),
+    ],
+)
 def test_1d_waveform_preservation(tau, wavelength, n_steps):
     """L2 error between numerical and analytical solution should be < 2%."""
     res = run_1d_sinusoidal_wave(
-        nx=512, tau=tau, n_steps=n_steps,
+        nx=512,
+        tau=tau,
+        n_steps=n_steps,
         wave=SinusoidalWaveConfig(amplitude=1e-4, wavelength=wavelength),
     )
     l2_err = res["l2_error"]
@@ -99,7 +104,10 @@ def test_2d_pulse_runs():
     nx, ny = 128, 128
     n_steps = 100
     res = run_2d_gaussian_pulse(
-        nx=nx, ny=ny, tau=1.0, n_steps=n_steps,
+        nx=nx,
+        ny=ny,
+        tau=1.0,
+        n_steps=n_steps,
         pulse=GaussianPulseConfig(amplitude=1e-4, center=(nx / 2, ny / 2), sigma=10.0),
     )
     assert len(res["rho_history"]) > 1
@@ -141,8 +149,12 @@ def test_dissipation_rate_accuracy():
 def test_full_verification_passes():
     """Full verification should pass all criteria."""
     result = run_full_verification(
-        nx_1d=512, nx_2d=128, ny_2d=128,
-        tau=1.0, n_steps_1d=200, n_steps_2d=100,
+        nx_1d=512,
+        nx_2d=128,
+        ny_2d=128,
+        tau=1.0,
+        n_steps_1d=200,
+        n_steps_2d=100,
     )
     assert result.passed_cs, f"Sound speed check failed: error={result.cs_relative_error:.4%}"
     assert result.passed_l2, f"L2 error check failed: error={result.l2_error:.4%}"
@@ -158,7 +170,9 @@ def test_full_verification_passes():
 def test_low_mach_regime(amplitude):
     """Weak compressibility should hold for Ma < 0.1."""
     res = run_1d_sinusoidal_wave(
-        nx=512, tau=1.0, n_steps=200,
+        nx=512,
+        tau=1.0,
+        n_steps=200,
         wave=SinusoidalWaveConfig(amplitude=amplitude, wavelength=128.0),
     )
     assert res["l2_error"] < 0.02, (
@@ -174,7 +188,9 @@ def test_low_mach_regime(amplitude):
 def test_mass_conservation_1d():
     """Total mass should be conserved to machine precision."""
     res = run_1d_sinusoidal_wave(
-        nx=256, tau=1.0, n_steps=100,
+        nx=256,
+        tau=1.0,
+        n_steps=100,
         wave=SinusoidalWaveConfig(amplitude=1e-4, wavelength=64.0),
     )
     mass_0 = np.sum(res["rho_history"][0])

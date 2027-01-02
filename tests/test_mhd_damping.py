@@ -65,9 +65,7 @@ def test_exact_profile_is_zero_mean_and_peaks_at_the_amplitude() -> None:
 def test_viscous_rate_scales_with_k_squared() -> None:
     nu = 0.05
     k1, k2 = wave_number(32, 1), wave_number(32, 2)
-    assert viscous_decay_rate(nu, k2) / viscous_decay_rate(nu, k1) == pytest.approx(
-        4.0, rel=1e-12
-    )
+    assert viscous_decay_rate(nu, k2) / viscous_decay_rate(nu, k1) == pytest.approx(4.0, rel=1e-12)
 
 
 # ---------------------------------------------------------------------------
@@ -149,6 +147,7 @@ def test_ha_ladder_recovers_the_quadratic_scaling_law() -> None:
     assert crit["c4_damping_rate"]["passed"]
     assert crit["c4b_scaling_exponent"]["passed"]
     assert crit["c4c_viscous_control"]["passed"]
+
 
 def test_damping_rate_converges_with_grid() -> None:
     """Second-order convergence of the *measured* rate (criterion f on this branch).

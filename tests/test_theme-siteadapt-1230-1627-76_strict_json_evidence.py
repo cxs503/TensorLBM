@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -68,7 +68,9 @@ def _write_ledger(path: Path, record: dict[str, Any]) -> None:
     path.write_text(json.dumps(record), encoding="utf-8")
 
 
-def _check_metrics(tmp_path: Path, *paths: Path) -> tuple[subprocess.CompletedProcess[str], dict[str, Any]]:
+def _check_metrics(
+    tmp_path: Path, *paths: Path
+) -> tuple[subprocess.CompletedProcess[str], dict[str, Any]]:
     out = tmp_path / "report.json"
     md = tmp_path / "report.md"
     proc = _run(
@@ -83,7 +85,9 @@ def _check_metrics(tmp_path: Path, *paths: Path) -> tuple[subprocess.CompletedPr
     return proc, json.loads(out.read_text(encoding="utf-8"))
 
 
-def _check_receipt(tmp_path: Path, path: Path) -> tuple[subprocess.CompletedProcess[str], dict[str, Any]]:
+def _check_receipt(
+    tmp_path: Path, path: Path
+) -> tuple[subprocess.CompletedProcess[str], dict[str, Any]]:
     out = tmp_path / "report.json"
     md = tmp_path / "report.md"
     proc = _run(
@@ -275,7 +279,9 @@ def test_ledger_check_accepts_canonical_record(tmp_path: Path) -> None:
 def test_ledger_check_rejects_duplicate_key(tmp_path: Path) -> None:
     path = tmp_path / "ledger.json"
     _write_ledger(path, _ledger_record())
-    path.write_text(_duplicate_line(path.read_text(encoding="utf-8"), "requested_cores"), encoding="utf-8")
+    path.write_text(
+        _duplicate_line(path.read_text(encoding="utf-8"), "requested_cores"), encoding="utf-8"
+    )
     proc = _run(str(LEDGER_REL), "--check", str(path))
     assert proc.returncode == 1
     payload = json.loads(proc.stdout)

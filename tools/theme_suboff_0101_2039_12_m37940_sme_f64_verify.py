@@ -45,6 +45,8 @@ if str(SRC) not in sys.path:
 PRE_MERGE_BLOB = "7e351f10a"
 POST_MERGE_BLOB = "97d477f5c"
 BAK_REL = "src/tensorlbm/gemm_step.py.bak-m37940"
+ARCHIVED_BAK_REL = "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940"
+ARCHIVED_BAK_BLOB = "7e351f10aa719d343953553a465edbb54bfaf780"
 
 # (M, K, N) shapes; last one is production-like (many cells x 19 D3Q19 directions).
 SHAPES = [
@@ -218,14 +220,19 @@ def run_checks() -> dict:
     }
 
     # ---- 4: .bak audit ----
-    bak_hash = _git_hash_object(BAK_REL)
+    source_bak_exists = (REPO_ROOT / BAK_REL).is_file()
+    archive_exists = (REPO_ROOT / ARCHIVED_BAK_REL).is_file()
+    archive_hash = _git_hash_object(ARCHIVED_BAK_REL) if archive_exists else None
+    bak_rel = BAK_REL if source_bak_exists or not archive_exists else ARCHIVED_BAK_REL
+    bak_hash = archive_hash if bak_rel == ARCHIVED_BAK_REL else _git_hash_object(BAK_REL)
     cur_hash = _git_hash_object("src/tensorlbm/gemm_step.py")
-    bak_exists = (REPO_ROOT / BAK_REL).exists()
+    bak_exists = source_bak_exists or archive_exists
     bak_lines = None
     if bak_exists:
-        bak_lines = sum(1 for _ in open(REPO_ROOT / BAK_REL, "r", encoding="utf-8"))
+        with (REPO_ROOT / bak_rel).open(encoding="utf-8") as snapshot:
+            bak_lines = sum(1 for _ in snapshot)
     results["bak_audit"] = {
-        "bak_rel": BAK_REL,
+        "bak_rel": bak_rel,
         "bak_exists": bak_exists,
         "bak_lines": bak_lines,
         "bak_git_hash": bak_hash,
@@ -234,7 +241,11 @@ def run_checks() -> dict:
         "current_gemm_step_git_hash": cur_hash,
         "bak_equals_pre_merge": (bak_hash is not None and bak_hash.startswith(PRE_MERGE_BLOB)),
         "bak_equals_post_merge": (bak_hash is not None and bak_hash.startswith(POST_MERGE_BLOB)),
-        "stale_backup_defect": bool(bak_exists and bak_hash and bak_hash.startswith(PRE_MERGE_BLOB)),
+        "source_backup_present": source_bak_exists,
+        "archive_verified": archive_hash == ARCHIVED_BAK_BLOB,
+        "stale_backup_defect": bool(
+            source_bak_exists and bak_hash and bak_hash.startswith(PRE_MERGE_BLOB)
+        ),
     }
 
     results["all_pass"] = bool(all_shape_pass and results["guards"]["pass"])

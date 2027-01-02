@@ -32,8 +32,9 @@ import numpy as np
 import pytest
 
 from tensorlbm.ice_wave_resistance import (
-    G,
     RHO,
+    G,
+    _ice_dispersion_residual,
     flexural_rigidity,
     ice_c_min,
     ice_dispersion_k,
@@ -41,7 +42,6 @@ from tensorlbm.ice_wave_resistance import (
     ice_group_speed,
     ice_k_star,
     ice_phase_speed,
-    _ice_dispersion_residual,
 )
 
 E_ICE = 5.0e9
@@ -65,8 +65,7 @@ def test_c_min_and_k_star_match_independent_minimisation(h: float) -> None:
     m = RHO_I * h / RHO
     k_ref, c_ref = _brute_force_min(D, m)
     assert abs(ice_c_min(D, m) - c_ref) / c_ref < 5e-3, (
-        f"c_min mismatch at h={h}: closed form {ice_c_min(D, m):.5f} "
-        f"vs brute force {c_ref:.5f}"
+        f"c_min mismatch at h={h}: closed form {ice_c_min(D, m):.5f} vs brute force {c_ref:.5f}"
     )
     assert abs(ice_k_star(D, m) - k_ref) / k_ref < 5e-3, (
         f"k* mismatch at h={h}: {ice_k_star(D, m):.6g} vs {k_ref:.6g}"
@@ -91,9 +90,7 @@ def test_stationary_condition_holds_at_k_star() -> None:
 def test_c_min_scaling_law_thickness() -> None:
     """m = 0: c_min ∝ D^{1/8} ∝ h^{3/8} — an integral property no constant can fake."""
     hs = np.array([0.05, 0.1, 0.2, 0.4])
-    cs = np.array([
-        ice_c_min(flexural_rigidity(E_ICE, float(h), NU_ICE), 0.0) for h in hs
-    ])
+    cs = np.array([ice_c_min(flexural_rigidity(E_ICE, float(h), NU_ICE), 0.0) for h in hs])
     exponent = float(np.polyfit(np.log(hs), np.log(cs), 1)[0])
     assert abs(exponent - 3.0 / 8.0) < 0.01, (
         f"c_min exponent in h is {exponent:.4f}, expected 0.375 (h^(3/8))"
@@ -111,8 +108,7 @@ def test_erroneous_c_min_formula_would_be_caught() -> None:
     _, c_ref = _brute_force_min(D, RHO_I * 0.3 / RHO)
     retired = (4.0 * D * G / RHO) ** 0.25
     assert abs(retired - c_ref) / c_ref > 1.0, (
-        "negative control failed: retired formula should differ from the true "
-        "minimum by >100 %"
+        "negative control failed: retired formula should differ from the true minimum by >100 %"
     )
     assert abs(ice_c_min(D, RHO_I * 0.3 / RHO) - c_ref) / c_ref < 5e-3
 
@@ -148,8 +144,11 @@ def test_dispersion_solver_returns_genuine_root(h: float) -> None:
         k_solved = ice_dispersion_k(U, theta, D, m)
         if k_solved <= 0.0:
             continue  # subcritical / no steady wave
-        scale = (U**2 * k_solved**2 * math.cos(theta) ** 2 * (1.0 + m * k_solved)
-                 + G * k_solved + D * k_solved**5 / RHO)
+        scale = (
+            U**2 * k_solved**2 * math.cos(theta) ** 2 * (1.0 + m * k_solved)
+            + G * k_solved
+            + D * k_solved**5 / RHO
+        )
         resid = abs(_ice_dispersion_residual(k_solved, U, theta, D, m))
         assert resid / scale < 1e-8, f"root residual {resid / scale:.2e} at h={h}"
 

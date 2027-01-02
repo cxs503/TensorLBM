@@ -29,21 +29,35 @@ from tensorlbm.ice_roughness import regime_law as rl
 def _particles():
     zero = torch.zeros(3, dtype=torch.float64)
     return [
-        IceParticle(position=torch.tensor([0.0, 0.0, 0.0], dtype=torch.float64),
-                    velocity=torch.tensor([0.10, 0.00, 0.00], dtype=torch.float64),
-                    angular_velocity=zero.clone(), radius=0.05, density=917.0),
-        IceParticle(position=torch.tensor([0.5, 0.0, 0.0], dtype=torch.float64),
-                    velocity=torch.tensor([-0.05, 0.02, 0.0], dtype=torch.float64),
-                    angular_velocity=zero.clone(), radius=0.05, density=917.0),
+        IceParticle(
+            position=torch.tensor([0.0, 0.0, 0.0], dtype=torch.float64),
+            velocity=torch.tensor([0.10, 0.00, 0.00], dtype=torch.float64),
+            angular_velocity=zero.clone(),
+            radius=0.05,
+            density=917.0,
+        ),
+        IceParticle(
+            position=torch.tensor([0.5, 0.0, 0.0], dtype=torch.float64),
+            velocity=torch.tensor([-0.05, 0.02, 0.0], dtype=torch.float64),
+            angular_velocity=zero.clone(),
+            radius=0.05,
+            density=917.0,
+        ),
     ]
 
 
 def _run(drag_model="cw_callback", callback=None, *, k_s_m=0.35, steps=5):
     cfg = DEMConfig(
-        time_step=1e-3, gravity=torch.tensor([0.0, 0.0, 0.0], dtype=torch.float64),
-        drag_model=drag_model, fluid_density=1025.0, fluid_viscosity=1.83e-3,
-        enable_wall_contacts=False, cw_callback=callback,
-        ks_m=k_s_m, lambda_over_ks=5.0)
+        time_step=1e-3,
+        gravity=torch.tensor([0.0, 0.0, 0.0], dtype=torch.float64),
+        drag_model=drag_model,
+        fluid_density=1025.0,
+        fluid_viscosity=1.83e-3,
+        enable_wall_contacts=False,
+        cw_callback=callback,
+        ks_m=k_s_m,
+        lambda_over_ks=5.0,
+    )
     solver = DEMSolver(cfg)
     solver.exchange = cc.MomentumExchange(rho_water=1025.0)
     solver.initialize(_particles())
@@ -60,6 +74,7 @@ def _law(k0=3.6, lam=5.0):
 # ---------------------------------------------------------------------------
 # callback implementations
 # ---------------------------------------------------------------------------
+
 
 def test_constant_callback_reproduces_the_m5682_entry():
     cb = cc.ConstantCwCallback(pg.M5682_CONSTANT_CW)
@@ -128,6 +143,7 @@ def test_empty_table_is_rejected():
 # solver integration
 # ---------------------------------------------------------------------------
 
+
 def test_solver_requires_a_callback_for_the_cw_model():
     solver = _run.__wrapped__ if hasattr(_run, "__wrapped__") else None
     assert solver is None  # keep the helper opaque; the check is below
@@ -148,7 +164,7 @@ def test_solver_is_switchable_between_drag_models():
     assert v_const != v_close
     assert v_const != v_naum
     assert len(constant.drag_events) == len(closure.drag_events) == 2 * 5
-    assert naumann.drag_events == []      # only the callback model records states
+    assert naumann.drag_events == []  # only the callback model records states
 
 
 def test_momentum_exchange_residual_is_at_roundoff():
@@ -163,7 +179,7 @@ def test_momentum_residual_detects_a_corrupted_exchange():
     """Negative control: the metric must be sensitive to a 1 % bookkeeping error."""
     solver = _run(callback=cc.RoughnessCwCallback(_law(), k_s_m=0.35), steps=1)
     ledger = solver.exchange
-    ledger._states[0]["c_w"] *= 1.01          # corrupt one recorded drag coefficient
+    ledger._states[0]["c_w"] *= 1.01  # corrupt one recorded drag coefficient
     res = ledger.residual()
     assert res["relative_residual"] > 1e-3
 

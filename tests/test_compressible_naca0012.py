@@ -9,7 +9,6 @@ Tests cover:
 """
 
 import math
-import os
 import sys
 from pathlib import Path
 
@@ -37,6 +36,7 @@ from tensorlbm.compressible.naca0012 import (
 # Geometry tests
 # ============================================================================
 
+
 class TestNACA0012Geometry:
     """Test NACA0012 airfoil geometry generation."""
 
@@ -48,7 +48,9 @@ class TestNACA0012Geometry:
         """
         y_t = naca0012_thickness(np.array([0.25]))
         expected = 0.0584  # half-thickness
-        assert abs(y_t[0] - expected) < 0.005, f"Half-thickness at x=0.25: {y_t[0]:.4f} vs {expected}"
+        assert abs(y_t[0] - expected) < 0.005, (
+            f"Half-thickness at x=0.25: {y_t[0]:.4f} vs {expected}"
+        )
 
     def test_thickness_at_le(self):
         """Half-thickness at leading edge (x=0) should be 0."""
@@ -110,8 +112,9 @@ class TestNACA0012Geometry:
         # Compare from index 1 onwards (skip LE)
         for i in range(1, min(len(upper_x), len(lower_x_rev))):
             if abs(upper_x[i] - lower_x_rev[i]) < 0.01:  # same x position
-                assert abs(upper_y[i] + lower_y_rev[i]) < 0.001, \
+                assert abs(upper_y[i] + lower_y_rev[i]) < 0.001, (
                     f"Asymmetry at x={upper_x[i]:.3f}: y_upper={upper_y[i]:.6f}, y_lower={lower_y_rev[i]:.6f}"
+                )
 
     def test_coordinates_chord_length(self):
         """Chord length should be 1."""
@@ -129,6 +132,7 @@ class TestNACA0012Geometry:
 # ============================================================================
 # Theoretical reference tests
 # ============================================================================
+
 
 class TestTheoreticalReferences:
     """Test theoretical reference implementations."""
@@ -159,13 +163,14 @@ class TestTheoreticalReferences:
 
     def test_ackeret_sonic_boom(self):
         """Ackeret sonic boom overpressure at Ma=2, θ=10°."""
-        dp = ackeret_sonic_boom_dp(2.0, 10.0, rho=1.0, U=2.0 * math.sqrt(1.4/3.0))
+        dp = ackeret_sonic_boom_dp(2.0, 10.0, rho=1.0, U=2.0 * math.sqrt(1.4 / 3.0))
         assert dp > 0, "Overpressure should be positive"
 
 
 # ============================================================================
 # LBM simulation tests
 # ============================================================================
+
 
 class TestNACA0012LBM:
     """Test NACA0012 LBM simulation."""
@@ -174,10 +179,7 @@ class TestNACA0012LBM:
     def test_naca0012_Ma03_alpha0(self):
         """NACA0012 at Ma=0.3, α=0°: C_L should be ~0."""
         result = simulate_naca0012(
-            Ma=0.3, alpha_deg=0.0,
-            nx=100, ny=50,
-            n_steps=2000,
-            report_interval=500
+            Ma=0.3, alpha_deg=0.0, nx=100, ny=50, n_steps=2000, report_interval=500
         )
         # At zero angle of attack, symmetric airfoil should have C_L ≈ 0
         assert abs(result["C_L_avg"]) < 0.1, f"C_L at α=0°: {result['C_L_avg']:.4f}"
@@ -186,16 +188,15 @@ class TestNACA0012LBM:
     def test_naca0012_Ma03_alpha2(self):
         """NACA0012 at Ma=0.3, α=2°: C_L should be positive."""
         result = simulate_naca0012(
-            Ma=0.3, alpha_deg=2.0,
-            nx=100, ny=50,
-            n_steps=2000,
-            report_interval=500
+            Ma=0.3, alpha_deg=2.0, nx=100, ny=50, n_steps=2000, report_interval=500
         )
         # C_L should be positive and roughly proportional to α
         assert result["C_L_avg"] > 0.05, f"C_L at α=2°: {result['C_L_avg']:.4f}"
         # Should be less than theoretical (viscous effects)
         C_L_theory = thin_airfoil_theory_C_L(2.0, 0.3)
-        assert result["C_L_avg"] < C_L_theory * 1.5, f"C_L too high: {result['C_L_avg']:.4f} vs theory {C_L_theory:.4f}"
+        assert result["C_L_avg"] < C_L_theory * 1.5, (
+            f"C_L too high: {result['C_L_avg']:.4f} vs theory {C_L_theory:.4f}"
+        )
 
     @pytest.mark.slow
     def test_naca0012_lift_curve_slope(self):
@@ -209,10 +210,7 @@ class TestNACA0012LBM:
 
         for alpha in alphas:
             result = simulate_naca0012(
-                Ma=0.3, alpha_deg=alpha,
-                nx=100, ny=50,
-                n_steps=1500,
-                report_interval=500
+                Ma=0.3, alpha_deg=alpha, nx=100, ny=50, n_steps=1500, report_interval=500
             )
             C_L_values.append(result["C_L_avg"])
 
@@ -231,10 +229,7 @@ class TestNACA0012LBM:
     def test_naca0012_drag_positive(self):
         """Drag coefficient should be positive."""
         result = simulate_naca0012(
-            Ma=0.3, alpha_deg=2.0,
-            nx=100, ny=50,
-            n_steps=1500,
-            report_interval=500
+            Ma=0.3, alpha_deg=2.0, nx=100, ny=50, n_steps=1500, report_interval=500
         )
         assert result["C_D_avg"] > 0, f"C_D should be positive: {result['C_D_avg']:.4f}"
 
@@ -242,25 +237,21 @@ class TestNACA0012LBM:
     def test_naca0012_higher_Ma(self):
         """NACA0012 at Ma=0.5: C_L should increase due to compressibility."""
         result_Ma03 = simulate_naca0012(
-            Ma=0.3, alpha_deg=2.0,
-            nx=100, ny=50,
-            n_steps=1500,
-            report_interval=500
+            Ma=0.3, alpha_deg=2.0, nx=100, ny=50, n_steps=1500, report_interval=500
         )
         result_Ma05 = simulate_naca0012(
-            Ma=0.5, alpha_deg=2.0,
-            nx=100, ny=50,
-            n_steps=1500,
-            report_interval=500
+            Ma=0.5, alpha_deg=2.0, nx=100, ny=50, n_steps=1500, report_interval=500
         )
         # Higher Mach should give higher C_L (Prandtl-Glauert)
-        assert result_Ma05["C_L_avg"] > result_Ma03["C_L_avg"], \
+        assert result_Ma05["C_L_avg"] > result_Ma03["C_L_avg"], (
             f"C_L should increase with Ma: {result_Ma05['C_L_avg']:.4f} vs {result_Ma03['C_L_avg']:.4f}"
+        )
 
 
 # ============================================================================
 # Grid convergence tests
 # ============================================================================
+
 
 class TestGridConvergence:
     """Test grid convergence study."""
@@ -269,8 +260,10 @@ class TestGridConvergence:
     def test_grid_convergence_structure(self):
         """Grid convergence study should return valid structure."""
         result = grid_convergence_study(
-            Ma=0.3, alpha_deg=2.0,
-            base_nx=50, base_ny=25,
+            Ma=0.3,
+            alpha_deg=2.0,
+            base_nx=50,
+            base_ny=25,
             refinement_ratio=2.0,
             n_levels=3,
             n_steps=1000,
@@ -284,8 +277,10 @@ class TestGridConvergence:
     def test_grid_convergence_C_L_converging(self):
         """C_L should show some convergence trend."""
         result = grid_convergence_study(
-            Ma=0.3, alpha_deg=2.0,
-            base_nx=50, base_ny=25,
+            Ma=0.3,
+            alpha_deg=2.0,
+            base_nx=50,
+            base_ny=25,
             refinement_ratio=2.0,
             n_levels=3,
             n_steps=1000,
@@ -299,6 +294,7 @@ class TestGridConvergence:
 # Isentropic relation tests
 # ============================================================================
 
+
 class TestIsentropicRelations:
     """Test isentropic flow relations."""
 
@@ -309,7 +305,7 @@ class TestIsentropicRelations:
         gamma = 1.4
         rho1, p1 = 1.0, 1.0
         rho2 = 1.1
-        p2_isentropic = p1 * (rho2 / rho1)**gamma
+        p2_isentropic = p1 * (rho2 / rho1) ** gamma
 
         # Check that the relation holds
         assert abs(p2_isentropic / rho2**gamma - p1 / rho1**gamma) < 1e-10
@@ -318,6 +314,7 @@ class TestIsentropicRelations:
 # ============================================================================
 # AGARD comparison tests
 # ============================================================================
+
 
 class TestAGARDComparison:
     """Compare with AGARD experimental data.
@@ -343,10 +340,7 @@ class TestAGARDComparison:
         Acceptance criterion (b): error <20%.
         """
         result = simulate_naca0012(
-            Ma=0.5, alpha_deg=2.0,
-            nx=100, ny=50,
-            n_steps=1500,
-            report_interval=500
+            Ma=0.5, alpha_deg=2.0, nx=100, ny=50, n_steps=1500, report_interval=500
         )
         ref = self.AGARD_DATA[(0.5, 2.0)]
         C_L_err = abs(result["C_L_avg"] - ref["C_L"]) / ref["C_L"] * 100 if ref["C_L"] > 0 else 0
@@ -357,10 +351,7 @@ class TestAGARDComparison:
     def test_Ma07_alpha2_vs_AGARD(self):
         """NACA0012 at Ma=0.7, α=2° vs AGARD."""
         result = simulate_naca0012(
-            Ma=0.7, alpha_deg=2.0,
-            nx=100, ny=50,
-            n_steps=1500,
-            report_interval=500
+            Ma=0.7, alpha_deg=2.0, nx=100, ny=50, n_steps=1500, report_interval=500
         )
         ref = self.AGARD_DATA[(0.7, 2.0)]
         assert result["C_L_avg"] > 0.1, f"C_L too low: {result['C_L_avg']:.4f}"

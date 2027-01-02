@@ -36,10 +36,10 @@ def test_solver_stable_at_cpc20():
     solver = MixtureCavitationSolver(cfg)
     solver.u = solver.u.masked_fill(solver.damp_u > 1.5, 0.0)
     solver.v = solver.v.masked_fill(solver.damp_v > 1.5, 0.0)
-    
+
     for _ in range(100):
         solver.step()
-    
+
     # Pressure should stay bounded
     assert float(solver.p.abs().max()) < 5.0
     assert torch.isfinite(solver.u).all()
@@ -69,10 +69,10 @@ def test_solver_unstable_at_cpc30():
     solver = MixtureCavitationSolver(cfg)
     solver.u = solver.u.masked_fill(solver.damp_u > 1.5, 0.0)
     solver.v = solver.v.masked_fill(solver.damp_v > 1.5, 0.0)
-    
+
     for _ in range(10):
         solver.step()
-    
+
     # This will fail because pressure blows up
     assert float(solver.p.abs().max()) < 5.0
 
@@ -96,17 +96,18 @@ def test_isobaric_criterion_gives_small_cavity():
     solver = MixtureCavitationSolver(cfg)
     solver.u = solver.u.masked_fill(solver.damp_u > 1.5, 0.0)
     solver.v = solver.v.masked_fill(solver.damp_v > 1.5, 0.0)
-    
+
     for _ in range(280):
         solver.step()
-    
+
     # Isobaric cutoff
     p_v = cfg.p_v
     alpha = torch.sigmoid((p_v - solver.p.double()) / (0.05 * abs(p_v)))
-    
+
     from tensorlbm.cavitation_airfoil import cavity_metrics
+
     m = cavity_metrics(alpha, cfg, threshold=0.5, geometry=solver.geometry)
-    
+
     # L_cav should be small (underestimates experiment by ~88%)
     assert m["l_cav"] < 0.2  # Experiment: 0.65
     # But there should be some cavity
@@ -132,10 +133,10 @@ def test_mass_conservation_at_cpc20():
     solver = MixtureCavitationSolver(cfg)
     solver.u = solver.u.masked_fill(solver.damp_u > 1.5, 0.0)
     solver.v = solver.v.masked_fill(solver.damp_v > 1.5, 0.0)
-    
+
     for _ in range(200):
         solver.step()
-    
+
     # Discrete divergence residual should be small
     assert solver.div_residual_max < 1e-4
     # Global balance should be excellent

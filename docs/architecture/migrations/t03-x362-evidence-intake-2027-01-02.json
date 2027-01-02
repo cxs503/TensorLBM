@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "observed_main": "a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e",
+  "observed_main_tree": "ab0424466eacbd0cbb87b87d783c567e06dbf2be",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "scientific_acceptance": "not_evaluated",
+  "compatibility": "No tracked callers used the old T03 JSON path outside its own test. The test and CLI retain their original entry path. X362 public paths are retained.",
+  "unverified_inputs": {
+    "prereg/X362.json": "Referenced but the source file is absent from the observed Git tree.",
+    "findings/SP0.md and findings/H8.md": "The budget replays the throughput values transcribed into the generator. The named original sources are not present in the observed tree."
+  },
+  "batches": [
+    {
+      "pr": 4791,
+      "mission": "m38078",
+      "case": "benchmarks/suboff_common_gemm_dispatch_history/benchmark_case.json",
+      "scope": "T03 archives the bounded D3Q19 BF16 versus FP64 pointwise collision comparison. The 160 seeded cases do not establish rollout or drag acceptance.",
+      "assets": [
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound.py",
+          "new_path": "tests/test_theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "9a6dad328ebcb46df23a2e0e88cdb3648602c40b",
+          "original_sha256": "af3b14b97ea2a264203f17ba4bb5eee73d287bc4a38fb6849089b422c47e3a08",
+          "candidate_sha256": "8019c80213abfa3e2d85b8ef76e4f3181c816232e2afb6ad2b7e85a553b98d36",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e/tests/test_theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound.py",
+          "change": "Preserve numeric inputs and assertions. Pytest no longer writes a tracked file; the CLI prints the receipt and accepts an explicit --out."
+        },
+        {
+          "old_path": "tests/theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound_evidence.json",
+          "new_path": "docs/evidence/theme-siteadapt-0101-2237-42/bf16_gemm_collision_bound.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "da7b2b7780507caacc2a0f5a0dc647b8bb42e1a9",
+          "original_sha256": "eaf325f0f188737969bcd9460fe820fe525f401bd2e90c12b9b7742743cfd8d7",
+          "candidate_sha256": "eaf325f0f188737969bcd9460fe820fe525f401bd2e90c12b9b7742743cfd8d7",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e/tests/theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound_evidence.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "src/tensorlbm/gemm_collision.py"
+      ]
+    },
+    {
+      "pr": 4792,
+      "mission": "m38083",
+      "case": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+      "scope": "X362 is the projected 7- and 10-FTT confirmation cost based on historical throughput readings. It has no new runtime or stationarity result.",
+      "assets": [
+        {
+          "old_path": "tools/suboff_accuracy/x362_confirm_budget.py",
+          "new_path": "tools/suboff_accuracy/x362_confirm_budget.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "48c16d318f4110d1e69215491da1b06ed341f69d",
+          "original_sha256": "9c766dedd701a3fb35f635223faa0c9c041062430698e237afe0b00016e20501",
+          "candidate_sha256": "9c766dedd701a3fb35f635223faa0c9c041062430698e237afe0b00016e20501",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e/tools/suboff_accuracy/x362_confirm_budget.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/x362_test_confirm_budget.py",
+          "new_path": "tools/suboff_accuracy/x362_test_confirm_budget.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "b177cf4940c66d6f2ef6358b63caee4d5f2b3717",
+          "original_sha256": "82ce6a131232b525871e2797c3e21581851c6f420d1ae5d0bbe3737bd083f1a4",
+          "candidate_sha256": "82ce6a131232b525871e2797c3e21581851c6f420d1ae5d0bbe3737bd083f1a4",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e/tools/suboff_accuracy/x362_test_confirm_budget.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X362_confirm_budget.md",
+          "new_path": "docs/suboff_accuracy/X362_confirm_budget.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "4c8d7c0e022cfb05b3fe87c084ef26a4e2049215",
+          "original_sha256": "9736d5f3812c2d2a08c8b21ed39bc0fda50798f7498aecf9c36ee37a132f25fd",
+          "candidate_sha256": "9736d5f3812c2d2a08c8b21ed39bc0fda50798f7498aecf9c36ee37a132f25fd",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e/docs/suboff_accuracy/X362_confirm_budget.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X362_confirm_budget.json",
+          "new_path": "docs/suboff_accuracy/X362_confirm_budget.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "dc8425ec7992281e23761c115e9186096fba6a7d",
+          "original_sha256": "82486a2996f178489bcb3402a068064c7ed35ca4a1496201916cbfc9309ccffa",
+          "candidate_sha256": "82486a2996f178489bcb3402a068064c7ed35ca4a1496201916cbfc9309ccffa",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/a6f0f01e1b9719050fe49e0fa9fa89ea24796f6e/docs/suboff_accuracy/X362_confirm_budget.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "docs/suboff_accuracy/X59_stationarity_gate.md"
+      ]
+    }
+  ]
+}

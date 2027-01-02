@@ -33,8 +33,9 @@ from tensorlbm.contact_angle_inversion.synthetic import (  # noqa: E402
 from tensorlbm.sc_surface_tension import contact_angle_from_mask  # noqa: E402
 
 MID = 0.5 * (1.957 + 0.1596)
-EVID = os.path.join(REPO, "benchmarks", "xval_huang2007_contact_angle_inversion",
-                    "estimator_budget", "evidence")
+EVID = os.path.join(
+    REPO, "benchmarks", "xval_huang2007_contact_angle_inversion", "estimator_budget", "evidence"
+)
 
 
 def test_cap_geometry_matches_circle_formulae():
@@ -88,8 +89,11 @@ def _load(name):
 def test_delivered_sweep_has_an_insensitivity_plateau():
     """f_w = 0.60 / 0.62 / 0.64 return the same angle on the coarse grid."""
     dense = _load("D_dense.json")
-    seen = {round(p["f_w"], 2): p["theta_measured"] for p in dense["points"]
-            if p.get("status") == "ok" and p["theta_measured"] is not None}
+    seen = {
+        round(p["f_w"], 2): p["theta_measured"]
+        for p in dense["points"]
+        if p.get("status") == "ok" and p["theta_measured"] is not None
+    }
     plateau = [seen[k] for k in (0.60, 0.62, 0.64) if k in seen]
     assert len(plateau) == 3, seen
     assert max(plateau) - min(plateau) < 1e-6, plateau
@@ -109,7 +113,8 @@ def test_calibration_points_are_never_ok_with_a_nan_angle():
 def test_budget_terms_are_additive_and_dominated_by_the_in_config_part():
     b = _load("D_budget.json")["budget_theta90_deg"]
     assert b["in_config_term"] + b["residual_transfer_term"] == pytest.approx(
-        b["total_on_production_grid"], rel=1e-9)
+        b["total_on_production_grid"], rel=1e-9
+    )
     assert b["shares_pct"]["in_config"] > 50.0, b["shares_pct"]
 
 
@@ -117,9 +122,7 @@ def test_calibrate_maps_unknown_rejection_to_not_measured(monkeypatch):
     """A rejected measurement must not masquerade as a calibration point."""
     from tensorlbm.contact_angle_inversion import calibration as calmod
 
-    monkeypatch.setattr(calmod, "_measure_theta",
-                        lambda *a, **k: {"status": "degenerate-fit"})
-    res = calmod.calibrate(fw_values=[0.5], nx=16, ny=16, radius=3.0, steps=2,
-                           threads=1)
+    monkeypatch.setattr(calmod, "_measure_theta", lambda *a, **k: {"status": "degenerate-fit"})
+    res = calmod.calibrate(fw_values=[0.5], nx=16, ny=16, radius=3.0, steps=2, threads=1)
     assert res.points[0].status == "not_measured"
     assert not math.isfinite(res.points[0].theta_measured)

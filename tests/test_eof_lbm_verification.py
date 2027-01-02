@@ -55,7 +55,7 @@ def test_poisson_consistency_of_charge_density():
     assert np.max(np.abs(EPS * psi_pp_analytic + rho)) / np.max(np.abs(rho)) < 1e-14
 
     # interior 3-point stencil is 2nd order -> O(dy^2/lambda^2) residual
-    d2 = (psi[2:] - 2.0 * psi[1:-1] + psi[:-2])
+    d2 = psi[2:] - 2.0 * psi[1:-1] + psi[:-2]
     resid = EPS * d2 + rho[1:-1]
     assert np.max(np.abs(resid)) / np.max(np.abs(rho)) < 0.05
 
@@ -94,10 +94,8 @@ def test_fd_solver_is_second_order_accurate():
 
 def test_lbm_matches_analytic_and_converges():
     """Real LBM solve agrees with the exact profile, with grid convergence."""
-    r33 = run_eof_benchmark(ny=33, kappa_H=10.0, solver="lbm",
-                            max_steps=60_000, tol=1e-12)
-    r65 = run_eof_benchmark(ny=65, kappa_H=10.0, solver="lbm",
-                            max_steps=120_000, tol=1e-12)
+    r33 = run_eof_benchmark(ny=33, kappa_H=10.0, solver="lbm", max_steps=60_000, tol=1e-12)
+    r65 = run_eof_benchmark(ny=65, kappa_H=10.0, solver="lbm", max_steps=120_000, tol=1e-12)
     assert r33["converged"] and r65["converged"]
     assert r33["errors"]["max_rel"] < 0.03
     assert r65["errors"]["max_rel"] < 0.03
@@ -110,10 +108,8 @@ def test_lbm_matches_analytic_and_converges():
 
 def test_lbm_from_rest_reaches_the_same_steady_state():
     """The steady state is not an artefact of initialising at the answer."""
-    a = solve_stokes_lbm(ny=33, kappa_H=10.0, u_hs=0.02, init="exact",
-                         max_steps=60_000, tol=1e-12)
-    b = solve_stokes_lbm(ny=33, kappa_H=10.0, u_hs=0.02, init="rest",
-                         max_steps=60_000, tol=1e-12)
+    a = solve_stokes_lbm(ny=33, kappa_H=10.0, u_hs=0.02, init="exact", max_steps=60_000, tol=1e-12)
+    b = solve_stokes_lbm(ny=33, kappa_H=10.0, u_hs=0.02, init="rest", max_steps=60_000, tol=1e-12)
     assert b["converged"]
     d = np.max(np.abs(a["u"] - b["u"])) / 0.02
     assert d < 0.01
@@ -126,8 +122,9 @@ def test_wall_is_noslip_not_specular():
     absorbed by wall shear, so |u| grows linearly in time and far exceeds the
     analytic steady value.  The no-slip half-way bounce-back bounds it.
     """
-    r = solve_stokes_lbm(ny=33, kappa_H=10.0, u_hs=0.02, init="rest",
-                         max_steps=20_000, tol=0.0, check_every=20_000)
+    r = solve_stokes_lbm(
+        ny=33, kappa_H=10.0, u_hs=0.02, init="rest", max_steps=20_000, tol=0.0, check_every=20_000
+    )
     assert np.max(np.abs(r["u"])) < 3.0 * 0.02  # bounded by ~u_hs
     # no-slip signature: the wall-adjacent node moves less than the core
     assert abs(r["u"][0]) < abs(r["u"][len(r["u"]) // 2])
@@ -170,9 +167,9 @@ def test_run_electroosmosis_is_not_the_analytic_identity():
     cfg = PNPConfig(ny=65, H=20.0 * PNPConfig().kappa_inv)
     r = run_electroosmosis(cfg, method="lbm")
     assert r["method"] == "lbm"
-    assert r["u_error"] > 0.0                     # a real solve never matches exactly
+    assert r["u_error"] > 0.0  # a real solve never matches exactly
     assert np.max(np.abs(r["u"] - r["u_analytic"])) > 0.0
-    assert r["lbm_vs_fd"] > 0.0                   # FD is a genuinely different code path
+    assert r["lbm_vs_fd"] > 0.0  # FD is a genuinely different code path
     assert r["converged"]
     # physical units: Helmholtz-Smoluchowski velocity
     assert r["u_hs"] == pytest.approx(3.4752e-4, rel=1e-3)
@@ -180,9 +177,9 @@ def test_run_electroosmosis_is_not_the_analytic_identity():
 
 def test_flatness_metric_is_not_vacuous_in_the_gate_configuration():
     """Historical default H=1um gave kappa_H=3.3 -> no plug core -> flatness 0/NaN."""
-    thin = PNPConfig(ny=65, H=1e-6)               # kappa_H ~ 3.3
+    thin = PNPConfig(ny=65, H=1e-6)  # kappa_H ~ 3.3
     assert thin.kappa_H < 5.0
     r = run_electroosmosis(thin, method="fd")
-    assert not np.isfinite(r["flatness"])          # no core: metric must be NaN, not 0.0
+    assert not np.isfinite(r["flatness"])  # no core: metric must be NaN, not 0.0
     good = PNPConfig(ny=65, H=20.0 * PNPConfig().kappa_inv)
     assert np.isfinite(run_electroosmosis(good, method="fd")["flatness"])

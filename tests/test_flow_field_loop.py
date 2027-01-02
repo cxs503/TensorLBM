@@ -34,9 +34,9 @@ from tensorlbm.ai.flow_field_loop import (
     evaluate_holdout,
     feedback_acceleration,
     flow_map_step,
-    load_flow_map,
     initial_velocity,
     load_dataset,
+    load_flow_map,
     produce_dataset,
     run_case,
     train_flow_map,
@@ -186,18 +186,28 @@ def tiny_dataset(tmp_path_factory) -> Path:
 
 
 def test_train_and_holdout_loop_end_to_end(tiny_dataset: Path):
-    cfg = FlowMapConfig(width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=3, batch_size=4,
-                        patience=10)
+    cfg = FlowMapConfig(
+        width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=3, batch_size=4, patience=10
+    )
     trained = train_flow_map(
-        tiny_dataset, tiny_dataset / "m.pt", config=cfg,
-        train_res=[50.0, 100.0], holdout_res=[75.0], grid_n=32, log=False,
+        tiny_dataset,
+        tiny_dataset / "m.pt",
+        config=cfg,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=32,
+        log=False,
     )
     assert trained["n_train_pairs"] == 4  # 2 train runs x 2 pairs
     assert math.isfinite(trained["best_val_mse"])
 
     ev = evaluate_holdout(
-        trained["model"], tiny_dataset, train_res=[50.0, 100.0], holdout_res=[75.0],
-        n_rollout=2, grid_n=32,
+        trained["model"],
+        tiny_dataset,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        n_rollout=2,
+        grid_n=32,
     )
     assert ev["n_holdout_runs"] == 1
     row = ev["per_run"][0]
@@ -219,19 +229,29 @@ def test_holdout_baselines_are_scored_in_the_target_units(tiny_dataset: Path):
     recomputes both baselines independently in u0 units and requires the
     reported numbers to match.
     """
-    cfg = FlowMapConfig(width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2,
-                        batch_size=4, patience=10)
+    cfg = FlowMapConfig(
+        width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2, batch_size=4, patience=10
+    )
     trained = train_flow_map(
-        tiny_dataset, tiny_dataset / "m_units.pt", config=cfg,
-        train_res=[50.0, 100.0], holdout_res=[75.0], grid_n=32, log=False,
+        tiny_dataset,
+        tiny_dataset / "m_units.pt",
+        config=cfg,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=32,
+        log=False,
     )
     ev = evaluate_holdout(
-        trained["model"], tiny_dataset, train_res=[50.0, 100.0], holdout_res=[75.0],
+        trained["model"],
+        tiny_dataset,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
         grid_n=None,
     )
     row = ev["per_run"][0]
-    run = next(r for r in load_dataset(tiny_dataset)["runs"].values()
-               if round(float(r["re"]), 6) == 75.0)
+    run = next(
+        r for r in load_dataset(tiny_dataset)["runs"].values() if round(float(r["re"]), 6) == 75.0
+    )
     u0 = run["u0"]
     dt = run["steps"][1] - run["steps"][0]
     n_pairs = run["ux"].shape[0] - 1
@@ -251,19 +271,28 @@ def test_holdout_baselines_are_scored_in_the_target_units(tiny_dataset: Path):
     assert row["one_step_rel_l2"]["viscous_prior"] == pytest.approx(vis_ref, rel=1e-5)
     # The pre-fix signature was a baseline pinned at ~1/u0 (20x for u0=0.05);
     # the u0-consistent number is a genuine field-change ratio.
-    assert all(err["one_step_rel_l2"]["persistence"] < 0.9 / u0
-               for err in ev["per_run"])
+    assert all(err["one_step_rel_l2"]["persistence"] < 0.9 / u0 for err in ev["per_run"])
 
 
 def test_feedback_hands_state_back_to_the_solver(tiny_dataset: Path):
-    cfg = FlowMapConfig(width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2, batch_size=4,
-                        patience=10)
+    cfg = FlowMapConfig(
+        width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2, batch_size=4, patience=10
+    )
     trained = train_flow_map(
-        tiny_dataset, tiny_dataset / "m2.pt", config=cfg,
-        train_res=[50.0, 100.0], holdout_res=[75.0], grid_n=32, log=False,
+        tiny_dataset,
+        tiny_dataset / "m2.pt",
+        config=cfg,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=32,
+        log=False,
     )
     fb = feedback_acceleration(
-        trained["model"], tiny_dataset, holdout_res=[75.0], k_values=(1,), heal_steps=20,
+        trained["model"],
+        tiny_dataset,
+        holdout_res=[75.0],
+        k_values=(1,),
+        heal_steps=20,
     )
     assert len(fb["rows"]) == 1
     row = fb["rows"][0]
@@ -287,9 +316,9 @@ def test_load_dataset_roundtrips_fields(tiny_dataset: Path):
 def test_analytic_reference_is_the_closed_form():
     vals = analytic_single_mode(64, 0.05, 0.01, [0, 100])
     assert vals[0] == pytest.approx(0.05 / math.sqrt(2.0))
-    assert vals[1] / vals[0] == pytest.approx(
-        math.exp(-2 * 0.01 * (2 * math.pi / 64) ** 2 * 100)
-    )
+    assert vals[1] / vals[0] == pytest.approx(math.exp(-2 * 0.01 * (2 * math.pi / 64) ** 2 * 100))
+
+
 # ---------------------------------------------------------------------------
 # Flow-map parameterisation: residual over the exact viscous prior (m18630)
 # ---------------------------------------------------------------------------
@@ -300,8 +329,11 @@ def _untrained_flow_map(seed: int = 0):
     from tensorlbm.ai.fno import FNO2d, FNO2dArch
 
     torch.manual_seed(seed)
-    return FNO2d(FNO2dArch(in_channels=3, out_channels=2, width=8, n_layers=2,
-                           modes_x=4, modes_y=4, mlp_hidden=32))
+    return FNO2d(
+        FNO2dArch(
+            in_channels=3, out_channels=2, width=8, n_layers=2, modes_x=4, modes_y=4, mlp_hidden=32
+        )
+    )
 
 
 def _holdout_run(dataset_dir: Path, re_value: float = 75.0) -> dict:
@@ -364,11 +396,17 @@ def test_flow_map_step_reduces_to_the_prior_when_the_residual_is_zero(tiny_datas
 
 def test_train_flow_map_persists_the_parameterisation(tiny_dataset: Path):
     """The residual flag travels with the weights and drives the scoring path."""
-    cfg = FlowMapConfig(width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2,
-                        batch_size=4, patience=10)
+    cfg = FlowMapConfig(
+        width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2, batch_size=4, patience=10
+    )
     trained = train_flow_map(
-        tiny_dataset, tiny_dataset / "m_res.pt", config=cfg,
-        train_res=[50.0, 100.0], holdout_res=[75.0], grid_n=32, log=False,
+        tiny_dataset,
+        tiny_dataset / "m_res.pt",
+        config=cfg,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=32,
+        log=False,
     )
     assert trained["residual"] is True
     loaded = load_flow_map(tiny_dataset / "m_res.pt")
@@ -376,16 +414,27 @@ def test_train_flow_map_persists_the_parameterisation(tiny_dataset: Path):
     run = _holdout_run(tiny_dataset)
     u0, nu = run["u0"], run["nu"]
     dt = int(run["steps"][1] - run["steps"][0])
-    a = flow_map_step(trained["model"], run["ux"][0] / u0, run["uy"][0] / u0, nu, dt,
-                      residual=True)
-    b = flow_map_step(loaded["model"], run["ux"][0] / u0, run["uy"][0] / u0, nu, dt,
-                      residual=True)
+    a = flow_map_step(trained["model"], run["ux"][0] / u0, run["uy"][0] / u0, nu, dt, residual=True)
+    b = flow_map_step(loaded["model"], run["ux"][0] / u0, run["uy"][0] / u0, nu, dt, residual=True)
     assert _rel_l2(a[0], b[0]) < 1e-6 and _rel_l2(a[1], b[1]) < 1e-6
-    direct_cfg = FlowMapConfig(width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2,
-                               batch_size=4, patience=10, residual=False)
+    direct_cfg = FlowMapConfig(
+        width=8,
+        n_layers=2,
+        modes=4,
+        mlp_hidden=32,
+        epochs=2,
+        batch_size=4,
+        patience=10,
+        residual=False,
+    )
     direct = train_flow_map(
-        tiny_dataset, tiny_dataset / "m_direct.pt", config=direct_cfg,
-        train_res=[50.0, 100.0], holdout_res=[75.0], grid_n=32, log=False,
+        tiny_dataset,
+        tiny_dataset / "m_direct.pt",
+        config=direct_cfg,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=32,
+        log=False,
     )
     assert direct["residual"] is False
     assert load_flow_map(tiny_dataset / "m_direct.pt")["residual"] is False
@@ -398,15 +447,25 @@ def test_evaluate_holdout_scores_through_the_single_inference_path(tiny_dataset:
     ``_predict_rollout`` and ``feedback_acceleration``; this test pins the
     reported FNO number to the shared helper so one call site cannot drift.
     """
-    cfg = FlowMapConfig(width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2,
-                        batch_size=4, patience=10)
+    cfg = FlowMapConfig(
+        width=8, n_layers=2, modes=4, mlp_hidden=32, epochs=2, batch_size=4, patience=10
+    )
     trained = train_flow_map(
-        tiny_dataset, tiny_dataset / "m_path.pt", config=cfg,
-        train_res=[50.0, 100.0], holdout_res=[75.0], grid_n=32, log=False,
+        tiny_dataset,
+        tiny_dataset / "m_path.pt",
+        config=cfg,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=32,
+        log=False,
     )
     ev = evaluate_holdout(
-        trained["model"], tiny_dataset, train_res=[50.0, 100.0], holdout_res=[75.0],
-        grid_n=None, residual=trained["residual"],
+        trained["model"],
+        tiny_dataset,
+        train_res=[50.0, 100.0],
+        holdout_res=[75.0],
+        grid_n=None,
+        residual=trained["residual"],
     )
     assert ev["residual"] is True
     row = ev["per_run"][0]

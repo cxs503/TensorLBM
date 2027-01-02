@@ -28,13 +28,13 @@ References:
 
 from __future__ import annotations
 
-import torch
-import pytest
 import numpy as np
+import pytest
+import torch
 
 from tensorlbm.d3q19 import C, W, equilibrium3d, macroscopic3d
-from tensorlbm.solver3d import collide_bgk3d, stream3d
 from tensorlbm.navier_slip_bc import navier_slip_cells_3d
+from tensorlbm.solver3d import collide_bgk3d, stream3d
 
 pytestmark = [pytest.mark.physics]
 

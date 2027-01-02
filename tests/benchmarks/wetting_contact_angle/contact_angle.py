@@ -106,8 +106,8 @@ def _apex_height(frac: np.ndarray, i_row: int, level: float) -> float:
         above = col >= level
         if not above.any():
             continue
-        i_hi = int(np.nonzero(above)[0][-1])          # topmost liquid cell of this column
-        if i_hi + 1 >= col.size:                       # touches the top wall: not a drop apex
+        i_hi = int(np.nonzero(above)[0][-1])  # topmost liquid cell of this column
+        if i_hi + 1 >= col.size:  # touches the top wall: not a drop apex
             continue
         f_in, f_out = col[i_hi], col[i_hi + 1]
         y = float(i_row + i_hi) + ((f_in - level) / (f_in - f_out) if f_in != f_out else 0.0)
@@ -199,8 +199,9 @@ def measure_contact_angle(
     out: dict[str, object] = {}
 
     cap = cap_inversion(rho, rho_l=rho_l, rho_v=rho_v, y_wall=y_wall, solid=solid, level=0.5)
-    out.update(theta_cap=cap["theta_deg"], apex_height=cap["h"], area=cap["area"],
-               a_row=cap["a_row"])
+    out.update(
+        theta_cap=cap["theta_deg"], apex_height=cap["h"], area=cap["area"], a_row=cap["a_row"]
+    )
 
     pts = interface_points(rho_t, level=level_rho, solid=solid_t)
     out["n_points"] = int(pts.shape[0])
@@ -218,11 +219,14 @@ def measure_contact_angle(
             theta_b = float("nan")
         if keep_points:
             stride = max(1, int(pts.shape[0]) // 240)
-            out["points"] = [[round(float(x), 4), round(float(y), 4)]
-                             for x, y in pts[::stride].tolist()]
+            out["points"] = [
+                [round(float(x), 4), round(float(y), 4)] for x, y in pts[::stride].tolist()
+            ]
     out.update(theta_circle=float(theta_c), theta_band=float(theta_b), rms_fit=float(rms))
 
-    vals = [v for v in (out["theta_cap"], theta_c, theta_b) if isinstance(v, float) and math.isfinite(v)]
+    vals = [
+        v for v in (out["theta_cap"], theta_c, theta_b) if isinstance(v, float) and math.isfinite(v)
+    ]
     out["spread"] = float(max(vals) - min(vals)) if len(vals) > 1 else float("nan")
     out["theta"] = float(out["theta_cap"]) if isinstance(out["theta_cap"], float) else float("nan")
     return out
@@ -253,8 +257,9 @@ def synthetic_cap_density(
     wide, squat lens rather than a bead, and the interface meets the wall plane
     at exactly ``theta`` (angle measured inside the liquid).
     """
-    yy, xx = np.meshgrid(np.arange(ny, dtype=np.float64), np.arange(nx, dtype=np.float64),
-                         indexing="ij")
+    yy, xx = np.meshgrid(
+        np.arange(ny, dtype=np.float64), np.arange(nx, dtype=np.float64), indexing="ij"
+    )
     y_wall = wall_rows - 0.5
     cx = 0.5 * nx if centre_x is None else float(centre_x)
     cy = y_wall - radius * math.cos(math.radians(theta_deg))
@@ -262,6 +267,6 @@ def synthetic_cap_density(
     rho = 0.5 * (rho_l + rho_v) - 0.5 * (rho_l - rho_v) * np.tanh(dist / width)
     solid = np.zeros((ny, nx), dtype=bool)
     solid[:wall_rows, :] = True
-    solid[ny - wall_rows:, :] = True
+    solid[ny - wall_rows :, :] = True
     rho[solid] = rho_l
     return rho, solid, y_wall

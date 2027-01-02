@@ -10,7 +10,6 @@ import torch
 from tensorlbm.gemm_collision import _matmul, collide_bgk_gemm
 from tensorlbm.kernels import small_k_gemm, sme_f64_gemm
 
-
 SHAPES = ((19, 19, 257), (19, 29, 1000), (3, 5, 7))
 SEEDS = (1, 2, 3, 4, 5, 31)
 
@@ -105,7 +104,9 @@ def test_disabled_sme_autograd_forward_and_backward_bitwise_torch(monkeypatch, s
     left, right = _inputs(shape, seed)
     left = left.requires_grad_(True)
     right = right.requires_grad_(True)
-    probe = torch.randn(shape[0], shape[2], generator=torch.Generator().manual_seed(seed + 100), dtype=torch.float64)
+    probe = torch.randn(
+        shape[0], shape[2], generator=torch.Generator().manual_seed(seed + 100), dtype=torch.float64
+    )
     expected = torch.matmul(left, right)
     expected_grads = torch.autograd.grad((expected * probe).sum(), (left, right))
     actual = sme_f64_gemm.sme_f64_mm(left, right)

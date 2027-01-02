@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import argparse
-import copy
 import hashlib
-import json
 import math
 import subprocess
 import sys
@@ -79,12 +77,15 @@ def test_source_json_fields_hashes_and_verbatim_values() -> None:
     assert records[0]["raw"]["viscous_Cd"] == "0.077921983"
     assert records[-1]["raw"]["F_N"] == "86.262"
     for record in records:
-        assert hashlib.sha256(record["source_excerpt"].encode("utf-8")).hexdigest() == record[
-            "source_excerpt_sha256"
-        ]
+        assert (
+            hashlib.sha256(record["source_excerpt"].encode("utf-8")).hexdigest()
+            == record["source_excerpt_sha256"]
+        )
 
 
-@pytest.mark.parametrize("missing_key", ["source_repo", "source_commit", "source_path", "source_sha256"])
+@pytest.mark.parametrize(
+    "missing_key", ["source_repo", "source_commit", "source_path", "source_sha256"]
+)
 def test_missing_source_provenance_fails_closed(missing_key: str) -> None:
     data = _source_data()
     del data["records"][0][missing_key]
@@ -148,14 +149,10 @@ def test_payload_matches_committed_json_and_conversion() -> None:
     assert first["relative_deviation_from_87_40_N_pct"] == pytest.approx(
         -1.4060411726232291, rel=0.0, abs=1e-12
     )
-    assert first["C_T_wetted_SP0"] == pytest.approx(
-        0.0031058097036154152, rel=0.0, abs=1e-18
-    )
+    assert first["C_T_wetted_SP0"] == pytest.approx(0.0031058097036154152, rel=0.0, abs=1e-18)
     standalone = payload["standalone_band"]["records"][-1]
     assert standalone["F_N"] == 86.262
-    assert standalone["C_T_wetted_SP0"] == pytest.approx(
-        0.0031090852318763043, rel=0.0, abs=1e-18
-    )
+    assert standalone["C_T_wetted_SP0"] == pytest.approx(0.0031090852318763043, rel=0.0, abs=1e-18)
     # Source F is printed to 0.001 N while Cd is printed to 1e-9.
     assert standalone["F_N_roundtrip_relative_difference"] < 1e-5
 

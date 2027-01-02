@@ -86,7 +86,9 @@ def test_steady_stats_arithmetic_on_synthetic_history():
     steps = list(range(10, 1010, 10))
     ramp = [5.0 * (1.0 - math.exp(-s / 100.0)) for s in steps]
     stats = lbm._steady_stats(ramp, steps, 0.5)
-    assert stats["samples"] == len([s for s in steps if s >= steps[0] + 0.5 * (steps[-1] - steps[0])])
+    assert stats["samples"] == len(
+        [s for s in steps if s >= steps[0] + 0.5 * (steps[-1] - steps[0])]
+    )
     assert stats["mean"] == pytest.approx(np.mean(ramp[-stats["samples"] :]), rel=1e-12)
     assert stats["drift_rel"] < 0.05  # converged tail
 
@@ -138,10 +140,26 @@ def test_sphere_drag_is_in_the_textbook_band():
 
 def test_hybrid_split_bookkeeping():
     rows = [
-        {"label": "straight_a20_cb0.7", "member": {"family": "straight", "alpha_stem_deg": 20.0}, "c_t_lbm": 0.010},
-        {"label": "straight_a25_cb0.7", "member": {"family": "straight", "alpha_stem_deg": 25.0}, "c_t_lbm": 0.0105},
-        {"label": "straight_a30_cb0.7", "member": {"family": "straight", "alpha_stem_deg": 30.0}, "c_t_lbm": 0.011},
-        {"label": "straight_a35_cb0.7", "member": {"family": "straight", "alpha_stem_deg": 35.0}, "c_t_lbm": 0.0118},
+        {
+            "label": "straight_a20_cb0.7",
+            "member": {"family": "straight", "alpha_stem_deg": 20.0},
+            "c_t_lbm": 0.010,
+        },
+        {
+            "label": "straight_a25_cb0.7",
+            "member": {"family": "straight", "alpha_stem_deg": 25.0},
+            "c_t_lbm": 0.0105,
+        },
+        {
+            "label": "straight_a30_cb0.7",
+            "member": {"family": "straight", "alpha_stem_deg": 30.0},
+            "c_t_lbm": 0.011,
+        },
+        {
+            "label": "straight_a35_cb0.7",
+            "member": {"family": "straight", "alpha_stem_deg": 35.0},
+            "c_t_lbm": 0.0118,
+        },
     ]
     wave = {
         "share_wave": 0.25,

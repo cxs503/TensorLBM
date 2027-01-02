@@ -17,7 +17,9 @@ from tensorlbm.amr_equal_level_stream import (
 
 def _uniform(n: int = 32, rho: float = 1.0) -> np.ndarray:
     return _equilibrium(
-        np.full((n, n), rho), np.zeros((n, n)), np.zeros((n, n)),
+        np.full((n, n), rho),
+        np.zeros((n, n)),
+        np.zeros((n, n)),
     ).astype(np.float64)
 
 
@@ -91,8 +93,10 @@ def test_donor_modes_differ_and_change_the_stream_result():
 
 
 def test_prolongation_scales_and_restriction_inverse():
-    scales = {c: prolongation_scale(0.6, 0.7, 2, c) for c in
-              ("fh_spacing", "fh_plain", "repo_torch", "repo_cavity")}
+    scales = {
+        c: prolongation_scale(0.6, 0.7, 2, c)
+        for c in ("fh_spacing", "fh_plain", "repo_torch", "repo_cavity")
+    }
     assert scales["fh_spacing"] == pytest.approx(4.0)
     assert scales["fh_plain"] == pytest.approx(2.0)
     assert scales["repo_torch"] == pytest.approx(0.7 / (0.5 * 0.6))
@@ -121,8 +125,12 @@ def test_cavity_frozen_shadow_uses_the_correction():
     from tensorlbm.amr_cavity2d import CavityAMR2D, CavityAMR2DConfig
 
     cfg = CavityAMR2DConfig(
-        coarse=32, strip_coarse=8, re=100.0, u_lid=0.05,
-        coarse_shadow="frozen", stream_correction=True,
+        coarse=32,
+        strip_coarse=8,
+        re=100.0,
+        u_lid=0.05,
+        coarse_shadow="frozen",
+        stream_correction=True,
     )
     sim = CavityAMR2D(cfg)
     assert sim.correction is not None and len(sim.correction) > 0

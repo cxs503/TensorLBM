@@ -12,35 +12,36 @@ Verifies all acceptance criteria from mission IN13-W4-N07:
 from __future__ import annotations
 
 import math
+
 import numpy as np
 import pytest
 
 from tensorlbm.miz_coupling import (
-    WaveSpectrum,
-    ShipParams,
-    MotionConfig,
+    G_ACCEL,
+    RHO_ICE,
+    RHO_W,
+    SIGMA_F_DEFAULT,
     MIZSimulationResult,
-    flexural_gravity_dispersion,
-    wave_attenuation_coefficient,
-    wave_energy_decay,
-    characteristic_floe_size,
-    floe_size_distribution,
-    open_water_resistance,
-    wave_added_resistance,
-    ice_resistance_broken,
+    MotionConfig,
+    ShipParams,
+    WaveSpectrum,
     added_mass_open_water,
+    characteristic_floe_size,
+    flexural_gravity_dispersion,
+    floe_size_distribution,
     ice_damping_factor,
+    ice_resistance_broken,
+    open_water_resistance,
+    parameter_sweep,
     roll_rao_miz,
     run_miz_simulation,
-    parameter_sweep,
-    verify_wave_attenuation_concentration_correlation,
     verify_floe_size_scaling,
-    verify_resistance_superposition,
     verify_negative_controls,
-    RHO_W,
-    RHO_ICE,
-    G_ACCEL,
-    SIGMA_F_DEFAULT,
+    verify_resistance_superposition,
+    verify_wave_attenuation_concentration_correlation,
+    wave_added_resistance,
+    wave_attenuation_coefficient,
+    wave_energy_decay,
 )
 
 

@@ -77,9 +77,7 @@ def test_mask_kernels_match_scan_kernels():
 
     uw = np.zeros((28, 18))
     uw[:, 9:] = 0.05
-    wall_dot = np.stack(
-        [np.array([0, 0, 0, -1, -1, -1, 1, 1, 1])[i] * uw for i in range(9)]
-    )
+    wall_dot = np.stack([np.array([0, 0, 0, -1, -1, -1, 1, 1, 1])[i] * uw for i in range(9)])
     assert cmp(
         stream_mask_vector(f, ct, mask, wall_velocity=wall_dot),
         stream_scan_vector(f, ct, wall_velocity=wall_dot),
@@ -120,7 +118,9 @@ def test_poiseuille_reproduces_analytic_parabola(mode):
     nx, ny, tau, u_max = 48, 16, 0.8, 0.02
     h = ny - 1.0
     prof = np.zeros(ny)
-    prof[1:-1] = u_max * 4.0 * ((np.arange(1, ny - 1) - 0.5) * (h - (np.arange(1, ny - 1) - 0.5))) / h**2
+    prof[1:-1] = (
+        u_max * 4.0 * ((np.arange(1, ny - 1) - 0.5) * (h - (np.arange(1, ny - 1) - 0.5))) / h**2
+    )
     s = BitflagD2Q9(
         make_channel(nx, ny, inlet=True, outlet=True),
         tau=tau,
@@ -166,7 +166,9 @@ def test_mask_and_scan_solvers_agree_bit_for_bit():
     nx, ny = 28, 14
     h = ny - 1.0
     prof = np.zeros(ny)
-    prof[1:-1] = 0.02 * 4.0 * ((np.arange(1, ny - 1) - 0.5) * (h - (np.arange(1, ny - 1) - 0.5))) / h**2
+    prof[1:-1] = (
+        0.02 * 4.0 * ((np.arange(1, ny - 1) - 0.5) * (h - (np.arange(1, ny - 1) - 0.5))) / h**2
+    )
     sol = {}
     for mode in ("mask", "scan"):
         s = BitflagD2Q9(

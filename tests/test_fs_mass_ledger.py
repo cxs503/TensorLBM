@@ -184,8 +184,7 @@ def test_closed_quiescent_column_conserves_inventory_at_the_ulp_level() -> None:
     )
     # the quiet-step drift is a handful of float32 ulps of the total
     assert (
-        inventory["max_abs_relative_step_change_quiet"]
-        / summary["float32_ulp_relative_floor"]
+        inventory["max_abs_relative_step_change_quiet"] / summary["float32_ulp_relative_floor"]
         < 100.0
     )
 

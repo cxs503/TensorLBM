@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import math
 from pathlib import Path
 
 import pytest
@@ -113,8 +112,8 @@ def test_amended_saturation_caliber_passes_without_tuning(audit):
 def test_floor_root_cause_is_refuted_by_the_cases_own_control(audit):
     """README claimed a ~0.2% positive error floor; the Pe=0 control says 0.0049%."""
     ctrl = audit["ctrl"]
-    assert ctrl["v4_pure_diffusion_H64_err_pct"] < 0.05 * 0.2      # >=20x below the claim
-    assert ctrl["v3_synthetic_bias_max"] < 1e-12                   # moment estimator exact
+    assert ctrl["v4_pure_diffusion_H64_err_pct"] < 0.05 * 0.2  # >=20x below the claim
+    assert ctrl["v3_synthetic_bias_max"] < 1e-12  # moment estimator exact
     # and the H-dependence survives in fp64 -> neither rounding nor measurement
     assert ctrl["diag_fp64_pe20_H128_err_pct"] > ctrl["diag_fp64_pe20_H64_err_pct"] > 0.0
     assert audit["rules"]["G3_mechanism"]["verdict"] == "REFUTED"

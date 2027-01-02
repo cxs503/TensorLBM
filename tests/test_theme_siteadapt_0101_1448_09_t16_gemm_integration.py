@@ -21,7 +21,7 @@ import torch
 # Ensure src is on path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "src"))
 
-from tensorlbm.gemm_step import _mm_out, build_mats, kernels
+from tensorlbm.gemm_step import _mm_out, build_mats
 
 
 def _make_test_matrices():
@@ -128,7 +128,7 @@ class TestSmeF64Dispatch:
         """_mm_out rejects overlapping input/output storage."""
         P, _ = _make_test_matrices()
         P_t = torch.from_numpy(P)
-        f = torch.randn(19, 100, dtype=torch.float64)
+        _unused_f = torch.randn(19, 100, dtype=torch.float64)
         rhoJ = torch.empty(4, 100, dtype=torch.float64)
 
         # out shares storage with x (rhoJ)

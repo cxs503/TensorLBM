@@ -63,10 +63,14 @@ def test_second_harmonic_coefficient_and_deep_water_limit():
     k = kh / h
     w = Stokes2Wave.from_steepness(eps, k, h, g)
     s = math.tanh(kh)
-    assert w.second_harmonic_amplitude == pytest.approx(k * w.amplitude**2 * (3 - s**2) / s**3 / 4, rel=1e-14)
+    assert w.second_harmonic_amplitude == pytest.approx(
+        k * w.amplitude**2 * (3 - s**2) / s**3 / 4, rel=1e-14
+    )
     # deep water: A2 -> k a^2 / 2
     w_deep = Stokes2Wave.from_steepness(eps, k, 1.0e4, g)
-    assert w_deep.second_harmonic_amplitude == pytest.approx(k * w_deep.amplitude**2 / 2.0, rel=1e-6)
+    assert w_deep.second_harmonic_amplitude == pytest.approx(
+        k * w_deep.amplitude**2 / 2.0, rel=1e-6
+    )
 
 
 def test_surface_boundary_conditions_are_second_order_in_steepness():
@@ -130,7 +134,9 @@ def test_from_period_round_trip():
     period = 8.0
     w = Stokes2Wave.from_period(period, amplitude=0.3, depth=h, gravity=g)
     assert w.period == pytest.approx(period, rel=1e-12)
-    assert w.phase_speed == pytest.approx(math.sqrt(g / w.wavenumber * math.tanh(w.wavenumber * h)), rel=1e-12)
+    assert w.phase_speed == pytest.approx(
+        math.sqrt(g / w.wavenumber * math.tanh(w.wavenumber * h)), rel=1e-12
+    )
 
 
 def test_as_dict_is_finite():

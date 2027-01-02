@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import importlib.util
 import json
 from pathlib import Path
@@ -250,9 +249,7 @@ def test_cli_check_exit_codes(tmp_path):
     )
     assert ok.returncode == 0, ok.stdout
     mutated = tmp_path / "mutated.json"
-    mutated.write_text(
-        AUDIT.apply_mutation(_doc(), "budget_allowed_inflated"), encoding="utf-8"
-    )
+    mutated.write_text(AUDIT.apply_mutation(_doc(), "budget_allowed_inflated"), encoding="utf-8")
     bad = subprocess.run(
         [sys.executable, str(TOOL), "--check", str(mutated)],
         cwd=ROOT,

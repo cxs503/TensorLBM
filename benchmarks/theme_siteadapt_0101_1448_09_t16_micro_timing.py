@@ -102,7 +102,9 @@ def main():
     print(json.dumps(output, indent=2))
 
     # Write to file
-    output_path = Path(__file__).resolve().parent / "theme_siteadapt_0101_1448_09_t16_timing_results.json"
+    output_path = (
+        Path(__file__).resolve().parent / "theme_siteadapt_0101_1448_09_t16_timing_results.json"
+    )
     with open(output_path, "w") as f:
         json.dump(output, f, indent=2)
     print(f"\nResults written to {output_path}")

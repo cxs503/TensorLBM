@@ -70,10 +70,10 @@ def test_d3q27_tables_are_consistent():
     for q in range(Q27):
         assert np.all(p3.C27[p3.OPP27[q]] == -p3.C27[q])
         m = int(p3.MIRROR_Y_27[q])
-        assert p3.MIRROR_Y_27[m] == q                  # involution
-        assert p3.C27[m][0] == p3.C27[q][0]             # c_x kept
-        assert p3.C27[m][2] == p3.C27[q][2]             # c_z kept
-        assert p3.C27[m][1] == -p3.C27[q][1]            # c_y flipped
+        assert p3.MIRROR_Y_27[m] == q  # involution
+        assert p3.C27[m][0] == p3.C27[q][0]  # c_x kept
+        assert p3.C27[m][2] == p3.C27[q][2]  # c_z kept
+        assert p3.C27[m][1] == -p3.C27[q][1]  # c_y flipped
     assert set(p3.LATTICES) == {"D3Q19", "D3Q27"}
     assert p3.LATTICES["D3Q27"] is p3.LATTICE_27
 
@@ -105,7 +105,7 @@ def test_d3q27_sigma0_is_bounce_back():
     f = _random_post_collision(rng, Q27)
     row = p3.mixed_wall_row_lattice(p3.LATTICE_27, f, 0.0, top=False)
     for q in range(Q27):
-        if p3.C27[q][1] > 0:                            # streams into the fluid
+        if p3.C27[q][1] > 0:  # streams into the fluid
             assert np.allclose(row[q], f[p3.OPP27[q]])
 
 
@@ -209,14 +209,22 @@ def test_d3q27_sigma0_recovers_the_no_slip_parabola(fields):
 # 5. monotonicity and the free-slip limit
 # ---------------------------------------------------------------------------
 def test_d3q27_slip_length_is_monotone_in_sigma(fields):
-    bs = [p3.model_slip_length(Y, fields(s, nx=1, nz=1).u_profile, H, NU, G)["b"]
-          for s in (0.0, 0.4, 0.7)]
+    bs = [
+        p3.model_slip_length(Y, fields(s, nx=1, nz=1).u_profile, H, NU, G)["b"]
+        for s in (0.0, 0.4, 0.7)
+    ]
     assert all(b2 > b1 for b1, b2 in zip(bs, bs[1:]))
 
 
 def test_d3q27_sigma1_free_slip_signature_is_recorded_not_crashing():
     res = p3.channel_poiseuille_lattice(
-        1.0, p3.LATTICE_27, ny=NY, tau=TAU, g=G, steps=2000, tol=1e-12,
+        1.0,
+        p3.LATTICE_27,
+        ny=NY,
+        tau=TAU,
+        g=G,
+        steps=2000,
+        tol=1e-12,
         track_momentum=True,
     )
     sig = p3.freeslip_signature(res)

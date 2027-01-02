@@ -138,8 +138,7 @@ def test_bridge_matches_standard_curve_within_2pct_for_re_1_to_50():
 def test_oseen_is_the_accurate_branch_only_below_validity():
     """Documents *why* the bridge hands over at Re = 0.5 (validity ceiling)."""
     below = max(
-        abs(row["err_pct_oseen"])
-        for row in error_table([0.05, 0.1, 0.2, OSEEN_VALIDITY_RE])
+        abs(row["err_pct_oseen"]) for row in error_table([0.05, 0.1, 0.2, OSEEN_VALIDITY_RE])
     )
     assert below < 2.0
     # ... and fails the 5 % band just above Re ~ 1.2
@@ -175,7 +174,7 @@ def test_zero_speed_gives_zero_drag():
 
 
 def test_stokes_regime_force_is_six_pi_mu_a_u():
-    mu, a, u = 1e-3, 1e-3, 1e-5          # Re = 1000*1e-5*2e-3/1e-3 = 0.02
+    mu, a, u = 1e-3, 1e-3, 1e-5  # Re = 1000*1e-5*2e-3/1e-3 = 0.02
     f = drag_force_magnitude(u, radius=a, rho=1000.0, mu=mu)
     assert f == pytest.approx(6.0 * math.pi * mu * a * u, rel=1e-3)
 
@@ -184,12 +183,12 @@ def test_drag_force_vector_follows_relative_fluid_velocity():
     """Convention (same as ``dem_solver``): F along ``u_fluid - u_particle``."""
     fx, fy, fz = drag_force_vector((0.0, -0.3, 0.0), radius=0.5, rho=1.0, mu=0.01)
     assert fx == 0.0 and fz == 0.0
-    assert fy < 0.0     # fluid moves -y relative to the particle -> drag on -y
+    assert fy < 0.0  # fluid moves -y relative to the particle -> drag on -y
 
 
 def test_terminal_velocity_stokes_limit():
     """Small particle -> Stokes terminal velocity to 1e-6."""
-    d, rho_p, rho_f, mu = 1e-5, 2500.0, 1000.0, 1e-3   # Re ~ 9e-4
+    d, rho_p, rho_f, mu = 1e-5, 2500.0, 1000.0, 1e-3  # Re ~ 9e-4
     u_stokes = d * d * (rho_p - rho_f) * 9.81 / (18.0 * mu)
     u = terminal_velocity(d, rho_p, rho_f, mu, 9.81)
     # the residual deviation is the Oseen correction itself (Re ~ 9e-4 -> 1.5e-4
@@ -204,7 +203,7 @@ def test_terminal_velocity_neutral_buoyancy_is_zero():
 
 def test_terminal_velocity_finite_re_differs_from_stokes():
     """The m7441 gap, quantified: a 4 mm sand grain settles at Re ~ 20."""
-    d, rho_p, rho_f, mu = 4e-4, 2650.0, 1000.0, 1e-3   # Re ~ 24
+    d, rho_p, rho_f, mu = 4e-4, 2650.0, 1000.0, 1e-3  # Re ~ 24
     u_bridge = terminal_velocity(d, rho_p, rho_f, mu, 9.81, model="oseen_bridge")
     u_stokes = terminal_velocity(d, rho_p, rho_f, mu, 9.81, model="stokes")
     Re = reynolds_number(0.5 * d, u_bridge, rho_f, mu)
@@ -216,8 +215,13 @@ def test_terminal_velocity_finite_re_differs_from_stokes():
 def test_simulate_settling_matches_analytic_terminal_velocity():
     """DEM-side consistency: the integrator must land on the analytic root."""
     out = simulate_settling(
-        diameter=4e-4, rho_particle=2650.0, rho_fluid=1000.0, mu=1e-3,
-        gravity=9.81, model="oseen_bridge", t_end=0.05,
+        diameter=4e-4,
+        rho_particle=2650.0,
+        rho_fluid=1000.0,
+        mu=1e-3,
+        gravity=9.81,
+        model="oseen_bridge",
+        t_end=0.05,
     )
     assert abs(out["rel_diff"]) < 0.01
     assert 5.0 < out["Re_terminal"] < 50.0
@@ -237,12 +241,18 @@ def test_dem_solver_oseen_bridge_matches_closure():
     from tensorlbm.dem.particle import IceParticle
 
     rho_f, mu, radius = 1000.0, 1e-3, 2e-3
-    cfg = DEMConfig(drag_model="oseen_bridge", fluid_density=rho_f,
-                    fluid_viscosity=mu, enable_wall_contacts=False)
+    cfg = DEMConfig(
+        drag_model="oseen_bridge",
+        fluid_density=rho_f,
+        fluid_viscosity=mu,
+        enable_wall_contacts=False,
+    )
     solver = DEMSolver(cfg)
     part = IceParticle(
-        position=torch.zeros(3), velocity=torch.tensor([0.0123, 0.0, 0.0]),
-        angular_velocity=torch.zeros(3), radius=radius,
+        position=torch.zeros(3),
+        velocity=torch.tensor([0.0123, 0.0, 0.0]),
+        angular_velocity=torch.zeros(3),
+        radius=radius,
     )
     f = solver.compute_drag_force(part, torch.zeros(3))
 
@@ -261,8 +271,10 @@ def test_dem_solver_unknown_model_raises():
     cfg = DEMConfig(drag_model="not_a_model", enable_wall_contacts=False)
     solver = DEMSolver(cfg)
     part = IceParticle(
-        position=torch.zeros(3), velocity=torch.tensor([1e-3, 0.0, 0.0]),
-        angular_velocity=torch.zeros(3), radius=1e-3,
+        position=torch.zeros(3),
+        velocity=torch.tensor([1e-3, 0.0, 0.0]),
+        angular_velocity=torch.zeros(3),
+        radius=1e-3,
     )
     with pytest.raises(ValueError):
         solver.compute_drag_force(part, torch.zeros(3))
@@ -273,7 +285,7 @@ def test_dem_solver_unknown_model_raises():
 # ---------------------------------------------------------------------------
 def test_unknown_closure_raises():
     with pytest.raises(ValueError):
-        cd_oseen_bridge(0.0)          # non-positive Re is rejected
+        cd_oseen_bridge(0.0)  # non-positive Re is rejected
     with pytest.raises(ValueError):
         drag_force_magnitude(1.0, radius=1.0, model="does_not_exist")
 

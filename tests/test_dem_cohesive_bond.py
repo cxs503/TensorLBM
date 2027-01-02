@@ -19,7 +19,6 @@ B5  fragment pattern: a 3-particle bonded chain under a tip pull breaks the
     far bond first (weakest link), leaving a 2-particle fragment + 1 free.
 """
 
-import math
 import pytest
 import torch
 
@@ -52,16 +51,17 @@ class TestB2TensionCapability:
         """A bonded pair pulled apart must carry a tensile (pulling) force."""
         pos = torch.tensor([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]], dtype=torch.float64)
         vel = torch.zeros((2, 3), dtype=torch.float64)
-        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3,
-                        breaking_strain=0.1)  # carry tension before rupture
+        dem = BondedDEM(
+            pos, vel, radius=0.5, bond_stiffness=1e3, breaking_strain=0.1
+        )  # carry tension before rupture
         # pull particle 1 away along +x (d -> 1.05, rest = 1.0)
         dem.positions[1, 0] = 1.05
         f = dem.step()
         # particle 0 feels +x (pulled toward 1), particle 1 feels -x
-        assert f[0, 0] > 0, f"expected tensile pull on p0, got {f[0,0]}"
-        assert f[1, 0] < 0, f"expected tensile pull on p1, got {f[1,0]}"
+        assert f[0, 0] > 0, f"expected tensile pull on p0, got {f[0, 0]}"
+        assert f[1, 0] < 0, f"expected tensile pull on p1, got {f[1, 0]}"
         # magnitude = k * (d - rest) = 1e3 * 0.05 = 50
-        assert abs(f[0, 0] - 50.0) < 1e-6, f"got {f[0,0]}"
+        assert abs(f[0, 0] - 50.0) < 1e-6, f"got {f[0, 0]}"
 
     def test_nontension_fallback_is_zero(self):
         """The no-tension LinearSpringDashpot returns ~0 on separation."""
@@ -75,14 +75,13 @@ class TestB2TensionCapability:
         # now separate further: no-tension -> force ~0
         dem.positions[1, 0] = 1.20
         f = dem.step()
-        assert abs(f[0, 0]) < 1e-6, f"no-tension should be ~0, got {f[0,0]}"
+        assert abs(f[0, 0]) < 1e-6, f"no-tension should be ~0, got {f[0, 0]}"
 
 
 class TestB3Rupture:
     def test_bond_breaks_at_strain_threshold(self):
         pos, vel = _cluster(n=2, spacing=1.0, radius=0.5)
-        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3,
-                        breaking_strain=0.015)
+        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3, breaking_strain=0.015)
         assert dem.n_intact == 1
         # axial strain 0.02 > 0.015 -> rupture
         dem.positions[1, 0] = 1.02
@@ -92,8 +91,7 @@ class TestB3Rupture:
 
     def test_rupture_is_irreversible(self):
         pos, vel = _cluster(n=2, spacing=1.0, radius=0.5)
-        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3,
-                        breaking_strain=0.015)
+        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3, breaking_strain=0.015)
         dem.positions[1, 0] = 1.02
         dem.step()
         assert dem.n_broken == 1
@@ -109,8 +107,7 @@ class TestB4FractureEnergyLedger:
         """A ruptured bond releases 0.5*k*(d-rest)^2, summed to <1e-12."""
         pos, vel = _cluster(n=2, spacing=1.0, radius=0.5)
         k = 1e3
-        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=k,
-                        breaking_strain=0.015)
+        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=k, breaking_strain=0.015)
         # rupture at d = 1.02 (axial 0.02 > 0.015)
         dem.positions[1, 0] = 1.02
         dem.step()
@@ -124,8 +121,7 @@ class TestB4FractureEnergyLedger:
     def test_energy_ledger_is_nonnegative_and_monotone(self):
         """Fracture energy only grows as more bonds rupture."""
         pos, vel = _cluster(n=3, spacing=1.0, radius=0.5)
-        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3,
-                        breaking_strain=0.015)
+        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3, breaking_strain=0.015)
         e0 = dem.fracture_energy_released
         # rupture both bonds
         dem.positions[1, 0] = 1.02
@@ -143,8 +139,7 @@ class TestB5FragmentPattern:
     def test_weakest_link_breaks_first(self):
         """A 3-particle chain under a tip pull breaks the far bond first."""
         pos, vel = _cluster(n=3, spacing=1.0, radius=0.5)
-        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3,
-                        breaking_strain=0.015)
+        dem = BondedDEM(pos, vel, radius=0.5, bond_stiffness=1e3, breaking_strain=0.015)
         # pull the tip (particle 2) away: bond (1,2) sees the largest strain
         dem.positions[2, 0] = 2.02
         dem.step()

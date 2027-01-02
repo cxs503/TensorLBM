@@ -22,10 +22,10 @@ from tensorlbm.ice_roughness import forcing_audit as fa
 from tensorlbm.ice_roughness import regime_law as rl
 from tensorlbm.ice_roughness import sweep as sw
 
-
 # --------------------------------------------------------------------------
 # confidence interval
 # --------------------------------------------------------------------------
+
 
 def test_t_quantile_table_and_large_dof_limit():
     assert fa.t_critical_975(1) == pytest.approx(12.7062)
@@ -54,6 +54,7 @@ def test_ci_is_t_based_and_wider_than_the_normal_interval():
 # smooth baseline ownership (pass-1 defect)
 # --------------------------------------------------------------------------
 
+
 def test_each_seed_gets_its_own_smooth_baseline():
     cases = fa.campaign_case_set(ks_targets=(20.0, 45.0), seeds=(11, 12), profile="smoke")
     per_seed: dict[int, dict[str, int]] = {}
@@ -70,8 +71,10 @@ def test_each_seed_gets_its_own_smooth_baseline():
 # recalibration table
 # --------------------------------------------------------------------------
 
-def _engine(k0: float, *, ks_values=(20.0, 45.0, 90.0), seeds=(1, 2, 3, 4),
-            scale_cf: float = 1.0) -> dict:
+
+def _engine(
+    k0: float, *, ks_values=(20.0, 45.0, 90.0), seeds=(1, 2, 3, 4), scale_cf: float = 1.0
+) -> dict:
     """Engine table shaped like :func:`forcing_audit.quantities` output."""
     per_seed = []
     for seed in seeds:
@@ -95,16 +98,23 @@ def _engine(k0: float, *, ks_values=(20.0, 45.0, 90.0), seeds=(1, 2, 3, 4),
                 "C_w_lbm": float(6.0e-3 * ratio),
             }
         per_seed.append({"seed": seed, "k0": float(k0), "points": points})
-    downstream = [{"seed": s, "C_w": 6.0e-3 * scale_cf,
-                   "C_w_amplification": 1.2 * scale_cf,
-                   "ice_water_drag_Pa": 0.5 * scale_cf,
-                   "drift_speed_m_s": 0.1, "drift_angle_deg": 25.0} for s in seeds]
+    downstream = [
+        {
+            "seed": s,
+            "C_w": 6.0e-3 * scale_cf,
+            "C_w_amplification": 1.2 * scale_cf,
+            "ice_water_drag_Pa": 0.5 * scale_cf,
+            "drift_speed_m_s": 0.1,
+            "drift_angle_deg": 25.0,
+        }
+        for s in seeds
+    ]
     return {"per_seed": per_seed, "downstream": downstream}
 
 
 def test_recalibration_table_gives_correction_factors():
     fixed = _engine(11.8)
-    defect = _engine(11.8, scale_cf=1.30)          # +30 % on every C_w
+    defect = _engine(11.8, scale_cf=1.30)  # +30 % on every C_w
     verdict = fa.contamination(fixed, defect)
     table = fa.recalibration_table(verdict)
     assert table["verdict"] == "RECALIBRATE"
@@ -134,21 +144,37 @@ def test_recalibration_table_reports_clean_and_not_evaluable_separately():
 # state shift (nominal-case pairing is not a matched-physics pairing)
 # --------------------------------------------------------------------------
 
-def _record(case_id: str, seed: int, *, ks: float, up: float, cf: float,
-            ks_measured: float, kind: str = "rough") -> dict:
-    return {"case": {"case_id": case_id, "seed": seed, "kind": kind,
-                     "ks_plus_target": ks},
-            "u_plus_bulk": up, "cf": cf, "ks_plus": ks_measured, "tau": 0.509,
-            "wall_resolved": False}
+
+def _record(
+    case_id: str,
+    seed: int,
+    *,
+    ks: float,
+    up: float,
+    cf: float,
+    ks_measured: float,
+    kind: str = "rough",
+) -> dict:
+    return {
+        "case": {"case_id": case_id, "seed": seed, "kind": kind, "ks_plus_target": ks},
+        "u_plus_bulk": up,
+        "cf": cf,
+        "ks_plus": ks_measured,
+        "tau": 0.509,
+        "wall_resolved": False,
+    }
 
 
 def test_state_shift_reports_the_reported_reynolds_shift():
-    fx = {"a": _record("ribs_ks20_lam5", 1, ks=20.0, up=15.0, cf=0.0089, ks_measured=20.0),
-          "b": _record("smooth_re188", 1, ks=188.0, up=16.0, cf=0.0078, ks_measured=188.0,
-                       kind="smooth")}
+    fx = {
+        "a": _record("ribs_ks20_lam5", 1, ks=20.0, up=15.0, cf=0.0089, ks_measured=20.0),
+        "b": _record(
+            "smooth_re188", 1, ks=188.0, up=16.0, cf=0.0078, ks_measured=188.0, kind="smooth"
+        ),
+    }
     df = {"a": _record("ribs_ks20_lam5", 1, ks=20.0, up=13.2, cf=0.0115, ks_measured=18.0)}
     shift = fa.engine_state_shift(fx, df)
-    assert len(shift["rows"]) == 1                      # smooth case is not a pair
+    assert len(shift["rows"]) == 1  # smooth case is not a pair
     row = shift["rows"][0]
     assert row["cf_ratio_defect_over_fixed"] == pytest.approx(0.0115 / 0.0089)
     assert row["ks_plus_ratio_defect_over_fixed"] == pytest.approx(0.9)
@@ -161,9 +187,10 @@ def test_state_shift_reports_the_reported_reynolds_shift():
 # the verdict must have discriminating power
 # --------------------------------------------------------------------------
 
+
 def test_negative_control_flags_a_one_percent_plus_change():
     fixed = _engine(11.8)
-    defect = _engine(11.8, scale_cf=1.05)   # 5 % contamination
+    defect = _engine(11.8, scale_cf=1.05)  # 5 % contamination
     verdict = fa.contamination(fixed, defect)
     assert verdict["contaminated"] is True
     assert any(k.endswith(".C_w") for k in verdict["exceeding_quantities"])
@@ -186,16 +213,27 @@ def test_clean_engine_passes_the_one_percent_line():
 # quantity pipeline robustness (pass-1 crash on a non-finite point)
 # --------------------------------------------------------------------------
 
+
 def test_quantities_survives_an_unusable_point(tmp_path):
     """A negative dU^+ (the defective engine can report one) must be recorded,
     not raise -- the aggregate is the audit's only output path."""
 
     def write(case_id: str, ks_target: float, kind: str, d_u_override: float | None):
         rec = {
-            "case": {"case_id": case_id, "seed": 5, "kind": kind,
-                     "ks_plus_target": ks_target, "lambda_over_ks": 5.0},
-            "re_tau": 200.0, "u_tau": 0.01, "cf": 0.0080, "u_plus_bulk": 14.0,
-            "ks_plus": ks_target, "log_law_exists": True, "log_window": {"n_points": 3},
+            "case": {
+                "case_id": case_id,
+                "seed": 5,
+                "kind": kind,
+                "ks_plus_target": ks_target,
+                "lambda_over_ks": 5.0,
+            },
+            "re_tau": 200.0,
+            "u_tau": 0.01,
+            "cf": 0.0080,
+            "u_plus_bulk": 14.0,
+            "ks_plus": ks_target,
+            "log_law_exists": True,
+            "log_window": {"n_points": 3},
             "profile": {"k": [], "y_plus": [], "u_plus": [], "n_fluid_per_layer": []},
         }
         (tmp_path / f"{case_id}__fixed__s5.json").write_text(json.dumps(rec))

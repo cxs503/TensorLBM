@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "observed_main": "d3e2b33772460dfae82734c3f6ee41da6620b647",
+  "observed_main_tree": "1abeb5987d7314b23181f63a520fd506cfb0c032",
+  "top_level_directories_before": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_after": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root_from_existing_draft": "claims",
+  "compatibility": "Published report, data, and tool paths are retained. The contract audit uses the observed LBM-* directory convention, while the public Benchmark registry uses its existing schema.",
+  "scientific_acceptance": "not_evaluated",
+  "batches": [
+    {
+      "pr": 4782,
+      "mission": "m38009",
+      "case": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+      "kind": "historical_suboff_audit",
+      "assets": [
+        {
+          "old_path": "docs/suboff_accuracy/X354_re_caliber_fix.md",
+          "new_path": "docs/suboff_accuracy/X354_re_caliber_fix.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "d4a64491cc52246aa98b597126fcca1780eab877",
+          "original_sha256": "93952665b86f88eab8335037a52e164f8b22768f6769e9ae33f4a1e22477cfe0",
+          "candidate_sha256": "93952665b86f88eab8335037a52e164f8b22768f6769e9ae33f4a1e22477cfe0",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/docs/suboff_accuracy/X354_re_caliber_fix.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X354_re_caliber_fix.json",
+          "new_path": "docs/suboff_accuracy/X354_re_caliber_fix.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "6bf807565afc69dd70e63aa29df8dcd02f16d17c",
+          "original_sha256": "2ac135ea05e8c51b39198dd04af5427e1c59ed95a223c79be3d718b67815b7ab",
+          "candidate_sha256": "2ac135ea05e8c51b39198dd04af5427e1c59ed95a223c79be3d718b67815b7ab",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/docs/suboff_accuracy/X354_re_caliber_fix.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X354_re_caliber_fix.patch",
+          "new_path": "docs/suboff_accuracy/X354_re_caliber_fix.patch",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "306fe21fb3c5e42d0c0b163f3cc15c3cd1fd2c06",
+          "original_sha256": "59446e8ba036e57e183ff25e0ec7ea3c49c8af803aeefaab1fdbff7bba91365b",
+          "candidate_sha256": "59446e8ba036e57e183ff25e0ec7ea3c49c8af803aeefaab1fdbff7bba91365b",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/docs/suboff_accuracy/X354_re_caliber_fix.patch",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/x354_re_caliber_gate.py",
+          "new_path": "tools/suboff_accuracy/x354_re_caliber_gate.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "a6a00d6dcdd7bcbb5225e1cc26bb1b954dac6735",
+          "original_sha256": "6b87850000b63afb2ac246fb21344654612ed154898b6670847475306e9f5eb8",
+          "candidate_sha256": "6b87850000b63afb2ac246fb21344654612ed154898b6670847475306e9f5eb8",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/tools/suboff_accuracy/x354_re_caliber_gate.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/x354_make_re_caliber_patch.py",
+          "new_path": "tools/suboff_accuracy/x354_make_re_caliber_patch.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "4bd8ba693a280fc9ef2ad6a9edf050e6acf512f6",
+          "original_sha256": "90c6ccf403e68f9c8e329c4a3cbb697b1f04fbed0996c7320319d16bfa50d08e",
+          "candidate_sha256": "90c6ccf403e68f9c8e329c4a3cbb697b1f04fbed0996c7320319d16bfa50d08e",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/tools/suboff_accuracy/x354_make_re_caliber_patch.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/x354_test_re_caliber_gate.py",
+          "new_path": "tools/suboff_accuracy/x354_test_re_caliber_gate.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "5d1da695ddb6808990093e2914ceced8d02f6efa",
+          "original_sha256": "f80b7853fd36b799db15a574ec4c74b216d0db20663b47b587e9926760dba007",
+          "candidate_sha256": "f80b7853fd36b799db15a574ec4c74b216d0db20663b47b587e9926760dba007",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/tools/suboff_accuracy/x354_test_re_caliber_gate.py",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "docs/suboff_accuracy/X21_implied_re_audit.md",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+      ]
+    },
+    {
+      "pr": 4783,
+      "mission": "m38011",
+      "case": "benchmarks/generic_torch_wheel_smoke_history/benchmark_case.json",
+      "kind": "historical_wheel_smoke",
+      "assets": [
+        {
+          "old_path": "benchmarks/theme-siteadapt-0101-1820-79_wheel_smoke.py",
+          "new_path": "benchmarks/theme-siteadapt-0101-1820-79_wheel_smoke.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "4e9942f345170e6cdb893265d7bbfb85dc8c23a8",
+          "original_sha256": "e0207e7bd1a746301dec460d5e231a575ae7f3ee74f5634ac6bed4a3d3c1a39a",
+          "candidate_sha256": "6d3d6d20e35f32e983085568c812dae97b60af92f393685f9923196c6e49ef0a",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/benchmarks/theme-siteadapt-0101-1820-79_wheel_smoke.py",
+          "change": "format_and_unused_imports_only"
+        },
+        {
+          "old_path": "tests/test_theme_siteadapt_0101_1820_79_wheel_smoke.py",
+          "new_path": "tests/test_theme_siteadapt_0101_1820_79_wheel_smoke.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "3d429d70f08cd43bd6c7bf0b8e8bb5077422c4c1",
+          "original_sha256": "18c75bb173ed876a2db76779cd34bf3987b89d0c96f18ddb2abda19f1fe1a1a2",
+          "candidate_sha256": "0fc9249956f10deb60dffd7b04eb59bc67492c15ece39b0b17c6eac220f720bd",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/tests/test_theme_siteadapt_0101_1820_79_wheel_smoke.py",
+          "change": "format_and_unused_imports_only"
+        },
+        {
+          "old_path": "docs/evidence/theme-siteadapt-0101-1820-79_wheel_smoke_container.json",
+          "new_path": "docs/evidence/theme-siteadapt-0101-1820-79_wheel_smoke_container.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "3493640a8f7bf9e86bc209bbddfccfa05338f862",
+          "original_sha256": "d5ea77a857b7fc7927ac28eb6ff239400a905ad00f6a782c6f2da86bc4c0fe60",
+          "candidate_sha256": "d5ea77a857b7fc7927ac28eb6ff239400a905ad00f6a782c6f2da86bc4c0fe60",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/docs/evidence/theme-siteadapt-0101-1820-79_wheel_smoke_container.json",
+          "change": "byte_identical"
+        }
+      ],
+      "dependencies": [
+        "pyproject.toml",
+        "src/tensorlbm/linalg_safe.py"
+      ]
+    },
+    {
+      "pr": 4784,
+      "mission": "m38018",
+      "case": null,
+      "kind": "development_repository_audit",
+      "assets": [
+        {
+          "old_path": "docs/theme-siteadapt-0101-1856-86_case_contract_audit.md",
+          "new_path": "docs/theme-siteadapt-0101-1856-86_case_contract_audit.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "6b00689f83579ce1e51d7091363dcd93336ef817",
+          "original_sha256": "e9851872870cd5ad96440668a023cc9c85f49c670506d1d7414eed3a4579b2ee",
+          "candidate_sha256": "e9851872870cd5ad96440668a023cc9c85f49c670506d1d7414eed3a4579b2ee",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/docs/theme-siteadapt-0101-1856-86_case_contract_audit.md",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "docs/theme-siteadapt-0101-1856-86_case_contract_audit_report.json",
+          "new_path": "docs/theme-siteadapt-0101-1856-86_case_contract_audit_report.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "1f6bc30abf56914abf4c3b9ab1989d8f81b653d6",
+          "original_sha256": "c2232339ac7244dff117072066e74c5353d60f266773cb33fd750da8bdd62f8b",
+          "candidate_sha256": "c2232339ac7244dff117072066e74c5353d60f266773cb33fd750da8bdd62f8b",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/docs/theme-siteadapt-0101-1856-86_case_contract_audit_report.json",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tools/theme-siteadapt-0101-1856-86_case_contract_audit.py",
+          "new_path": "tools/theme-siteadapt-0101-1856-86_case_contract_audit.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "287cc8c17c3df2dd49e0cc1af92eefd42107132a",
+          "original_sha256": "1f7e274b836347ca45666663a9e33d19642c4b949357786d0105033463a84afd",
+          "candidate_sha256": "1f7e274b836347ca45666663a9e33d19642c4b949357786d0105033463a84afd",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/tools/theme-siteadapt-0101-1856-86_case_contract_audit.py",
+          "change": "byte_identical"
+        },
+        {
+          "old_path": "tests/test_theme-siteadapt-0101-1856-86_case_contract_audit.py",
+          "new_path": "tests/test_theme-siteadapt-0101-1856-86_case_contract_audit.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "bd10a71907477fcf58bebe7eb705533ff2b45d87",
+          "original_sha256": "b12a57826b4ec86c3c292bb9d67aa863fd0981584940a672e9e7ec21ce2fad06",
+          "candidate_sha256": "2e5e5334962671e04ed5f9ba199e7780a6383accad3c777d253612154fcfb88f",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d3e2b33772460dfae82734c3f6ee41da6620b647/tests/test_theme-siteadapt-0101-1856-86_case_contract_audit.py",
+          "change": "format_and_unused_imports_only"
+        }
+      ],
+      "dependencies": [
+        "tools/benchmark_registry.py",
+        "docs/architecture/target_repository_layout.md"
+      ]
+    }
+  ]
+}

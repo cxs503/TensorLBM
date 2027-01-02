@@ -20,9 +20,9 @@ import torch
 from tensorlbm.wind_resistance import (
     BULK_CARRIER,
     CONTAINER_SHIP,
+    SHIP_GEOMETRIES,
     TANKER,
     TEST_SHIP,
-    SHIP_GEOMETRIES,
     HybridResult,
     ShipGeometry,
     WindResistanceEngine,
@@ -41,6 +41,7 @@ from tensorlbm.wind_resistance import (
 # ---------------------------------------------------------------------------
 # T1: Empirical formula sanity — Blendermann C_X at 0° and 90°
 # ---------------------------------------------------------------------------
+
 
 class TestBlendermannCoefficients:
     """Verify Blendermann polynomial produces physically plausible values."""
@@ -87,6 +88,7 @@ class TestBlendermannCoefficients:
 # T2: ISHRY empirical formula
 # ---------------------------------------------------------------------------
 
+
 class TestISHRYCoefficients:
     """Verify ISHRY simplified formulas."""
 
@@ -110,18 +112,19 @@ class TestISHRYCoefficients:
 # T3: Ship geometry properties
 # ---------------------------------------------------------------------------
 
+
 class TestShipGeometry:
     """Verify canonical ship geometry data."""
 
     def test_container_frontal_area(self):
         """Container ship frontal area should be substantial."""
-        assert CONTAINER_SHIP.frontal_area > 500, \
-            f"Container A_F = {CONTAINER_SHIP.frontal_area}"
+        assert CONTAINER_SHIP.frontal_area > 500, f"Container A_F = {CONTAINER_SHIP.frontal_area}"
 
     def test_tanker_complexity(self):
         """Tanker should have moderate complexity (simpler than container)."""
-        assert TANKER.complexity_score < CONTAINER_SHIP.complexity_score, \
+        assert TANKER.complexity_score < CONTAINER_SHIP.complexity_score, (
             "Tanker should be simpler than container ship"
+        )
 
     def test_all_geometries_registered(self):
         """All three ship types must be in SHIP_GEOMETRIES."""
@@ -149,6 +152,7 @@ class TestShipGeometry:
 # T4: Empirical coefficient function
 # ---------------------------------------------------------------------------
 
+
 class TestEmpiricalCoefficients:
     """Test the empirical_coefficients wrapper."""
 
@@ -175,6 +179,7 @@ class TestEmpiricalCoefficients:
 # ---------------------------------------------------------------------------
 # T5: Hybrid engine method selection
 # ---------------------------------------------------------------------------
+
 
 class TestHybridEngineSelection:
     """Test the automatic method selection logic."""
@@ -205,9 +210,7 @@ class TestHybridEngineSelection:
 
     def test_complexity_threshold(self):
         """Lowering threshold should make more ships use LBM."""
-        engine = WindResistanceEngine(
-            ship_type="tanker", complexity_threshold=0.1
-        )
+        engine = WindResistanceEngine(ship_type="tanker", complexity_threshold=0.1)
         method = engine.select_method()
         assert method == "lbm", "Low threshold should force LBM"
 
@@ -215,6 +218,7 @@ class TestHybridEngineSelection:
 # ---------------------------------------------------------------------------
 # T6: Empirical computation (no LBM needed)
 # ---------------------------------------------------------------------------
+
 
 class TestEmpiricalComputation:
     """Test engine.compute() with empirical method."""
@@ -242,6 +246,7 @@ class TestEmpiricalComputation:
 # T7: LBM aerodynamic coefficients (reduced resolution, fast test)
 # ---------------------------------------------------------------------------
 
+
 class TestLBMAerodynamicCoefficients:
     """Test LBM-based coefficient computation at low resolution.
 
@@ -253,7 +258,8 @@ class TestLBMAerodynamicCoefficients:
     def test_lbm_runs_0deg(self):
         """LBM should complete for test ship at 0° wind."""
         result = lbm_aerodynamic_coefficients(
-            TEST_SHIP, 0.0,
+            TEST_SHIP,
+            0.0,
             wind_speed=10.0,
             resolution=12,
             max_steps=50,
@@ -266,7 +272,8 @@ class TestLBMAerodynamicCoefficients:
     def test_lbm_runs_90deg(self):
         """LBM should complete for test ship at 90° wind."""
         result = lbm_aerodynamic_coefficients(
-            TEST_SHIP, 90.0,
+            TEST_SHIP,
+            90.0,
             wind_speed=10.0,
             resolution=12,
             max_steps=50,
@@ -276,7 +283,8 @@ class TestLBMAerodynamicCoefficients:
     def test_lbm_produces_finite_values(self):
         """LBM coefficients should be finite numbers."""
         result = lbm_aerodynamic_coefficients(
-            TEST_SHIP, 0.0,
+            TEST_SHIP,
+            0.0,
             wind_speed=10.0,
             resolution=12,
             max_steps=50,
@@ -288,7 +296,8 @@ class TestLBMAerodynamicCoefficients:
     def test_lbm_tau_positive(self):
         """LBM relaxation time should be positive."""
         result = lbm_aerodynamic_coefficients(
-            TEST_SHIP, 0.0,
+            TEST_SHIP,
+            0.0,
             wind_speed=10.0,
             resolution=12,
             max_steps=50,
@@ -299,6 +308,7 @@ class TestLBMAerodynamicCoefficients:
 # ---------------------------------------------------------------------------
 # T8: Acceptance criteria — deviation ≤ 10% (empirical baseline)
 # ---------------------------------------------------------------------------
+
 
 class TestAcceptanceCriteria:
     """Verify the ≤10% deviation acceptance criteria against empirical baseline.
@@ -357,6 +367,7 @@ class TestAcceptanceCriteria:
 # T9: Voyage assessment
 # ---------------------------------------------------------------------------
 
+
 class TestVoyageAssessment:
     """Test the voyage-level wind assessment."""
 
@@ -390,8 +401,10 @@ class TestVoyageAssessment:
         ]
         engine = WindResistanceEngine(ship_type="tanker")
         result = voyage_assessment(
-            "tanker", wind_rose=custom_rose,
-            voyage_hours=1000.0, engine=engine,
+            "tanker",
+            wind_rose=custom_rose,
+            voyage_hours=1000.0,
+            engine=engine,
         )
         assert result["thrust_hours"] >= 0
         assert result["drag_hours"] >= 0
@@ -402,7 +415,8 @@ class TestVoyageAssessment:
         for st in ["container", "tanker", "bulk_carrier"]:
             engine = WindResistanceEngine(ship_type=st, complexity_threshold=2.0)
             result = voyage_assessment(
-                st, voyage_hours=8760.0,
+                st,
+                voyage_hours=8760.0,
                 engine=engine,
             )
             assert result["ship_type"] == st
@@ -413,41 +427,64 @@ class TestVoyageAssessment:
 # T10: Geometry mask generation
 # ---------------------------------------------------------------------------
 
+
 class TestGeometryMask:
     """Test the superstructure voxelisation."""
 
     def test_mask_shape(self):
         """Mask should have correct shape (nz, ny, nx)."""
         from tensorlbm.wind_resistance import _build_superstructure_mask
+
         mask = _build_superstructure_mask(
-            CONTAINER_SHIP, 32, 32, 32,
-            200.0, 200.0, 200.0,
+            CONTAINER_SHIP,
+            32,
+            32,
+            32,
+            200.0,
+            200.0,
+            200.0,
         )
         assert mask.shape == (32, 32, 32)
 
     def test_mask_has_solid_cells(self):
         """Mask should contain some solid cells."""
         from tensorlbm.wind_resistance import _build_superstructure_mask
+
         mask = _build_superstructure_mask(
-            CONTAINER_SHIP, 32, 32, 32,
-            200.0, 200.0, 200.0,
+            CONTAINER_SHIP,
+            32,
+            32,
+            32,
+            200.0,
+            200.0,
+            200.0,
         )
         assert mask.sum() > 0, "No solid cells in mask"
 
     def test_mask_not_all_solid(self):
         """Mask should not be entirely solid."""
         from tensorlbm.wind_resistance import _build_superstructure_mask
+
         mask = _build_superstructure_mask(
-            CONTAINER_SHIP, 32, 32, 32,
-            200.0, 200.0, 200.0,
+            CONTAINER_SHIP,
+            32,
+            32,
+            32,
+            200.0,
+            200.0,
+            200.0,
         )
         assert mask.sum() < mask.numel(), "All cells are solid"
 
     def test_test_ship_mask(self):
         """TEST_SHIP mask should have solid cells at low resolution."""
         from tensorlbm.wind_resistance import _build_superstructure_mask
+
         mask = _build_superstructure_mask(
-            TEST_SHIP, 16, 16, 16,
+            TEST_SHIP,
+            16,
+            16,
+            16,
             3.0 * max(TEST_SHIP.L_OA, TEST_SHIP.bridge_H + TEST_SHIP.D),
             3.0 * max(TEST_SHIP.L_OA, TEST_SHIP.bridge_H + TEST_SHIP.D),
             3.0 * max(TEST_SHIP.L_OA, TEST_SHIP.bridge_H + TEST_SHIP.D),
@@ -458,6 +495,7 @@ class TestGeometryMask:
 # ---------------------------------------------------------------------------
 # T11: Wind rose default
 # ---------------------------------------------------------------------------
+
 
 class TestWindRose:
     """Test the default wind rose."""
@@ -484,6 +522,7 @@ class TestWindRose:
 # ---------------------------------------------------------------------------
 # T12: HybridResult dataclass
 # ---------------------------------------------------------------------------
+
 
 class TestHybridResult:
     """Test the HybridResult dataclass."""

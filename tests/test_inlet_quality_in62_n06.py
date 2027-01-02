@@ -131,10 +131,26 @@ def test_dfsem_projected_inlet_is_divergence_free_and_matches_stress() -> None:
 def test_sem_negative_control_has_measurable_divergence() -> None:
     """Unprojected classical SEM must carry a compressive part (negative control)."""
     R = stress_tensor(**TARGET)
-    dfsem = DFSEMInlet(ny=NY, nz=NZ, stress=R, length_scale=6.0, seed=1,
-                       divergence_free=True, projection=False, dtype=torch.float64)
-    sem = DFSEMInlet(ny=NY, nz=NZ, stress=R, length_scale=6.0, seed=1,
-                     divergence_free=False, projection=False, dtype=torch.float64)
+    dfsem = DFSEMInlet(
+        ny=NY,
+        nz=NZ,
+        stress=R,
+        length_scale=6.0,
+        seed=1,
+        divergence_free=True,
+        projection=False,
+        dtype=torch.float64,
+    )
+    sem = DFSEMInlet(
+        ny=NY,
+        nz=NZ,
+        stress=R,
+        length_scale=6.0,
+        seed=1,
+        divergence_free=False,
+        projection=False,
+        dtype=torch.float64,
+    )
     d_dfsem = float(divergence_ratio(dfsem.sequence(1)[0].float()))
     d_sem = float(divergence_ratio(sem.sequence(1)[0].float()))
     assert d_sem > 0.05  # O(10^-1): a compressive inlet
@@ -182,11 +198,19 @@ def test_digital_filter_with_lund_is_exact_and_raw_filter_is_not() -> None:
 
 def test_digital_filter_integral_scale_scales_with_filter_width() -> None:
     """Two-point correlation length grows with the Gaussian filter width."""
+
     def corr_length(length_scale: float) -> float:
-        seq = DigitalFilterInlet(ny=64, nz=8, stress=stress_tensor(**TARGET),
-                                 length_scale=length_scale, time_scale=4.0,
-                                 n_steps=64, apply_lund=False,
-                                 seed=5, dtype=torch.float64).sequence()
+        seq = DigitalFilterInlet(
+            ny=64,
+            nz=8,
+            stress=stress_tensor(**TARGET),
+            length_scale=length_scale,
+            time_scale=4.0,
+            n_steps=64,
+            apply_lund=False,
+            seed=5,
+            dtype=torch.float64,
+        ).sequence()
         u = seq[:, 0]  # streamwise component, (T, ny, nz)
         a = u - u.mean()
         ac = torch.fft.irfft(torch.abs(torch.fft.rfft(a, dim=1)) ** 2, n=64, dim=1).mean(dim=(0, 2))
@@ -214,8 +238,9 @@ def test_kernels_match_library_equilibrium() -> None:
 def test_development_section_returns_finite_statistics() -> None:
     R = stress_tensor(**TARGET)
     gen = DFSEMInlet(ny=12, nz=12, stress=R, length_scale=4.0, seed=4, dtype=torch.float32)
-    cfg = DevelopmentSectionConfig(nx=32, ny=12, nz=12, tau=0.505, n_steps=80,
-                                   n_warmup=40, sample_every=5, ramp_cells=2)
+    cfg = DevelopmentSectionConfig(
+        nx=32, ny=12, nz=12, tau=0.505, n_steps=80, n_warmup=40, sample_every=5, ramp_cells=2
+    )
     res = run_development_section(gen.sequence(80), cfg)
     assert res["R"].shape == (32, 3, 3)
     assert torch.isfinite(res["R"]).all()

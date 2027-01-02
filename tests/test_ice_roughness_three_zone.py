@@ -21,16 +21,16 @@ from tensorlbm.ice_roughness import propagation as pg
 from tensorlbm.ice_roughness import regime_law as rl
 from tensorlbm.ice_roughness import three_zone as tz
 
-
 # ---------------------------------------------------------------------------
 # lens C: Colebrook-White
 # ---------------------------------------------------------------------------
+
 
 def test_colebrook_recovers_blasius_in_the_smooth_limit():
     """k_s -> 0 must give the smooth-duct law (0.3164 Re^-0.25) to ~2 %."""
     for re_d in (1.0e4, 3.0e4, 1.0e5):
         lam = tz.colebrook_darcy(re_d, 0.0)
-        blasius = 0.3164 * re_d ** -0.25
+        blasius = 0.3164 * re_d**-0.25
         assert lam == pytest.approx(blasius, rel=0.03)
 
 
@@ -67,11 +67,12 @@ def test_colebrook_cf_channel_uses_hydraulic_diameter():
 # lens S: smooth power law exponent (criterion C3)
 # ---------------------------------------------------------------------------
 
+
 def test_smooth_power_law_exponent_matches_the_correlation():
     """The local exponent of the smooth law sits near the classical -0.22."""
     exps = [tz.smooth_power_law_exponent(rt) for rt in (188.0, 423.0, 846.0, 1880.0, 4700.0)]
     assert all(-0.30 < e < -0.14 for e in exps)
-    assert exps[0] < exps[-1]          # shallower at higher Reynolds number
+    assert exps[0] < exps[-1]  # shallower at higher Reynolds number
 
 
 def test_secant_exponent_of_the_smooth_series_is_within_the_c3_band():
@@ -92,12 +93,13 @@ def test_fit_power_law_recovers_a_known_exponent():
     cf = [3e-3 * (r / 1e4) ** -0.22 for r in re_b]
     fit = tz.fit_power_law(re_b, cf)
     assert fit["n"] == pytest.approx(-0.22, abs=1e-6)
-    assert fit["a"] == pytest.approx(3e-3 * 1e4 ** 0.22, rel=1e-6)
+    assert fit["a"] == pytest.approx(3e-3 * 1e4**0.22, rel=1e-6)
 
 
 # ---------------------------------------------------------------------------
 # lens R: fully rough log law + kappa recovery (criterion C2)
 # ---------------------------------------------------------------------------
+
 
 def test_nikuradse_sand_is_reproduced_by_the_default_k0():
     """k0 = k0_Nik must reproduce Nikuradse's fully-rough additive constant."""
@@ -114,11 +116,24 @@ def _synthetic_rows(kappa=0.41, k0=3.0, ks_plus=(90.0, 200.0, 500.0), groups=("2
     for g in groups:
         for ks in ks_plus:
             d_u = (1.0 / kappa) * math.log(ks / k0)
-            rows.append(tz.CaseRow(
-                case_id=f"{g}_{ks:g}", kind="rough", group=g, ks_plus=ks,
-                re_tau=ks * 9.4, re_b=1.0e5, cf=0.006, u_plus_bulk=18.0, dy_plus=10.0,
-                ks_nodes=5.0, b_fit=5.2 - d_u, d_u_plus=d_u, kappa_self=kappa,
-                log_window_points=6))
+            rows.append(
+                tz.CaseRow(
+                    case_id=f"{g}_{ks:g}",
+                    kind="rough",
+                    group=g,
+                    ks_plus=ks,
+                    re_tau=ks * 9.4,
+                    re_b=1.0e5,
+                    cf=0.006,
+                    u_plus_bulk=18.0,
+                    dy_plus=10.0,
+                    ks_nodes=5.0,
+                    b_fit=5.2 - d_u,
+                    d_u_plus=d_u,
+                    kappa_self=kappa,
+                    log_window_points=6,
+                )
+            )
     return rows
 
 
@@ -145,11 +160,12 @@ def test_kappa_fit_needs_enough_points():
 # C4: GCI
 # ---------------------------------------------------------------------------
 
+
 def test_gci_recovers_second_order_convergence():
     exact, c = 5.0, 0.10
-    coarse = exact + c * 0.4 ** 2
-    medium = exact + c * 0.2 ** 2
-    fine = exact + c * 0.1 ** 2
+    coarse = exact + c * 0.4**2
+    medium = exact + c * 0.2**2
+    fine = exact + c * 0.1**2
     out = tz.gci_three_grid(fine, medium, coarse, ratio=2.0)
     assert out["p"] == pytest.approx(2.0, abs=2e-3)
     assert out["gci_fine"] < 0.01
@@ -172,6 +188,7 @@ def test_gci_flags_a_large_discretisation_error():
 # zones and adjudication plumbing
 # ---------------------------------------------------------------------------
 
+
 def test_zone_labels_follow_nikuradse():
     assert tz.zone_of_ks_plus(3.0) == "smooth"
     assert tz.zone_of_ks_plus(40.0) == "transitional"
@@ -180,9 +197,21 @@ def test_zone_labels_follow_nikuradse():
 
 def test_lens_predictions_order_the_three_relations():
     row = tz.CaseRow(
-        case_id="c", kind="rough", group="5", ks_plus=45.0, re_tau=423.0, re_b=4.0e4,
-        cf=0.0055, u_plus_bulk=19.0, dy_plus=9.0, ks_nodes=5.0, b_fit=4.0,
-        d_u_plus=1.2, kappa_self=0.41, log_window_points=6)
+        case_id="c",
+        kind="rough",
+        group="5",
+        ks_plus=45.0,
+        re_tau=423.0,
+        re_b=4.0e4,
+        cf=0.0055,
+        u_plus_bulk=19.0,
+        dy_plus=9.0,
+        ks_nodes=5.0,
+        b_fit=4.0,
+        d_u_plus=1.2,
+        kappa_self=0.41,
+        log_window_points=6,
+    )
     pred = tz.lens_predictions(row)
     # the rough-lens prediction carries more drag than the smooth lens
     assert pred["cf_lens_fully_rough"] > pred["cf_lens_smooth"]
@@ -191,19 +220,38 @@ def test_lens_predictions_order_the_three_relations():
 
 def test_rows_from_records_flattens_engine_records():
     records = {
-        "smooth_re423": {"kind": "smooth", "case": {"kind": "smooth"},
-                         "re_tau": 423.0, "u_bulk": 0.2, "h_eff": 47.0, "nu": 2.2e-5,
-                         "cf": 0.005, "u_plus_bulk": 20.1, "dy_plus": 9.0, "ks_plus": 0.0,
-                         "ks_nodes": 0.0, "log_fit": {"b": 5.2},
-                         "log_fit_free_kappa": {"kappa": 0.40},
-                         "log_window": {"n_points": 5}},
-        "ribs_ks45_lam5": {"kind": "rough",
-                           "case": {"kind": "rough", "lambda_over_ks": 5.0},
-                           "re_tau": 423.0, "u_bulk": 0.19, "h_eff": 47.0, "nu": 2.2e-5,
-                           "cf": 0.0065, "u_plus_bulk": 17.6, "dy_plus": 9.0, "ks_plus": 45.0,
-                           "ks_nodes": 5.0, "log_fit": {"b": 3.9},
-                           "log_fit_free_kappa": {"kappa": 0.42},
-                           "log_window": {"n_points": 4}},
+        "smooth_re423": {
+            "kind": "smooth",
+            "case": {"kind": "smooth"},
+            "re_tau": 423.0,
+            "u_bulk": 0.2,
+            "h_eff": 47.0,
+            "nu": 2.2e-5,
+            "cf": 0.005,
+            "u_plus_bulk": 20.1,
+            "dy_plus": 9.0,
+            "ks_plus": 0.0,
+            "ks_nodes": 0.0,
+            "log_fit": {"b": 5.2},
+            "log_fit_free_kappa": {"kappa": 0.40},
+            "log_window": {"n_points": 5},
+        },
+        "ribs_ks45_lam5": {
+            "kind": "rough",
+            "case": {"kind": "rough", "lambda_over_ks": 5.0},
+            "re_tau": 423.0,
+            "u_bulk": 0.19,
+            "h_eff": 47.0,
+            "nu": 2.2e-5,
+            "cf": 0.0065,
+            "u_plus_bulk": 17.6,
+            "dy_plus": 9.0,
+            "ks_plus": 45.0,
+            "ks_nodes": 5.0,
+            "log_fit": {"b": 3.9},
+            "log_fit_free_kappa": {"kappa": 0.42},
+            "log_window": {"n_points": 4},
+        },
     }
     rows = tz.rows_from_records(records)
     by_id = {r.case_id: r for r in rows}
@@ -214,15 +262,28 @@ def test_rows_from_records_flattens_engine_records():
 
 
 def test_adjudicate_structures_the_verdict():
-    rows = [tz.CaseRow(case_id=f"s{rt:g}", kind="smooth", group="smooth", ks_plus=0.0,
-                       re_tau=rt, re_b=math.sqrt(2.0 / rl.cf_channel_smooth_reference(rt)) * 2 * rt,
-                       cf=rl.cf_channel_smooth_reference(rt), u_plus_bulk=18.0,
-                       dy_plus=10.0, ks_nodes=0.0, b_fit=5.2, d_u_plus=0.0,
-                       kappa_self=0.41, log_window_points=5)
-            for rt in (188.0, 423.0, 846.0, 1880.0, 4700.0)]
+    rows = [
+        tz.CaseRow(
+            case_id=f"s{rt:g}",
+            kind="smooth",
+            group="smooth",
+            ks_plus=0.0,
+            re_tau=rt,
+            re_b=math.sqrt(2.0 / rl.cf_channel_smooth_reference(rt)) * 2 * rt,
+            cf=rl.cf_channel_smooth_reference(rt),
+            u_plus_bulk=18.0,
+            dy_plus=10.0,
+            ks_nodes=0.0,
+            b_fit=5.2,
+            d_u_plus=0.0,
+            kappa_self=0.41,
+            log_window_points=5,
+        )
+        for rt in (188.0, 423.0, 846.0, 1880.0, 4700.0)
+    ]
     rows += _synthetic_rows()
     out = tz.adjudicate(rows)
-    assert out["C1_smooth_lens"]["passed"] is True           # exact by construction
+    assert out["C1_smooth_lens"]["passed"] is True  # exact by construction
     assert out["C1_smooth_lens"]["max_abs_rel_error"] < 1e-12
     assert out["C3_smooth_zone_exponent"]["passed"] is True
     assert set(out["lenses"]["zone_adjudication"]) == {"smooth", "transitional", "fully_rough"}
@@ -234,6 +295,7 @@ def test_adjudicate_structures_the_verdict():
 # C5: propagation
 # ---------------------------------------------------------------------------
 
+
 def _law(k0=3.6, lam=5.0):
     return rl.ThreeZoneLaw(lambda_over_ks=lam, k0=k0, k0_source="test")
 
@@ -242,7 +304,7 @@ def test_cw_table_is_monotone_and_flags_extrapolation():
     laws = {2.0: _law(lam=2.0), 5.0: _law(lam=5.0), 10.0: _law(lam=10.0)}
     table = pg.cw_table(laws, ks_m=(0.05, 0.2, 0.5), lambda_over_ks=(5.0,))
     cws = [r["C_w"] for r in table]
-    assert all(b > a for a, b in zip(cws, cws[1:]))          # rougher -> more drag
+    assert all(b > a for a, b in zip(cws, cws[1:]))  # rougher -> more drag
     assert all(r["extrapolated_in_lambda"] is False for r in table)
     far = pg.cw_table(laws, ks_m=(0.05,), lambda_over_ks=(50.0,))
     assert far[0]["extrapolated_in_lambda"] is True
@@ -254,8 +316,12 @@ def test_propagation_verdict_reports_bands_and_honest_fail():
     assert out["honest_fail"] is (not out["passed"])
     assert len(out["rows"]) == 1
     row = out["rows"][0]
-    for key in ("speed_change_in_band", "angle_change_in_band",
-                "in_observed_angle_band", "in_observed_wind_factor_band"):
+    for key in (
+        "speed_change_in_band",
+        "angle_change_in_band",
+        "in_observed_angle_band",
+        "in_observed_wind_factor_band",
+    ):
         assert isinstance(row[key], bool)
     # the deflection must follow the drag: more C_w -> straighter, less -> wider
     if row["closure"]["C_w"] > row["constant"]["C_w"]:
@@ -269,10 +335,10 @@ def test_nansen_bands_are_consistent_with_the_free_drift_balance():
     rows = pg.nansen_bands(laws, wind_speeds=(5.0,))
     assert rows
     for r in rows:
-        assert r["closure_wind_factor"] == pytest.approx(
-            r["closure_drift_m_s"] / 5.0, rel=1e-12)
+        assert r["closure_wind_factor"] == pytest.approx(r["closure_drift_m_s"] / 5.0, rel=1e-12)
         assert r["angle_change_deg"] == pytest.approx(
-            r["closure_angle_deg"] - r["constant_angle_deg"], abs=1e-12)
+            r["closure_angle_deg"] - r["constant_angle_deg"], abs=1e-12
+        )
 
 
 def test_constant_entry_is_the_m5682_value():

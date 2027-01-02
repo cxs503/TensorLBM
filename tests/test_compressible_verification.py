@@ -1,12 +1,13 @@
 """Pytest tests for compressible LBM shock wave verification module."""
 
 import math
+
 import numpy as np
 import pytest
 
 from tensorlbm.compressible.solver import (
-    GodunovSolver1D,
     D2Q16Lattice,
+    GodunovSolver1D,
     normal_shock_relations,
     oblique_shock_relations,
 )
@@ -15,13 +16,16 @@ from tensorlbm.compressible.solver import (
 class TestRankineHugoniot:
     """Test Rankine-Hugoniot exact shock relations."""
 
-    @pytest.mark.parametrize("M1,expected_rho,expected_p,expected_T", [
-        (2.0, 2.666667, 4.5, 1.6875),
-        (3.0, 3.857143, 10.333333, 2.679012),
-        (5.0, 5.0, 29.0, 5.8),
-        (8.0, 5.565217, 74.5, 13.386719),
-        (10.0, 5.714286, 116.5, 20.3875),
-    ])
+    @pytest.mark.parametrize(
+        "M1,expected_rho,expected_p,expected_T",
+        [
+            (2.0, 2.666667, 4.5, 1.6875),
+            (3.0, 3.857143, 10.333333, 2.679012),
+            (5.0, 5.0, 29.0, 5.8),
+            (8.0, 5.565217, 74.5, 13.386719),
+            (10.0, 5.714286, 116.5, 20.3875),
+        ],
+    )
     def test_normal_shock_ratios(self, M1, expected_rho, expected_p, expected_T):
         """Verify normal shock relations against known values."""
         rh = normal_shock_relations(M1, gamma=1.4)

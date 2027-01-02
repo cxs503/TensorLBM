@@ -19,9 +19,7 @@ import pytest
 _REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(_REPO, "src"))
 
-_EXAMPLE = os.path.join(
-    _REPO, "examples", "theme-adapp-0101-1708-59_shape_param_sensitivity.py"
-)
+_EXAMPLE = os.path.join(_REPO, "examples", "theme-adapp-0101-1708-59_shape_param_sensitivity.py")
 _spec = importlib.util.spec_from_file_location("t09_shape_sens", _EXAMPLE)
 _mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mod)

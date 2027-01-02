@@ -33,15 +33,14 @@ from tensorlbm.amr_reflux import (
 )
 from tensorlbm.amr_taylor_green2d import (
     TGAMRConfig,
+    compare_energy_decay,
     kinetic_energy,
     run_amr,
     run_uniform,
+    taylor_green_init,
     total_mass,
     total_momentum,
-    taylor_green_init,
-    compare_energy_decay,
 )
-
 
 # ===========================================================================
 # (a) Reflux conservation: coarse-grid conservation change ≤ 1e-10
@@ -121,8 +120,15 @@ class TestTaylorGreenAMR:
         record_every = 50
 
         cfg = TGAMRConfig(
-            n=n, re=re, u0=u0, steps=steps, record_every=record_every,
-            patch_y0=8, patch_y1=24, patch_x0=8, patch_x1=24,
+            n=n,
+            re=re,
+            u0=u0,
+            steps=steps,
+            record_every=record_every,
+            patch_y0=8,
+            patch_y1=24,
+            patch_x0=8,
+            patch_x1=24,
         )
         amr = run_amr(cfg)
 
@@ -142,7 +148,7 @@ class TestTaylorGreenAMR:
         assert uniform["energies"][-1] < uniform["energies"][0]
         # Decay should be monotonic (approximately)
         for i in range(1, len(uniform["energies"])):
-            assert uniform["energies"][i] <= uniform["energies"][i-1] * 1.01
+            assert uniform["energies"][i] <= uniform["energies"][i - 1] * 1.01
 
     def test_tg_uniform_decay_rate(self):
         """Uniform TG energy decay rate should match theory within 10%."""
@@ -181,8 +187,15 @@ class TestTaylorGreenAMR:
 
         uniform = run_uniform(n, re, u0, steps, record_every)
         cfg = TGAMRConfig(
-            n=n, re=re, u0=u0, steps=steps, record_every=record_every,
-            patch_y0=8, patch_y1=24, patch_x0=8, patch_x1=24,
+            n=n,
+            re=re,
+            u0=u0,
+            steps=steps,
+            record_every=record_every,
+            patch_y0=8,
+            patch_y1=24,
+            patch_x0=8,
+            patch_x1=24,
         )
         amr = run_amr(cfg)
         comparison = compare_energy_decay(uniform, amr)
@@ -330,9 +343,7 @@ class TestVerificationLadder:
     def test_convection_ladder_all_pass(self):
         """Run the full 1D convection ladder and verify all rungs pass."""
         result = run_convection_ladder()
-        assert result.passed, (
-            f"Ladder failed: {[r for r in result.rungs if not r['pass']]}"
-        )
+        assert result.passed, f"Ladder failed: {[r for r in result.rungs if not r['pass']]}"
 
     def test_tg_amr_vs_uniform_both_decay(self):
         """Both AMR and uniform TG should show energy decay."""
@@ -344,8 +355,15 @@ class TestVerificationLadder:
 
         uniform = run_uniform(n, re, u0, steps, record_every)
         cfg = TGAMRConfig(
-            n=n, re=re, u0=u0, steps=steps, record_every=record_every,
-            patch_y0=8, patch_y1=24, patch_x0=8, patch_x1=24,
+            n=n,
+            re=re,
+            u0=u0,
+            steps=steps,
+            record_every=record_every,
+            patch_y0=8,
+            patch_y1=24,
+            patch_x0=8,
+            patch_x1=24,
         )
         amr = run_amr(cfg)
 

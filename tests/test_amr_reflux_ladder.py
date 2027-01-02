@@ -38,7 +38,9 @@ def test_restrict_residual_preserves_mass() -> None:
     coarse = restrict_residual(residual)
     h_fine, h_coarse = 0.5, 1.0
     assert coarse.shape == (16,)
-    assert float(coarse.sum()) * h_coarse == pytest.approx(float(residual.sum()) * h_fine, rel=1e-14)
+    assert float(coarse.sum()) * h_coarse == pytest.approx(
+        float(residual.sum()) * h_fine, rel=1e-14
+    )
 
 
 def test_prolong_correction_preserves_mass() -> None:
@@ -178,7 +180,9 @@ def test_adaptive_tracking_conserves_mass_and_does_not_flap() -> None:
     cfg = _cfg(64)
     x = (torch.arange(64, dtype=torch.float64) + 0.5) * cfg.h
     solver = AdvectionAMR1D(
-        cfg, patches=(), initial=torch.exp(-((x - 0.2) ** 2) / (2 * 0.05**2)),
+        cfg,
+        patches=(),
+        initial=torch.exp(-((x - 0.2) ** 2) / (2 * 0.05**2)),
     )
     inv0 = solver.inventory()["total"]
     events: list[str] = []
@@ -186,7 +190,10 @@ def test_adaptive_tracking_conserves_mass_and_does_not_flap() -> None:
         solver.step(reflux=True)
         if step % 10 == 0:
             info = solver.adapt(
-                refine_threshold=0.02, coarsen_threshold=0.008, pad=4, max_patches=1,
+                refine_threshold=0.02,
+                coarsen_threshold=0.008,
+                pad=4,
+                max_patches=1,
             )
             events.extend(str(e) for e in info["events"])
             assert abs(float(info["mass_jump"])) / inv0 <= 1e-10
@@ -200,7 +207,9 @@ def test_solution_extrema_are_bounded() -> None:
     cfg = _cfg(64)
     x = (torch.arange(64, dtype=torch.float64) + 0.5) * cfg.h
     solver = AdvectionAMR1D(
-        cfg, patches=(), initial=torch.exp(-((x - 0.2) ** 2) / (2 * 0.05**2)),
+        cfg,
+        patches=(),
+        initial=torch.exp(-((x - 0.2) ** 2) / (2 * 0.05**2)),
     )
     peak0 = float(solver.phi.max())
     for step in range(100):
@@ -221,8 +230,14 @@ def test_refinement_improves_accuracy_in_the_patch() -> None:
     coarse.run(40, reflux=True)
     exact = amr.exact_solution(0.45, 0.06, 40 * cfg.dt)
     start, length = amr.patches[0]
-    amr_err = float((amr.composite_solution()[start : start + length] - exact[start : start + length]).abs().mean())
-    coarse_err = float((coarse.phi[start : start + length] - exact[start : start + length]).abs().mean())
+    amr_err = float(
+        (amr.composite_solution()[start : start + length] - exact[start : start + length])
+        .abs()
+        .mean()
+    )
+    coarse_err = float(
+        (coarse.phi[start : start + length] - exact[start : start + length]).abs().mean()
+    )
     assert amr_err < coarse_err
 
 
@@ -337,7 +352,9 @@ def test_cavity_inventory_weights_fine_cells() -> None:
     solver = _cavity()
     inv = solver.inventory()
     assert inv["fine"] == pytest.approx(0.25 * float(solver.f_top.sum() + solver.f_bottom.sum()))
-    assert inv["total"] == pytest.approx(solver.f.sum() - solver.f[:, 0:6, :].sum() - solver.f[:, 26:, :].sum() + inv["fine"])
+    assert inv["total"] == pytest.approx(
+        solver.f.sum() - solver.f[:, 0:6, :].sum() - solver.f[:, 26:, :].sum() + inv["fine"]
+    )
 
 
 def test_cavity_profiles_shape_and_order() -> None:

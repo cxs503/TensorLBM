@@ -19,8 +19,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 REPO = Path(__file__).resolve().parents[1]
 DRIVER = REPO / "tools" / "theme-siteadapt-0101-1952-00_exitcode_driver.py"
 SUITE = REPO / "benchmarks" / "theme-siteadapt-0101-1820-79_wheel_smoke.py"

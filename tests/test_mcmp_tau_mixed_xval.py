@@ -28,8 +28,8 @@ from tensorlbm.mcmp_tau_mixed import (
     CS2,
     channel_poiseuille_profile,
     collision_momentum_probe,
-    mixture_effective_viscosity,
     mixture_effective_tau,
+    mixture_effective_viscosity,
     oss_vel_mix,
     tau_mixed_velocity,
 )

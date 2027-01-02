@@ -125,7 +125,6 @@ def test_exception_becomes_fail_not_crash(ws, monkeypatch):
 
 
 def test_skip_is_recorded_with_reason(ws, monkeypatch):
-    import torch
 
     from tensorlbm.kernels import sme_f64_gemm as sme
 

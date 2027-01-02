@@ -186,6 +186,7 @@ class RepositoryLayoutTests(unittest.TestCase):
     def test_source_backup_files_are_rejected(self):
         for name in [
             "src/tensorlbm/solver.py.bak",
+            "src/tensorlbm/gemm_step.py.bak-m37940",
             "src/tensorlbm/solver.py.orig",
             "src/tensorlbm/solver.py.rej",
             "src/tensorlbm/solver.py~",
@@ -195,9 +196,13 @@ class RepositoryLayoutTests(unittest.TestCase):
                 self.assertTrue(
                     any(failure.startswith("source-backup:") for failure in self.check([name]))
                 )
-        archived = "development/audit/m1/source_snapshot/solver.py.bak"
-        self.write(archived)
-        self.assertEqual(self.check([archived]), [])
+        for archived in [
+            "development/audit/m1/source_snapshot/solver.py.bak",
+            "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940",
+        ]:
+            with self.subTest(name=archived):
+                self.write(archived)
+                self.assertEqual(self.check([archived]), [])
 
     def test_target_layout_must_remain_strict_utf8_markdown(self):
         name = "docs/architecture/target_repository_layout.md"

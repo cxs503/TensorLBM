@@ -33,8 +33,8 @@ CS2 = 1.0 / 3.0
 
 def invert_two_observable(Q: float, G: float, U_c: float, nu: float) -> dict:
     """Invert (a_e, b_e) from (Q, G) with U_c imposed (closed form)."""
-    P = (2.0 * Q / (math.pi * U_c)) ** 2          # (a_e*b_e)^2
-    S = G * P / (2.0 * nu * U_c)                  # a_e^2 + b_e^2
+    P = (2.0 * Q / (math.pi * U_c)) ** 2  # (a_e*b_e)^2
+    S = G * P / (2.0 * nu * U_c)  # a_e^2 + b_e^2
     disc = S * S - 4.0 * P
     if disc < 0:
         raise ValueError(f"non-physical: S^2-4P = {disc} < 0")
@@ -58,11 +58,11 @@ def forward_observables(a_e: float, b_e: float, U_c: float, nu: float) -> dict:
 @pytest.mark.parametrize(
     "a_e,b_e,U_c,nu",
     [
-        (20.2252, 10.1126, 0.04, 0.1),   # a=20 s^Q-scaled nominal (anisotropic)
-        (40.2041, 20.1020, 0.04, 0.1),   # a=40 s^Q-scaled nominal
-        (20.0, 10.0, 0.04, 0.1),         # exact nominal 2:1
-        (30.0, 15.0, 0.04, 0.1),         # exact nominal 2:1, larger
-        (25.0, 12.5, 0.04, 0.1),         # exact nominal 2:1
+        (20.2252, 10.1126, 0.04, 0.1),  # a=20 s^Q-scaled nominal (anisotropic)
+        (40.2041, 20.1020, 0.04, 0.1),  # a=40 s^Q-scaled nominal
+        (20.0, 10.0, 0.04, 0.1),  # exact nominal 2:1
+        (30.0, 15.0, 0.04, 0.1),  # exact nominal 2:1, larger
+        (25.0, 12.5, 0.04, 0.1),  # exact nominal 2:1
     ],
 )
 def test_inversion_round_trip_recovers_semiaxes(a_e, b_e, U_c, nu):
@@ -107,10 +107,10 @@ def test_inversion_requires_two_observables():
     # (20, 10) and (25, 8): both have a_e*b_e = 200 -> same Q.
     q1 = forward_observables(20.0, 10.0, U_c, nu)["Q"]
     q2 = forward_observables(25.0, 8.0, U_c, nu)["Q"]
-    assert q1 == pytest.approx(q2, rel=1e-12)          # same Q (same P)
+    assert q1 == pytest.approx(q2, rel=1e-12)  # same Q (same P)
     g1 = forward_observables(20.0, 10.0, U_c, nu)["G"]
     g2 = forward_observables(25.0, 8.0, U_c, nu)["G"]
-    assert g1 != pytest.approx(g2, rel=1e-3)           # different G (different S)
+    assert g1 != pytest.approx(g2, rel=1e-3)  # different G (different S)
 
 
 def test_mass_conservation_renormalization_geometry_only():

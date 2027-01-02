@@ -40,7 +40,9 @@ def rel(a: float, b: float) -> float:
 
 def test_gauss_seidel_matches_lu_and_meets_residual_gate() -> None:
     """Cube enclosure (two eps levels) -> same answer as the direct solve."""
-    enc = cube_enclosure(1.0, eps_opposite=0.9, eps_adjacent=0.2, T_opposite=700.0, T_adjacent=400.0)
+    enc = cube_enclosure(
+        1.0, eps_opposite=0.9, eps_adjacent=0.2, T_opposite=700.0, T_adjacent=400.0
+    )
     lu = enc.solve()
     gs_gate = solve_radiosity_gauss_seidel(enc, tol=RESIDUAL_TOL)
     assert gs_gate.converged
@@ -122,7 +124,9 @@ def test_all_reradiating_cavity_is_rejected() -> None:
 
 def test_spectral_radius_bounds_the_contraction() -> None:
     """rho(diag(1-eps) F) <= max(1-eps) for a closed enclosure."""
-    enc = cube_enclosure(1.0, eps_opposite=0.9, eps_adjacent=0.2, T_opposite=700.0, T_adjacent=400.0)
+    enc = cube_enclosure(
+        1.0, eps_opposite=0.9, eps_adjacent=0.2, T_opposite=700.0, T_adjacent=400.0
+    )
     rho = spectral_radius(enc)
     _, eps, _, F = enclosure_vectors(enc)
     assert rho <= float(np.max(1.0 - eps)) + 1e-12
@@ -133,7 +137,9 @@ def test_spectral_radius_bounds_the_contraction() -> None:
 
 @pytest.mark.parametrize("omega", [0.5, 1.0, 1.5])
 def test_relaxation_sweep_converges_to_same_solution(omega: float) -> None:
-    enc = cube_enclosure(1.0, eps_opposite=0.6, eps_adjacent=0.3, T_opposite=650.0, T_adjacent=350.0)
+    enc = cube_enclosure(
+        1.0, eps_opposite=0.6, eps_adjacent=0.3, T_opposite=650.0, T_adjacent=350.0
+    )
     ref = enc.solve().radiosity
     gs = solve_radiosity_gauss_seidel(enc, tol=1e-12, relaxation=omega)
     assert gs.converged
@@ -142,7 +148,9 @@ def test_relaxation_sweep_converges_to_same_solution(omega: float) -> None:
 
 def test_honest_non_convergence_is_reported() -> None:
     """Too few sweeps -> converged = False with the residual actually reached."""
-    enc = cube_enclosure(1.0, eps_opposite=0.9, eps_adjacent=0.9, T_opposite=900.0, T_adjacent=300.0)
+    enc = cube_enclosure(
+        1.0, eps_opposite=0.9, eps_adjacent=0.9, T_opposite=900.0, T_adjacent=300.0
+    )
     gs = solve_radiosity_gauss_seidel(enc, tol=1e-14, max_iter=3, record_history=True)
     assert gs.converged is False
     assert gs.final_residual > 1e-14

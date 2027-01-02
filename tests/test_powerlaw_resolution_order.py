@@ -88,9 +88,7 @@ def _run(H: int, n: float, K: float, fx: float, n_steps: int, tol: float = 1e-5)
         f = stream(f)
         _, ux, uy = macroscopic(f)
         gamma = strain_rate_shear_rate_2d(ux, uy)
-        tau_eff = tau_from_viscosity(
-            powerlaw_viscosity(gamma, K, n, nu_min=NU_MIN, nu_max=NU_MAX)
-        )
+        tau_eff = tau_from_viscosity(powerlaw_viscosity(gamma, K, n, nu_min=NU_MIN, nu_max=NU_MAX))
         f_pre = f.clone()
         if step % 200 == 0:
             hist.append(float(ux[ny // 2, col]))

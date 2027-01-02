@@ -28,7 +28,12 @@ def _flat_interface(n: int = 96, rho_l: float = 0.9, rho_g: float = 0.1, w: floa
     ys = torch.arange(n, dtype=torch.float32).view(n, 1)
     c = n / 2.0
     half = 0.25 * n
-    s = 0.5 * (1.0 + torch.tanh((ys - (c - half)) / w)) * 0.5 * (1.0 - torch.tanh((ys - (c + half)) / w))
+    s = (
+        0.5
+        * (1.0 + torch.tanh((ys - (c - half)) / w))
+        * 0.5
+        * (1.0 - torch.tanh((ys - (c + half)) / w))
+    )
     s = torch.clamp(s, 0.0, 1.0).expand(n, n).clone()
     rho1 = rho_g + s * (rho_l - rho_g)
     rho2 = rho_l - s * (rho_l - rho_g)

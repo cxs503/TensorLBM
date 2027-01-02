@@ -101,10 +101,10 @@ def test_newtonian_limit_is_exact():
     mu = 0.05
     model = PowerLaw(K=mu, n=1.0)
     res = pipe_finite_volume(model, n_r=200, R=1.0, grad_p=1.0)
-    exact = 1.0 * 1.0 ** 2 / (4.0 * mu)
+    exact = 1.0 * 1.0**2 / (4.0 * mu)
     assert abs(res["u_max"] - exact) / exact < 1e-4
     res2 = channel_finite_volume(model, n_y=200, h=1.0, grad_p=1.0)
-    exact2 = 1.0 * 1.0 ** 2 / (2.0 * mu)
+    exact2 = 1.0 * 1.0**2 / (2.0 * mu)
     assert abs(res2["u_max"] - exact2) / exact2 < 1e-4
 
 
@@ -134,8 +134,7 @@ def test_models_have_distinct_physics():
 def test_rayleigh_collapse_time(dp):
     """Integrated Rayleigh-Plesset collapse vs 0.9147 R0 sqrt(rho/dp)."""
     rho, p_v = 1.0e3, 2.3e3
-    rp = RayleighPlesset(R0=1.0e-4, p_inf=p_v + dp, p_v=p_v, rho=rho,
-                         sigma=0.0, mu=0.0)
+    rp = RayleighPlesset(R0=1.0e-4, p_inf=p_v + dp, p_v=p_v, rho=rho, sigma=0.0, mu=0.0)
     out = rp.collapse_time(dt=rayleigh_collapse_time(1.0e-4, dp, rho) / 50000.0)
     assert abs(out["T_c"] - out["T_rayleigh"]) / out["T_rayleigh"] < 0.01
 
@@ -143,8 +142,9 @@ def test_rayleigh_collapse_time(dp):
 def test_minnaert_frequency_against_linear_response():
     """Natural frequency of a small gas bubble vs (1/2pi R0) sqrt(3 kappa p/rho)."""
     R0, p0, rho = 1.0e-4, 1.0e5, 1.0e3
-    rp = RayleighPlesset(R0=R0, p_inf=p0, p_v=0.0, rho=rho, sigma=0.0, mu=0.0,
-                         p_g0=p0, kappa=1.4, R_init_frac=1.0e-3)
+    rp = RayleighPlesset(
+        R0=R0, p_inf=p0, p_v=0.0, rho=rho, sigma=0.0, mu=0.0, p_g0=p0, kappa=1.4, R_init_frac=1.0e-3
+    )
     T_m = 1.0 / minnaert_frequency(R0, p0, rho, 1.4)
     res = rp.integrate(t_end=4.0 * T_m, dt=T_m / 2000.0)
     t, R = res["t"], res["R"]
@@ -166,8 +166,7 @@ def test_alpha_radius_closure_roundtrip():
 def test_schnerr_sauer_geometric_identity():
     """d alpha/dt = 3 alpha (1-alpha) Rdot / R holds identically along RP."""
     rho, n_bub = 1.0e3, 1.0e8
-    rp = RayleighPlesset(R0=2.0e-4, p_inf=5.0e4, p_v=2.3e3, rho=rho,
-                         sigma=0.0728, mu=1.0e-3)
+    rp = RayleighPlesset(R0=2.0e-4, p_inf=5.0e4, p_v=2.3e3, rho=rho, sigma=0.0728, mu=1.0e-3)
     T = rayleigh_collapse_time(2.0e-4, 5.0e4, rho)
     res = rp.integrate(t_end=0.5 * T, dt=T / 8000.0)
     R, Rd, t = res["R"], res["Rdot"], res["t"]
@@ -182,12 +181,13 @@ def test_schnerr_sauer_geometric_identity():
 def test_schnerr_sauer_sign_follows_pressure():
     """Production when p < p_v, destruction otherwise."""
     a = np.array([0.1])
-    p_low, p_high = 1.0e3, 1.0e5          # below and above p_v = 2.3e3
+    p_low, p_high = 1.0e3, 1.0e5  # below and above p_v = 2.3e3
     src_low = schnerr_sauer_source(a, np.array([p_low]), 2.3e3, 1.0e3, 1e-4)
     src_high = schnerr_sauer_source(a, np.array([p_high]), 2.3e3, 1.0e3, 1e-4)
     assert src_low[0] > 0.0 > src_high[0]
     assert abs(src_low[0] / src_high[0]) == pytest.approx(
-        np.sqrt(2.3e3 - p_low) / np.sqrt(p_high - 2.3e3), rel=1e-12)
+        np.sqrt(2.3e3 - p_low) / np.sqrt(p_high - 2.3e3), rel=1e-12
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -225,7 +225,7 @@ def test_staircase_body_area_close_to_circle():
     s = VIVFrameSolver(D=16, nx=256, ny=160, Re=100.0, U=0.1, fixed=True)
     exact = np.pi * (0.5 * 16) ** 2
     assert abs(s.solid_area - exact) / exact < 0.03
-    assert s.links > 100          # enough boundary links for the load integral
+    assert s.links > 100  # enough boundary links for the load integral
 
 
 def test_solver_rejects_unstable_relaxation_time():
@@ -245,13 +245,14 @@ def test_frame_transform_preserves_symmetry_and_mass():
         out = s.step()
     assert abs(out["cl"]) < 1e-3
     assert 0.9 < s.rho.min() and s.rho.max() < 1.1
-    assert out["cd"] > 0.5                # a cylinder at Re=100 pushes ~1.3
+    assert out["cd"] > 0.5  # a cylinder at Re=100 pushes ~1.3
 
 
 def test_elastic_mount_responds_to_lift():
     """With the structure free, a lift imbalance must produce motion."""
-    s = VIVFrameSolver(D=12, nx=192, ny=160, Re=100.0, U=0.1, m_star=10.0,
-                       zeta=0.0, U_r=5.0, x0_frac=0.05)
+    s = VIVFrameSolver(
+        D=12, nx=192, ny=160, Re=100.0, U=0.1, m_star=10.0, zeta=0.0, U_r=5.0, x0_frac=0.05
+    )
     assert s.x_s == pytest.approx(0.05 * 12)
     x0 = s.x_s
     for _ in range(300):
@@ -261,9 +262,8 @@ def test_elastic_mount_responds_to_lift():
 
 
 def test_grid_and_geometry_guards():
-    s = VIVFrameSolver(D=10, nx=200, ny=140, Re=100.0, U=0.1, U_r=4.0,
-                       m_star=10.0)
+    s = VIVFrameSolver(D=10, nx=200, ny=140, Re=100.0, U=0.1, U_r=4.0, m_star=10.0)
     assert s.U_r == 4.0
     assert s.f_n == pytest.approx(0.1 / (4.0 * 10.0))
     assert s.omega_n == pytest.approx(2 * np.pi * s.f_n)
-    assert s.k == pytest.approx(s.m * s.omega_n ** 2)
+    assert s.k == pytest.approx(s.m * s.omega_n**2)

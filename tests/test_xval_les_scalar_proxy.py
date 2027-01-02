@@ -32,8 +32,9 @@ import pytest
 import torch
 
 from benchmarks.xval_les_scalar_proxy import oss_port as OSS
-
-from tensorlbm.d2q9 import C as C2D, W as W2D, equilibrium, macroscopic
+from tensorlbm.d2q9 import C as C2D
+from tensorlbm.d2q9 import W as W2D
+from tensorlbm.d2q9 import equilibrium, macroscopic
 from tensorlbm.solver import collide_bgk
 from tensorlbm.turbulence.turbulence import _neq_stress_norm_2d, _smagorinsky_tau
 

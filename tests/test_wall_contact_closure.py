@@ -26,7 +26,6 @@ from tensorlbm import cac_lbm2d as cac
 from tensorlbm.wetting import metrics as M
 from tensorlbm.wetting.wall_order_parameter_2d import analytic_contact_angle
 
-
 SHAPE = (96, 96)
 RADIUS = 18.0
 WIDTH = 4.0
@@ -37,16 +36,31 @@ GRAVITY = 2.0e-6
 def _sim(theta_deg: float | None, closure: str, psi_wall: float | None = None):
     mask = cac.solid_plate(SHAPE, 2, "bottom") | cac.solid_plate(SHAPE, 2, "top")
     kw = dict(
-        rho_l=1.0, rho_g=0.1, mu_l=0.1, mu_g=0.01, sigma=SIGMA, width=WIDTH,
-        mobility=0.05, mu_law="harmonic", p0=0.01, gravity=(0.0, -GRAVITY),
-        gravity_mode="rho", axes="wp", wall_mask=mask,
-        wall_contact_closure=closure, device=torch.device("cpu"), dtype=torch.float32,
+        rho_l=1.0,
+        rho_g=0.1,
+        mu_l=0.1,
+        mu_g=0.01,
+        sigma=SIGMA,
+        width=WIDTH,
+        mobility=0.05,
+        mu_law="harmonic",
+        p0=0.01,
+        gravity=(0.0, -GRAVITY),
+        gravity_mode="rho",
+        axes="wp",
+        wall_mask=mask,
+        wall_contact_closure=closure,
+        device=torch.device("cpu"),
+        dtype=torch.float32,
     )
     if psi_wall is None:
         kw.update(wall_phi_policy="contact", contact_angle_deg=theta_deg)
     else:
-        kw.update(wall_phi_policy="wall_order", wall_order_parameter=psi_wall,
-                  wall_order_parameter_top=-1.0)
+        kw.update(
+            wall_phi_policy="wall_order",
+            wall_order_parameter=psi_wall,
+            wall_order_parameter_top=-1.0,
+        )
     return cac.CAC2D(SHAPE, **kw)
 
 

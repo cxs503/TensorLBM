@@ -64,9 +64,7 @@ def _mem_total_bytes(meminfo_text: str) -> int | None:
     return int(match.group(1)) * 1024
 
 
-def node_class(
-    meminfo_text: str, *, slow_gb: float = 560.0, fast_gb: float = 400.0
-) -> str:
+def node_class(meminfo_text: str, *, slow_gb: float = 560.0, fast_gb: float = 400.0) -> str:
     """Classify the current node batch from total memory.
 
     Generic rule (thresholds are decimal-GB heuristics, not node names):
@@ -178,7 +176,6 @@ def _gemm_reference() -> tuple[Any, Any, Any]:
 
 
 def _gemm_relative(out: Any, ref: Any) -> float:
-    import torch
 
     num = float((out - ref).norm())
     den = max(float(ref.norm()), 1e-300)
@@ -186,7 +183,6 @@ def _gemm_relative(out: Any, ref: Any) -> float:
 
 
 def _gemm_small_k_item() -> tuple[str, str]:
-    import torch
 
     from tensorlbm.kernels import small_k_gemm as smallk
 
@@ -200,7 +196,6 @@ def _gemm_small_k_item() -> tuple[str, str]:
 
 
 def _gemm_sme_item() -> tuple[str, str]:
-    import torch
 
     from tensorlbm.kernels import sme_f64_gemm as sme
 
@@ -214,7 +209,6 @@ def _gemm_sme_item() -> tuple[str, str]:
 
 
 def _gemm_portable_item() -> tuple[str, str]:
-    import torch
 
     from tensorlbm.kernels import sme_f64_gemm as sme
 
@@ -230,7 +224,9 @@ def _gemm_portable_item() -> tuple[str, str]:
 # ---------------------------------------------------------------------------
 
 
-def _bgk_init(n: int, seed: int, nu: float = 0.05, u0: tuple[float, float, float] = (0.02, 0.0, 0.0)):
+def _bgk_init(
+    n: int, seed: int, nu: float = 0.05, u0: tuple[float, float, float] = (0.02, 0.0, 0.0)
+):
     import torch
 
     from tensorlbm.d3q19 import equilibrium3d
@@ -332,9 +328,7 @@ def run_suite(
         _run_item("gemm.sme_vs_torch", _gemm_sme_item),
         _run_item("gemm.portable_vs_torch", _gemm_portable_item),
         _run_item("step.bgk_mass_conservation", lambda: _step_mass_item(grid, seed)),
-        _run_item(
-            "step.bgk_bounded", lambda: _step_bounded_item(grid, seed, steps)
-        ),
+        _run_item("step.bgk_bounded", lambda: _step_bounded_item(grid, seed, steps)),
     ]
     n_pass = sum(1 for it in items if it["status"] == "pass")
     n_fail = sum(1 for it in items if it["status"] == "fail")

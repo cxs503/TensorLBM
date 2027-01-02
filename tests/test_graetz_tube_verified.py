@@ -6,6 +6,7 @@ convergence study and the gate evaluation live in
 It asserts the invariants a verification claim must satisfy, not merely that
 the code ran.
 """
+
 from __future__ import annotations
 
 import json

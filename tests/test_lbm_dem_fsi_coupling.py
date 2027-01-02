@@ -5,18 +5,18 @@ Uses minimal grid and few steps for fast execution.
 """
 
 import math
+
 import pytest
 import torch
 
+from tensorlbm.beam_fem import BeamProperties, EulerBernoulliBeamFEM
+from tensorlbm.dem import DEMConfig, DEMSolver, IceParticle
 from tensorlbm.lbm_dem_fsi_coupling import (
-    LBMDemFsiCoupling,
-    LBMDemFsiConfig,
     CouplingStatistics,
+    LBMDemFsiConfig,
+    LBMDemFsiCoupling,
 )
-from tensorlbm.beam_fem import EulerBernoulliBeamFEM, BeamProperties
-from tensorlbm.dem import DEMSolver, DEMConfig, IceParticle
 from tensorlbm.wave_tank.stokes2 import Stokes2Wave, dispersion_solve
-
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -54,9 +54,13 @@ def coupling(default_config):
 @pytest.fixture
 def beam():
     props = BeamProperties(
-        youngs_modulus=7e10, density=2700.0,
-        width=0.05, height=0.005, length=1.0,
-        damping_ratio=0.02, boundary_condition="simply_supported",
+        youngs_modulus=7e10,
+        density=2700.0,
+        width=0.05,
+        height=0.005,
+        length=1.0,
+        damping_ratio=0.02,
+        boundary_condition="simply_supported",
     )
     return EulerBernoulliBeamFEM(props, n_elements=10)
 
@@ -150,10 +154,17 @@ class TestC4TimeSync:
 
     def test_half_dt_offset_detected(self):
         config = LBMDemFsiConfig(
-            lbm_nx=8, lbm_ny=4, lbm_nz=4,
-            lbm_dx=0.2, lbm_dt=0.01, lbm_tau=0.8,
-            dem_time_step=1e-3, fsi_n_elements=3,
-            n_ice_particles=1, time_sync_offset=0.5, seed=42,
+            lbm_nx=8,
+            lbm_ny=4,
+            lbm_nz=4,
+            lbm_dx=0.2,
+            lbm_dt=0.01,
+            lbm_tau=0.8,
+            dem_time_step=1e-3,
+            fsi_n_elements=3,
+            n_ice_particles=1,
+            time_sync_offset=0.5,
+            seed=42,
         )
         c = LBMDemFsiCoupling(config)
         c.step(n_lbm_substeps=2)
@@ -184,10 +195,16 @@ class TestC7SeedDispersion:
 
     def test_three_seed_dispersion_below_10_percent(self):
         config = LBMDemFsiConfig(
-            lbm_nx=8, lbm_ny=4, lbm_nz=4,
-            lbm_dx=0.2, lbm_dt=0.01, lbm_tau=0.8,
-            dem_time_step=1e-3, fsi_n_elements=3,
-            n_ice_particles=1, seed=42,
+            lbm_nx=8,
+            lbm_ny=4,
+            lbm_nz=4,
+            lbm_dx=0.2,
+            lbm_dt=0.01,
+            lbm_tau=0.8,
+            dem_time_step=1e-3,
+            fsi_n_elements=3,
+            n_ice_particles=1,
+            seed=42,
         )
         coupling = LBMDemFsiCoupling(config)
         results = coupling.run_seed_sweep(seeds=[42, 123, 456], n_steps=3)
@@ -205,8 +222,11 @@ class TestBeamFEM:
 
     def test_beam_natural_frequency(self):
         props = BeamProperties(
-            youngs_modulus=2.1e11, density=7850.0,
-            width=0.1, height=0.01, length=1.0,
+            youngs_modulus=2.1e11,
+            density=7850.0,
+            width=0.1,
+            height=0.01,
+            length=1.0,
             boundary_condition="cantilever",
         )
         beam = EulerBernoulliBeamFEM(props, n_elements=50)
@@ -221,8 +241,11 @@ class TestBeamFEM:
 
     def test_beam_static_deflection(self):
         props = BeamProperties(
-            youngs_modulus=2.1e11, density=7850.0,
-            width=0.1, height=0.01, length=1.0,
+            youngs_modulus=2.1e11,
+            density=7850.0,
+            width=0.1,
+            height=0.01,
+            length=1.0,
             boundary_condition="cantilever",
         )
         beam = EulerBernoulliBeamFEM(props, n_elements=50)
@@ -239,8 +262,11 @@ class TestBeamFEM:
 
     def test_beam_stress_computation(self):
         props = BeamProperties(
-            youngs_modulus=2.1e11, density=7850.0,
-            width=0.1, height=0.01, length=1.0,
+            youngs_modulus=2.1e11,
+            density=7850.0,
+            width=0.1,
+            height=0.01,
+            length=1.0,
             boundary_condition="cantilever",
         )
         beam = EulerBernoulliBeamFEM(props, n_elements=20)

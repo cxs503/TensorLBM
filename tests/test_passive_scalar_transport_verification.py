@@ -24,10 +24,10 @@ import pytest
 
 from tensorlbm.passive_scalar_transport_verification import (
     TransportSpec,
-    meter_rate_ratio,
-    evaluate_gates,
     erf_gate,
+    evaluate_gates,
     mass_budget_gate,
+    meter_rate_ratio,
     negative_control_gate,
     pe_limit_gate,
     quick_transport_spec,
@@ -35,7 +35,6 @@ from tensorlbm.passive_scalar_transport_verification import (
     schmidt_gate,
     surface_cases,
 )
-
 
 # ---------------------------------------------------------------------------
 # case planning
@@ -50,9 +49,7 @@ def test_ladder_holds_mach_fixed_and_spaces_runs_by_transverse_diffusion_time():
     for cell in cells:
         assert cell["u_mean"] == pytest.approx(spec.u_ref)
         # Pe_r = u H / D  ->  D = u N_y / Pe_r
-        assert cell["diffusivity"] == pytest.approx(
-            spec.u_ref * cell["ny"] / cell["pe"]
-        )
+        assert cell["diffusivity"] == pytest.approx(spec.u_ref * cell["ny"] / cell["pe"])
         assert abs(cell["u_mean"]) <= 0.1  # lattice Mach budget
         planned = spec.steps_factor * (0.5 * cell["ny"]) ** 2 / cell["diffusivity"]
         assert cell["steps"] >= min(planned, spec.min_steps)
@@ -182,22 +179,25 @@ def test_gate_c_and_d_thresholds():
         spec,
     )
     assert pe0["pass"] is True
-    assert pe_limit_gate(
-        [
-            {
-                "name": "pezero_pe0.5",
-                "kind": "pe_zero",
-                "pe_target": 0.5,
-                "diffusivity": 0.05,
-                "u_mean": 0.0015,
-                "ratio_sim": 0.975,
-                "ratio_closed_form": closed,
-                "ratio_discrete_lattice": 0.99,
-                "r2": 1.0,
-            }
-        ],
-        spec,
-    )["pass"] is False
+    assert (
+        pe_limit_gate(
+            [
+                {
+                    "name": "pezero_pe0.5",
+                    "kind": "pe_zero",
+                    "pe_target": 0.5,
+                    "diffusivity": 0.05,
+                    "u_mean": 0.0015,
+                    "ratio_sim": 0.975,
+                    "ratio_closed_form": closed,
+                    "ratio_discrete_lattice": 0.99,
+                    "r2": 1.0,
+                }
+            ],
+            spec,
+        )["pass"]
+        is False
+    )
 
     def _sc(sc, ratio):
         return {

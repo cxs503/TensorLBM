@@ -62,16 +62,14 @@ def test_laminar_channel_is_substitute_only(report: dict) -> None:
     subs = {s["case"] for s in channel["substitute_evidence"]}
     assert "channel_core_path_ci" in subs
     # the substitute is a genuine pass, just the wrong physics for this lineage
-    assert all(s["physics_class"] != "wall_bounded_turbulent" for s in channel["substitute_evidence"])
+    assert all(
+        s["physics_class"] != "wall_bounded_turbulent" for s in channel["substitute_evidence"]
+    )
 
 
 def test_failed_and_pending_cases_never_credit_a_slot(report: dict) -> None:
     for row in report["slots"]:
-        credited = {
-            e["case"]
-            for comp in row["components"].values()
-            for e in comp["evidence"]
-        }
+        credited = {e["case"] for comp in row["components"].values() for e in comp["evidence"]}
         blocked = {b["case"] for b in row["blockers"]}
         assert not (credited & blocked), f"{row['slot']}: {credited & blocked}"
 
@@ -95,7 +93,9 @@ def test_headline_is_not_the_case_count(report: dict) -> None:
 
 
 def test_frozen_coverage_matches_fresh_computation() -> None:
-    frozen = json.loads((REPO_ROOT / "benchmarks/validation_matrix/T3_COVERAGE.json").read_text(encoding="utf-8"))
+    frozen = json.loads(
+        (REPO_ROOT / "benchmarks/validation_matrix/T3_COVERAGE.json").read_text(encoding="utf-8")
+    )
     fresh = t3_coverage.coverage()
     for key in ("headline", "slots", "matrix_version"):
         assert frozen[key] == fresh[key], f"T3_COVERAGE.json drift in {key}; rerun t3_coverage.py"
@@ -107,9 +107,14 @@ def test_status_matrix_markdown_matches_fresh_verdicts() -> None:
 
     matrix = runner.load_matrix()
     verdicts = [runner.evaluate_case(c) for c in matrix["cases"]]
-    counts = {s: sum(1 for v in verdicts if v["status"] == s) for s in ("passed", "failed", "pending")}
+    counts = {
+        s: sum(1 for v in verdicts if v["status"] == s) for s in ("passed", "failed", "pending")
+    }
     text = (REPO_ROOT / "benchmarks/validation_matrix/STATUS_MATRIX.md").read_text(encoding="utf-8")
-    assert f"passed {counts['passed']} / failed {counts['failed']} / pending {counts['pending']}" in text
+    assert (
+        f"passed {counts['passed']} / failed {counts['failed']} / pending {counts['pending']}"
+        in text
+    )
 
 
 def test_channel_gate_number_reproduces_from_its_evidence() -> None:
@@ -122,10 +127,16 @@ def test_channel_gate_number_reproduces_from_its_evidence() -> None:
     assert rep["recomputed_rms_pct"] == pytest.approx(rep["recorded_rms_pct"], abs=0.01)
     # normalisation sensitivity is material and must stay visible
     conv = out["uplus_conventions"]
-    assert conv["rel_offset0.5_measured_u_tau"]["rms_pct"] > 2.0 * conv["rel_offset0.5_target_u_tau"]["rms_pct"]
+    assert (
+        conv["rel_offset0.5_measured_u_tau"]["rms_pct"]
+        > 2.0 * conv["rel_offset0.5_target_u_tau"]["rms_pct"]
+    )
     # budget diagnostic: the outer balance closes much better than the full-range one
     ranges = out["budget_diagnostic"]["ranges"]
-    assert ranges["core[10,ny-11]"]["residual_pct_of_tau_w"] < ranges["full[1,ny-2]"]["residual_pct_of_tau_w"]
+    assert (
+        ranges["core[10,ny-11]"]["residual_pct_of_tau_w"]
+        < ranges["full[1,ny-2]"]["residual_pct_of_tau_w"]
+    )
 
 
 def test_channel_measured_ladder_is_visible_in_coverage(report: dict) -> None:
@@ -135,6 +146,8 @@ def test_channel_measured_ladder_is_visible_in_coverage(report: dict) -> None:
     levels = [lv["level"] for lv in ladder["levels"]]
     assert levels == ["L1", "L2", "L3"]
     rms = [lv["rms_y30_100_pct"] for lv in ladder["levels"]]
-    assert rms == sorted(rms, reverse=True), "the FAIL ladder is monotone decreasing in the artifact"
+    assert rms == sorted(rms, reverse=True), (
+        "the FAIL ladder is monotone decreasing in the artifact"
+    )
     assert min(rms) > 3.0, "the best level must stay outside the 3% gate"
     assert ladder["gate_reproduction"]["delta_pp"] <= 0.01

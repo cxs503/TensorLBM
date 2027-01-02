@@ -35,9 +35,9 @@ DTYPE = torch.float64  # populations always fp64; backward_precision varies
 STEPS = 100
 L = 12.0
 U_IN = 0.01  # low speed for stability
-TAU = 0.51   # slightly above 0.5 for mild dissipation
-EPS = 0.3    # soft-sphere epsilon (band covers a good fraction of the grid)
-BR = 2.0     # sphere radius
+TAU = 0.51  # slightly above 0.5 for mild dissipation
+EPS = 0.3  # soft-sphere epsilon (band covers a good fraction of the grid)
+BR = 2.0  # sphere radius
 CX, CY, CZ = L / 2, L / 2, L / 2  # sphere center
 
 # Grid sizes: 10×10×20
@@ -63,27 +63,31 @@ def _make_initial_field(geom: SoftGeometry) -> torch.Tensor:
     w1 = 1.0 / 18.0
     w2 = 1.0 / 36.0
     # D3Q19 directions (canonical)
-    C = torch.tensor([
-        [0, 0, 0],   # 0
-        [1, 0, 0],   # 1
-        [-1, 0, 0],  # 2
-        [0, 1, 0],   # 3
-        [0, -1, 0],  # 4
-        [0, 0, 1],   # 5
-        [0, 0, -1],  # 6
-        [1, 1, 0],   # 7
-        [-1, -1, 0], # 8
-        [0, 1, -1],  # 9
-        [0, -1, 1],  # 10
-        [1, 0, 1],   # 11
-        [-1, 0, -1], # 12
-        [1, 0, -1],  # 13
-        [-1, 0, 1],  # 14
-        [0, 1, 1],   # 15
-        [0, -1, -1], # 16
-        [0, 1, -1],  # 17
-        [0, -1, 1],  # 18
-    ], dtype=DTYPE, device=DEVICE)
+    C = torch.tensor(
+        [
+            [0, 0, 0],  # 0
+            [1, 0, 0],  # 1
+            [-1, 0, 0],  # 2
+            [0, 1, 0],  # 3
+            [0, -1, 0],  # 4
+            [0, 0, 1],  # 5
+            [0, 0, -1],  # 6
+            [1, 1, 0],  # 7
+            [-1, -1, 0],  # 8
+            [0, 1, -1],  # 9
+            [0, -1, 1],  # 10
+            [1, 0, 1],  # 11
+            [-1, 0, -1],  # 12
+            [1, 0, -1],  # 13
+            [-1, 0, 1],  # 14
+            [0, 1, 1],  # 15
+            [0, -1, -1],  # 16
+            [0, 1, -1],  # 17
+            [0, -1, 1],  # 18
+        ],
+        dtype=DTYPE,
+        device=DEVICE,
+    )
     rho = ones * 1.0
     ux = torch.ones_like(ones) * U_IN
     uy = torch.zeros_like(ones)
@@ -135,13 +139,14 @@ def _run_rollout(backward_precision: str) -> dict:
         f_fluid = f[fluid_mask]
         min_pop = float(f_fluid.min())
         rho, ux, uy, uz = macroscopic3d(f_fluid)
-        speed = torch.sqrt(ux ** 2 + uy ** 2 + uz ** 2)
+        speed = torch.sqrt(ux**2 + uy**2 + uz**2)
         max_speed = float(speed.max())
         min_pop_history.append(min_pop)
         max_speed_history.append(max_speed)
         # Force on the sphere via obstacle_force (momentum-exchange)
         solid = 1.0 - w
         from tensorlbm.autograd_path import obstacle_force
+
         fx = float(obstacle_force(probe, solid)[0])
         forces.append(fx)
 

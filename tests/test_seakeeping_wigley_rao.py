@@ -14,18 +14,6 @@ import numpy as np
 import pytest
 import torch
 
-from tensorlbm.seakeeping.wigley_hull import (
-    WigleyIII,
-    WIGLEY3_L,
-    WIGLEY3_B,
-    WIGLEY3_T,
-    WIGLEY3_CB,
-    sectional_properties,
-)
-from tensorlbm.seakeeping.strip_theory import (
-    StripTheorySolver,
-    compute_strip_theory_rao,
-)
 from tensorlbm.seakeeping.lbm_body_coupling import (
     LBMBodyCoupling2D,
     run_section_coupling,
@@ -34,7 +22,18 @@ from tensorlbm.seakeeping.rao_campaign import (
     SeakeepingCampaign,
     run_campaign,
 )
-
+from tensorlbm.seakeeping.strip_theory import (
+    StripTheorySolver,
+    compute_strip_theory_rao,
+)
+from tensorlbm.seakeeping.wigley_hull import (
+    WIGLEY3_B,
+    WIGLEY3_CB,
+    WIGLEY3_L,
+    WIGLEY3_T,
+    WigleyIII,
+    sectional_properties,
+)
 
 # ── Wigley III geometry tests ───────────────────────────────────────────────
 

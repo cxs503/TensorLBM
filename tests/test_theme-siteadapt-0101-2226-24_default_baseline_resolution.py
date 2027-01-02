@@ -17,8 +17,6 @@ import os
 import sys
 from pathlib import Path
 
-import pytest
-
 # Ensure the benchmark module is importable
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "benchmarks"))
 import lbm_micro_gemm_bench as bench  # noqa: E402
@@ -59,9 +57,7 @@ def test_explicit_baseline_still_works(tmp_path, monkeypatch):
     """Explicit --baseline remains honoured (backward compatibility)."""
     monkeypatch.chdir(tmp_path)
     custom_baseline = tmp_path / "custom_baseline.json"
-    custom_baseline.write_text(
-        json.dumps([{"label": "FP64_64x64x64", "throughput_gflops": 1.0}])
-    )
+    custom_baseline.write_text(json.dumps([{"label": "FP64_64x64x64", "throughput_gflops": 1.0}]))
     old_argv = sys.argv
     sys.argv = [
         "lbm_micro_gemm_bench.py",

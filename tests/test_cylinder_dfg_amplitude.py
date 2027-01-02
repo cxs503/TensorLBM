@@ -51,8 +51,7 @@ def test_transient_overshoot_inflates_peakpick_but_not_robust_estimator():
     peakpick_full = 0.5 * float(record.max() - record.min())
     assert abs(peakpick_full - AMP) / AMP > 0.10  # old metric: >10 % too high
 
-    out = cdfg.limit_cycle_amplitude(record[int(round(3 * T)):], T, d_cells=28,
-                                     u_mean_lb=0.0833)
+    out = cdfg.limit_cycle_amplitude(record[int(round(3 * T)) :], T, d_cells=28, u_mean_lb=0.0833)
     assert out["status"] == "ok"
     assert abs(out["amp"] - AMP) / AMP < 0.005  # new metric: within 0.5 %
 
@@ -76,7 +75,7 @@ def test_noisy_record_amplitude_within_one_percent():
     out = cdfg.limit_cycle_amplitude(sig, T, d_cells=28, u_mean_lb=0.0833)
     assert out["status"] == "ok"
     assert abs(out["amp"] - AMP) / AMP < 0.01
-    assert out["amp_peakpick_median"] > AMP * 1.03   # peak statistic is biased up
+    assert out["amp_peakpick_median"] > AMP * 1.03  # peak statistic is biased up
     assert out["peakpick_excess_pct"] > 3.0
     assert out["iqr"] < 0.1
 
@@ -119,8 +118,10 @@ def test_frozen_series_rejudge_is_reproducible():
     import json
     import pathlib
 
-    path = (pathlib.Path(__file__).resolve().parents[1]
-            / "benchmarks/verified/cylinder/re100_dfg/artifacts/rejudge_cl_amp.json")
+    path = (
+        pathlib.Path(__file__).resolve().parents[1]
+        / "benchmarks/verified/cylinder/re100_dfg/artifacts/rejudge_cl_amp.json"
+    )
     if not path.exists():
         pytest.skip("frozen rejudge artifact not present")
     d = json.loads(path.read_text())

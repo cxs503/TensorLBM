@@ -16,13 +16,13 @@ import numpy as np
 import pytest
 
 from tensorlbm.wave_wake_michell import (
-    G,
     WIGLEY_III,
     WIGLEY_STANDARD,
+    G,
     ParabolicHull,
+    catamaran_interference,
     caustic_angle_analytic_deg,
     caustic_angle_deg,
-    catamaran_interference,
     hump_hollow,
     measure_wake_angle_deg,
     michell_cw_curve,
@@ -59,7 +59,8 @@ def test_wigley_iii_cb_follows_the_alpha_law():
     assert h.cb_closed_form() == pytest.approx(0.555, abs=1e-3)
     x, area = h.area_curve_numeric(1201, 201)
     assert float(np.trapezoid(area, x) / (h.length * h.beam * h.draft)) == pytest.approx(
-        expected, rel=1e-4)
+        expected, rel=1e-4
+    )
 
 
 def test_half_beam_derivative_matches_finite_difference():
@@ -109,8 +110,7 @@ def test_sampled_michell_matches_closed_form_spectrum(fn):
 
 def test_spectrum_modulus_matches_closed_form_pointwise():
     h = WIGLEY_STANDARD
-    rec = michell_resistance(h, 0.30, n_x=321, n_z=121, n_theta=400,
-                             return_spectrum=True)
+    rec = michell_resistance(h, 0.30, n_x=321, n_z=121, n_theta=400, return_spectrum=True)
     th = rec["spectrum"]["theta_rad"]
     closed = michell_spectrum_analytic(th, h, 0.30)
     rel = np.abs(rec["spectrum"]["amplitude"] - np.abs(closed)) / np.abs(closed)
@@ -132,8 +132,9 @@ def test_quadrature_refinement_converges():
 def test_wave_resistance_scales_with_beam_squared():
     """``R_w`` is quadratic in the source strength, i.e. quadratic in beam."""
     a = michell_resistance(WIGLEY_STANDARD, 0.30)
-    b_hull = ParabolicHull(length=WIGLEY_STANDARD.length, beam=2 * WIGLEY_STANDARD.beam,
-                           draft=WIGLEY_STANDARD.draft)
+    b_hull = ParabolicHull(
+        length=WIGLEY_STANDARD.length, beam=2 * WIGLEY_STANDARD.beam, draft=WIGLEY_STANDARD.draft
+    )
     b = michell_resistance(b_hull, 0.30, wetted_area=a["s_wet_m2"] * 2.0)
     assert b["rw_n"] / a["rw_n"] == pytest.approx(4.0, rel=2e-2)
 
@@ -217,9 +218,13 @@ def test_subcritical_shallow_flow_has_no_steady_cone():
 
 def test_wake_field_onaxis_wavelength():
     h = WIGLEY_STANDARD
-    wf = wake_field(h, 0.30, n_theta=600,
-                    radii=np.linspace(0.3, 6.0, 400) * h.length,
-                    alphas=np.linspace(0.0, 0.2, 5))
+    wf = wake_field(
+        h,
+        0.30,
+        n_theta=600,
+        radii=np.linspace(0.3, 6.0, 400) * h.length,
+        alphas=np.linspace(0.0, 0.2, 5),
+    )
     rec = onaxis_wavelength(wf)
     assert rec["deviation_pct"] is not None
     assert abs(rec["deviation_pct"]) < 5.0
@@ -235,9 +240,13 @@ def test_wake_envelope_measure_is_reported_not_asserted():
     the measurement passes the 5 deg gate.
     """
     h = WIGLEY_STANDARD
-    wf = wake_field(h, 0.30, n_theta=400,
-                    radii=np.linspace(0.3, 5.0, 120) * h.length,
-                    alphas=np.linspace(0.0, math.radians(50.0), 51))
+    wf = wake_field(
+        h,
+        0.30,
+        n_theta=400,
+        radii=np.linspace(0.3, 5.0, 120) * h.length,
+        alphas=np.linspace(0.0, math.radians(50.0), 51),
+    )
     rec = measure_wake_angle_deg(wf)
     assert rec["alpha_deg"] is None or rec["alpha_deg"] > 19.4712
 
@@ -247,8 +256,7 @@ def test_wake_envelope_measure_is_reported_not_asserted():
 # ---------------------------------------------------------------------------
 def test_hump_hollow_recovers_synthetic_extrema():
     fn = np.linspace(0.2, 0.6, 401)
-    cw = (np.exp(-150.0 * (fn - 0.28) ** 2)
-          + 0.8 * np.exp(-150.0 * (fn - 0.45) ** 2))
+    cw = np.exp(-150.0 * (fn - 0.28) ** 2) + 0.8 * np.exp(-150.0 * (fn - 0.45) ** 2)
     rec = hump_hollow(fn, cw, min_prominence_rel=1e-3)
     humps = [h["fn"] for h in rec["humps"]]
     hollows = [h["fn"] for h in rec["hollows"]]
@@ -277,8 +285,7 @@ def test_catamaran_interference_limits():
     assert zero["rows"][0]["interference_factor"] == pytest.approx(2.0, abs=1e-2)
     k0 = G / (0.30**2 * G * h.length)
     for s_over_l in (10.0, 40.0):
-        rec = catamaran_interference(h, 0.30, (s_over_l,), mode="longitudinal",
-                                     n_theta=4000)
+        rec = catamaran_interference(h, 0.30, (s_over_l,), mode="longitudinal", n_theta=4000)
         expected_transverse = 1.0 + math.cos(k0 * s_over_l * h.length)
         got = rec["rows"][0]["interference_factor"]
         assert 0.0 <= got <= 2.0

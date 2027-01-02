@@ -59,9 +59,11 @@ def test_estimators_recover_analytic_cap(theta_true):
     the circle fits (exact for a clean cap).
     """
     rho, solid, y_wall = ca.synthetic_cap_density(
-        theta_deg=theta_true, radius=13.0, nx=96, ny=64, rho_l=RHO_L, rho_v=RHO_V)
-    m = ca.measure_contact_angle(rho, rho_l=RHO_L, rho_v=RHO_V, y_wall=y_wall,
-                                solid=solid, radius=13.0)
+        theta_deg=theta_true, radius=13.0, nx=96, ny=64, rho_l=RHO_L, rho_v=RHO_V
+    )
+    m = ca.measure_contact_angle(
+        rho, rho_l=RHO_L, rho_v=RHO_V, y_wall=y_wall, solid=solid, radius=13.0
+    )
     assert abs(m["theta_cap"] - theta_true) < 2.0, m
     assert abs(m["theta_circle"] - theta_true) < 1.5, m
     assert abs(m["theta_band"] - theta_true) < 2.5, m
@@ -74,15 +76,19 @@ def test_library_contour_estimator_returns_supplement():
     :func:`contact_angle_from_circle`; ``contact_angle`` converts it back.
     """
     rho, solid, y_wall = ca.synthetic_cap_density(
-        theta_deg=60.0, radius=13.0, nx=96, ny=64, rho_l=RHO_L, rho_v=RHO_V)
-    pts = interface_points(torch.as_tensor(rho, dtype=torch.float32),
-                           level=0.5 * (RHO_L + RHO_V),
-                           solid=torch.as_tensor(solid))
+        theta_deg=60.0, radius=13.0, nx=96, ny=64, rho_l=RHO_L, rho_v=RHO_V
+    )
+    pts = interface_points(
+        torch.as_tensor(rho, dtype=torch.float32),
+        level=0.5 * (RHO_L + RHO_V),
+        solid=torch.as_tensor(solid),
+    )
     raw, _ = contact_angle_from_circle(circle_fit(pts), y_wall)
     assert abs(raw - 120.0) < 1.5, raw
     assert ca.LIB_IS_SUPPLEMENT is True
-    m = ca.measure_contact_angle(rho, rho_l=RHO_L, rho_v=RHO_V, y_wall=y_wall,
-                                solid=solid, radius=13.0)
+    m = ca.measure_contact_angle(
+        rho, rho_l=RHO_L, rho_v=RHO_V, y_wall=y_wall, solid=solid, radius=13.0
+    )
     assert abs(m["theta_circle"] - 60.0) < 1.5, m
 
 
@@ -131,12 +137,27 @@ def test_calibration_inversion_is_honest():
     assert wb.invert_calibration(curve, 60.0) == pytest.approx(0.70)
     with pytest.raises(ValueError):
         wb.invert_calibration(curve, 30.0)
-    assert wb.calibration_curve(
-        [{"theta_measured": 100.0, "wall_fraction": 0.5, "grid": "coarse", "theta_eq": 90.0,
-          "converged": True},
-         {"theta_measured": 80.0, "wall_fraction": 0.7, "grid": "coarse", "theta_eq": 90.0,
-          "converged": True}]
-    )["monotone_decreasing_fw"] is True
+    assert (
+        wb.calibration_curve(
+            [
+                {
+                    "theta_measured": 100.0,
+                    "wall_fraction": 0.5,
+                    "grid": "coarse",
+                    "theta_eq": 90.0,
+                    "converged": True,
+                },
+                {
+                    "theta_measured": 80.0,
+                    "wall_fraction": 0.7,
+                    "grid": "coarse",
+                    "theta_eq": 90.0,
+                    "converged": True,
+                },
+            ]
+        )["monotone_decreasing_fw"]
+        is True
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -158,7 +179,8 @@ def test_short_relaxation_conserves_mass_and_is_finite():
 
 
 needs_artifact = pytest.mark.skipif(
-    not ARTIFACT.exists(), reason="results/contact_angle_sweep.json missing (run run_all.sh)")
+    not ARTIFACT.exists(), reason="results/contact_angle_sweep.json missing (run run_all.sh)"
+)
 
 
 @pytest.fixture(scope="module")

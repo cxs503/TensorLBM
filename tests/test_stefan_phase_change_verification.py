@@ -17,13 +17,11 @@ Covers
 
 from __future__ import annotations
 
-import json
 import math
-from pathlib import Path
 
 import numpy as np
 import pytest
-from scipy.special import erfc, erf
+from scipy.special import erf, erfc
 
 from tensorlbm.phase_change.stefan_exact import (
     CylindricalSimilarity,
@@ -65,6 +63,7 @@ def test_planar_lambda_small_stefan_limit():
 
 def test_cylindrical_lambda_satisfies_relation():
     from scipy.special import exp1
+
     for ja in (0.1, 0.3, 0.5, 0.8):
         lam = cylindrical_lambda(ja)
         z = lam * lam
@@ -197,8 +196,9 @@ def test_planar_stefan_front_accuracy(mode):
 
 
 def test_planar_front_scales_like_sqrt_t():
-    res = run_planar_stefan(mode="freezing", nx=200, sample_fractions=(0.5, 1.0),
-                            energy_audit=False)
+    res = run_planar_stefan(
+        mode="freezing", nx=200, sample_fractions=(0.5, 1.0), energy_audit=False
+    )
     s1 = res["series"][0]["front_integral"]
     s2 = res["series"][1]["front_integral"]
     t1 = res["series"][0]["time"]
@@ -243,10 +243,14 @@ def test_quasi_steady_formula_matches_reference_at_small_ste():
     ref_large = sharp_interface_radial_solidification(
         r_wall=40.0, shell0=4.0, stefan_number=0.5, alpha=ALPHA, t_end=3000.0
     )
-    err_small = abs(ref_small["r_front"][-1] - quasi_steady_radial_front(
-        40.0, 20000.0, 0.02, ALPHA)) / ref_small["r_front"][-1]
-    err_large = abs(ref_large["r_front"][-1] - quasi_steady_radial_front(
-        40.0, 3000.0, 0.5, ALPHA)) / ref_large["r_front"][-1]
+    err_small = (
+        abs(ref_small["r_front"][-1] - quasi_steady_radial_front(40.0, 20000.0, 0.02, ALPHA))
+        / ref_small["r_front"][-1]
+    )
+    err_large = (
+        abs(ref_large["r_front"][-1] - quasi_steady_radial_front(40.0, 3000.0, 0.5, ALPHA))
+        / ref_large["r_front"][-1]
+    )
     assert err_large > err_small
     assert err_small < 0.05
 
@@ -254,6 +258,7 @@ def test_quasi_steady_formula_matches_reference_at_small_ste():
 # ===========================================================================
 # F1-F6 Acceptance Criteria (node p262w1-N01 / mission m9873)
 # ===========================================================================
+
 
 class TestFCriteriaAcceptance:
     """Explicit F1-F6 acceptance criteria for the Stefan verification node."""
@@ -265,7 +270,10 @@ class TestFCriteriaAcceptance:
         is ~1% at the final time and ~2.5% at the earliest sample.
         """
         res = run_planar_stefan(
-            mode="freezing", nx=200, stefan_number=STE_CRIT, tau=TAU_CRIT,
+            mode="freezing",
+            nx=200,
+            stefan_number=STE_CRIT,
+            tau=TAU_CRIT,
             front_fraction=0.25,
             sample_fractions=(0.4, 0.6, 0.8, 0.9, 1.0),
             energy_audit=False,
@@ -273,27 +281,35 @@ class TestFCriteriaAcceptance:
         assert len(res["series"]) == 5
         for i, entry in enumerate(res["series"]):
             err_pct = entry["front_rel_error"] * 100
-            assert err_pct <= 3.0, (
-                f"F1 FAIL at t{i+1}: front error = {err_pct:.2f}% > 3%"
-            )
+            assert err_pct <= 3.0, f"F1 FAIL at t{i + 1}: front error = {err_pct:.2f}% > 3%"
 
     def test_F2_temperature_profile_L2_error(self):
         """F2: Temperature L2 error ≤2% (interface band excluded)."""
         res = run_planar_stefan(
-            mode="freezing", nx=200, stefan_number=STE_CRIT, tau=TAU_CRIT,
-            front_fraction=0.25, sample_fractions=(1.0,), energy_audit=False,
+            mode="freezing",
+            nx=200,
+            stefan_number=STE_CRIT,
+            tau=TAU_CRIT,
+            front_fraction=0.25,
+            sample_fractions=(1.0,),
+            energy_audit=False,
         )
         l2_rel = res["final"]["profile_error"]["l2_rel"]
-        assert l2_rel <= 0.02, f"F2 FAIL: L2 error = {l2_rel*100:.3f}% > 2%"
+        assert l2_rel <= 0.02, f"F2 FAIL: L2 error = {l2_rel * 100:.3f}% > 2%"
 
     def test_F3_latent_heat_conservation(self):
         """F3: Energy closure ≤3% (2nd-order flux vs enthalpy change)."""
         res = run_planar_stefan(
-            mode="melting", nx=200, stefan_number=STE_CRIT, tau=TAU_CRIT,
-            front_fraction=0.25, sample_fractions=(1.0,), energy_audit=True,
+            mode="melting",
+            nx=200,
+            stefan_number=STE_CRIT,
+            tau=TAU_CRIT,
+            front_fraction=0.25,
+            sample_fractions=(1.0,),
+            energy_audit=True,
         )
         closure = res["energy"]["closure_2nd_order"]
-        assert closure <= 0.03, f"F3 FAIL: closure = {closure*100:.2f}% > 3%"
+        assert closure <= 0.03, f"F3 FAIL: closure = {closure * 100:.2f}% > 3%"
 
     def test_F4_convergence_order_ge_1(self):
         """F4: Grid convergence order ≥1 with 3 levels (n=25,50,100)."""
@@ -302,8 +318,13 @@ class TestFCriteriaAcceptance:
         for n_front in resolutions:
             nx = 4 * n_front
             res = run_planar_stefan(
-                mode="freezing", nx=nx, stefan_number=STE_CRIT, tau=TAU_CRIT,
-                front_fraction=0.25, sample_fractions=(1.0,), energy_audit=False,
+                mode="freezing",
+                nx=nx,
+                stefan_number=STE_CRIT,
+                tau=TAU_CRIT,
+                front_fraction=0.25,
+                sample_fractions=(1.0,),
+                energy_audit=False,
             )
             errors.append(res["final"]["front_rel_error"])
 
@@ -319,8 +340,13 @@ class TestFCriteriaAcceptance:
     def test_F6_artifacts_structure(self):
         """F6: Required artifact data structure is valid."""
         res = run_planar_stefan(
-            mode="freezing", nx=100, stefan_number=STE_CRIT, tau=TAU_CRIT,
-            front_fraction=0.25, sample_fractions=(1.0,), energy_audit=False,
+            mode="freezing",
+            nx=100,
+            stefan_number=STE_CRIT,
+            tau=TAU_CRIT,
+            front_fraction=0.25,
+            sample_fractions=(1.0,),
+            energy_audit=False,
         )
         assert "series" in res and len(res["series"]) >= 1
         assert "profile" in res
@@ -335,8 +361,9 @@ class TestFCriteriaAcceptance:
 # ---------------------------------------------------------------------------
 def test_neumann_similarity_front_velocity():
     """Front velocity matches finite differences."""
-    ex = NeumannSimilarity(stefan_number=0.5, alpha=ALPHA, side="solid",
-                           cp=1.0, latent=1.0, t_freeze=0.0)
+    ex = NeumannSimilarity(
+        stefan_number=0.5, alpha=ALPHA, side="solid", cp=1.0, latent=1.0, t_freeze=0.0
+    )
     t = 5000.0
     dt = 1.0
     v_analytical = ex.front_velocity(t)
@@ -348,7 +375,8 @@ def test_stefan_number_physical_meaning():
     """Ste = c*DeltaT/L: ratio of sensible to latent heat."""
     ste = 0.5
     cp, latent = 1.0, 1.0
-    ex = NeumannSimilarity(stefan_number=ste, alpha=ALPHA, side="solid",
-                           cp=cp, latent=latent, t_freeze=0.0)
+    ex = NeumannSimilarity(
+        stefan_number=ste, alpha=ALPHA, side="solid", cp=cp, latent=latent, t_freeze=0.0
+    )
     assert ex.dT == pytest.approx(0.5, rel=1e-12)
     assert ex.boundary_temperature == pytest.approx(-0.5, rel=1e-12)

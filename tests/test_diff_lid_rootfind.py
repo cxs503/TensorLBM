@@ -63,9 +63,7 @@ def _flat_quadratic(x: float) -> tuple[float, float]:
 
 @pytest.mark.parametrize("method", ["illinois", "secant"])
 def test_quadratic_root_machine_precision(method: str) -> None:
-    res = solve_stationary_1d(
-        _quadratic, 1.0, method=method, bracket=(0.0, 1.0), max_iter=50
-    )
+    res = solve_stationary_1d(_quadratic, 1.0, method=method, bracket=(0.0, 1.0), max_iter=50)
     assert res["status"] == "converged"
     assert res["x"] == pytest.approx(0.3, abs=1e-8)
     assert res["value"] < 1e-16
@@ -76,9 +74,7 @@ def test_quadratic_root_machine_precision(method: str) -> None:
 @pytest.mark.parametrize("method", ["illinois", "secant"])
 def test_flat_valley_solved_in_few_evals(method: str) -> None:
     """The failure mode of round 1: curvature ~1e-8, first-order stalls."""
-    res = solve_stationary_1d(
-        _flat_quadratic, 0.8, method=method, bracket=(0.1, 0.9), max_iter=20
-    )
+    res = solve_stationary_1d(_flat_quadratic, 0.8, method=method, bracket=(0.1, 0.9), max_iter=20)
     assert abs(res["x"] - 0.3) < 1e-6
     assert res["n_evals"] <= 8
 

@@ -42,7 +42,9 @@ def test_critical_density_ratio_and_optimal_relaxation():
     assert model.critical_density_ratio_explicit(1.0) == pytest.approx(0.5, rel=1e-12)
     assert model.critical_density_ratio_explicit(0.5) == pytest.approx(0.25, rel=1e-12)
     # the optimal relaxation annihilates the error in one pass
-    assert model.rho_dd_explicit(model.optimal_relaxation_explicit()) == pytest.approx(0.0, abs=1e-12)
+    assert model.rho_dd_explicit(model.optimal_relaxation_explicit()) == pytest.approx(
+        0.0, abs=1e-12
+    )
 
 
 @pytest.mark.parametrize("ratio", [0.1, 0.25, 0.5, 1.0, 2.0, 4.0])
@@ -60,8 +62,14 @@ def test_measured_subiteration_rate_matches_analytic_within_5pct(ratio):
     model = fps.AddedMassPistonModel(rho_f=1.0, rho_s=ratio)
     omega = 1.0
     _, rep = fps.solve_piston_step_subiterations(
-        model, m_s=1.0, dt=1.0, f_ext=1.0, scheme="fixed",
-        omega=omega, tol=1e-14, max_iter=25,
+        model,
+        m_s=1.0,
+        dt=1.0,
+        f_ext=1.0,
+        scheme="fixed",
+        omega=omega,
+        tol=1e-14,
+        max_iter=25,
     )
     hist = np.asarray(rep.residual_history, dtype=float)
     ratios = hist[1:] / hist[:-1]
@@ -94,8 +102,14 @@ def test_negative_control_subiteration_fixed_relaxation_diverges():
     """D2: constant relaxation cannot converge the loop at chi = 10."""
     model = fps.AddedMassPistonModel(rho_f=1.0, rho_s=0.1)
     _, rep = fps.solve_piston_step_subiterations(
-        model, m_s=1.0, dt=1.0, f_ext=1.0, scheme="fixed", omega=1.0,
-        tol=1e-6, max_iter=20,
+        model,
+        m_s=1.0,
+        dt=1.0,
+        f_ext=1.0,
+        scheme="fixed",
+        omega=1.0,
+        tol=1e-6,
+        max_iter=20,
     )
     assert rep.converged is False
     hist = np.asarray(rep.residual_history)
@@ -107,7 +121,13 @@ def test_iqn_ils_converges_within_20_subiterations(ratio):
     """D2: IQN-ILS (5-vector history) reaches 1e-6 in <= 20 sub-iterations."""
     model = fps.AddedMassPistonModel(rho_f=1.0, rho_s=ratio)
     _, rep = fps.solve_piston_step_subiterations(
-        model, m_s=1.0, dt=1.0, f_ext=1.0, scheme="iqn_ils", max_iter=20, tol=1e-6,
+        model,
+        m_s=1.0,
+        dt=1.0,
+        f_ext=1.0,
+        scheme="iqn_ils",
+        max_iter=20,
+        tol=1e-6,
     )
     assert rep.converged is True
     assert rep.n_iterations <= 20
@@ -118,7 +138,13 @@ def test_iqn_ils_converges_within_20_subiterations(ratio):
 def test_aitken_stabilises_light_bodies(ratio):
     model = fps.AddedMassPistonModel(rho_f=1.0, rho_s=ratio)
     _, rep = fps.solve_piston_step_subiterations(
-        model, m_s=1.0, dt=1.0, f_ext=1.0, scheme="aitken", max_iter=20, tol=1e-6,
+        model,
+        m_s=1.0,
+        dt=1.0,
+        f_ext=1.0,
+        scheme="aitken",
+        max_iter=20,
+        tol=1e-6,
     )
     assert rep.converged is True
     assert rep.final_residual <= 1e-6
@@ -143,8 +169,11 @@ def test_structural_free_decay_matches_verified_benchmark():
     reference = json.loads(VERIFIED.read_text())
     coarse = next(c for c in reference["cases"] if c["level"] == "coarse")
     mine = fps.structural_free_decay_frequency(
-        m_eff=coarse["m_eff"], stiffness=coarse["stiffness"], dt=coarse["dt"],
-        n_periods=16, amplitude=coarse["amplitude"],
+        m_eff=coarse["m_eff"],
+        stiffness=coarse["stiffness"],
+        dt=coarse["dt"],
+        n_periods=16,
+        amplitude=coarse["amplitude"],
     )
     assert _rel(mine["omega_meas"], coarse["omega_meas"]) <= 0.05
     assert _rel(mine["omega_meas"], coarse["omega_n_analytic"]) <= 0.05
