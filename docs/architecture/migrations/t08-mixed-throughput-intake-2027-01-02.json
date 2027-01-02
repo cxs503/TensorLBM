@@ -108,7 +108,8 @@
       0.7,
       2.5
     ],
-    "gate": true
+    "gate": true,
+    "cpu_model": "not_recorded"
   },
   "local_test": {
     "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m pytest -q tests/test_theme-siteadapt-0102-0620-12_t08_mixed_throughput_gate.py",
@@ -441,7 +442,55 @@
         ],
         "mode": "runtime_default"
       }
-    ]
+    ],
+    "updated_candidate_pytest": {
+      "candidate": "aa665a8d677f124f5ea52cd1c4bd7010bf8fb831",
+      "thread_configuration": "Runtime default, with OMP_NUM_THREADS and MKL_NUM_THREADS unset.",
+      "tests_passed": 5,
+      "tests_failed": 0,
+      "receipt": {
+        "task_key": "theme-siteadapt-0102-0620-12",
+        "kind": "t08-mixed-throughput-comparison-table",
+        "generated_utc": "2027-01-02T07:17:17Z",
+        "config": {
+          "grid_size": 16,
+          "steps": 20,
+          "device": "cpu",
+          "flop_per_cell": 1261,
+          "warmup_steps": 5
+        },
+        "arms": {
+          "fp64": {
+            "status": "ok",
+            "throughput_gflops": 0.016182224187980782,
+            "steps_per_sec": 3.1330200849672845,
+            "elapsed_s": 6.38361691198952
+          },
+          "bf16": {
+            "status": "ok",
+            "throughput_gflops": 0.02566942400433155,
+            "steps_per_sec": 4.969824916580101,
+            "elapsed_s": 4.0242866369953845
+          }
+        },
+        "comparison": {
+          "fp64_gflops": 0.016182224187980782,
+          "bf16_gflops": 0.02566942400433155,
+          "fp64_steps_per_sec": 3.1330200849672845,
+          "bf16_steps_per_sec": 4.969824916580101,
+          "bf16_over_fp64_ratio": 1.5862729193553817
+        },
+        "gate": {
+          "ratio_band": [
+            0.7,
+            2.5
+          ],
+          "band_is_predeclared": true,
+          "band_is_sanity_not_promise": true,
+          "pass": true
+        }
+      }
+    }
   },
   "disposition": "The measured ratio depends on execution conditions. The original band and test stay in force. Verify the actual GitHub run and compare repeatability under a documented CPU profile before drawing a throughput conclusion.",
   "scientific_acceptance": "not_evaluated"
