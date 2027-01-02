@@ -25,53 +25,11 @@ Hull parameters only: r_over_l, l_over_d_mult, nose_len_mult, stern_len_mult.
 
 from __future__ import annotations
 
-import datetime
 import json
-import os
-import sys
-import types
 from pathlib import Path
-
-# Patch datetime.UTC for Python 3.10 compatibility
-if not hasattr(datetime, "UTC"):
-    datetime.UTC = datetime.timezone.utc
-
-# --------------------------------------------------------------------------- #
-# Mock einops before any tensorlbm import (einops.layers.torch missing in container)
-# --------------------------------------------------------------------------- #
-if "einops" not in sys.modules:
-    _einops = types.ModuleType("einops")
-    _einops.rearrange = lambda *args, **kwargs: args[0]
-    _einops.repeat = lambda *args, **kwargs: args[0]
-    _einops.layers = types.ModuleType("einops.layers")
-    _einops.layers.torch = types.ModuleType("einops.layers.torch")
-
-    class _Rearrange:
-        def __init__(self, *args, **kwargs):
-            pass
-
-    _einops.layers.torch.Rearrange = _Rearrange
-    sys.modules["einops"] = _einops
-    sys.modules["einops.layers"] = _einops.layers
-    sys.modules["einops.layers.torch"] = _einops.layers.torch
 
 import pytest
 import torch
-
-# Enable BF16 on CPU for mixed-precision AD testing
-os.environ["TENSORLBM_BF16_CPU"] = "1"
-
-# Define DIFF_PARAM_NAMES locally to avoid importing tensorlbm.diff_voxelize
-# which pulls in einops (missing in remote env)
-DIFF_PARAM_NAMES = (
-    "r_over_l",
-    "sail_scale",
-    "fin_scale",
-    "l_over_d_mult",
-    "nose_len_mult",
-    "stern_len_mult",
-    "sail_x_mult",
-)
 
 from tensorlbm.suboff_ad import (
     SuboffAdConfig,
@@ -176,17 +134,17 @@ class TestMixedPrecisionAD:
     def all_results(self) -> dict:
         """Run all configurations once and cache results."""
         results = {}
-        for bp in BACKWARD_PRECISIONS:
-            for steps in STEPS:
-                results[(bp, steps)] = _run_one(bp, steps)
+        with pytest.MonkeyPatch.context() as env:
+            env.setenv("TENSORLBM_BF16_CPU", "1")
+            for bp in BACKWARD_PRECISIONS:
+                for steps in STEPS:
+                    results[(bp, steps)] = _run_one(bp, steps)
         return results
 
     def test_gradient_finite_all_modes(self, all_results: dict) -> None:
         """All backward_precision modes produce finite hull gradients."""
         for (bp, steps), result in all_results.items():
-            assert result["finite"], (
-                f"{bp} @ {steps} steps: non-finite hull gradient detected"
-            )
+            assert result["finite"], f"{bp} @ {steps} steps: non-finite hull gradient detected"
 
     def test_gradient_error_vs_baseline_same_steps(self, all_results: dict) -> None:
         """Gradient error vs fp64 baseline at same step count; bf16 <= 5e-2 @ 16 steps."""
@@ -230,8 +188,8 @@ class TestMixedPrecisionAD:
         # Allow for numerical noise in bf16 accumulation
         for i in range(1, len(errors)):
             assert errors[i] >= errors[i - 1] * 0.2, (
-                f"bf16 hull gradient error decreased significantly from {STEPS[i-1]} to "
-                f"{STEPS[i]} steps: {errors[i-1]:.3e} -> {errors[i]:.3e}"
+                f"bf16 hull gradient error decreased significantly from {STEPS[i - 1]} to "
+                f"{STEPS[i]} steps: {errors[i - 1]:.3e} -> {errors[i]:.3e}"
             )
 
     def test_cd_error_vs_baseline_same_steps(self, all_results: dict) -> None:
@@ -245,8 +203,7 @@ class TestMixedPrecisionAD:
                 tol = CD_ERROR_TOL_BF16 if bp == "bfloat16" else CD_ERROR_TOL_FP32
                 cd_err = _rel(result["cd"], baseline_cd)
                 assert cd_err <= tol, (
-                    f"{bp} @ {steps} steps: CD rel error {cd_err:.3e} "
-                    f"exceeds tolerance {tol:.3e}"
+                    f"{bp} @ {steps} steps: CD rel error {cd_err:.3e} exceeds tolerance {tol:.3e}"
                 )
 
     def test_precision_ordering(self, all_results: dict) -> None:
@@ -303,12 +260,12 @@ class TestMixedPrecisionAD:
 
     def test_bf16_gradient_error_bound_regression(self, all_results: dict) -> None:
         """Regression guard: bf16 max hull gradient error must stay below 15%.
-        
+
         Historical data (L=8, RE=1000, seed=42):
         - 4 steps: 2.54% (r_over_l dominated)
         - 8 steps: 10.99% (r_over_l dominated, worst case)
         - 16 steps: 3.12% (r_over_l dominated)
-        
+
         The 8-step case is the worst due to specific numerical interactions
         in the backward pass, not monotonic accumulation.
         """

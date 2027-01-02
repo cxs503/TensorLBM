@@ -217,5 +217,13 @@
     "partial_coverage_log": "The superseded job stopped at 13% with 53 failing nodes and 3 setup errors already printed; it has no complete-suite count. Other checks retain their original criteria.",
     "independent_archive_blocker": "Clean-checkout m15215 audit trips the three setup errors because its historical audit_metrics.json is missing. Existing SQL and acceptance checks are preserved.",
     "targeted_tests_passed": 22
+  },
+  "config_test_isolation": {
+    "failing_module": "tests/test_config_io.py",
+    "cause_module": "tests/test_theme_adapp_1231_1149_48_mixed_ad_error_bounds.py",
+    "observed_job": "https://github.com/cxs503/TensorLBM/actions/runs/53279563212/job/164998908432",
+    "before": "Co-collecting both modules reproduced 18 config failures with an unexpected bf16_cpu keyword derived from a global TENSORLBM_BF16_CPU assignment.",
+    "change": "Use the actual CPU BF16 environment flag only around the mixed-precision runs and restore it after the fixture. Remove the import-time einops substitute. The rollout helper, all assertions and numerical tolerances are identical by AST comparison.",
+    "after": "31 tests passed across the YAML/TOML config cases and the real CPU mixed-precision AD cases with the repository dependency environment."
   }
 }
