@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "observed_main": "2a4bb4605fd38e32fd17b6eb953d1b99ea7e8331",
+  "observed_main_tree": "b11a0e2b063b718b0a0ccb68b16645703aa97106",
+  "prepared_parent": "0c8219e031a943c083fabcf9ceb00f78525061bf",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "prereg",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "script_files_before": 50,
+  "script_files_after": 49,
+  "runner": {
+    "old_path": "scripts/xval_m17678_tclb_cac_h_population.py",
+    "new_path": "benchmarks/cross_validation/cac_h_population_history/xval_m17678_tclb_cac_h_population.py",
+    "mode": "100644",
+    "original_git_blob": "d158dd2890f4b2f654d3f1219099f527856df6c5",
+    "original_bytes": 39399,
+    "original_sha256": "da498f285f7ac4ebcc3f83206d9efde348e7bf0e9e706881b3fe78048d276259",
+    "candidate_sha256": "1cd4fddf8fd4dfd91a164358917aebbe012a2ac8fad5656ee08bb7d1ab879785",
+    "byte_identical": false
+  },
+  "path_and_format_proof": "Reversing the working-directory anchors and command text recovers the original complete runner AST. Ruff formatting made no executable changes.",
+  "docstring_and_published_report": [
+    {
+      "old_path": "docs/XVAL_M17678_TCLB_CONSERVATIVE_AC_H_POPULATION.md",
+      "new_path": "docs/XVAL_M17678_TCLB_CONSERVATIVE_AC_H_POPULATION.md",
+      "mode": "100644",
+      "original_git_blob": "3d9e6cb0a2c40df5acedea927345edce39047cca",
+      "original_bytes": 13971,
+      "original_sha256": "5e71a7664b90d511d3e32785eacea263133b8478f97acd9c7912a79772639052",
+      "candidate_sha256": "34339fdf42fd0b5a3443602f2b30473fdb76ae3649149b126791f6f984b1f3f7",
+      "byte_identical": false
+    },
+    {
+      "old_path": "src/tensorlbm/phasefield/cac_h_population.py",
+      "new_path": "src/tensorlbm/phasefield/cac_h_population.py",
+      "mode": "100644",
+      "original_git_blob": "7f6d0ebb25bb8af0f72e3efdab0b7e71652c71dd",
+      "original_bytes": 17878,
+      "original_sha256": "0ebc4f550b4beffd1f8ae99575c31c681bfee8808c8874975a5a8efadc89edaa",
+      "candidate_sha256": "b93a6d75bc3756fd45be24fcc0da10189aac7769e150596ca4213c5494db1371",
+      "byte_identical": false
+    }
+  ],
+  "solver_source_proof": "One documentation reference changed. The executable source AST matches main exactly.",
+  "preserved_historical_assets": [
+    {
+      "old_path": "docs/XVAL_M17678_PREREG.md",
+      "new_path": "docs/XVAL_M17678_PREREG.md",
+      "mode": "100644",
+      "original_git_blob": "6ffef63db2570deeb87264a7d8d38949f4fa135f",
+      "original_bytes": 7858,
+      "original_sha256": "d289650af8f83adb40320e80cd4353bfe69a7e9eaff71acd6258d132bdc7b8dd",
+      "candidate_sha256": "d289650af8f83adb40320e80cd4353bfe69a7e9eaff71acd6258d132bdc7b8dd",
+      "byte_identical": true
+    },
+    {
+      "old_path": "docs/board_audit/m17746/AUDIT_m17678.md",
+      "new_path": "docs/board_audit/m17746/AUDIT_m17678.md",
+      "mode": "100644",
+      "original_git_blob": "373b3cf9a004ee70bfc6bfb186a61e756cabaee4",
+      "original_bytes": 13673,
+      "original_sha256": "ac1c2c010147311f9501d1ea753b52c55dc6491b039d1966826de30905e0b511",
+      "candidate_sha256": "ac1c2c010147311f9501d1ea753b52c55dc6491b039d1966826de30905e0b511",
+      "byte_identical": true
+    },
+    {
+      "old_path": "development/audit/m17746/verdict_m17746.sql",
+      "new_path": "development/audit/m17746/verdict_m17746.sql",
+      "mode": "100644",
+      "original_git_blob": "142886b7fe8f687c19e130c7f92e24e1684ff806",
+      "original_bytes": 9490,
+      "original_sha256": "a3e7f006802b2a3be915d92da19a5e5088546cb7d3678364fe8041197e8b2823",
+      "candidate_sha256": "a3e7f006802b2a3be915d92da19a5e5088546cb7d3678364fe8041197e8b2823",
+      "byte_identical": true
+    }
+  ],
+  "compatibility": {
+    "current_command": "TCLB_ROOT=/path/to/TCLB python benchmarks/cross_validation/cac_h_population_history/xval_m17678_tclb_cac_h_population.py --out outputs/m17678",
+    "original_url": "https://github.com/cxs503/TensorLBM/blob/2a4bb4605fd38e32fd17b6eb953d1b99ea7e8331/scripts/xval_m17678_tclb_cac_h_population.py",
+    "stable_report": "docs/XVAL_M17678_TCLB_CONSERVATIVE_AC_H_POPULATION.md",
+    "original_default_output": "artifacts/xval_m17678/",
+    "dependencies": [
+      "Python",
+      "PyTorch",
+      "Matplotlib",
+      "SymPy",
+      "CFD-GO/TCLB reference source"
+    ],
+    "untouched_audit_path": "scripts/board_audit_m17746.py cites the original path inside a historical external worktree."
+  },
+  "reference": {
+    "repository": "CFD-GO/TCLB",
+    "commit": "ded67cd768cf7e727bd078af139e3ec7895076e5",
+    "files": [
+      {
+        "path": "models/multiphase/d3q27_pf_velocity/Dynamics.c.Rt",
+        "sha256": "bf7759c7de0d70919f3fc64615ba36a228f3e90f5c98f7299b875b90e697fd00",
+        "bytes": 30138,
+        "historical_report_sha256_prefix": "bf7759c7de0d7091"
+      },
+      {
+        "path": "models/multiphase/d3q27_pf_velocity/Dynamics.R",
+        "sha256": "0067a510b7cc625770332bcb5f3d803fb360042b5a70fa635e16d3c336bd45b7",
+        "bytes": 18597,
+        "historical_report_sha256_prefix": "0067a510b7cc6257"
+      },
+      {
+        "path": "models/multiphase/d3q27_pf_velocity/model.R",
+        "sha256": "c8a220a943555013170872db99f3e04dab3feceacaad888472154c1aa91f36f7",
+        "bytes": 5236,
+        "historical_report_sha256_prefix": null
+      },
+      {
+        "path": "src/lib/lattice.R",
+        "sha256": "4a9902c76dd5424e46b63403e7139e57ac9aa3c5f192ccd98871f80bbbb6560a",
+        "bytes": 4426,
+        "historical_report_sha256_prefix": null
+      }
+    ],
+    "scope": "Read-only upstream source. Two historical published SHA-256 prefixes match. Two current full hashes are pinned without an original JSON to compare."
+  },
+  "local_verification": {
+    "command_help": "Original and relocated help outputs are byte-identical.",
+    "original_structural_payload_sha256": "1c14abe7f27390a126c0c3090e0b40d260ecb2be2ed2ed08223dba2df64fd822",
+    "candidate_structural_payload_sha256": "c3fbd3d8e4f21c58c54b8c500135bcbd6fd21237acfaf1f1f4e1f2db76150e45",
+    "normalized_structural_payload_sha256": "4165153a94905f0c15aa2c707a5f75fb0dc0c3af1db336483cdd82d4a6a5df44",
+    "payload_comparison": "All fields match after verifying that the one differently ordered SymPy residual string is algebraically equal. All measured metrics were identical.",
+    "known_unmet_checks": {
+      "P2_x_gradient_relative_error": 1.4281160455735655,
+      "P2_z_gradient_relative_error": 1.4247274467943771,
+      "P9a_one_step_relative_error": 0.2576796459661726,
+      "scope": "Retained diagnostic failures. Equal pre/post relocation output verifies compatibility."
+    },
+    "targeted_tests": {
+      "command": "PYTHONPATH=src python -m pytest -q tests/test_xval_m17678_cac_h_population.py",
+      "passed": 3
+    }
+  },
+  "missing_original_archive": {
+    "prefix": "artifacts/xval_m17678/",
+    "inspected_git_refs": {
+      "main": "2a4bb4605fd38e32fd17b6eb953d1b99ea7e8331",
+      "mission": "99ec41bbbb2a9b7493f4361b43fb058995474cd7",
+      "board_audit": "802cfb9ac6507f572569f47e9405175f10d5b0ae"
+    }
+  },
+  "retained_roots": {
+    "scripts": "Published compatibility entry points and original runtime inputs remain under review.",
+    "models": "Published SUBOFF checkpoint compatibility still needs original field snapshots."
+  },
+  "current_scientific_acceptance": "not_evaluated"
+}

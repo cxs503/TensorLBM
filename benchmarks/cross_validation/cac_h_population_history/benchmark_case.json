@@ -1,0 +1,38 @@
+{
+  "scope": "Historical m17678 conservative Allen-Cahn h-population comparison and m17746 board audit. The structural parser and operator comparison were exercised at a pinned TCLB revision after moving the runner. Full scientific replay and the audit worktree inputs remain open.",
+  "criteria": {
+    "original_report_relative_error_target_lt": 0.15,
+    "current_acceptance": "not_evaluated",
+    "scope": "Historical thresholds and withheld board verdict are retained."
+  },
+  "source": [
+    "benchmarks/cross_validation/cac_h_population_history/xval_m17678_tclb_cac_h_population.py",
+    "src/tensorlbm/phasefield/cac_h_population.py",
+    "tests/test_xval_m17678_cac_h_population.py"
+  ],
+  "config": [
+    "docs/XVAL_M17678_PREREG.md"
+  ],
+  "documentation": [
+    "benchmarks/cross_validation/cac_h_population_history/README.md",
+    "docs/XVAL_M17678_TCLB_CONSERVATIVE_AC_H_POPULATION.md",
+    "docs/board_audit/m17746/AUDIT_m17678.md"
+  ],
+  "reference_files": [],
+  "results": [],
+  "evidence": [
+    "development/audit/m17746/verdict_m17746.sql",
+    "docs/architecture/migrations/m17678-cac-h-population-runner-2027-01-02.json"
+  ],
+  "historical_evidence_gap": {
+    "reason": "Original generated results and figures are absent from main and the mission and audit branches inspected.",
+    "missing_original_results": [
+      "artifacts/xval_m17678/xval_tclb_cac_h_population.json",
+      "artifacts/xval_m17678/curves.json",
+      "artifacts/xval_m17678/fig1_static2d_profile_mass.png",
+      "artifacts/xval_m17678/fig2_advection_cut.png",
+      "artifacts/xval_m17678/fig3_sensitivity.png",
+      "artifacts/xval_m17678/fig4_static3d_sphere.png"
+    ]
+  }
+}
