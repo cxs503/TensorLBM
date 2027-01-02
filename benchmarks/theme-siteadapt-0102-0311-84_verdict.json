@@ -1,0 +1,66 @@
+{
+  "task_key": "theme-siteadapt-0102-0311-84",
+  "subject": "m38078 T03 bf16 equilibrium-GEMM BGK collision bound (PR#4791, 74c3fe22b)",
+  "lattice": "D3Q19",
+  "taus": [
+    0.6,
+    0.8,
+    1.0,
+    1.5
+  ],
+  "bound": 0.02,
+  "m38078_declared_worst": 0.0128,
+  "arms": [
+    {
+      "arm": "A_gauss_g6",
+      "seed": 7,
+      "grid": 6,
+      "n_trials": 25,
+      "perturb": "gauss",
+      "per_tau_worst_rel_err": {
+        "0.6": 0.012822651521479196,
+        "0.8": 0.009616124303855859,
+        "1.0": 0.00767303476035723,
+        "1.5": 0.005058941370568703
+      },
+      "arm_worst_rel_err": 0.012822651521479196,
+      "within_bound": true
+    },
+    {
+      "arm": "B_gauss_g12",
+      "seed": 12345,
+      "grid": 12,
+      "n_trials": 30,
+      "perturb": "gauss",
+      "per_tau_worst_rel_err": {
+        "0.6": 0.013169615330801342,
+        "0.8": 0.009938695047787499,
+        "1.0": 0.00782649548589243,
+        "1.5": 0.005042247854007285
+      },
+      "arm_worst_rel_err": 0.013169615330801342,
+      "within_bound": true
+    },
+    {
+      "arm": "C_uniform_g10",
+      "seed": 999,
+      "grid": 10,
+      "n_trials": 35,
+      "perturb": "uniform",
+      "per_tau_worst_rel_err": {
+        "0.6": 0.012858221484735801,
+        "0.8": 0.009660353168115433,
+        "1.0": 0.007706365292367033,
+        "1.5": 0.005119663097478379
+      },
+      "arm_worst_rel_err": 0.012858221484735801,
+      "within_bound": true
+    }
+  ],
+  "overall_worst_rel_err": 0.013169615330801342,
+  "all_within_bound": true,
+  "tightness_gt_half_bound": true,
+  "magnitude_consistent_3x": true,
+  "verdict": "PASS",
+  "note": "zero-shared: independent seeds/grids/trials/perturbations; only production collide_bgk_gemm / collide_bgk_gemm_mixed called"
+}
