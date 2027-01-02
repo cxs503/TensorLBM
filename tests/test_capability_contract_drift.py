@@ -69,7 +69,7 @@ EXPECTED_CELLS = {
     "sixdof": 2,
     "acoustics": 20,
     "physics": 45,
-    "amr": 75,
+    "amr": 90,  # Six refinement paths × three lattices × five physics combinations.
     "advanced_collision": 14,
 }
 

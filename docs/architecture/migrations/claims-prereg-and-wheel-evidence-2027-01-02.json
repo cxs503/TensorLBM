@@ -199,5 +199,23 @@
     "gemm_relative_error": 0.0,
     "one_step_relative_mass_drift": 0.0,
     "c7": "Fault injection was excluded from this run. Native LoongArch and no-LAPACK operation remain unverified on this head."
+  },
+  "capability_gate_recovery": {
+    "failed_node": "tests/test_capability_contract_drift.py::test_every_audited_contract_contributes_claims",
+    "observed_job": "https://github.com/cxs503/TensorLBM/actions/runs/53279563212/job/164998908432",
+    "introduced_contract_path": "nested_shell",
+    "contract_pull_request": 3981,
+    "contract_merge_commit": "75b858883be6a1254d7a3cdd8481bafd1357f2e2",
+    "old_expected_amr_cells": 75,
+    "checked_amr_cells": {
+      "refinement_paths": 6,
+      "lattices": 3,
+      "physics_combinations": 5,
+      "total": 90
+    },
+    "change": "Update the stale count in the completeness test. The real auditor found no unresolved entries, and all 90 static AMR cells remain withheld.",
+    "partial_coverage_log": "The superseded job stopped at 13% with 53 failing nodes and 3 setup errors already printed; it has no complete-suite count. Other checks retain their original criteria.",
+    "independent_archive_blocker": "Clean-checkout m15215 audit trips the three setup errors because its historical audit_metrics.json is missing. Existing SQL and acceptance checks are preserved.",
+    "targeted_tests_passed": 22
   }
 }
