@@ -1,0 +1,42 @@
+{
+  "task_key": "theme-siteadapt-0102-0620-12",
+  "kind": "t08-mixed-throughput-comparison-table",
+  "generated_utc": "2027-01-02T06:38:25Z",
+  "config": {
+    "grid_size": 16,
+    "steps": 50,
+    "device": "cpu",
+    "flop_per_cell": 1261,
+    "warmup_steps": 5
+  },
+  "arms": {
+    "fp64": {
+      "status": "ok",
+      "throughput_gflops": 0.3869801246762709,
+      "steps_per_sec": 74.92273552818612,
+      "elapsed_s": 0.6673541702330112
+    },
+    "bf16": {
+      "status": "ok",
+      "throughput_gflops": 0.5872841961663344,
+      "steps_per_sec": 113.70335503939056,
+      "elapsed_s": 0.43974076211452484
+    }
+  },
+  "comparison": {
+    "fp64_gflops": 0.3869801246762709,
+    "bf16_gflops": 0.5872841961663344,
+    "fp64_steps_per_sec": 74.92273552818612,
+    "bf16_steps_per_sec": 113.70335503939056,
+    "bf16_over_fp64_ratio": 1.5176081631004392
+  },
+  "gate": {
+    "ratio_band": [
+      0.7,
+      2.5
+    ],
+    "band_is_predeclared": true,
+    "band_is_sanity_not_promise": true,
+    "pass": true
+  }
+}
