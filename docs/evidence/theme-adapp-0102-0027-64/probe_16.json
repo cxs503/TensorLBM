@@ -1,0 +1,169 @@
+{
+  "fit": null,
+  "task_key": "theme-adapp-0102-0027-64",
+  "scenario": "infra-for:suboff",
+  "serves": "pending-card (SUBOFF drag anchor: turbulence/SGS model-coefficient calibration readiness)",
+  "config": {
+    "dtype": "float64",
+    "collision": "cumulant",
+    "solver_step": "differentiable_step_gemm",
+    "h_rel": 0.001,
+    "rel_tol": 0.0001,
+    "L": 12.0,
+    "steps": [
+      16
+    ],
+    "cs_values": [
+      0.05,
+      0.1
+    ]
+  },
+  "rows": [
+    {
+      "L": 12.0,
+      "n_steps": 16,
+      "C_s": 0.05,
+      "fd_step_h": 5e-05,
+      "cd_base": 13.83428307318727,
+      "cd_plus": 13.834288162049205,
+      "cd_minus": 13.834277989392954,
+      "dcd_dcs_ad": 0.10172656267890495,
+      "dcd_dcs_fd": 0.1017265625158359,
+      "rel_err": 1.6030135488928453e-09,
+      "sign_match": true,
+      "nonzero": true,
+      "admissible": true,
+      "ad_wall_s": 14.560961820185184,
+      "fd_wall_s": 7.954905711114407,
+      "tau": 0.50216,
+      "grid": [
+        25,
+        25,
+        72
+      ],
+      "gate_ok": true
+    },
+    {
+      "L": 12.0,
+      "n_steps": 16,
+      "C_s": 0.1,
+      "fd_step_h": 0.0001,
+      "cd_base": 13.841891683610584,
+      "cd_plus": 13.841911927883848,
+      "cd_minus": 13.841871459278465,
+      "dcd_dcs_ad": 0.20234302835292858,
+      "dcd_dcs_fd": 0.2023430269115778,
+      "rel_err": 7.123303434049135e-09,
+      "sign_match": true,
+      "nonzero": true,
+      "admissible": true,
+      "ad_wall_s": 13.25988445058465,
+      "fd_wall_s": 8.138187319040298,
+      "tau": 0.50216,
+      "grid": [
+        25,
+        25,
+        72
+      ],
+      "gate_ok": true
+    }
+  ],
+  "curve": [],
+  "wall_link_audit": {
+    "entry_points": [
+      "suboff_ad.py",
+      "suboff_ad_shard.py",
+      "suboff_shape_opt.py",
+      "gemm_step.py"
+    ],
+    "closure_modules": [
+      "__init__.py",
+      "_collision_primitives.py",
+      "_lattice3d_primitives.py",
+      "antibb_wetnode.py",
+      "autograd_path.py",
+      "boundaries.py",
+      "boundaries.py",
+      "collision_d3q19_advanced.py",
+      "cumulant.py",
+      "d2q9.py",
+      "d3q19.py",
+      "d3q27.py",
+      "diff3d.py",
+      "diff_voxelize.py",
+      "drag_cond.py",
+      "fused_push_pull.py",
+      "fused_push_pull3d.py",
+      "gemm_collision.py",
+      "gemm_step.py",
+      "inference_service.py",
+      "input_contract.py",
+      "les_bptt.py",
+      "linalg_safe.py",
+      "mixed_ad.py",
+      "registry.py",
+      "small_k_gemm.py",
+      "sme_f64_gemm.py",
+      "soft_geometry.py",
+      "solver.py",
+      "solver3d.py",
+      "suboff_ad.py",
+      "suboff_ad_shard.py",
+      "suboff_cad.py",
+      "suboff_fast_cpu.py",
+      "suboff_shape_opt.py",
+      "theme_adapp_1229_2056_93_forced_step.py",
+      "theme_siteadapt_1230_0753_29_rank.py",
+      "voxelize.py"
+    ],
+    "positive_control": {
+      "root": "theme_adapp_1229_1948_43_wall_law_hardened.py",
+      "closure_size": 2,
+      "wall_symbol_hit_count": 209,
+      "detector_fires": true
+    },
+    "closure_size": 38,
+    "wall_symbol_hits": [],
+    "wall_symbol_hit_count": 0,
+    "chain_wall_symbol_modules": [],
+    "objective_wall_param_gradient_paths": 0,
+    "config_fields": [
+      "L",
+      "backward_precision",
+      "checkpoint",
+      "device",
+      "dtype",
+      "epsilon",
+      "form",
+      "init",
+      "mults",
+      "n_steps",
+      "probe_start",
+      "re",
+      "rho0",
+      "solver",
+      "u_in",
+      "wall_method",
+      "weight_mode"
+    ],
+    "config_wall_like_fields": [
+      "wall_method"
+    ],
+    "chain_differentiable_params": [
+      "r_over_l",
+      "sail_scale",
+      "fin_scale",
+      "l_over_d_mult",
+      "nose_len_mult",
+      "stern_len_mult",
+      "sail_x_mult"
+    ],
+    "note": "The differentiable drag chain wires only the geometry multipliers; the step operator exposes the cumulant SGS coefficient C_s (objective-level learnable) but no wall-law / wall-parameter symbol is reachable from the chain."
+  },
+  "verdict": {
+    "n_rows": 2,
+    "all_gate_ok": true,
+    "max_rel_err": 7.123303434049135e-09,
+    "rel_tol": 0.0001
+  }
+}

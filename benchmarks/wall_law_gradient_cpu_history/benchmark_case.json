@@ -1,11 +1,12 @@
 {
-  "scope": "Archived wall-law derivative comparison; no physical drag validation.",
+  "scope": "Archived wall-law derivative comparison; no physical drag validation. T11 exercises local wall-law derivatives with a canonical tensorlbm import. It does not establish a wall-parameter gradient of the SUBOFF drag objective.",
   "criteria": {
     "current_acceptance": "not_evaluated"
   },
   "source": [
     "tools/theme_adapp_1229_1609_68_wall_law_grad_probe.py",
-    "tests/test_theme_adapp_1229_1609_68_wall_law_grad_probe.py"
+    "tests/test_theme_adapp_1229_1609_68_wall_law_grad_probe.py",
+    "tests/test-theme-adapp-0101-1738-66_wall_param_ad.py"
   ],
   "config": [],
   "documentation": [
@@ -16,6 +17,7 @@
     "docs/theme_adapp_1229_1609_68/results.json"
   ],
   "evidence": [
-    "docs/theme_adapp_1229_1609_68/table.md"
+    "docs/theme_adapp_1229_1609_68/table.md",
+    "development/missions/m37998/claims/theme-adapp-0101-1738-66.md"
   ]
 }

@@ -1695,3 +1695,8 @@ preserves the original collision evidence under `docs/evidence/` and
 links the budget arithmetic to its SUBOFF audit. The T03 regression
 test leaves tracked evidence untouched, and its command accepts an
 explicit destination for a new receipt.
+
+The [wall-AD, T08 and SGS intake ledger](migrations/wall-ad-t08-and-sgs-intake-2027-01-02.json)
+records the byte-identical retirement of the new top-level mission claim,
+the canonical wall-law import, and the Benchmark links for the T08
+default-baseline fix and the archived short SGS derivative probes.
