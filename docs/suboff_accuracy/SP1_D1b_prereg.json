@@ -1,0 +1,20 @@
+{
+  "lane": "SP1-D1b",
+  "hypothesis": "The A1 arm's failure in D1 is caused by a checkpoint-restart artifact at step 1870, not by the 'fix' (fp64 + far_field_once + inlet_sponge) itself. Without stitching, the 'fix' configuration (F) should pass the gate or at least not excite the mode compared to base (B).",
+  "predicted_sign": "F (both fixes) will have lower odd/even dKE than B (base) in the late window, or at least not significantly higher. R-term (restart) will show no divergence >1e-12 relative difference.",
+  "predicted_magnitude": "Late window (last 1000 steps) odd/even dKE for F < 1e-3. R-term max relative diff < 1e-12.",
+  "distinguishing_experiment": "Run F and B as single jobs (L=30, fp64) without stitching. Compare late-window statistics. If F passes gate, A1's failure is due to restart artifact. If F fails, the fix itself is problematic.",
+  "falsification_condition": "If F fails the gate (odd/even >= 1e-3) while E (far_field_once only) passes, then the fix configuration suppresses excitation, confirming A1's failure is due to restart artifact. If F and E both pass, far_field_once does not excite at L=30 single job.",
+  "planned_runs": [
+    {"prefix": "sasp1_d1b_base", "arm": "B", "steps": 2000, "domain_L": 30, "dtype": "fp64"},
+    {"prefix": "sasp1_d1b_farfield", "arm": "E", "steps": 2000, "domain_L": 30, "dtype": "fp64"},
+    {"prefix": "sasp1_d1b_sponge", "arm": "S", "steps": 2000, "domain_L": 30, "dtype": "fp64"},
+    {"prefix": "sasp1_d1b_both", "arm": "F", "steps": 2000, "domain_L": 30, "dtype": "fp64"},
+    {"prefix": "sasp1_d1b_channel", "arm": "C", "steps": 2000, "domain_L": 30, "dtype": "fp64"},
+    {"prefix": "sasp1_d1b_farfield_fp32", "arm": "E32", "steps": 2000, "domain_L": 30, "dtype": "fp32"},
+    {"prefix": "sasp1_d1b_restart_f", "arm": "R-F", "steps": 700, "domain_L": 30, "dtype": "fp64", "note": "Checkpoint at 600, resume 600-700"},
+    {"prefix": "sasp1_d1b_restart_b", "arm": "R-B", "steps": 700, "domain_L": 30, "dtype": "fp64", "note": "Checkpoint at 600, resume 600-700"}
+  ],
+  "created_at": "2026-12-29T10:00:00Z",
+  "updates": []
+}

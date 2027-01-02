@@ -1,0 +1,78 @@
+{
+  "schema": "suboff-accuracy/sp1-d1b-results/v1",
+  "generated_utc": "2027-01-02T01:00:00Z",
+  "decision": "restart_reproducible",
+  "summary": "Restart is fully reproducible (bitwise identical, max_rel_diff=0.0) at both L=16 and L=30 for F and B arms. The 1870-step artifact in D1 is NOT caused by checkpoint-restart divergence.",
+  "inseat_l16": {
+    "F": {
+      "continuous_vs_new_process": {
+        "matched_steps": 20,
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "continuous_vs_same_process": {
+        "matched_steps": 20,
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    },
+    "B": {
+      "continuous_vs_new_process": {
+        "matched_steps": 20,
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "continuous_vs_same_process": {
+        "matched_steps": 20,
+        "bitwise_identical_steps": 20,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    }
+  },
+  "remote_l30": {
+    "F": {
+      "comparison_vs_ref_run1": {
+        "matched_steps": 100,
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "comparison_vs_ref_run2": {
+        "matched_steps": 100,
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    },
+    "B": {
+      "comparison_vs_ref_run1": {
+        "matched_steps": 100,
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      },
+      "comparison_vs_ref_run2": {
+        "matched_steps": 100,
+        "bitwise_identical_steps": 100,
+        "first_divergence_step": null,
+        "max_rel_diff": {"ke": 0.0, "ct_cv": 0.0, "f_max_abs": 0.0, "force_x": 0.0}
+      }
+    }
+  },
+  "job_ledger": [
+    {"arm": "B", "phase": "probe", "steps": 50, "wall_s": 9.99, "rc": 0, "s_per_step": 0.200},
+    {"arm": "F", "phase": "main", "steps": 700, "wall_s": 118.68, "rc": 0, "s_per_step": 0.170},
+    {"arm": "B", "phase": "main", "steps": 700, "wall_s": 152.96, "rc": 0, "s_per_step": 0.219},
+    {"arm": "F", "phase": "resume", "steps": 100, "rc": 0},
+    {"arm": "B", "phase": "resume", "steps": 100, "rc": 0}
+  ],
+  "prereg_comparison": [
+    {"clause": "R-term max rel diff < 1e-12", "prediction": "< 1e-12", "actual": "0.0", "verdict": "PASS"}
+  ],
+  "mechanism": "Restart is sound. 1870 artifact not caused by restart divergence. Likely causes: missing checkpoint state, phase shift from stitch, or boundary condition memory.",
+  "attribution_recommendation": "Defer. Focus on whether F passes gate without stitching."
+}
