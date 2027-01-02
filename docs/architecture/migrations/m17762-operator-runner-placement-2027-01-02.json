@@ -36,7 +36,8 @@
     "original_git_blob": "43ae24415a3155d6df7da2129ec7e21cf1d95fcf",
     "original_sha256": "6a3e11b5b5f9265e5de2b9ab67b079cfd489330237482f4b88a801b796577b19",
     "new_sha256": "6e628c36282f37b53292ab6f1bc7157e7a53c4d3f4ef7b31b8e5166191c8fafa",
-    "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/f64eabb90f380156fe28d5718e75aba7fd6c6a8f/scripts/xval_m17762_free_energy_ch_core.py"
+    "old_pinned_url": "https://github.com/cxs503/TensorLBM/blob/f64eabb90f380156fe28d5718e75aba7fd6c6a8f/scripts/xval_m17762_free_energy_ch_core.py",
+    "new_git_blob": "affe9ba1e8d26b8fe0454fe8142d1c7a7207f638"
   },
   "owner": "benchmarks/cross_validation/free_energy_ch_core_history/benchmark_case.json",
   "reference": {
