@@ -1,0 +1,69 @@
+{
+  "error_bound": {
+    "task_key": "theme-siteadapt-0102-1641-82",
+    "lattice": "D3Q19",
+    "taus": [
+      0.6,
+      0.8,
+      1.0,
+      1.5
+    ],
+    "n_trials": 40,
+    "seed": 20270102,
+    "perturb_std": 0.02,
+    "grid": 8,
+    "bound": 0.0025,
+    "per_tau_worst_rel_err": {
+      "0.6": 0.0015938732960243834,
+      "0.8": 0.0011961365323384376,
+      "1.0": 0.0009510292220552967,
+      "1.5": 0.0006283468914721484
+    },
+    "overall_worst_rel_err": 0.0015938732960243834,
+    "verdict": "PASS"
+  },
+  "overflow_behavior": {
+    "task_key": "theme-siteadapt-0102-1641-82",
+    "fp16_max_finite": 65504.0,
+    "rows": [
+      {
+        "amp": 1000.0,
+        "regime": "safe",
+        "fp16_nonfinite": 0,
+        "rel_err": 0.000897702020568378
+      },
+      {
+        "amp": 10000.0,
+        "regime": "safe",
+        "fp16_nonfinite": 0,
+        "rel_err": 0.0009786592547229005
+      },
+      {
+        "amp": 65000.0,
+        "regime": "overflow",
+        "fp16_nonfinite": 1634,
+        "conservative_nonfinite": 1634,
+        "rel_err": null
+      },
+      {
+        "amp": 100000.0,
+        "regime": "overflow",
+        "fp16_nonfinite": 9728,
+        "conservative_nonfinite": 9728,
+        "rel_err": null
+      }
+    ],
+    "hazard": "FP16 route silently produces inf when population amplitude exceeds the FP16 finite range; the conservative moment-restoration correction does not restore finiteness because it is itself evaluated in FP16.",
+    "verdict": "PASS"
+  },
+  "conservation": {
+    "task_key": "theme-siteadapt-0102-1641-82",
+    "steps": 100,
+    "max_per_step_moment_drift": 3.5762786865234375e-07,
+    "final_moment_drift": 3.5762786865234375e-07,
+    "step_atol": 1e-06,
+    "final_atol": 1e-05,
+    "finite": true,
+    "verdict": "PASS"
+  }
+}
