@@ -1,5 +1,5 @@
 {
-  "scope": "Historical SUBOFF throughput, geometry coefficients, reference isolation, force-history, initialization, precision and stationarity audits. Individual archived verdicts and failure evidence remain in the original reports. X354 pins the proposed Reynolds-number disclosure and the observed defect in four archived records. The patch is evidence and remains unapplied. X358 independently checks the four historical force histories. None is admissible. The X124 counts match negative ct_cv component samples, while the total-wall-force counts differ. X362 is the projected 7- and 10-FTT confirmation cost based on historical throughput readings. It has no new runtime or stationarity result.",
+  "scope": "Historical SUBOFF throughput, geometry coefficients, reference isolation, force-history, initialization, precision and stationarity audits. Individual archived verdicts and failure evidence remain in the original reports. X354 pins the proposed Reynolds-number disclosure and the observed defect in four archived records. The patch is evidence and remains unapplied. X358 independently checks the four historical force histories. None is admissible. The X124 counts match negative ct_cv component samples, while the total-wall-force counts differ. X362 is the projected 7- and 10-FTT confirmation cost based on historical throughput readings. It has no new runtime or stationarity result. X380 records a negative coarse-grid trend check at Re=300. The three archived values rise with L. The L=30 to L=40 change exceeds 2% and no reliable resolution for 2% is established. X379 reproduces a non-stationary diagnosis for four recorded histories. Its original CLI uses a private path and reports warmup and sampling separately from its stationarity boolean. This archive does not establish a minimum validated run length.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "scope": "separate archived audits; main-anchor production drag acceptance pending"
@@ -21,7 +21,9 @@
     "tools/suboff_accuracy/x354_test_re_caliber_gate.py",
     "tools/suboff_accuracy/x358_archive_stationarity_audit.py",
     "tools/suboff_accuracy/x362_confirm_budget.py",
-    "tools/suboff_accuracy/x362_test_confirm_budget.py"
+    "tools/suboff_accuracy/x362_test_confirm_budget.py",
+    "tools/suboff_accuracy/x380_staircase_convergence.py",
+    "tools/suboff_accuracy/x379_archive_stationarity.py"
   ],
   "config": [],
   "documentation": [
@@ -45,7 +47,10 @@
     "docs/suboff_accuracy/X354_re_caliber_fix.md",
     "docs/suboff_accuracy/X358_archive_stationarity_audit.md",
     "docs/suboff_accuracy/X124_archive_stationarity_extension.md",
-    "docs/suboff_accuracy/X362_confirm_budget.md"
+    "docs/suboff_accuracy/X362_confirm_budget.md",
+    "docs/suboff_accuracy/X380_staircase_convergence.md",
+    "docs/suboff_accuracy/X379_archive_stationarity.md",
+    "docs/suboff_accuracy/X379_report.md"
   ],
   "reference_files": [
     "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
@@ -68,11 +73,17 @@
     "docs/suboff_accuracy/X53_stationarity_audit.json",
     "docs/suboff_accuracy/X354_re_caliber_fix.json",
     "docs/suboff_accuracy/X358_archive_stationarity_audit.json",
-    "docs/suboff_accuracy/X362_confirm_budget.json"
+    "docs/suboff_accuracy/X362_confirm_budget.json",
+    "docs/suboff_accuracy/X380_case_L20.json",
+    "docs/suboff_accuracy/X380_case_L30.json",
+    "docs/suboff_accuracy/X380_case_L40.json",
+    "docs/suboff_accuracy/X380_staircase_convergence.json"
   ],
   "evidence": [
     "docs/suboff_accuracy/X07_validation.txt",
     "docs/suboff_accuracy/X19_x12_raw_extract.json",
-    "docs/suboff_accuracy/X354_re_caliber_fix.patch"
+    "docs/suboff_accuracy/X354_re_caliber_fix.patch",
+    "docs/suboff_accuracy/X379_S0-A1_ct_series.png",
+    "development/missions/m38146/claims/theme-suboff-0102-0800-01.md"
   ]
 }

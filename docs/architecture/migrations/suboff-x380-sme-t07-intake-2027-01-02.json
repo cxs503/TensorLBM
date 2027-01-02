@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "observed_main": "5df97f3e924657aec05281542e6677a840b508c1",
+  "observed_main_tree": "793e1a267746877c14d0f91515cc98aa36cca184",
+  "previous_candidate": "52f00183973d3e12dd27f240a75ea1f86e39048b",
+  "top_level_directories_on_main": [
+    ".github",
+    "app",
+    "benchmarks",
+    "claims",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "top_level_directories_in_candidate": [
+    ".github",
+    "app",
+    "benchmarks",
+    "development",
+    "docs",
+    "examples",
+    "models",
+    "scripts",
+    "src",
+    "tests",
+    "tools"
+  ],
+  "retired_root": "claims",
+  "root_moves": [
+    {
+      "old_path": "claims/theme-adapp-0101-2329-50.md",
+      "new_path": "development/missions/m38086/claims/theme-adapp-0101-2329-50.md",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_blob": "5aa61a9a0bc8997876059691cdb8d64fa6dc912f",
+      "original_size_bytes": 1558,
+      "original_sha256": "974147104a6b22fd4d6e44495ed2020196b74a582220c3e04b86d8e3e6578e9f",
+      "candidate_sha256": "974147104a6b22fd4d6e44495ed2020196b74a582220c3e04b86d8e3e6578e9f",
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/claims/theme-adapp-0101-2329-50.md"
+    },
+    {
+      "old_path": "claims/theme-siteadapt-0101-1606-44.md",
+      "new_path": "development/missions/m37975/claims/theme-siteadapt-0101-1606-44.md",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_blob": "188c3c43d1821930591f2c235eebc3190cae41e1",
+      "original_size_bytes": 2073,
+      "original_sha256": "f1cb4187639c4213c48914f7caefdfab5ae89c3e4c30d58b409f1e1ff3bccc49",
+      "candidate_sha256": "f1cb4187639c4213c48914f7caefdfab5ae89c3e4c30d58b409f1e1ff3bccc49",
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/claims/theme-siteadapt-0101-1606-44.md"
+    },
+    {
+      "old_path": "claims/theme-suboff-0102-0800-01.md",
+      "new_path": "development/missions/m38146/claims/theme-suboff-0102-0800-01.md",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_blob": "fe2d896ca383baa231bb40791ac3063374461f2d",
+      "original_size_bytes": 700,
+      "original_sha256": "1fd2983b98e85edc5296c6d7c5941ce662bc41a46c76655a2859183f46bff199",
+      "candidate_sha256": "1fd2983b98e85edc5296c6d7c5941ce662bc41a46c76655a2859183f46bff199",
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/claims/theme-suboff-0102-0800-01.md"
+    }
+  ],
+  "batches": [
+    {
+      "pr": 4812,
+      "mission": "m38169",
+      "case": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+      "scope": "The sign of the fitted exponent falsifies the registered positive-exponent hypothesis for these three coarse Re=300 cases. Mach number varies across the cases. The archive does not establish asymptotic convergence or a tow-tank drag result.",
+      "dependencies": [
+        "src/tensorlbm/boundaries3d.py",
+        "src/tensorlbm/control_volume_force.py",
+        "src/tensorlbm/d3q19.py",
+        "src/tensorlbm/solver3d.py",
+        "src/tensorlbm/suboff_cad.py",
+        "src/tensorlbm/suboff_fast_cpu.py"
+      ],
+      "assets": [
+        {
+          "old_path": "tools/suboff_accuracy/x380_staircase_convergence.py",
+          "new_path": "tools/suboff_accuracy/x380_staircase_convergence.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "26c5dfdb1010b9bc7d077c6bfbbe6718db9c9bdf",
+          "original_size_bytes": 9585,
+          "original_sha256": "48cb72fab4bd6663b480e3b2cb8618499030f8b40de2e0a1d5bc2d5011db4bfd",
+          "candidate_sha256": "48cb72fab4bd6663b480e3b2cb8618499030f8b40de2e0a1d5bc2d5011db4bfd",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/tools/suboff_accuracy/x380_staircase_convergence.py"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X380_staircase_convergence.md",
+          "new_path": "docs/suboff_accuracy/X380_staircase_convergence.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "315c1abb9aa497aaa19a18854c4bbcdeff0f7f8e",
+          "original_size_bytes": 4700,
+          "original_sha256": "44fa576b658dfd1f6f7ba8bf5419f7a269bb514bf3c00b92f98323ca336cfd56",
+          "candidate_sha256": "44fa576b658dfd1f6f7ba8bf5419f7a269bb514bf3c00b92f98323ca336cfd56",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/docs/suboff_accuracy/X380_staircase_convergence.md"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X380_case_L20.json",
+          "new_path": "docs/suboff_accuracy/X380_case_L20.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "c225f9d04e064d47215f001e9b48c1b33260640d",
+          "original_size_bytes": 698,
+          "original_sha256": "2f8cbc4ae3b8ec08979458b2470c02729fbdb2ab833859f7c60b7fac0f11f3df",
+          "candidate_sha256": "2f8cbc4ae3b8ec08979458b2470c02729fbdb2ab833859f7c60b7fac0f11f3df",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/docs/suboff_accuracy/X380_case_L20.json"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X380_case_L30.json",
+          "new_path": "docs/suboff_accuracy/X380_case_L30.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "abe54915bc000780f6eb5f2fbe73d371c7ffc723",
+          "original_size_bytes": 693,
+          "original_sha256": "2abdc3cc7e1f16df96279ac64bf15ecc92249e0ef9e148ea927741a437cb03d6",
+          "candidate_sha256": "2abdc3cc7e1f16df96279ac64bf15ecc92249e0ef9e148ea927741a437cb03d6",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/docs/suboff_accuracy/X380_case_L30.json"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X380_case_L40.json",
+          "new_path": "docs/suboff_accuracy/X380_case_L40.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "0c4c9e3647af44e69211f7c87c4b913469af7747",
+          "original_size_bytes": 696,
+          "original_sha256": "683558a267e8600e88d2d61c9dc3e45c3c822a23c1a4821fbab685924afae67f",
+          "candidate_sha256": "683558a267e8600e88d2d61c9dc3e45c3c822a23c1a4821fbab685924afae67f",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/docs/suboff_accuracy/X380_case_L40.json"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X380_staircase_convergence.json",
+          "new_path": "docs/suboff_accuracy/X380_staircase_convergence.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "18a07843dcd0638baf46f4cc3fcab8e8bf595152",
+          "original_size_bytes": 3142,
+          "original_sha256": "516cfbb19b6b3db74e9bc077f651eefb7985117bc581e7a3b483ea0e96ed0a66",
+          "candidate_sha256": "516cfbb19b6b3db74e9bc077f651eefb7985117bc581e7a3b483ea0e96ed0a66",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/docs/suboff_accuracy/X380_staircase_convergence.json"
+        }
+      ],
+      "local_artifact_consistency": {
+        "L": [
+          20,
+          30,
+          40
+        ],
+        "C_T": [
+          0.18675611322763033,
+          0.18883388767526468,
+          0.20667846280823174
+        ],
+        "power_law_p": -0.13842566194010222,
+        "relative_change_L30_to_L40": 0.08633979027376591,
+        "L_for_2pct": null
+      }
+    },
+    {
+      "pr": 4813,
+      "mission": "m37975",
+      "case": "benchmarks/sme_f64_gemm_cpu_history/benchmark_case.json",
+      "scope": "The published container claim records 40 passing portable tests and 44 hardware-dependent skips. Native SME correctness remains open.",
+      "dependencies": [
+        "src/tensorlbm/kernels/sme_f64_gemm.py",
+        "benchmarks/sme_f64_gemm_benchmark.py",
+        "benchmarks/theme-siteadapt-1229-2143-27_sme_f64_variants.py"
+      ],
+      "assets": [
+        {
+          "old_path": "tests/test_sme_f64_block_variants.py",
+          "new_path": "tests/test_sme_f64_block_variants.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "955ff501f0ec40726246bbb1e1a64132bfb53ec8",
+          "original_size_bytes": 9433,
+          "original_sha256": "4cc7306873de418a1bd883c2968dbc6199a63fb03eecfb201bed0ebf277e8829",
+          "candidate_sha256": "228901612769c9cdd579702ce01ca5fd9b91c8c862c982b797a8ae8e6df0718f",
+          "change": "Format the test, remove an unused import, and order imports before module-level benchmark loading.",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/tests/test_sme_f64_block_variants.py"
+        },
+        {
+          "old_path": "claims/theme-siteadapt-0101-1606-44.md",
+          "new_path": "development/missions/m37975/claims/theme-siteadapt-0101-1606-44.md",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "188c3c43d1821930591f2c235eebc3190cae41e1",
+          "original_size_bytes": 2073,
+          "original_sha256": "f1cb4187639c4213c48914f7caefdfab5ae89c3e4c30d58b409f1e1ff3bccc49",
+          "candidate_sha256": "f1cb4187639c4213c48914f7caefdfab5ae89c3e4c30d58b409f1e1ff3bccc49",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/claims/theme-siteadapt-0101-1606-44.md"
+        }
+      ]
+    },
+    {
+      "pr": 4814,
+      "mission": "m38168",
+      "case": "benchmarks/suboff_ad_micro_benchmark/benchmark_case.json",
+      "scope": "Separate recorded gradient/loss parity for K=0, 1, 2, 4, 8 and 13. Pytest writes to a temporary directory. Direct execution defaults to artifacts/ and accepts --output.",
+      "dependencies": [
+        "src/tensorlbm/suboff_ad.py",
+        "src/tensorlbm/autograd_path.py",
+        "src/tensorlbm/gemm_step.py",
+        "examples/theme-adapp-1229-1538-45_ckpt_segment.py"
+      ],
+      "assets": [
+        {
+          "old_path": "tests/test_theme-adapp-0102-0737-20_t07_segment_ckpt_verify.py",
+          "new_path": "tests/test_theme-adapp-0102-0737-20_t07_segment_ckpt_verify.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "85f6d8627d24ae9d0cb2f5b7d4344311de95cbd6",
+          "original_size_bytes": 12576,
+          "original_sha256": "92a228aef4a123ee2e6922a3e61a960f84a701518809af5072be1d96052ed049",
+          "candidate_sha256": "847afd1b59e408d8c0e5eb9d41baa67074b3be5ae04097cf183c720c4b588601",
+          "change": "Separate the result path from pytest and CLI invocation, and format the verifier.",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/tests/test_theme-adapp-0102-0737-20_t07_segment_ckpt_verify.py"
+        },
+        {
+          "old_path": "tests/test_theme-adapp-0102-0737-20_smoke.py",
+          "new_path": "tests/test_theme-adapp-0102-0737-20_smoke.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "e0b96c59da57d1e4324922bedf1034fbe4f42504",
+          "original_size_bytes": 3389,
+          "original_sha256": "644d003d4af74a727a0c8c77047bdcf337ed3d2f24dff2f530fbb9e8050157a1",
+          "candidate_sha256": "2ccf4bd576d495fa2d73000b33c4032a3ccff0b5258bef39a7df7c6d1d35f9b1",
+          "change": "Format the test and sort imports.",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/tests/test_theme-adapp-0102-0737-20_smoke.py"
+        },
+        {
+          "old_path": "docs/evidence/theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json",
+          "new_path": "docs/evidence/theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "be8489b8c1919e21e26ea9645b066cbe9af87715",
+          "original_size_bytes": 3114,
+          "original_sha256": "28e79e211d13ffd47a2b595a8ccc01016b16c72280d6ee92b00ab42276714b4d",
+          "candidate_sha256": "28e79e211d13ffd47a2b595a8ccc01016b16c72280d6ee92b00ab42276714b4d",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/5df97f3e924657aec05281542e6677a840b508c1/docs/evidence/theme-adapp-0102-0737-20_t07_segment_ckpt_verify.json"
+        }
+      ]
+    },
+    {
+      "pr": 4815,
+      "mission": "m38146",
+      "case": "benchmarks/suboff_retrospective_qualification_history/benchmark_case.json",
+      "scope": "All four original ct_cv series fail the recorded split-window stationarity check. The program reports warmup and sampling separately and does not include them in its final stationarity boolean. These rejected histories do not certify X59 gate conformance or a minimum adequate run length.",
+      "dependencies": [
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1-G0.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A1.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A3.json",
+        "benchmarks/LBM-SUBOFF-BENCH/solver_runs/S0-A5.json"
+      ],
+      "assets": [
+        {
+          "old_path": "tools/suboff_accuracy/x379_archive_stationarity.py",
+          "new_path": "tools/suboff_accuracy/x379_archive_stationarity.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "8735be028f5a10c41b61d6cb427fca2cc33c4ef3",
+          "original_size_bytes": 8076,
+          "original_sha256": "8169e454157b2f234612b7f1a47c34ff3490bed829457f083f6e5dc14874dca1",
+          "candidate_sha256": "8169e454157b2f234612b7f1a47c34ff3490bed829457f083f6e5dc14874dca1",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/tools/suboff_accuracy/x379_archive_stationarity.py"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X379_archive_stationarity.md",
+          "new_path": "docs/suboff_accuracy/X379_archive_stationarity.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "7eb44c19907ba5b2ca2326b811b1e25ccbdc4f11",
+          "original_size_bytes": 1132,
+          "original_sha256": "e0137ee79246c1160dd7831d8f539a4442efb7326378993f8606745e7e397c0a",
+          "candidate_sha256": "e0137ee79246c1160dd7831d8f539a4442efb7326378993f8606745e7e397c0a",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/docs/suboff_accuracy/X379_archive_stationarity.md"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X379_report.md",
+          "new_path": "docs/suboff_accuracy/X379_report.md",
+          "role": "documentation",
+          "git_mode": "100644",
+          "original_blob": "b31205439a812b0caf33417d7a3bdbfef0cf620a",
+          "original_size_bytes": 1791,
+          "original_sha256": "833a4371340d2ef2d0a7d562b9018c5cd772b5b609d893c8aa837fedd1afeebd",
+          "candidate_sha256": "833a4371340d2ef2d0a7d562b9018c5cd772b5b609d893c8aa837fedd1afeebd",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/docs/suboff_accuracy/X379_report.md"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X379_S0-A1_ct_series.png",
+          "new_path": "docs/suboff_accuracy/X379_S0-A1_ct_series.png",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "7944a63d924bed0bfb1516847289875414eeaf67",
+          "original_size_bytes": 28945,
+          "original_sha256": "46d76d0a7b56e0f4458d80b5a5b3c459ca3ca6a1f49476fa7c7ff760244b4095",
+          "candidate_sha256": "46d76d0a7b56e0f4458d80b5a5b3c459ca3ca6a1f49476fa7c7ff760244b4095",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/docs/suboff_accuracy/X379_S0-A1_ct_series.png"
+        },
+        {
+          "old_path": "claims/theme-suboff-0102-0800-01.md",
+          "new_path": "development/missions/m38146/claims/theme-suboff-0102-0800-01.md",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "fe2d896ca383baa231bb40791ac3063374461f2d",
+          "original_size_bytes": 700,
+          "original_sha256": "1fd2983b98e85edc5296c6d7c5941ce662bc41a46c76655a2859183f46bff199",
+          "candidate_sha256": "1fd2983b98e85edc5296c6d7c5941ce662bc41a46c76655a2859183f46bff199",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/claims/theme-suboff-0102-0800-01.md"
+        }
+      ],
+      "local_read_only_replay": [
+        {
+          "run_id": "S0-A1-G0",
+          "stationary": false,
+          "warmup_met": false,
+          "sampling_met": true,
+          "rel_diff": 0.3199808746103689,
+          "trend_met": false,
+          "ci_met": false
+        },
+        {
+          "run_id": "S0-A1",
+          "stationary": false,
+          "warmup_met": false,
+          "sampling_met": true,
+          "rel_diff": 0.30902575817267025,
+          "trend_met": false,
+          "ci_met": false
+        },
+        {
+          "run_id": "S0-A3",
+          "stationary": false,
+          "warmup_met": false,
+          "sampling_met": true,
+          "rel_diff": 0.32710184867536485,
+          "trend_met": false,
+          "ci_met": false
+        },
+        {
+          "run_id": "S0-A5",
+          "stationary": false,
+          "warmup_met": false,
+          "sampling_met": true,
+          "rel_diff": 0.48350572881151793,
+          "trend_met": false,
+          "ci_met": false
+        }
+      ],
+      "compatibility": "The original launcher hardcodes a private checkout. The local read-only check called audit_archive(path) on each tracked receipt without invoking the author-specific CLI or regenerating its reports."
+    }
+  ],
+  "compatibility": "The mission claims move to their respective development archives. X380 and T07 original evidence and all delivered test and tool paths remain addressable. The X380 run and fit commands write under docs/suboff_accuracy. The archived results were checked without invoking those commands.",
+  "scientific_acceptance": "not_evaluated",
+  "latest_observed_main": "1bbbffd0adfc43ed3d25103b3113177e13aa505a",
+  "latest_observed_main_tree": "6856146a600bf2101e814ad9f96472c0dba6b19f"
+}

@@ -1,0 +1,134 @@
+{
+  "task_key": "theme-adapp-0102-0737-20",
+  "description": "Zero-shared re-verification of the merged segment-checkpoint prototype's gradient-consistency claim on the production SUBOFF configuration (GEMM + soft-geometry SDF + equilibrium inlet + copy outlet + free-slip walls, float64, L=12, 40 steps). K=0 is the plain-autograd reference.",
+  "config": {
+    "L": 12.0,
+    "n_steps": 40,
+    "re": 1000.0,
+    "u_in": 0.06,
+    "rho0": 1.0,
+    "epsilon": 0.5,
+    "solver": "gemm",
+    "form": "split",
+    "weight_mode": "sdf",
+    "wall_method": "free-slip",
+    "dtype": "float64",
+    "device": "cpu"
+  },
+  "rel_tol": 1e-06,
+  "reference": {
+    "K": 0,
+    "loss": 8.321493745825325
+  },
+  "arms": [
+    {
+      "K": 0,
+      "loss": 8.321493745825325,
+      "loss_rel_diff": 0.0,
+      "grad_rel_diff": {
+        "f0": 0.0,
+        "tau": 0.0,
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0,
+        "sail_x_mult": 0.0,
+        "max": 0.0
+      },
+      "pass": true
+    },
+    {
+      "K": 1,
+      "loss": 8.321493745825325,
+      "loss_rel_diff": 0.0,
+      "grad_rel_diff": {
+        "f0": 0.0,
+        "tau": 0.0,
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0,
+        "sail_x_mult": 0.0,
+        "max": 0.0
+      },
+      "pass": true
+    },
+    {
+      "K": 2,
+      "loss": 8.321493745825325,
+      "loss_rel_diff": 0.0,
+      "grad_rel_diff": {
+        "f0": 0.0,
+        "tau": 0.0,
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0,
+        "sail_x_mult": 0.0,
+        "max": 0.0
+      },
+      "pass": true
+    },
+    {
+      "K": 4,
+      "loss": 8.321493745825325,
+      "loss_rel_diff": 0.0,
+      "grad_rel_diff": {
+        "f0": 0.0,
+        "tau": 0.0,
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0,
+        "sail_x_mult": 0.0,
+        "max": 0.0
+      },
+      "pass": true
+    },
+    {
+      "K": 8,
+      "loss": 8.321493745825325,
+      "loss_rel_diff": 0.0,
+      "grad_rel_diff": {
+        "f0": 0.0,
+        "tau": 0.0,
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0,
+        "sail_x_mult": 0.0,
+        "max": 0.0
+      },
+      "pass": true
+    },
+    {
+      "K": 13,
+      "loss": 8.321493745825325,
+      "loss_rel_diff": 0.0,
+      "grad_rel_diff": {
+        "f0": 0.0,
+        "tau": 0.0,
+        "r_over_l": 0.0,
+        "sail_scale": 0.0,
+        "fin_scale": 0.0,
+        "l_over_d_mult": 0.0,
+        "nose_len_mult": 0.0,
+        "stern_len_mult": 0.0,
+        "sail_x_mult": 0.0,
+        "max": 0.0
+      },
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}
