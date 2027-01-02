@@ -1,0 +1,28 @@
+{
+  "lane": "X365",
+  "target": "X316 (Q2 fast-path GEMM wrapper, PR#4724)",
+  "hypothesis": "Production SUBOFF chain GEMM-wrapped vs eager equivalence",
+  "results": [
+    {
+      "L": 12,
+      "steps": 50,
+      "dtype": "torch.float64",
+      "t_eager_s": 31.51,
+      "t_gemm_s": 35.84,
+      "max_rel_diff": 2.60e-14,
+      "force_rel_diff": 5.25e-15
+    },
+    {
+      "L": 12,
+      "steps": 30,
+      "dtype": "torch.float32",
+      "t_eager_s": 30.95,
+      "t_gemm_s": 31.99,
+      "max_rel_diff": 1.19e-05,
+      "force_rel_diff": 1.17e-06
+    }
+  ],
+  "fp64_pass": true,
+  "fp32_pass": false,
+  "fp32_note": "fp32 max_rel_diff=1.19e-05 at 30 steps exceeds gate 1e-5; error accumulates with step count (10 steps: 7.4e-06, 20 steps: 9.25e-06, 30 steps: 1.19e-05). 50-step run timed out at 120s wall limit."
+}

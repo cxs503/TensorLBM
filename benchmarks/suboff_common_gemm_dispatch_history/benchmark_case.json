@@ -1,5 +1,5 @@
 {
-  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records. T16 records the D3Q19 helper timing with the SME flag toggled on a host reporting SME unavailable. It is fallback timing and provides no hardware speedup evidence. Historical fallback result and source-backup finding. Current replay verifies the archived original instead of requiring the old source-path violation. T03 archives the bounded D3Q19 BF16 versus FP64 pointwise collision comparison. The 160 seeded cases do not establish rollout or drag acceptance. The m38130 independent comparison records the same collision bound across three additional seed, grid and perturbation families.",
+  "scope": "Archived 20-step SUBOFF fast-path consistency check at Re=1000, one process and two threads. Timing scope is descriptive and production drag reference validation remains open. The X277 50-step audit artifacts are retained for provenance pending review of conflicting force records. T16 records the D3Q19 helper timing with the SME flag toggled on a host reporting SME unavailable. It is fallback timing and provides no hardware speedup evidence. Historical fallback result and source-backup finding. Current replay verifies the archived original instead of requiring the old source-path violation. T03 archives the bounded D3Q19 BF16 versus FP64 pointwise collision comparison. The 160 seeded cases do not establish rollout or drag acceptance. The m38130 independent comparison records the same collision bound across three additional seed, grid and perturbation families. X365 archives a 50-step FP64 comparison within the stated bound and a 30-step FP32 comparison beyond its field error limit. Its planned 50-step FP32 comparison timed out.",
   "criteria": {
     "current_acceptance": "not_evaluated",
     "recorded_scope": "dispatcher equivalence and archived step timing",
@@ -16,7 +16,8 @@
     "tools/theme_suboff_0101_2039_12_m37940_sme_f64_verify.py",
     "tests/test_theme_suboff_0101_2039_12_m37940_sme_f64.py",
     "tests/test_theme-siteadapt-0101-2237-42_bf16_gemm_collision_bound.py",
-    "benchmarks/suboff_common_gemm_dispatch_history/verify_m38078_bf16_bound.py"
+    "benchmarks/suboff_common_gemm_dispatch_history/verify_m38078_bf16_bound.py",
+    "tools/suboff_accuracy/x365_fastpath_gemm_production.py"
   ],
   "config": [],
   "documentation": [
@@ -32,12 +33,14 @@
     "benchmarks/theme_siteadapt_0101_1448_09_t16_timing_results.json",
     "docs/suboff_accuracy/theme_suboff_0101_2039_12_m37940_sme_f64_verify.json",
     "docs/evidence/theme-siteadapt-0101-2237-42/bf16_gemm_collision_bound.json",
-    "benchmarks/suboff_common_gemm_dispatch_history/m38130_bf16_verdict.json"
+    "benchmarks/suboff_common_gemm_dispatch_history/m38130_bf16_verdict.json",
+    "docs/suboff_accuracy/X365_production_gemm_equiv.json"
   ],
   "evidence": [
     "docs/theme_siteadapt_1229_1722_25/verification.json",
     "docs/suboff_accuracy/X277_fastpath_gemm_results.json",
     "tools/docs/suboff_accuracy/X277_fastpath_gemm_results.json",
-    "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940"
+    "development/missions/m37940/source_snapshots/gemm_step.py.bak-m37940",
+    "development/missions/m38105/claims/theme-suboff-0102-0042-65.md"
   ]
 }

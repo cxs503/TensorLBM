@@ -199,7 +199,7 @@ jobs:
       - name: Run tests with coverage
         if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
         run: |
-          python -m pytest -q ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
+          python -m pytest -v ${{ steps.scope.outputs.args }} -o timeout_func_only=false \
             --cov=tensorlbm --cov-report=term-missing --cov-report=xml \
             --durations=30 --junitxml=artifacts/ci/junit.xml \
             2>&1 | tee artifacts/ci/pytest.log

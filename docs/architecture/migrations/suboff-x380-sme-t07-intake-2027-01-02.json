@@ -67,6 +67,18 @@
       "candidate_sha256": "1fd2983b98e85edc5296c6d7c5941ce662bc41a46c76655a2859183f46bff199",
       "change": "byte_identical",
       "original_url": "https://github.com/cxs503/TensorLBM/blob/1bbbffd0adfc43ed3d25103b3113177e13aa505a/claims/theme-suboff-0102-0800-01.md"
+    },
+    {
+      "old_path": "claims/theme-suboff-0102-0042-65.md",
+      "new_path": "development/missions/m38105/claims/theme-suboff-0102-0042-65.md",
+      "role": "evidence",
+      "git_mode": "100644",
+      "original_blob": "c4f70ca5542d7459cd5b1bab93d1621147a3932d",
+      "original_size_bytes": 1328,
+      "original_sha256": "0598b9b4d4fe7cfc78703198f38e1808725374089df252210e52e66bf247f7a7",
+      "candidate_sha256": "0598b9b4d4fe7cfc78703198f38e1808725374089df252210e52e66bf247f7a7",
+      "change": "byte_identical",
+      "original_url": "https://github.com/cxs503/TensorLBM/blob/d996476756f86e3bc511aae52a128e6a49e7f7ce/claims/theme-suboff-0102-0042-65.md"
     }
   ],
   "batches": [
@@ -372,10 +384,61 @@
         }
       ],
       "compatibility": "The original launcher hardcodes a private checkout. The local read-only check called audit_archive(path) on each tracked receipt without invoking the author-specific CLI or regenerating its reports."
+    },
+    {
+      "pr": 4816,
+      "mission": "m38105",
+      "case": "benchmarks/suboff_common_gemm_dispatch_history/benchmark_case.json",
+      "scope": "Archived production-shaped SUBOFF GEMM versus eager comparison. FP64 passed its documented bounds at L=12 and 50 steps. FP32 exceeded the field error bound at 30 steps and its planned 50-step run timed out. These are historical observations.",
+      "dependencies": [
+        "src/tensorlbm/autograd_path.py",
+        "src/tensorlbm/gemm_step.py",
+        "src/tensorlbm/suboff_ad.py",
+        "src/tensorlbm/d3q19.py"
+      ],
+      "assets": [
+        {
+          "old_path": "claims/theme-suboff-0102-0042-65.md",
+          "new_path": "development/missions/m38105/claims/theme-suboff-0102-0042-65.md",
+          "role": "evidence",
+          "git_mode": "100644",
+          "original_blob": "c4f70ca5542d7459cd5b1bab93d1621147a3932d",
+          "original_size_bytes": 1328,
+          "original_sha256": "0598b9b4d4fe7cfc78703198f38e1808725374089df252210e52e66bf247f7a7",
+          "candidate_sha256": "0598b9b4d4fe7cfc78703198f38e1808725374089df252210e52e66bf247f7a7",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d996476756f86e3bc511aae52a128e6a49e7f7ce/claims/theme-suboff-0102-0042-65.md"
+        },
+        {
+          "old_path": "docs/suboff_accuracy/X365_production_gemm_equiv.json",
+          "new_path": "docs/suboff_accuracy/X365_production_gemm_equiv.json",
+          "role": "results",
+          "git_mode": "100644",
+          "original_blob": "481e20ea42cdbeac94eeaa3897164c03b010a8c6",
+          "original_size_bytes": 820,
+          "original_sha256": "d79ab767ba94430cb1a85f18643ef756f2e606cc522c4bc6a3a30846f5fa8cce",
+          "candidate_sha256": "d79ab767ba94430cb1a85f18643ef756f2e606cc522c4bc6a3a30846f5fa8cce",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d996476756f86e3bc511aae52a128e6a49e7f7ce/docs/suboff_accuracy/X365_production_gemm_equiv.json"
+        },
+        {
+          "old_path": "tools/suboff_accuracy/x365_fastpath_gemm_production.py",
+          "new_path": "tools/suboff_accuracy/x365_fastpath_gemm_production.py",
+          "role": "source",
+          "git_mode": "100644",
+          "original_blob": "1727829d71f530b9694d07000d6b3fc8e15a4c8c",
+          "original_size_bytes": 6015,
+          "original_sha256": "db36b65ced451122bba8f61e6bda9a6f545dafe960d1716cfd51ce6c97c3da12",
+          "candidate_sha256": "db36b65ced451122bba8f61e6bda9a6f545dafe960d1716cfd51ce6c97c3da12",
+          "change": "byte_identical",
+          "original_url": "https://github.com/cxs503/TensorLBM/blob/d996476756f86e3bc511aae52a128e6a49e7f7ce/tools/suboff_accuracy/x365_fastpath_gemm_production.py"
+        }
+      ],
+      "compatibility": "Tool and result keep their delivered paths. The archived CLI writes to its published result path when run. This intake reads the original receipt without running the CLI."
     }
   ],
   "compatibility": "The mission claims move to their respective development archives. X380 and T07 original evidence and all delivered test and tool paths remain addressable. The X380 run and fit commands write under docs/suboff_accuracy. The archived results were checked without invoking those commands.",
   "scientific_acceptance": "not_evaluated",
-  "latest_observed_main": "1bbbffd0adfc43ed3d25103b3113177e13aa505a",
-  "latest_observed_main_tree": "6856146a600bf2101e814ad9f96472c0dba6b19f"
+  "latest_observed_main": "d996476756f86e3bc511aae52a128e6a49e7f7ce",
+  "latest_observed_main_tree": "3af4db53280c3ee6cbe1dc5226e3146e3bb41380"
 }

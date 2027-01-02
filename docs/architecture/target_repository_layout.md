@@ -1736,7 +1736,7 @@ links the v2 gate proposal and its static receipt to the existing X351
 Benchmark archive. It records the placement check and the limits of
 the archived reconstructions.
 
-The [X379, X380, SME FP64 and T07 intake ledger](migrations/suboff-x380-sme-t07-intake-2027-01-02.json)
-records the three mission claim moves, the X379 stationarity and X380
-coarse-grid results, the SME hardware limits, and the separate T07 receipt.
+The [SUBOFF, SME FP64 and T07 intake ledger](migrations/suboff-x380-sme-t07-intake-2027-01-02.json)
+records all four mission claim moves, the scoped SUBOFF audits, the SME
+hardware limits, and the separate T07 receipt.
 A fresh T07 run writes to a test or CLI output directory.
